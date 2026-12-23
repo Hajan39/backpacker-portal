@@ -1,5 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { ListingForm } from "@/components/forms/listings/listing-form";
 import { SEOHead } from "@/components/seo/seo-head";
@@ -9,12 +10,15 @@ import { useAuth } from "@/contexts/auth/auth-context";
 import { createListing } from "@/services/listings/listings-service";
 
 const CreateListingPage: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
 
   const handleSubmit = async (data: Parameters<typeof createListing>[0]) => {
     if (!currentUser) {
-      throw new Error("You must be logged in to create a listing");
+      throw new Error(
+        t("listings.loginToCreate", "Please log in to create a listing")
+      );
     }
 
     const newListing = await createListing(data, currentUser.id);
@@ -28,11 +32,11 @@ const CreateListingPage: React.FC = () => {
 
   if (!currentUser) {
     return (
-      <PageLayout title="Create Listing">
+      <PageLayout title={t("listings.create", "Create Listing")}>
         <Card>
           <CardContent className="pt-6">
             <p className="text-center text-muted-foreground">
-              Please log in to create a listing
+              {t("listings.loginToCreate", "Please log in to create a listing")}
             </p>
           </CardContent>
         </Card>
@@ -41,7 +45,10 @@ const CreateListingPage: React.FC = () => {
   }
 
   return (
-    <PageLayout maxWidth="lg" title="Create New Listing">
+    <PageLayout
+      maxWidth="lg"
+      title={t("listings.createNewTitle", "Create New Listing")}
+    >
       <SEOHead
         description="Create a new marketplace listing."
         noIndex={true}
@@ -54,15 +61,15 @@ const CreateListingPage: React.FC = () => {
         variant="ghost"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to My Listings
+        {t("listings.backToMyListings", "Back to My Listings")}
       </Button>
 
       {/* Form */}
       <ListingForm
-        cancelLabel="Cancel"
+        cancelLabel={t("common.cancel", "Cancel")}
         onCancel={() => navigate({ to: "/me/listings" })}
         onSubmit={handleSubmit}
-        submitLabel="Create Listing"
+        submitLabel={t("listings.create", "Create Listing")}
       />
     </PageLayout>
   );

@@ -169,7 +169,10 @@ const EditJobPage: React.FC = () => {
           <Card>
             <CardContent className="pt-6">
               <ErrorMessage
-                message={queryError?.message || "Failed to load job."}
+                message={
+                  queryError?.message ||
+                  t("jobs.edit.loadError", "Failed to load job.")
+                }
               />
             </CardContent>
           </Card>
@@ -184,7 +187,9 @@ const EditJobPage: React.FC = () => {
         <PageLayout title={t("jobs.edit.title", "Edit Job Offer")}>
           <Card>
             <CardContent className="pt-6">
-              <ErrorMessage message="Job not found." />
+              <ErrorMessage
+                message={t("jobs.errors.jobNotFound", "Job posting not found")}
+              />
             </CardContent>
           </Card>
         </PageLayout>
@@ -198,7 +203,12 @@ const EditJobPage: React.FC = () => {
         <PageLayout title={t("jobs.edit.title", "Edit Job Offer")}>
           <Card>
             <CardContent className="pt-6">
-              <ErrorMessage message="You must be logged in to edit jobs." />
+              <ErrorMessage
+                message={t(
+                  "jobs.edit.loginRequired",
+                  "You must be logged in to edit jobs."
+                )}
+              />
             </CardContent>
           </Card>
         </PageLayout>
@@ -212,7 +222,12 @@ const EditJobPage: React.FC = () => {
         <PageLayout title={t("jobs.edit.title", "Edit Job Offer")}>
           <Card>
             <CardContent className="pt-6">
-              <ErrorMessage message="You can only edit your own job offers." />
+              <ErrorMessage
+                message={t(
+                  "jobs.edit.notOwner",
+                  "You can only edit your own job offers."
+                )}
+              />
             </CardContent>
           </Card>
         </PageLayout>

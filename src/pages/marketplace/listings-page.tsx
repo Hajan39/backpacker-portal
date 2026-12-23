@@ -292,7 +292,7 @@ const ListingsPage: React.FC = () => {
             location: value || undefined,
           }))
         }
-        placeholder="e.g. Prague"
+        placeholder={t("listings.filters.locationExample", "e.g. Prague")}
         value={filters.location || ""}
       />
 
@@ -444,7 +444,9 @@ const ListingsPage: React.FC = () => {
             <Suspense
               fallback={
                 <div className="flex h-full items-center justify-center rounded-lg border bg-muted/50">
-                  <p className="text-muted-foreground text-sm">Loading map…</p>
+                  <p className="text-muted-foreground text-sm">
+                    {t("common.loadingMap", "Loading map…")}
+                  </p>
                 </div>
               }
             >
@@ -504,7 +506,7 @@ const ListingsPage: React.FC = () => {
                 fallback={
                   <div className="flex h-full items-center justify-center rounded-lg border bg-muted/50">
                     <p className="text-muted-foreground text-sm">
-                      Loading map…
+                      {t("common.loadingMap", "Loading map…")}
                     </p>
                   </div>
                 }

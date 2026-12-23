@@ -58,15 +58,19 @@ const TravelPlanDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <PageLayout title="Travel Plan">
-        <div className="p-6 text-gray-600">Loading…</div>
+      <PageLayout title={t("travel.detail.title", "Travel Plan")}>
+        <div className="p-6 text-gray-600">
+          {t("common.loading", "Loading...")}
+        </div>
       </PageLayout>
     );
   }
   if (!plan) {
     return (
-      <PageLayout title="Travel Plan">
-        <div className="p-6 text-gray-600">Plan not found.</div>
+      <PageLayout title={t("travel.detail.title", "Travel Plan")}>
+        <div className="p-6 text-gray-600">
+          {t("travel.detail.notFound", "Plan not found.")}
+        </div>
       </PageLayout>
     );
   }
@@ -94,10 +98,18 @@ const TravelPlanDetailPage: React.FC = () => {
       destinations={plan.destinations ?? []}
       title={plan.title}
     >
-      <PageLayout description="Trip details and itinerary" title={plan.title}>
+      <PageLayout
+        description={t(
+          "travel.detail.description",
+          "Trip details and itinerary"
+        )}
+        title={plan.title}
+      >
         <div className="mx-auto max-w-3xl space-y-6 p-4">
           <div className="rounded-lg border bg-white p-4">
-            <div className="mb-2 font-semibold text-gray-900">Basics</div>
+            <div className="mb-2 font-semibold text-gray-900">
+              {t("travel.detail.basics", "Basics")}
+            </div>
             {isOwner ? (
               <div className="space-y-4">
                 <TravelBasicsForm
@@ -119,13 +131,13 @@ const TravelPlanDetailPage: React.FC = () => {
                     onClick={() => navigate({ to: "/travel" })}
                     variant="outline"
                   >
-                    Back
+                    {t("common.back", "Back")}
                   </Button>
                   <Button
                     onClick={() => setConfirmingDelete(true)}
                     variant="secondary"
                   >
-                    Delete
+                    {t("common.delete", "Delete")}
                   </Button>
                 </div>
                 {deleteError && <ErrorMessage message={deleteError} />}
@@ -149,7 +161,9 @@ const TravelPlanDetailPage: React.FC = () => {
           </div>
 
           <div className="rounded-lg border bg-white p-4">
-            <div className="mb-2 font-semibold text-gray-900">Itinerary</div>
+            <div className="mb-2 font-semibold text-gray-900">
+              {t("travel.create.itinerary", "Itinerary")}
+            </div>
             {isOwner && (
               <div className="mb-3">
                 <TravelItineraryForm
@@ -169,13 +183,15 @@ const TravelPlanDetailPage: React.FC = () => {
                     }}
                     variant="outline"
                   >
-                    Save itinerary
+                    {t("travel.detail.saveItinerary", "Save itinerary")}
                   </Button>
                 </div>
               </div>
             )}
             {itinerary && itinerary.length === 0 ? (
-              <div className="text-gray-600">No items.</div>
+              <div className="text-gray-600">
+                {t("travel.detail.noItems", "No items.")}
+              </div>
             ) : (
               <div className="space-y-2">
                 {itinerary.map((it) => (
@@ -200,7 +216,7 @@ const TravelPlanDetailPage: React.FC = () => {
                         }
                         variant="secondary"
                       >
-                        Remove
+                        {t("common.remove", "Remove")}
                       </Button>
                     )}
                   </div>

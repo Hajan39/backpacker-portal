@@ -190,7 +190,20 @@
     },
     "success": "成功",
     "you": "你",
-    "tryAgain": "请重试"
+    "tryAgain": "请重试",
+    "clear": "清除",
+    "unknown": "未知",
+    "loadMore": "加载更多",
+    "endOfList": "已经到底了",
+    "loadingMap": "地图加载中…",
+    "currencies": {
+      "popular": "常用货币",
+      "all": "全部货币",
+      "popularShort": "常用",
+      "search": "搜索货币...",
+      "notFound": "未找到货币",
+      "select": "选择货币"
+    }
   },
   "community": {
     "description": "与背包客同行者交流",
@@ -365,7 +378,10 @@
     "needHelp": "需要帮助？",
     "pageNotFound": "页面未找到",
     "popularPages": "继续你的旅程",
-    "somethingWentWrong": "出错了"
+    "somethingWentWrong": "出错了",
+    "route": {
+      "message": "抱歉，此页面发生了意外错误。"
+    }
   },
   "faq": {
     "categories": {
@@ -451,7 +467,8 @@
       "mobile": "移动端",
       "other": "其他",
       "performance": "性能",
-      "security": "安全"
+      "security": "安全",
+      "ui-ux": "UI/UX"
     },
     "category": "分类",
     "communityDescription": "一起塑造 BackpackerPortal 的未来",
@@ -1043,6 +1060,12 @@
     },
     "recent": {
       "title": "最近浏览"
+    },
+    "edit": {
+      "title": "编辑职位",
+      "loadError": "无法加载职位。",
+      "loginRequired": "需登录后才能编辑职位。",
+      "notOwner": "只能编辑你自己发布的职位。"
     }
   },
   "languages": {
@@ -1072,7 +1095,9 @@
     "deleteConfirmDesc": "确定要删除这条信息吗？此操作无法撤销。",
     "description": "浏览待售的车辆、装备和器材",
     "edit": {
-      "notOwner": "你没有权限编辑这条信息。"
+      "notOwner": "你没有权限编辑这条信息。",
+      "title": "编辑刊登",
+      "notAllowed": "需登录且为该刊登的所有者才能编辑"
     },
     "endOfList": "所有信息你都看完了",
     "detail": {
@@ -1103,7 +1128,8 @@
       "offerRejected": "你的出价被拒绝了",
       "rejectedOffer": "曾出价",
       "makeNewOffer": "重新出价",
-      "signInToOffer": "登录后出价"
+      "signInToOffer": "登录后出价",
+      "title": "刊登详情"
     },
     "makeOffer": "我要出价",
     "makeOfferDescription": "向卖家提交你的出价。卖家会收到通知，并可接受或拒绝。",
@@ -1150,7 +1176,19 @@
       "currency": "货币",
       "location": "所在地",
       "maxPrice": "最高价",
-      "minPrice": "最低价"
+      "minPrice": "最低价",
+      "anyCondition": "不限成色",
+      "priceRange": "价格区间",
+      "min": "最低",
+      "max": "最高",
+      "anyCurrency": "不限货币",
+      "locationPlaceholder": "城市或国家...",
+      "locationExample": "例如：布拉格",
+      "vehicleFilters": "车辆筛选",
+      "makeExample": "例如：Toyota、Ford...",
+      "modelExample": "例如：Camry、F-150...",
+      "yearRange": "年份区间",
+      "apply": "应用筛选"
     },
     "form": {
       "addLocation": "添加地点",
@@ -1188,14 +1226,16 @@
       "year": "年份",
       "invalidYear": "请输入 {{min}} 到 {{max}} 之间的年份。",
       "priceRequired": "要出售物品，请输入大于 0 的价格。",
-      "saveError": "信息保存失败。"
+      "saveError": "信息保存失败。",
+      "loadingGallery": "相册加载中…"
     },
     "my": {
       "badge": "你的市场",
       "description": "管理你在市场中的物品和车辆",
       "empty": "你还没有发布任何信息。发布第一条吧！",
       "emptyTitle": "暂无信息",
-      "title": "我的发布"
+      "title": "我的发布",
+      "loadError": "无法加载刊登"
     },
     "noResults": {
       "description": "试试调整筛选条件或搜索词",
@@ -1253,7 +1293,8 @@
       "tools": "工具",
       "sports": "运动",
       "books": "图书",
-      "other": "其他"
+      "other": "其他",
+      "vehicle": "车辆"
     },
     "offerUpdated": "出价已更新",
     "counter": {
@@ -1269,7 +1310,22 @@
       "withdraw": "撤回出价",
       "withdrawConfirm": "要撤回出价吗？之后可以重新出价。",
       "failed": "操作失败，请重试。"
-    }
+    },
+    "conditions": {
+      "new": "全新",
+      "excellent": "极佳",
+      "good": "良好",
+      "fair": "一般",
+      "poor": "较差"
+    },
+    "status": {
+      "deleted": "已删除"
+    },
+    "backToMyListings": "返回我的刊登",
+    "createNewTitle": "创建新刊登",
+    "loginToCreate": "请登录后创建刊登",
+    "offerLoginRequired": "需登录后才能出价",
+    "offerInvalidPrice": "请输入有效价格"
   },
   "location": {
     "backToCountries": "← 返回国家列表",
@@ -1333,7 +1389,9 @@
     "seo": {
       "description": "管理你的消息和往来沟通",
       "title": "消息"
-    }
+    },
+    "startFailed": "无法开始会话",
+    "sendFailed": "消息发送失败"
   },
   "nav": {
     "community": "社区",
@@ -1450,7 +1508,12 @@
     "travelExperience": "旅行经验",
     "updateProfile": "更新资料",
     "updateSuccess": "个人资料已更新",
-    "uploadProfilePicture": "点击图标上传头像"
+    "uploadProfilePicture": "点击图标上传头像",
+    "badge": "你的资料",
+    "pageDescription": "管理你的个人信息和偏好",
+    "loadError": "无法加载资料",
+    "notFound": "未找到用户资料",
+    "usernamePlaceholder": "用户名"
   },
   "settings": {
     "badge": "偏好设置",
@@ -1480,7 +1543,14 @@
     "saveError": "设置保存失败，请重试。",
     "saveSuccess": "设置已保存！",
     "title": "设置",
-    "loadError": "设置加载失败，已使用默认设置。"
+    "loadError": "设置加载失败，已使用默认设置。",
+    "account": {
+      "title": "你的数据",
+      "export": "下载我的数据",
+      "delete": "删除账号",
+      "confirm": "你的个人资料、商品、招聘信息、消息、旅行计划和照片将被永久删除，且无法恢复。",
+      "failed": "账号删除失败，请重试。"
+    }
   },
   "travel": {
     "actions": {
@@ -1522,7 +1592,9 @@
       "visibilityLabel": "谁可以看到这个计划？",
       "basicInfo": "基本信息",
       "endBeforeStart": "结束日期不能早于开始日期。",
-      "error": "无法创建旅行计划，请重试。"
+      "error": "无法创建旅行计划，请重试。",
+      "pageTitle": "创建新的旅行计划",
+      "loginRequired": "需登录后才能创建旅行计划"
     },
     "createNew": "创建计划",
     "days": "天",
@@ -1537,7 +1609,8 @@
       "destinations": "目的地",
       "endDate": "结束日期",
       "startDate": "开始日期",
-      "visibility": "可见性"
+      "visibility": "可见性",
+      "destinationsPlaceholder": "例如：布拉格、维也纳"
     },
     "itinerary": {
       "location": "地点",
@@ -1576,6 +1649,25 @@
       "public": "公开"
     },
     "publicPlans": "公开的旅行计划",
+    "backToPlans": "返回旅行计划",
+    "edit": {
+      "title": "编辑旅行计划",
+      "pageTitle": "编辑：{{title}}",
+      "updateError": "无法更新旅行计划",
+      "loadError": "无法加载旅行计划",
+      "notFound": "未找到旅行计划。",
+      "loginRequired": "需登录后才能编辑旅行计划。",
+      "notOwner": "你无权编辑此旅行计划。",
+      "notAllowed": "需登录且为该计划的所有者才能编辑"
+    },
+    "detail": {
+      "title": "旅行计划",
+      "notFound": "未找到计划。",
+      "description": "行程详情与安排",
+      "basics": "基本信息",
+      "saveItinerary": "保存行程",
+      "noItems": "暂无项目。"
+    },
     "participantSearch": {
       "label": "按姓名添加成员",
       "none": "没有找到",
@@ -1642,7 +1734,8 @@
     "visibility": {
       "private": "🔒 私密",
       "public": "🌍 公开"
-    }
+    },
+    "noLogs": "未找到游记"
   },
   "ui": {
     "drawer": {
@@ -1679,6 +1772,24 @@
     },
     "sheet": {
       "close": "关闭"
+    },
+    "errorIcon": "错误图标",
+    "successIcon": "成功图标",
+    "warningIcon": "警告图标",
+    "brandLogo": "BackpackerPortal 标志",
+    "languageSelector": "语言选择",
+    "userAvatar": "用户头像",
+    "userMenu": "用户菜单",
+    "carousel": {
+      "label": "轮播",
+      "slide": "幻灯片",
+      "previous": "上一张",
+      "next": "下一张"
+    },
+    "image": {
+      "loadError": "图片加载失败",
+      "add": "添加图片",
+      "preview": "预览 {{number}}"
     }
   },
   "user": {
@@ -1813,5 +1924,10 @@
     "send": "发送评价",
     "title": "其他成员的评价",
     "average": "{{rating}} ★，共 {{total}} 条评价"
+  },
+  "maps": {
+    "selectLocations": "选择地点即可在地图上查看",
+    "unknownCity": "未知城市",
+    "unknownCountry": "未知国家"
   }
 }

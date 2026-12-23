@@ -190,7 +190,20 @@
     },
     "success": "Erfolgreich",
     "you": "Du",
-    "tryAgain": "Bitte versuche es erneut"
+    "tryAgain": "Bitte versuche es erneut",
+    "clear": "Zurücksetzen",
+    "unknown": "Unbekannt",
+    "loadMore": "Mehr laden",
+    "endOfList": "Du hast das Ende der Liste erreicht",
+    "loadingMap": "Karte wird geladen…",
+    "currencies": {
+      "popular": "Beliebte Währungen",
+      "all": "Alle Währungen",
+      "popularShort": "Beliebt",
+      "search": "Währungen suchen...",
+      "notFound": "Keine Währungen gefunden",
+      "select": "Währung wählen"
+    }
   },
   "community": {
     "description": "Vernetze dich mit anderen Backpackern",
@@ -365,7 +378,10 @@
     "needHelp": "Brauchst du Hilfe?",
     "pageNotFound": "Seite nicht gefunden",
     "popularPages": "Setz deine Reise fort",
-    "somethingWentWrong": "Etwas ist schiefgelaufen"
+    "somethingWentWrong": "Etwas ist schiefgelaufen",
+    "route": {
+      "message": "Entschuldige, auf dieser Seite ist ein unerwarteter Fehler aufgetreten."
+    }
   },
   "faq": {
     "categories": {
@@ -451,7 +467,8 @@
       "mobile": "Mobil",
       "other": "Sonstiges",
       "performance": "Performance",
-      "security": "Sicherheit"
+      "security": "Sicherheit",
+      "ui-ux": "UI/UX"
     },
     "category": "Kategorie",
     "communityDescription": "Gestalte die Zukunft von BackpackerPortal mit",
@@ -1043,6 +1060,12 @@
     },
     "recent": {
       "title": "Zuletzt angesehen"
+    },
+    "edit": {
+      "title": "Stellenangebot bearbeiten",
+      "loadError": "Stellenangebot konnte nicht geladen werden.",
+      "loginRequired": "Du musst angemeldet sein, um Stellenangebote zu bearbeiten.",
+      "notOwner": "Du kannst nur deine eigenen Stellenangebote bearbeiten."
     }
   },
   "languages": {
@@ -1072,7 +1095,9 @@
     "deleteConfirmDesc": "Möchtest du diese Anzeige wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
     "description": "Fahrzeuge, Ausrüstung und Equipment kaufen und verkaufen",
     "edit": {
-      "notOwner": "Du hast keine Berechtigung, diese Anzeige zu bearbeiten."
+      "notOwner": "Du hast keine Berechtigung, diese Anzeige zu bearbeiten.",
+      "title": "Anzeige bearbeiten",
+      "notAllowed": "Zum Bearbeiten musst du angemeldet und Eigentümer dieser Anzeige sein"
     },
     "endOfList": "Du hast alle verfügbaren Anzeigen gesehen",
     "detail": {
@@ -1103,7 +1128,8 @@
       "offerRejected": "Dein Angebot wurde abgelehnt",
       "rejectedOffer": "Geboten",
       "makeNewOffer": "Neues Angebot machen",
-      "signInToOffer": "Anmelden, um ein Angebot zu machen"
+      "signInToOffer": "Anmelden, um ein Angebot zu machen",
+      "title": "Anzeigendetails"
     },
     "makeOffer": "Angebot machen",
     "makeOfferDescription": "Sende dem Verkäufer dein Angebot. Er wird benachrichtigt und kann es annehmen oder ablehnen.",
@@ -1150,7 +1176,19 @@
       "currency": "Währung",
       "location": "Standort",
       "maxPrice": "Höchstpreis",
-      "minPrice": "Mindestpreis"
+      "minPrice": "Mindestpreis",
+      "anyCondition": "Beliebiger Zustand",
+      "priceRange": "Preisspanne",
+      "min": "Min.",
+      "max": "Max.",
+      "anyCurrency": "Beliebige Währung",
+      "locationPlaceholder": "Stadt oder Land...",
+      "locationExample": "z. B. Prag",
+      "vehicleFilters": "Fahrzeugfilter",
+      "makeExample": "z. B. Toyota, Ford...",
+      "modelExample": "z. B. Camry, F-150...",
+      "yearRange": "Baujahr",
+      "apply": "Filter anwenden"
     },
     "form": {
       "addLocation": "Standort hinzufügen",
@@ -1188,14 +1226,16 @@
       "year": "Baujahr",
       "invalidYear": "Gib ein Jahr zwischen {{min}} und {{max}} ein.",
       "priceRequired": "Gib einen Preis über 0 ein, um den Artikel zum Verkauf anzubieten.",
-      "saveError": "Anzeige konnte nicht gespeichert werden."
+      "saveError": "Anzeige konnte nicht gespeichert werden.",
+      "loadingGallery": "Galerie wird geladen…"
     },
     "my": {
       "badge": "Dein Marktplatz",
       "description": "Verwalte deine Artikel und Fahrzeuge auf dem Marktplatz",
       "empty": "Du hast noch keine Anzeigen. Erstelle deine erste!",
       "emptyTitle": "Keine Anzeigen",
-      "title": "Meine Anzeigen"
+      "title": "Meine Anzeigen",
+      "loadError": "Anzeigen konnten nicht geladen werden"
     },
     "noResults": {
       "description": "Versuche, deine Filter oder Suchbegriffe anzupassen",
@@ -1253,7 +1293,8 @@
       "tools": "Werkzeug",
       "sports": "Sport",
       "books": "Bücher",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "vehicle": "Fahrzeug"
     },
     "offerUpdated": "Angebot aktualisiert",
     "counter": {
@@ -1269,7 +1310,22 @@
       "withdraw": "Angebot zurückziehen",
       "withdrawConfirm": "Angebot zurückziehen? Du kannst später ein neues machen.",
       "failed": "Das hat nicht geklappt. Bitte versuch es noch mal."
-    }
+    },
+    "conditions": {
+      "new": "Neu",
+      "excellent": "Ausgezeichnet",
+      "good": "Gut",
+      "fair": "Akzeptabel",
+      "poor": "Schlecht"
+    },
+    "status": {
+      "deleted": "Gelöscht"
+    },
+    "backToMyListings": "Zurück zu meinen Anzeigen",
+    "createNewTitle": "Neue Anzeige erstellen",
+    "loginToCreate": "Melde dich an, um eine Anzeige zu erstellen",
+    "offerLoginRequired": "Du musst angemeldet sein, um ein Angebot zu machen",
+    "offerInvalidPrice": "Gib einen gültigen Preis ein"
   },
   "location": {
     "backToCountries": "← Zurück zu den Ländern",
@@ -1333,7 +1389,9 @@
     "seo": {
       "description": "Verwalte deine Nachrichten und Unterhaltungen",
       "title": "Nachrichten"
-    }
+    },
+    "startFailed": "Unterhaltung konnte nicht gestartet werden",
+    "sendFailed": "Nachricht konnte nicht gesendet werden"
   },
   "nav": {
     "community": "Community",
@@ -1456,7 +1514,12 @@
     "travelExperience": "Reiseerfahrung",
     "updateProfile": "Profil aktualisieren",
     "updateSuccess": "Profil erfolgreich aktualisiert",
-    "uploadProfilePicture": "Klick auf das Symbol, um ein Profilbild hochzuladen"
+    "uploadProfilePicture": "Klick auf das Symbol, um ein Profilbild hochzuladen",
+    "badge": "Dein Profil",
+    "pageDescription": "Verwalte deine persönlichen Daten und Einstellungen",
+    "loadError": "Profil konnte nicht geladen werden",
+    "notFound": "Benutzerprofil nicht gefunden",
+    "usernamePlaceholder": "benutzername"
   },
   "settings": {
     "badge": "Einstellungen",
@@ -1486,7 +1549,14 @@
     "saveError": "Einstellungen konnten nicht gespeichert werden. Bitte versuche es erneut.",
     "saveSuccess": "Einstellungen gespeichert!",
     "title": "Einstellungen",
-    "loadError": "Einstellungen konnten nicht geladen werden. Standardwerte werden verwendet."
+    "loadError": "Einstellungen konnten nicht geladen werden. Standardwerte werden verwendet.",
+    "account": {
+      "title": "Deine Daten",
+      "export": "Meine Daten herunterladen",
+      "delete": "Konto löschen",
+      "confirm": "Dein Profil, deine Anzeigen, Jobangebote, Nachrichten, Reisepläne und Fotos werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
+      "failed": "Das Konto konnte nicht gelöscht werden. Bitte versuche es erneut."
+    }
   },
   "terms": {
     "hero": {
@@ -1534,7 +1604,9 @@
       "visibilityLabel": "Wer kann diesen Plan sehen?",
       "basicInfo": "Grundinformationen",
       "endBeforeStart": "Das Enddatum darf nicht vor dem Startdatum liegen.",
-      "error": "Der Reiseplan konnte nicht erstellt werden. Bitte versuche es erneut."
+      "error": "Der Reiseplan konnte nicht erstellt werden. Bitte versuche es erneut.",
+      "pageTitle": "Neuen Reiseplan erstellen",
+      "loginRequired": "Du musst angemeldet sein, um einen Reiseplan zu erstellen"
     },
     "createNew": "Plan erstellen",
     "days": "Tage",
@@ -1549,7 +1621,8 @@
       "destinations": "Reiseziele",
       "endDate": "Enddatum",
       "startDate": "Startdatum",
-      "visibility": "Sichtbarkeit"
+      "visibility": "Sichtbarkeit",
+      "destinationsPlaceholder": "z. B. Prag, Wien"
     },
     "itinerary": {
       "location": "Ort",
@@ -1588,6 +1661,25 @@
       "public": "Öffentlich"
     },
     "publicPlans": "Öffentliche Reisepläne",
+    "backToPlans": "Zurück zu den Reiseplänen",
+    "edit": {
+      "title": "Reiseplan bearbeiten",
+      "pageTitle": "Bearbeiten: {{title}}",
+      "updateError": "Reiseplan konnte nicht aktualisiert werden",
+      "loadError": "Reiseplan konnte nicht geladen werden",
+      "notFound": "Reiseplan nicht gefunden.",
+      "loginRequired": "Du musst angemeldet sein, um Reisepläne zu bearbeiten.",
+      "notOwner": "Du hast keine Berechtigung, diesen Reiseplan zu bearbeiten.",
+      "notAllowed": "Zum Bearbeiten musst du angemeldet und Eigentümer dieses Plans sein"
+    },
+    "detail": {
+      "title": "Reiseplan",
+      "notFound": "Plan nicht gefunden.",
+      "description": "Reisedetails und Reiseverlauf",
+      "basics": "Grundlagen",
+      "saveItinerary": "Reiseverlauf speichern",
+      "noItems": "Keine Einträge."
+    },
     "participantSearch": {
       "label": "Mitglied nach Namen hinzufügen",
       "none": "Niemand gefunden",
@@ -1654,7 +1746,8 @@
     "visibility": {
       "private": "🔒 Privat",
       "public": "🌍 Öffentlich"
-    }
+    },
+    "noLogs": "Keine Reiseberichte gefunden"
   },
   "ui": {
     "drawer": {
@@ -1691,6 +1784,24 @@
     },
     "sheet": {
       "close": "Schließen"
+    },
+    "errorIcon": "Fehlersymbol",
+    "successIcon": "Erfolgssymbol",
+    "warningIcon": "Warnsymbol",
+    "brandLogo": "BackpackerPortal-Logo",
+    "languageSelector": "Sprachauswahl",
+    "userAvatar": "Benutzeravatar",
+    "userMenu": "Benutzermenü",
+    "carousel": {
+      "label": "Karussell",
+      "slide": "Folie",
+      "previous": "Vorherige Folie",
+      "next": "Nächste Folie"
+    },
+    "image": {
+      "loadError": "Bild konnte nicht geladen werden",
+      "add": "Bild hinzufügen",
+      "preview": "Vorschau {{number}}"
     }
   },
   "user": {
@@ -1825,5 +1936,10 @@
     "send": "Bewertung senden",
     "title": "Bewertungen von anderen Mitgliedern",
     "average": "{{rating}} ★ aus {{total}} Bewertungen"
+  },
+  "maps": {
+    "selectLocations": "Wähle Orte aus, um sie auf der Karte zu sehen",
+    "unknownCity": "Unbekannte Stadt",
+    "unknownCountry": "Unbekanntes Land"
   }
 }

@@ -62,7 +62,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
               stroke="currentColor"
               viewBox="0 0 24 24"
             >
-              <title>Success Icon</title>
+              <title>{t("ui.successIcon", "Success Icon")}</title>
               <path
                 d="M5 13l4 4L19 7"
                 strokeLinecap="round"

@@ -57,7 +57,12 @@ const EditTravelPlanPage: React.FC = () => {
       | UpdateTravelPlanData
   ) => {
     if (!(currentUser && plan)) {
-      throw new Error("You must be logged in and own this plan to edit it");
+      throw new Error(
+        t(
+          "travel.edit.notAllowed",
+          "You must be logged in and own this plan to edit it"
+        )
+      );
     }
 
     setSaving(true);
@@ -73,7 +78,9 @@ const EditTravelPlanPage: React.FC = () => {
       navigate({ to: "/me/travel" });
     } catch (err) {
       setFormError(
-        err instanceof Error ? err.message : "Failed to update travel plan"
+        err instanceof Error
+          ? err.message
+          : t("travel.edit.updateError", "Failed to update travel plan")
       );
     } finally {
       setSaving(false);
@@ -86,7 +93,7 @@ const EditTravelPlanPage: React.FC = () => {
 
   if (loading) {
     return (
-      <PageLayout title="Edit Travel Plan">
+      <PageLayout title={t("travel.edit.title", "Edit Travel Plan")}>
         <div className="flex items-center justify-center py-12">
           <p className="text-muted-foreground">
             {t("common.loading", "Loading...")}
@@ -98,11 +105,14 @@ const EditTravelPlanPage: React.FC = () => {
 
   if (isError) {
     return (
-      <PageLayout title="Edit Travel Plan">
+      <PageLayout title={t("travel.edit.title", "Edit Travel Plan")}>
         <Card>
           <CardContent className="pt-6">
             <ErrorMessage
-              message={error?.message || "Failed to load travel plan"}
+              message={
+                error?.message ||
+                t("travel.edit.loadError", "Failed to load travel plan")
+              }
             />
           </CardContent>
         </Card>
@@ -112,10 +122,12 @@ const EditTravelPlanPage: React.FC = () => {
 
   if (!plan) {
     return (
-      <PageLayout title="Edit Travel Plan">
+      <PageLayout title={t("travel.edit.title", "Edit Travel Plan")}>
         <Card>
           <CardContent className="pt-6">
-            <ErrorMessage message="Travel plan not found." />
+            <ErrorMessage
+              message={t("travel.edit.notFound", "Travel plan not found.")}
+            />
           </CardContent>
         </Card>
       </PageLayout>
@@ -124,10 +136,15 @@ const EditTravelPlanPage: React.FC = () => {
 
   if (!currentUser) {
     return (
-      <PageLayout title="Edit Travel Plan">
+      <PageLayout title={t("travel.edit.title", "Edit Travel Plan")}>
         <Card>
           <CardContent className="pt-6">
-            <ErrorMessage message="You must be logged in to edit travel plans." />
+            <ErrorMessage
+              message={t(
+                "travel.edit.loginRequired",
+                "You must be logged in to edit travel plans."
+              )}
+            />
           </CardContent>
         </Card>
       </PageLayout>
@@ -136,10 +153,15 @@ const EditTravelPlanPage: React.FC = () => {
 
   if (plan.owner_id !== currentUser.id) {
     return (
-      <PageLayout title="Edit Travel Plan">
+      <PageLayout title={t("travel.edit.title", "Edit Travel Plan")}>
         <Card>
           <CardContent className="pt-6">
-            <ErrorMessage message="You don't have permission to edit this travel plan." />
+            <ErrorMessage
+              message={t(
+                "travel.edit.notOwner",
+                "You don't have permission to edit this travel plan."
+              )}
+            />
           </CardContent>
         </Card>
       </PageLayout>
@@ -147,7 +169,12 @@ const EditTravelPlanPage: React.FC = () => {
   }
 
   return (
-    <PageLayout maxWidth="lg" title={`Edit: ${plan.title}`}>
+    <PageLayout
+      maxWidth="lg"
+      title={t("travel.edit.pageTitle", "Edit: {{title}}", {
+        title: plan.title,
+      })}
+    >
       <SEOHead
         description="Edit your travel plan."
         noIndex={true}
@@ -160,7 +187,7 @@ const EditTravelPlanPage: React.FC = () => {
         variant="ghost"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to Travel Plans
+        {t("travel.backToPlans", "Back to Travel Plans")}
       </Button>
 
       {/* Error Display */}

@@ -60,13 +60,17 @@ const UserPublicProfilePage: React.FC = () => {
         const p = await UserService.getPublicProfileByUserId(uid);
         setProfile(p);
       } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : "Failed to load profile");
+        setError(
+          e instanceof Error
+            ? e.message
+            : t("profile.loadError", "Failed to load profile")
+        );
       } finally {
         setLoading(false);
       }
     };
     void load();
-  }, [uid]);
+  }, [uid, t]);
 
   const getExperienceColor = (experience?: string) => {
     switch (experience) {
@@ -115,7 +119,9 @@ const UserPublicProfilePage: React.FC = () => {
   if (!profile) {
     return (
       <PageLayout title={t("profile.profileInfo", "User Profile")}>
-        <ErrorMessage message="User profile not found" />
+        <ErrorMessage
+          message={t("profile.notFound", "User profile not found")}
+        />
       </PageLayout>
     );
   }
@@ -215,7 +221,7 @@ const UserPublicProfilePage: React.FC = () => {
                       }}
                     >
                       <MessageSquare className="h-4 w-4" />
-                      {t("listings.message", "Message")}
+                      {t("contact.form.send", "Send Message")}
                     </Button>
                   )}
                 </div>

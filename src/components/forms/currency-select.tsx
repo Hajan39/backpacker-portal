@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -33,13 +34,14 @@ export function CurrencySelect({
   value,
   onChange,
   label,
-  placeholder = "Select currency",
+  placeholder,
   required = false,
   disabled = false,
   className,
   error,
   showSearch = false,
 }: CurrencySelectProps) {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
 
   const allCurrencies = useMemo(() => getAllCurrencies(), []);
@@ -109,7 +111,11 @@ export function CurrencySelect({
           aria-invalid={error ? "true" : "false"}
           className="w-full"
         >
-          <SelectValue placeholder={placeholder}>
+          <SelectValue
+            placeholder={
+              placeholder ?? t("common.currencies.select", "Select currency")
+            }
+          >
             {selectedCurrency && (
               <span className="flex items-center gap-2">
                 <span className="font-medium">
@@ -128,7 +134,10 @@ export function CurrencySelect({
               <input
                 className="w-full rounded border border-input bg-transparent px-3 py-2 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/50"
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search currencies..."
+                placeholder={t(
+                  "common.currencies.search",
+                  "Search currencies..."
+                )}
                 type="text"
                 value={searchQuery}
               />
@@ -137,7 +146,9 @@ export function CurrencySelect({
 
           {filteredPopular.length > 0 && (
             <SelectGroup>
-              <SelectLabel>Popular Currencies</SelectLabel>
+              <SelectLabel>
+                {t("common.currencies.popular", "Popular Currencies")}
+              </SelectLabel>
               {filteredPopular.map((currency) => (
                 <SelectItem key={currency.code} value={currency.code}>
                   <span className="flex items-center gap-2">
@@ -159,7 +170,9 @@ export function CurrencySelect({
 
           {filteredOther.length > 0 && (
             <SelectGroup>
-              <SelectLabel>All Currencies</SelectLabel>
+              <SelectLabel>
+                {t("common.currencies.all", "All Currencies")}
+              </SelectLabel>
               {filteredOther.map((currency) => (
                 <SelectItem key={currency.code} value={currency.code}>
                   <span className="flex items-center gap-2">
@@ -177,7 +190,7 @@ export function CurrencySelect({
 
           {filteredPopular.length === 0 && filteredOther.length === 0 && (
             <div className="px-2 py-4 text-center text-muted-foreground text-sm">
-              No currencies found
+              {t("common.currencies.notFound", "No currencies found")}
             </div>
           )}
         </SelectContent>
@@ -200,6 +213,7 @@ export function CurrencySelectCompact({
   disabled = false,
   className,
 }: Pick<CurrencySelectProps, "value" | "onChange" | "disabled" | "className">) {
+  const { t } = useTranslation();
   const allCurrencies = useMemo(() => getAllCurrencies(), []);
   const popularCurrencyCodes = useMemo(() => getPopularCurrencies(), []);
 
@@ -228,7 +242,7 @@ export function CurrencySelectCompact({
       value={value}
     >
       <SelectTrigger className={className}>
-        <SelectValue placeholder="Currency">
+        <SelectValue placeholder={t("listings.filters.currency", "Currency")}>
           {selectedCurrency && (
             <span className="flex items-center gap-1">
               <span className="font-medium">
@@ -243,7 +257,9 @@ export function CurrencySelectCompact({
       </SelectTrigger>
       <SelectContent className="max-h-80">
         <SelectGroup>
-          <SelectLabel>Popular</SelectLabel>
+          <SelectLabel>
+            {t("common.currencies.popularShort", "Popular")}
+          </SelectLabel>
           {popularCurrencies.map((currency) => (
             <SelectItem key={currency.code} value={currency.code}>
               <span className="flex items-center gap-2">
@@ -255,7 +271,7 @@ export function CurrencySelectCompact({
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
-          <SelectLabel>All</SelectLabel>
+          <SelectLabel>{t("common.all", "All")}</SelectLabel>
           {otherCurrencies.map((currency) => (
             <SelectItem key={currency.code} value={currency.code}>
               <span className="flex items-center gap-2">

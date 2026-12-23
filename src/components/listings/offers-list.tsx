@@ -101,7 +101,7 @@ export function OffersList({
         );
       }
       default: {
-        return <Badge>{status || "Unknown"}</Badge>;
+        return <Badge>{status || t("common.unknown", "Unknown")}</Badge>;
       }
     }
   };

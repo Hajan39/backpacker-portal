@@ -190,7 +190,20 @@
     },
     "success": "Sucesso",
     "you": "Você",
-    "tryAgain": "Tente novamente"
+    "tryAgain": "Tente novamente",
+    "clear": "Limpar",
+    "unknown": "Desconhecido",
+    "loadMore": "Carregar mais",
+    "endOfList": "Você chegou ao fim da lista",
+    "loadingMap": "Carregando mapa…",
+    "currencies": {
+      "popular": "Moedas populares",
+      "all": "Todas as moedas",
+      "popularShort": "Populares",
+      "search": "Buscar moedas...",
+      "notFound": "Nenhuma moeda encontrada",
+      "select": "Selecione a moeda"
+    }
   },
   "community": {
     "description": "Conecte-se com outros mochileiros",
@@ -365,7 +378,10 @@
     "needHelp": "Precisa de ajuda?",
     "pageNotFound": "Página não encontrada",
     "popularPages": "Continue sua jornada",
-    "somethingWentWrong": "Algo deu errado"
+    "somethingWentWrong": "Algo deu errado",
+    "route": {
+      "message": "Desculpe, ocorreu um erro inesperado nesta página."
+    }
   },
   "faq": {
     "categories": {
@@ -451,7 +467,8 @@
       "mobile": "Celular",
       "other": "Outro",
       "performance": "Desempenho",
-      "security": "Segurança"
+      "security": "Segurança",
+      "ui-ux": "UI/UX"
     },
     "category": "Categoria",
     "communityDescription": "Ajude a moldar o futuro do BackpackerPortal",
@@ -1045,6 +1062,12 @@
     },
     "recent": {
       "title": "Vistas recentemente"
+    },
+    "edit": {
+      "title": "Editar vaga",
+      "loadError": "Não foi possível carregar a vaga.",
+      "loginRequired": "Você precisa entrar para editar vagas.",
+      "notOwner": "Você só pode editar suas próprias vagas."
     }
   },
   "languages": {
@@ -1074,7 +1097,9 @@
     "deleteConfirmDesc": "Tem certeza de que quer excluir este anúncio? Esta ação não pode ser desfeita.",
     "description": "Explore veículos, equipamentos e itens à venda",
     "edit": {
-      "notOwner": "Você não tem permissão para editar este anúncio."
+      "notOwner": "Você não tem permissão para editar este anúncio.",
+      "title": "Editar anúncio",
+      "notAllowed": "Você precisa entrar e ser o dono do anúncio para editá-lo"
     },
     "endOfList": "Você já viu todos os anúncios disponíveis",
     "detail": {
@@ -1105,7 +1130,8 @@
       "offerRejected": "Sua oferta foi recusada",
       "rejectedOffer": "Ofertado",
       "makeNewOffer": "Fazer nova oferta",
-      "signInToOffer": "Entre para fazer uma oferta"
+      "signInToOffer": "Entre para fazer uma oferta",
+      "title": "Detalhes do anúncio"
     },
     "makeOffer": "Fazer uma oferta",
     "makeOfferDescription": "Envie sua oferta ao vendedor. Ele será notificado e poderá aceitar ou recusar.",
@@ -1152,7 +1178,19 @@
       "currency": "Moeda",
       "location": "Localização",
       "maxPrice": "Preço máximo",
-      "minPrice": "Preço mínimo"
+      "minPrice": "Preço mínimo",
+      "anyCondition": "Qualquer estado",
+      "priceRange": "Faixa de preço",
+      "min": "Mín.",
+      "max": "Máx.",
+      "anyCurrency": "Qualquer moeda",
+      "locationPlaceholder": "Cidade ou país...",
+      "locationExample": "ex.: Praga",
+      "vehicleFilters": "Filtros de veículo",
+      "makeExample": "ex.: Toyota, Ford...",
+      "modelExample": "ex.: Camry, F-150...",
+      "yearRange": "Faixa de ano",
+      "apply": "Aplicar filtros"
     },
     "form": {
       "addLocation": "Adicionar local",
@@ -1190,14 +1228,16 @@
       "year": "Ano",
       "invalidYear": "Digite um ano entre {{min}} e {{max}}.",
       "priceRequired": "Digite um preço maior que 0 para colocar o item à venda.",
-      "saveError": "Não foi possível salvar o anúncio."
+      "saveError": "Não foi possível salvar o anúncio.",
+      "loadingGallery": "Carregando galeria…"
     },
     "my": {
       "badge": "Seu mercado",
       "description": "Gerencie seus itens e veículos no mercado",
       "empty": "Você ainda não tem anúncios. Crie o primeiro!",
       "emptyTitle": "Nenhum anúncio",
-      "title": "Meus anúncios"
+      "title": "Meus anúncios",
+      "loadError": "Não foi possível carregar os anúncios"
     },
     "noResults": {
       "description": "Tente ajustar os filtros ou o termo de pesquisa",
@@ -1255,7 +1295,8 @@
       "tools": "Ferramentas",
       "sports": "Esportes",
       "books": "Livros",
-      "other": "Outro"
+      "other": "Outro",
+      "vehicle": "Veículo"
     },
     "offerUpdated": "Oferta atualizada",
     "counter": {
@@ -1271,7 +1312,22 @@
       "withdraw": "Retirar oferta",
       "withdrawConfirm": "Retirar sua oferta? Você pode fazer outra depois.",
       "failed": "Não deu certo. Tente de novo."
-    }
+    },
+    "conditions": {
+      "new": "Novo",
+      "excellent": "Excelente",
+      "good": "Bom",
+      "fair": "Razoável",
+      "poor": "Ruim"
+    },
+    "status": {
+      "deleted": "Excluído"
+    },
+    "backToMyListings": "Voltar aos meus anúncios",
+    "createNewTitle": "Criar novo anúncio",
+    "loginToCreate": "Entre para criar um anúncio",
+    "offerLoginRequired": "Você precisa entrar para fazer uma oferta",
+    "offerInvalidPrice": "Digite um preço válido"
   },
   "location": {
     "backToCountries": "← Voltar aos países",
@@ -1335,7 +1391,9 @@
     "seo": {
       "description": "Gerencie suas mensagens e comunicações",
       "title": "Mensagens"
-    }
+    },
+    "startFailed": "Não foi possível iniciar a conversa",
+    "sendFailed": "Não foi possível enviar a mensagem"
   },
   "nav": {
     "community": "Comunidade",
@@ -1452,7 +1510,12 @@
     "travelExperience": "Experiência em viagens",
     "updateProfile": "Atualizar perfil",
     "updateSuccess": "Perfil atualizado com sucesso",
-    "uploadProfilePicture": "Clique no ícone para enviar uma foto de perfil"
+    "uploadProfilePicture": "Clique no ícone para enviar uma foto de perfil",
+    "badge": "Seu perfil",
+    "pageDescription": "Gerencie suas informações pessoais e preferências",
+    "loadError": "Não foi possível carregar o perfil",
+    "notFound": "Perfil de usuário não encontrado",
+    "usernamePlaceholder": "usuario"
   },
   "settings": {
     "badge": "Preferências",
@@ -1482,7 +1545,14 @@
     "saveError": "Não foi possível salvar as configurações. Tente novamente.",
     "saveSuccess": "Configurações salvas com sucesso!",
     "title": "Configurações",
-    "loadError": "Não foi possível carregar as configurações. Usando as padrão."
+    "loadError": "Não foi possível carregar as configurações. Usando as padrão.",
+    "account": {
+      "title": "Seus dados",
+      "export": "Baixar meus dados",
+      "delete": "Excluir conta",
+      "confirm": "Seu perfil, anúncios, vagas, mensagens, planos de viagem e fotos serão excluídos para sempre. Não é possível desfazer.",
+      "failed": "Não foi possível excluir a conta. Tente novamente."
+    }
   },
   "travel": {
     "actions": {
@@ -1524,7 +1594,9 @@
       "visibilityLabel": "Quem pode ver este plano?",
       "basicInfo": "Informações básicas",
       "endBeforeStart": "A data de término não pode ser anterior à data de início.",
-      "error": "Não foi possível criar o plano de viagem. Tente novamente."
+      "error": "Não foi possível criar o plano de viagem. Tente novamente.",
+      "pageTitle": "Criar novo plano de viagem",
+      "loginRequired": "Você precisa entrar para criar um plano de viagem"
     },
     "createNew": "Criar plano",
     "days": "dias",
@@ -1539,7 +1611,8 @@
       "destinations": "Destinos",
       "endDate": "Data de término",
       "startDate": "Data de início",
-      "visibility": "Visibilidade"
+      "visibility": "Visibilidade",
+      "destinationsPlaceholder": "ex.: Praga, Viena"
     },
     "itinerary": {
       "location": "Localização",
@@ -1578,6 +1651,25 @@
       "public": "Público"
     },
     "publicPlans": "Planos de viagem públicos",
+    "backToPlans": "Voltar aos planos de viagem",
+    "edit": {
+      "title": "Editar plano de viagem",
+      "pageTitle": "Editar: {{title}}",
+      "updateError": "Não foi possível atualizar o plano de viagem",
+      "loadError": "Não foi possível carregar o plano de viagem",
+      "notFound": "Plano de viagem não encontrado.",
+      "loginRequired": "Você precisa entrar para editar planos de viagem.",
+      "notOwner": "Você não tem permissão para editar este plano de viagem.",
+      "notAllowed": "Você precisa entrar e ser o dono do plano para editá-lo"
+    },
+    "detail": {
+      "title": "Plano de viagem",
+      "notFound": "Plano não encontrado.",
+      "description": "Detalhes e roteiro da viagem",
+      "basics": "Informações básicas",
+      "saveItinerary": "Salvar roteiro",
+      "noItems": "Nenhum item."
+    },
     "participantSearch": {
       "label": "Adicionar membro pelo nome",
       "none": "Ninguém encontrado",
@@ -1644,7 +1736,8 @@
     "visibility": {
       "private": "🔒 Privado",
       "public": "🌍 Público"
-    }
+    },
+    "noLogs": "Nenhum relato de viagem encontrado"
   },
   "ui": {
     "drawer": {
@@ -1681,6 +1774,24 @@
     },
     "sheet": {
       "close": "Fechar"
+    },
+    "errorIcon": "Ícone de erro",
+    "successIcon": "Ícone de sucesso",
+    "warningIcon": "Ícone de aviso",
+    "brandLogo": "Logotipo do BackpackerPortal",
+    "languageSelector": "Seletor de idioma",
+    "userAvatar": "Avatar do usuário",
+    "userMenu": "Menu do usuário",
+    "carousel": {
+      "label": "carrossel",
+      "slide": "slide",
+      "previous": "Slide anterior",
+      "next": "Próximo slide"
+    },
+    "image": {
+      "loadError": "Não foi possível carregar a imagem",
+      "add": "Adicionar imagem",
+      "preview": "Pré-visualização {{number}}"
     }
   },
   "user": {
@@ -1815,5 +1926,10 @@
     "send": "Enviar avaliação",
     "title": "Avaliações de outros membros",
     "average": "{{rating}} ★ de {{total}} avaliações"
+  },
+  "maps": {
+    "selectLocations": "Selecione locais para vê-los no mapa",
+    "unknownCity": "Cidade desconhecida",
+    "unknownCountry": "País desconhecido"
   }
 }

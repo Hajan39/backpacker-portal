@@ -61,12 +61,19 @@ export function MakeOfferDialog({
   const createOfferMutation = useMutation({
     mutationFn: () => {
       if (!currentUser) {
-        throw new Error("You must be logged in to make an offer");
+        throw new Error(
+          t(
+            "listings.offerLoginRequired",
+            "You must be logged in to make an offer"
+          )
+        );
       }
 
       const price = Number.parseFloat(offeredPrice);
       if (Number.isNaN(price) || price <= 0) {
-        throw new Error("Please enter a valid price");
+        throw new Error(
+          t("listings.offerInvalidPrice", "Please enter a valid price")
+        );
       }
 
       if (existingOffer) {
@@ -116,7 +123,9 @@ export function MakeOfferDialog({
       // Show error notification
       toast.error(t("listings.offerError", "Failed to create offer"), {
         description:
-          error instanceof Error ? error.message : "Please try again",
+          error instanceof Error
+            ? error.message
+            : t("common.tryAgain", "Please try again"),
       });
     },
   });
@@ -184,7 +193,9 @@ export function MakeOfferDialog({
                 </SelectTrigger>
                 <SelectContent className="max-h-80">
                   <SelectGroup>
-                    <SelectLabel>Popular</SelectLabel>
+                    <SelectLabel>
+                      {t("common.currencies.popularShort", "Popular")}
+                    </SelectLabel>
                     {getPopularCurrencies().map((code) => {
                       const curr = getAllCurrencies().find(
                         (c) => c.code === code
@@ -203,7 +214,7 @@ export function MakeOfferDialog({
                   </SelectGroup>
                   <SelectSeparator />
                   <SelectGroup>
-                    <SelectLabel>All</SelectLabel>
+                    <SelectLabel>{t("common.all", "All")}</SelectLabel>
                     {getAllCurrencies()
                       .filter((c) => !getPopularCurrencies().includes(c.code))
                       .map((curr) => (

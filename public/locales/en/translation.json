@@ -190,7 +190,20 @@
     },
     "success": "Success",
     "you": "You",
-    "tryAgain": "Please try again"
+    "tryAgain": "Please try again",
+    "clear": "Clear",
+    "unknown": "Unknown",
+    "loadMore": "Load More",
+    "endOfList": "You've reached the end of the list",
+    "loadingMap": "Loading map…",
+    "currencies": {
+      "popular": "Popular Currencies",
+      "all": "All Currencies",
+      "popularShort": "Popular",
+      "search": "Search currencies...",
+      "notFound": "No currencies found",
+      "select": "Select currency"
+    }
   },
   "community": {
     "description": "Connect with fellow backpackers",
@@ -395,7 +408,10 @@
     "needHelp": "Need help?",
     "pageNotFound": "Page Not Found",
     "popularPages": "Continue Your Journey",
-    "somethingWentWrong": "Something went wrong"
+    "somethingWentWrong": "Something went wrong",
+    "route": {
+      "message": "Sorry, an unexpected error occurred on this page."
+    }
   },
   "faq": {
     "categories": {
@@ -481,7 +497,8 @@
       "mobile": "Mobile",
       "other": "Other",
       "performance": "Performance",
-      "security": "Security"
+      "security": "Security",
+      "ui-ux": "UI/UX"
     },
     "category": "Category",
     "communityDescription": "Help shape the future of BackpackerPortal",
@@ -1073,6 +1090,12 @@
     },
     "recent": {
       "title": "Recently viewed"
+    },
+    "edit": {
+      "title": "Edit Job Offer",
+      "loadError": "Failed to load job.",
+      "loginRequired": "You must be logged in to edit jobs.",
+      "notOwner": "You can only edit your own job offers."
     }
   },
   "languages": {
@@ -1102,7 +1125,9 @@
     "deleteConfirmDesc": "Are you sure you want to delete this listing? This action cannot be undone.",
     "description": "Browse vehicles, gear, and equipment for sale",
     "edit": {
-      "notOwner": "You don't have permission to edit this listing."
+      "notOwner": "You don't have permission to edit this listing.",
+      "title": "Edit Listing",
+      "notAllowed": "You must be logged in and own this listing to edit it"
     },
     "endOfList": "You've seen all available listings",
     "detail": {
@@ -1133,7 +1158,8 @@
       "offerRejected": "Your offer was rejected",
       "rejectedOffer": "Offered",
       "makeNewOffer": "Make New Offer",
-      "signInToOffer": "Sign in to make an offer"
+      "signInToOffer": "Sign in to make an offer",
+      "title": "Listing Details"
     },
     "makeOffer": "Make an Offer",
     "makeOfferDescription": "Submit your offer to the seller. They will be notified and can accept or reject it.",
@@ -1180,7 +1206,19 @@
       "currency": "Currency",
       "location": "Location",
       "maxPrice": "Max Price",
-      "minPrice": "Min Price"
+      "minPrice": "Min Price",
+      "anyCondition": "Any condition",
+      "priceRange": "Price Range",
+      "min": "Min",
+      "max": "Max",
+      "anyCurrency": "Any currency",
+      "locationPlaceholder": "City or country...",
+      "locationExample": "e.g. Prague",
+      "vehicleFilters": "Vehicle Filters",
+      "makeExample": "e.g. Toyota, Ford...",
+      "modelExample": "e.g. Camry, F-150...",
+      "yearRange": "Year Range",
+      "apply": "Apply Filters"
     },
     "form": {
       "addLocation": "Add Location",
@@ -1218,14 +1256,16 @@
       "year": "Year",
       "invalidYear": "Enter a year between {{min}} and {{max}}.",
       "priceRequired": "Enter a price greater than 0 to list the item for sale.",
-      "saveError": "Failed to save the listing."
+      "saveError": "Failed to save the listing.",
+      "loadingGallery": "Loading gallery…"
     },
     "my": {
       "badge": "Your Marketplace",
       "description": "Manage your items and vehicles in the marketplace",
       "empty": "You don't have any listings yet. Create your first listing!",
       "emptyTitle": "No listings",
-      "title": "My Listings"
+      "title": "My Listings",
+      "loadError": "Failed to load listings"
     },
     "noResults": {
       "description": "Try adjusting your filters or search term",
@@ -1283,7 +1323,8 @@
       "tools": "Tools",
       "sports": "Sports",
       "books": "Books",
-      "other": "Other"
+      "other": "Other",
+      "vehicle": "Vehicle"
     },
     "offerUpdated": "Offer updated",
     "counter": {
@@ -1299,7 +1340,22 @@
       "withdraw": "Withdraw offer",
       "withdrawConfirm": "Withdraw your offer? You can make a new one later.",
       "failed": "That did not work. Please try again."
-    }
+    },
+    "conditions": {
+      "new": "New",
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "poor": "Poor"
+    },
+    "status": {
+      "deleted": "Deleted"
+    },
+    "backToMyListings": "Back to My Listings",
+    "createNewTitle": "Create New Listing",
+    "loginToCreate": "Please log in to create a listing",
+    "offerLoginRequired": "You must be logged in to make an offer",
+    "offerInvalidPrice": "Please enter a valid price"
   },
   "location": {
     "backToCountries": "← Back to countries",
@@ -1363,7 +1419,9 @@
     "seo": {
       "description": "Manage your messages and communications",
       "title": "Messages"
-    }
+    },
+    "startFailed": "Failed to start conversation",
+    "sendFailed": "Failed to send message"
   },
   "nav": {
     "community": "Community",
@@ -1628,7 +1686,12 @@
     "travelExperience": "Travel Experience",
     "updateProfile": "Update Profile",
     "updateSuccess": "Profile updated successfully",
-    "uploadProfilePicture": "Click the icon to upload profile picture"
+    "uploadProfilePicture": "Click the icon to upload profile picture",
+    "badge": "Your Profile",
+    "pageDescription": "Manage your personal information and preferences",
+    "loadError": "Failed to load profile",
+    "notFound": "User profile not found",
+    "usernamePlaceholder": "username"
   },
   "settings": {
     "badge": "Preferences",
@@ -1658,7 +1721,14 @@
     "saveError": "Failed to save settings. Please try again.",
     "saveSuccess": "Settings saved successfully!",
     "title": "Settings",
-    "loadError": "Failed to load settings. Using defaults."
+    "loadError": "Failed to load settings. Using defaults.",
+    "account": {
+      "title": "Your data",
+      "export": "Download my data",
+      "delete": "Delete account",
+      "confirm": "This deletes your profile, listings, job ads, messages, travel plans and photos for good. It cannot be undone.",
+      "failed": "The account could not be deleted. Please try again."
+    }
   },
   "terms": {
     "contact": {
@@ -1824,7 +1894,9 @@
       "visibilityLabel": "Who can see this plan?",
       "basicInfo": "Basic Information",
       "endBeforeStart": "The end date must not be before the start date.",
-      "error": "Could not create the travel plan. Please try again."
+      "error": "Could not create the travel plan. Please try again.",
+      "pageTitle": "Create New Travel Plan",
+      "loginRequired": "You must be logged in to create a travel plan"
     },
     "createNew": "Create Plan",
     "days": "days",
@@ -1839,7 +1911,8 @@
       "destinations": "Destinations",
       "endDate": "End Date",
       "startDate": "Start Date",
-      "visibility": "Visibility"
+      "visibility": "Visibility",
+      "destinationsPlaceholder": "e.g. Prague, Vienna"
     },
     "itinerary": {
       "location": "Location",
@@ -1878,6 +1951,25 @@
       "public": "Public"
     },
     "publicPlans": "Public travel plans",
+    "backToPlans": "Back to Travel Plans",
+    "edit": {
+      "title": "Edit Travel Plan",
+      "pageTitle": "Edit: {{title}}",
+      "updateError": "Failed to update travel plan",
+      "loadError": "Failed to load travel plan",
+      "notFound": "Travel plan not found.",
+      "loginRequired": "You must be logged in to edit travel plans.",
+      "notOwner": "You don't have permission to edit this travel plan.",
+      "notAllowed": "You must be logged in and own this plan to edit it"
+    },
+    "detail": {
+      "title": "Travel Plan",
+      "notFound": "Plan not found.",
+      "description": "Trip details and itinerary",
+      "basics": "Basics",
+      "saveItinerary": "Save itinerary",
+      "noItems": "No items."
+    },
     "participantSearch": {
       "label": "Add a member by name",
       "none": "Nobody found",
@@ -1944,7 +2036,8 @@
     "visibility": {
       "private": "🔒 Private",
       "public": "🌍 Public"
-    }
+    },
+    "noLogs": "No travel logs found"
   },
   "ui": {
     "drawer": {
@@ -1981,6 +2074,24 @@
     },
     "sheet": {
       "close": "Close"
+    },
+    "errorIcon": "Error Icon",
+    "successIcon": "Success Icon",
+    "warningIcon": "Warning Icon",
+    "brandLogo": "BackpackerPortal logo",
+    "languageSelector": "Language selector",
+    "userAvatar": "User avatar",
+    "userMenu": "User menu",
+    "carousel": {
+      "label": "carousel",
+      "slide": "slide",
+      "previous": "Previous slide",
+      "next": "Next slide"
+    },
+    "image": {
+      "loadError": "Image failed to load",
+      "add": "Add image",
+      "preview": "Preview {{number}}"
     }
   },
   "user": {
@@ -2115,5 +2226,10 @@
     "send": "Send rating",
     "title": "Ratings from other members",
     "average": "{{rating}} ★ from {{total}} ratings"
+  },
+  "maps": {
+    "selectLocations": "Select locations to see them on the map",
+    "unknownCity": "Unknown City",
+    "unknownCountry": "Unknown Country"
   }
 }

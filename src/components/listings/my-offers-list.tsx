@@ -120,7 +120,9 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
         const { listing } = offer;
         const listingImage = listing?.photos?.[0];
         const sellerName =
-          listing?.owner?.display_name || listing?.owner?.name || "Unknown";
+          listing?.owner?.display_name ||
+          listing?.owner?.name ||
+          t("common.unknown", "Unknown");
 
         return (
           <Card key={offer.id}>
@@ -131,7 +133,9 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
                   {listingImage && (
                     <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg">
                       <img
-                        alt={listing?.title || "Listing"}
+                        alt={
+                          listing?.title || t("search.types.listing", "Listing")
+                        }
                         className="h-full w-full object-cover"
                         height="80"
                         loading="lazy"

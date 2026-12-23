@@ -79,7 +79,7 @@ const FavoritesPage: React.FC = () => {
 
   if (!currentUser) {
     return (
-      <PageLayout title={t("favorites.title", "Oblíbené")}>
+      <PageLayout title={t("favorites.title", "Favorites")}>
         <p className="text-center text-gray-500">
           {t("common.loginRequired", "Please log in to view your favorites")}
         </p>
@@ -91,7 +91,7 @@ const FavoritesPage: React.FC = () => {
     <PageLayout
       description={t(
         "favorites.description",
-        "Vaše uložené inzeráty a pracovní nabídky"
+        "Your saved listings and job offers"
       )}
       heroAnimatedIcons={[
         { icon: Heart, position: "left-10 top-10", animation: "float-slow" },
@@ -107,9 +107,9 @@ const FavoritesPage: React.FC = () => {
           animation: "float-slow",
         },
       ]}
-      heroBadge={t("favorites.badge", "Vaše oblíbené")}
+      heroBadge={t("favorites.badge", "Your favorites")}
       maxWidth="2xl"
-      title={t("favorites.title", "Oblíbené")}
+      title={t("favorites.title", "Favorites")}
       useHeroMode={true}
     >
       <SEOHead
@@ -140,12 +140,12 @@ const FavoritesPage: React.FC = () => {
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <Heart className="mb-4 h-12 w-12 text-gray-300" />
             <p className="text-gray-500 text-lg">
-              {t("favorites.empty", "Zatím žádné oblíbené")}
+              {t("favorites.empty", "No favorites yet")}
             </p>
             <p className="mt-1 text-gray-400 text-sm">
               {t(
                 "favorites.emptyHint",
-                "Klikni na srdíčko u inzerátu nebo pracovní nabídky."
+                "Tap the heart on a listing or job offer to save it here."
               )}
             </p>
           </div>
@@ -155,7 +155,7 @@ const FavoritesPage: React.FC = () => {
             {favoriteListings.length > 0 && (
               <section className="mb-10">
                 <h2 className="mb-4 font-semibold text-gray-800 text-xl">
-                  {t("favorites.listings", "Oblíbené inzeráty")} (
+                  {t("favorites.listings", "Favorite listings")} (
                   {favoriteListings.length})
                 </h2>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -170,7 +170,7 @@ const FavoritesPage: React.FC = () => {
             {favoriteJobs.length > 0 && (
               <section>
                 <h2 className="mb-4 font-semibold text-gray-800 text-xl">
-                  {t("favorites.jobs", "Oblíbené pracovní nabídky")} (
+                  {t("favorites.jobs", "Favorite job offers")} (
                   {favoriteJobs.length})
                 </h2>
                 <div className="rounded-lg bg-white shadow">

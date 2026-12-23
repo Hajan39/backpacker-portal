@@ -153,7 +153,7 @@ export function TravelPlanForm({
     const end = new Date(endDate);
     const diffTime = Math.abs(end.getTime() - start.getTime());
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return `${diffDays} days`;
+    return `${diffDays} ${t("travel.days", "days")}`;
   };
 
   return (

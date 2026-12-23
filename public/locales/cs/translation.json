@@ -190,7 +190,20 @@
     },
     "success": "Úspěch",
     "you": "Vy",
-    "tryAgain": "Zkuste to prosím znovu"
+    "tryAgain": "Zkuste to prosím znovu",
+    "clear": "Vymazat",
+    "unknown": "Neznámé",
+    "loadMore": "Načíst další",
+    "endOfList": "Jsi na konci seznamu",
+    "loadingMap": "Načítání mapy…",
+    "currencies": {
+      "popular": "Oblíbené měny",
+      "all": "Všechny měny",
+      "popularShort": "Oblíbené",
+      "search": "Hledat měny...",
+      "notFound": "Žádné měny nenalezeny",
+      "select": "Vyber měnu"
+    }
   },
   "community": {
     "description": "Propojte se s dalšími backpackery",
@@ -395,7 +408,10 @@
     "needHelp": "Potřebuješ pomoc?",
     "pageNotFound": "Stránka nenalezena",
     "popularPages": "Pokračuj v cestě",
-    "somethingWentWrong": "Něco se pokazilo"
+    "somethingWentWrong": "Něco se pokazilo",
+    "route": {
+      "message": "Omlouváme se, ale na této stránce nastala neočekávaná chyba."
+    }
   },
   "faq": {
     "categories": {
@@ -481,7 +497,8 @@
       "mobile": "Mobilní",
       "other": "Jiné",
       "performance": "Výkon",
-      "security": "Bezpečnost"
+      "security": "Bezpečnost",
+      "ui-ux": "UI/UX"
     },
     "category": "Kategorie",
     "communityDescription": "Pomozte utvářet budoucnost BackpackerPortal",
@@ -1076,6 +1093,12 @@
     },
     "recent": {
       "title": "Naposledy zobrazené"
+    },
+    "edit": {
+      "title": "Upravit pracovní nabídku",
+      "loadError": "Nabídku práce se nepodařilo načíst.",
+      "loginRequired": "Pro úpravu nabídek se musíš přihlásit.",
+      "notOwner": "Upravovat můžeš jen vlastní pracovní nabídky."
     }
   },
   "languages": {
@@ -1105,7 +1128,9 @@
     "deleteConfirmDesc": "Opravdu chcete smazat tento inzerát? Tuto akci nelze vrátit zpět.",
     "description": "Procházejte vozidla, vybavení a zařízení na prodej",
     "edit": {
-      "notOwner": "Nemáte oprávnění upravovat tento inzerát."
+      "notOwner": "Nemáte oprávnění upravovat tento inzerát.",
+      "title": "Upravit inzerát",
+      "notAllowed": "Pro úpravu se musíš přihlásit a být vlastníkem inzerátu"
     },
     "endOfList": "Viděl jsi všechny dostupné inzeráty",
     "detail": {
@@ -1136,7 +1161,8 @@
       "offerRejected": "Vaše nabídka byla odmítnuta",
       "rejectedOffer": "Nabídnuto",
       "makeNewOffer": "Podat novou nabídku",
-      "signInToOffer": "Přihlaste se a podejte nabídku"
+      "signInToOffer": "Přihlaste se a podejte nabídku",
+      "title": "Detail inzerátu"
     },
     "makeOffer": "Nabídnout cenu",
     "makeOfferDescription": "Odešlete svou nabídku prodávajícímu. Ten bude upozorněn a může ji přijmout nebo odmítnout.",
@@ -1183,7 +1209,19 @@
       "currency": "Měna",
       "location": "Lokace",
       "maxPrice": "Max. cena",
-      "minPrice": "Min. cena"
+      "minPrice": "Min. cena",
+      "anyCondition": "Jakýkoli stav",
+      "priceRange": "Cenové rozpětí",
+      "min": "Od",
+      "max": "Do",
+      "anyCurrency": "Jakákoli měna",
+      "locationPlaceholder": "Město nebo země...",
+      "locationExample": "např. Praha",
+      "vehicleFilters": "Filtry vozidel",
+      "makeExample": "např. Toyota, Ford...",
+      "modelExample": "např. Camry, F-150...",
+      "yearRange": "Rok výroby",
+      "apply": "Použít filtry"
     },
     "form": {
       "addLocation": "Přidat lokaci",
@@ -1221,14 +1259,16 @@
       "year": "Rok",
       "invalidYear": "Zadejte rok mezi {{min}} a {{max}}.",
       "priceRequired": "Chcete-li věc nabídnout k prodeji, zadejte cenu vyšší než 0.",
-      "saveError": "Inzerát se nepodařilo uložit."
+      "saveError": "Inzerát se nepodařilo uložit.",
+      "loadingGallery": "Načítání galerie…"
     },
     "my": {
       "badge": "Vaše tržiště",
       "description": "Spravujte své položky a vozidla na tržišti",
       "empty": "Zatím nemáte žádné inzeráty. Vytvořte svůj první inzerát!",
       "emptyTitle": "Žádné inzeráty",
-      "title": "Moje inzeráty"
+      "title": "Moje inzeráty",
+      "loadError": "Nepodařilo se načíst inzeráty"
     },
     "noResults": {
       "description": "Zkuste upravit filtry nebo hledaný výraz",
@@ -1286,7 +1326,8 @@
       "tools": "Nástroje",
       "sports": "Sport",
       "books": "Knihy",
-      "other": "Ostatní"
+      "other": "Ostatní",
+      "vehicle": "Vozidlo"
     },
     "offerUpdated": "Nabídka upravena",
     "counter": {
@@ -1302,7 +1343,22 @@
       "withdraw": "Stáhnout nabídku",
       "withdrawConfirm": "Stáhnout nabídku? Později můžeš poslat novou.",
       "failed": "Nepovedlo se to. Zkus to prosím znovu."
-    }
+    },
+    "conditions": {
+      "new": "Nové",
+      "excellent": "Výborný",
+      "good": "Dobrý",
+      "fair": "Ucházející",
+      "poor": "Špatný"
+    },
+    "status": {
+      "deleted": "Smazáno"
+    },
+    "backToMyListings": "Zpět na moje inzeráty",
+    "createNewTitle": "Vytvořit nový inzerát",
+    "loginToCreate": "Pro vytvoření inzerátu se přihlas",
+    "offerLoginRequired": "Pro zaslání nabídky se musíš přihlásit",
+    "offerInvalidPrice": "Zadej platnou cenu"
   },
   "location": {
     "backToCountries": "Zpět na země",
@@ -1366,7 +1422,9 @@
     "seo": {
       "description": "Spravujte své zprávy a komunikaci",
       "title": "Zprávy"
-    }
+    },
+    "startFailed": "Nepodařilo se zahájit konverzaci",
+    "sendFailed": "Zprávu se nepodařilo odeslat"
   },
   "nav": {
     "community": "Komunita",
@@ -1631,7 +1689,12 @@
     "travelExperience": "Cestovatelské zkušenosti",
     "updateProfile": "Aktualizovat profil",
     "updateSuccess": "Profil byl úspěšně aktualizován",
-    "uploadProfilePicture": "Klikněte na ikonu pro nahrání profilového obrázku"
+    "uploadProfilePicture": "Klikněte na ikonu pro nahrání profilového obrázku",
+    "badge": "Tvůj profil",
+    "pageDescription": "Spravuj své osobní údaje a předvolby",
+    "loadError": "Nepodařilo se načíst profil",
+    "notFound": "Profil uživatele nebyl nalezen",
+    "usernamePlaceholder": "uzivatel"
   },
   "settings": {
     "badge": "Předvolby",
@@ -1661,7 +1724,14 @@
     "saveError": "Nastavení se nepodařilo uložit. Zkuste to prosím znovu.",
     "saveSuccess": "Nastavení bylo úspěšně uloženo!",
     "title": "Nastavení",
-    "loadError": "Nastavení se nepodařilo načíst. Použije se výchozí."
+    "loadError": "Nastavení se nepodařilo načíst. Použije se výchozí.",
+    "account": {
+      "title": "Tvoje data",
+      "export": "Stáhnout moje data",
+      "delete": "Smazat účet",
+      "confirm": "Tím se natrvalo smaže tvůj profil, inzeráty, nabídky práce, zprávy, cestovní plány i fotky. Nejde to vrátit.",
+      "failed": "Účet se nepodařilo smazat. Zkus to prosím znovu."
+    }
   },
   "terms": {
     "contact": {
@@ -1827,7 +1897,9 @@
       "visibilityLabel": "Kdo může tento plán vidět?",
       "basicInfo": "Základní informace",
       "endBeforeStart": "Datum konce nesmí být před datem začátku.",
-      "error": "Cestovní plán se nepodařilo vytvořit. Zkuste to prosím znovu."
+      "error": "Cestovní plán se nepodařilo vytvořit. Zkuste to prosím znovu.",
+      "pageTitle": "Vytvořit nový cestovní plán",
+      "loginRequired": "Pro vytvoření cestovního plánu se musíš přihlásit"
     },
     "createNew": "Vytvořit plán",
     "days": "dní",
@@ -1842,7 +1914,8 @@
       "destinations": "Destinace",
       "endDate": "Datum konce",
       "startDate": "Datum začátku",
-      "visibility": "Viditelnost"
+      "visibility": "Viditelnost",
+      "destinationsPlaceholder": "např. Praha, Vídeň"
     },
     "itinerary": {
       "location": "Místo",
@@ -1881,6 +1954,25 @@
       "public": "Veřejné"
     },
     "publicPlans": "Veřejné cestovní plány",
+    "backToPlans": "Zpět na cestovní plány",
+    "edit": {
+      "title": "Upravit cestovní plán",
+      "pageTitle": "Úprava: {{title}}",
+      "updateError": "Nepodařilo se upravit cestovní plán",
+      "loadError": "Nepodařilo se načíst cestovní plán",
+      "notFound": "Cestovní plán nebyl nalezen.",
+      "loginRequired": "Pro úpravu cestovních plánů se musíš přihlásit.",
+      "notOwner": "Nemáš oprávnění upravovat tento cestovní plán.",
+      "notAllowed": "Pro úpravu se musíš přihlásit a být vlastníkem plánu"
+    },
+    "detail": {
+      "title": "Cestovní plán",
+      "notFound": "Plán nebyl nalezen.",
+      "description": "Podrobnosti o cestě a itinerář",
+      "basics": "Základní údaje",
+      "saveItinerary": "Uložit itinerář",
+      "noItems": "Žádné položky."
+    },
     "participantSearch": {
       "label": "Přidat člena podle jména",
       "none": "Nikdo nenalezen",
@@ -1947,7 +2039,8 @@
     "visibility": {
       "private": "🔒 Soukromé",
       "public": "🌍 Veřejné"
-    }
+    },
+    "noLogs": "Žádné cestopisy nenalezeny"
   },
   "ui": {
     "drawer": {
@@ -1984,6 +2077,24 @@
     },
     "sheet": {
       "close": "Zavřít"
+    },
+    "errorIcon": "Ikona chyby",
+    "successIcon": "Ikona úspěchu",
+    "warningIcon": "Ikona varování",
+    "brandLogo": "Logo BackpackerPortal",
+    "languageSelector": "Výběr jazyka",
+    "userAvatar": "Avatar uživatele",
+    "userMenu": "Uživatelská nabídka",
+    "carousel": {
+      "label": "karusel",
+      "slide": "snímek",
+      "previous": "Předchozí snímek",
+      "next": "Další snímek"
+    },
+    "image": {
+      "loadError": "Obrázek se nepodařilo načíst",
+      "add": "Přidat obrázek",
+      "preview": "Náhled {{number}}"
     }
   },
   "user": {
@@ -2118,5 +2229,10 @@
     "send": "Odeslat hodnocení",
     "title": "Hodnocení od ostatních",
     "average": "{{rating}} ★, počet hodnocení: {{total}}"
+  },
+  "maps": {
+    "selectLocations": "Vyber místa a uvidíš je na mapě",
+    "unknownCity": "Neznámé město",
+    "unknownCountry": "Neznámá země"
   }
 }

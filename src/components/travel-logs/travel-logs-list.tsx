@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { TravelLog } from "../../types/travel-logs";
 import { ListContainer } from "../common/list-container";
 import { ListItemSkeleton } from "../common/list-skeletons";
@@ -15,14 +16,18 @@ type TravelLogsListProps = {
 export function TravelLogsList({
   logs,
   loading = false,
-  emptyMessage = "No travel logs found",
+  emptyMessage,
   showActions = false,
   onEdit,
   onDelete,
 }: TravelLogsListProps) {
+  const { t } = useTranslation();
+
   return (
     <ListContainer
-      emptyMessage={emptyMessage}
+      emptyMessage={
+        emptyMessage ?? t("travelLogs.noLogs", "No travel logs found")
+      }
       items={logs}
       layout="grid"
       loading={loading}

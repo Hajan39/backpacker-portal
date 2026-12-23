@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { LISTING_CATEGORIES, type ListingCategory } from "@/types/listings";
 import { Badge } from "../ui/badge";
 
@@ -6,34 +7,35 @@ type ListingTypeBadgeProps = {
 };
 
 export function ListingTypeBadge({ type }: ListingTypeBadgeProps) {
+  const { t } = useTranslation();
   const typeConfig = {
     [LISTING_CATEGORIES.VEHICLE]: {
-      label: "Vehicle",
+      label: t("listings.categories.vehicle", "Vehicle"),
       className: "bg-purple-100 text-purple-800",
       icon: "🚐",
     },
     [LISTING_CATEGORIES.CAMPING_GEAR]: {
-      label: "Gear",
+      label: t("listings.categories.campingGear", "Camping Gear"),
       className: "bg-emerald-100 text-emerald-800",
       icon: "🎒",
     },
     [LISTING_CATEGORIES.ELECTRONICS]: {
-      label: "Electronics",
+      label: t("listings.categories.electronics", "Electronics"),
       className: "bg-yellow-100 text-yellow-800",
       icon: "📱",
     },
     [LISTING_CATEGORIES.TOOLS]: {
-      label: "Tools",
+      label: t("listings.categories.tools", "Tools"),
       className: "bg-green-100 text-green-800",
       icon: "🛠",
     },
     [LISTING_CATEGORIES.CLOTHING]: {
-      label: "Clothing",
+      label: t("listings.categories.clothing", "Clothing"),
       className: "bg-pink-100 text-pink-800",
       icon: "👕",
     },
     [LISTING_CATEGORIES.OTHER]: {
-      label: "Other",
+      label: t("listings.categories.other", "Other"),
       className: "bg-gray-100 text-gray-800",
       icon: "📦",
     },

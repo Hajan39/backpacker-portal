@@ -55,7 +55,9 @@ const MyListingsPage: React.FC = () => {
       } catch (err) {
         console.error("Error loading listings:", err);
         setError(
-          err instanceof Error ? err.message : "Failed to load listings"
+          err instanceof Error
+            ? err.message
+            : t("listings.my.loadError", "Failed to load listings")
         );
       } finally {
         setLoading(false);
@@ -63,7 +65,7 @@ const MyListingsPage: React.FC = () => {
     };
 
     loadListings();
-  }, [currentUser]);
+  }, [currentUser, t]);
 
   const handleEdit = (listing: ListingWithDetails) => {
     navigate({

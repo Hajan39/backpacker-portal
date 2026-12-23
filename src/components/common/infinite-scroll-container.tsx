@@ -1,5 +1,6 @@
 import { Loader2 } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { useInfiniteScrollTrigger } from "@/hooks/use-infinite-query";
 import { Button } from "../ui/button";
 
@@ -66,6 +67,7 @@ export function InfiniteScrollContainer({
   useButton = false,
   className = "",
 }: InfiniteScrollContainerProps) {
+  const { t } = useTranslation();
   // Use intersection observer for auto-loading
   const sentinelRef = useInfiniteScrollTrigger(onLoadMore, {
     threshold,
@@ -104,7 +106,7 @@ export function InfiniteScrollContainer({
               type="button"
               variant="outline"
             >
-              Load More
+              {t("common.loadMore", "Load More")}
             </Button>
           ) : (
             <div className="h-4 w-full" ref={sentinelRef} />
@@ -126,11 +128,14 @@ export function InfiniteScrollContainer({
  * Default loading component
  */
 function DefaultLoadingComponent() {
+  const { t } = useTranslation();
   return (
     <div className="flex min-h-[400px] items-center justify-center">
       <div className="text-center">
         <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary-500" />
-        <p className="mt-4 text-gray-600">Loading...</p>
+        <p className="mt-4 text-gray-600">
+          {t("common.loading", "Loading...")}
+        </p>
       </div>
     </div>
   );
@@ -140,10 +145,11 @@ function DefaultLoadingComponent() {
  * Default end message
  */
 function DefaultEndMessage() {
+  const { t } = useTranslation();
   return (
     <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
       <p className="text-gray-600 text-sm">
-        You've reached the end of the list
+        {t("common.endOfList", "You've reached the end of the list")}
       </p>
     </div>
   );

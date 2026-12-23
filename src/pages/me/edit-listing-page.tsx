@@ -24,6 +24,7 @@ import {
   updateListing,
 } from "@/services/listings/listings-service";
 import type { CreateListingData } from "@/types/listings";
+import { getListingStatusLabel } from "@/utils/listing-labels";
 
 const EditListingPage: React.FC = () => {
   const { t } = useTranslation();
@@ -43,7 +44,12 @@ const EditListingPage: React.FC = () => {
 
   const handleSubmit = async (data: CreateListingData) => {
     if (!(currentUser && listing)) {
-      throw new Error("You must be logged in and own this listing to edit it");
+      throw new Error(
+        t(
+          "listings.edit.notAllowed",
+          "You must be logged in and own this listing to edit it"
+        )
+      );
     }
 
     // Convert CreateListingData to UpdateListingData by adding listing_id to locations
@@ -99,15 +105,21 @@ const EditListingPage: React.FC = () => {
       navigate({ to: "/me/listings" });
     } catch (err) {
       console.error("Error deleting listing:", err);
-      setError(err instanceof Error ? err.message : "Failed to delete listing");
+      setError(
+        err instanceof Error
+          ? err.message
+          : t("listings.delete.error", "Failed to delete listing")
+      );
     }
   };
 
   if (loading) {
     return (
-      <PageLayout title="Edit Listing">
+      <PageLayout title={t("listings.edit.title", "Edit Listing")}>
         <div className="flex items-center justify-center py-12">
-          <p className="text-muted-foreground">Loading...</p>
+          <p className="text-muted-foreground">
+            {t("common.loading", "Loading...")}
+          </p>
         </div>
       </PageLayout>
     );
@@ -115,7 +127,7 @@ const EditListingPage: React.FC = () => {
 
   if (loadError && !listing) {
     return (
-      <PageLayout title="Edit Listing">
+      <PageLayout title={t("listings.edit.title", "Edit Listing")}>
         <Card>
           <CardContent className="pt-6">
             <div className="rounded-lg bg-red-50 p-4 text-red-800">
@@ -129,11 +141,11 @@ const EditListingPage: React.FC = () => {
 
   if (!(currentUser && listing)) {
     return (
-      <PageLayout title="Edit Listing">
+      <PageLayout title={t("listings.edit.title", "Edit Listing")}>
         <Card>
           <CardContent className="pt-6">
             <p className="text-center text-muted-foreground">
-              Listing not found
+              {t("listings.detail.notFound", "Listing not found")}
             </p>
           </CardContent>
         </Card>
@@ -144,7 +156,7 @@ const EditListingPage: React.FC = () => {
   // Only the owner can edit their listing
   if (currentUser.id !== listing.owner_id) {
     return (
-      <PageLayout title="Edit Listing">
+      <PageLayout title={t("listings.edit.title", "Edit Listing")}>
         <Card>
           <CardContent className="pt-6">
             <p className="text-center text-muted-foreground">
@@ -160,7 +172,7 @@ const EditListingPage: React.FC = () => {
   }
 
   return (
-    <PageLayout maxWidth="lg" title="Edit Listing">
+    <PageLayout maxWidth="lg" title={t("listings.edit.title", "Edit Listing")}>
       <SEOHead
         description="Edit your marketplace listing."
         noIndex={true}
@@ -173,15 +185,17 @@ const EditListingPage: React.FC = () => {
         variant="ghost"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to My Listings
+        {t("listings.backToMyListings", "Back to My Listings")}
       </Button>
 
       {/* Header with Delete Button */}
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-bold text-2xl text-gray-900">Edit Listing</h1>
-          <Badge className="mt-2 capitalize" variant="secondary">
-            {listing.status?.replaceAll("_", " ") ?? ""}
+          <h1 className="font-bold text-2xl text-gray-900">
+            {t("listings.edit.title", "Edit Listing")}
+          </h1>
+          <Badge className="mt-2" variant="secondary">
+            {listing.status ? getListingStatusLabel(t, listing.status) : ""}
           </Badge>
         </div>
         <Button
@@ -191,7 +205,7 @@ const EditListingPage: React.FC = () => {
           variant="destructive"
         >
           <Trash2 className="h-4 w-4" />
-          Delete
+          {t("common.delete", "Delete")}
         </Button>
       </div>
 

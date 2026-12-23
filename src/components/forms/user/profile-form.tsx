@@ -100,11 +100,8 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
         if (profile) {
           await updateProfile(profileData);
           showToast({
-            title: t("common.success", "Úspěch"),
-            message: t(
-              "profile.updateSuccess",
-              "Profil byl úspěšně aktualizován"
-            ),
+            title: t("common.success", "Success"),
+            message: t("profile.updateSuccess", "Profile updated successfully"),
             type: "success",
           });
         } else {
@@ -115,8 +112,8 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
             role: "USER",
           });
           showToast({
-            title: t("common.success", "Úspěch"),
-            message: t("profile.createSuccess", "Profil byl úspěšně vytvořen"),
+            title: t("common.success", "Success"),
+            message: t("profile.createSuccess", "Profile created successfully"),
             type: "success",
           });
         }
@@ -126,7 +123,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
         const errorMessage =
           err instanceof Error
             ? err.message
-            : t("profile.saveFailed", "Nepodařilo se uložit profil");
+            : t("profile.saveFailed", "Failed to save profile");
         setError(errorMessage);
         showToast({
           title: t("common.error", "Chyba"),
@@ -147,7 +144,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
     if (!file.type.startsWith("image/")) {
       showToast({
         title: t("common.error", "Chyba"),
-        message: t("profile.invalidImageType", "Prosím nahrajte obrázek"),
+        message: t("profile.invalidImageType", "Please upload an image file"),
         type: "error",
       });
       return;
@@ -158,10 +155,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
     if (file.size > maxSize) {
       showToast({
         title: t("common.error", "Chyba"),
-        message: t(
-          "profile.imageTooLarge",
-          "Obrázek je příliš velký (max 5MB)"
-        ),
+        message: t("profile.imageTooLarge", "Image is too large (max 5MB)"),
         type: "error",
       });
       return;
@@ -198,10 +192,10 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
 
         setProfileImageUrl(publicUrl);
         showToast({
-          title: t("common.success", "Úspěch"),
+          title: t("common.success", "Success"),
           message: t(
             "profile.imageUploadSuccess",
-            "Obrázek byl úspěšně nahrán"
+            "Image uploaded successfully"
           ),
           type: "success",
         });
@@ -209,10 +203,10 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
         // Pokud profil ještě neexistuje, jen nastavit URL pro pozdější uložení
         setProfileImageUrl(publicUrl);
         showToast({
-          title: t("common.success", "Úspěch"),
+          title: t("common.success", "Success"),
           message: t(
             "profile.imageUploadSuccess",
-            "Obrázek byl úspěšně nahrán"
+            "Image uploaded successfully"
           ),
           type: "success",
         });
@@ -221,7 +215,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
       console.error("Failed to upload image:", error);
       showToast({
         title: t("common.error", "Chyba"),
-        message: t("profile.imageUploadFailed", "Nepodařilo se nahrát obrázek"),
+        message: t("profile.imageUploadFailed", "Failed to upload image"),
         type: "error",
       });
     } finally {
@@ -293,7 +287,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
                 {profileImageUrl ? (
                   // biome-ignore lint/correctness/useImageSize: dynamic user profile photo
                   <img
-                    alt="Profile"
+                    alt={t("navigation.profile", "Profile")}
                     className="h-full w-full object-cover"
                     src={profileImageUrl}
                   />
@@ -391,7 +385,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
           <div className="mb-4 flex items-center space-x-2">
             <MapPin className="h-5 w-5 text-primary-600" />
             <h3 className="font-semibold text-gray-900 text-lg">
-              {t("profile.locationInfo", "Lokace a cestování")}
+              {t("profile.locationInfo", "Location & Travel")}
             </h3>
           </div>
 
@@ -485,10 +479,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <div className="space-y-2">
                 {field.state.value.length === 0 ? (
                   <p className="text-gray-500 text-sm">
-                    {t(
-                      "profile.noLanguages",
-                      "Zatím nebyly přidány žádné jazyky"
-                    )}
+                    {t("profile.noLanguages", "No languages added yet")}
                   </p>
                 ) : (
                   field.state.value.map((language: string, index: number) => (
@@ -554,10 +545,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
               <div className="space-y-2">
                 {field.state.value.length === 0 ? (
                   <p className="text-gray-500 text-sm">
-                    {t(
-                      "profile.noInterests",
-                      "Zatím nebyly přidány žádné zájmy"
-                    )}
+                    {t("profile.noInterests", "No interests added yet")}
                   </p>
                 ) : (
                   field.state.value.map((interest: string, index: number) => (
@@ -614,7 +602,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
                 <field.TextField
                   label="Instagram"
                   name="socialMedia.instagram"
-                  placeholder="@username"
+                  placeholder={`@${t("profile.usernamePlaceholder", "username")}`}
                 />
               )}
             </form.AppField>
@@ -624,7 +612,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
                 <field.TextField
                   label="Facebook"
                   name="socialMedia.facebook"
-                  placeholder="facebook.com/username"
+                  placeholder={`facebook.com/${t("profile.usernamePlaceholder", "username")}`}
                 />
               )}
             </form.AppField>
@@ -634,7 +622,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
                 <field.TextField
                   label="LinkedIn"
                   name="socialMedia.linkedin"
-                  placeholder="linkedin.com/in/username"
+                  placeholder={`linkedin.com/in/${t("profile.usernamePlaceholder", "username")}`}
                 />
               )}
             </form.AppField>

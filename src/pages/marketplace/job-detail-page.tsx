@@ -192,13 +192,17 @@ const JobDetailPage: React.FC = () => {
       };
       const convId = await openOrStartConversation(data);
       if (!convId) {
-        throw new Error("Failed to create conversation - no ID returned");
+        throw new Error(
+          t("messages.startFailed", "Failed to start conversation")
+        );
       }
       await navigate({ to: "/me/messages", search: { convId } });
     } catch (err) {
       console.error("Error starting conversation:", err);
       const message =
-        err instanceof Error ? err.message : "Failed to start conversation";
+        err instanceof Error
+          ? err.message
+          : t("messages.startFailed", "Failed to start conversation");
       setMessageError(`${t("common.error")}: ${message}`);
     } finally {
       setMessagingLoading(false);

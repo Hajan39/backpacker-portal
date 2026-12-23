@@ -1,3 +1,4 @@
+import i18n from "i18next";
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { SentryUtils } from "@/settings/sentry";
 import { removeBootScreen } from "@/utils/boot-screen";
@@ -76,7 +77,9 @@ export class ErrorBoundary extends Component<Props, State> {
                   stroke="currentColor"
                   viewBox="0 0 24 24"
                 >
-                  <title>Error Icon</title>
+                  <title>
+                    {this.getTranslation("ui.errorIcon", "Error Icon")}
+                  </title>
                   <path
                     d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
                     strokeLinecap="round"
@@ -176,31 +179,8 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   private getTranslation(key: string, defaultValue: string): string {
-    // Since this is a class component, we can't use useTranslation hook
-    // We'll use a simple fallback mechanism
-    try {
-      // Try to get translation from window object if available
-      if (
-        typeof window !== "undefined" &&
-        (
-          window as Window & {
-            __TRANSLATIONS__?: Record<string, Record<string, string>>;
-            __CURRENT_LANG__?: string;
-          }
-        ).__TRANSLATIONS__
-      ) {
-        const windowWithTranslations = window as Window & {
-          __TRANSLATIONS__?: Record<string, Record<string, string>>;
-          __CURRENT_LANG__?: string;
-        };
-        const translations = windowWithTranslations.__TRANSLATIONS__;
-        const currentLang = windowWithTranslations.__CURRENT_LANG__ || "en";
-        return translations?.[currentLang]?.[key] || defaultValue;
-      }
-    } catch (_error) {
-      // Fallback to default value
-    }
-    return defaultValue;
+    // Class components can't use the useTranslation hook
+    return i18n.t(key, { defaultValue });
   }
 }
 

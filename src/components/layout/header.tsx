@@ -155,7 +155,7 @@ const Header: React.FC = () => {
             <div className="flex items-center">
               <Link className="group flex items-center gap-2 sm:gap-3" to="/">
                 <img
-                  alt="BackpackerPortal logo"
+                  alt={t("ui.brandLogo", "BackpackerPortal logo")}
                   className="h-8 w-8 rounded-lg"
                   height={32}
                   src="/favicon.png"
@@ -240,7 +240,7 @@ const Header: React.FC = () => {
                 )}
                 {/* Language Switcher */}
                 <button
-                  aria-label="Language selector"
+                  aria-label={t("ui.languageSelector", "Language selector")}
                   className="group relative flex items-center space-x-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary-500"
                   onClick={() => {
                     rememberOpener();
@@ -272,7 +272,7 @@ const Header: React.FC = () => {
                       {profile?.profile_picture ||
                       currentUser.user_metadata?.avatar_url ? (
                         <img
-                          alt="User avatar"
+                          alt={t("ui.userAvatar", "User avatar")}
                           className="h-8 w-8 rounded-full object-cover ring-1 ring-primary-300"
                           height={32}
                           src={
@@ -297,7 +297,7 @@ const Header: React.FC = () => {
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                       >
-                        <title>User menu</title>
+                        <title>{t("ui.userMenu", "User menu")}</title>
                         <path
                           d="M19 9l-7 7-7-7"
                           strokeLinecap="round"
@@ -332,7 +332,7 @@ const Header: React.FC = () => {
                               stroke="currentColor"
                               viewBox="0 0 24 24"
                             >
-                              <title>My profile</title>
+                              <title>{t("user.myProfile", "My Profile")}</title>
                               <path
                                 d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                                 strokeLinecap="round"
@@ -355,7 +355,9 @@ const Header: React.FC = () => {
                               stroke="currentColor"
                               viewBox="0 0 24 24"
                             >
-                              <title>My job offers</title>
+                              <title>
+                                {t("jobs.my.menu", "My job offers")}
+                              </title>
                               <path
                                 d="M4 7h16M4 12h16M4 17h16"
                                 strokeLinecap="round"
@@ -379,7 +381,9 @@ const Header: React.FC = () => {
                               stroke="currentColor"
                               viewBox="0 0 24 24"
                             >
-                              <title>My listings</title>
+                              <title>
+                                {t("navigation.myListings", "My Listings")}
+                              </title>
                               <path
                                 d="M3 13l2-5h14l2 5M5 13h14M7 16h10M7 16l-2 3M17 16l2 3"
                                 strokeLinecap="round"
@@ -405,7 +409,12 @@ const Header: React.FC = () => {
                               stroke="currentColor"
                               viewBox="0 0 24 24"
                             >
-                              <title>My travel plans</title>
+                              <title>
+                                {t(
+                                  "navigation.myTravelPlans",
+                                  "My Travel Plans"
+                                )}
+                              </title>
                               <path
                                 d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 4m0 13V4m0 0L9 7"
                                 strokeLinecap="round"
@@ -444,7 +453,7 @@ const Header: React.FC = () => {
                               stroke="currentColor"
                               viewBox="0 0 24 24"
                             >
-                              <title>Settings</title>
+                              <title>{t("user.settings", "Settings")}</title>
                               <path
                                 d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
                                 strokeLinecap="round"
@@ -475,7 +484,7 @@ const Header: React.FC = () => {
                               stroke="currentColor"
                               viewBox="0 0 24 24"
                             >
-                              <title>Sign out</title>
+                              <title>{t("auth.signOut", "Sign Out")}</title>
                               <path
                                 d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
                                 strokeLinecap="round"

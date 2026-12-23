@@ -260,7 +260,10 @@ const TravelPage: React.FC = () => {
               .filter(Boolean),
           }))
         }
-        placeholder="e.g. Prague, Vienna"
+        placeholder={t(
+          "travel.filters.destinationsPlaceholder",
+          "e.g. Prague, Vienna"
+        )}
         value={filters.destinations?.join(", ") || ""}
       />
 

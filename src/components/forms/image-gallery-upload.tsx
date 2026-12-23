@@ -1,5 +1,6 @@
 import { Image as ImageIcon, Plus, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
@@ -31,6 +32,7 @@ export function ImageGalleryUpload({
   maxImages = 10,
   className,
 }: ImageGalleryUploadProps) {
+  const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [previews, setPreviews] = useState<Map<string, string>>(new Map());
 
@@ -123,7 +125,9 @@ export function ImageGalleryUpload({
                   <div className="group relative">
                     <div className="relative h-32 w-32 overflow-hidden rounded-lg border-2 border-border bg-muted">
                       <img
-                        alt={`Preview ${index + 1}`}
+                        alt={t("ui.image.preview", "Preview {{number}}", {
+                          number: index + 1,
+                        })}
                         className="h-full w-full object-cover"
                         height={128}
                         src={image.url}
@@ -152,7 +156,7 @@ export function ImageGalleryUpload({
                   >
                     <Plus className="mb-1 h-6 w-6 text-muted-foreground" />
                     <span className="px-2 text-center text-muted-foreground text-xs">
-                      Add image
+                      {t("ui.image.add", "Add image")}
                     </span>
                   </button>
                 </CarouselItem>
@@ -173,7 +177,9 @@ export function ImageGalleryUpload({
           type="button"
         >
           <ImageIcon className="mb-2 h-8 w-8 text-muted-foreground" />
-          <span className="text-muted-foreground text-sm">Add image</span>
+          <span className="text-muted-foreground text-sm">
+            {t("ui.image.add", "Add image")}
+          </span>
         </button>
       )}
     </div>

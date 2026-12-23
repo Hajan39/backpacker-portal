@@ -1,6 +1,11 @@
 import { X } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { getAllCurrencies, getPopularCurrencies } from "@/utils/currency";
+import {
+  getListingCategoryLabel,
+  getListingConditionLabel,
+} from "@/utils/listing-labels";
 import type { ListingFilters } from "../../types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "../../types/listings";
 import { Button } from "../ui/button";
@@ -26,6 +31,7 @@ export function ListingFiltersComponent({
   filters,
   onFiltersChange,
 }: ListingFiltersComponentProps) {
+  const { t } = useTranslation();
   const [localFilters, setLocalFilters] = useState<ListingFilters>(filters);
 
   const handleFilterChange = (key: keyof ListingFilters, value: unknown) => {
@@ -48,7 +54,9 @@ export function ListingFiltersComponent({
   return (
     <div className="space-y-4 rounded-lg bg-white p-4 shadow">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-lg">Filters</h3>
+        <h3 className="font-semibold text-lg">
+          {t("common.filters.title", "Filters")}
+        </h3>
         {hasActiveFilters && (
           <Button
             className="text-gray-500 text-sm"
@@ -57,19 +65,19 @@ export function ListingFiltersComponent({
             variant="ghost"
           >
             <X className="mr-1 h-4 w-4" />
-            Clear
+            {t("common.clear", "Clear")}
           </Button>
         )}
       </div>
 
       {/* Search */}
       <div>
-        <Label htmlFor="search">Search</Label>
+        <Label htmlFor="search">{t("common.search.label", "Search")}</Label>
         <Input
           className="mt-1"
           id="search"
           onChange={(e) => handleFilterChange("search", e.target.value)}
-          placeholder="Search listings..."
+          placeholder={t("listings.search.placeholder", "Search listings...")}
           type="text"
           value={localFilters.search || ""}
         />
@@ -77,7 +85,9 @@ export function ListingFiltersComponent({
 
       {/* Category */}
       <div>
-        <Label htmlFor="category">Category</Label>
+        <Label htmlFor="category">
+          {t("listings.filters.category", "Category")}
+        </Label>
         <Select
           onValueChange={(value) =>
             handleFilterChange("category", value || undefined)
@@ -85,12 +95,14 @@ export function ListingFiltersComponent({
           value={localFilters.category || undefined}
         >
           <SelectTrigger className="mt-1">
-            <SelectValue placeholder="All categories" />
+            <SelectValue
+              placeholder={t("jobs.browse.anyCategory", "All categories")}
+            />
           </SelectTrigger>
           <SelectContent>
             {Object.entries(LISTING_CATEGORIES).map(([key, value]) => (
-              <SelectItem className="capitalize" key={key} value={value}>
-                {value.replace("_", " ")}
+              <SelectItem key={key} value={value}>
+                {getListingCategoryLabel(t, value)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -99,7 +111,9 @@ export function ListingFiltersComponent({
 
       {/* Condition */}
       <div>
-        <Label htmlFor="condition">Condition</Label>
+        <Label htmlFor="condition">
+          {t("listings.filters.condition", "Condition")}
+        </Label>
         <Select
           onValueChange={(value) =>
             handleFilterChange("condition", value || undefined)
@@ -107,12 +121,14 @@ export function ListingFiltersComponent({
           value={localFilters.condition || undefined}
         >
           <SelectTrigger className="mt-1">
-            <SelectValue placeholder="Any condition" />
+            <SelectValue
+              placeholder={t("listings.filters.anyCondition", "Any condition")}
+            />
           </SelectTrigger>
           <SelectContent>
             {Object.entries(LISTING_CONDITION).map(([key, value]) => (
-              <SelectItem className="capitalize" key={key} value={value}>
-                {value}
+              <SelectItem key={key} value={value}>
+                {getListingConditionLabel(t, value)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -121,7 +137,7 @@ export function ListingFiltersComponent({
 
       {/* Price Range */}
       <div className="space-y-2">
-        <Label>Price Range</Label>
+        <Label>{t("listings.filters.priceRange", "Price Range")}</Label>
         <div className="grid grid-cols-2 gap-2">
           <Input
             onChange={(e) =>
@@ -130,7 +146,7 @@ export function ListingFiltersComponent({
                 e.target.value ? Number(e.target.value) : undefined
               )
             }
-            placeholder="Min"
+            placeholder={t("listings.filters.min", "Min")}
             type="number"
             value={localFilters.min_price || ""}
           />
@@ -141,7 +157,7 @@ export function ListingFiltersComponent({
                 e.target.value ? Number(e.target.value) : undefined
               )
             }
-            placeholder="Max"
+            placeholder={t("listings.filters.max", "Max")}
             type="number"
             value={localFilters.max_price || ""}
           />
@@ -150,7 +166,9 @@ export function ListingFiltersComponent({
 
       {/* Currency */}
       <div>
-        <Label htmlFor="currency">Currency</Label>
+        <Label htmlFor="currency">
+          {t("listings.filters.currency", "Currency")}
+        </Label>
         <Select
           onValueChange={(value) =>
             handleFilterChange("currency", value || undefined)
@@ -158,11 +176,15 @@ export function ListingFiltersComponent({
           value={localFilters.currency || undefined}
         >
           <SelectTrigger className="mt-1">
-            <SelectValue placeholder="Any currency" />
+            <SelectValue
+              placeholder={t("listings.filters.anyCurrency", "Any currency")}
+            />
           </SelectTrigger>
           <SelectContent className="max-h-80">
             <SelectGroup>
-              <SelectLabel>Popular Currencies</SelectLabel>
+              <SelectLabel>
+                {t("common.currencies.popular", "Popular Currencies")}
+              </SelectLabel>
               {getPopularCurrencies().map((code) => {
                 const currency = getAllCurrencies().find(
                   (c) => c.code === code
@@ -181,7 +203,9 @@ export function ListingFiltersComponent({
             </SelectGroup>
             <SelectSeparator />
             <SelectGroup>
-              <SelectLabel>All Currencies</SelectLabel>
+              <SelectLabel>
+                {t("common.currencies.all", "All Currencies")}
+              </SelectLabel>
               {getAllCurrencies()
                 .filter((c) => !getPopularCurrencies().includes(c.code))
                 .map((currency) => (
@@ -201,12 +225,17 @@ export function ListingFiltersComponent({
 
       {/* Location */}
       <div>
-        <Label htmlFor="location">Location</Label>
+        <Label htmlFor="location">
+          {t("listings.filters.location", "Location")}
+        </Label>
         <Input
           className="mt-1"
           id="location"
           onChange={(e) => handleFilterChange("location", e.target.value)}
-          placeholder="City or country..."
+          placeholder={t(
+            "listings.filters.locationPlaceholder",
+            "City or country..."
+          )}
           type="text"
           value={localFilters.location || ""}
         />
@@ -217,18 +246,21 @@ export function ListingFiltersComponent({
         <>
           <div className="border-t pt-4">
             <h4 className="mb-3 font-medium text-gray-700 text-sm">
-              Vehicle Filters
+              {t("listings.filters.vehicleFilters", "Vehicle Filters")}
             </h4>
           </div>
 
           {/* Make */}
           <div>
-            <Label htmlFor="make">Make</Label>
+            <Label htmlFor="make">{t("listings.form.make", "Make")}</Label>
             <Input
               className="mt-1"
               id="make"
               onChange={(e) => handleFilterChange("make", e.target.value)}
-              placeholder="e.g. Toyota, Ford..."
+              placeholder={t(
+                "listings.filters.makeExample",
+                "e.g. Toyota, Ford..."
+              )}
               type="text"
               value={localFilters.make || ""}
             />
@@ -236,12 +268,15 @@ export function ListingFiltersComponent({
 
           {/* Model */}
           <div>
-            <Label htmlFor="model">Model</Label>
+            <Label htmlFor="model">{t("listings.form.model", "Model")}</Label>
             <Input
               className="mt-1"
               id="model"
               onChange={(e) => handleFilterChange("model", e.target.value)}
-              placeholder="e.g. Camry, F-150..."
+              placeholder={t(
+                "listings.filters.modelExample",
+                "e.g. Camry, F-150..."
+              )}
               type="text"
               value={localFilters.model || ""}
             />
@@ -249,7 +284,7 @@ export function ListingFiltersComponent({
 
           {/* Year Range */}
           <div className="space-y-2">
-            <Label>Year Range</Label>
+            <Label>{t("listings.filters.yearRange", "Year Range")}</Label>
             <div className="grid grid-cols-2 gap-2">
               <Input
                 onChange={(e) =>
@@ -258,7 +293,7 @@ export function ListingFiltersComponent({
                     e.target.value ? Number(e.target.value) : undefined
                   )
                 }
-                placeholder="Min"
+                placeholder={t("listings.filters.min", "Min")}
                 type="number"
                 value={localFilters.min_year || ""}
               />
@@ -269,7 +304,7 @@ export function ListingFiltersComponent({
                     e.target.value ? Number(e.target.value) : undefined
                   )
                 }
-                placeholder="Max"
+                placeholder={t("listings.filters.max", "Max")}
                 type="number"
                 value={localFilters.max_year || ""}
               />
@@ -278,7 +313,7 @@ export function ListingFiltersComponent({
 
           {/* Mileage Range */}
           <div className="space-y-2">
-            <Label>Mileage (km)</Label>
+            <Label>{t("listings.form.mileage", "Mileage (km)")}</Label>
             <div className="grid grid-cols-2 gap-2">
               <Input
                 onChange={(e) =>
@@ -287,7 +322,7 @@ export function ListingFiltersComponent({
                     e.target.value ? Number(e.target.value) : undefined
                   )
                 }
-                placeholder="Min"
+                placeholder={t("listings.filters.min", "Min")}
                 type="number"
                 value={localFilters.min_mileage || ""}
               />
@@ -298,7 +333,7 @@ export function ListingFiltersComponent({
                     e.target.value ? Number(e.target.value) : undefined
                   )
                 }
-                placeholder="Max"
+                placeholder={t("listings.filters.max", "Max")}
                 type="number"
                 value={localFilters.max_mileage || ""}
               />
@@ -309,7 +344,7 @@ export function ListingFiltersComponent({
 
       {/* Apply Button */}
       <Button className="w-full" onClick={applyFilters}>
-        Apply Filters
+        {t("listings.filters.apply", "Apply Filters")}
       </Button>
     </div>
   );

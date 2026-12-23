@@ -2,6 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { Calendar, Eye, ImageOff, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { CurrencyCode } from "@/utils/currency";
+import {
+  getListingCategoryLabel,
+  getListingConditionLabel,
+} from "@/utils/listing-labels";
 import type { ListingWithDetails } from "../../types/listings";
 import { FavoriteButton } from "../common/favorite-button";
 import { PriceDisplay } from "../common/price-display";
@@ -28,18 +32,7 @@ export function ListingCard({
 }: ListingCardProps) {
   const { t, i18n } = useTranslation();
 
-  const categoryLabels: Record<string, string> = {
-    vehicle: t("nav.vehicles", "Vehicles"),
-    camping_gear: t("listings.categories.campingGear", "Camping Gear"),
-    electronics: t("listings.categories.electronics", "Electronics"),
-    clothing: t("listings.categories.clothing", "Clothing"),
-    tools: t("listings.categories.tools", "Tools"),
-    sports: t("listings.categories.sports", "Sports"),
-    books: t("listings.categories.books", "Books"),
-    other: t("listings.categories.other", "Other"),
-  };
-  const categoryLabel =
-    categoryLabels[listing.category] ?? listing.category.replace(/_/g, " ");
+  const categoryLabel = getListingCategoryLabel(t, listing.category);
 
   const primaryImage = listing.photos?.[0];
   const hasImages = listing.photos && listing.photos.length > 0;
@@ -102,12 +95,10 @@ export function ListingCard({
 
         {/* Category & Condition */}
         <div className="mb-2 flex items-center gap-2">
-          <Badge className="capitalize" variant="outline">
-            {categoryLabel}
-          </Badge>
+          <Badge variant="outline">{categoryLabel}</Badge>
           {listing.condition && (
-            <Badge className="capitalize" variant="secondary">
-              {listing.condition}
+            <Badge variant="secondary">
+              {getListingConditionLabel(t, listing.condition)}
             </Badge>
           )}
         </div>

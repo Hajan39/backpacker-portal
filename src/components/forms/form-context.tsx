@@ -3,6 +3,7 @@ import { createFormHook, createFormHookContexts } from "@tanstack/react-form";
 import { Label } from "@ui/label";
 import type { ComponentProps } from "react";
 import { useId } from "react";
+import { useTranslation } from "react-i18next";
 
 // Create form contexts
 export const { fieldContext, formContext, useFieldContext, useFormContext } =
@@ -512,6 +513,7 @@ function SubmitButton({
   className?: string;
   loading?: boolean;
 } & Omit<ComponentProps<"button">, "type">) {
+  const { t } = useTranslation();
   return (
     <button
       className={cn(
@@ -522,7 +524,7 @@ function SubmitButton({
       type="submit"
       {...props}
     >
-      {loading ? "Submitting..." : children}
+      {loading ? t("common.submitting", "Submitting...") : children}
     </button>
   );
 }

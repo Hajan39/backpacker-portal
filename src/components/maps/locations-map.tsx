@@ -1,5 +1,6 @@
 import L from "leaflet";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -91,6 +92,7 @@ export function LocationsMap({
   height = "400px",
   className = "",
 }: LocationsMapProps) {
+  const { t } = useTranslation();
   const validLocations = locations.filter(
     (loc) => loc.latitude !== null && loc.longitude !== null
   );
@@ -106,7 +108,7 @@ export function LocationsMap({
         style={{ height }}
       >
         <p className="text-muted-foreground text-sm">
-          Select locations to see them on the map
+          {t("maps.selectLocations", "Select locations to see them on the map")}
         </p>
       </div>
     );
@@ -192,14 +194,15 @@ export function LocationsMap({
                     {location.isPrimary && (
                       <span className="mr-1 text-primary">📍</span>
                     )}
-                    {location.cityName || "Unknown City"}
+                    {location.cityName || t("maps.unknownCity", "Unknown City")}
                   </div>
                   <div className="text-muted-foreground text-xs">
-                    {location.countryName || "Unknown Country"}
+                    {location.countryName ||
+                      t("maps.unknownCountry", "Unknown Country")}
                   </div>
                   {location.isPrimary && (
                     <div className="mt-1 text-primary text-xs">
-                      Primary Location
+                      {t("listings.form.primaryLocation", "Primary Location")}
                     </div>
                   )}
                 </div>

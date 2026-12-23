@@ -190,7 +190,20 @@
     },
     "success": "Thành công",
     "you": "Bạn",
-    "tryAgain": "Vui lòng thử lại"
+    "tryAgain": "Vui lòng thử lại",
+    "clear": "Xóa",
+    "unknown": "Không rõ",
+    "loadMore": "Tải thêm",
+    "endOfList": "Bạn đã đến cuối danh sách",
+    "loadingMap": "Đang tải bản đồ…",
+    "currencies": {
+      "popular": "Tiền tệ phổ biến",
+      "all": "Tất cả tiền tệ",
+      "popularShort": "Phổ biến",
+      "search": "Tìm tiền tệ...",
+      "notFound": "Không tìm thấy tiền tệ",
+      "select": "Chọn tiền tệ"
+    }
   },
   "community": {
     "description": "Kết nối với những người du lịch bụi khác",
@@ -365,7 +378,10 @@
     "needHelp": "Cần giúp đỡ?",
     "pageNotFound": "Không tìm thấy trang",
     "popularPages": "Tiếp tục hành trình",
-    "somethingWentWrong": "Đã xảy ra lỗi"
+    "somethingWentWrong": "Đã xảy ra lỗi",
+    "route": {
+      "message": "Rất tiếc, đã xảy ra lỗi không mong muốn trên trang này."
+    }
   },
   "faq": {
     "categories": {
@@ -451,7 +467,8 @@
       "mobile": "Di động",
       "other": "Khác",
       "performance": "Hiệu năng",
-      "security": "Bảo mật"
+      "security": "Bảo mật",
+      "ui-ux": "UI/UX"
     },
     "category": "Danh mục",
     "communityDescription": "Góp phần định hình tương lai của BackpackerPortal",
@@ -1043,6 +1060,12 @@
     },
     "recent": {
       "title": "Đã xem gần đây"
+    },
+    "edit": {
+      "title": "Chỉnh sửa tin tuyển dụng",
+      "loadError": "Không tải được tin tuyển dụng.",
+      "loginRequired": "Bạn cần đăng nhập để chỉnh sửa tin tuyển dụng.",
+      "notOwner": "Bạn chỉ có thể chỉnh sửa tin của mình."
     }
   },
   "languages": {
@@ -1072,7 +1095,9 @@
     "deleteConfirmDesc": "Bạn có chắc muốn xóa tin này? Không thể hoàn tác thao tác này.",
     "description": "Xem xe, đồ dùng và thiết bị đang rao bán",
     "edit": {
-      "notOwner": "Bạn không có quyền chỉnh sửa tin này."
+      "notOwner": "Bạn không có quyền chỉnh sửa tin này.",
+      "title": "Chỉnh sửa tin",
+      "notAllowed": "Bạn cần đăng nhập và là chủ tin để chỉnh sửa"
     },
     "endOfList": "Bạn đã xem hết tin đăng hiện có",
     "detail": {
@@ -1103,7 +1128,8 @@
       "offerRejected": "Giá bạn trả đã bị từ chối",
       "rejectedOffer": "Đã trả",
       "makeNewOffer": "Trả giá mới",
-      "signInToOffer": "Đăng nhập để trả giá"
+      "signInToOffer": "Đăng nhập để trả giá",
+      "title": "Chi tiết tin đăng"
     },
     "makeOffer": "Trả giá",
     "makeOfferDescription": "Gửi giá bạn muốn trả cho người bán. Họ sẽ được thông báo và có thể chấp nhận hoặc từ chối.",
@@ -1150,7 +1176,19 @@
       "currency": "Đơn vị tiền tệ",
       "location": "Địa điểm",
       "maxPrice": "Giá tối đa",
-      "minPrice": "Giá tối thiểu"
+      "minPrice": "Giá tối thiểu",
+      "anyCondition": "Mọi tình trạng",
+      "priceRange": "Khoảng giá",
+      "min": "Từ",
+      "max": "Đến",
+      "anyCurrency": "Mọi loại tiền",
+      "locationPlaceholder": "Thành phố hoặc quốc gia...",
+      "locationExample": "vd: Praha",
+      "vehicleFilters": "Bộ lọc xe",
+      "makeExample": "vd: Toyota, Ford...",
+      "modelExample": "vd: Camry, F-150...",
+      "yearRange": "Khoảng năm",
+      "apply": "Áp dụng bộ lọc"
     },
     "form": {
       "addLocation": "Thêm địa điểm",
@@ -1188,14 +1226,16 @@
       "year": "Năm sản xuất",
       "invalidYear": "Nhập năm từ {{min}} đến {{max}}.",
       "priceRequired": "Nhập giá lớn hơn 0 để rao bán món này.",
-      "saveError": "Không lưu được tin đăng."
+      "saveError": "Không lưu được tin đăng.",
+      "loadingGallery": "Đang tải thư viện ảnh…"
     },
     "my": {
       "badge": "Chợ của bạn",
       "description": "Quản lý đồ và xe của bạn trên chợ",
       "empty": "Bạn chưa có tin đăng nào. Hãy đăng tin đầu tiên!",
       "emptyTitle": "Không có tin đăng",
-      "title": "Tin của tôi"
+      "title": "Tin của tôi",
+      "loadError": "Không tải được tin đăng"
     },
     "noResults": {
       "description": "Thử điều chỉnh bộ lọc hoặc từ khóa",
@@ -1253,7 +1293,8 @@
       "tools": "Công cụ",
       "sports": "Thể thao",
       "books": "Sách",
-      "other": "Khác"
+      "other": "Khác",
+      "vehicle": "Xe"
     },
     "offerUpdated": "Đã cập nhật giá",
     "counter": {
@@ -1269,7 +1310,22 @@
       "withdraw": "Rút lại giá đã trả",
       "withdrawConfirm": "Rút lại giá bạn đã trả? Bạn có thể trả giá lại sau.",
       "failed": "Không thành công. Bạn thử lại nhé."
-    }
+    },
+    "conditions": {
+      "new": "Mới",
+      "excellent": "Rất tốt",
+      "good": "Tốt",
+      "fair": "Khá",
+      "poor": "Kém"
+    },
+    "status": {
+      "deleted": "Đã xóa"
+    },
+    "backToMyListings": "Quay lại tin của tôi",
+    "createNewTitle": "Tạo tin mới",
+    "loginToCreate": "Đăng nhập để tạo tin",
+    "offerLoginRequired": "Bạn cần đăng nhập để trả giá",
+    "offerInvalidPrice": "Vui lòng nhập giá hợp lệ"
   },
   "location": {
     "backToCountries": "← Quay lại danh sách quốc gia",
@@ -1333,7 +1389,9 @@
     "seo": {
       "description": "Quản lý tin nhắn và liên lạc của bạn",
       "title": "Tin nhắn"
-    }
+    },
+    "startFailed": "Không thể bắt đầu cuộc trò chuyện",
+    "sendFailed": "Không gửi được tin nhắn"
   },
   "nav": {
     "community": "Cộng đồng",
@@ -1450,7 +1508,12 @@
     "travelExperience": "Kinh nghiệm du lịch",
     "updateProfile": "Cập nhật hồ sơ",
     "updateSuccess": "Đã cập nhật hồ sơ",
-    "uploadProfilePicture": "Nhấp vào biểu tượng để tải ảnh đại diện lên"
+    "uploadProfilePicture": "Nhấp vào biểu tượng để tải ảnh đại diện lên",
+    "badge": "Hồ sơ của bạn",
+    "pageDescription": "Quản lý thông tin cá nhân và tùy chọn của bạn",
+    "loadError": "Không tải được hồ sơ",
+    "notFound": "Không tìm thấy hồ sơ người dùng",
+    "usernamePlaceholder": "tennguoidung"
   },
   "settings": {
     "badge": "Tùy chọn",
@@ -1480,7 +1543,14 @@
     "saveError": "Không lưu được cài đặt. Vui lòng thử lại.",
     "saveSuccess": "Đã lưu cài đặt!",
     "title": "Cài đặt",
-    "loadError": "Không tải được cài đặt. Đang dùng mặc định."
+    "loadError": "Không tải được cài đặt. Đang dùng mặc định.",
+    "account": {
+      "title": "Dữ liệu của bạn",
+      "export": "Tải dữ liệu của tôi",
+      "delete": "Xóa tài khoản",
+      "confirm": "Hồ sơ, tin rao bán, tin tuyển dụng, tin nhắn, kế hoạch du lịch và ảnh của bạn sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+      "failed": "Không thể xóa tài khoản. Vui lòng thử lại."
+    }
   },
   "travel": {
     "actions": {
@@ -1522,7 +1592,9 @@
       "visibilityLabel": "Ai có thể xem kế hoạch này?",
       "basicInfo": "Thông tin cơ bản",
       "endBeforeStart": "Ngày kết thúc không được trước ngày bắt đầu.",
-      "error": "Không tạo được kế hoạch du lịch. Vui lòng thử lại."
+      "error": "Không tạo được kế hoạch du lịch. Vui lòng thử lại.",
+      "pageTitle": "Tạo kế hoạch du lịch mới",
+      "loginRequired": "Bạn cần đăng nhập để tạo kế hoạch du lịch"
     },
     "createNew": "Tạo kế hoạch",
     "days": "ngày",
@@ -1537,7 +1609,8 @@
       "destinations": "Điểm đến",
       "endDate": "Ngày kết thúc",
       "startDate": "Ngày bắt đầu",
-      "visibility": "Chế độ hiển thị"
+      "visibility": "Chế độ hiển thị",
+      "destinationsPlaceholder": "vd: Praha, Vienna"
     },
     "itinerary": {
       "location": "Địa điểm",
@@ -1576,6 +1649,25 @@
       "public": "Công khai"
     },
     "publicPlans": "Kế hoạch du lịch công khai",
+    "backToPlans": "Quay lại kế hoạch du lịch",
+    "edit": {
+      "title": "Chỉnh sửa kế hoạch du lịch",
+      "pageTitle": "Chỉnh sửa: {{title}}",
+      "updateError": "Không cập nhật được kế hoạch du lịch",
+      "loadError": "Không tải được kế hoạch du lịch",
+      "notFound": "Không tìm thấy kế hoạch du lịch.",
+      "loginRequired": "Bạn cần đăng nhập để chỉnh sửa kế hoạch du lịch.",
+      "notOwner": "Bạn không có quyền chỉnh sửa kế hoạch này.",
+      "notAllowed": "Bạn cần đăng nhập và là chủ kế hoạch để chỉnh sửa"
+    },
+    "detail": {
+      "title": "Kế hoạch du lịch",
+      "notFound": "Không tìm thấy kế hoạch.",
+      "description": "Chi tiết và lịch trình chuyến đi",
+      "basics": "Thông tin cơ bản",
+      "saveItinerary": "Lưu lịch trình",
+      "noItems": "Chưa có mục nào."
+    },
     "participantSearch": {
       "label": "Thêm thành viên theo tên",
       "none": "Không tìm thấy ai",
@@ -1642,7 +1734,8 @@
     "visibility": {
       "private": "🔒 Riêng tư",
       "public": "🌍 Công khai"
-    }
+    },
+    "noLogs": "Không tìm thấy nhật ký du lịch"
   },
   "ui": {
     "drawer": {
@@ -1679,6 +1772,24 @@
     },
     "sheet": {
       "close": "Đóng"
+    },
+    "errorIcon": "Biểu tượng lỗi",
+    "successIcon": "Biểu tượng thành công",
+    "warningIcon": "Biểu tượng cảnh báo",
+    "brandLogo": "Logo BackpackerPortal",
+    "languageSelector": "Chọn ngôn ngữ",
+    "userAvatar": "Ảnh đại diện người dùng",
+    "userMenu": "Menu người dùng",
+    "carousel": {
+      "label": "băng chuyền",
+      "slide": "trang chiếu",
+      "previous": "Trang chiếu trước",
+      "next": "Trang chiếu sau"
+    },
+    "image": {
+      "loadError": "Không tải được hình ảnh",
+      "add": "Thêm ảnh",
+      "preview": "Xem trước {{number}}"
     }
   },
   "user": {
@@ -1813,5 +1924,10 @@
     "send": "Gửi đánh giá",
     "title": "Đánh giá từ thành viên khác",
     "average": "{{rating}} ★ từ {{total}} đánh giá"
+  },
+  "maps": {
+    "selectLocations": "Chọn địa điểm để xem trên bản đồ",
+    "unknownCity": "Thành phố không rõ",
+    "unknownCountry": "Quốc gia không rõ"
   }
 }

@@ -190,7 +190,20 @@
     },
     "success": "Geslaagd",
     "you": "Jij",
-    "tryAgain": "Probeer het opnieuw"
+    "tryAgain": "Probeer het opnieuw",
+    "clear": "Wissen",
+    "unknown": "Onbekend",
+    "loadMore": "Meer laden",
+    "endOfList": "Je bent aan het einde van de lijst",
+    "loadingMap": "Kaart laden…",
+    "currencies": {
+      "popular": "Populaire valuta's",
+      "all": "Alle valuta's",
+      "popularShort": "Populair",
+      "search": "Valuta zoeken...",
+      "notFound": "Geen valuta gevonden",
+      "select": "Kies valuta"
+    }
   },
   "community": {
     "description": "Kom in contact met andere backpackers",
@@ -365,7 +378,10 @@
     "needHelp": "Hulp nodig?",
     "pageNotFound": "Pagina niet gevonden",
     "popularPages": "Vervolg je reis",
-    "somethingWentWrong": "Er ging iets mis"
+    "somethingWentWrong": "Er ging iets mis",
+    "route": {
+      "message": "Sorry, er is een onverwachte fout opgetreden op deze pagina."
+    }
   },
   "faq": {
     "categories": {
@@ -451,7 +467,8 @@
       "mobile": "Mobiel",
       "other": "Overig",
       "performance": "Prestaties",
-      "security": "Beveiliging"
+      "security": "Beveiliging",
+      "ui-ux": "UI/UX"
     },
     "category": "Categorie",
     "communityDescription": "Denk mee over de toekomst van BackpackerPortal",
@@ -1043,6 +1060,12 @@
     },
     "recent": {
       "title": "Recent bekeken"
+    },
+    "edit": {
+      "title": "Vacature bewerken",
+      "loadError": "Vacature laden mislukt.",
+      "loginRequired": "Je moet ingelogd zijn om vacatures te bewerken.",
+      "notOwner": "Je kunt alleen je eigen vacatures bewerken."
     }
   },
   "languages": {
@@ -1072,7 +1095,9 @@
     "deleteConfirmDesc": "Weet je zeker dat je deze advertentie wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
     "description": "Bekijk voertuigen, uitrusting en spullen die te koop staan",
     "edit": {
-      "notOwner": "Je hebt geen toestemming om deze advertentie te bewerken."
+      "notOwner": "Je hebt geen toestemming om deze advertentie te bewerken.",
+      "title": "Advertentie bewerken",
+      "notAllowed": "Je moet ingelogd zijn en eigenaar van deze advertentie zijn om die te bewerken"
     },
     "endOfList": "Je hebt alle beschikbare advertenties gezien",
     "detail": {
@@ -1103,7 +1128,8 @@
       "offerRejected": "Je bod is afgewezen",
       "rejectedOffer": "Geboden",
       "makeNewOffer": "Nieuw bod doen",
-      "signInToOffer": "Log in om een bod te doen"
+      "signInToOffer": "Log in om een bod te doen",
+      "title": "Advertentiedetails"
     },
     "makeOffer": "Bod doen",
     "makeOfferDescription": "Stuur je bod naar de verkoper. Die krijgt een melding en kan het accepteren of afwijzen.",
@@ -1150,7 +1176,19 @@
       "currency": "Valuta",
       "location": "Locatie",
       "maxPrice": "Max. prijs",
-      "minPrice": "Min. prijs"
+      "minPrice": "Min. prijs",
+      "anyCondition": "Elke staat",
+      "priceRange": "Prijsklasse",
+      "min": "Min.",
+      "max": "Max.",
+      "anyCurrency": "Elke valuta",
+      "locationPlaceholder": "Stad of land...",
+      "locationExample": "bijv. Praag",
+      "vehicleFilters": "Voertuigfilters",
+      "makeExample": "bijv. Toyota, Ford...",
+      "modelExample": "bijv. Camry, F-150...",
+      "yearRange": "Bouwjaar",
+      "apply": "Filters toepassen"
     },
     "form": {
       "addLocation": "Locatie toevoegen",
@@ -1188,14 +1226,16 @@
       "year": "Bouwjaar",
       "invalidYear": "Voer een jaar tussen {{min}} en {{max}} in.",
       "priceRequired": "Voer een prijs hoger dan 0 in om het item te koop te zetten.",
-      "saveError": "Advertentie opslaan mislukt."
+      "saveError": "Advertentie opslaan mislukt.",
+      "loadingGallery": "Galerij laden…"
     },
     "my": {
       "badge": "Jouw marktplaats",
       "description": "Beheer je items en voertuigen op de marktplaats",
       "empty": "Je hebt nog geen advertenties. Plaats je eerste advertentie!",
       "emptyTitle": "Geen advertenties",
-      "title": "Mijn advertenties"
+      "title": "Mijn advertenties",
+      "loadError": "Advertenties laden mislukt"
     },
     "noResults": {
       "description": "Pas je filters of zoekterm aan",
@@ -1253,7 +1293,8 @@
       "tools": "Gereedschap",
       "sports": "Sport",
       "books": "Boeken",
-      "other": "Overig"
+      "other": "Overig",
+      "vehicle": "Voertuig"
     },
     "offerUpdated": "Bod bijgewerkt",
     "counter": {
@@ -1269,7 +1310,22 @@
       "withdraw": "Bod intrekken",
       "withdrawConfirm": "Je bod intrekken? Je kunt later een nieuw bod doen.",
       "failed": "Dat is niet gelukt. Probeer het opnieuw."
-    }
+    },
+    "conditions": {
+      "new": "Nieuw",
+      "excellent": "Uitstekend",
+      "good": "Goed",
+      "fair": "Redelijk",
+      "poor": "Slecht"
+    },
+    "status": {
+      "deleted": "Verwijderd"
+    },
+    "backToMyListings": "Terug naar mijn advertenties",
+    "createNewTitle": "Nieuwe advertentie maken",
+    "loginToCreate": "Log in om een advertentie te maken",
+    "offerLoginRequired": "Je moet ingelogd zijn om een bod te doen",
+    "offerInvalidPrice": "Voer een geldige prijs in"
   },
   "location": {
     "backToCountries": "← Terug naar landen",
@@ -1333,7 +1389,9 @@
     "seo": {
       "description": "Beheer je berichten en communicatie",
       "title": "Berichten"
-    }
+    },
+    "startFailed": "Gesprek starten mislukt",
+    "sendFailed": "Bericht verzenden mislukt"
   },
   "nav": {
     "community": "Community",
@@ -1450,7 +1508,12 @@
     "travelExperience": "Reiservaring",
     "updateProfile": "Profiel bijwerken",
     "updateSuccess": "Profiel bijgewerkt",
-    "uploadProfilePicture": "Klik op het icoon om een profielfoto te uploaden"
+    "uploadProfilePicture": "Klik op het icoon om een profielfoto te uploaden",
+    "badge": "Jouw profiel",
+    "pageDescription": "Beheer je persoonlijke gegevens en voorkeuren",
+    "loadError": "Profiel laden mislukt",
+    "notFound": "Gebruikersprofiel niet gevonden",
+    "usernamePlaceholder": "gebruikersnaam"
   },
   "settings": {
     "badge": "Voorkeuren",
@@ -1480,7 +1543,14 @@
     "saveError": "Instellingen opslaan mislukt. Probeer het opnieuw.",
     "saveSuccess": "Instellingen opgeslagen!",
     "title": "Instellingen",
-    "loadError": "Instellingen laden mislukt. Standaardwaarden worden gebruikt."
+    "loadError": "Instellingen laden mislukt. Standaardwaarden worden gebruikt.",
+    "account": {
+      "title": "Je gegevens",
+      "export": "Mijn gegevens downloaden",
+      "delete": "Account verwijderen",
+      "confirm": "Je profiel, advertenties, vacatures, berichten, reisplannen en foto’s worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "failed": "Het account kon niet worden verwijderd. Probeer het opnieuw."
+    }
   },
   "travel": {
     "actions": {
@@ -1522,7 +1592,9 @@
       "visibilityLabel": "Wie mag dit plan zien?",
       "basicInfo": "Basisgegevens",
       "endBeforeStart": "De einddatum mag niet vóór de startdatum liggen.",
-      "error": "Het reisplan kon niet worden aangemaakt. Probeer het opnieuw."
+      "error": "Het reisplan kon niet worden aangemaakt. Probeer het opnieuw.",
+      "pageTitle": "Nieuw reisplan maken",
+      "loginRequired": "Je moet ingelogd zijn om een reisplan te maken"
     },
     "createNew": "Plan maken",
     "days": "dagen",
@@ -1537,7 +1609,8 @@
       "destinations": "Bestemmingen",
       "endDate": "Einddatum",
       "startDate": "Startdatum",
-      "visibility": "Zichtbaarheid"
+      "visibility": "Zichtbaarheid",
+      "destinationsPlaceholder": "bijv. Praag, Wenen"
     },
     "itinerary": {
       "location": "Locatie",
@@ -1576,6 +1649,25 @@
       "public": "Openbaar"
     },
     "publicPlans": "Openbare reisplannen",
+    "backToPlans": "Terug naar reisplannen",
+    "edit": {
+      "title": "Reisplan bewerken",
+      "pageTitle": "Bewerken: {{title}}",
+      "updateError": "Reisplan bijwerken mislukt",
+      "loadError": "Reisplan laden mislukt",
+      "notFound": "Reisplan niet gevonden.",
+      "loginRequired": "Je moet ingelogd zijn om reisplannen te bewerken.",
+      "notOwner": "Je hebt geen toestemming om dit reisplan te bewerken.",
+      "notAllowed": "Je moet ingelogd zijn en eigenaar van dit plan zijn om het te bewerken"
+    },
+    "detail": {
+      "title": "Reisplan",
+      "notFound": "Plan niet gevonden.",
+      "description": "Reisdetails en reisschema",
+      "basics": "Basisgegevens",
+      "saveItinerary": "Reisschema opslaan",
+      "noItems": "Geen items."
+    },
     "participantSearch": {
       "label": "Lid toevoegen op naam",
       "none": "Niemand gevonden",
@@ -1642,7 +1734,8 @@
     "visibility": {
       "private": "🔒 Privé",
       "public": "🌍 Openbaar"
-    }
+    },
+    "noLogs": "Geen reisverhalen gevonden"
   },
   "ui": {
     "drawer": {
@@ -1679,6 +1772,24 @@
     },
     "sheet": {
       "close": "Sluiten"
+    },
+    "errorIcon": "Foutpictogram",
+    "successIcon": "Succespictogram",
+    "warningIcon": "Waarschuwingspictogram",
+    "brandLogo": "BackpackerPortal-logo",
+    "languageSelector": "Taalkeuze",
+    "userAvatar": "Gebruikersavatar",
+    "userMenu": "Gebruikersmenu",
+    "carousel": {
+      "label": "carrousel",
+      "slide": "dia",
+      "previous": "Vorige dia",
+      "next": "Volgende dia"
+    },
+    "image": {
+      "loadError": "Afbeelding laden mislukt",
+      "add": "Afbeelding toevoegen",
+      "preview": "Voorbeeld {{number}}"
     }
   },
   "user": {
@@ -1813,5 +1924,10 @@
     "send": "Beoordeling versturen",
     "title": "Beoordelingen van andere leden",
     "average": "{{rating}} ★ uit {{total}} beoordelingen"
+  },
+  "maps": {
+    "selectLocations": "Kies locaties om ze op de kaart te zien",
+    "unknownCity": "Onbekende stad",
+    "unknownCountry": "Onbekend land"
   }
 }

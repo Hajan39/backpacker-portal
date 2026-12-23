@@ -35,6 +35,11 @@ import {
 } from "@/services/listings/listings-service";
 import type { CreateConversationData } from "@/types/messages";
 import type { CurrencyCode } from "@/utils/currency";
+import {
+  getListingCategoryLabel,
+  getListingConditionLabel,
+  getListingStatusLabel,
+} from "@/utils/listing-labels";
 import { showError } from "@/utils/toast";
 
 const LocationsMap = lazy(() =>
@@ -77,7 +82,7 @@ const ListingDetailPage: React.FC = () => {
 
   if (loading || transferLoading) {
     return (
-      <PageLayout title="Listing Details">
+      <PageLayout title={t("listings.detail.title", "Listing Details")}>
         <div className="flex items-center justify-center py-12">
           <p className="text-gray-500">{t("listings.detail.loading")}</p>
         </div>
@@ -87,7 +92,7 @@ const ListingDetailPage: React.FC = () => {
 
   if (!listing) {
     return (
-      <PageLayout title="Listing Details">
+      <PageLayout title={t("listings.detail.title", "Listing Details")}>
         <div className="rounded-lg bg-red-50 p-4 text-red-800">
           <p>{t("listings.detail.notFound")}</p>
           {!currentUser && (
@@ -120,7 +125,7 @@ const ListingDetailPage: React.FC = () => {
   // Non-owners should only see for_sale listings, or ones they are buying
   if (!(isOwner || isForSale || hasPendingTransfer)) {
     return (
-      <PageLayout title="Listing Details">
+      <PageLayout title={t("listings.detail.title", "Listing Details")}>
         <div className="rounded-lg bg-yellow-50 p-4 text-yellow-800">
           {t(
             "listings.detail.notAvailable",
@@ -155,7 +160,9 @@ const ListingDetailPage: React.FC = () => {
       const convId = await openOrStartConversation(data);
 
       if (!convId) {
-        throw new Error("Failed to create conversation - no ID returned");
+        throw new Error(
+          t("messages.startFailed", "Failed to start conversation")
+        );
       }
 
       await navigate({ to: "/me/messages", search: { convId } });
@@ -226,7 +233,7 @@ const ListingDetailPage: React.FC = () => {
             )}
             {listing.sale?.is_top && (
               <Badge className="absolute top-4 right-4 bg-yellow-500">
-                Featured
+                {t("listings.card.featured", "Featured")}
               </Badge>
             )}
           </div>
@@ -239,19 +246,18 @@ const ListingDetailPage: React.FC = () => {
                   {listing.title}
                 </h1>
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge className="capitalize" variant="outline">
-                    {listing.category.replace("_", " ")}
+                  <Badge variant="outline">
+                    {getListingCategoryLabel(t, listing.category)}
                   </Badge>
                   {listing.condition && (
-                    <Badge className="capitalize" variant="secondary">
-                      {listing.condition}
+                    <Badge variant="secondary">
+                      {getListingConditionLabel(t, listing.condition)}
                     </Badge>
                   )}
-                  <Badge
-                    className="capitalize"
-                    variant={isForSale ? "default" : "secondary"}
-                  >
-                    {listing.status?.replaceAll("_", " ") ?? ""}
+                  <Badge variant={isForSale ? "default" : "secondary"}>
+                    {listing.status
+                      ? getListingStatusLabel(t, listing.status)
+                      : ""}
                   </Badge>
                 </div>
               </div>
@@ -270,7 +276,7 @@ const ListingDetailPage: React.FC = () => {
                       })
                     }
                   >
-                    Edit
+                    {t("common.edit", "Edit")}
                   </Button>
                 )}
               </div>
@@ -327,7 +333,7 @@ const ListingDetailPage: React.FC = () => {
                       fallback={
                         <div className="flex h-[400px] items-center justify-center rounded-lg border bg-muted/50">
                           <p className="text-muted-foreground text-sm">
-                            Loading map…
+                            {t("common.loadingMap", "Loading map…")}
                           </p>
                         </div>
                       }

@@ -190,7 +190,20 @@
     },
     "success": "成功",
     "you": "あなた",
-    "tryAgain": "もう一度お試しください"
+    "tryAgain": "もう一度お試しください",
+    "clear": "クリア",
+    "unknown": "不明",
+    "loadMore": "さらに読み込む",
+    "endOfList": "リストの最後まで表示しました",
+    "loadingMap": "地図を読み込み中…",
+    "currencies": {
+      "popular": "よく使われる通貨",
+      "all": "すべての通貨",
+      "popularShort": "よく使う",
+      "search": "通貨を検索...",
+      "notFound": "通貨が見つかりません",
+      "select": "通貨を選択"
+    }
   },
   "community": {
     "description": "バックパッカー仲間とつながろう",
@@ -365,7 +378,10 @@
     "needHelp": "お困りですか？",
     "pageNotFound": "ページが見つかりません",
     "popularPages": "旅を続ける",
-    "somethingWentWrong": "問題が発生しました"
+    "somethingWentWrong": "問題が発生しました",
+    "route": {
+      "message": "このページで予期しないエラーが発生しました。"
+    }
   },
   "faq": {
     "categories": {
@@ -451,7 +467,8 @@
       "mobile": "モバイル",
       "other": "その他",
       "performance": "パフォーマンス",
-      "security": "セキュリティ"
+      "security": "セキュリティ",
+      "ui-ux": "UI/UX"
     },
     "category": "カテゴリー",
     "communityDescription": "BackpackerPortalの未来を一緒につくりましょう",
@@ -1043,6 +1060,12 @@
     },
     "recent": {
       "title": "最近見た求人"
+    },
+    "edit": {
+      "title": "求人を編集",
+      "loadError": "求人を読み込めませんでした。",
+      "loginRequired": "求人を編集するにはログインが必要です。",
+      "notOwner": "編集できるのは自分の求人のみです。"
     }
   },
   "languages": {
@@ -1072,7 +1095,9 @@
     "deleteConfirmDesc": "この出品を削除してもよろしいですか？この操作は元に戻せません。",
     "description": "販売中の車両、ギア、用品を見る",
     "edit": {
-      "notOwner": "この出品を編集する権限がありません。"
+      "notOwner": "この出品を編集する権限がありません。",
+      "title": "出品を編集",
+      "notAllowed": "編集するには、ログインしてこの出品の所有者である必要があります"
     },
     "endOfList": "すべての出品を表示しました",
     "detail": {
@@ -1103,7 +1128,8 @@
       "offerRejected": "あなたのオファーは拒否されました",
       "rejectedOffer": "提示額",
       "makeNewOffer": "新しくオファーする",
-      "signInToOffer": "ログインしてオファー"
+      "signInToOffer": "ログインしてオファー",
+      "title": "出品の詳細"
     },
     "makeOffer": "オファーする",
     "makeOfferDescription": "出品者にオファーを送ります。出品者に通知が届き、承諾または拒否できます。",
@@ -1150,7 +1176,19 @@
       "currency": "通貨",
       "location": "場所",
       "maxPrice": "上限価格",
-      "minPrice": "下限価格"
+      "minPrice": "下限価格",
+      "anyCondition": "すべての状態",
+      "priceRange": "価格帯",
+      "min": "最小",
+      "max": "最大",
+      "anyCurrency": "すべての通貨",
+      "locationPlaceholder": "都市または国...",
+      "locationExample": "例：プラハ",
+      "vehicleFilters": "車両の絞り込み",
+      "makeExample": "例：Toyota、Ford...",
+      "modelExample": "例：Camry、F-150...",
+      "yearRange": "年式の範囲",
+      "apply": "絞り込みを適用"
     },
     "form": {
       "addLocation": "場所を追加",
@@ -1188,14 +1226,16 @@
       "year": "年式",
       "invalidYear": "{{min}}〜{{max}}の年を入力してください。",
       "priceRequired": "販売するには、0より大きい価格を入力してください。",
-      "saveError": "出品を保存できませんでした。"
+      "saveError": "出品を保存できませんでした。",
+      "loadingGallery": "ギャラリーを読み込み中…"
     },
     "my": {
       "badge": "あなたのマーケット",
       "description": "マーケットの品物と車両を管理します",
       "empty": "まだ出品がありません。最初の出品をしてみましょう！",
       "emptyTitle": "出品はありません",
-      "title": "自分の出品"
+      "title": "自分の出品",
+      "loadError": "出品を読み込めませんでした"
     },
     "noResults": {
       "description": "絞り込み条件や検索語を変えてみてください",
@@ -1253,7 +1293,8 @@
       "tools": "工具",
       "sports": "スポーツ",
       "books": "本",
-      "other": "その他"
+      "other": "その他",
+      "vehicle": "車両"
     },
     "offerUpdated": "オファーを更新しました",
     "counter": {
@@ -1269,7 +1310,22 @@
       "withdraw": "オファーを取り下げる",
       "withdrawConfirm": "オファーを取り下げますか？あとでまたオファーできます。",
       "failed": "うまくいきませんでした。もう一度お試しください。"
-    }
+    },
+    "conditions": {
+      "new": "新品",
+      "excellent": "非常に良い",
+      "good": "良い",
+      "fair": "可",
+      "poor": "悪い"
+    },
+    "status": {
+      "deleted": "削除済み"
+    },
+    "backToMyListings": "自分の出品に戻る",
+    "createNewTitle": "新しい出品を作成",
+    "loginToCreate": "出品するにはログインしてください",
+    "offerLoginRequired": "オファーするにはログインが必要です",
+    "offerInvalidPrice": "有効な価格を入力してください"
   },
   "location": {
     "backToCountries": "← 国の一覧に戻る",
@@ -1333,7 +1389,9 @@
     "seo": {
       "description": "メッセージとやり取りを管理します",
       "title": "メッセージ"
-    }
+    },
+    "startFailed": "会話を開始できませんでした",
+    "sendFailed": "メッセージを送信できませんでした"
   },
   "nav": {
     "community": "コミュニティ",
@@ -1450,7 +1508,12 @@
     "travelExperience": "旅の経験",
     "updateProfile": "プロフィールを更新",
     "updateSuccess": "プロフィールを更新しました",
-    "uploadProfilePicture": "アイコンをクリックしてプロフィール写真をアップロード"
+    "uploadProfilePicture": "アイコンをクリックしてプロフィール写真をアップロード",
+    "badge": "あなたのプロフィール",
+    "pageDescription": "個人情報と設定を管理",
+    "loadError": "プロフィールを読み込めませんでした",
+    "notFound": "ユーザープロフィールが見つかりません",
+    "usernamePlaceholder": "ユーザー名"
   },
   "settings": {
     "badge": "各種設定",
@@ -1480,7 +1543,14 @@
     "saveError": "設定を保存できませんでした。もう一度お試しください。",
     "saveSuccess": "設定を保存しました！",
     "title": "設定",
-    "loadError": "設定を読み込めませんでした。初期設定を使用します。"
+    "loadError": "設定を読み込めませんでした。初期設定を使用します。",
+    "account": {
+      "title": "あなたのデータ",
+      "export": "データをダウンロード",
+      "delete": "アカウントを削除",
+      "confirm": "プロフィール、出品、求人、メッセージ、旅行プラン、写真が完全に削除されます。元に戻すことはできません。",
+      "failed": "アカウントを削除できませんでした。もう一度お試しください。"
+    }
   },
   "travel": {
     "actions": {
@@ -1522,7 +1592,9 @@
       "visibilityLabel": "このプランを誰に公開しますか？",
       "basicInfo": "基本情報",
       "endBeforeStart": "終了日は開始日より前にできません。",
-      "error": "旅行プランを作成できませんでした。もう一度お試しください。"
+      "error": "旅行プランを作成できませんでした。もう一度お試しください。",
+      "pageTitle": "新しい旅行プランを作成",
+      "loginRequired": "旅行プランを作成するにはログインが必要です"
     },
     "createNew": "プランを作成",
     "days": "日間",
@@ -1537,7 +1609,8 @@
       "destinations": "目的地",
       "endDate": "終了日",
       "startDate": "開始日",
-      "visibility": "公開範囲"
+      "visibility": "公開範囲",
+      "destinationsPlaceholder": "例：プラハ、ウィーン"
     },
     "itinerary": {
       "location": "場所",
@@ -1576,6 +1649,25 @@
       "public": "公開"
     },
     "publicPlans": "公開中の旅行プラン",
+    "backToPlans": "旅行プラン一覧に戻る",
+    "edit": {
+      "title": "旅行プランを編集",
+      "pageTitle": "編集：{{title}}",
+      "updateError": "旅行プランを更新できませんでした",
+      "loadError": "旅行プランを読み込めませんでした",
+      "notFound": "旅行プランが見つかりません。",
+      "loginRequired": "旅行プランを編集するにはログインが必要です。",
+      "notOwner": "この旅行プランを編集する権限がありません。",
+      "notAllowed": "編集するには、ログインしてこのプランの所有者である必要があります"
+    },
+    "detail": {
+      "title": "旅行プラン",
+      "notFound": "プランが見つかりません。",
+      "description": "旅の詳細と行程",
+      "basics": "基本情報",
+      "saveItinerary": "行程を保存",
+      "noItems": "項目はありません。"
+    },
     "participantSearch": {
       "label": "名前でメンバーを追加",
       "none": "見つかりませんでした",
@@ -1642,7 +1734,8 @@
     "visibility": {
       "private": "🔒 非公開",
       "public": "🌍 公開"
-    }
+    },
+    "noLogs": "旅行記が見つかりません"
   },
   "ui": {
     "drawer": {
@@ -1679,6 +1772,24 @@
     },
     "sheet": {
       "close": "閉じる"
+    },
+    "errorIcon": "エラーアイコン",
+    "successIcon": "成功アイコン",
+    "warningIcon": "警告アイコン",
+    "brandLogo": "BackpackerPortalのロゴ",
+    "languageSelector": "言語の選択",
+    "userAvatar": "ユーザーのアバター",
+    "userMenu": "ユーザーメニュー",
+    "carousel": {
+      "label": "カルーセル",
+      "slide": "スライド",
+      "previous": "前のスライド",
+      "next": "次のスライド"
+    },
+    "image": {
+      "loadError": "画像を読み込めませんでした",
+      "add": "画像を追加",
+      "preview": "プレビュー {{number}}"
     }
   },
   "user": {
@@ -1813,5 +1924,10 @@
     "send": "評価を送信",
     "title": "ほかのメンバーからの評価",
     "average": "{{rating}} ★（{{total}}件の評価）"
+  },
+  "maps": {
+    "selectLocations": "場所を選択すると地図に表示されます",
+    "unknownCity": "不明な都市",
+    "unknownCountry": "不明な国"
   }
 }

@@ -109,7 +109,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
               stroke="currentColor"
               viewBox="0 0 24 24"
             >
-              <title>Success</title>
+              <title>{t("common.success", "Success")}</title>
               <path
                 d="M5 13l4 4L19 7"
                 strokeLinecap="round"

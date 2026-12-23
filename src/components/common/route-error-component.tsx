@@ -1,4 +1,5 @@
 import { useRouter } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 
 type RouteErrorComponentProps = {
   error: unknown;
@@ -6,6 +7,7 @@ type RouteErrorComponentProps = {
 };
 
 export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
+  const { t } = useTranslation();
   const router = useRouter();
 
   return (
@@ -19,7 +21,7 @@ export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
               stroke="currentColor"
               viewBox="0 0 24 24"
             >
-              <title>Error Icon</title>
+              <title>{t("ui.errorIcon", "Error Icon")}</title>
               <path
                 d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
                 strokeLinecap="round"
@@ -30,17 +32,23 @@ export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
           </div>
 
           <h1 className="mb-2 font-semibold text-gray-900 text-xl">
-            Nastala chyba
+            {t("error.somethingWentWrong", "Something went wrong")}
           </h1>
 
           <p className="mb-4 text-gray-600">
-            Omlouváme se, ale na této stránce nastala neočekávaná chyba.
+            {t(
+              "error.route.message",
+              "Sorry, an unexpected error occurred on this page."
+            )}
           </p>
 
           {import.meta.env.DEV && (
             <details className="mb-4 text-left">
               <summary className="mb-2 cursor-pointer text-danger-600 text-sm hover:text-danger-800">
-                Detaily chyby (vývoj)
+                {t(
+                  "error.boundary.detailsTitle",
+                  "Error Details (Development)"
+                )}
               </summary>
               <div className="overflow-auto rounded bg-gray-100 p-3 font-mono text-gray-800 text-xs">
                 {String(error)}
@@ -54,7 +62,7 @@ export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
               onClick={() => window.location.reload()}
               type="button"
             >
-              Zkusit znovu
+              {t("error.boundary.tryAgainButton", "Try Again")}
             </button>
 
             <button
@@ -62,7 +70,7 @@ export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
               onClick={() => router.navigate({ to: "/" })}
               type="button"
             >
-              Zpět na hlavní stránku
+              {t("error.goHome", "Go Home")}
             </button>
           </div>
         </div>

@@ -35,7 +35,12 @@ const CreateTravelPlanPage: React.FC = () => {
       | UpdateTravelPlanData
   ) => {
     if (!currentUser) {
-      throw new Error("You must be logged in to create a travel plan");
+      throw new Error(
+        t(
+          "travel.create.loginRequired",
+          "You must be logged in to create a travel plan"
+        )
+      );
     }
 
     // Ensure owner_id is set
@@ -84,7 +89,10 @@ const CreateTravelPlanPage: React.FC = () => {
 
   return (
     <CreateTravelPlanPageSEO>
-      <PageLayout maxWidth="lg" title="Create New Travel Plan">
+      <PageLayout
+        maxWidth="lg"
+        title={t("travel.create.pageTitle", "Create New Travel Plan")}
+      >
         {/* Back Button */}
         <Button
           className="mb-6 flex items-center gap-2"
@@ -92,17 +100,17 @@ const CreateTravelPlanPage: React.FC = () => {
           variant="ghost"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Travel Plans
+          {t("travel.backToPlans", "Back to Travel Plans")}
         </Button>
 
         {/* Form */}
         <TravelPlanForm
-          cancelLabel="Cancel"
+          cancelLabel={t("common.cancel", "Cancel")}
           error={formError}
           loading={saving}
           onCancel={handleCancel}
           onSubmit={handleSubmit}
-          submitLabel="Create Plan"
+          submitLabel={t("travel.create.create", "Create Plan")}
         />
       </PageLayout>
     </CreateTravelPlanPageSEO>

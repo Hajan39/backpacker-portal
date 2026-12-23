@@ -109,7 +109,7 @@ export function TravelLogReactions({
       })}
       {!currentUser && (
         <p className="self-center text-gray-400 text-xs">
-          {t("reactions.loginToReact", "Přihlaste se pro reakci")}
+          {t("reactions.loginToReact", "Sign in to react")}
         </p>
       )}
     </div>

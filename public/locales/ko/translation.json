@@ -190,7 +190,20 @@
     },
     "success": "성공",
     "you": "나",
-    "tryAgain": "다시 시도해 주세요"
+    "tryAgain": "다시 시도해 주세요",
+    "clear": "지우기",
+    "unknown": "알 수 없음",
+    "loadMore": "더 보기",
+    "endOfList": "목록의 끝입니다",
+    "loadingMap": "지도 불러오는 중…",
+    "currencies": {
+      "popular": "자주 쓰는 통화",
+      "all": "모든 통화",
+      "popularShort": "인기",
+      "search": "통화 검색...",
+      "notFound": "통화를 찾을 수 없습니다",
+      "select": "통화 선택"
+    }
   },
   "community": {
     "description": "다른 배낭여행자들과 교류하세요",
@@ -365,7 +378,10 @@
     "needHelp": "도움이 필요한가요?",
     "pageNotFound": "페이지를 찾을 수 없습니다",
     "popularPages": "여행 계속하기",
-    "somethingWentWrong": "문제가 발생했어요"
+    "somethingWentWrong": "문제가 발생했어요",
+    "route": {
+      "message": "죄송합니다. 이 페이지에서 예기치 않은 오류가 발생했습니다."
+    }
   },
   "faq": {
     "categories": {
@@ -451,7 +467,8 @@
       "mobile": "모바일",
       "other": "기타",
       "performance": "성능",
-      "security": "보안"
+      "security": "보안",
+      "ui-ux": "UI/UX"
     },
     "category": "카테고리",
     "communityDescription": "BackpackerPortal의 미래를 함께 만들어 주세요",
@@ -1043,6 +1060,12 @@
     },
     "recent": {
       "title": "최근 본 일자리"
+    },
+    "edit": {
+      "title": "채용 공고 편집",
+      "loadError": "공고를 불러오지 못했습니다.",
+      "loginRequired": "공고를 편집하려면 로그인해야 합니다.",
+      "notOwner": "본인의 공고만 편집할 수 있습니다."
     }
   },
   "languages": {
@@ -1072,7 +1095,9 @@
     "deleteConfirmDesc": "이 등록 상품을 삭제할까요? 이 작업은 되돌릴 수 없어요.",
     "description": "판매 중인 차량, 장비, 용품을 둘러보세요",
     "edit": {
-      "notOwner": "이 등록 상품을 수정할 권한이 없어요."
+      "notOwner": "이 등록 상품을 수정할 권한이 없어요.",
+      "title": "게시글 편집",
+      "notAllowed": "편집하려면 로그인한 게시글 소유자여야 합니다"
     },
     "endOfList": "모든 등록 상품을 확인했어요",
     "detail": {
@@ -1103,7 +1128,8 @@
       "offerRejected": "제안이 거절됐어요",
       "rejectedOffer": "제안한 금액",
       "makeNewOffer": "새로 제안하기",
-      "signInToOffer": "로그인하고 가격 제안"
+      "signInToOffer": "로그인하고 가격 제안",
+      "title": "게시글 상세"
     },
     "makeOffer": "가격 제안하기",
     "makeOfferDescription": "판매자에게 제안을 보내세요. 판매자가 알림을 받고 수락하거나 거절할 수 있어요.",
@@ -1150,7 +1176,19 @@
       "currency": "통화",
       "location": "위치",
       "maxPrice": "최고 가격",
-      "minPrice": "최저 가격"
+      "minPrice": "최저 가격",
+      "anyCondition": "모든 상태",
+      "priceRange": "가격 범위",
+      "min": "최소",
+      "max": "최대",
+      "anyCurrency": "모든 통화",
+      "locationPlaceholder": "도시 또는 국가...",
+      "locationExample": "예: 프라하",
+      "vehicleFilters": "차량 필터",
+      "makeExample": "예: Toyota, Ford...",
+      "modelExample": "예: Camry, F-150...",
+      "yearRange": "연식 범위",
+      "apply": "필터 적용"
     },
     "form": {
       "addLocation": "위치 추가",
@@ -1188,14 +1226,16 @@
       "year": "연식",
       "invalidYear": "{{min}}~{{max}} 사이의 연도를 입력하세요.",
       "priceRequired": "판매하려면 0보다 큰 가격을 입력하세요.",
-      "saveError": "상품을 저장하지 못했어요."
+      "saveError": "상품을 저장하지 못했어요.",
+      "loadingGallery": "갤러리 불러오는 중…"
     },
     "my": {
       "badge": "내 마켓",
       "description": "마켓에 있는 내 물품과 차량을 관리하세요",
       "empty": "아직 등록한 상품이 없어요. 첫 상품을 등록해 보세요!",
       "emptyTitle": "등록 상품 없음",
-      "title": "내 등록 상품"
+      "title": "내 등록 상품",
+      "loadError": "게시글을 불러오지 못했습니다"
     },
     "noResults": {
       "description": "필터나 검색어를 바꿔 보세요",
@@ -1253,7 +1293,8 @@
       "tools": "도구",
       "sports": "스포츠",
       "books": "도서",
-      "other": "기타"
+      "other": "기타",
+      "vehicle": "차량"
     },
     "offerUpdated": "제안이 수정됐어요",
     "counter": {
@@ -1269,7 +1310,22 @@
       "withdraw": "제안 철회",
       "withdrawConfirm": "제안을 철회할까요? 나중에 다시 제안할 수 있어요.",
       "failed": "실패했어요. 다시 시도해 주세요."
-    }
+    },
+    "conditions": {
+      "new": "새 상품",
+      "excellent": "최상",
+      "good": "양호",
+      "fair": "보통",
+      "poor": "나쁨"
+    },
+    "status": {
+      "deleted": "삭제됨"
+    },
+    "backToMyListings": "내 게시글로 돌아가기",
+    "createNewTitle": "새 게시글 만들기",
+    "loginToCreate": "게시글을 만들려면 로그인하세요",
+    "offerLoginRequired": "제안하려면 로그인해야 합니다",
+    "offerInvalidPrice": "올바른 가격을 입력하세요"
   },
   "location": {
     "backToCountries": "← 나라 목록으로",
@@ -1333,7 +1389,9 @@
     "seo": {
       "description": "메시지와 대화를 관리하세요",
       "title": "메시지"
-    }
+    },
+    "startFailed": "대화를 시작하지 못했습니다",
+    "sendFailed": "메시지를 보내지 못했습니다"
   },
   "nav": {
     "community": "커뮤니티",
@@ -1450,7 +1508,12 @@
     "travelExperience": "여행 경험",
     "updateProfile": "프로필 업데이트",
     "updateSuccess": "프로필을 업데이트했어요",
-    "uploadProfilePicture": "아이콘을 클릭해 프로필 사진을 올리세요"
+    "uploadProfilePicture": "아이콘을 클릭해 프로필 사진을 올리세요",
+    "badge": "내 프로필",
+    "pageDescription": "개인 정보와 환경설정을 관리하세요",
+    "loadError": "프로필을 불러오지 못했습니다",
+    "notFound": "사용자 프로필을 찾을 수 없습니다",
+    "usernamePlaceholder": "사용자이름"
   },
   "settings": {
     "badge": "환경설정",
@@ -1480,7 +1543,14 @@
     "saveError": "설정을 저장하지 못했어요. 다시 시도해 주세요.",
     "saveSuccess": "설정을 저장했어요!",
     "title": "설정",
-    "loadError": "설정을 불러오지 못했어요. 기본값을 사용해요."
+    "loadError": "설정을 불러오지 못했어요. 기본값을 사용해요.",
+    "account": {
+      "title": "내 데이터",
+      "export": "내 데이터 다운로드",
+      "delete": "계정 삭제",
+      "confirm": "프로필, 판매 글, 구인 글, 메시지, 여행 계획, 사진이 영구적으로 삭제돼요. 되돌릴 수 없어요.",
+      "failed": "계정을 삭제하지 못했어요. 다시 시도해 주세요."
+    }
   },
   "travel": {
     "actions": {
@@ -1522,7 +1592,9 @@
       "visibilityLabel": "이 계획을 누가 볼 수 있나요?",
       "basicInfo": "기본 정보",
       "endBeforeStart": "종료일은 시작일보다 빠를 수 없어요.",
-      "error": "여행 계획을 만들지 못했어요. 다시 시도해 주세요."
+      "error": "여행 계획을 만들지 못했어요. 다시 시도해 주세요.",
+      "pageTitle": "새 여행 계획 만들기",
+      "loginRequired": "여행 계획을 만들려면 로그인해야 합니다"
     },
     "createNew": "계획 만들기",
     "days": "일",
@@ -1537,7 +1609,8 @@
       "destinations": "목적지",
       "endDate": "종료일",
       "startDate": "시작일",
-      "visibility": "공개 범위"
+      "visibility": "공개 범위",
+      "destinationsPlaceholder": "예: 프라하, 빈"
     },
     "itinerary": {
       "location": "장소",
@@ -1576,6 +1649,25 @@
       "public": "공개"
     },
     "publicPlans": "공개 여행 계획",
+    "backToPlans": "여행 계획으로 돌아가기",
+    "edit": {
+      "title": "여행 계획 편집",
+      "pageTitle": "편집: {{title}}",
+      "updateError": "여행 계획을 업데이트하지 못했습니다",
+      "loadError": "여행 계획을 불러오지 못했습니다",
+      "notFound": "여행 계획을 찾을 수 없습니다.",
+      "loginRequired": "여행 계획을 편집하려면 로그인해야 합니다.",
+      "notOwner": "이 여행 계획을 편집할 권한이 없습니다.",
+      "notAllowed": "편집하려면 로그인한 계획 소유자여야 합니다"
+    },
+    "detail": {
+      "title": "여행 계획",
+      "notFound": "계획을 찾을 수 없습니다.",
+      "description": "여행 상세 정보와 일정",
+      "basics": "기본 정보",
+      "saveItinerary": "일정 저장",
+      "noItems": "항목이 없습니다."
+    },
     "participantSearch": {
       "label": "이름으로 회원 추가",
       "none": "찾을 수 없어요",
@@ -1642,7 +1734,8 @@
     "visibility": {
       "private": "🔒 비공개",
       "public": "🌍 공개"
-    }
+    },
+    "noLogs": "여행기를 찾을 수 없습니다"
   },
   "ui": {
     "drawer": {
@@ -1679,6 +1772,24 @@
     },
     "sheet": {
       "close": "닫기"
+    },
+    "errorIcon": "오류 아이콘",
+    "successIcon": "성공 아이콘",
+    "warningIcon": "경고 아이콘",
+    "brandLogo": "BackpackerPortal 로고",
+    "languageSelector": "언어 선택",
+    "userAvatar": "사용자 아바타",
+    "userMenu": "사용자 메뉴",
+    "carousel": {
+      "label": "캐러셀",
+      "slide": "슬라이드",
+      "previous": "이전 슬라이드",
+      "next": "다음 슬라이드"
+    },
+    "image": {
+      "loadError": "이미지를 불러오지 못했습니다",
+      "add": "이미지 추가",
+      "preview": "미리보기 {{number}}"
     }
   },
   "user": {
@@ -1813,5 +1924,10 @@
     "send": "평가 보내기",
     "title": "다른 회원의 평가",
     "average": "{{rating}} ★ (평가 {{total}}개)"
+  },
+  "maps": {
+    "selectLocations": "위치를 선택하면 지도에 표시됩니다",
+    "unknownCity": "알 수 없는 도시",
+    "unknownCountry": "알 수 없는 국가"
   }
 }

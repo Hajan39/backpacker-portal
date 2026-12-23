@@ -25,6 +25,10 @@ import { FileUploadService } from "@/services/file-upload/file-upload-service";
 import type { CreateListingData, ListingWithDetails } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 import type { CurrencyCode } from "@/utils/currency";
+import {
+  getListingCategoryLabel,
+  getListingConditionLabel,
+} from "@/utils/listing-labels";
 
 const MIN_VEHICLE_YEAR = 1900;
 
@@ -456,12 +460,8 @@ export function ListingForm({
                     <SelectContent>
                       {Object.entries(LISTING_CATEGORIES).map(
                         ([key, value]) => (
-                          <SelectItem
-                            className="capitalize"
-                            key={key}
-                            value={value}
-                          >
-                            {value.replace("_", " ")}
+                          <SelectItem key={key} value={value}>
+                            {getListingCategoryLabel(t, value)}
                           </SelectItem>
                         )
                       )}
@@ -484,12 +484,8 @@ export function ListingForm({
                     </SelectTrigger>
                     <SelectContent>
                       {Object.entries(LISTING_CONDITION).map(([key, value]) => (
-                        <SelectItem
-                          className="capitalize"
-                          key={key}
-                          value={value}
-                        >
-                          {value}
+                        <SelectItem key={key} value={value}>
+                          {getListingConditionLabel(t, value)}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -522,7 +518,7 @@ export function ListingForm({
                   fallback={
                     <div className="flex h-32 items-center justify-center rounded-lg border-2 border-border border-dashed bg-muted">
                       <p className="text-muted-foreground text-sm">
-                        Loading gallery…
+                        {t("listings.form.loadingGallery", "Loading gallery…")}
                       </p>
                     </div>
                   }
@@ -826,7 +822,7 @@ export function ListingForm({
                       fallback={
                         <div className="flex h-[300px] items-center justify-center rounded-lg border bg-muted/50">
                           <p className="text-muted-foreground text-sm">
-                            Loading map…
+                            {t("common.loadingMap", "Loading map…")}
                           </p>
                         </div>
                       }

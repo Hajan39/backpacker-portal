@@ -17,7 +17,7 @@ type Member = {
 const pageErrors = new WeakMap<Page, string[]>();
 
 async function newMember(name: string): Promise<Member> {
-  const email = `${name}-${randomUUID()}@example.test`;
+  const email = `member-${randomUUID()}@example.test`;
   const password = randomUUID();
   const db = createClient(URL, KEY, { auth: { persistSession: false } });
   const { data, error } = await db.auth.signUp({

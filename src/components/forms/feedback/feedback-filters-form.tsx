@@ -78,12 +78,12 @@ const FeedbackFiltersForm: React.FC<FeedbackFiltersFormProps> = ({
     { value: "submitted", label: t("feedback.status.submitted", "Submitted") },
     {
       value: "under-review",
-      label: t("feedback.status.under-review", "Under Review"),
+      label: t("feedback.status.under_review", "Under Review"),
     },
     { value: "planned", label: t("feedback.status.planned", "Planned") },
     {
       value: "in-progress",
-      label: t("feedback.status.in-progress", "In Progress"),
+      label: t("feedback.status.in_progress", "In Progress"),
     },
     { value: "testing", label: t("feedback.status.testing", "Testing") },
     { value: "completed", label: t("feedback.status.completed", "Completed") },
