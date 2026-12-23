@@ -6,6 +6,7 @@ export default defineConfig({
   // config (playwright.smoke.config.ts) because they run against a build.
   testIgnore: [
     "**/smoke-mocked.spec.ts",
+    "**/signed-in.spec.ts",
     ...(process.env.E2E_TEST_EMAIL ? [] : ["**/integration/**"]),
   ],
   timeout: 30_000,

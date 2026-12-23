@@ -1,0 +1,78 @@
+/**
+ * Paints the home page's headline and search box straight from the HTML,
+ * before any JavaScript bundle has arrived. React replaces it on mount (see
+ * src/utils/boot-screen.ts). The search form works on its own if the bundles
+ * are slow. Other pages share the same index.html and skip it.
+ */
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { Plugin } from "vite";
+
+const LOCALES = "public/locales";
+
+type HeroText = [
+  headline: string,
+  accent: string,
+  subline: string,
+  placeholder: string,
+  button: string,
+];
+
+function heroText(language: string, fallback?: HeroText): HeroText {
+  const file = join(LOCALES, language, "translation.json");
+  const hero = JSON.parse(readFileSync(file, "utf8")).homepage?.hero ?? {};
+  const keys = [
+    "headline",
+    "headlineAccent",
+    "subline",
+    "keywordPlaceholder",
+    "searchButton",
+  ];
+  return keys.map((key, i) => hero[key] ?? fallback?.[i] ?? "") as HeroText;
+}
+
+/** Runs in the browser. Texts are set with textContent, never as HTML. */
+const SCRIPT = `(function(){
+var texts=__TEXTS__,lang="en";
+try{lang=localStorage.getItem("i18nextLng")||navigator.language||"en"}catch(e){}
+lang=lang.split("-")[0];if(!texts[lang])lang="en";
+["en",lang].forEach(function(l,i,all){if(all.indexOf(l)!==i)return;
+var p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";
+p.href="/locales/"+l+"/translation.json";document.head.appendChild(p)});
+if(location.pathname!=="/")return;
+var boot=document.getElementById("boot-template").content.firstElementChild.cloneNode(true),t=texts[lang];
+["h","a","s"].forEach(function(k,i){boot.querySelector("[data-t="+k+"]").textContent=t[i]});
+boot.querySelector("input").placeholder=t[3];boot.querySelector("input").setAttribute("aria-label",t[3]);
+boot.querySelector("button").textContent=t[4];
+document.documentElement.lang=lang;document.body.appendChild(boot);
+setTimeout(function(){boot.remove()},15000)})()`;
+
+const TEMPLATE = `<template id="boot-template"><div id="boot-screen" class="fixed inset-0 z-60 overflow-hidden bg-page-wash">
+<div class="border-slate-200/70 border-b bg-white"><div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8"><img alt="" class="h-8 w-8 rounded-lg" height="32" src="/favicon.png" width="32"><span class="whitespace-nowrap font-bold text-base text-primary-900 tracking-tight sm:text-lg">Backpacker Portal</span></div></div>
+<div class="mx-auto max-w-5xl px-4 pt-8 pb-4 text-center sm:px-6 sm:pt-16">
+<h1 class="text-balance font-bold text-3xl text-slate-900 tracking-tight sm:text-5xl"><span data-t="h"></span> <span class="font-accent text-primary-700" data-t="a"></span></h1>
+<p class="mx-auto mt-3 max-w-2xl text-balance text-base text-slate-600 sm:text-lg" data-t="s"></p>
+<form action="/marketplace/jobs" class="mx-auto mt-6 flex max-w-3xl flex-col gap-2 rounded-2xl border border-slate-200/70 bg-white p-2 shadow-lg sm:flex-row sm:items-center"><input class="h-12 min-h-12 min-w-0 flex-1 bg-transparent px-2 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none sm:pl-9" name="q" type="search"><span class="h-12 rounded-xl border border-slate-300 bg-white sm:w-56"></span><button class="min-h-12 shrink-0 rounded-xl bg-primary-900 px-6 font-semibold text-white" type="submit"></button></form>
+</div></div></template>`;
+
+export function bootScreen(): Plugin {
+  return {
+    name: "boot-screen",
+    transformIndexHtml(html) {
+      const english = heroText("en");
+      const texts = Object.fromEntries(
+        readdirSync(LOCALES).map((language) => [
+          language,
+          heroText(language, english),
+        ])
+      );
+      const json = JSON.stringify(texts).replaceAll("<", "\\u003c");
+      const script = SCRIPT.replace("__TEXTS__", () => json);
+      return html.replace(
+        '<div id="root"></div>',
+        () =>
+          `<div id="root"></div>\n${TEMPLATE}\n<script>${script}</script>`
+      );
+    },
+  };
+}

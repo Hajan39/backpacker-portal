@@ -1,12 +1,13 @@
 import { useRouter } from "@tanstack/react-router";
 import { Search } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CountrySelect } from "@/components/jobs/job-filters";
 import { JobsLink } from "@/components/jobs/jobs-link";
 import { perkLabel } from "@/components/jobs/labels";
 import { useJobFacets } from "@/hooks/use-job-facets";
 import type { JobPerk } from "@/types/jobs";
+import { bootQuery, removeBootScreen } from "@/utils/boot-screen";
 import { jobSearchHref } from "@/utils/job-search";
 
 const SHORTCUT_PERKS: JobPerk[] = [
@@ -27,6 +28,14 @@ export function HomeHero() {
   const router = useRouter();
   const { data: facets, isLoading } = useJobFacets();
   const [country, setCountry] = useState("");
+  const [typed] = useState(bootQuery);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useLayoutEffect(() => {
+    if (removeBootScreen()) {
+      inputRef.current?.focus();
+    }
+  }, []);
 
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -65,11 +74,13 @@ export function HomeHero() {
           <input
             aria-label={t("homepage.hero.searchLabel", "Search jobs")}
             className="h-12 min-w-0 flex-1 bg-transparent text-base text-slate-900 placeholder:text-slate-500 focus:outline-none"
+            defaultValue={typed}
             name="q"
             placeholder={t(
               "homepage.hero.keywordPlaceholder",
               "Job, company or place"
             )}
+            ref={inputRef}
             type="search"
           />
         </label>

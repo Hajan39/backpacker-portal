@@ -24,6 +24,7 @@
     "test:watch": "vitest --watch",
     "e2e": "playwright test",
     "e2e:smoke": "playwright test --config playwright.smoke.config.ts",
+    "e2e:signed-in": "playwright test --config playwright.signed-in.config.ts",
     "e2e:ui": "playwright test --ui",
     "e2e:report": "playwright show-report",
     "regenerate:database": "npx supabase gen types typescript --project-id 'ywxpegrotohnswhlhjyg' --schema public > src/types/database.types.ts"

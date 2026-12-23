@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { SentryUtils } from "@/settings/sentry";
+import { removeBootScreen } from "@/utils/boot-screen";
 
 type Props = {
   children: ReactNode;
@@ -32,6 +33,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+    removeBootScreen();
     this.setState({
       error,
       errorInfo,

@@ -6,6 +6,10 @@ name: DB Schema Backup
 on:
   schedule:
     - cron: "17 2 * * 0" # Sundays 02:17 UTC
+  # The signed-in tests load this dump, so refresh it after every migration.
+  workflow_run:
+    workflows: ["DB Migrations"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -46,5 +50,5 @@ jobs:
         with:
           name: db-schema-${{ github.run_id }}
           path: schema.dump
-          retention-days: 30
+          retention-days: 90
           if-no-files-found: error

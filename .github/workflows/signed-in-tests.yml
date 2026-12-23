@@ -1,0 +1,65 @@
+name: Signed-in tests
+
+# Runs the built app against a throwaway Supabase that has the live schema,
+# policies and functions, but no data and no connection to production.
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths-ignore: ["**.md", "public/locales/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: signed-in-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  signed-in:
+    name: Signed-in flows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - run: npm ci
+
+      - name: Get the latest schema dump
+        run: |
+          set -euo pipefail
+          run=$(gh run list --workflow db-backup.yml --branch main --status success \
+            --limit 1 --json databaseId --jq '.[0].databaseId')
+          gh run download "$run" --dir "$RUNNER_TEMP/schema"
+          mv "$RUNNER_TEMP"/schema/*/schema.dump "$RUNNER_TEMP/schema.dump"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Start Supabase
+        run: |
+          set -euo pipefail
+          scripts/e2e/start-supabase.sh "$RUNNER_TEMP/schema.dump" >"$RUNNER_TEMP/stack.env"
+          # Fixed development keys of a local stack, not secrets.
+          . "$RUNNER_TEMP/stack.env"
+          {
+            echo "VITE_SUPABASE_URL=$API_URL"
+            echo "VITE_SUPABASE_ANON_KEY=$ANON_KEY"
+          } >>"$GITHUB_ENV"
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the tests
+        run: npm run e2e:signed-in
+
+      - name: Database errors
+        if: failure()
+        run: docker logs supabase_db_e2e 2>&1 | grep -E "ERROR|STATEMENT|CONTEXT" | tail -60 || true

@@ -1,0 +1,322 @@
+import { randomUUID } from "node:crypto";
+import { type Browser, expect, type Page, test } from "@playwright/test";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+const URL = process.env.VITE_SUPABASE_URL ?? "";
+const KEY = process.env.VITE_SUPABASE_ANON_KEY ?? "";
+
+type Member = {
+  id: string;
+  email: string;
+  password: string;
+  /** Same rights as the member has in the app: anon key + their session. */
+  db: SupabaseClient;
+};
+
+/** Every error the page itself reports; a flow that "works" must be clean. */
+const pageErrors = new WeakMap<Page, string[]>();
+
+async function newMember(name: string): Promise<Member> {
+  const email = `${name}-${randomUUID()}@example.test`;
+  const password = randomUUID();
+  const db = createClient(URL, KEY, { auth: { persistSession: false } });
+  const { data, error } = await db.auth.signUp({
+    email,
+    password,
+    options: { data: { full_name: name } },
+  });
+  if (error || !data.user) {
+    throw error ?? new Error("sign-up returned no user");
+  }
+  return { id: data.user.id, email, password, db };
+}
+
+async function openPage(browser: Browser): Promise<Page> {
+  const page = await (await browser.newContext()).newPage();
+  const errors: string[] = [];
+  pageErrors.set(page, errors);
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("response", (response) => {
+    if (response.url().startsWith(URL) && response.status() >= 400) {
+      const { pathname, search } = new globalThis.URL(response.url());
+      errors.push(
+        `${response.status()} ${response.request().method()} ${pathname}${search}`
+      );
+    }
+  });
+  // Nothing leaves the machine: no maps, fonts or analytics from outside.
+  await page.route(
+    (url) => url.hostname !== "127.0.0.1",
+    (route) => route.abort()
+  );
+  await page.addLocatorHandler(
+    page.getByRole("button", { name: "Essential Only" }),
+    (button) => button.click()
+  );
+  return page;
+}
+
+async function signIn(browser: Browser, member: Member): Promise<Page> {
+  const page = await openPage(browser);
+  await page.goto("/");
+  await page.locator('header [data-auth="login"]').click();
+  await page.getByLabel(/email/i).first().fill(member.email);
+  await page.locator('input[type="password"]').fill(member.password);
+  await page.getByTestId("login-submit").click();
+  await expect(page.locator('header [data-auth="login"]')).toHaveCount(0);
+  // The profile row is created on the first sign-in.
+  await expect
+    .poll(async () => (await member.db.rpc("get_my_profile")).data?.length ?? 0)
+    .toBeGreaterThan(0);
+  return page;
+}
+
+function expectClean(...pages: Page[]) {
+  for (const page of pages) {
+    expect(pageErrors.get(page)).toEqual([]);
+  }
+}
+
+async function must<T>(
+  query: PromiseLike<{ data: T; error: { message: string } | null }>
+): Promise<NonNullable<T>> {
+  const { data, error } = await query;
+  if (error || !data) {
+    throw new Error(error?.message ?? "no data");
+  }
+  return data as NonNullable<T>;
+}
+
+test("registers from the site and signs in", async ({ browser }) => {
+  const page = await openPage(browser);
+  const email = `new-${randomUUID()}@example.test`;
+  const password = randomUUID();
+  await page.goto("/");
+  await page.locator('header [data-auth="register"]').first().click();
+  const form = page.getByTestId("register-form");
+  await form.locator('input[name="email"]').fill(email);
+  await form.locator('input[name="password"]').fill(password);
+  await form.locator('input[name="confirmPassword"]').fill(password);
+  await page.getByTestId("register-submit").click();
+  await expect(page.locator('header [data-auth="login"]')).toHaveCount(0);
+
+  await page.goto("/me/profile");
+  await expect(page.locator('input[name="displayName"]')).toBeVisible();
+  expectClean(page);
+});
+
+test("edits the profile", async ({ browser }) => {
+  const member = await newMember("Alex");
+  const page = await signIn(browser, member);
+  await page.goto("/me/profile");
+  await page.locator('input[name="displayName"]').fill("Alex Traveller");
+  await page.locator('main form button[type="submit"]').click();
+  await expect
+    .poll(async () => {
+      const { data } = await member.db.rpc("get_my_profile");
+      return data?.[0]?.display_name;
+    })
+    .toBe("Alex Traveller");
+  expectClean(page);
+});
+
+test("posts a job, another member saves it, applies and writes", async ({
+  browser,
+}) => {
+  const [employer, worker] = await Promise.all([
+    newMember("Employer"),
+    newMember("Worker"),
+  ]);
+  const [employerPage, workerPage] = await Promise.all([
+    signIn(browser, employer),
+    signIn(browser, worker),
+  ]);
+  const title = `Orchard hand ${randomUUID().slice(0, 8)}`;
+
+  await employerPage.goto("/me/jobs/create");
+  await employerPage.locator('input[name="title"]').fill(title);
+  await employerPage.locator('input[name="company"]').fill("Hill Orchard");
+  await employerPage.locator('input[name="location"]').fill("Nelson");
+  await employerPage
+    .locator('textarea[name="description"]')
+    .fill("Picking apples and packing them. Six weeks from February.");
+  const selects = employerPage.locator('main form button[role="combobox"]');
+  for (let i = 0; i < (await selects.count()); i++) {
+    await selects.nth(i).click();
+    await employerPage.getByRole("option").first().click();
+  }
+  await employerPage.locator('main form button[type="submit"]').click();
+  await expect(employerPage).toHaveURL(/\/me\/jobs$/);
+  await expect(employerPage.getByText(title).first()).toBeVisible();
+
+  const [job] = await must(
+    employer.db.from("jobs").select("id").eq("title", title)
+  );
+  await workerPage.goto(`/marketplace/jobs/${job.id}`);
+  await expect(
+    workerPage.getByRole("heading", { level: 1, name: title })
+  ).toBeVisible();
+
+  await workerPage
+    .getByRole("button", { name: "Add to favorites" })
+    .first()
+    .click();
+  await expect
+    .poll(async () => {
+      const { data } = await worker.db.from("user_favorites").select("item_id");
+      return data?.map((row) => row.item_id);
+    })
+    .toEqual([job.id]);
+
+  await workerPage.getByRole("button", { name: "Apply Now" }).first().click();
+  await workerPage.locator("#cover-letter").fill("I picked cherries last year.");
+  await workerPage.getByRole("button", { name: "Submit Application" }).click();
+  await expect(workerPage.getByRole("dialog")).toHaveCount(0);
+  const seen = await must(
+    employer.db.from("applications").select("applicant_id").eq("job_id", job.id)
+  );
+  expect(seen).toEqual([{ applicant_id: worker.id }]);
+
+  await workerPage
+    .getByRole("button", { name: "Message Author" })
+    .first()
+    .click();
+  await expect(workerPage).toHaveURL(/\/me\/messages/);
+  await workerPage.getByLabel("Type a message").fill("When does it start?");
+  await workerPage.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(
+    workerPage.getByText("When does it start?").first()
+  ).toBeVisible();
+
+  const [conversation] = await must(
+    employer.db.from("conversations").select("id")
+  );
+  await employerPage.goto(`/me/messages?convId=${conversation.id}`);
+  await expect(
+    employerPage.getByText("When does it start?").first()
+  ).toBeVisible();
+  await employerPage.getByLabel("Type a message").fill("On 1 February.");
+  await employerPage.getByRole("button", { name: "Send", exact: true }).click();
+  await expect
+    .poll(
+      async () => (await worker.db.from("messages").select("id")).data?.length
+    )
+    .toBe(2);
+
+  // Someone outside the conversation reads nothing.
+  const stranger = await newMember("Stranger");
+  expect((await stranger.db.from("messages").select("id")).data).toEqual([]);
+  expect((await stranger.db.from("applications").select("id")).data).toEqual(
+    []
+  );
+  expectClean(employerPage, workerPage);
+});
+
+test("sells an item: offer, acceptance, both confirmations, new owner", async ({
+  browser,
+}) => {
+  const [seller, buyer] = await Promise.all([
+    newMember("Seller"),
+    newMember("Buyer"),
+  ]);
+  const [sellerPage, buyerPage] = await Promise.all([
+    signIn(browser, seller),
+    signIn(browser, buyer),
+  ]);
+  const listing = await must(
+    seller.db
+      .from("listings")
+      .insert({
+        owner_id: seller.id,
+        title: "Two-person tent",
+        description: "Used for one summer, no damage.",
+        category: "camping",
+        condition: "good",
+        photos: [],
+        status: "for_sale",
+      })
+      .select("id")
+      .single()
+  );
+  await must(
+    seller.db
+      .from("listing_sales")
+      .insert({ listing_id: listing.id, price: 100, currency: "EUR" })
+      .select("id")
+  );
+
+  await buyerPage.goto(`/marketplace/listings/${listing.id}`);
+  await buyerPage.getByRole("button", { name: /make (an )?offer/i }).click();
+  await buyerPage.locator("#offered-price").fill("90");
+  await buyerPage.getByRole("button", { name: "Submit Offer" }).click();
+  await expect(buyerPage.getByRole("dialog")).toHaveCount(0);
+
+  await sellerPage.goto(`/me/listings/${listing.id}`);
+  await sellerPage.getByRole("button", { name: "Accept Offer" }).click();
+  await sellerPage
+    .getByRole("alertdialog")
+    .or(sellerPage.getByRole("dialog"))
+    .getByRole("button", { name: "Accept Offer" })
+    .click();
+  await expect
+    .poll(
+      async () =>
+        (await buyer.db.from("listing_transfers").select("id")).data?.length
+    )
+    .toBe(1);
+
+  await sellerPage.reload();
+  await buyerPage.reload();
+  for (const [page, name] of [
+    [sellerPage, "Confirm Delivery"],
+    [buyerPage, "Confirm Receipt"],
+  ] as const) {
+    await page.getByRole("button", { name }).click();
+    await page
+      .getByRole("alertdialog")
+      .or(page.getByRole("dialog"))
+      .getByRole("button", { name })
+      .click();
+    await expect(page.getByRole("button", { name })).toHaveCount(0);
+  }
+
+  await expect
+    .poll(async () => {
+      const { data } = await buyer.db
+        .from("listings")
+        .select("owner_id")
+        .eq("id", listing.id)
+        .maybeSingle();
+      return data?.owner_id;
+    })
+    .toBe(buyer.id);
+  expectClean(sellerPage, buyerPage);
+});
+
+test("votes on feedback once", async ({ browser }) => {
+  const [author, voter] = await Promise.all([
+    newMember("Author"),
+    newMember("Voter"),
+  ]);
+  await signIn(browser, author);
+  const page = await signIn(browser, voter);
+  const title = `Idea ${randomUUID().slice(0, 8)}`;
+  await must(
+    author.db
+      .from("feedback")
+      .insert({
+        user_id: author.id,
+        title,
+        description: "Show the pay on the map.",
+        type: "feature",
+      })
+      .select("id")
+  );
+  await page.goto("/feedback");
+  const upvote = page.getByRole("button", { name: /^Upvote/ }).first();
+  await expect(page.getByText(title).first()).toBeVisible();
+  await expect(upvote).toHaveAccessibleName("Upvote (0)");
+  await upvote.click();
+  await expect(upvote).toHaveAccessibleName("Upvote (1)");
+  expectClean(page);
+});

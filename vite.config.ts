@@ -4,6 +4,7 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { visualizer } from "rollup-plugin-visualizer";
 import { defineConfig } from "vitest/config";
+import { bootScreen } from "./scripts/build/boot-screen";
 
 const REACT_VENDOR = /node_modules\/(react|react-dom|scheduler)\//;
 
@@ -34,6 +35,7 @@ export default defineConfig(({ command }) => ({
       autoCodeSplitting: true,
     }),
     react(),
+    bootScreen(),
   ],
   // Production only: keep console.error/warn, and leave dev output untouched.
   esbuild:
