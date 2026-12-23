@@ -61,6 +61,14 @@ for file in "$@" supabase/migrations/20261224000007_realtime_tables.sql; do
   echo "Applying $file" >&2
   sql --single-transaction <"$file" >&2
 done
+sql -At >&2 <<'SQL'
+select 'TRG ' || c.relname || ': ' || pg_get_triggerdef(t.oid) from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and not t.tgisinternal order by 1;
+select 'CHK ' || conrelid::regclass || ': ' || pg_get_constraintdef(oid) from pg_constraint where contype in ('c','u') and connamespace = 'public'::regnamespace order by 1;
+select 'COL ' || table_name || ': ' || string_agg(column_name || ' ' || data_type || case when is_nullable = 'NO' then '!' else '' end || coalesce(' =' || left(column_default, 30), ''), ', ' order by ordinal_position) from information_schema.columns where table_schema = 'public' and table_name in ('listing_offers','listing_transfers','listing_transfer_notifications','user_settings','messages','conversations','applications','listings','users') group by table_name;
+select 'POL ' || tablename || ' ' || cmd || ' ' || policyname || ': ' || coalesce(qual,'') || ' / ' || coalesce(with_check,'') from pg_policies where schemaname='public' order by 1;
+select 'FN ' || p.oid::regprocedure || ' definer=' || prosecdef from pg_proc p where pronamespace = 'public'::regnamespace order by 1;
+select 'SRC ' || proname || ' ' || prosrc from pg_proc p where pronamespace = 'public'::regnamespace and prosrc ~* 'listing_transfer_notifications';
+SQL
 sql -c "notify pgrst, 'reload schema'"
 sql -At -c "select 'Loaded ' || count(*) || ' tables' from pg_tables where schemaname = 'public'" >&2
 
