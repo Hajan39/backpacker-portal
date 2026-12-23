@@ -933,8 +933,8 @@
     },
     "latest": {
       "seeAll": "See all jobs",
-      "title": "Latest",
-      "titleAccent": "jobs"
+      "title": "Recent jobs",
+      "titleAccent": "for travellers"
     },
     "more": {
       "marketplace": {

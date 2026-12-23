@@ -11,8 +11,10 @@ Production: <https://www.backpackerportal.com>.
 - **Data**: the SPA talks to Supabase (Postgres, Auth, Storage, Realtime)
   directly. Row level security is the access boundary.
 - **Vercel edge functions** (`api/`): meta tags for detail pages
-  (`render.ts`), SEO landing pages (`jobs-landing.ts`), email and job alerts,
-  unsubscribe, health and keep-alive.
+  (`render.ts`), job pages and JSON/Markdown/RSS search (`jobs-landing.ts`),
+  guides (`guides.ts`), sitemaps (`sitemap.ts`), a read-only MCP server for AI
+  assistants at `/mcp` (`mcp.ts`), email and job alerts, unsubscribe, health and
+  keep-alive. What assistants can use is described in `public/llms.txt`.
 - **GitHub Actions**: job import, cleanup, database migrations, schema
   backup and CI.
 - **Static data**: city lists per country in `public/data/cities/`.

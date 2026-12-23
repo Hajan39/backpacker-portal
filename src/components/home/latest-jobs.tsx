@@ -10,12 +10,12 @@ import { JobsService } from "@/services/jobs/jobs-service";
 
 const LATEST_COUNT = 6;
 
-/** The newest jobs. Hidden entirely when there is nothing to show. */
+/** Recent jobs that suit travellers. Hidden entirely when there is nothing to show. */
 export function LatestJobs() {
   const { t } = useTranslation();
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["jobs", "latest", LATEST_COUNT],
-    queryFn: () => JobsService.getAllJobs({ limit: LATEST_COUNT, offset: 0 }),
+    queryKey: ["jobs", "picks", LATEST_COUNT],
+    queryFn: () => JobsService.getTravellerPicks(LATEST_COUNT),
     staleTime: 1000 * 60 * 5,
   });
 
@@ -29,9 +29,9 @@ export function LatestJobs() {
       className="mx-auto max-w-5xl px-4 py-8 sm:px-6"
     >
       <SectionHeading
-        accent={t("homepage.latest.titleAccent", "jobs")}
+        accent={t("homepage.latest.titleAccent", "for travellers")}
         id="home-latest"
-        title={t("homepage.latest.title", "Latest")}
+        title={t("homepage.latest.title", "Recent jobs")}
       />
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {isLoading ? (

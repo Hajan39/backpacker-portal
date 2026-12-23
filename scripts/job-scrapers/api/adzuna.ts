@@ -105,7 +105,7 @@ function durationFor(job: AdzunaJob): string {
 }
 
 // Below this a "yearly" figure is really an hourly or weekly one.
-const MIN_YEARLY_SALARY = 5000;
+const MIN_YEARLY_SALARY = 15_000;
 
 /** The yearly pay the employer stated; estimates are not passed off as pay. */
 function statedSalary(job: AdzunaJob): number | null {

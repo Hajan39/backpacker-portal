@@ -15,6 +15,7 @@ import {
 const ENDPOINT =
   "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=";
 const MIN_INTERVAL_MS = 1100;
+const FIRST_PLACE = /[/,&]/;
 export const MAX_LOOKUPS_PER_RUN = 150;
 
 const WHITESPACE = /\s+/g;
@@ -170,6 +171,13 @@ export function createGeocoder(
       let coords: Coordinates | null = null;
       try {
         coords = await lookup(query, cacheKey, country);
+        // "Marlborough/Blenheim/Picton" and "Banff, Canmore region" are not
+        // places on a map; their first name is. Only safe within a country.
+        const [first] = query.split(FIRST_PLACE);
+        const place = first.trim();
+        if (!coords && country && place && place !== query) {
+          coords = await lookup(place, `${place}|${country}`, country);
+        }
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         stats.errors.push(message);
