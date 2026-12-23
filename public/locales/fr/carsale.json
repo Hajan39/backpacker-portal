@@ -16,12 +16,14 @@
     },
     "buyer": {
       "register": "Dans quel délai le véhicule doit-il être immatriculé à votre nom, et à quel coût ?",
-      "check": "Comment vérifier que le véhicule n'est ni gagé ni volé ?",
+      "debt": "Comment vérifier que le véhicule n'est pas gagé ?",
+      "theft": "Comment vérifier que le véhicule n'est pas volé ?",
       "drive": "De quelle immatriculation et de quelle assurance avez-vous besoin avant de partir avec ?"
     },
     "authority": "Site officiel : {{name}}",
     "checked": "Vérifié le {{date}}",
-    "outside": "Votre région n'est pas dans la liste ? Adressez-vous au service d'immatriculation du lieu où le véhicule est enregistré."
+    "outside": "Votre région n'est pas dans la liste ? Adressez-vous au service d'immatriculation du lieu où le véhicule est enregistré.",
+    "open": "Non confirmé ici, à vérifier :"
   },
   "form": {
     "title": "Contrat de vente à imprimer",
@@ -56,5 +58,45 @@
     "agreement": "La partie vendeuse et la partie acheteuse consignent ici ce qu'elles ont convenu. Le véhicule est vendu en l'état, tel qu'il a été vu, avec les défauts connus indiqués ci-dessous.",
     "signature": "Signature",
     "signedAt": "Lieu et date"
+  },
+  "fact": {
+    "tellAuthorityForm": "Signalez la vente à {{authority}} dans un délai de {{days}} jours. La déclaration s'appelle officiellement « {{form}} ».",
+    "proofToBuyer": "Remettez à la partie acheteuse la preuve qu'elle a le droit de transférer l'immatriculation.",
+    "noDebtSeller": "Assurez-vous qu'aucune dette ne reste sur le véhicule.",
+    "transferWithin": "Transférez l'immatriculation à votre nom dans les {{days}} jours suivant l'achat.",
+    "debtRegister": "Avant de payer, vérifiez dans {{register}} si le véhicule est grevé d'une dette.",
+    "ctpTransfers": "L'assurance obligatoire des dommages corporels (CTP) vous est transférée avec l'immatriculation.",
+    "giveCertificate": "Remettez à la partie acheteuse un « {{certificate}} » en cours de validité, sauf si le véhicule en est dispensé.",
+    "recommendSellerTransfer": "{{authority}} recommande que vous retiriez aussi vous-même l'immatriculation de votre nom.",
+    "tellNewOwner": "Signalez la vente à {{authority}} dans les {{days}} jours, avec le nom et l'adresse du nouveau propriétaire. Sinon, une pénalité s'applique.",
+    "giveBuyer": "Remettez à la partie acheteuse le document « {{document}} ».",
+    "buyerTell": "Signalez à {{authority}} dans les {{days}} jours suivant l'achat que le véhicule est à vous. Sinon, une pénalité s'applique.",
+    "writtenOff": "Vous pouvez vérifier dans {{register}} si le véhicule a été déclaré épave. Il faut le VIN.",
+    "sellerTell": "Signalez à {{authority}} que le véhicule ne vous appartient plus.",
+    "taxRefund": "Après votre déclaration à {{authority}}, la taxe du véhicule est annulée et les mois entiers restants sont remboursés.",
+    "taxBeforeDriving": "Payez la taxe avant de conduire le véhicule. Elle ne vous est pas transférée avec lui.",
+    "insureBeforeDriving": "Il vous faut une assurance avant d'utiliser le véhicule sur la route.",
+    "logBookStolen": "Vérifiez le {{document}} : il doit porter le filigrane « {{mark}} ». Un numéro de série de {{from1}} à {{to1}} ou de {{from2}} à {{to2}} peut indiquer qu'il est volé.",
+    "matchVin": "Vérifiez que le VIN et le numéro de moteur correspondent au {{document}}.",
+    "testHistory": "Vérifiez que l'état et l'historique du {{certificate}} correspondent aux dires de la partie vendeuse.",
+    "testDue": "Un véhicule doit avoir un {{certificate}} à partir de cet âge en années : {{years}}. Certains plus tôt, et l'Irlande du Nord a ses propres règles.",
+    "bothSign": "La partie acheteuse et vous remplissez et signez le formulaire « {{form}} ».",
+    "goTogether": "{{authority}} recommande vivement d'aller chez un « {{place}} » avec la partie acheteuse.",
+    "removePlates": "Retirez vos plaques du véhicule.",
+    "registerWith": "Immatriculez le véhicule auprès de {{authority}} dans les {{days}} jours suivant l'achat.",
+    "historyTheft": "Un rapport d'historique peut indiquer si le véhicule a été endommagé ou volé.",
+    "safetyIfRequired": "Remettez à la partie acheteuse un certificat de conformité aux normes de sécurité, s'il est exigé.",
+    "mustProvide": "La loi vous oblige à remettre à la partie acheteuse le document « {{document}} ».",
+    "billOfSaleSigned": "Remettez un acte de vente signé avec votre nom, le nom et l'adresse de la partie acheteuse, la date et le prix.",
+    "keepPlates": "Gardez vos plaques : elles suivent la personne qui conduit, pas le véhicule.",
+    "debtDocument": "Avant de payer, vérifiez les informations sur les dettes dans le document « {{document}} ».",
+    "theftMismatch": "Cherchez des erreurs dans le document « {{document}} », comme une couleur ou un kilométrage faux. Les véhicules volés en présentent souvent.",
+    "insuranceToRegister": "Une preuve d'assurance est nécessaire pour immatriculer le véhicule.",
+    "lienAgent": "Avant d'acheter, faites vérifier par un « {{agent}} » l'existence d'un privilège (dette). S'il y en a un, vous pourriez en répondre.",
+    "billOfSaleShould": "L'acte de vente devrait indiquer la date, les noms, adresses et pièces d'identité des deux parties, le véhicule avec son VIN et son kilométrage, le prix et le mode de paiement, ainsi que toute promesse sur son état.",
+    "reuseOwnPlate": "Vous pouvez utiliser votre plaque actuelle sur le véhicule pendant {{days}} jours au plus avant le transfert de l'immatriculation. Ayez sur vous la preuve de propriété et l'assurance. Cela ne s'applique pas aux véhicules commerciaux.",
+    "sellerLiable": "Vous restez propriétaire et responsable du véhicule tant qu'il n'est pas immatriculé au nom de la partie acheteuse.",
+    "acceptOnline": "Si la partie vendeuse fait le transfert en ligne, acceptez-le et immatriculez le véhicule dans {{service}} sous {{hours}} heures ouvrables.",
+    "liabilityInsurance": "Vous devez avoir une assurance de responsabilité civile d'au moins {{amount}}."
   }
 }

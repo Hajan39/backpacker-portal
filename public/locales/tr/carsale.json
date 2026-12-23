@@ -16,12 +16,14 @@
     },
     "buyer": {
       "register": "Araç ne zamana kadar adınıza tescil edilmeli ve maliyeti nedir?",
-      "check": "Araçta borç olup olmadığını veya çalıntı olup olmadığını nasıl kontrol edersiniz?",
+      "debt": "Araçta borç olup olmadığını nasıl kontrol edersiniz?",
+      "theft": "Aracın çalıntı olmadığını nasıl kontrol edersiniz?",
       "drive": "Aracı sürüp gitmeden önce hangi tescil ve sigorta gerekir?"
     },
     "authority": "Resmi web sitesi: {{name}}",
     "checked": "Kontrol tarihi: {{date}}",
-    "outside": "Listede yok mu? Aracın kayıtlı olduğu yerdeki araç tescil kurumuna sorun."
+    "outside": "Listede yok mu? Aracın kayıtlı olduğu yerdeki araç tescil kurumuna sorun.",
+    "open": "Burada doğrulanmadı, bunları araştırın:"
   },
   "form": {
     "title": "Yazdırılabilir satış sözleşmesi",
@@ -56,5 +58,45 @@
     "agreement": "Satıcı ve alıcı anlaştıkları hususları burada kayda geçirir. Araç, aşağıda listelenen bilinen kusurlarıyla birlikte görüldüğü haliyle satılmaktadır.",
     "signature": "İmza",
     "signedAt": "Yer ve tarih"
+  },
+  "fact": {
+    "tellAuthorityForm": "Aracı sattığınızı {{days}} gün içinde {{authority}} kurumuna bildirin. Bildirimin resmi adı “{{form}}”.",
+    "proofToBuyer": "Alıcıya tescili devretme hakkı olduğunu gösteren belge verin.",
+    "noDebtSeller": "Araçta ödenmemiş borç kalmadığından emin olun.",
+    "transferWithin": "Satın aldıktan sonra {{days}} gün içinde tescili kendi adınıza devredin.",
+    "debtRegister": "Ödemeden önce araçta borç olup olmadığını {{register}} üzerinden kontrol edin.",
+    "ctpTransfers": "Zorunlu kişisel zarar sigortası (CTP) tescil devriyle size geçer.",
+    "giveCertificate": "Araç muaf değilse alıcıya geçerli bir “{{certificate}}” verin.",
+    "recommendSellerTransfer": "{{authority}}, tescili kendi adınızdan sizin de devretmenizi önerir.",
+    "tellNewOwner": "{{days}} gün içinde satışı yeni sahibin adı ve adresiyle {{authority}} kurumuna bildirin. Aksi halde ceza uygulanır.",
+    "giveBuyer": "Alıcıya “{{document}}” belgesini verin.",
+    "buyerTell": "Satın aldıktan sonra {{days}} gün içinde aracın artık sizin olduğunu {{authority}} kurumuna bildirin. Aksi halde ceza uygulanır.",
+    "writtenOff": "Aracın pert kaydı olup olmadığını {{register}} üzerinden kontrol edebilirsiniz. VIN gerekir.",
+    "sellerTell": "Aracın artık size ait olmadığını {{authority}} kurumuna bildirin.",
+    "taxRefund": "{{authority}} kurumuna bildirdikten sonra araç vergisi iptal edilir ve kalan tam aylar iade edilir.",
+    "taxBeforeDriving": "Aracı sürmeden önce vergisini ödeyin. Vergi araçla birlikte size geçmez.",
+    "insureBeforeDriving": "Aracı yolda kullanmadan önce sigortanız olmalıdır.",
+    "logBookStolen": "{{document}} belgesinde “{{mark}}” filigranı olmalı. Seri numarası {{from1}} ile {{to1}} veya {{from2}} ile {{to2}} arasındaysa çalıntı olabilir.",
+    "matchVin": "VIN ve motor numarasının {{document}} ile uyuştuğunu kontrol edin.",
+    "testHistory": "{{certificate}} durumu ve geçmişinin satıcının söyledikleriyle uyuştuğunu kontrol edin.",
+    "testDue": "Araç şu yaştan (yıl) itibaren {{certificate}} gerektirir: {{years}}. Bazıları daha erken; Kuzey İrlanda'nın kendi kuralları vardır.",
+    "bothSign": "Siz ve alıcı “{{form}}” formunu birlikte doldurup imzalarsınız.",
+    "goTogether": "{{authority}}, alıcıyla birlikte bir “{{place}}” noktasına gitmenizi kuvvetle önerir.",
+    "removePlates": "Plakalarınızı araçtan sökün.",
+    "registerWith": "Satın aldıktan sonra {{days}} gün içinde aracı {{authority}} kurumuna kaydettirin.",
+    "historyTheft": "Araç geçmişi raporu, aracın hasar görüp görmediğini veya çalınıp çalınmadığını gösterebilir.",
+    "safetyIfRequired": "Gerekiyorsa alıcıya aracın güvenlik standartlarını karşıladığını gösteren belge verin.",
+    "mustProvide": "Yasa gereği alıcıya “{{document}}” belgesini vermelisiniz.",
+    "billOfSaleSigned": "Adınızı, alıcının adını ve adresini, tarihi ve fiyatı içeren imzalı satış belgesi verin.",
+    "keepPlates": "Plakalarınızı saklayın: araca değil sürücüye aittir.",
+    "debtDocument": "Ödemeden önce “{{document}}” belgesindeki borç bilgisini kontrol edin.",
+    "theftMismatch": "“{{document}}” belgesinde yanlış renk veya kilometre gibi hatalar arayın. Çalıntı araçlarda sık görülür.",
+    "insuranceToRegister": "Aracı kaydettirmek için sigorta belgesi gerekir.",
+    "lienAgent": "Almadan önce bir “{{agent}}” aracılığıyla rehin (borç) sorgulayın. Varsa sorumlu tutulabilirsiniz.",
+    "billOfSaleShould": "Satış belgesinde tarih, iki tarafın adı, adresi ve kimliği, VIN ve kilometresiyle araç, fiyat ve ödeme şekli ile durumla ilgili vaatler yer almalıdır.",
+    "reuseOwnPlate": "Tescili devretmeden önce mevcut plakanızı araçta en fazla {{days}} gün kullanabilirsiniz. Mülkiyet ve sigorta belgesini yanınızda bulundurun. Ticari araçlar için geçerli değildir.",
+    "sellerLiable": "Araç alıcı adına tescil edilene kadar sahibi ve sorumlusu siz olmaya devam edersiniz.",
+    "acceptOnline": "Satıcı devri çevrimiçi yaparsa {{hours}} iş saati içinde {{service}} üzerinden kabul edip aracı kaydettirin.",
+    "liabilityInsurance": "En az {{amount}} tutarında sorumluluk sigortanız olmalıdır."
   }
 }

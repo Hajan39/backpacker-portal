@@ -16,12 +16,14 @@
     },
     "buyer": {
       "register": "Até quando o veículo tem de ser registado em seu nome e quanto custa?",
-      "check": "Como verificar se há dívidas sobre o veículo ou se é roubado?",
+      "debt": "Como verificar se há dívidas sobre o veículo?",
+      "theft": "Como verificar que o veículo não é roubado?",
       "drive": "Que registo e seguro precisa de ter antes de o levar?"
     },
     "authority": "Site oficial: {{name}}",
     "checked": "Verificado em {{date}}",
-    "outside": "A sua região não está na lista? Pergunte à entidade de registo de veículos do local onde o veículo está registado."
+    "outside": "A sua região não está na lista? Pergunte à entidade de registo de veículos do local onde o veículo está registado.",
+    "open": "Não confirmado aqui, por isso verifique:"
   },
   "form": {
     "title": "Contrato de venda para imprimir",
@@ -56,5 +58,45 @@
     "agreement": "A parte vendedora e a parte compradora registam aqui o que acordaram. O veículo é vendido no estado em que foi visto, com os defeitos conhecidos indicados abaixo.",
     "signature": "Assinatura",
     "signedAt": "Local e data"
+  },
+  "fact": {
+    "tellAuthorityForm": "Comunique a {{authority}} no prazo de {{days}} dias que vendeu o veículo. A comunicação chama-se oficialmente “{{form}}”.",
+    "proofToBuyer": "Dê à parte compradora prova de que tem direito a transferir o registo.",
+    "noDebtSeller": "Certifique-se de que não há dívidas pendentes sobre o veículo.",
+    "transferWithin": "Transfira o registo para o seu nome no prazo de {{days}} dias após a compra.",
+    "debtRegister": "Antes de pagar, verifique em {{register}} se há dívidas sobre o veículo.",
+    "ctpTransfers": "O seguro obrigatório de danos pessoais (CTP) passa para si com a transferência do registo.",
+    "giveCertificate": "Entregue à parte compradora um “{{certificate}}” válido, salvo se o veículo estiver isento.",
+    "recommendSellerTransfer": "{{authority}} recomenda que também retire o registo do seu nome.",
+    "tellNewOwner": "Comunique a {{authority}} no prazo de {{days}} dias a venda, com o nome e a morada do novo proprietário. Caso contrário, há penalização.",
+    "giveBuyer": "Entregue à parte compradora o documento “{{document}}”.",
+    "buyerTell": "Comunique a {{authority}} no prazo de {{days}} dias após a compra que o veículo é agora seu. Caso contrário, há penalização.",
+    "writtenOff": "Em {{register}} pode verificar se o veículo foi dado como perda total. Precisa do VIN.",
+    "sellerTell": "Comunique a {{authority}} que o veículo já não é seu.",
+    "taxRefund": "Depois de comunicar a {{authority}}, o imposto do veículo é cancelado e os meses completos restantes são reembolsados.",
+    "taxBeforeDriving": "Pague o imposto antes de conduzir o veículo. Ele não passa para si com o veículo.",
+    "insureBeforeDriving": "Precisa de seguro antes de usar o veículo na estrada.",
+    "logBookStolen": "Verifique o {{document}}: tem de ter a marca de água “{{mark}}”. Um número de série de {{from1}} a {{to1}} ou de {{from2}} a {{to2}} pode indicar que é roubado.",
+    "matchVin": "Verifique se o VIN e o número do motor coincidem com o {{document}}.",
+    "testHistory": "Verifique se o estado e o histórico do {{certificate}} coincidem com o que a parte vendedora disse.",
+    "testDue": "Um veículo precisa de {{certificate}} a partir desta idade em anos: {{years}}. Alguns antes, e a Irlanda do Norte tem regras próprias.",
+    "bothSign": "Preenche e assina o formulário “{{form}}” juntamente com a parte compradora.",
+    "goTogether": "{{authority}} recomenda vivamente que vá a um “{{place}}” com a parte compradora.",
+    "removePlates": "Retire as suas matrículas do veículo.",
+    "registerWith": "Registe o veículo em {{authority}} no prazo de {{days}} dias após a compra.",
+    "historyTheft": "Um relatório de historial pode mostrar se o veículo foi danificado ou roubado.",
+    "safetyIfRequired": "Entregue um certificado de que o veículo cumpre as normas de segurança, se for exigido.",
+    "mustProvide": "Por lei, tem de entregar à parte compradora o documento “{{document}}”.",
+    "billOfSaleSigned": "Entregue um comprovativo de venda assinado com o seu nome, o nome e a morada da parte compradora, a data e o preço.",
+    "keepPlates": "Guarde as suas matrículas: acompanham quem conduz, não o veículo.",
+    "debtDocument": "Antes de pagar, verifique a informação sobre dívidas no documento “{{document}}”.",
+    "theftMismatch": "Procure erros no documento “{{document}}”, como cor ou quilometragem erradas. Os veículos roubados têm-nos com frequência.",
+    "insuranceToRegister": "Precisa de comprovativo de seguro para registar o veículo.",
+    "lienAgent": "Antes de comprar, peça a um “{{agent}}” que verifique se há um ónus (dívida). Se houver, pode ter de responder por ele.",
+    "billOfSaleShould": "O comprovativo de venda deve indicar a data, os nomes, moradas e identificação de ambas as partes, o veículo com VIN e quilómetros, o preço e a forma de pagamento e quaisquer promessas sobre o estado.",
+    "reuseOwnPlate": "Pode usar a sua matrícula atual no veículo até {{days}} dias antes de transferir o registo. Leve a prova de propriedade e o seguro. Não se aplica a veículos comerciais.",
+    "sellerLiable": "Continua a ser proprietário e responsável pelo veículo até este ser registado em nome da parte compradora.",
+    "acceptOnline": "Se a parte vendedora transferir online, aceite e registe o veículo em {{service}} no prazo de {{hours}} horas úteis.",
+    "liabilityInsurance": "Tem de ter um seguro de responsabilidade civil de pelo menos {{amount}}."
   }
 }

@@ -16,12 +16,14 @@
     },
     "buyer": {
       "register": "Xe phải được sang tên cho bạn trước khi nào và tốn bao nhiêu?",
-      "check": "Làm sao kiểm tra xe còn nợ hay có phải xe bị trộm không?",
+      "debt": "Làm sao kiểm tra xe còn nợ hay không?",
+      "theft": "Làm sao kiểm tra xe không phải xe bị trộm?",
       "drive": "Bạn cần đăng ký và bảo hiểm gì trước khi lái xe đi?"
     },
     "authority": "Trang web chính thức: {{name}}",
     "checked": "Đã kiểm tra ngày {{date}}",
-    "outside": "Không có trong danh sách? Hãy hỏi cơ quan đăng ký xe tại nơi xe được đăng ký."
+    "outside": "Không có trong danh sách? Hãy hỏi cơ quan đăng ký xe tại nơi xe được đăng ký.",
+    "open": "Chưa được xác nhận ở đây, hãy tự tìm hiểu:"
   },
   "form": {
     "title": "Hợp đồng mua bán để in",
@@ -56,5 +58,45 @@
     "agreement": "Người bán và người mua ghi lại tại đây những điều đã thỏa thuận. Xe được bán theo đúng hiện trạng đã xem, kèm các lỗi đã biết liệt kê dưới đây.",
     "signature": "Chữ ký",
     "signedAt": "Địa điểm và ngày"
+  },
+  "fact": {
+    "tellAuthorityForm": "Báo cho {{authority}} trong vòng {{days}} ngày rằng bạn đã bán xe. Tên chính thức của thông báo là “{{form}}”.",
+    "proofToBuyer": "Đưa cho người mua bằng chứng họ có quyền sang tên đăng ký.",
+    "noDebtSeller": "Bảo đảm xe không còn khoản nợ nào.",
+    "transferWithin": "Sang tên đăng ký cho bạn trong vòng {{days}} ngày kể từ khi mua.",
+    "debtRegister": "Trước khi trả tiền, kiểm tra tại {{register}} xem xe có còn nợ không.",
+    "ctpTransfers": "Bảo hiểm bắt buộc cho bên thứ ba (CTP) chuyển sang bạn khi sang tên đăng ký.",
+    "giveCertificate": "Đưa cho người mua “{{certificate}}” còn hiệu lực, trừ khi xe được miễn.",
+    "recommendSellerTransfer": "{{authority}} khuyên bạn cũng tự chuyển đăng ký ra khỏi tên mình.",
+    "tellNewOwner": "Báo cho {{authority}} trong vòng {{days}} ngày về việc bán xe, kèm họ tên và địa chỉ chủ mới. Không báo sẽ bị phạt.",
+    "giveBuyer": "Đưa cho người mua giấy “{{document}}”.",
+    "buyerTell": "Trong vòng {{days}} ngày sau khi mua, báo cho {{authority}} rằng xe giờ là của bạn. Không báo sẽ bị phạt.",
+    "writtenOff": "Bạn có thể kiểm tra tại {{register}} xem xe đã bị xóa sổ do hư hỏng toàn bộ chưa. Cần số VIN.",
+    "sellerTell": "Báo cho {{authority}} rằng bạn không còn sở hữu xe.",
+    "taxRefund": "Sau khi báo cho {{authority}}, thuế xe được hủy và các tháng tròn còn lại được hoàn tiền.",
+    "taxBeforeDriving": "Nộp thuế xe trước khi lái. Thuế không chuyển sang bạn cùng với xe.",
+    "insureBeforeDriving": "Bạn cần có bảo hiểm trước khi dùng xe trên đường.",
+    "logBookStolen": "Kiểm tra {{document}}: phải có hình chìm “{{mark}}”. Số sê-ri từ {{from1}} đến {{to1}} hoặc từ {{from2}} đến {{to2}} có thể là giấy bị đánh cắp.",
+    "matchVin": "Kiểm tra VIN và số máy có khớp với {{document}} không.",
+    "testHistory": "Kiểm tra tình trạng và lịch sử {{certificate}} có khớp với lời người bán không.",
+    "testDue": "Xe cần {{certificate}} từ độ tuổi (năm): {{years}}. Một số cần sớm hơn, và Bắc Ireland có quy định riêng.",
+    "bothSign": "Bạn và người mua cùng điền và ký mẫu “{{form}}”.",
+    "goTogether": "{{authority}} đặc biệt khuyên bạn cùng người mua đến một “{{place}}”.",
+    "removePlates": "Tháo biển số của bạn khỏi xe.",
+    "registerWith": "Đăng ký xe với {{authority}} trong vòng {{days}} ngày sau khi mua.",
+    "historyTheft": "Báo cáo lịch sử xe có thể cho biết xe từng bị hư hại hay bị trộm.",
+    "safetyIfRequired": "Đưa cho người mua giấy chứng nhận xe đạt tiêu chuẩn an toàn, nếu được yêu cầu.",
+    "mustProvide": "Theo luật, bạn phải đưa cho người mua giấy “{{document}}”.",
+    "billOfSaleSigned": "Đưa giấy bán xe đã ký, ghi tên bạn, tên và địa chỉ người mua, ngày và giá.",
+    "keepPlates": "Giữ lại biển số: biển đi theo người lái, không theo xe.",
+    "debtDocument": "Trước khi trả tiền, kiểm tra thông tin nợ trong “{{document}}”.",
+    "theftMismatch": "Tìm điểm sai trong “{{document}}”, như sai màu hay số công-tơ-mét. Xe bị trộm thường có.",
+    "insuranceToRegister": "Bạn cần giấy tờ bảo hiểm để đăng ký xe.",
+    "lienAgent": "Trước khi mua, nhờ “{{agent}}” kiểm tra quyền cầm giữ (nợ). Nếu có, bạn có thể phải chịu trách nhiệm.",
+    "billOfSaleShould": "Giấy bán xe nên ghi ngày, tên, địa chỉ và giấy tờ tùy thân của hai bên, xe kèm VIN và số ki-lô-mét, giá và cách thanh toán, cùng mọi cam kết về tình trạng xe.",
+    "reuseOwnPlate": "Bạn có thể dùng biển số hiện có của mình trên xe tối đa {{days}} ngày trước khi sang tên. Mang theo giấy tờ sở hữu và bảo hiểm. Không áp dụng cho xe thương mại.",
+    "sellerLiable": "Bạn vẫn là chủ và chịu trách nhiệm về xe cho đến khi xe được đăng ký tên người mua.",
+    "acceptOnline": "Nếu người bán chuyển xe trực tuyến, hãy chấp nhận và đăng ký xe trên {{service}} trong vòng {{hours}} giờ làm việc.",
+    "liabilityInsurance": "Bạn phải có bảo hiểm trách nhiệm dân sự tối thiểu {{amount}}."
   }
 }

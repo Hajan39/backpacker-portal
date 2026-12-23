@@ -1,12 +1,8 @@
 import { useTranslation } from "react-i18next";
-import type { Region } from "./regions";
+import { QUESTIONS, type Region, type Side } from "./regions";
 
-const SIDES = [
-  { side: "seller", questions: ["report", "certificate", "papers"] },
-  { side: "buyer", questions: ["register", "check", "drive"] },
-] as const;
-
-const LINK = "break-words text-primary-700 underline";
+const LINK = "break-all text-primary-700 underline";
+const SIDES: Side[] = ["seller", "buyer"];
 
 /** Checked facts where we have them, otherwise what to ask the authority. */
 export const RegionSteps: React.FC<{ region: Region }> = ({ region }) => {
@@ -22,34 +18,45 @@ export const RegionSteps: React.FC<{ region: Region }> = ({ region }) => {
         </p>
       )}
       <div className="grid gap-4 sm:grid-cols-2">
-        {SIDES.map(({ side, questions }) => {
+        {SIDES.map((side) => {
           const facts = region.facts.filter((fact) => fact.side === side);
+          const open = QUESTIONS[side].filter(
+            (question) => !facts.some((fact) => fact.answers === question)
+          );
           return (
-            <section key={side}>
+            <section className="min-w-0" key={side}>
               <h3 className="font-semibold text-lg text-slate-900">
                 {t(`steps.${side}Title`)}
               </h3>
+              {facts.length > 0 && (
+                <ul className="mt-2 list-disc space-y-2 pl-5 text-slate-700 text-sm">
+                  {facts.map((fact) => (
+                    <li key={fact.key}>
+                      {t(`fact.${fact.key}`, { ...fact.params })}
+                      <span className="block text-slate-600 text-xs">
+                        <a
+                          className={LINK}
+                          href={fact.source}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
+                          {fact.source}
+                        </a>{" "}
+                        · {t("steps.checked", { date: date(fact.checked) })}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {facts.length > 0 && open.length > 0 && (
+                <p className="mt-3 font-medium text-slate-900 text-sm">
+                  {t("steps.open")}
+                </p>
+              )}
               <ul className="mt-2 list-disc space-y-2 pl-5 text-slate-700 text-sm">
-                {facts.length > 0
-                  ? facts.map((fact) => (
-                      <li key={fact.key}>
-                        {t(`fact.${fact.key}`, { ...fact.params })}
-                        <span className="block text-slate-600 text-xs">
-                          <a
-                            className={LINK}
-                            href={fact.source}
-                            rel="noopener noreferrer"
-                            target="_blank"
-                          >
-                            {fact.source}
-                          </a>{" "}
-                          · {t("steps.checked", { date: date(fact.checked) })}
-                        </span>
-                      </li>
-                    ))
-                  : questions.map((question) => (
-                      <li key={question}>{t(`steps.${side}.${question}`)}</li>
-                    ))}
+                {open.map((question) => (
+                  <li key={question}>{t(`steps.${side}.${question}`)}</li>
+                ))}
               </ul>
             </section>
           );

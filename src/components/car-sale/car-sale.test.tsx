@@ -88,9 +88,15 @@ describe("RegionSteps", () => {
           id: "test",
           country: "GB",
           authorities: [],
-          // Made up for the test: the key shows as it has no sentence.
+          // Made up for the test.
           facts: [
-            { side: "seller", key: "test", source, checked: "2026-12-23" },
+            {
+              side: "seller",
+              key: "proofToBuyer",
+              answers: "papers",
+              source,
+              checked: "2026-12-23",
+            },
           ],
         }}
       />
@@ -100,5 +106,9 @@ describe("RegionSteps", () => {
       source
     );
     expect(screen.getByText(/23\. 12\. 2026/)).toBeInTheDocument();
+    // The answered question goes; the others stay listed as open.
+    const { steps } = load("cs");
+    expect(screen.queryByText(steps.seller.papers)).not.toBeInTheDocument();
+    expect(screen.getByText(steps.seller.report)).toBeInTheDocument();
   });
 });

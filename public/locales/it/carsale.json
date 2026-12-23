@@ -16,12 +16,14 @@
     },
     "buyer": {
       "register": "Entro quando il veicolo va intestato a te e quanto costa?",
-      "check": "Come puoi controllare che sul veicolo non ci siano debiti o che non sia rubato?",
+      "debt": "Come puoi controllare che sul veicolo non ci siano debiti?",
+      "theft": "Come puoi controllare che il veicolo non sia rubato?",
       "drive": "Quale immatricolazione e assicurazione ti servono prima di partire?"
     },
     "authority": "Sito ufficiale: {{name}}",
     "checked": "Verificato il {{date}}",
-    "outside": "Non è nell'elenco? Chiedi all'ente di immatricolazione del luogo in cui il veicolo è registrato."
+    "outside": "Non è nell'elenco? Chiedi all'ente di immatricolazione del luogo in cui il veicolo è registrato.",
+    "open": "Qui non è confermato, quindi verificalo:"
   },
   "form": {
     "title": "Contratto di vendita da stampare",
@@ -56,5 +58,45 @@
     "agreement": "La parte venditrice e la parte acquirente annotano qui quanto concordato. Il veicolo è venduto visto e piaciuto, con i difetti noti elencati di seguito.",
     "signature": "Firma",
     "signedAt": "Luogo e data"
+  },
+  "fact": {
+    "tellAuthorityForm": "Comunica a {{authority}} entro {{days}} giorni che hai venduto il veicolo. La comunicazione si chiama ufficialmente «{{form}}».",
+    "proofToBuyer": "Dai alla parte acquirente la prova che ha diritto a trasferire l'immatricolazione.",
+    "noDebtSeller": "Assicurati che sul veicolo non restino debiti.",
+    "transferWithin": "Trasferisci l'immatricolazione a tuo nome entro {{days}} giorni dall'acquisto.",
+    "debtRegister": "Prima di pagare, controlla in {{register}} se sul veicolo ci sono debiti.",
+    "ctpTransfers": "L'assicurazione obbligatoria per danni alle persone (CTP) passa a te con il trasferimento dell'immatricolazione.",
+    "giveCertificate": "Consegna alla parte acquirente un «{{certificate}}» valido, salvo esenzione del veicolo.",
+    "recommendSellerTransfer": "{{authority}} raccomanda che anche tu tolga l'immatricolazione dal tuo nome.",
+    "tellNewOwner": "Comunica a {{authority}} entro {{days}} giorni la vendita, con nome e indirizzo del nuovo proprietario. Altrimenti è prevista una sanzione.",
+    "giveBuyer": "Consegna alla parte acquirente il documento «{{document}}».",
+    "buyerTell": "Comunica a {{authority}} entro {{days}} giorni dall'acquisto che il veicolo ora è tuo. Altrimenti è prevista una sanzione.",
+    "writtenOff": "In {{register}} puoi controllare se il veicolo è stato dichiarato rottame. Serve il VIN.",
+    "sellerTell": "Comunica a {{authority}} che il veicolo non è più tuo.",
+    "taxRefund": "Dopo la comunicazione a {{authority}}, la tassa del veicolo viene annullata e i mesi interi residui rimborsati.",
+    "taxBeforeDriving": "Paga la tassa prima di guidare il veicolo. Non passa a te insieme al veicolo.",
+    "insureBeforeDriving": "Ti serve un'assicurazione prima di usare il veicolo su strada.",
+    "logBookStolen": "Controlla il {{document}}: deve avere la filigrana «{{mark}}». Un numero di serie da {{from1}} a {{to1}} o da {{from2}} a {{to2}} può indicare che è rubato.",
+    "matchVin": "Controlla che VIN e numero del motore corrispondano al {{document}}.",
+    "testHistory": "Controlla che stato e storico del {{certificate}} corrispondano a quanto detto dalla parte venditrice.",
+    "testDue": "Un veicolo richiede il {{certificate}} da questa età in anni: {{years}}. Alcuni prima, e l'Irlanda del Nord ha regole proprie.",
+    "bothSign": "Tu e la parte acquirente compilate e firmate il modulo «{{form}}».",
+    "goTogether": "{{authority}} raccomanda vivamente di andare da un «{{place}}» insieme alla parte acquirente.",
+    "removePlates": "Togli le tue targhe dal veicolo.",
+    "registerWith": "Immatricola il veicolo presso {{authority}} entro {{days}} giorni dall'acquisto.",
+    "historyTheft": "Un rapporto sulla storia del veicolo può indicare se è stato danneggiato o rubato.",
+    "safetyIfRequired": "Consegna un certificato che il veicolo rispetta le norme di sicurezza, se richiesto.",
+    "mustProvide": "Per legge devi consegnare alla parte acquirente il documento «{{document}}».",
+    "billOfSaleSigned": "Consegna un atto di vendita firmato con il tuo nome, nome e indirizzo della parte acquirente, data e prezzo.",
+    "keepPlates": "Tieni le tue targhe: seguono chi guida, non il veicolo.",
+    "debtDocument": "Prima di pagare, controlla le informazioni sui debiti nel documento «{{document}}».",
+    "theftMismatch": "Cerca errori nel documento «{{document}}», come colore o chilometraggio sbagliati. I veicoli rubati spesso ne hanno.",
+    "insuranceToRegister": "Per immatricolare il veicolo serve la prova dell'assicurazione.",
+    "lienAgent": "Prima di comprare, fai verificare da un «{{agent}}» se c'è un privilegio (debito). Se c'è, potresti risponderne.",
+    "billOfSaleShould": "L'atto di vendita dovrebbe indicare data, nomi, indirizzi e documenti di entrambe le parti, il veicolo con VIN e chilometri, prezzo e modalità di pagamento ed eventuali promesse sulle condizioni.",
+    "reuseOwnPlate": "Puoi usare la tua targa attuale sul veicolo fino a {{days}} giorni prima di trasferire l'immatricolazione. Porta con te la prova di proprietà e l'assicurazione. Non vale per i veicoli commerciali.",
+    "sellerLiable": "Resti proprietario e responsabile del veicolo finché non è immatricolato a nome della parte acquirente.",
+    "acceptOnline": "Se la parte venditrice fa il trasferimento online, accettalo e immatricola il veicolo in {{service}} entro {{hours}} ore lavorative.",
+    "liabilityInsurance": "Devi avere un'assicurazione di responsabilità civile di almeno {{amount}}."
   }
 }

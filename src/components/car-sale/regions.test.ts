@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { readPrefill } from "./contract";
-import { REGIONS } from "./regions";
+import { QUESTIONS, REGIONS } from "./regions";
 
 const OFFICIAL_HOSTS =
   /(\.gov\.au|^nt\.gov\.au|\.govt\.nz|^www\.icbc\.com|^www\.alberta\.ca|^www\.ontario\.ca|\.gouv\.qc\.ca|^www\.gov\.uk|^www\.gov\.ie)$/;
@@ -28,8 +28,30 @@ describe("car sale regions", () => {
     for (const fact of REGIONS.flatMap((r) => r.facts)) {
       expect(official(fact.source), fact.source).toBe(true);
       expect(fact.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(texts.fact?.[fact.key], fact.key).toBeTruthy();
+      const sentence: string = texts.fact[fact.key];
+      expect(sentence, fact.key).toBeTruthy();
+      const wanted = [...sentence.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]);
+      expect(Object.keys(fact.params ?? {}).sort(), fact.key).toEqual(
+        [...new Set(wanted)].sort()
+      );
     }
+  });
+
+  it("answers only questions of its own side, once per sentence", () => {
+    for (const region of REGIONS) {
+      const keys = region.facts.map((f) => `${f.side}.${f.key}`);
+      expect(new Set(keys).size, region.id).toBe(keys.length);
+      for (const { side, answers } of region.facts) {
+        if (answers) {
+          expect(QUESTIONS[side]).toContain(answers);
+        }
+      }
+    }
+  });
+
+  it("uses every sentence", () => {
+    const used = REGIONS.flatMap((r) => r.facts.map((f) => f.key));
+    expect(Object.keys(texts.fact).sort()).toEqual([...new Set(used)].sort());
   });
 });
 

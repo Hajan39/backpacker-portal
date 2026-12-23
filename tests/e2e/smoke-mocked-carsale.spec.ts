@@ -23,8 +23,10 @@ test("car sale pack fills the printable contract without sending it", async ({
     .getByLabel("Where is the vehicle registered?")
     .selectOption("au-nsw");
   await expect(
-    page.getByRole("link", { name: "Official website: Service NSW" })
+    page.getByRole("link", { name: "Official website: NSW Government" })
   ).toBeVisible();
+  await expect(page.getByText("within 14 days of buying")).toBeVisible();
+  await expect(page.getByText("Checked on").first()).toBeVisible();
 
   await expect(page.getByLabel("Make", { exact: true })).toHaveValue("Toyota");
   await expect(page.getByLabel("Year", { exact: true })).toHaveValue("2008");

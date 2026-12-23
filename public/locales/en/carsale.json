@@ -16,12 +16,14 @@
     },
     "buyer": {
       "register": "By when must the vehicle be registered in your name, and what does it cost?",
-      "check": "How can you check for money owed on the vehicle or for theft?",
+      "debt": "How can you check for money owed on the vehicle?",
+      "theft": "How can you check that the vehicle is not stolen?",
       "drive": "What registration and insurance do you need before you drive away?"
     },
     "authority": "Official website: {{name}}",
     "checked": "Checked on {{date}}",
-    "outside": "Not in the list? Ask the vehicle registration authority where the vehicle is registered."
+    "outside": "Not in the list? Ask the vehicle registration authority where the vehicle is registered.",
+    "open": "Not confirmed here, so look these up:"
   },
   "form": {
     "title": "Sale contract to print",
@@ -56,5 +58,45 @@
     "agreement": "The seller and the buyer record here what they have agreed. The vehicle is sold as seen, with the known defects listed below.",
     "signature": "Signature",
     "signedAt": "Place and date"
+  },
+  "fact": {
+    "tellAuthorityForm": "Tell {{authority}} within {{days}} days that you sold the vehicle. The official name of the notice is “{{form}}”.",
+    "proofToBuyer": "Give the buyer proof that they are entitled to transfer the registration.",
+    "noDebtSeller": "Make sure no money is still owed on the vehicle.",
+    "transferWithin": "Transfer the registration into your name within {{days}} days of buying.",
+    "debtRegister": "Check with {{register}} whether money is owed on the vehicle before you pay.",
+    "ctpTransfers": "The compulsory third party insurance moves to you when the registration is transferred.",
+    "giveCertificate": "Give the buyer a current “{{certificate}}”, unless the vehicle is exempt.",
+    "recommendSellerTransfer": "{{authority}} recommends that you also transfer the registration out of your name yourself.",
+    "tellNewOwner": "Tell {{authority}} within {{days}} days that you sold the vehicle, with the new owner's name and address. There is a penalty if you do not.",
+    "giveBuyer": "Give the buyer the “{{document}}”.",
+    "buyerTell": "Tell {{authority}} within {{days}} days of buying that the vehicle is now yours. There is a penalty if you do not.",
+    "writtenOff": "You can check with {{register}} whether the vehicle has been written off. You need the VIN.",
+    "sellerTell": "Tell {{authority}} that you no longer own the vehicle.",
+    "taxRefund": "After you tell {{authority}}, your vehicle tax is cancelled and full remaining months are refunded.",
+    "taxBeforeDriving": "Tax the vehicle before you drive it. The tax does not pass to you with the vehicle.",
+    "insureBeforeDriving": "You need insurance before you use the vehicle on the road.",
+    "logBookStolen": "Check the {{document}}: it needs a “{{mark}}” watermark. A serial number from {{from1}} to {{to1}} or from {{from2}} to {{to2}} may mean it is stolen.",
+    "matchVin": "Check that the VIN and engine number match the {{document}}.",
+    "testHistory": "Check that the {{certificate}} status and history match what the seller told you.",
+    "testDue": "A vehicle needs an {{certificate}} once it is {{years}} years old. Some need it earlier, and Northern Ireland has its own rules.",
+    "bothSign": "You and the buyer both complete and sign the “{{form}}”.",
+    "goTogether": "{{authority}} strongly recommends that you go to an “{{place}}” together with the buyer.",
+    "removePlates": "Remove your licence plates from the vehicle.",
+    "registerWith": "Register the vehicle with {{authority}} within {{days}} days of buying it.",
+    "historyTheft": "A vehicle history report can show whether the vehicle has been damaged or stolen.",
+    "safetyIfRequired": "Give the buyer a certificate that the vehicle meets safety standards, if one is required.",
+    "mustProvide": "By law you must give the buyer the “{{document}}”.",
+    "billOfSaleSigned": "Give the buyer a signed bill of sale with your name, the buyer's name and address, the date and the price.",
+    "keepPlates": "Keep your licence plates: they stay with the driver, not with the vehicle.",
+    "debtDocument": "Check the debt information in the “{{document}}” before you pay.",
+    "theftMismatch": "Look for mistakes in the “{{document}}”, such as a wrong colour or odometer reading. Stolen vehicles often have them.",
+    "insuranceToRegister": "You need proof of insurance to register the vehicle.",
+    "lienAgent": "Ask an “{{agent}}” to check for a lien (money owed) before you buy. If there is one, you may be responsible for it.",
+    "billOfSaleShould": "The bill of sale should show the date, both parties' names, addresses and identification, the vehicle with its VIN and kilometres, the price and how it is paid, and any promises about its condition.",
+    "reuseOwnPlate": "You may use your own existing plate on the vehicle for up to {{days}} days before you transfer the registration. Carry proof of ownership and insurance. This does not apply to commercial vehicles.",
+    "sellerLiable": "You remain the owner and responsible for the vehicle until it is registered in the buyer's name.",
+    "acceptOnline": "If the seller transfers the vehicle online, accept and register it in {{service}} within {{hours}} business hours.",
+    "liabilityInsurance": "You must have civil liability insurance of at least {{amount}}."
   }
 }

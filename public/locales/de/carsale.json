@@ -16,12 +16,14 @@
     },
     "buyer": {
       "register": "Bis wann muss das Fahrzeug auf dich umgemeldet sein, und was kostet das?",
-      "check": "Wie prüfst du, ob Schulden auf dem Fahrzeug lasten oder es gestohlen ist?",
+      "debt": "Wie prüfst du, ob Schulden auf dem Fahrzeug lasten?",
+      "theft": "Wie prüfst du, ob das Fahrzeug nicht gestohlen ist?",
       "drive": "Welche Zulassung und Versicherung brauchst du, bevor du losfährst?"
     },
     "authority": "Offizielle Website: {{name}}",
     "checked": "Geprüft am {{date}}",
-    "outside": "Nicht in der Liste? Frag die Zulassungsbehörde dort, wo das Fahrzeug zugelassen ist."
+    "outside": "Nicht in der Liste? Frag die Zulassungsbehörde dort, wo das Fahrzeug zugelassen ist.",
+    "open": "Hier nicht bestätigt, also bitte selbst nachsehen:"
   },
   "form": {
     "title": "Kaufvertrag zum Ausdrucken",
@@ -56,5 +58,45 @@
     "agreement": "Verkäuferseite und Käuferseite halten hier fest, was sie vereinbart haben. Das Fahrzeug wird wie besichtigt verkauft, mit den unten aufgeführten bekannten Mängeln.",
     "signature": "Unterschrift",
     "signedAt": "Ort und Datum"
+  },
+  "fact": {
+    "tellAuthorityForm": "Melde {{authority}} innerhalb von {{days}} Tagen, dass du das Fahrzeug verkauft hast. Die Meldung heißt offiziell „{{form}}“.",
+    "proofToBuyer": "Gib der Käuferseite einen Nachweis, dass sie die Zulassung umschreiben darf.",
+    "noDebtSeller": "Stelle sicher, dass auf dem Fahrzeug keine Schulden mehr lasten.",
+    "transferWithin": "Schreibe die Zulassung innerhalb von {{days}} Tagen nach dem Kauf auf dich um.",
+    "debtRegister": "Prüfe vor dem Bezahlen bei {{register}}, ob Schulden auf dem Fahrzeug lasten.",
+    "ctpTransfers": "Die Pflichtversicherung für Personenschäden (CTP) geht mit der Umschreibung auf dich über.",
+    "giveCertificate": "Gib der Käuferseite ein gültiges „{{certificate}}“, sofern das Fahrzeug nicht befreit ist.",
+    "recommendSellerTransfer": "{{authority}} empfiehlt, dass du die Zulassung auch selbst von deinem Namen abmeldest.",
+    "tellNewOwner": "Melde {{authority}} innerhalb von {{days}} Tagen den Verkauf mit Name und Anschrift der neuen Besitzer. Sonst droht eine Strafe.",
+    "giveBuyer": "Gib der Käuferseite das Dokument „{{document}}“.",
+    "buyerTell": "Melde {{authority}} innerhalb von {{days}} Tagen nach dem Kauf, dass das Fahrzeug jetzt dir gehört. Sonst droht eine Strafe.",
+    "writtenOff": "Bei {{register}} kannst du prüfen, ob das Fahrzeug als Totalschaden abgeschrieben wurde. Dafür brauchst du die FIN.",
+    "sellerTell": "Melde {{authority}}, dass dir das Fahrzeug nicht mehr gehört.",
+    "taxRefund": "Nach der Meldung an {{authority}} wird die Kfz-Steuer beendet und volle Restmonate werden erstattet.",
+    "taxBeforeDriving": "Versteuere das Fahrzeug, bevor du damit fährst. Die Steuer geht nicht mit dem Fahrzeug auf dich über.",
+    "insureBeforeDriving": "Bevor du das Fahrzeug auf der Straße nutzt, brauchst du eine Versicherung.",
+    "logBookStolen": "Prüfe das {{document}}: Es braucht ein Wasserzeichen „{{mark}}“. Eine Seriennummer von {{from1}} bis {{to1}} oder von {{from2}} bis {{to2}} kann bedeuten, dass es gestohlen ist.",
+    "matchVin": "Prüfe, ob FIN und Motornummer mit dem {{document}} übereinstimmen.",
+    "testHistory": "Prüfe, ob Status und Verlauf von {{certificate}} zu den Angaben der Verkäuferseite passen.",
+    "testDue": "Ein Fahrzeug braucht {{certificate}} ab diesem Alter in Jahren: {{years}}. Manche früher; in Nordirland gelten eigene Regeln.",
+    "bothSign": "Du und die Käuferseite füllt beide das Formular „{{form}}“ aus und unterschreibt es.",
+    "goTogether": "{{authority}} empfiehlt dringend, gemeinsam mit der Käuferseite zu einem „{{place}}“ zu gehen.",
+    "removePlates": "Entferne deine Kennzeichen vom Fahrzeug.",
+    "registerWith": "Melde das Fahrzeug innerhalb von {{days}} Tagen nach dem Kauf bei {{authority}} an.",
+    "historyTheft": "Ein Fahrzeughistorienbericht kann zeigen, ob das Fahrzeug beschädigt oder gestohlen wurde.",
+    "safetyIfRequired": "Gib der Käuferseite eine Bescheinigung, dass das Fahrzeug die Sicherheitsstandards erfüllt, falls sie verlangt wird.",
+    "mustProvide": "Du musst der Käuferseite gesetzlich das Dokument „{{document}}“ übergeben.",
+    "billOfSaleSigned": "Gib der Käuferseite einen unterschriebenen Verkaufsbeleg mit deinem Namen, Name und Anschrift der Käuferseite, Datum und Preis.",
+    "keepPlates": "Behalte deine Kennzeichen: Sie gehören zur fahrenden Person, nicht zum Fahrzeug.",
+    "debtDocument": "Prüfe vor dem Bezahlen die Angaben zu Schulden im Dokument „{{document}}“.",
+    "theftMismatch": "Achte im Dokument „{{document}}“ auf Fehler, etwa bei Farbe oder Kilometerstand. Gestohlene Fahrzeuge haben sie oft.",
+    "insuranceToRegister": "Für die Anmeldung brauchst du einen Versicherungsnachweis.",
+    "lienAgent": "Lass vor dem Kauf über „{{agent}}“ prüfen, ob ein Pfandrecht (offene Schulden) besteht. Falls ja, haftest du womöglich dafür.",
+    "billOfSaleShould": "Der Verkaufsbeleg sollte Datum, Namen, Anschriften und Ausweisdaten beider Seiten, das Fahrzeug mit FIN und Kilometerstand, Preis und Zahlungsweise sowie Zusagen zum Zustand enthalten.",
+    "reuseOwnPlate": "Du darfst dein vorhandenes Kennzeichen bis zu {{days}} Tage am Fahrzeug nutzen, bevor du die Zulassung umschreibst. Führe Eigentums- und Versicherungsnachweis mit. Gilt nicht für Nutzfahrzeuge.",
+    "sellerLiable": "Du bleibst Eigentümer und verantwortlich, bis das Fahrzeug auf die Käuferseite zugelassen ist.",
+    "acceptOnline": "Überträgt die Verkäuferseite online, bestätige und registriere das Fahrzeug in {{service}} innerhalb von {{hours}} Geschäftsstunden.",
+    "liabilityInsurance": "Du brauchst eine Haftpflichtversicherung über mindestens {{amount}}."
   }
 }
