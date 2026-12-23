@@ -119,6 +119,44 @@ describe("api/notify", () => {
   });
 });
 
+describe("api/notify push", () => {
+  it("forgets only the devices that withdrew their consent", async () => {
+    const keys = await crypto.subtle.generateKey(
+      { name: "ECDSA", namedCurve: "P-256" },
+      true,
+      ["sign"]
+    );
+    const raw = await crypto.subtle.exportKey("raw", keys.publicKey);
+    vi.stubEnv(
+      "VITE_VAPID_PUBLIC_KEY",
+      Buffer.from(raw).toString("base64url")
+    );
+    vi.stubEnv(
+      "VAPID_PRIVATE_KEY",
+      (await crypto.subtle.exportKey("jwk", keys.privateKey)).d as string
+    );
+    const [good, gone] = ["good", "gone"].map(
+      (name) => `https://fcm.googleapis.com/fcm/send/${name}`
+    );
+    serve([{ ...item, email: null, endpoints: [good, gone] }]);
+    const others = fetchMock.getMockImplementation();
+    fetchMock.mockImplementation((url: string, init: RequestInit) => {
+      if (url === good || url === gone) {
+        return Promise.resolve(
+          new Response(null, { status: url === good ? 201 : 410 })
+        );
+      }
+      return others?.(url, init);
+    });
+
+    expect(await (await cron()).json()).toMatchObject({ pushed: 1 });
+    const removed = calls("push_subscriptions");
+    expect(removed).toHaveLength(1);
+    expect(removed[0][0]).toContain(encodeURIComponent(gone));
+    expect(removed[0][1].method).toBe("DELETE");
+  });
+});
+
 describe("push", () => {
   async function newVapid() {
     const keys = await crypto.subtle.generateKey(

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import {
-  expectClean,
+  expectOnlyErrors,
   type Member,
   newMember,
   signIn,
@@ -94,5 +94,5 @@ test("one member cannot flood the site", async ({ browser }) => {
     page.getByText("Too many requests. Please wait a moment and try again.")
   ).toBeVisible();
   await expect(page.locator("#contact-message")).toHaveValue("One more");
-  expectClean(page);
+  expectOnlyErrors(page, ["429 POST /rest/v1/contact_submissions"]);
 });

@@ -50,3 +50,20 @@ describe("who may change an application", () => {
     expect(changes()).toEqual([]);
   });
 });
+
+describe("extending an ad", () => {
+  const extendWith = (answer: Record<string, unknown>) => {
+    db.from.mockImplementation(recordQueries(answer).from);
+    return JobsService.extendJob("job");
+  };
+
+  it("says so when nothing was extended", async () => {
+    await expect(extendWith({ data: [], error: null })).rejects.toThrow();
+    await expect(
+      extendWith({ data: null, error: { message: "no" } })
+    ).rejects.toThrow();
+    await expect(
+      extendWith({ data: [{ id: "job" }], error: null })
+    ).resolves.toBeUndefined();
+  });
+});

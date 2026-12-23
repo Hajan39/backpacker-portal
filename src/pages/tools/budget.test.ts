@@ -7,6 +7,7 @@ import {
   parseBudgetSearch,
   visaCost,
 } from "./budget";
+import { GB } from "./facts";
 
 const none = {
   accommodation: 0,
@@ -109,6 +110,16 @@ describe("address", () => {
     expect(values).toMatchObject({ wage: 23.95, visa: 870, flight: "" });
     expect(values).toMatchObject({ accommodation: "", food: "" });
     expect(fieldValues({ wage: "" }, "2026-12-23").wage).toBe("");
+    expect(visaCost("IE")).toBeUndefined();
+  });
+});
+
+describe("visa cost", () => {
+  it("adds the British health surcharge for every year of the visa", () => {
+    expect(visaCost("GB")).toBe(
+      GB.visaFee + GB.surchargePerYear + GB.surchargePerYear
+    );
+    expect(GB.visaYears).toBe(2);
     expect(visaCost("IE")).toBeUndefined();
   });
 });

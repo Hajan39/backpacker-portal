@@ -84,6 +84,11 @@ export function expectClean(...pages: Page[]) {
   }
 }
 
+/** The refusals a test asks for, and nothing else. */
+export function expectOnlyErrors(page: Page, errors: string[]) {
+  expect(pageErrors.get(page)).toEqual(errors);
+}
+
 /** The server refuses to sign out an account that no longer exists. */
 export function expectOnlyGoneAccount(page: Page) {
   expect(pageErrors.get(page)).toEqual([
