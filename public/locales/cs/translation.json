@@ -990,7 +990,11 @@
       "menu": "Moje nabídky práce",
       "title": "Moje nabídky práce",
       "deleteConfirm": "Smazat nabídku práce",
-      "deleteConfirmDesc": "Smazat „{{title}}“? Tuto akci nelze vrátit zpět."
+      "deleteConfirmDesc": "Smazat „{{title}}“? Tuto akci nelze vrátit zpět.",
+      "validUntil": "Zobrazuje se do {{date}}",
+      "expired": "Od {{date}} se už nezobrazuje",
+      "extend": "Prodloužit o {{days}} dní",
+      "extended": "Inzerát je prodloužený"
     },
     "noJobsDescription": "Zkuste upravit vyhledávání nebo filtry",
     "noJobsFound": "Nebyly nalezeny žádné práce",
@@ -1086,7 +1090,8 @@
       "report": "Nahlásit nabídku",
       "reportSubject": "Nahlášení nabídky",
       "guide": "Průvodce working holiday: {{country}}",
-      "more": "Další podobné nabídky"
+      "more": "Další podobné nabídky",
+      "expired": "Tato nabídka už není otevřená."
     },
     "saved": {
       "title": "Uložené nabídky",
@@ -2224,7 +2229,8 @@
       "blocked": "Upozornění jsou zakázaná v nastavení prohlížeče.",
       "iosHint": "Na iPhonu si web nejdřív přidej na plochu."
     },
-    "plan_shared": "Máš přístup k cestovnímu plánu {{title}}"
+    "plan_shared": "Máš přístup k cestovnímu plánu {{title}}",
+    "job_expiring": "Inzerát {{title}} brzy vyprší. Platí-li dál, prodluž ho."
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",

@@ -960,7 +960,11 @@
       "menu": "我的招聘信息",
       "title": "我的招聘信息",
       "deleteConfirm": "删除招聘信息",
-      "deleteConfirmDesc": "要删除“{{title}}”吗？此操作无法撤销。"
+      "deleteConfirmDesc": "要删除“{{title}}”吗？此操作无法撤销。",
+      "validUntil": "展示至 {{date}}",
+      "expired": "已于 {{date}} 过期，不再展示",
+      "extend": "延长 {{days}} 天",
+      "extended": "你的招聘信息已延长"
     },
     "noJobsDescription": "试试调整搜索或筛选条件",
     "noJobsFound": "未找到工作",
@@ -1053,7 +1057,8 @@
       "report": "举报这份工作",
       "reportSubject": "招聘信息举报",
       "guide": "打工度假指南：{{country}}",
-      "more": "更多类似工作"
+      "more": "更多类似工作",
+      "expired": "该职位已停止招聘。"
     },
     "saved": {
       "title": "收藏的工作",
@@ -1919,7 +1924,8 @@
       "blocked": "通知已在浏览器设置中被屏蔽。",
       "iosHint": "在 iPhone 上，请先将网站添加到主屏幕。"
     },
-    "plan_shared": "你已被加入旅行计划“{{title}}”"
+    "plan_shared": "你已被加入旅行计划“{{title}}”",
+    "job_expiring": "你的招聘信息“{{title}}”即将过期。如仍在招聘，请延长。"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",

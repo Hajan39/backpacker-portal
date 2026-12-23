@@ -960,7 +960,11 @@
       "menu": "自分の求人",
       "title": "自分の求人",
       "deleteConfirm": "求人を削除",
-      "deleteConfirmDesc": "「{{title}}」を削除しますか？この操作は元に戻せません。"
+      "deleteConfirmDesc": "「{{title}}」を削除しますか？この操作は元に戻せません。",
+      "validUntil": "{{date}}まで表示",
+      "expired": "{{date}}に期限切れとなり、表示されていません",
+      "extend": "{{days}}日間延長",
+      "extended": "求人を延長しました"
     },
     "noJobsDescription": "検索語や絞り込み条件を変えてみてください",
     "noJobsFound": "求人が見つかりません",
@@ -1053,7 +1057,8 @@
       "report": "この求人を報告",
       "reportSubject": "求人の報告",
       "guide": "ワーキングホリデーガイド：{{country}}",
-      "more": "似た求人をもっと見る"
+      "more": "似た求人をもっと見る",
+      "expired": "この求人の募集は終了しました。"
     },
     "saved": {
       "title": "保存した求人",
@@ -1919,7 +1924,8 @@
       "blocked": "ブラウザの設定で通知がブロックされています。",
       "iosHint": "iPhoneでは、先にサイトをホーム画面に追加してください。"
     },
-    "plan_shared": "旅行プラン「{{title}}」に追加されました"
+    "plan_shared": "旅行プラン「{{title}}」に追加されました",
+    "job_expiring": "求人「{{title}}」はまもなく期限切れになります。募集中の場合は延長してください。"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",

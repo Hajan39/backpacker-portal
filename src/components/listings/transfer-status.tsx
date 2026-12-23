@@ -339,18 +339,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
             confirmAsSellerMutation.error ||
             cancelTransferMutation.error) && (
             <div className="rounded-lg bg-destructive/10 p-3 text-destructive text-sm">
-              {(() => {
-                if (confirmAsBuyerMutation.error instanceof Error) {
-                  return confirmAsBuyerMutation.error.message;
-                }
-                if (confirmAsSellerMutation.error instanceof Error) {
-                  return confirmAsSellerMutation.error.message;
-                }
-                if (cancelTransferMutation.error instanceof Error) {
-                  return cancelTransferMutation.error.message;
-                }
-                return t("common.error", "An error occurred");
-              })()}
+              {t("common.error", "An error occurred")}
             </div>
           )}
 

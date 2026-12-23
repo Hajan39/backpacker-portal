@@ -1,24 +1,31 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { useJobs } from "@contexts/jobs/jobs-context";
 import { useUser } from "@contexts/user/user-context";
-import { JobsService } from "@services/jobs/jobs-service";
-import { useQuery } from "@tanstack/react-query";
+import {
+  DEFAULT_VALIDITY_DAYS,
+  JobsService,
+} from "@services/jobs/jobs-service";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Briefcase, Calendar, DollarSign, Users } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import type { Job } from "@/types/jobs";
+import { formatDate } from "@/utils/format-date";
+import { isJobExpired } from "@/utils/job-expiry";
 import { MyJobsPageSEO } from "../../components/seo/seo-wrapper";
 
 const MyJobsPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser, isSessionReady } = useAuth();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { profile } = useUser();
   const { deleteJob } = useJobs();
   const [jobToDelete, setJobToDelete] = useState<Job | null>(null);
@@ -34,12 +41,20 @@ const MyJobsPage: React.FC = () => {
     data: jobs = [],
     isLoading: loading,
     isError,
-    error,
     refetch,
   } = useQuery<Job[], Error>({
     queryKey: ["my-jobs", currentUser?.id],
     queryFn: () => JobsService.getMyJobs(currentUser!),
     enabled: isSessionReady && !!currentUser,
+  });
+
+  const extend = useMutation({
+    mutationFn: JobsService.extendJob,
+    onSuccess: () => {
+      toast.success(t("jobs.my.extended"));
+      queryClient.invalidateQueries({ queryKey: ["my-jobs"] });
+    },
+    onError: () => toast.error(t("common.error", "Something went wrong")),
   });
 
   if (!currentUser) {
@@ -78,11 +93,7 @@ const MyJobsPage: React.FC = () => {
         )}
         emptyIcon={Briefcase}
         emptyTitle={t("jobs.my.emptyTitle", "No job offers")}
-        error={
-          isError
-            ? error?.message || t("common.error", "Something went wrong")
-            : null
-        }
+        error={isError ? t("common.error", "Something went wrong") : null}
         heroAnimatedIcons={[
           {
             icon: Briefcase,
@@ -119,7 +130,31 @@ const MyJobsPage: React.FC = () => {
               <div className="text-gray-600 text-sm">
                 {job.company} • {job.location}
               </div>
-              <div className="mt-3 flex items-center gap-3">
+              {job.valid_until && (
+                <p
+                  className={`mt-2 text-sm ${isJobExpired(job) ? "font-medium text-amber-800" : "text-gray-600"}`}
+                >
+                  {isJobExpired(job)
+                    ? t("jobs.my.expired", {
+                        date: formatDate(job.valid_until),
+                      })
+                    : t("jobs.my.validUntil", {
+                        date: formatDate(job.valid_until),
+                      })}
+                </p>
+              )}
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                {job.valid_until && (
+                  <Button
+                    disabled={extend.isPending}
+                    onClick={() => extend.mutate(job.id)}
+                    size="sm"
+                    type="button"
+                    variant="outline"
+                  >
+                    {t("jobs.my.extend", { days: DEFAULT_VALIDITY_DAYS })}
+                  </Button>
+                )}
                 <Link
                   className="inline-flex items-center rounded-md bg-primary-600 px-3 py-1.5 text-sm text-white hover:bg-primary-700"
                   params={{ id: job.id }}

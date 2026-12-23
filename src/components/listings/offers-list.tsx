@@ -257,15 +257,7 @@ export function OffersList({
                 {/* Error Display */}
                 {(acceptOfferMutation.error || rejectOfferMutation.error) && (
                   <div className="rounded-lg bg-destructive/10 p-3 text-destructive text-sm">
-                    {(() => {
-                      if (acceptOfferMutation.error instanceof Error) {
-                        return acceptOfferMutation.error.message;
-                      }
-                      if (rejectOfferMutation.error instanceof Error) {
-                        return rejectOfferMutation.error.message;
-                      }
-                      return t("listings.offers.error", "An error occurred");
-                    })()}
+                    {t("listings.offers.error", "An error occurred")}
                   </div>
                 )}
               </div>

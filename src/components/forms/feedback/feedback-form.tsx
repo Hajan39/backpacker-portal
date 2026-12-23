@@ -61,12 +61,11 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
         // Reset form after successful submission
         form.reset();
         onSuccess?.();
-      } catch (err: unknown) {
+      } catch (err) {
+        console.error(err);
         showError(
           t("feedback.submitError", "Failed to submit feedback"),
-          err instanceof Error
-            ? err.message
-            : t("common.tryAgain", "Please try again")
+          t("common.tryAgain", "Please try again")
         );
       } finally {
         setLoading(false);

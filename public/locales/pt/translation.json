@@ -960,7 +960,11 @@
       "menu": "Minhas vagas",
       "title": "Minhas vagas",
       "deleteConfirm": "Excluir vaga",
-      "deleteConfirmDesc": "Excluir “{{title}}”? Esta ação não pode ser desfeita."
+      "deleteConfirmDesc": "Excluir “{{title}}”? Esta ação não pode ser desfeita.",
+      "validUntil": "Visível até {{date}}",
+      "expired": "Expirou em {{date}} e já não aparece",
+      "extend": "Prolongar por {{days}} dias",
+      "extended": "O teu anúncio foi prolongado"
     },
     "noJobsDescription": "Tente ajustar a pesquisa ou os filtros",
     "noJobsFound": "Nenhuma vaga encontrada",
@@ -1055,7 +1059,8 @@
       "report": "Denunciar esta vaga",
       "reportSubject": "Denúncia de vaga",
       "guide": "Guia de working holiday: {{country}}",
-      "more": "Mais vagas como esta"
+      "more": "Mais vagas como esta",
+      "expired": "Esta vaga já não está aberta."
     },
     "saved": {
       "title": "Vagas salvas",
@@ -1921,7 +1926,8 @@
       "blocked": "As notificações estão bloqueadas nas configurações do seu navegador.",
       "iosHint": "No iPhone, primeiro adicione o site à tela de início."
     },
-    "plan_shared": "Você tem acesso ao plano de viagem {{title}}"
+    "plan_shared": "Você tem acesso ao plano de viagem {{title}}",
+    "job_expiring": "O anúncio {{title}} expira em breve. Prolonga-o se ainda estiver válido."
   },
   "reviews": {
     "rate": "Como foi com {{name}}?",

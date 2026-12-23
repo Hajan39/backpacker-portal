@@ -265,7 +265,7 @@ export default async function handler(req: Request): Promise<Response> {
   const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
   try {
     const jobsResponse = await supabaseRequest(
-      `${supabaseUrl}/rest/v1/jobs?select=${JOB_COLUMNS}&listed=is.true&order=created_at.desc&created_at=gte.${since}&limit=${JOB_POOL}`,
+      `${supabaseUrl}/rest/v1/jobs?select=${JOB_COLUMNS}&listed=is.true&or=(valid_until.is.null,valid_until.gte.${new Date().toISOString().slice(0, 10)})&order=created_at.desc&created_at=gte.${since}&limit=${JOB_POOL}`,
       serviceRoleKey
     );
     const jobs = (await jobsResponse.json()) as JobRow[];

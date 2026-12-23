@@ -7,11 +7,13 @@ import { SEOHead } from "@/components/seo/seo-head";
 import { supabase } from "@/settings/supabase";
 import { getSafeNextPath } from "@/utils/auth-guards";
 
+const REDIRECT_AFTER_MS = 3000;
+
 const AuthCallbackPage: React.FC = () => {
   const navigate = useNavigate();
   const router = useRouter();
   const { t } = useTranslation();
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     // Return to the page that asked for sign-in, if any
@@ -35,8 +37,8 @@ const AuthCallbackPage: React.FC = () => {
 
         if (errorParam) {
           console.error("OAuth error:", errorParam, errorDescription);
-          setError(errorDescription || errorParam);
-          setTimeout(() => navigate({ to: "/" }), 3000);
+          setError(true);
+          setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
           return;
         }
 
@@ -48,8 +50,8 @@ const AuthCallbackPage: React.FC = () => {
 
           if (exchangeError) {
             console.error("Error exchanging code:", exchangeError);
-            setError(exchangeError.message);
-            setTimeout(() => navigate({ to: "/" }), 3000);
+            setError(true);
+            setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
             return;
           }
 
@@ -65,8 +67,8 @@ const AuthCallbackPage: React.FC = () => {
 
         if (sessionError) {
           console.error("Error getting session:", sessionError);
-          setError(sessionError.message);
-          setTimeout(() => navigate({ to: "/" }), 3000);
+          setError(true);
+          setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
           return;
         }
 
@@ -74,13 +76,13 @@ const AuthCallbackPage: React.FC = () => {
           finishSignIn();
         } else {
           console.warn("No session found after OAuth callback");
-          setError("No session found");
-          setTimeout(() => navigate({ to: "/" }), 3000);
+          setError(true);
+          setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
         }
       } catch (error) {
         console.error("Error handling OAuth callback:", error);
-        setError(error instanceof Error ? error.message : "Unknown error");
-        setTimeout(() => navigate({ to: "/" }), 3000);
+        setError(true);
+        setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
       }
     };
 
@@ -116,9 +118,10 @@ const AuthCallbackPage: React.FC = () => {
             <p className="mb-2 font-medium text-red-600">
               {t("auth.callback.error", "Authentication Error")}
             </p>
-            <p className="text-gray-600 text-sm">{error}</p>
             <p className="mt-4 text-gray-500 text-sm">
-              {t("auth.callback.redirecting", "Redirecting to home...")}
+              {t("auth.callback.redirecting", {
+                seconds: REDIRECT_AFTER_MS / 1000,
+              })}
             </p>
           </>
         ) : (

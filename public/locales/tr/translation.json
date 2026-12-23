@@ -960,7 +960,11 @@
       "menu": "İş ilanlarım",
       "title": "İş İlanlarım",
       "deleteConfirm": "İş ilanını sil",
-      "deleteConfirmDesc": "“{{title}}” silinsin mi? Bu işlem geri alınamaz."
+      "deleteConfirmDesc": "“{{title}}” silinsin mi? Bu işlem geri alınamaz.",
+      "validUntil": "{{date}} tarihine kadar gösterilir",
+      "expired": "{{date}} tarihinde sona erdi, artık gösterilmiyor",
+      "extend": "{{days}} gün uzat",
+      "extended": "İlanın uzatıldı"
     },
     "noJobsDescription": "Aramayı veya filtreleri değiştirmeyi dene",
     "noJobsFound": "İş bulunamadı",
@@ -1053,7 +1057,8 @@
       "report": "Bu ilanı bildir",
       "reportSubject": "İlan bildirimi",
       "guide": "Working holiday rehberi: {{country}}",
-      "more": "Benzer ilanlar"
+      "more": "Benzer ilanlar",
+      "expired": "Bu iş ilanı artık açık değil."
     },
     "saved": {
       "title": "Kaydedilen işler",
@@ -1919,7 +1924,8 @@
       "blocked": "Bildirimler tarayıcı ayarlarında engellenmiş.",
       "iosHint": "iPhone'da önce siteyi ana ekrana ekle."
     },
-    "plan_shared": "Seyahat planına eklendin: {{title}}"
+    "plan_shared": "Seyahat planına eklendin: {{title}}",
+    "job_expiring": "{{title}} ilanının süresi yakında doluyor. Hâlâ geçerliyse uzat."
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",

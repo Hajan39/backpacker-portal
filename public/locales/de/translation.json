@@ -960,7 +960,11 @@
       "menu": "Meine Stellenangebote",
       "title": "Meine Stellenangebote",
       "deleteConfirm": "Stellenangebot löschen",
-      "deleteConfirmDesc": "„{{title}}“ löschen? Diese Aktion kann nicht rückgängig gemacht werden."
+      "deleteConfirmDesc": "„{{title}}“ löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "validUntil": "Sichtbar bis {{date}}",
+      "expired": "Am {{date}} abgelaufen und nicht mehr sichtbar",
+      "extend": "Um {{days}} Tage verlängern",
+      "extended": "Deine Anzeige wurde verlängert"
     },
     "noJobsDescription": "Passe deine Suche oder Filter an",
     "noJobsFound": "Keine Jobs gefunden",
@@ -1053,7 +1057,8 @@
       "report": "Job melden",
       "reportSubject": "Job-Meldung",
       "guide": "Working-Holiday-Ratgeber: {{country}}",
-      "more": "Ähnliche Jobs"
+      "more": "Ähnliche Jobs",
+      "expired": "Diese Stelle ist nicht mehr offen."
     },
     "saved": {
       "title": "Gespeicherte Jobs",
@@ -1931,7 +1936,8 @@
       "blocked": "Benachrichtigungen sind in deinen Browser-Einstellungen blockiert.",
       "iosHint": "Auf dem iPhone füge die Seite zuerst zum Home-Bildschirm hinzu."
     },
-    "plan_shared": "Du wurdest zum Reiseplan {{title}} hinzugefügt"
+    "plan_shared": "Du wurdest zum Reiseplan {{title}} hinzugefügt",
+    "job_expiring": "Deine Anzeige „{{title}}“ läuft bald ab. Verlängere sie, wenn sie noch aktuell ist."
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",

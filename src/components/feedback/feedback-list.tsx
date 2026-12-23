@@ -50,12 +50,11 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
     try {
       const data = await feedbackService.getFeedbackList(filters);
       setFeedbacks(data);
-    } catch (err: unknown) {
+    } catch (err) {
+      console.error(err);
       showError(
         t("feedback.loadError", "Failed to load feedback"),
-        err instanceof Error
-          ? err.message
-          : t("common.tryAgain", "Please try again")
+        t("common.tryAgain", "Please try again")
       );
     } finally {
       setLoading(false);
@@ -76,12 +75,11 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
     try {
       const results = await feedbackService.searchFeedback(searchTerm, filters);
       setFeedbacks(results);
-    } catch (err: unknown) {
+    } catch (err) {
+      console.error(err);
       showError(
         t("feedback.searchError", "Search failed"),
-        err instanceof Error
-          ? err.message
-          : t("common.tryAgain", "Please try again")
+        t("common.tryAgain", "Please try again")
       );
     } finally {
       setLoading(false);
@@ -115,12 +113,11 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
           t("feedback.voteSuccess", "Vote recorded!"),
           t("feedback.voteSuccessMessage", "Thank you for your feedback!")
         );
-      } catch (err: unknown) {
+      } catch (err) {
+        console.error(err);
         showError(
           t("feedback.voteError", "Vote failed"),
-          err instanceof Error
-            ? err.message
-            : t("common.tryAgain", "Please try again")
+          t("common.tryAgain", "Please try again")
         );
       }
     },

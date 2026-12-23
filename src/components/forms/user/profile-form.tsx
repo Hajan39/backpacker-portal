@@ -119,11 +119,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSuccess, onCancel }) => {
         }
 
         onSuccess?.();
-      } catch (err: unknown) {
-        const errorMessage =
-          err instanceof Error
-            ? err.message
-            : t("profile.saveFailed", "Failed to save profile");
+      } catch (err) {
+        console.error(err);
+        const errorMessage = t("profile.saveFailed", "Failed to save profile");
         setError(errorMessage);
         showToast({
           title: t("common.error", "Chyba"),

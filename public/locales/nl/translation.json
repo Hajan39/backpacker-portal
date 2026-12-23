@@ -960,7 +960,11 @@
       "menu": "Mijn vacatures",
       "title": "Mijn vacatures",
       "deleteConfirm": "Vacature verwijderen",
-      "deleteConfirmDesc": "“{{title}}” verwijderen? Dit kan niet ongedaan worden gemaakt."
+      "deleteConfirmDesc": "“{{title}}” verwijderen? Dit kan niet ongedaan worden gemaakt.",
+      "validUntil": "Zichtbaar tot {{date}}",
+      "expired": "Verlopen op {{date}} en niet meer zichtbaar",
+      "extend": "Verleng met {{days}} dagen",
+      "extended": "Je advertentie is verlengd"
     },
     "noJobsDescription": "Pas je zoekopdracht of filters aan",
     "noJobsFound": "Geen banen gevonden",
@@ -1053,7 +1057,8 @@
       "report": "Deze baan melden",
       "reportSubject": "Melding over vacature",
       "guide": "Working-holidaygids: {{country}}",
-      "more": "Meer banen zoals deze"
+      "more": "Meer banen zoals deze",
+      "expired": "Deze vacature is niet meer open."
     },
     "saved": {
       "title": "Opgeslagen banen",
@@ -1919,7 +1924,8 @@
       "blocked": "Meldingen zijn geblokkeerd in je browserinstellingen.",
       "iosHint": "Zet op een iPhone eerst de site op je beginscherm."
     },
-    "plan_shared": "Je bent toegevoegd aan het reisplan {{title}}"
+    "plan_shared": "Je bent toegevoegd aan het reisplan {{title}}",
+    "job_expiring": "Je advertentie {{title}} verloopt binnenkort. Verleng hem als hij nog geldt."
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",

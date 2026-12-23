@@ -165,6 +165,22 @@ test("posts a job, another member saves it, applies and writes", async ({
   const [job] = await must(
     employer.db.from("jobs").select("id").eq("title", title)
   );
+  // An expired ad takes no applications until its author extends it.
+  await must(
+    employer.db
+      .from("jobs")
+      .update({ valid_until: "2026-01-31" })
+      .eq("id", job.id)
+      .select("id")
+  );
+  await workerPage.goto(`/marketplace/jobs/${job.id}`);
+  await expect(
+    workerPage.getByText("This job is no longer open.").first()
+  ).toBeVisible();
+  await employerPage.reload();
+  await employerPage.getByRole("button", { name: "Extend by 60 days" }).click();
+  await expect(employerPage.getByText(/^Shown until/)).toBeVisible();
+
   await workerPage.goto(`/marketplace/jobs/${job.id}`);
   await expect(
     workerPage.getByRole("heading", { level: 1, name: title })
@@ -605,8 +621,8 @@ test("adds photos to a car, a story and the profile", async ({ browser }) => {
   await page.goto("/me/listings/create");
   await page.locator('input[name="title"]').fill("Camper van");
   await page.locator("textarea").first().fill("Ready for the road.");
-  await page.getByRole("combobox").first().click();
-  await page.getByRole("option", { name: "Vehicles" }).click();
+  await page.getByLabel("Category").click();
+  await page.getByRole("option", { name: "Vehicle", exact: true }).click();
   await page.getByLabel("Year").fill("2012");
   await page.getByLabel("Mileage (km)").fill("210000");
   await page.locator('input[type="file"]').setInputFiles(PHOTO);

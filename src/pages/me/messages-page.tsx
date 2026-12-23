@@ -191,12 +191,11 @@ const MessagesPage: React.FC = () => {
       );
       setText("");
     } catch (err) {
+      console.error(err);
       const errorMessage =
         t("common.error") +
         ": " +
-        (err instanceof Error
-          ? err.message
-          : t("messages.sendFailed", "Failed to send message"));
+        t("messages.sendFailed", "Failed to send message");
       toast.error(errorMessage);
     }
   };

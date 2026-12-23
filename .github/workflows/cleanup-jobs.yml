@@ -38,12 +38,14 @@ jobs:
           set -euo pipefail
           DB_URL=$(printf '%s' "$DB_URL" | tr -d '\r\n')
 
-          # Imported jobs older than 30 days with no expiry, or any job past its
-          # expiry date. Jobs posted by members are never removed by age.
+          # Imported jobs older than 30 days with no expiry or past their expiry
+          # date. An expired ad of a member is only hidden: its applications stay
+          # and the author can extend it. After half a year it goes too.
           CONDITION="(
             (valid_until IS NULL AND created_at < now() - interval '30 days'
              AND EXISTS (SELECT 1 FROM public.imported_jobs i WHERE i.job_id = jobs.id))
-            OR (valid_until IS NOT NULL AND valid_until < current_date)
+            OR (source IS NOT NULL AND valid_until < current_date)
+            OR (source IS NULL AND valid_until < current_date - 180)
           )"
 
           echo "=== Jobs to be deleted ==="
@@ -68,6 +70,7 @@ jobs:
             exit 1
           fi
 
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "SELECT public.remind_expiring_jobs();"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c "DELETE FROM public.jobs WHERE $CONDITION;"
           echo "=== Done ==="
         env:

@@ -122,10 +122,7 @@ export function MakeOfferDialog({
 
       // Show error notification
       toast.error(t("listings.offerError", "Failed to create offer"), {
-        description:
-          error instanceof Error
-            ? error.message
-            : t("common.tryAgain", "Please try again"),
+        description: t("common.tryAgain", "Please try again"),
       });
     },
   });
@@ -275,9 +272,7 @@ export function MakeOfferDialog({
             {/* Error Display */}
             {createOfferMutation.error && (
               <div className="rounded-lg bg-destructive/10 p-3 text-destructive text-sm">
-                {createOfferMutation.error instanceof Error
-                  ? createOfferMutation.error.message
-                  : t("listings.offerError", "Failed to create offer")}
+                {t("listings.offerError", "Failed to create offer")}
               </div>
             )}
           </div>

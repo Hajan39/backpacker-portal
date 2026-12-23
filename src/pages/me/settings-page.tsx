@@ -110,12 +110,7 @@ const SettingsPage: React.FC = () => {
     } catch (error) {
       console.error("Failed to save settings:", error);
       showError(
-        error instanceof Error
-          ? error.message
-          : t(
-              "settings.saveError",
-              "Failed to save settings. Please try again."
-            )
+        t("settings.saveError", "Failed to save settings. Please try again.")
       );
     } finally {
       setSaving(false);

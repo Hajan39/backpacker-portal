@@ -38,12 +38,7 @@ const MyTravelLogsPage: React.FC = () => {
       } catch (err) {
         console.error("Error loading travel logs:", err);
         setError(
-          err instanceof Error
-            ? err.message
-            : t(
-                "travelLogs.errors.loadListFailed",
-                "Failed to load travel logs"
-              )
+          t("travelLogs.errors.loadListFailed", "Failed to load travel logs")
         );
       } finally {
         setLoading(false);
@@ -76,9 +71,7 @@ const MyTravelLogsPage: React.FC = () => {
         } catch (err) {
           console.error("Error deleting travel log:", err);
           showError(
-            err instanceof Error
-              ? err.message
-              : t("travelLogs.delete.error", "Failed to delete travel log")
+            t("travelLogs.delete.error", "Failed to delete travel log")
           );
         }
       },

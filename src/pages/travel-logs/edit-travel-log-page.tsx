@@ -44,10 +44,9 @@ const EditTravelLogPage: React.FC = () => {
         }
         setLog(data);
       } catch (err) {
+        console.error(err);
         setError(
-          err instanceof Error
-            ? err.message
-            : t("travelLogs.errors.loadFailed", "Failed to load travel log")
+          t("travelLogs.errors.loadFailed", "Failed to load travel log")
         );
       } finally {
         setLoading(false);

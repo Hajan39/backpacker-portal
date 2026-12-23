@@ -66,9 +66,7 @@ export function ApplyJobForm({
       navigate({ to: "/marketplace/jobs/$jobId", params: { jobId } });
     } catch (err) {
       console.error("Error applying for job:", err);
-      setError(
-        err instanceof Error ? err.message : t("jobs.apply.errors.failed")
-      );
+      setError(t("jobs.apply.errors.failed"));
     } finally {
       setLoading(false);
     }

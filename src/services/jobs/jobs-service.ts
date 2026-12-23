@@ -34,7 +34,7 @@ import {
  * - Write operations (createJob, updateJob, deleteJob) - requires authentication
  */
 // How long a posting stays valid when the poster gives no expiry date.
-const DEFAULT_VALIDITY_DAYS = 60;
+export const DEFAULT_VALIDITY_DAYS = 60;
 // Everything a job card shows; descriptions would only slow the home page down.
 const CARD_COLUMNS =
   "id,title,company,location,country,category,duration,perks,salary,salary_amount,salary_currency,salary_frequency,source,apply_url,created_at,valid_until";
@@ -49,6 +49,10 @@ function defaultValidUntil(): string {
   return date.toISOString().slice(0, 10);
 }
 
+/** Expired ads stay with their author but leave every public list. */
+const stillValid = () =>
+  `valid_until.is.null,valid_until.gte.${new Date().toISOString().slice(0, 10)}`;
+
 type JobFilterQuery<Q> = {
   ilike(column: string, pattern: string): Q;
   eq(column: string, value: string | boolean): Q;
@@ -62,7 +66,7 @@ function applyJobFilters<Q extends JobFilterQuery<Q>>(
   filters?: JobFilters
 ): Q {
   // Every public list, count and map query goes through here.
-  let query = base.eq("listed", true);
+  let query = base.eq("listed", true).or(stillValid());
   if (filters?.country) {
     query = query.eq("country", filters.country);
   }
@@ -167,6 +171,7 @@ export const JobsService = {
       .from("jobs")
       .select(CARD_COLUMNS)
       .eq("listed", true)
+      .or(stillValid())
       .overlaps("perks", PICK_PERKS)
       .order("created_at", { ascending: false })
       .limit(PICK_POOL);
@@ -219,7 +224,8 @@ export const JobsService = {
       .from("jobs")
       .select("*")
       .in("id", ids)
-      .eq("listed", true);
+      .eq("listed", true)
+      .or(stillValid());
     if (error) {
       throw new Error(`Failed to fetch jobs: ${error.message}`);
     }
@@ -383,6 +389,18 @@ export const JobsService = {
     } catch (error) {
       console.error("Error updating job:", error);
       throw error;
+    }
+  },
+
+  /** Shows the author's ad for another full period, starting today. */
+  async extendJob(jobId: string): Promise<void> {
+    const { data, error } = await supabase
+      .from("jobs")
+      .update({ valid_until: defaultValidUntil() })
+      .eq("id", jobId)
+      .select("id");
+    if (error || data.length === 0) {
+      throw new Error("Failed to extend the job", { cause: error });
     }
   },
 

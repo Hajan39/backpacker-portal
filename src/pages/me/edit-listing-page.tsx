@@ -105,11 +105,7 @@ const EditListingPage: React.FC = () => {
       navigate({ to: "/me/listings" });
     } catch (err) {
       console.error("Error deleting listing:", err);
-      setError(
-        err instanceof Error
-          ? err.message
-          : t("listings.delete.error", "Failed to delete listing")
-      );
+      setError(t("listings.delete.error", "Failed to delete listing"));
     }
   };
 

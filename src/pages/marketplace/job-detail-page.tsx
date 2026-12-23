@@ -39,6 +39,7 @@ import { useAnalytics } from "@/hooks/use-analytics";
 import { JobsService } from "@/services/jobs/jobs-service";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
 import type { CreateConversationData } from "@/types/messages";
+import { isJobExpired } from "@/utils/job-expiry";
 import {
   countryFlag,
   countryName,
@@ -199,10 +200,7 @@ const JobDetailPage: React.FC = () => {
       await navigate({ to: "/me/messages", search: { convId } });
     } catch (err) {
       console.error("Error starting conversation:", err);
-      const message =
-        err instanceof Error
-          ? err.message
-          : t("messages.startFailed", "Failed to start conversation");
+      const message = t("messages.startFailed", "Failed to start conversation");
       setMessageError(`${t("common.error")}: ${message}`);
     } finally {
       setMessagingLoading(false);
@@ -251,6 +249,7 @@ const JobDetailPage: React.FC = () => {
 
   const locale = i18n.language;
   const applyHost = hostOf(job.apply_url);
+  const isExpired = isJobExpired(job);
   const isOwner = currentUser?.id === job.author_id;
   const posted = relativeDate(job.created_at, locale);
   const source = sourceName(job.source);
@@ -280,6 +279,13 @@ const JobDetailPage: React.FC = () => {
     existingApplication && existingApplication.status !== "WITHDRAWN";
 
   const renderApplyActions = () => {
+    if (isExpired) {
+      return (
+        <p className="text-slate-600 text-sm">
+          {t("jobs.detail.expired", "This job is no longer open.")}
+        </p>
+      );
+    }
     if (applyHost && job.apply_url) {
       return (
         <>
@@ -395,6 +401,9 @@ const JobDetailPage: React.FC = () => {
 
   /** The one primary action for the bar at the bottom of a phone screen. */
   const renderBarAction = () => {
+    if (isExpired) {
+      return null;
+    }
     const className = "h-12 shrink-0 px-6 text-base";
     if (applyHost && job.apply_url) {
       return (

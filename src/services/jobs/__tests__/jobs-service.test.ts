@@ -140,7 +140,10 @@ describe("JobsService.getAllJobs", () => {
 
     expect(mockFrom).toHaveBeenCalledWith("jobs");
     expect(result).toEqual([mockJob]);
-    expect(calls).toEqual([["eq", "listed", true]]);
+    expect(calls).toEqual([
+      ["eq", "listed", true],
+      ["or", expect.stringMatching(/^valid_until\.is\.null,valid_until\.gte\.\d{4}-/)],
+    ]);
   });
 
   it("applies category filter via ilike", async () => {

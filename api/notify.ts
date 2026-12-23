@@ -127,7 +127,7 @@ function mailHtml(texts: Texts, text: string, item: Notification): string {
 <p style="font-size:18px;line-height:1.5">${escapeHtml(text)}</p>
 <p style="margin:24px 0"><a href="${escapeHtml(SITE + item.link)}" style="background:#1e3a8a;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">${escapeHtml(texts.open)}</a></p>
 <hr style="border:none;border-top:1px solid #eee;margin:28px 0">
-<p style="color:#767676;font-size:12px">${escapeHtml(texts.reason)} <a href="${unsubscribeUrl(item)}" style="color:#767676">${escapeHtml(texts.stop)}</a></p></div>`;
+<p style="color:#767676;font-size:12px">${item.kind === "job_expiring" ? "" : escapeHtml(texts.reason)} <a href="${unsubscribeUrl(item)}" style="color:#767676">${escapeHtml(texts.stop)}</a></p></div>`;
 }
 
 const unsubscribeUrl = (item: Notification): string =>

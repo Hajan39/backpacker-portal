@@ -960,7 +960,11 @@
       "menu": "Moje oferty pracy",
       "title": "Moje oferty pracy",
       "deleteConfirm": "Usuń ofertę pracy",
-      "deleteConfirmDesc": "Usunąć „{{title}}”? Tej czynności nie można cofnąć."
+      "deleteConfirmDesc": "Usunąć „{{title}}”? Tej czynności nie można cofnąć.",
+      "validUntil": "Widoczne do {{date}}",
+      "expired": "Wygasło {{date}} i nie jest już widoczne",
+      "extend": "Przedłuż o {{days}} dni",
+      "extended": "Ogłoszenie zostało przedłużone"
     },
     "noJobsDescription": "Zmień wyszukiwanie lub filtry",
     "noJobsFound": "Nie znaleziono ofert",
@@ -1057,7 +1061,8 @@
       "report": "Zgłoś tę ofertę",
       "reportSubject": "Zgłoszenie oferty pracy",
       "guide": "Poradnik working holiday: {{country}}",
-      "more": "Podobne oferty"
+      "more": "Podobne oferty",
+      "expired": "Ta oferta jest już nieaktualna."
     },
     "saved": {
       "title": "Zapisane oferty",
@@ -1923,7 +1928,8 @@
       "blocked": "Powiadomienia są zablokowane w ustawieniach przeglądarki.",
       "iosHint": "Na iPhonie najpierw dodaj stronę do ekranu początkowego."
     },
-    "plan_shared": "Masz dostęp do planu podróży: {{title}}"
+    "plan_shared": "Masz dostęp do planu podróży: {{title}}",
+    "job_expiring": "Ogłoszenie {{title}} wkrótce wygaśnie. Przedłuż je, jeśli jest aktualne."
   },
   "reviews": {
     "rate": "Jak poszło z {{name}}?",

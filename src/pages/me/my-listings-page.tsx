@@ -54,11 +54,7 @@ const MyListingsPage: React.FC = () => {
         setListings(data);
       } catch (err) {
         console.error("Error loading listings:", err);
-        setError(
-          err instanceof Error
-            ? err.message
-            : t("listings.my.loadError", "Failed to load listings")
-        );
+        setError(t("listings.my.loadError", "Failed to load listings"));
       } finally {
         setLoading(false);
       }
@@ -92,11 +88,7 @@ const MyListingsPage: React.FC = () => {
           );
         } catch (err) {
           console.error("Error deleting listing:", err);
-          showError(
-            err instanceof Error
-              ? err.message
-              : t("listings.delete.error", "Failed to delete listing")
-          );
+          showError(t("listings.delete.error", "Failed to delete listing"));
         }
       },
     });

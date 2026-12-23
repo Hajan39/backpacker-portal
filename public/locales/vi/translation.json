@@ -960,7 +960,11 @@
       "menu": "Tin tuyển dụng của tôi",
       "title": "Tin tuyển dụng của tôi",
       "deleteConfirm": "Xóa tin tuyển dụng",
-      "deleteConfirmDesc": "Xóa “{{title}}”? Không thể hoàn tác thao tác này."
+      "deleteConfirmDesc": "Xóa “{{title}}”? Không thể hoàn tác thao tác này.",
+      "validUntil": "Hiển thị đến {{date}}",
+      "expired": "Đã hết hạn ngày {{date}} và không còn hiển thị",
+      "extend": "Gia hạn {{days}} ngày",
+      "extended": "Tin của bạn đã được gia hạn"
     },
     "noJobsDescription": "Thử điều chỉnh từ khóa hoặc bộ lọc",
     "noJobsFound": "Không tìm thấy việc làm",
@@ -1053,7 +1057,8 @@
       "report": "Báo cáo tin này",
       "reportSubject": "Báo cáo tin tuyển dụng",
       "guide": "Cẩm nang làm việc kết hợp kỳ nghỉ: {{country}}",
-      "more": "Việc làm tương tự"
+      "more": "Việc làm tương tự",
+      "expired": "Công việc này không còn tuyển."
     },
     "saved": {
       "title": "Việc đã lưu",
@@ -1919,7 +1924,8 @@
       "blocked": "Thông báo đang bị chặn trong cài đặt trình duyệt của bạn.",
       "iosHint": "Trên iPhone, trước tiên hãy thêm trang web vào màn hình chính."
     },
-    "plan_shared": "Bạn đã được thêm vào kế hoạch du lịch {{title}}"
+    "plan_shared": "Bạn đã được thêm vào kế hoạch du lịch {{title}}",
+    "job_expiring": "Tin {{title}} sắp hết hạn. Hãy gia hạn nếu vẫn còn tuyển."
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",

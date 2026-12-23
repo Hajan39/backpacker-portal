@@ -960,7 +960,11 @@
       "menu": "Mis ofertas de trabajo",
       "title": "Mis ofertas de trabajo",
       "deleteConfirm": "Eliminar oferta de trabajo",
-      "deleteConfirmDesc": "¿Eliminar “{{title}}”? Esta acción no se puede deshacer."
+      "deleteConfirmDesc": "¿Eliminar “{{title}}”? Esta acción no se puede deshacer.",
+      "validUntil": "Visible hasta el {{date}}",
+      "expired": "Caducó el {{date}} y ya no se muestra",
+      "extend": "Prolongar {{days}} días",
+      "extended": "Tu anuncio se ha prolongado"
     },
     "noJobsDescription": "Prueba a ajustar la búsqueda o los filtros",
     "noJobsFound": "No se encontraron trabajos",
@@ -1055,7 +1059,8 @@
       "report": "Denunciar este trabajo",
       "reportSubject": "Denuncia de oferta de trabajo",
       "guide": "Guía de working holiday: {{country}}",
-      "more": "Más trabajos como este"
+      "more": "Más trabajos como este",
+      "expired": "Esta oferta ya no está abierta."
     },
     "saved": {
       "title": "Trabajos guardados",
@@ -2062,7 +2067,8 @@
       "blocked": "Las notificaciones están bloqueadas en los ajustes de tu navegador.",
       "iosHint": "En un iPhone, primero añade la web a la pantalla de inicio."
     },
-    "plan_shared": "Te han añadido al plan de viaje {{title}}"
+    "plan_shared": "Te han añadido al plan de viaje {{title}}",
+    "job_expiring": "Tu anuncio {{title}} caduca pronto. Prolóngalo si sigue vigente."
   },
   "reviews": {
     "rate": "¿Qué tal con {{name}}?",

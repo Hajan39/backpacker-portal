@@ -960,7 +960,11 @@
       "menu": "내 채용 공고",
       "title": "내 채용 공고",
       "deleteConfirm": "채용 공고 삭제",
-      "deleteConfirmDesc": "“{{title}}” 공고를 삭제할까요? 이 작업은 되돌릴 수 없어요."
+      "deleteConfirmDesc": "“{{title}}” 공고를 삭제할까요? 이 작업은 되돌릴 수 없어요.",
+      "validUntil": "{{date}}까지 표시",
+      "expired": "{{date}}에 만료되어 더 이상 표시되지 않음",
+      "extend": "{{days}}일 연장",
+      "extended": "공고가 연장되었습니다"
     },
     "noJobsDescription": "검색어나 필터를 바꿔 보세요",
     "noJobsFound": "일자리가 없어요",
@@ -1053,7 +1057,8 @@
       "report": "이 일자리 신고",
       "reportSubject": "일자리 신고",
       "guide": "워킹홀리데이 가이드: {{country}}",
-      "more": "비슷한 일자리 더 보기"
+      "more": "비슷한 일자리 더 보기",
+      "expired": "마감된 일자리입니다."
     },
     "saved": {
       "title": "저장한 일자리",
@@ -1919,7 +1924,8 @@
       "blocked": "브라우저 설정에서 알림이 차단되어 있어요.",
       "iosHint": "iPhone에서는 먼저 사이트를 홈 화면에 추가해 주세요."
     },
-    "plan_shared": "여행 계획 '{{title}}'에 추가되었어요"
+    "plan_shared": "여행 계획 '{{title}}'에 추가되었어요",
+    "job_expiring": "공고 '{{title}}'이(가) 곧 만료됩니다. 아직 모집 중이면 연장하세요."
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",

@@ -990,7 +990,11 @@
       "menu": "My job offers",
       "title": "My Job Offers",
       "deleteConfirm": "Delete job offer",
-      "deleteConfirmDesc": "Delete “{{title}}”? This action cannot be undone."
+      "deleteConfirmDesc": "Delete “{{title}}”? This action cannot be undone.",
+      "validUntil": "Shown until {{date}}",
+      "expired": "Expired on {{date}} and no longer shown",
+      "extend": "Extend by {{days}} days",
+      "extended": "Your ad has been extended"
     },
     "noJobsDescription": "Try adjusting your search or filters",
     "noJobsFound": "No jobs found",
@@ -1083,7 +1087,8 @@
       "report": "Report this job",
       "reportSubject": "Job report",
       "guide": "Working holiday guide: {{country}}",
-      "more": "More jobs like this"
+      "more": "More jobs like this",
+      "expired": "This job is no longer open."
     },
     "saved": {
       "title": "Saved jobs",
@@ -2221,7 +2226,8 @@
       "blocked": "Notifications are blocked in your browser settings.",
       "iosHint": "On an iPhone, first add the site to your home screen."
     },
-    "plan_shared": "You were added to the travel plan {{title}}"
+    "plan_shared": "You were added to the travel plan {{title}}",
+    "job_expiring": "Your ad {{title}} expires soon. Extend it if it is still open."
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",

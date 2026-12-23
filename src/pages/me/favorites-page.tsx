@@ -64,11 +64,8 @@ const FavoritesPage: React.FC = () => {
         );
         setFavoriteJobs(jobs.filter((j): j is Job => j !== null));
       } catch (err) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : t("favorites.loadError", "Failed to load favorites")
-        );
+        console.error(err);
+        setError(t("favorites.loadError", "Failed to load favorites"));
       } finally {
         setLoading(false);
       }

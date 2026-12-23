@@ -32,7 +32,6 @@ const MyTravelPlansPage: React.FC = () => {
     data: plans = [],
     isLoading: loading,
     isError,
-    error,
     refetch,
   } = useQuery<TravelPlan[], Error>({
     queryKey: ["my-travel-plans", currentUser?.id],
@@ -93,11 +92,7 @@ const MyTravelPlansPage: React.FC = () => {
         )}
         emptyIcon={MapIcon}
         emptyTitle={t("travel.my.emptyTitle", "No travel plans")}
-        error={
-          isError
-            ? error?.message || t("common.error", "Something went wrong")
-            : null
-        }
+        error={isError ? t("common.error", "Something went wrong") : null}
         heroAnimatedIcons={[
           {
             icon: MapIcon,

@@ -960,7 +960,11 @@
       "menu": "Mes offres d'emploi",
       "title": "Mes offres d'emploi",
       "deleteConfirm": "Supprimer l'offre",
-      "deleteConfirmDesc": "Supprimer “{{title}}” ? Cette action est irréversible."
+      "deleteConfirmDesc": "Supprimer “{{title}}” ? Cette action est irréversible.",
+      "validUntil": "Visible jusqu'au {{date}}",
+      "expired": "Expirée le {{date}}, elle n'est plus affichée",
+      "extend": "Prolonger de {{days}} jours",
+      "extended": "Ton annonce a été prolongée"
     },
     "noJobsDescription": "Modifie ta recherche ou tes filtres",
     "noJobsFound": "Aucune offre trouvée",
@@ -1055,7 +1059,8 @@
       "report": "Signaler cette offre",
       "reportSubject": "Signalement d'offre",
       "guide": "Guide PVT : {{country}}",
-      "more": "Offres similaires"
+      "more": "Offres similaires",
+      "expired": "Cette offre n'est plus ouverte."
     },
     "saved": {
       "title": "Offres enregistrées",
@@ -1921,7 +1926,8 @@
       "blocked": "Les notifications sont bloquées dans les réglages de ton navigateur.",
       "iosHint": "Sur iPhone, ajoute d'abord le site à ton écran d'accueil."
     },
-    "plan_shared": "Tu as accès au projet de voyage {{title}}"
+    "plan_shared": "Tu as accès au projet de voyage {{title}}",
+    "job_expiring": "Ton annonce {{title}} expire bientôt. Prolonge-la si elle est toujours d'actualité."
   },
   "reviews": {
     "rate": "Comment ça s’est passé avec {{name}} ?",

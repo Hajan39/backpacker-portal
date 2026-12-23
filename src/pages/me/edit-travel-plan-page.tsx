@@ -36,7 +36,6 @@ const EditTravelPlanPage: React.FC = () => {
     data,
     isLoading: loading,
     isError,
-    error,
   } = useQuery<TravelPlan | null, Error>({
     queryKey: ["travel-plan", planId],
     queryFn: () => TravelService.getById(planId),
@@ -77,10 +76,9 @@ const EditTravelPlanPage: React.FC = () => {
       setPlan(updated);
       navigate({ to: "/me/travel" });
     } catch (err) {
+      console.error(err);
       setFormError(
-        err instanceof Error
-          ? err.message
-          : t("travel.edit.updateError", "Failed to update travel plan")
+        t("travel.edit.updateError", "Failed to update travel plan")
       );
     } finally {
       setSaving(false);
@@ -109,10 +107,7 @@ const EditTravelPlanPage: React.FC = () => {
         <Card>
           <CardContent className="pt-6">
             <ErrorMessage
-              message={
-                error?.message ||
-                t("travel.edit.loadError", "Failed to load travel plan")
-              }
+              message={t("travel.edit.loadError", "Failed to load travel plan")}
             />
           </CardContent>
         </Card>

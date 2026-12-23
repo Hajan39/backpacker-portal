@@ -79,6 +79,7 @@ const LocationItem: React.FC<{
       </div>
       {canRemove && (
         <Button
+          aria-label={t("common.remove", "Remove")}
           className="mt-7 h-7 w-7 shrink-0 p-0 text-destructive hover:text-destructive"
           onClick={onRemove}
           size="sm"
@@ -259,9 +260,7 @@ export function ListingForm({
       } catch (error) {
         console.error("Failed to save listing:", error);
         setSubmitError(
-          error instanceof Error && error.message
-            ? error.message
-            : t("listings.form.saveError", "Failed to save the listing.")
+          t("listings.form.saveError", "Failed to save the listing.")
         );
       }
     },
@@ -438,12 +437,14 @@ export function ListingForm({
             <form.AppField name="category">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>{t("listings.form.category", "Category")}</Label>
+                  <Label htmlFor="listing-category">
+                    {t("listings.form.category", "Category")}
+                  </Label>
                   <Select
                     onValueChange={(value) => field.handleChange(value)}
                     value={field.state.value}
                   >
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger className="w-full" id="listing-category">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -463,12 +464,14 @@ export function ListingForm({
             <form.AppField name="condition">
               {(field) => (
                 <div className="space-y-2">
-                  <Label>{t("listings.form.condition", "Condition")}</Label>
+                  <Label htmlFor="listing-condition">
+                    {t("listings.form.condition", "Condition")}
+                  </Label>
                   <Select
                     onValueChange={(value) => field.handleChange(value)}
                     value={field.state.value || ""}
                   >
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger className="w-full" id="listing-condition">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -630,13 +633,14 @@ export function ListingForm({
                 <form.AppField name="vehicleDetails.inspection_valid_until">
                   {(field) => (
                     <div className="space-y-2">
-                      <Label>
+                      <Label htmlFor="vehicle-inspection">
                         {t(
                           "listings.form.inspectionValidUntil",
                           "Inspection Valid Until"
                         )}
                       </Label>
                       <Input
+                        id="vehicle-inspection"
                         onChange={(e) => field.handleChange(e.target.value)}
                         type="date"
                         value={field.state.value}
