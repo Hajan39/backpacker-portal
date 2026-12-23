@@ -56,6 +56,11 @@ docker exec "$DB" sh -c \
   "pg_restore -l /tmp/schema.dump | grep -vE ' (SCHEMA - public|COMMENT - SCHEMA public|DEFAULT ACL) ' >/tmp/list"
 docker exec "$DB" pg_restore -U postgres -d postgres --no-owner --exit-on-error \
   -L /tmp/list /tmp/schema.dump >&2
+sql -At <<'SQL' >&2
+select 'FKEY '||conrelid::regclass||': '||conname||' '||pg_get_constraintdef(oid) from pg_constraint where contype='f' and connamespace='public'::regnamespace order by 1;
+select 'SRC '||line from (select unnest(string_to_array(pg_get_functiondef(oid),chr(10))) line from pg_proc where proname in ('search_users','guard_users_write','handle_new_user') and pronamespace='public'::regnamespace) x;
+SQL
+
 # Publications are not part of a schema dump.
 for file in "$@" supabase/migrations/20261224000007_realtime_tables.sql; do
   echo "Applying $file" >&2
