@@ -20,50 +20,56 @@ interface WindowWithDataLayer extends Window {
   dataLayer: unknown[];
 }
 
+/**
+ * gtag.js only runs commands pushed as an `arguments` object. A plain array,
+ * which rest parameters would give, is silently ignored.
+ */
+function gtag(..._command: unknown[]): void {
+  const target = window as unknown as WindowWithDataLayer;
+  target.dataLayer = target.dataLayer || [];
+  // biome-ignore lint/complexity/noArguments: required by gtag.js, see above
+  target.dataLayer.push(arguments);
+}
+
+const consentState = (analytics: boolean) => ({
+  analytics_storage: analytics ? "granted" : "denied",
+  ad_storage: "denied", // Always deny ad storage for GDPR
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+});
+
 class AnalyticsService {
   private initialized = false;
   private config: GAConfig | null = null;
   private consentGiven = false;
-  private readonly gtag: (...args: unknown[]) => void;
-
-  constructor() {
-    // Initialize gtag function
-    this.gtag = (...args: unknown[]): void => {
-      const windowWithDL = window as unknown as WindowWithDataLayer;
-      windowWithDL.dataLayer = windowWithDL.dataLayer || [];
-      windowWithDL.dataLayer.push(args);
-    };
-
-    // Initialize dataLayer if it doesn't exist
-    const windowWithDL = window as unknown as WindowWithDataLayer;
-    if (!windowWithDL.dataLayer) {
-      windowWithDL.dataLayer = [];
-    }
-  }
+  private started = false;
+  /** The page being viewed when nobody had answered the cookie banner yet. */
+  private pendingView: GAEventParams | null = null;
 
   /**
-   * Initialize Google Analytics with measurement ID
+   * Remember the measurement ID. Nothing is loaded from or sent to Google
+   * until the visitor agrees to analytics.
    */
   initialize(measurementId: string, debug = false): void {
     if (this.initialized || !measurementId) {
       return;
     }
-
     this.config = { measurement_id: measurementId, debug };
+    this.initialized = true;
+  }
 
-    // Load Google Analytics script
-    this.loadGAScript();
-
-    // Configure GA4
-    this.gtag("js", new Date());
-    this.gtag("config", measurementId, {
-      debug_mode: debug,
+  /** Load Google Analytics; runs once, after consent. */
+  private start(config: GAConfig): void {
+    this.started = true;
+    gtag("consent", "default", consentState(true));
+    gtag("js", new Date());
+    gtag("config", config.measurement_id, {
+      ...(config.debug ? { debug_mode: true } : {}),
       send_page_view: false, // We'll handle page views manually
       allow_google_signals: false, // GDPR compliance
       allow_ad_personalization_signals: false, // GDPR compliance
     });
-
-    this.initialized = true;
+    this.loadGAScript();
   }
 
   /**
@@ -71,15 +77,18 @@ class AnalyticsService {
    */
   updateConsent(hasConsent: boolean): void {
     this.consentGiven = hasConsent;
-
-    if (this.initialized && this.config) {
-      // Update GA consent settings
-      this.gtag("consent", "update", {
-        analytics_storage: hasConsent ? "granted" : "denied",
-        ad_storage: "denied", // Always deny ad storage for GDPR
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
+    if (!(this.initialized && this.config)) {
+      return;
+    }
+    if (this.started) {
+      gtag("consent", "update", consentState(hasConsent));
+    } else if (hasConsent) {
+      this.start(this.config);
+    }
+    // Without this the landing page, and where the visitor came from, is lost.
+    if (hasConsent && this.pendingView) {
+      gtag("event", "page_view", this.pendingView);
+      this.pendingView = null;
     }
   }
 
@@ -87,15 +96,16 @@ class AnalyticsService {
    * Track page view
    */
   trackPageView(path: string, title?: string): void {
-    if (!this.shouldTrack()) {
-      return;
-    }
-
-    this.gtag("event", "page_view", {
+    const view = {
       page_path: path,
       page_title: title || document.title,
       page_location: window.location.href,
-    });
+    };
+    if (!this.shouldTrack()) {
+      this.pendingView = view;
+      return;
+    }
+    gtag("event", "page_view", view);
   }
 
   /**
@@ -106,7 +116,7 @@ class AnalyticsService {
       return;
     }
 
-    this.gtag("event", eventName, {
+    gtag("event", eventName, {
       ...parameters,
       timestamp: Date.now(),
     });
@@ -120,7 +130,7 @@ class AnalyticsService {
       return;
     }
 
-    this.gtag("event", "timing_complete", {
+    gtag("event", "timing_complete", {
       name,
       value,
       event_category: category,
