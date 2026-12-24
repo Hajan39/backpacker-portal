@@ -7,6 +7,7 @@ import "./index.css";
 import "./settings/i18n.ts";
 import { initSentry } from "@/settings/sentry";
 import { installChunkReload } from "@/utils/chunk-reload";
+import { installWebMcp } from "@/utils/web-mcp";
 import { routeTree } from "./routeTree.gen";
 
 // Initialize Sentry pro error tracking
@@ -14,6 +15,9 @@ initSentry();
 
 // Auto-recover from stale-deploy chunk import failures.
 installChunkReload();
+
+// Tools for an assistant built into the browser.
+void installWebMcp();
 
 // Offline page and push notifications (public/sw.js). It caches no app files.
 if (import.meta.env.PROD && "serviceWorker" in navigator) {

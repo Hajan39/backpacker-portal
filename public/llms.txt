@@ -12,6 +12,7 @@
   https://www.backpackerportal.com/mcp
   Tools: search_jobs, get_job, job_overview, travel_work_guides
   Server card: https://www.backpackerportal.com/.well-known/mcp/server-card.json
+  The same tools are offered to assistants built into a browser (WebMCP).
 - JSON search: https://www.backpackerportal.com/jobs/search.json?q=barista&country=NZ&perks=accommodation
 - Markdown search: https://www.backpackerportal.com/jobs/search.md?country=AU&category=agriculture
 - RSS of any search: https://www.backpackerportal.com/jobs/feed.xml?country=CA&perks=ski
