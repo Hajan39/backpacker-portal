@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { notificationTexts } from "../../api/_notification-texts";
 import { sendPush, vapidHeader } from "../../api/_push";
-import handler from "../../api/notify";
+import handler, { deliver } from "../../api/notify";
 import { collectNotificationTexts } from "../../scripts/build/notification-texts.mjs";
 
 const TOKEN = "11111111-1111-4111-8111-111111111111";
@@ -103,6 +103,35 @@ describe("api/notify", () => {
       expect(fetchMock).not.toHaveBeenCalled();
     }
   );
+
+  it("scopes browser-triggered claims to the authenticated member", async () => {
+    const userId = "33333333-3333-4333-8333-333333333333";
+    serve([]);
+    await deliver(
+      {
+        supabaseUrl: "https://db.test",
+        serviceRoleKey: "service",
+        vapid: null,
+      },
+      userId
+    );
+    const [[, init]] = calls("claim_notifications");
+    expect(JSON.parse(init.body)).toEqual({ p_limit: 50, p_user_id: userId });
+  });
+
+  it("keeps cron claims global", async () => {
+    serve([]);
+    await deliver(
+      {
+        supabaseUrl: "https://db.test",
+        serviceRoleKey: "service",
+        vapid: null,
+      },
+      null
+    );
+    const [[, init]] = calls("claim_notifications");
+    expect(JSON.parse(init.body)).toEqual({ p_limit: 50, p_user_id: null });
+  });
 
   it("does nothing for an anonymous caller", async () => {
     serve([item]);
