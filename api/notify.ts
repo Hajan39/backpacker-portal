@@ -158,10 +158,12 @@ async function pushAll(env: Env, item: Notification): Promise<number> {
   return results.filter((result) => result === "sent").length;
 }
 
-export async function deliver(env: Env) {
+export async function deliver(env: Env, userId: string | null = null) {
   const response = await database(env, "rpc/claim_notifications", {
     method: "POST",
-    body: { p_limit: BATCH },
+    // Browser requests may only claim the caller's own notifications.
+    // The scheduled cron passes null and can drain the entire queue.
+    body: { p_limit: BATCH, p_user_id: userId },
   });
   const items = (await response.json()) as Notification[];
   const counts = { claimed: items.length, mailed: 0, pushed: 0, failed: 0 };
@@ -207,11 +209,13 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   try {
+    let notificationUserId: string | null = null;
     if (!fromCron) {
       const caller = await callerId(req, env);
       if (!caller) {
         return json({ error: "Unauthorized" }, 401);
       }
+      notificationUserId = caller;
       cleanupStore();
       const { allowed, retryAfter } = checkRateLimit(caller, "notify");
       if (!allowed) {
@@ -225,7 +229,7 @@ export default async function handler(req: Request): Promise<Response> {
       }
       await new Promise((resolve) => setTimeout(resolve, HEAD_START_MS));
     }
-    const counts = await deliver(env);
+    const counts = await deliver(env, notificationUserId);
     if (counts.claimed > 0) {
       console.log("Notifications:", JSON.stringify(counts));
     }
