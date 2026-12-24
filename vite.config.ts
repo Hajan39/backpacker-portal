@@ -20,6 +20,11 @@ export default defineConfig(({ command }) => ({
     globals: true,
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
+    // Nothing answers there: unit tests never talk to a real backend.
+    env: {
+      VITE_SUPABASE_URL: "https://unit-test.supabase.co",
+      VITE_SUPABASE_ANON_KEY: "unit-test-anon-key",
+    },
     exclude: [
       "**/node_modules/**",
       "**/dist/**",

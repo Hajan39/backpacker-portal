@@ -2052,6 +2052,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      reserve_rental_photo: {
+        Args: { p_rental: string; p_stage: string };
+        Returns: string;
+      };
       cancel_rental: { Args: { p_rental: string }; Returns: undefined };
       set_rental_handover: {
         Args: { p_note: string; p_rental: string };

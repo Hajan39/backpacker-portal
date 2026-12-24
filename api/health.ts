@@ -63,6 +63,11 @@ export async function healthResponse(): Promise<Response> {
   );
 }
 
+/**
+ * The daily Vercel cron calls it too: a real query keeps the Supabase project
+ * from pausing, and a 503 makes a failing database visible in the cron logs.
+ */
+
 /** /health?mail asks the e-mail service whether it would send for us. */
 async function mailHealth(req: Request): Promise<Response> {
   cleanupStore();

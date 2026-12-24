@@ -100,7 +100,7 @@ export async function must<T>(
   query: PromiseLike<{ data: T; error: { message: string } | null }>
 ): Promise<NonNullable<T>> {
   const { data, error } = await query;
-  if (error || !data) {
+  if (error || data === null || data === undefined) {
     throw new Error(error?.message ?? "no data");
   }
   return data as NonNullable<T>;

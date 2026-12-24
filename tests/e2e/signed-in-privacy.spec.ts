@@ -30,14 +30,38 @@ test("a hidden member is known only to whom they deal with", async () => {
   expect(await profile(stranger.db)).toEqual([]);
   expect(await profile(partner.db)).toEqual([]);
   expect(await profile(anonymous())).toEqual([]);
+  expect(await rpc(stranger.db, "get_user_rating", { user_uuid: hidden.id })).toMatchObject([{ review_count: 0 }]);
   expect(await profile(hidden.db)).toHaveLength(1);
 
-  await must(
+  // Nobody gets to know them by starting something on their own.
+  const { id: conversation } = await must(
     partner.db
       .from("conversations")
       .insert({ type: "USER", participant_ids: [partner.id, hidden.id] })
       .select("id")
+      .single()
   );
+  const write = (who: Member) =>
+    must(
+      who.db
+        .from("messages")
+        .insert({ conversation_id: conversation, sender_id: who.id, text: "Hi" })
+        .select("id")
+    );
+  await write(partner);
+  await must(
+    partner.db
+      .from("travel_plans")
+      .insert({
+        owner_id: partner.id,
+        title: "Trip",
+        participant_ids: [hidden.id],
+      })
+      .select("id")
+  );
+  expect(await profile(partner.db)).toEqual([]);
+  // Whoever gets a message or a reply knows who wrote it.
+  await write(hidden);
   const [known] = await profile(partner.db);
   expect(known).toMatchObject({ name: "Hidden", email: "", bio: null });
   expect(await profile(stranger.db)).toEqual([]);
@@ -58,4 +82,133 @@ test("nobody takes over the notifications of another browser", async () => {
   // Once the first one signs out, the browser is free.
   await first.db.rpc("delete_push_subscription", { p_endpoint });
   expect((await save(second)).error).toBeNull();
+});
+
+const NOBODY = "00000000-0000-4000-8000-000000000000";
+
+test("functions for members refuse everybody else", async () => {
+  // Every function that runs with the rights of its owner and is not public.
+  const calls: Record<string, object> = {
+    accept_offer: { p_offer_id: NOBODY, p_price: 1 },
+    answer_ride_request: { p_request_id: NOBODY, p_accept: true },
+    delete_my_account: {},
+    delete_push_subscription: { p_endpoint: "x" },
+    drives_ride: { p_ride: NOBODY },
+    export_my_data: {},
+    get_applicant_contacts: { p_job_id: NOBODY },
+    get_my_profile: {},
+    get_public_profiles: {},
+    is_admin: { user_id: NOBODY },
+    leave_travel_plan: { p_plan_id: NOBODY },
+    mark_offer_read_by_buyer: { p_offer_id: NOBODY, p_buyer_id: NOBODY },
+    mark_offer_read_by_seller: { p_offer_id: NOBODY, p_seller_id: NOBODY },
+    match_employers: { p_name: "farm" },
+    moderate_employer_review: {
+      p_review_id: NOBODY,
+      p_seen: "2026-01-01",
+      p_status: "approved",
+    },
+    my_blocked_members: {},
+    people_nearby: {
+      p_town: "x",
+      p_country: "AU",
+      p_from: "2026-01-01",
+      p_to: "2026-01-02",
+    },
+    remove_job: { p_job_id: NOBODY },
+    reserve_rental_photo: { p_rental: NOBODY, p_stage: "handover" },
+    ride_people: { p_ride_ids: [NOBODY] },
+    save_push_subscription: { p_endpoint: "x" },
+    search_users: { search_term: "an" },
+    withdraw_ride_request: { p_request_id: NOBODY },
+  };
+  const nobody = anonymous();
+  for (const [name, args] of Object.entries(calls)) {
+    expect((await nobody.rpc(name, args)).error?.code, name).toBe("42501");
+  }
+  // For the server alone.
+  const someone = await member("Someone");
+  const server: Record<string, object> = {
+    claim_notifications: { p_limit: 1, p_user_id: someone.id },
+    count_write: {
+      p_writer: "x",
+      p_action: "x",
+      p_per_hour: 1,
+      p_per_day: 1,
+    },
+    notify_member: {
+      p_user: someone.id,
+      p_subject: "x",
+      p_kind: "x",
+      p_params: {},
+      p_link: "/",
+    },
+    run_rental_schedule: {},
+  };
+  for (const [name, args] of Object.entries(server)) {
+    expect((await someone.db.rpc(name, args)).error?.code, name).toBe("42501");
+  }
+});
+
+test("a member cannot use another member's id or job", async () => {
+  const [author, applicant, stranger] = await Promise.all([
+    member("Author"),
+    member("Applicant"),
+    member("Stranger"),
+  ]);
+  const { id: job } = await must(
+    author.db
+      .from("jobs")
+      .insert({
+        author_id: author.id,
+        title: "Fruit picker",
+        description: "Pick fruit.",
+        category: "agriculture",
+        location: "Cairns",
+        company: "Farm",
+        salary: 30,
+        duration: "3 months",
+      })
+      .select("id")
+      .single()
+  );
+  const { id: application } = await must(
+    applicant.db
+      .from("applications")
+      .insert({ job_id: job, applicant_id: applicant.id, status: "PENDING" })
+      .select("id")
+      .single()
+  );
+  const contacts = (who: Member) =>
+    rpc(who.db, "get_applicant_contacts", { p_job_id: job });
+  expect(await contacts(author)).toEqual([
+    { applicant_id: applicant.id, email: applicant.email },
+  ]);
+  expect(await contacts(stranger)).toEqual([]);
+  expect(await contacts(applicant)).toEqual([]);
+  await must(
+    applicant.db
+      .from("applications")
+      .update({ status: "WITHDRAWN" })
+      .eq("id", application)
+      .select("id")
+  );
+  expect(await contacts(author)).toEqual([]);
+
+  const refused = [
+    stranger.db.rpc("remove_job", { p_job_id: job }),
+    stranger.db.rpc("mark_offer_read_by_seller", {
+      p_offer_id: NOBODY,
+      p_seller_id: author.id,
+    }),
+    stranger.db.rpc("moderate_employer_review", {
+      p_review_id: NOBODY,
+      p_seen: "2026-01-01",
+      p_status: "approved",
+    }),
+  ];
+  for (const { error } of await Promise.all(refused)) {
+    expect(error?.code).toBe("42501");
+  }
+  expect(await rpc(stranger.db, "is_admin", { user_id: author.id }) as unknown).toBe(false);
 });

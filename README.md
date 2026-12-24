@@ -13,8 +13,8 @@ Production: <https://www.backpackerportal.com>.
 - **Vercel edge functions** (`api/`): meta tags for detail pages
   (`render.ts`), job pages and JSON/Markdown/RSS search (`jobs-landing.ts`),
   guides (`guides.ts`), sitemaps (`sitemap.ts`), a read-only MCP server for AI
-  assistants at `/mcp` (`mcp.ts`), email and job alerts, unsubscribe, health and
-  keep-alive. What assistants can use is described in `public/llms.txt`.
+  assistants at `/mcp` (`mcp.ts`), email and job alerts, unsubscribe, health
+  and photos of rentals (`rental-photo.ts`, the only one on Node). What assistants can use is described in `public/llms.txt`.
 - **GitHub Actions**: job import, cleanup, database migrations, schema
   backup and CI.
 - **Static data**: city lists per country in `public/data/cities/`.
@@ -121,7 +121,7 @@ previous app version.
 | daily 03:00 | Import jobs | `scrape-jobs.yml` |
 | daily 04:00 | Delete expired and stale imported jobs, remind about rentals and expire unanswered requests | `cleanup-jobs.yml` |
 | Sunday 02:17 | Schema backup | `db-backup.yml` |
-| daily 08:00 | Database keep-alive | Vercel cron `/api/keep-alive` |
+| daily 08:00 | Database keep-alive | Vercel cron `/api/health` |
 | daily 16:00 | Notifications that were not delivered at once | Vercel cron `/api/notify` |
 | Monday 09:00 | Job alert emails | Vercel cron `/api/send-job-alerts` |
 
@@ -154,8 +154,9 @@ the taken days and `rental_events` who did what and when.
 - An approved rental blocks selling and deleting the thing. A sale declines
   whoever still waits.
 - Photos of the condition are in the private bucket `rental-photos`, read
-  through links that expire in five minutes. The bucket limits size and declared
-  type; the content is not inspected on the server.
+  through links that expire in five minutes. Nobody can write to the bucket
+  directly: `api/rental-photo.ts` asks the database whether the member may add
+  one, draws the photo again without metadata and stores the result.
 
 Turn it off with `ready: false` for `rentals` in `src/settings/features.ts`.
 
