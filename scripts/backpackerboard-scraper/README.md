@@ -4,7 +4,7 @@ Automated job import system that scrapes job listings from [BackpackerBoard.co.n
 
 ## Features
 
-- 🕷️ **Web Scraping**: Uses Playwright to handle Cloudflare protection and JavaScript-rendered content
+- 🕷️ **Web Scraping**: Uses Playwright for JavaScript-rendered content, under its own bot name
 - 🔄 **Deduplication**: Automatically skips jobs that have already been imported
 - 📊 **Category Detection**: Maps job listings to our category system (hospitality, agriculture, tourism, etc.)
 - 💰 **Salary Parsing**: Extracts salary information in NZD with frequency detection
@@ -90,7 +90,7 @@ npx tsx import-jobs.ts --max-jobs=100
 ### 1. Scraping Process
 
 1. Opens BackpackerBoard job listings page
-2. Handles Cloudflare challenge if present
+2. Stops if the site refuses the bot or shows a challenge
 3. Extracts all job URLs from the listing
 4. Visits each job page and extracts:
    - Title
@@ -188,9 +188,7 @@ jobs:
 
 ### Cloudflare Blocks Requests
 
-The scraper handles Cloudflare protection, but if issues persist:
-- Increase wait times in the scraper
-- Run in non-headless mode to solve challenges manually
+The importer never works around a block:
 - If the site blocks the importer, stop and ask its operator for a feed or permission
 
 ### Missing Data

@@ -3,6 +3,18 @@ import { type Member, must, newMember } from "./signed-in-helpers";
 
 /** Two people act at the same moment; the database has to keep one truth. */
 
+/** The site creates the profile at the first sign-in; nobody signs in here. */
+async function newTrader(name: string): Promise<Member> {
+  const member = await newMember(name);
+  await must(
+    member.db
+      .from("users")
+      .insert({ id: member.id, email: member.email, name })
+      .select("id")
+  );
+  return member;
+}
+
 async function forSale(seller: Member): Promise<string> {
   const { id } = await must(
     seller.db
@@ -82,9 +94,9 @@ const ROUNDS = 5;
 
 test("only one of two offers can be accepted at once", async () => {
   const [seller, first, second] = await Promise.all([
-    newMember("Seller"),
-    newMember("First"),
-    newMember("Second"),
+    newTrader("Seller"),
+    newTrader("First"),
+    newTrader("Second"),
   ]);
   for (let round = 0; round < ROUNDS; round++) {
     const listing = await forSale(seller);
@@ -107,8 +119,8 @@ test("only one of two offers can be accepted at once", async () => {
 
 test("confirming together completes the deal, cancelling leaves no half", async () => {
   const [seller, buyer] = await Promise.all([
-    newMember("Seller"),
-    newMember("Buyer"),
+    newTrader("Seller"),
+    newTrader("Buyer"),
   ]);
   const deal = async () => {
     const listing = await forSale(seller);
@@ -141,9 +153,9 @@ test("confirming together completes the deal, cancelling leaves no half", async 
 
 test("a deal cannot be finished around the rules", async () => {
   const [seller, buyer, stranger] = await Promise.all([
-    newMember("Seller"),
-    newMember("Buyer"),
-    newMember("Stranger"),
+    newTrader("Seller"),
+    newTrader("Buyer"),
+    newTrader("Stranger"),
   ]);
   const listing = await forSale(seller);
   const offer = await offerOn(listing, buyer);
@@ -192,8 +204,8 @@ test("a deal cannot be finished around the rules", async () => {
 
 test("accepting outside the function never leaves a deal without a handover", async () => {
   const [seller, buyer] = await Promise.all([
-    newMember("Seller"),
-    newMember("Buyer"),
+    newTrader("Seller"),
+    newTrader("Buyer"),
   ]);
   const listing = await forSale(seller);
   const offer = await offerOn(listing, buyer);
