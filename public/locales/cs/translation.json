@@ -437,9 +437,7 @@
       "offlineSupport": "Offline podpora",
       "offlineSupportDesc": "Service Worker pro offline přístup k základním funkcím, synchronizace dat při obnovení připojení.",
       "pwaFeatures": "PWA funkce",
-      "pwaFeaturesDesc": "Progressive Web App s instalací na domovskou obrazovku, offline režimem a push notifikacemi.",
-      "vehicleRental": "Půjčovna vozidel",
-      "vehicleRentalDesc": "Rozšíření současného marketplace s pronájmem vozidel na krátkodobé i dlouhodobé období s pojištěním a hodnocením."
+      "pwaFeaturesDesc": "Progressive Web App s instalací na domovskou obrazovku, offline režimem a push notifikacemi."
     },
     "future": {
       "languages": "Jaké jazyky podporujete?",
@@ -447,7 +445,7 @@
       "mobileApp": "Bude mobilní aplikace?",
       "mobileAppAnswer": "Ano! Plánujeme nativní mobilní aplikace pro iOS a Android s push notifikacemi, offline režimem a lepším UX pro mobilní zařízení.",
       "whatsNext": "Jaké funkce plánujete?",
-      "whatsNextAnswer": "Plánujeme půjčovnu vozidel, offline podporu, tmavý režim, pokročilé vyhledávání, AI doporučení a mnoho dalšího."
+      "whatsNextAnswer": "Plánujeme použití bez připojení, chytřejší doporučení a další věci. Napište nám na stránce zpětné vazby, co vám chybí."
     },
     "futureFeatures": {
       "subtitle": "Co připravujeme pro budoucí verze Backpacker Portalu",
@@ -1370,7 +1368,17 @@
     "createNewTitle": "Vytvořit nový inzerát",
     "loginToCreate": "Pro vytvoření inzerátu se přihlaste",
     "offerLoginRequired": "Pro zaslání nabídky se musíte přihlásit",
-    "offerInvalidPrice": "Zadejte platnou cenu"
+    "offerInvalidPrice": "Zadejte platnou cenu",
+    "rental": {
+      "tab": "Půjčování",
+      "buy": "Koupit",
+      "rent": "Půjčit si",
+      "forRent": "K zapůjčení",
+      "perDay": "{{price}} za den",
+      "free": "K zapůjčení zdarma",
+      "open": "Tato věc je půjčená nebo slíbená. Nejdřív zapůjčení dokončete nebo zrušte.",
+      "vehicle": "Tato věc je v nabídce k zapůjčení a vozidla půjčovat nejde. Nejdřív půjčování vypněte."
+    }
   },
   "location": {
     "backToCountries": "Zpět na země",
@@ -1394,9 +1402,6 @@
     },
     "subtitle": "Najděte vše, co potřebujete pro své backpackerské dobrodružství",
     "title": "Tržiště backpackerů",
-    "vehicles": {
-      "description": "Kupte, prodávejte nebo pronajměte vozidla pro své cesty"
-    },
     "viewToggle": {
       "combined": "Kombinovaný",
       "combinedView": "Kombinovaný pohled",
@@ -1567,9 +1572,10 @@
           "stays": "Město a termín pobytu s vaší poznámkou. Uvidí je členové, jejichž vlastní pobyt se tam s vaším překrývá, nikdy však vaši přesnou polohu.",
           "rides": "Jízdy, které nabízíte, a místa, o která žádáte. Nadcházející jízdy vidí přihlášení členové, žádosti jen ten, kdo řídí.",
           "reviews": "Recenze zaměstnavatelů. Zveřejní se po schválení a bez vašeho jména, pokud si nezvolíte jinak.",
-          "alerts": "Co hlídáte v bazaru. Vidíte to jen vy."
+          "alerts": "Co hlídáte v bazaru. Vidíte to jen vy.",
+          "loans": "Vybavení, které půjčujete nebo si půjčujete: termín, cena, vaše žádost, poznámka k předání a fotky stavu. Vidí je jen oba účastníci, ostatní vidí pouze obsazené dny. Když smažete účet, druhému zůstane záznam o zápůjčce bez vašeho profilu a vaše fotky se smažou."
         },
-        "purpose": "Abychom je ukázali výše uvedeným členům. Pobyty, recenze a hlídání můžete smazat sami, s účtem se smaže vše."
+        "purpose": "Abychom je ukázali výše uvedeným členům. Pobyty, recenze a hlídání můžete smazat sami, s účtem se kromě záznamu o zápůjčkách smaže vše."
       }
     },
     "hero": {
@@ -1759,7 +1765,8 @@
       "export": "Stáhnout moje data",
       "delete": "Smazat účet",
       "confirm": "Tím se natrvalo smaže váš profil, inzeráty, nabídky práce, zprávy, cestovní plány i fotky. Nejde to vrátit.",
-      "failed": "Účet se nepodařilo smazat. Zkuste to prosím znovu."
+      "failed": "Účet se nepodařilo smazat. Zkuste to prosím znovu.",
+      "rentalOpen": "Máte něco půjčeného. Nejdřív zapůjčení dokončete, potom můžete účet smazat."
     }
   },
   "terms": {
@@ -1829,7 +1836,8 @@
         "feedback": "Poskytování zpětné vazby",
         "jobs": "Hledání a nabízení práce",
         "title": "Povolené činnosti",
-        "vehicleSales": "Nákup a prodej vozidel"
+        "vehicleSales": "Nákup a prodej vozidel",
+        "gearLending": "Půjčování vybavení. Dohoda vzniká jen mezi dvěma členy, my její stranou nejsme a žádná platba, kauce ani pojištění přes nás nejde"
       },
       "disclaimer": {
         "accuracy": "Nezaručujeme přesnost informací od uživatelů",
@@ -2263,7 +2271,19 @@
     "ride_declined": "Vaše žádost o jízdu {{title}} byla odmítnuta",
     "ride_cancelled": "Jízda {{title}} byla zrušena",
     "review_pending": "Recenze zaměstnavatele čeká na schválení",
-    "ride_withdrawn": "V jízdě {{title}} se uvolnilo obsazené místo"
+    "ride_withdrawn": "V jízdě {{title}} se uvolnilo obsazené místo",
+    "rental_request": "Někdo si chce půjčit {{title}}",
+    "rental_changed": "Někdo změnil dny ve své žádosti o {{title}}",
+    "rental_approved": "Můžete si půjčit {{title}}",
+    "rental_declined": "Vaše žádost o zapůjčení {{title}} byla odmítnuta",
+    "rental_cancelled": "Zapůjčení {{title}} bylo zrušeno",
+    "rental_expired": "Zapůjčení {{title}} nikdo včas nepotvrdil",
+    "rental_active": "Věc {{title}} vám byla předána",
+    "rental_returned": "Věc {{title}} je vrácená. Potvrďte, že ji máte.",
+    "rental_completed": "Zapůjčení {{title}} je dokončené",
+    "rental_starts": "Zapůjčení {{title}} brzy začíná",
+    "rental_ends": "Zapůjčení {{title}} brzy končí",
+    "rental_overdue": "Věc {{title}} už měla být vrácená"
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",

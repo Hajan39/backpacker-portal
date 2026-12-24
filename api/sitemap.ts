@@ -29,6 +29,7 @@ const STATIC_PAGES: Record<string, string> = {
   "/": "2026-12-23",
   "/marketplace/jobs": "2026-12-23",
   "/marketplace/listings": "2026-12-23",
+  "/marketplace/rentals": "2026-12-24",
   "/community": "2026-12-23",
   "/travel": "2026-12-23",
   "/travel-logs": "2026-12-23",
@@ -39,9 +40,9 @@ const STATIC_PAGES: Record<string, string> = {
   "/info/about": "2026-12-23",
   "/info/contact": "2026-12-23",
   "/info/help": "2026-12-23",
-  "/faq": "2026-12-23",
-  "/legal/privacy-policy": "2026-12-23",
-  "/legal/terms-of-service": "2026-12-22",
+  "/faq": "2026-12-24",
+  "/legal/privacy-policy": "2026-12-24",
+  "/legal/terms-of-service": "2026-12-24",
   "/legal/cookies": "2026-12-22",
 };
 // These show the newest jobs, so they change with them.
@@ -143,7 +144,10 @@ export function landingPages(rows: Omit<Row, "id">[]): Entry[] {
     const topics = (row.perks ?? [])
       .filter((p) => perkSlug.has(p))
       .map((p) => `/jobs/with/${perkSlug.get(p)}`);
-    if (row.category && Object.hasOwn(CATEGORIES, row.category)) {
+    if (
+      row.category &&
+      Object.getOwnPropertyDescriptor(CATEGORIES, row.category) !== undefined
+    ) {
       topics.push(`/jobs/category/${row.category}`);
     }
     const paths = country
@@ -239,7 +243,7 @@ async function index(): Promise<string> {
 
 export default async function handler(req: Request): Promise<Response> {
   const part = new URL(req.url).searchParams.get("part");
-  if (part && !Object.hasOwn(PARTS, part)) {
+  if (part && Object.getOwnPropertyDescriptor(PARTS, part) === undefined) {
     return new Response("Not found", { status: 404 });
   }
   try {

@@ -30,6 +30,8 @@ export type ListingTransfer = Tables<"listing_transfers">;
 export type ListingTransferInsert = TablesInsert<"listing_transfers">;
 export type ListingTransferUpdate = TablesUpdate<"listing_transfers">;
 
+export type ListingRental = Tables<"listing_rentals">;
+
 export type ListingTransferNotification =
   Tables<"listing_transfer_notifications">;
 export type ListingTransferNotificationInsert =
@@ -43,6 +45,8 @@ export type ListingTransferNotificationUpdate =
 export type ListingWithDetails = Listing & {
   vehicle_details?: ListingVehicleDetails | null;
   sale?: ListingSale | null;
+  /** The terms of lending, where the query asked for them. */
+  rental?: ListingRental | null;
   locations?: ListingLocation[];
   primary_location?: ListingLocation | null;
 };
@@ -218,6 +222,8 @@ export type MapBounds = {
 };
 
 export type ListingQueryOptions = {
+  /** What members lend instead of what they sell. */
+  forRent?: boolean;
   filters?: ListingFilters;
   sort?: {
     by: ListingSortBy;

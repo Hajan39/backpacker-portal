@@ -72,6 +72,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/marketplace/rentals",
+      "destination": "/app.html"
+    },
+    {
       "source": "/me/applications",
       "destination": "/app.html"
     },
@@ -281,6 +285,10 @@
     },
     {
       "source": "/me/travel/:id",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/rentals/:rentalId",
       "destination": "/app.html"
     },
     {

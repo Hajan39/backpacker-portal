@@ -1,7 +1,6 @@
 import { Button } from "@ui/button";
 import Modal from "@ui/modal";
 import {
-  BookOpen,
   CheckCircle,
   Clock,
   Code,
@@ -107,15 +106,6 @@ const FAQPage: React.FC = () => {
   ];
 
   const futureFeatures: FutureFeature[] = [
-    {
-      id: "vehicle-rental",
-      title: t("faq.features.vehicleRental"),
-      description: t("faq.features.vehicleRentalDesc"),
-      status: "planned",
-      priority: "high",
-      estimatedVersion: "v2.0",
-      icon: <BookOpen className="h-5 w-5" />,
-    },
     {
       id: "offline-support",
       title: t("faq.features.offlineSupport"),

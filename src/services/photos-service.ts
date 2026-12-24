@@ -11,7 +11,7 @@ const QUALITY = 0.82;
  * A photo from a phone has megabytes to spare and often the place where it was
  * taken. Drawing it again leaves only the picture, at a size the site uses.
  */
-async function redraw(file: File): Promise<Blob> {
+export async function redraw(file: File): Promise<Blob> {
   const image = await createImageBitmap(file, {
     imageOrientation: "from-image",
   });

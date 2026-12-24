@@ -106,6 +106,10 @@ const TermsOfServicePage: React.FC = () => {
         t("terms.sections.allowed.jobs", "Finding and offering jobs"),
         t("terms.sections.allowed.vehicleSales", "Buying and selling vehicles"),
         t(
+          "terms.sections.allowed.gearLending",
+          "Lending and borrowing gear. The agreement is between the two members only; we are not a party to it, and no payment, deposit or insurance goes through us"
+        ),
+        t(
           "terms.sections.allowed.community",
           "Connecting with the traveler community"
         ),

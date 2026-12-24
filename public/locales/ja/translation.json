@@ -407,9 +407,7 @@
       "offlineSupport": "オフライン対応",
       "offlineSupportDesc": "Service Workerで基本機能をオフラインでも利用でき、接続が回復するとデータを同期します。",
       "pwaFeatures": "PWA機能",
-      "pwaFeaturesDesc": "ホーム画面への追加、オフラインモード、プッシュ通知に対応したプログレッシブウェブアプリ。",
-      "vehicleRental": "車両レンタル",
-      "vehicleRentalDesc": "現在のマーケットを拡張し、保険と評価システム付きの短期・長期の車両レンタルに対応します。"
+      "pwaFeaturesDesc": "ホーム画面への追加、オフラインモード、プッシュ通知に対応したプログレッシブウェブアプリ。"
     },
     "future": {
       "languages": "どの言語に対応していますか？",
@@ -417,7 +415,7 @@
       "mobileApp": "モバイルアプリは出ますか？",
       "mobileAppAnswer": "はい！プッシュ通知やオフラインモードに対応し、モバイル端末で使いやすいiOS・Android向けネイティブアプリを計画しています。",
       "whatsNext": "今後どんな機能を予定していますか？",
-      "whatsNextAnswer": "車両レンタル、オフライン対応、ダークモード、PWA機能、詳細検索、AIおすすめなど、多くの機能を予定しています。開発ロードマップにご注目ください！"
+      "whatsNextAnswer": "オフラインでの利用や、より賢いおすすめ機能などを予定しています。足りないと感じるものはフィードバックページで教えてください。"
     },
     "futureFeatures": {
       "subtitle": "Backpacker Portalの今後のバージョンに向けて準備している機能",
@@ -1337,7 +1335,17 @@
     "createNewTitle": "新しい出品を作成",
     "loginToCreate": "出品するにはログインしてください",
     "offerLoginRequired": "オファーするにはログインが必要です",
-    "offerInvalidPrice": "有効な価格を入力してください"
+    "offerInvalidPrice": "有効な価格を入力してください",
+    "rental": {
+      "tab": "貸し出し",
+      "buy": "購入",
+      "rent": "借りる",
+      "forRent": "貸出あり",
+      "perDay": "1日{{price}}",
+      "free": "無料で借りられます",
+      "open": "この物は誰かに貸出中か、貸す約束があります。先にその貸し借りを完了するかキャンセルしてください。",
+      "vehicle": "この物は貸し出し中の設定になっていますが、乗り物は貸し出せません。先に貸し出しをオフにしてください。"
+    }
   },
   "location": {
     "backToCountries": "← 国の一覧に戻る",
@@ -1361,9 +1369,6 @@
     },
     "subtitle": "バックパッカーの冒険に必要なものがすべて見つかる",
     "title": "バックパッカーマーケット",
-    "vehicles": {
-      "description": "旅に使う車両を購入、販売、レンタル"
-    },
     "viewToggle": {
       "combined": "両方",
       "combinedView": "リストと地図の表示",
@@ -1561,7 +1566,8 @@
       "export": "データをダウンロード",
       "delete": "アカウントを削除",
       "confirm": "プロフィール、出品、求人、メッセージ、旅行プラン、写真が完全に削除されます。元に戻すことはできません。",
-      "failed": "アカウントを削除できませんでした。もう一度お試しください。"
+      "failed": "アカウントを削除できませんでした。もう一度お試しください。",
+      "rentalOpen": "貸している物か借りている物があります。先に貸し借りを完了すると、アカウントを削除できます。"
     }
   },
   "travel": {
@@ -1941,7 +1947,19 @@
     "ride_declined": "相乗り「{{title}}」への参加希望は見送られました",
     "ride_cancelled": "相乗り「{{title}}」は中止になりました",
     "review_pending": "承認待ちの雇用主レビューがあります",
-    "ride_withdrawn": "相乗り「{{title}}」で参加の取り消しがありました"
+    "ride_withdrawn": "相乗り「{{title}}」で参加の取り消しがありました",
+    "rental_request": "{{title}}を借りたい人がいます",
+    "rental_changed": "{{title}}の申し込みの日程が変更されました",
+    "rental_approved": "{{title}}を借りられるようになりました",
+    "rental_declined": "{{title}}を借りる申し込みは断られました",
+    "rental_cancelled": "{{title}}の貸し借りはキャンセルされました",
+    "rental_expired": "{{title}}の貸し借りは期限内に確認されませんでした",
+    "rental_active": "{{title}}を受け取りました",
+    "rental_returned": "{{title}}が返却されました。受け取ったことを確認してください。",
+    "rental_completed": "{{title}}の貸し借りが完了しました",
+    "rental_starts": "{{title}}の貸し借りがまもなく始まります",
+    "rental_ends": "{{title}}の貸し借りがまもなく終わります",
+    "rental_overdue": "{{title}}の返却期限を過ぎています"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",

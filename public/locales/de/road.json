@@ -28,5 +28,9 @@
   "watches": {
     "title": "Marktplatz-Alarm",
     "text": "Wir melden uns, wenn auftaucht, was du suchst."
+  },
+  "rentals": {
+    "title": "Ausrüstung zum Ausleihen",
+    "text": "Leih dir ein Zelt für eine Woche oder verleih deins."
   }
 }

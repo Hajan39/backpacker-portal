@@ -1,8 +1,15 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import type L from "leaflet";
 import { Car, DollarSign, MapPin, Package, ShoppingBag } from "lucide-react";
-import { lazy, Suspense, useCallback, useMemo, useState } from "react";
+import {
+  lazy,
+  type ReactNode,
+  Suspense,
+  useCallback,
+  useMemo,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
@@ -19,6 +26,7 @@ import {
   type ViewMode,
   ViewToggle,
 } from "@/components/marketplace/view-toggle";
+import { SEOHead } from "@/components/seo/seo-head";
 import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useActiveFilters } from "@/hooks/use-active-filters";
@@ -27,6 +35,17 @@ import { getActiveListings } from "@/services/listings/listings-service";
 import { isFeatureEnabled } from "@/settings/features";
 import type { ListingFilters, MapBounds } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
+
+/** The marketplace has its own texts for search engines. */
+function RentalsSEO({ children }: { children: ReactNode }) {
+  const { t } = useTranslation("rentals");
+  return (
+    <>
+      <SEOHead description={t("subtitle")} title={t("title")} />
+      {children}
+    </>
+  );
+}
 
 const ListingsMap = lazy(() =>
   import("@/components/marketplace/listings-map").then((m) => ({
@@ -46,8 +65,19 @@ const FILTER_CURRENCIES = [
   "USD",
 ];
 
-const ListingsPage: React.FC = () => {
-  const { t } = useTranslation();
+const MODE_CLASS =
+  "inline-flex min-h-11 flex-1 items-center justify-center rounded-md px-6 font-medium text-slate-800 aria-[current=page]:bg-primary-700 aria-[current=page]:text-white";
+
+type ListingsPageProps = {
+  /** What members sell, or what they lend. */
+  mode?: "sale" | "rent";
+};
+
+const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
+  const { t } = useTranslation(
+    mode === "rent" ? ["translation", "rentals"] : "translation"
+  );
+  const forRent = mode === "rent";
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const [filters, setFilters] = useState<ListingFilters>({});
@@ -78,11 +108,12 @@ const ListingsPage: React.FC = () => {
     isError,
     error: queryError,
   } = useInfiniteQueryPagination({
-    queryKey: ["listings"],
+    queryKey: ["listings", mode],
     queryFn: ({ offset, limit }) =>
       getActiveListings({
         filters: filtersWithSearch,
         pagination: { limit, offset },
+        forRent,
       }),
     pageSize: 20,
     filters: filtersWithSearch,
@@ -226,8 +257,8 @@ const ListingsPage: React.FC = () => {
   // server-side; keepPreviousData keeps the markers on screen while a filter
   // change refetches instead of flashing an empty map.
   const { data: allListingsForMap = [], isLoading: mapLoading } = useQuery({
-    queryKey: ["listings-map", filtersWithSearch],
-    queryFn: () => getActiveListings({ filters: filtersWithSearch }),
+    queryKey: ["listings-map", mode, filtersWithSearch],
+    queryFn: () => getActiveListings({ filters: filtersWithSearch, forRent }),
     enabled: viewMode === "map" || viewMode === "combined",
     placeholderData: keepPreviousData,
   });
@@ -272,12 +303,14 @@ const ListingsPage: React.FC = () => {
             category: value || undefined,
           }))
         }
-        options={Object.entries(LISTING_CATEGORIES).map(([_key, value]) => ({
-          value,
-          label: value
-            .replace("_", " ")
-            .replace(/\b\w/g, (l) => l.toUpperCase()),
-        }))}
+        options={Object.entries(LISTING_CATEGORIES)
+          .filter(([, value]) => !(forRent && value === "vehicle"))
+          .map(([_key, value]) => ({
+            value,
+            label: value
+              .replace("_", " ")
+              .replace(/\b\w/g, (l) => l.toUpperCase()),
+          }))}
         value={filters.category || ""}
       />
 
@@ -356,20 +389,51 @@ const ListingsPage: React.FC = () => {
     </div>
   );
 
+  const title = forRent
+    ? t("rentals:title")
+    : t("listings.title", "Marketplace");
+  const description = forRent
+    ? t("rentals:subtitle")
+    : t(
+        "listings.description",
+        "Browse vehicles, gear, and equipment for sale"
+      );
+  const Page = forRent ? RentalsSEO : MarketplacePageSEO;
+
   return (
-    <MarketplacePageSEO>
+    <Page>
       <MainPageLayout
         activeFilters={activeFilters}
         beforeContent={
-          isFeatureEnabled("watches") && (
-            <WatchButton filters={filters} search={searchQuery} />
-          )
+          <>
+            {isFeatureEnabled("rentals") && (
+              <nav
+                aria-label={title}
+                className="mb-4 flex max-w-sm gap-1 rounded-lg border border-slate-200 bg-white p-1"
+              >
+                <Link
+                  aria-current={forRent ? undefined : "page"}
+                  className={MODE_CLASS}
+                  to="/marketplace/listings"
+                >
+                  {t("listings.rental.buy", "Buy")}
+                </Link>
+                <Link
+                  aria-current={forRent ? "page" : undefined}
+                  className={MODE_CLASS}
+                  to="/marketplace/rentals"
+                >
+                  {t("listings.rental.rent", "Borrow")}
+                </Link>
+              </nav>
+            )}
+            {!forRent && isFeatureEnabled("watches") && (
+              <WatchButton filters={filters} search={searchQuery} />
+            )}
+          </>
         }
         createButton={createButton}
-        description={t(
-          "listings.description",
-          "Browse vehicles, gear, and equipment for sale"
-        )}
+        description={description}
         error={
           isError
             ? (queryError as Error)?.message ||
@@ -417,7 +481,7 @@ const ListingsPage: React.FC = () => {
         )}
         searchQuery={searchQuery}
         showFilters={showFilters}
-        title={t("listings.title", "Marketplace")}
+        title={title}
         useHeroMode={true}
         usePageLayout={false}
       >
@@ -540,7 +604,7 @@ const ListingsPage: React.FC = () => {
           </div>
         )}
       </MainPageLayout>
-    </MarketplacePageSEO>
+    </Page>
   );
 };
 

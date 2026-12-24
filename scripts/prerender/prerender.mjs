@@ -28,6 +28,7 @@ const ROUTES = [
   "/",
   "/marketplace/jobs",
   "/marketplace/listings",
+  "/marketplace/rentals",
   "/community",
   "/travel",
   "/travel-logs",

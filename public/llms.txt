@@ -60,5 +60,6 @@ employer. A job may expire at any time.
 ## Other sections
 
 - [Marketplace](https://www.backpackerportal.com/marketplace/listings): second-hand gear and vehicles between travellers
+- [Gear to borrow](https://www.backpackerportal.com/marketplace/rentals): travel gear that members lend each other
 - [About](https://www.backpackerportal.com/info/about)
 - [Contact](https://www.backpackerportal.com/info/contact)
