@@ -33,6 +33,13 @@ begin
     return false;
   end if;
   if p_action = 'add' then
+    -- Serialize the count-and-upload check for this member and stage. Without
+    -- the transaction lock, parallel uploads could all observe the same count.
+    perform pg_catalog.pg_advisory_xact_lock(
+      pg_catalog.hashtextextended(
+        'rental-photo:' || part[1] || ':' || part[2] || ':' || part[3], 0
+      )
+    );
     return state = any (case part[2]
         when 'handover' then array['approved', 'active']
         else array['active', 'returned'] end)
