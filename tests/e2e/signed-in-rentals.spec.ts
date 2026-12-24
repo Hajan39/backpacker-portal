@@ -446,13 +446,14 @@ test("goes only from one step to the next", async () => {
 
 test("never lends the same day twice, whatever happens at once", async () => {
   test.setTimeout(120_000);
-  const [owner, first, second] = await Promise.all([
-    member("Owner"),
-    member("First"),
-    member("Second"),
-  ]);
+  const owner = await member("Owner");
   for (let round = 0; round < ROUNDS; round++) {
-    const listing = await lent(owner);
+    // New people: nobody may ask one owner more than five times a day.
+    const [first, second, listing] = await Promise.all([
+      member("First"),
+      member("Second"),
+      lent(owner),
+    ]);
     const [a, b] = await Promise.all([
       ask(first, listing, 3, 6),
       ask(second, listing, 6, 8),
@@ -483,10 +484,7 @@ test("never lends the same day twice, whatever happens at once", async () => {
       (await winner.db.rpc("cancel_rental", { p_rental: id })).error
     ).toBeNull();
     expect((await ask(loser, listing, 6, 6)).error).toBeNull();
-    // Do not run into the limit of open requests.
-    await offer(owner, listing, { p_active: false });
   }
-
 });
 
 test("cancelling and approving at once leaves one truth", async () => {

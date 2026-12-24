@@ -29,7 +29,7 @@ const LOOKS: Record<DayState, { sign: string; className: string }> = {
   past: { sign: "", className: "border-transparent text-slate-500" },
   taken: {
     sign: "×",
-    className: "border-slate-300 bg-slate-200 text-slate-700 line-through",
+    className: "border-slate-300 bg-slate-200 text-slate-700",
   },
   own: {
     sign: "–",
@@ -200,7 +200,14 @@ export function AvailabilityCalendar({
                 const label = `${formatDay(day, language)}, ${picked ? t("calendar.chosen") : t(`calendar.${state}`)}`;
                 const content = (
                   <>
-                    <span aria-hidden>{Number(day.slice(8))}</span>
+                    <span
+                      aria-hidden
+                      className={
+                        state === "taken" && !picked ? "line-through" : ""
+                      }
+                    >
+                      {Number(day.slice(8))}
+                    </span>
                     {sign && !picked && (
                       <span aria-hidden className="text-xs leading-none">
                         {sign}
@@ -247,7 +254,7 @@ export function AvailabilityCalendar({
           <li className="flex items-center gap-1.5" key={state}>
             <span
               aria-hidden
-              className={`flex size-5 items-center justify-center rounded border text-xs ${LOOKS[state].className} no-underline`}
+              className={`flex size-5 items-center justify-center rounded border text-xs ${LOOKS[state].className}`}
             >
               {LOOKS[state].sign}
             </span>
