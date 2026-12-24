@@ -143,7 +143,7 @@ export function landingPages(rows: Omit<Row, "id">[]): Entry[] {
     const topics = (row.perks ?? [])
       .filter((p) => perkSlug.has(p))
       .map((p) => `/jobs/with/${perkSlug.get(p)}`);
-    if (row.category && Object.hasOwn(CATEGORIES, row.category)) {
+    if (row.category && Object.prototype.hasOwnProperty.call(CATEGORIES, row.category)) {
       topics.push(`/jobs/category/${row.category}`);
     }
     const paths = country
@@ -239,7 +239,7 @@ async function index(): Promise<string> {
 
 export default async function handler(req: Request): Promise<Response> {
   const part = new URL(req.url).searchParams.get("part");
-  if (part && !Object.hasOwn(PARTS, part)) {
+  if (part && !Object.prototype.hasOwnProperty.call(PARTS, part)) {
     return new Response("Not found", { status: 404 });
   }
   try {
