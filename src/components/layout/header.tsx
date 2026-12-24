@@ -169,9 +169,9 @@ const Header: React.FC = () => {
               <Link className="group flex items-center gap-2 sm:gap-3" to="/">
                 <img
                   alt={t("ui.brandLogo", "BackpackerPortal logo")}
-                  className="h-8 w-8 rounded-lg dark:invert"
+                  className="h-8 w-8 rounded-lg"
                   height={32}
-                  src="/favicon.png"
+                  src="/icons/icon.svg"
                   width={32}
                 />
                 {/* Four buttons for members leave no room on narrow phones. */}

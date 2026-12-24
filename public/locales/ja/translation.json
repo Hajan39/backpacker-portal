@@ -387,39 +387,11 @@
     }
   },
   "faq": {
-    "categories": {
-      "future": "今後の予定",
-      "general": "全般",
-      "technical": "技術"
-    },
-    "features": {
-      "advancedSearch": "詳細検索",
-      "advancedSearchDesc": "全文検索と、場所、価格、空き状況などの条件による絞り込み。",
-      "aiRecommendations": "AIおすすめ",
-      "aiRecommendationsDesc": "ユーザーの好みや行動に基づき、求人、車両、旅行者を賢くおすすめします。",
-      "darkMode": "ダークモード",
-      "darkModeDesc": "夜間も読みやすく、モバイル端末のバッテリー節約にもなるダークモード。",
-      "estimatedVersion": "バージョン",
-      "mobileApps": "モバイルアプリ",
-      "mobileAppsDesc": "プッシュ通知に対応し、より使いやすいiOS・Android向けネイティブアプリ。",
-      "multiLanguage": "多言語対応",
-      "multiLanguageDesc": "スペイン語、ドイツ語、フランス語などのヨーロッパ言語に対応。",
-      "offlineSupport": "オフライン対応",
-      "offlineSupportDesc": "Service Workerで基本機能をオフラインでも利用でき、接続が回復するとデータを同期します。",
-      "pwaFeatures": "PWA機能",
-      "pwaFeaturesDesc": "ホーム画面への追加、オフラインモード、プッシュ通知に対応したプログレッシブウェブアプリ。"
-    },
     "future": {
       "languages": "どの言語に対応していますか？",
       "languagesAnswer": "このサイトは16言語に対応しています。英語とチェコ語は私たちが書いており、その他の言語は機械翻訳です。おかしな表現があればお知らせください。",
       "mobileApp": "モバイルアプリは出ますか？",
-      "mobileAppAnswer": "はい！プッシュ通知やオフラインモードに対応し、モバイル端末で使いやすいiOS・Android向けネイティブアプリを計画しています。",
-      "whatsNext": "今後どんな機能を予定していますか？",
-      "whatsNextAnswer": "オフラインでの利用や、より賢いおすすめ機能などを予定しています。足りないと感じるものはフィードバックページで教えてください。"
-    },
-    "futureFeatures": {
-      "subtitle": "Backpacker Portalの今後のバージョンに向けて準備している機能",
-      "title": "予定している機能"
+      "mobileAppAnswer": "アプリストアにアプリはありません。ブラウザからこのサイトをホーム画面に追加すると、アプリのように開けます。"
     },
     "general": {
       "howToUse": "このサイトはどう使いますか？",
@@ -429,33 +401,10 @@
       "whatIsAnswer": "Backpacker Portalは旅行者向けのプラットフォームで、仕事探し、車両の売買、コミュニティづくりをつなぎます。バックパッカーにとって安全で役立つ場をつくることを目指しています。",
       "securityAnswer": "ログインはSupabase Authで処理され、データは暗号化された接続で送信されます。Cookieへの同意はご自身で管理できます。"
     },
-    "changelog": {
-      "breaking": "互換性のない変更",
-      "bugfix": "不具合修正",
-      "feature": "新機能",
-      "improvement": "改善"
-    },
     "page": {
-      "subtitle": "よくある質問への回答と、Backpacker Portalの予定機能の一覧",
+      "subtitle": "よくある質問への回答",
       "heading": "よくある質問"
-    },
-    "priority": {
-      "high": "高",
-      "low": "低",
-      "medium": "中"
-    },
-    "status": {
-      "completed": "完了",
-      "in-progress": "進行中",
-      "planned": "予定"
-    },
-    "technical": {
-      "performance": "パフォーマンスはどう最適化していますか？",
-      "performanceAnswer": "遅延読み込み、コード分割、仮想スクロール、画像の最適化、キャッシュなどの最新技術で高速化しています。",
-      "techStack": "どんな技術を使っていますか？",
-      "stackAnswer": "React 19、TypeScript、TanStack Router、Supabase、Tailwind CSS、Viteです。"
-    },
-    "viewChangelog": "変更履歴を見る"
+    }
   },
   "feedback": {
     "anonymous": "匿名",
@@ -681,11 +630,11 @@
         "question": "BackpackerPortalを使い始めるには？"
       },
       "jobApplication": {
-        "answer": "求人をクリックして詳細を読み、「連絡する」ボタンから雇用主に連絡してください。",
+        "answer": "求人を開いて応募ボタンを選んでください。外部から取り込んだ求人は元のサイトで続けます。メンバーが投稿した求人には、無料アカウントでここから応募できます。",
         "question": "求人に応募するには？"
       },
       "jobSearch": {
-        "answer": "場所、職種などの条件で検索してください。サイトを通じて雇用主に直接連絡できます。",
+        "answer": "場所、仕事の種類、住居などの待遇で、一覧または地図から検索できます。",
         "question": "海外の仕事を見つけるには？"
       },
       "messaging": {
@@ -697,15 +646,15 @@
         "resetAnswer": "ログアウトしてログイン画面を開き、「パスワードをお忘れですか」を選んで、メールで届くリンクに従ってください。"
       },
       "profileEdit": {
-        "answer": "「設定」＞「プロフィール」で、情報、写真、設定を編集できます。",
+        "answer": "メニューから「プロフィール」を開き、編集ボタンを選んでください。",
         "question": "プロフィールを編集するには？"
       },
       "registration": {
-        "answer": "はい、基本の登録は完全無料です。一部のプレミアム機能は有料となる場合があります。",
+        "answer": "はい、登録は無料です。",
         "question": "登録は無料ですか？"
       },
       "vehiclePurchase": {
-        "answer": "はい、このサイトでは車両の売買ができます。すべての取引は安全で透明です。",
+        "answer": "はい、メンバー同士で車両を売買できます。取り決めと支払いは当事者間で行うため、先に車両と書類を確認してください。",
         "question": "このサイトで車両を購入できますか？"
       }
     },
@@ -713,10 +662,6 @@
       "jobSearch": {
         "description": "海外で効率よく仕事を探すためのコツ。",
         "title": "仕事探しガイド"
-      },
-      "profile": {
-        "description": "雇用主やコミュニティの目にとまる、魅力的なプロフィールの作り方を紹介します。",
-        "title": "理想のプロフィールの作り方"
       },
       "safety": {
         "description": "海外で働き、旅するときの安全に関する大切な情報。",

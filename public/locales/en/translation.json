@@ -417,39 +417,11 @@
     }
   },
   "faq": {
-    "categories": {
-      "future": "Future",
-      "general": "General",
-      "technical": "Technical"
-    },
-    "features": {
-      "advancedSearch": "Advanced Search",
-      "advancedSearchDesc": "Full-text search, filters by location, price, availability and other criteria.",
-      "aiRecommendations": "AI Recommendations",
-      "aiRecommendationsDesc": "Intelligent recommendations for jobs, vehicles and travelers based on user preferences and behavior.",
-      "darkMode": "Dark Mode",
-      "darkModeDesc": "Dark mode for better reading at night and battery saving on mobile devices.",
-      "estimatedVersion": "Version",
-      "mobileApps": "Mobile Apps",
-      "mobileAppsDesc": "Native apps for iOS and Android with push notifications and better UX.",
-      "multiLanguage": "Multi-language Support",
-      "multiLanguageDesc": "Support for Spanish, German, French and other European languages.",
-      "offlineSupport": "Offline Support",
-      "offlineSupportDesc": "Service Worker for offline access to basic functions, data synchronization when connection is restored.",
-      "pwaFeatures": "PWA Features",
-      "pwaFeaturesDesc": "Progressive Web App with home screen installation, offline mode and push notifications."
-    },
     "future": {
       "languages": "What languages do you support?",
       "languagesAnswer": "The site is available in 16 languages. English and Czech are written by us; the other languages are machine-translated, so tell us if something reads wrong.",
       "mobileApp": "Will there be a mobile app?",
-      "mobileAppAnswer": "Yes! We're planning native mobile apps for iOS and Android with push notifications, offline mode and better UX for mobile devices.",
-      "whatsNext": "What features are you planning?",
-      "whatsNextAnswer": "We are planning offline use, smarter recommendations and more. Tell us on the feedback page what you miss."
-    },
-    "futureFeatures": {
-      "subtitle": "What we're preparing for future versions of Backpacker Portal",
-      "title": "Planned Features"
+      "mobileAppAnswer": "There is no app in the app stores. You can add the site to your home screen from your browser and it opens like an app."
     },
     "general": {
       "howToUse": "How to use the platform?",
@@ -459,33 +431,10 @@
       "whatIsAnswer": "Backpacker Portal is a platform for travelers that connects people looking for jobs, buying and selling vehicles, and building community. The goal is to create a safe and useful environment for backpackers.",
       "securityAnswer": "Sign-in is handled by Supabase Auth, data is sent over encrypted connections, and you control your cookie consent."
     },
-    "changelog": {
-      "breaking": "Breaking Change",
-      "bugfix": "Bug Fix",
-      "feature": "Feature",
-      "improvement": "Improvement"
-    },
     "page": {
-      "subtitle": "Answers to frequently asked questions and overview of planned features for Backpacker Portal",
+      "subtitle": "Answers to frequently asked questions",
       "heading": "FAQ"
-    },
-    "priority": {
-      "high": "High",
-      "low": "Low",
-      "medium": "Medium"
-    },
-    "status": {
-      "completed": "Completed",
-      "in-progress": "In Progress",
-      "planned": "Planned"
-    },
-    "technical": {
-      "performance": "How is performance optimized?",
-      "performanceAnswer": "We use lazy loading, code splitting, virtual scrolling, image optimization, caching and other modern techniques for maximum speed.",
-      "techStack": "What technologies do you use?",
-      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS and Vite."
-    },
-    "viewChangelog": "View Changelog"
+    }
   },
   "feedback": {
     "anonymous": "Anonymous",
@@ -711,11 +660,11 @@
         "question": "How to start using BackpackerPortal?"
       },
       "jobApplication": {
-        "answer": "Click on the job offer, read the details and use the 'Contact' button to connect with the employer.",
+        "answer": "Open the job and choose Apply. Imported jobs continue on the original site. For a job posted by a member you apply here, with a free account.",
         "question": "How to apply for a job?"
       },
       "jobSearch": {
-        "answer": "Use search by location, job type and other criteria. Contact employers directly through the platform.",
+        "answer": "Search by place, type of work and perks such as accommodation, in a list or on a map.",
         "question": "How to find work abroad?"
       },
       "messaging": {
@@ -727,15 +676,15 @@
         "resetAnswer": "Sign out, open Sign in, choose \"Forgot password\" and follow the link we email you."
       },
       "profileEdit": {
-        "answer": "Go to Settings > Profile and edit your information, photos and preferences.",
+        "answer": "Open Profile in the menu and choose the button for editing.",
         "question": "How to edit my profile?"
       },
       "registration": {
-        "answer": "Yes, basic registration is completely free. Some premium features may be paid.",
+        "answer": "Yes, registration is free.",
         "question": "Is registration free?"
       },
       "vehiclePurchase": {
-        "answer": "Yes, the platform allows buying and selling vehicles. All transactions are safe and transparent.",
+        "answer": "Yes, members buy and sell vehicles here. The deal and the payment are between you and the other person, so check the vehicle and its papers first.",
         "question": "Can I buy a vehicle through the platform?"
       }
     },
@@ -743,10 +692,6 @@
       "jobSearch": {
         "description": "Tips and tricks for effective job search abroad.",
         "title": "Job Search Guide"
-      },
-      "profile": {
-        "description": "Learn how to create an attractive profile that will impress employers and the community.",
-        "title": "Creating the Perfect Profile"
       },
       "safety": {
         "description": "Important information about safety when working and traveling abroad.",

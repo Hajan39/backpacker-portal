@@ -387,39 +387,11 @@
     }
   },
   "faq": {
-    "categories": {
-      "future": "Toekomst",
-      "general": "Algemeen",
-      "technical": "Technisch"
-    },
-    "features": {
-      "advancedSearch": "Geavanceerd zoeken",
-      "advancedSearchDesc": "Zoeken in volledige tekst, filters op locatie, prijs, beschikbaarheid en andere criteria.",
-      "aiRecommendations": "AI-aanbevelingen",
-      "aiRecommendationsDesc": "Slimme aanbevelingen voor banen, voertuigen en reizigers op basis van je voorkeuren en gedrag.",
-      "darkMode": "Donkere modus",
-      "darkModeDesc": "Donkere modus om 's avonds prettiger te lezen en accu te besparen op mobiele apparaten.",
-      "estimatedVersion": "Versie",
-      "mobileApps": "Mobiele apps",
-      "mobileAppsDesc": "Native apps voor iOS en Android met pushmeldingen en een betere UX.",
-      "multiLanguage": "Meertalige ondersteuning",
-      "multiLanguageDesc": "Ondersteuning voor Spaans, Duits, Frans en andere Europese talen.",
-      "offlineSupport": "Offline ondersteuning",
-      "offlineSupportDesc": "Service Worker voor offline toegang tot basisfuncties, met synchronisatie zodra de verbinding terug is.",
-      "pwaFeatures": "PWA-functies",
-      "pwaFeaturesDesc": "Progressive Web App met installatie op het startscherm, offline modus en pushmeldingen."
-    },
     "future": {
       "languages": "Welke talen ondersteunen jullie?",
       "languagesAnswer": "De site is beschikbaar in 16 talen. Engels en Tsjechisch schrijven we zelf; de andere talen zijn machinaal vertaald, dus laat het ons weten als iets niet klopt.",
       "mobileApp": "Komt er een mobiele app?",
-      "mobileAppAnswer": "Ja! We plannen native apps voor iOS en Android met pushmeldingen, offline modus en een betere UX op mobiel.",
-      "whatsNext": "Welke functies zijn jullie van plan?",
-      "whatsNextAnswer": "We plannen offline gebruik, slimmere aanbevelingen en meer. Vertel ons op de feedbackpagina wat je mist."
-    },
-    "futureFeatures": {
-      "subtitle": "Wat we voorbereiden voor toekomstige versies van Backpacker Portal",
-      "title": "Geplande functies"
+      "mobileAppAnswer": "Er is geen app in de appstores. Je kunt de site vanuit je browser aan je startscherm toevoegen, dan opent hij als een app."
     },
     "general": {
       "howToUse": "Hoe gebruik ik het platform?",
@@ -429,33 +401,10 @@
       "whatIsAnswer": "Backpacker Portal is een platform voor reizigers dat mensen verbindt die werk zoeken, voertuigen kopen en verkopen en een community opbouwen. Het doel is een veilige en nuttige omgeving voor backpackers.",
       "securityAnswer": "Inloggen verloopt via Supabase Auth, gegevens worden via versleutelde verbindingen verstuurd en jij beheert je cookietoestemming."
     },
-    "changelog": {
-      "breaking": "Ingrijpende wijziging",
-      "bugfix": "Bugfix",
-      "feature": "Functie",
-      "improvement": "Verbetering"
-    },
     "page": {
-      "subtitle": "Antwoorden op veelgestelde vragen en een overzicht van geplande functies voor Backpacker Portal",
+      "subtitle": "Antwoorden op veelgestelde vragen",
       "heading": "FAQ"
-    },
-    "priority": {
-      "high": "Hoog",
-      "low": "Laag",
-      "medium": "Gemiddeld"
-    },
-    "status": {
-      "completed": "Voltooid",
-      "in-progress": "Bezig",
-      "planned": "Gepland"
-    },
-    "technical": {
-      "performance": "Hoe zijn de prestaties geoptimaliseerd?",
-      "performanceAnswer": "We gebruiken lazy loading, code splitting, virtueel scrollen, beeldoptimalisatie, caching en andere moderne technieken voor maximale snelheid.",
-      "techStack": "Welke technologieën gebruiken jullie?",
-      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS en Vite."
-    },
-    "viewChangelog": "Changelog bekijken"
+    }
   },
   "feedback": {
     "anonymous": "Anoniem",
@@ -681,11 +630,11 @@
         "question": "Hoe begin ik met BackpackerPortal?"
       },
       "jobApplication": {
-        "answer": "Klik op de vacature, lees de details en gebruik de knop 'Contact' om de werkgever te benaderen.",
+        "answer": "Open de vacature en gebruik de knop om te solliciteren. Overgenomen vacatures gaan verder op de oorspronkelijke site. Op een vacature van een lid solliciteer je hier, met een gratis account.",
         "question": "Hoe solliciteer ik op een baan?"
       },
       "jobSearch": {
-        "answer": "Zoek op locatie, type werk en andere criteria. Neem via het platform direct contact op met werkgevers.",
+        "answer": "Zoek op plaats, soort werk en extra's zoals onderdak, in een lijst of op de kaart.",
         "question": "Hoe vind ik werk in het buitenland?"
       },
       "messaging": {
@@ -697,15 +646,15 @@
         "resetAnswer": "Log uit, open Inloggen, kies \"Wachtwoord vergeten\" en volg de link die we je mailen."
       },
       "profileEdit": {
-        "answer": "Ga naar Instellingen > Profiel en pas je gegevens, foto's en voorkeuren aan.",
+        "answer": "Open Profiel in het menu en kies de knop om te bewerken.",
         "question": "Hoe bewerk ik mijn profiel?"
       },
       "registration": {
-        "answer": "Ja, de basisregistratie is helemaal gratis. Sommige premiumfuncties kunnen betaald zijn.",
+        "answer": "Ja, registreren is gratis.",
         "question": "Is registreren gratis?"
       },
       "vehiclePurchase": {
-        "answer": "Ja, op het platform kun je voertuigen kopen en verkopen. Alle transacties zijn veilig en transparant.",
+        "answer": "Ja, leden kopen en verkopen hier voertuigen. De afspraak en de betaling zijn tussen jou en de ander, dus controleer eerst het voertuig en de papieren.",
         "question": "Kan ik via het platform een voertuig kopen?"
       }
     },
@@ -713,10 +662,6 @@
       "jobSearch": {
         "description": "Tips en trucs om effectief werk te zoeken in het buitenland.",
         "title": "Gids voor werk zoeken"
-      },
-      "profile": {
-        "description": "Leer hoe je een aantrekkelijk profiel maakt dat indruk maakt op werkgevers en de community.",
-        "title": "Het perfecte profiel maken"
       },
       "safety": {
         "description": "Belangrijke informatie over veiligheid bij werken en reizen in het buitenland.",

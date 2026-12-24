@@ -387,39 +387,11 @@
     }
   },
   "faq": {
-    "categories": {
-      "future": "Avenir",
-      "general": "Général",
-      "technical": "Technique"
-    },
-    "features": {
-      "advancedSearch": "Recherche avancée",
-      "advancedSearchDesc": "Recherche en texte intégral, filtres par lieu, prix, disponibilité et autres critères.",
-      "aiRecommendations": "Recommandations IA",
-      "aiRecommendationsDesc": "Recommandations intelligentes de jobs, de véhicules et de voyageurs selon les préférences et le comportement de l'utilisateur.",
-      "darkMode": "Mode sombre",
-      "darkModeDesc": "Mode sombre pour mieux lire la nuit et économiser la batterie sur mobile.",
-      "estimatedVersion": "Version",
-      "mobileApps": "Applications mobiles",
-      "mobileAppsDesc": "Applications natives pour iOS et Android avec notifications push et une meilleure UX.",
-      "multiLanguage": "Plusieurs langues",
-      "multiLanguageDesc": "Prise en charge de l'espagnol, de l'allemand, du français et d'autres langues européennes.",
-      "offlineSupport": "Mode hors ligne",
-      "offlineSupportDesc": "Service Worker pour accéder aux fonctions de base hors ligne, synchronisation des données au retour de la connexion.",
-      "pwaFeatures": "Fonctions PWA",
-      "pwaFeaturesDesc": "Progressive Web App avec ajout à l'écran d'accueil, mode hors ligne et notifications push."
-    },
     "future": {
       "languages": "Quelles langues sont disponibles ?",
       "languagesAnswer": "Le site est disponible en 16 langues. Nous rédigeons l’anglais et le tchèque ; les autres langues sont traduites automatiquement, alors dis-nous si quelque chose sonne faux.",
       "mobileApp": "Y aura-t-il une application mobile ?",
-      "mobileAppAnswer": "Oui ! Nous prévoyons des applications natives pour iOS et Android avec notifications push, mode hors ligne et une meilleure UX sur mobile.",
-      "whatsNext": "Quelles fonctionnalités sont prévues ?",
-      "whatsNextAnswer": "Nous prévoyons une utilisation hors ligne, des recommandations plus intelligentes et plus encore. Dites-nous sur la page des retours ce qui vous manque."
-    },
-    "futureFeatures": {
-      "subtitle": "Ce que nous préparons pour les prochaines versions de Backpacker Portal",
-      "title": "Fonctionnalités prévues"
+      "mobileAppAnswer": "Il n'y a pas d'application dans les boutiques. Tu peux ajouter le site à ton écran d'accueil depuis le navigateur : il s'ouvre comme une application."
     },
     "general": {
       "howToUse": "Comment utiliser la plateforme ?",
@@ -429,33 +401,10 @@
       "whatIsAnswer": "Backpacker Portal est une plateforme pour les voyageurs qui réunit la recherche d'emploi, l'achat et la vente de véhicules et la vie de communauté. L'objectif est d'offrir aux backpackers un environnement sûr et utile.",
       "securityAnswer": "La connexion est gérée par Supabase Auth, les données transitent par des connexions chiffrées et tu contrôles ton consentement aux cookies."
     },
-    "changelog": {
-      "breaking": "Changement majeur",
-      "bugfix": "Correction de bug",
-      "feature": "Fonctionnalité",
-      "improvement": "Amélioration"
-    },
     "page": {
-      "subtitle": "Réponses aux questions fréquentes et aperçu des fonctionnalités prévues pour Backpacker Portal",
+      "subtitle": "Réponses aux questions fréquentes",
       "heading": "FAQ"
-    },
-    "priority": {
-      "high": "Haute",
-      "low": "Basse",
-      "medium": "Moyenne"
-    },
-    "status": {
-      "completed": "Terminée",
-      "in-progress": "En cours",
-      "planned": "Prévue"
-    },
-    "technical": {
-      "performance": "Comment les performances sont-elles optimisées ?",
-      "performanceAnswer": "Nous utilisons le lazy loading, le code splitting, le défilement virtuel, l'optimisation des images, la mise en cache et d'autres techniques modernes pour une vitesse maximale.",
-      "techStack": "Quelles technologies utilisez-vous ?",
-      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS et Vite."
-    },
-    "viewChangelog": "Voir les nouveautés"
+    }
   },
   "feedback": {
     "anonymous": "Anonyme",
@@ -681,11 +630,11 @@
         "question": "Comment débuter sur BackpackerPortal ?"
       },
       "jobApplication": {
-        "answer": "Clique sur l'offre, lis les détails et utilise le bouton 'Contact' pour joindre l'employeur.",
+        "answer": "Ouvre l'offre et utilise le bouton pour postuler. Les offres importées continuent sur le site d'origine. Pour une offre publiée par un membre, tu postules ici, avec un compte gratuit.",
         "question": "Comment postuler à une offre ?"
       },
       "jobSearch": {
-        "answer": "Recherche par lieu, type de job et d'autres critères. Contacte les employeurs directement via la plateforme.",
+        "answer": "Cherche par lieu, type de travail et avantages comme le logement, dans une liste ou sur la carte.",
         "question": "Comment trouver du travail à l'étranger ?"
       },
       "messaging": {
@@ -697,15 +646,15 @@
         "resetAnswer": "Déconnecte-toi, va dans \"Se connecter\", choisis \"Mot de passe oublié ?\" et suis le lien que nous t'envoyons par e-mail."
       },
       "profileEdit": {
-        "answer": "Va dans Paramètres > Profil et modifie tes informations, tes photos et tes préférences.",
+        "answer": "Ouvre Profil dans le menu et choisis le bouton de modification.",
         "question": "Comment modifier mon profil ?"
       },
       "registration": {
-        "answer": "Oui, l'inscription de base est entièrement gratuite. Certaines fonctions premium peuvent être payantes.",
+        "answer": "Oui, l'inscription est gratuite.",
         "question": "L'inscription est-elle gratuite ?"
       },
       "vehiclePurchase": {
-        "answer": "Oui, la plateforme permet d'acheter et de vendre des véhicules. Toutes les transactions sont sûres et transparentes.",
+        "answer": "Oui, les membres achètent et vendent des véhicules ici. L'accord et le paiement se font entre toi et l'autre personne : vérifie d'abord le véhicule et ses papiers.",
         "question": "Puis-je acheter un véhicule via la plateforme ?"
       }
     },
@@ -713,10 +662,6 @@
       "jobSearch": {
         "description": "Conseils et astuces pour chercher efficacement un job à l'étranger.",
         "title": "Guide de recherche d'emploi"
-      },
-      "profile": {
-        "description": "Apprends à créer un profil attrayant qui séduira les employeurs et la communauté.",
-        "title": "Créer le profil idéal"
       },
       "safety": {
         "description": "Informations importantes sur la sécurité quand on travaille et voyage à l'étranger.",

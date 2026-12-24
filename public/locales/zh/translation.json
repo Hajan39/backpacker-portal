@@ -387,39 +387,11 @@
     }
   },
   "faq": {
-    "categories": {
-      "future": "未来规划",
-      "general": "常规",
-      "technical": "技术"
-    },
-    "features": {
-      "advancedSearch": "高级搜索",
-      "advancedSearchDesc": "全文搜索，可按地点、价格、可用时间等条件筛选。",
-      "aiRecommendations": "AI 推荐",
-      "aiRecommendationsDesc": "根据用户偏好和行为，智能推荐工作、车辆和旅行者。",
-      "darkMode": "深色模式",
-      "darkModeDesc": "深色模式让夜间阅读更舒适，并为移动设备省电。",
-      "estimatedVersion": "版本",
-      "mobileApps": "移动应用",
-      "mobileAppsDesc": "iOS 和 Android 原生应用，支持推送通知，体验更好。",
-      "multiLanguage": "多语言支持",
-      "multiLanguageDesc": "支持西班牙语、德语、法语及其他欧洲语言。",
-      "offlineSupport": "离线支持",
-      "offlineSupportDesc": "通过 Service Worker 离线使用基本功能，恢复连接后同步数据。",
-      "pwaFeatures": "PWA 功能",
-      "pwaFeaturesDesc": "渐进式 Web 应用，支持添加到主屏幕、离线模式和推送通知。"
-    },
     "future": {
       "languages": "你们支持哪些语言？",
       "languagesAnswer": "本网站提供16种语言。英语和捷克语由我们撰写，其他语言为机器翻译，如有不妥之处请告诉我们。",
       "mobileApp": "会推出手机应用吗？",
-      "mobileAppAnswer": "会！我们正计划推出 iOS 和 Android 原生应用，支持推送通知和离线模式，移动端体验更好。",
-      "whatsNext": "你们计划推出哪些功能？",
-      "whatsNextAnswer": "我们正在计划离线使用、更智能的推荐等功能。缺少什么,请在反馈页面告诉我们。"
-    },
-    "futureFeatures": {
-      "subtitle": "我们为 Backpacker Portal 未来版本筹备的内容",
-      "title": "计划中的功能"
+      "mobileAppAnswer": "应用商店中没有我们的应用。你可以在浏览器中把网站添加到主屏幕，打开时就像应用一样。"
     },
     "general": {
       "howToUse": "如何使用本平台？",
@@ -429,33 +401,10 @@
       "whatIsAnswer": "Backpacker Portal 是一个旅行者平台，连接找工作、买卖车辆和建立社区的人们。目标是为背包客打造安全实用的环境。",
       "securityAnswer": "登录由 Supabase Auth 处理，数据通过加密连接传输，Cookie 授权由你掌控。"
     },
-    "changelog": {
-      "breaking": "重大变更",
-      "bugfix": "问题修复",
-      "feature": "新功能",
-      "improvement": "改进"
-    },
     "page": {
-      "subtitle": "常见问题解答以及 Backpacker Portal 计划功能概览",
+      "subtitle": "常见问题解答",
       "heading": "常见问题"
-    },
-    "priority": {
-      "high": "高",
-      "low": "低",
-      "medium": "中"
-    },
-    "status": {
-      "completed": "已完成",
-      "in-progress": "进行中",
-      "planned": "计划中"
-    },
-    "technical": {
-      "performance": "性能是如何优化的？",
-      "performanceAnswer": "我们采用懒加载、代码分割、虚拟滚动、图片优化、缓存等现代技术，力求最快速度。",
-      "techStack": "你们使用哪些技术？",
-      "stackAnswer": "React 19、TypeScript、TanStack Router、Supabase、Tailwind CSS 和 Vite。"
-    },
-    "viewChangelog": "查看更新日志"
+    }
   },
   "feedback": {
     "anonymous": "匿名",
@@ -681,11 +630,11 @@
         "question": "如何开始使用 BackpackerPortal？"
       },
       "jobApplication": {
-        "answer": "点击招聘信息查看详情，然后用“联系”按钮与雇主沟通。",
+        "answer": "打开职位并点击申请按钮。导入的职位会转到原网站继续。会员发布的职位可用免费账户在这里申请。",
         "question": "如何申请工作？"
       },
       "jobSearch": {
-        "answer": "按地点、工作类型等条件搜索，并通过平台直接联系雇主。",
+        "answer": "可按地点、工作类型和住宿等福利搜索，以列表或地图查看。",
         "question": "如何在国外找工作？"
       },
       "messaging": {
@@ -697,15 +646,15 @@
         "resetAnswer": "退出账号，打开登录页面，选择“忘记密码”，然后点击我们发到你邮箱的链接。"
       },
       "profileEdit": {
-        "answer": "前往“设置 > 个人资料”，编辑你的信息、照片和偏好。",
+        "answer": "在菜单中打开“个人资料”，然后选择编辑按钮。",
         "question": "如何编辑个人资料？"
       },
       "registration": {
-        "answer": "是的，基础注册完全免费。部分高级功能可能需要付费。",
+        "answer": "是的，注册免费。",
         "question": "注册免费吗？"
       },
       "vehiclePurchase": {
-        "answer": "可以，平台支持车辆买卖。所有交易安全透明。",
+        "answer": "可以，会员在这里买卖车辆。交易约定和付款由你与对方自行完成，请先检查车辆和证件。",
         "question": "可以通过平台买车吗？"
       }
     },
@@ -713,10 +662,6 @@
       "jobSearch": {
         "description": "在国外高效找工作的技巧与窍门。",
         "title": "求职指南"
-      },
-      "profile": {
-        "description": "学习如何打造有吸引力的个人资料，给雇主和社区留下好印象。",
-        "title": "打造完美的个人资料"
       },
       "safety": {
         "description": "在国外工作和旅行时的重要安全须知。",

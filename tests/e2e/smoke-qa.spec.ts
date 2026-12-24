@@ -1,0 +1,180 @@
+import { expect, type Page, test } from "@playwright/test";
+import { mockSite, PUBLIC_PAGES } from "./smoke-helpers";
+
+/* The owner's checklist: console, network, texts, cookies, a small phone. */
+
+const LANGUAGES = "cs de en es fr it ja ko nl pl pt ru th tr vi zh".split(" ");
+
+test.beforeEach(({ page }) => mockSite(page));
+
+/** Collects what DevTools would show in red. */
+function watch(page: Page): string[] {
+  const seen: string[] = [];
+  page.on("pageerror", (error) => seen.push(error.message));
+  page.on("console", (message) => {
+    // Other sites are blocked in these tests, which is not our mistake.
+    if (message.type() === "error" && !/ERR_FAILED/.test(message.text())) {
+      seen.push(message.text());
+    }
+  });
+  page.on("response", (response) => {
+    if (response.status() >= 400) {
+      seen.push(`${response.status()} ${response.url()}`);
+    }
+  });
+  return seen;
+}
+
+const speak = (page: Page, language: string) =>
+  page.addInitScript(
+    (lng) => localStorage.setItem("i18nextLng", lng),
+    language
+  );
+
+/** Texts such as "nav.jobs" that nobody has translated. */
+const rawKeys = (page: Page) =>
+  page.evaluate(() => {
+    const texts: string[] = [];
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    );
+    while (walker.nextNode()) {
+      const { parentElement, textContent } = walker.currentNode;
+      if (!parentElement?.closest("script, style")) {
+        texts.push(textContent ?? "");
+      }
+    }
+    for (const element of document.querySelectorAll("*")) {
+      for (const name of ["aria-label", "placeholder", "title", "alt"]) {
+        texts.push(element.getAttribute(name) ?? "");
+      }
+    }
+    return texts
+      .map((text) => text.trim())
+      .filter((text) => /^[a-z]\w*(\.\w+)+$/.test(text) && !/\.com$/.test(text));
+  });
+
+test("public pages load without an error, in Czech", async ({ page }) => {
+  test.slow();
+  const seen = watch(page);
+  await speak(page, "cs");
+  for (const path of PUBLIC_PAGES) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    await expect(page.locator("html"), path).toHaveAttribute("lang", "cs");
+    expect(await rawKeys(page), path).toEqual([]);
+    expect(seen, path).toEqual([]);
+  }
+});
+
+test("every language has its texts and fits a phone", async ({ browser }) => {
+  test.slow();
+  for (const language of LANGUAGES) {
+    const page = await browser.newPage({
+      viewport: { width: 375, height: 740 },
+    });
+    await mockSite(page);
+    await speak(page, language);
+    for (const path of ["/", "/marketplace/jobs", "/info/contact"]) {
+      const where = `${language} ${path}`;
+      await page.goto(path, { waitUntil: "networkidle" });
+      await expect(page.locator("html"), where).toHaveAttribute(
+        "lang",
+        language
+      );
+      expect(await rawKeys(page), where).toEqual([]);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth
+        ),
+        `${where} scrolls sideways`
+      ).toBeLessThanOrEqual(0);
+    }
+    await page.close();
+  }
+});
+
+test("marketplace filters are translated and reach the database", async ({
+  page,
+}) => {
+  const asked: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (request.method() === "GET" && url.pathname.endsWith("/listings")) {
+      asked.push(decodeURIComponent(url.search));
+    }
+  });
+  await speak(page, "cs");
+  await page.goto("/marketplace/listings");
+  await expect(page).toHaveTitle(/^Tržiště/);
+  await page.getByRole("button", { name: /^Filtr/ }).first().click();
+  const category = page.locator("#category-filter");
+  await expect(category).not.toContainText("Camping Gear");
+  await category.selectOption({ label: "Kempingové vybavení" });
+  await page.locator("#condition-filter").selectOption({ label: "Dobrý" });
+  await expect
+    .poll(() => asked.at(-1))
+    .toMatch(/category=eq\.camping_gear.*condition=eq\.good/);
+});
+
+test("page titles and the path above the page are translated", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await speak(page, "cs");
+  for (const [path, name] of [
+    ["/info/help", "Nápověda"],
+    ["/info/contact", "Kontakt"],
+    ["/faq", "Časté dotazy"],
+    ["/marketplace/jobs", "Pracovní nabídky"],
+  ]) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(`${name} | Backpacker Portal`);
+    await expect(
+      page.locator('[data-breadcrumbs] [aria-current="page"]')
+    ).toHaveText(name);
+  }
+});
+
+test("the home page counts jobs by the same rule as the list", async ({
+  page,
+}) => {
+  const rules: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (request.method() === "HEAD" && url.pathname.endsWith("/jobs")) {
+      rules.push(url.search);
+    }
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const home = rules.splice(0);
+  await page.goto("/marketplace/jobs", { waitUntil: "networkidle" });
+  expect(home).toHaveLength(1);
+  expect(home[0]).toContain("valid_until");
+  expect(rules).toContain(home[0]);
+});
+
+test("the guides offered in Help lead somewhere", async ({ page }) => {
+  await page.goto("/info/help");
+  const guides = page.locator('main a[href^="/guides/"]');
+  await expect(guides).toHaveCount(2);
+  expect(
+    await guides.evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href"))
+    )
+  ).toEqual(["/guides/first-seasonal-job", "/guides/avoid-job-scams"]);
+});
+
+for (const choice of ["Accept All", "Essential Only"]) {
+  test(`the answer "${choice}" about cookies is remembered`, async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const button = page.getByRole("button", { name: choice });
+    await button.click();
+    await expect(button).toBeHidden();
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(button).toBeHidden();
+  });
+}

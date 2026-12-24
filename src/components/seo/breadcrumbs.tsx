@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { ChevronRight, Home } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { sectionName } from "./section-names";
 
 export type BreadcrumbItem = {
   name: string;
@@ -21,9 +22,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   className = "",
 }) => {
   const { t } = useTranslation();
-  // Section names are translated; titles of jobs and listings are shown as is.
-  const label = (name: string) =>
-    name === "Jobs" ? t("nav.jobs", "Jobs") : name;
+  const label = (name: string) => sectionName(t, name) ?? name;
   const navigate = useNavigate();
 
   const allItems = showHome

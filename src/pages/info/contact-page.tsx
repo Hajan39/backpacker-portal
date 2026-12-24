@@ -16,11 +16,12 @@ import { useTranslation } from "react-i18next";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { ContactService } from "@/services/contact/contact-service";
 import { CONTACT_CONFIG, getContactEmail } from "@/settings/contact-config";
+import { countryName } from "@/utils/job-format";
 import { showError, showSuccess } from "@/utils/toast";
 import { ContactPageSEO } from "../../components/seo/seo-wrapper";
 
 const ContactPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -98,14 +99,14 @@ const ContactPage: React.FC = () => {
       id: "address",
       icon: <MapPin className="h-6 w-6" />,
       title: t("contact.info.address.title", "Address"),
-      value: `${CONTACT_CONFIG.address.city}, ${CONTACT_CONFIG.address.country}`,
+      value: `${CONTACT_CONFIG.address.city}, ${countryName(CONTACT_CONFIG.address.countryCode, i18n.language)}`,
       description: t("contact.info.address.description", "Central Europe"),
     },
     {
       id: "hours",
       icon: <Clock className="h-6 w-6" />,
       title: t("contact.info.hours.title", "Business Hours"),
-      value: CONTACT_CONFIG.businessHours.weekdays,
+      value: t("contact.info.phone.description", "Mon-Fri 9:00-17:00"),
       description: t(
         "contact.info.hours.description",
         `Weekend: ${CONTACT_CONFIG.businessHours.weekend}`

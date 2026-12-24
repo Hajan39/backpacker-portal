@@ -204,15 +204,15 @@ const JobsPage: React.FC = () => {
           )}
 
           <div className="mt-2 mb-3 flex min-h-11 items-center justify-between gap-3">
-            <p aria-live="polite" className="text-slate-600 text-sm">
+            <div aria-live="polite" className="text-slate-600 text-sm">
               {count !== undefined && (
                 <>
-                  <strong className="font-semibold text-slate-900">
+                  <h2 className="inline font-semibold text-slate-900">
                     {t("jobs.resultsTotal", "{{formattedCount}} job offers", {
                       count,
                       formattedCount: formattedCount ?? "",
                     })}
-                  </strong>
+                  </h2>
                   <span className="hidden sm:inline">
                     {" · "}
                     {t("jobs.browse.newest", "newest first")}
@@ -228,7 +228,7 @@ const JobsPage: React.FC = () => {
                   {t("common.filters.clearAll", "Clear all")}
                 </button>
               )}
-            </p>
+            </div>
             <div className="inline-flex shrink-0 rounded-xl border border-slate-300 bg-white p-0.5">
               {VIEWS.map(({ value, Icon, key, label }) => (
                 <button

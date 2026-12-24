@@ -1,6 +1,8 @@
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { BreadcrumbItem } from "./breadcrumbs";
 import { Breadcrumbs } from "./breadcrumbs";
+import { sectionName } from "./section-names";
 import type { SEOHeadProps } from "./seo-head";
 import { SEOHead } from "./seo-head";
 import { BreadcrumbStructuredData, JobStructuredData } from "./structured-data";
@@ -19,10 +21,16 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({
   className = "",
   ...seoProps
 }) => {
+  const { t, i18n } = useTranslation();
+  // English titles are written for search engines and stay as they are.
+  const section = breadcrumbs?.find((item) => item.isCurrentPage)?.name;
+  const translated =
+    section && i18n.language !== "en" ? sectionName(t, section) : undefined;
+
   return (
     <div data-testid="helmet">
       {/* SEO Head with meta tags */}
-      <SEOHead {...seoProps} />
+      <SEOHead {...seoProps} title={translated ?? seoProps.title} />
 
       {/* Breadcrumbs navigation + structured data */}
       {breadcrumbs && breadcrumbs.length > 0 && (
@@ -160,7 +168,7 @@ export const AboutPageSEO: React.FC<{
   keywords = ["about us", "mission", "travel platform", "backpacker community"],
 }) => (
   <SEOWrapper
-    breadcrumbs={[{ name: "About", url: "/about", isCurrentPage: true }]}
+    breadcrumbs={[{ name: "About", url: "/info/about", isCurrentPage: true }]}
     description={description}
     keywords={keywords}
     ogType="website"
@@ -182,7 +190,9 @@ export const ContactPageSEO: React.FC<{
   keywords = ["contact", "support", "help", "customer service"],
 }) => (
   <SEOWrapper
-    breadcrumbs={[{ name: "Contact", url: "/contact", isCurrentPage: true }]}
+    breadcrumbs={[
+      { name: "Contact", url: "/info/contact", isCurrentPage: true },
+    ]}
     description={description}
     keywords={keywords}
     ogType="website"
@@ -200,7 +210,7 @@ export const FAQPageSEO: React.FC<{
 }> = ({
   children,
   title = "Frequently Asked Questions",
-  description = "Find answers to common questions about Backpacker Portal, including platform usage, safety, and upcoming features.",
+  description = "Find answers to common questions about Backpacker Portal, such as how to use it, safety and languages.",
   keywords = ["FAQ", "help", "support", "questions", "answers"],
 }) => (
   <SEOWrapper
@@ -226,7 +236,7 @@ export const HelpPageSEO: React.FC<{
   keywords = ["help", "support", "guides", "tutorials", "how to"],
 }) => (
   <SEOWrapper
-    breadcrumbs={[{ name: "Help", url: "/help", isCurrentPage: true }]}
+    breadcrumbs={[{ name: "Help", url: "/info/help", isCurrentPage: true }]}
     description={description}
     keywords={keywords}
     ogType="website"
@@ -452,7 +462,7 @@ export const MyJobsPageSEO: React.FC<{
   <SEOWrapper
     breadcrumbs={[
       { name: "Jobs", url: "/marketplace/jobs", isCurrentPage: false },
-      { name: "My Jobs", url: "/marketplace/jobs/my", isCurrentPage: true },
+      { name: "My Jobs", url: "/me/jobs", isCurrentPage: true },
     ]}
     description={description}
     keywords={keywords}
@@ -512,9 +522,7 @@ export const ProfilePageSEO: React.FC<{
   ],
 }) => (
   <SEOWrapper
-    breadcrumbs={[
-      { name: "Profile", url: "/user/profile", isCurrentPage: true },
-    ]}
+    breadcrumbs={[{ name: "Profile", url: "/me/profile", isCurrentPage: true }]}
     description={description}
     keywords={keywords}
     ogType="website"

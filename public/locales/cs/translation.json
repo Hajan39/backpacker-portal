@@ -417,39 +417,11 @@
     }
   },
   "faq": {
-    "categories": {
-      "future": "Budoucnost",
-      "general": "Obecné",
-      "technical": "Technické"
-    },
-    "features": {
-      "advancedSearch": "Pokročilé vyhledávání",
-      "advancedSearchDesc": "Fulltextové vyhledávání, filtry podle lokace, ceny, dostupnosti a dalších kritérií.",
-      "aiRecommendations": "AI doporučení",
-      "aiRecommendationsDesc": "Inteligentní doporučení práce, vozidel a cestovatelů na základě preferencí a chování uživatelů.",
-      "darkMode": "Tmavý režim",
-      "darkModeDesc": "Tmavý režim pro lepší čtení v noci a úsporu baterie na mobilních zařízeních.",
-      "estimatedVersion": "Verze",
-      "mobileApps": "Mobilní aplikace",
-      "mobileAppsDesc": "Nativní aplikace pro iOS a Android s push notifikacemi a lepším UX.",
-      "multiLanguage": "Podpora více jazyků",
-      "multiLanguageDesc": "Podpora španělštiny, němčiny, francouzštiny a dalších evropských jazyků.",
-      "offlineSupport": "Offline podpora",
-      "offlineSupportDesc": "Service Worker pro offline přístup k základním funkcím, synchronizace dat při obnovení připojení.",
-      "pwaFeatures": "PWA funkce",
-      "pwaFeaturesDesc": "Progressive Web App s instalací na domovskou obrazovku, offline režimem a push notifikacemi."
-    },
     "future": {
       "languages": "Jaké jazyky podporujete?",
       "languagesAnswer": "Web je dostupný v 16 jazycích. Angličtinu a češtinu píšeme sami, ostatní jazyky jsou přeložené strojově, takže nám dejte vědět, když něco nesedí.",
       "mobileApp": "Bude mobilní aplikace?",
-      "mobileAppAnswer": "Ano! Plánujeme nativní mobilní aplikace pro iOS a Android s push notifikacemi, offline režimem a lepším UX pro mobilní zařízení.",
-      "whatsNext": "Jaké funkce plánujete?",
-      "whatsNextAnswer": "Plánujeme použití bez připojení, chytřejší doporučení a další věci. Napište nám na stránce zpětné vazby, co vám chybí."
-    },
-    "futureFeatures": {
-      "subtitle": "Co připravujeme pro budoucí verze Backpacker Portalu",
-      "title": "Plánované funkce"
+      "mobileAppAnswer": "V obchodech s aplikacemi nás nenajdete. Web si ale můžete z prohlížeče přidat na plochu telefonu a otevírá se jako aplikace."
     },
     "general": {
       "howToUse": "Jak používat platformu?",
@@ -459,33 +431,10 @@
       "whatIsAnswer": "Backpacker Portal je platforma pro cestovatele, která spojuje lidi hledající práci, kupující a prodávající vozidla a budující komunitu. Cílem je vytvořit bezpečné a užitečné prostředí pro backpackery.",
       "securityAnswer": "Přihlášení zajišťuje Supabase Auth, data se přenášejí šifrovaně a souhlas s cookies máte pod kontrolou."
     },
-    "changelog": {
-      "breaking": "Zásadní změna",
-      "bugfix": "Oprava chyby",
-      "feature": "Nová funkce",
-      "improvement": "Vylepšení"
-    },
     "page": {
-      "subtitle": "Odpovědi na časté dotazy a přehled plánovaných funkcí pro Backpacker Portal",
+      "subtitle": "Odpovědi na časté dotazy",
       "heading": "Časté dotazy"
-    },
-    "priority": {
-      "high": "Vysoká",
-      "low": "Nízká",
-      "medium": "Střední"
-    },
-    "status": {
-      "completed": "Dokončeno",
-      "in-progress": "Probíhá",
-      "planned": "Plánováno"
-    },
-    "technical": {
-      "performance": "Jak je optimalizován výkon?",
-      "performanceAnswer": "Používáme lazy loading, code splitting, virtual scrolling, optimalizaci obrázků, caching a další moderní techniky pro maximální rychlost.",
-      "techStack": "Jaké technologie používáte?",
-      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS a Vite."
-    },
-    "viewChangelog": "Zobrazit changelog"
+    }
   },
   "feedback": {
     "anonymous": "Anonymní",
@@ -711,11 +660,11 @@
         "question": "Jak začít používat BackpackerPortal?"
       },
       "jobApplication": {
-        "answer": "Klikněte na nabídku práce, přečtěte si detaily a použijte tlačítko 'Kontaktovat' pro spojení s zaměstnavatelem.",
+        "answer": "Otevřete nabídku a zvolte tlačítko pro odpověď. Převzaté nabídky pokračují na původním webu. Na nabídku od člena odpovíte přímo tady, s účtem zdarma.",
         "question": "Jak se přihlásit na práci?"
       },
       "jobSearch": {
-        "answer": "Použijte vyhledávání podle lokace, typu práce a dalších kritérií. Kontaktujte zaměstnavatele přímo přes platformu.",
+        "answer": "Hledejte podle místa, druhu práce a výhod, třeba ubytování, v seznamu nebo na mapě.",
         "question": "Jak najít práci v zahraničí?"
       },
       "messaging": {
@@ -727,15 +676,15 @@
         "resetAnswer": "Odhlaste se, otevřete přihlášení, zvolte „Zapomenuté heslo“ a použijte odkaz, který vám pošleme e-mailem."
       },
       "profileEdit": {
-        "answer": "Přejděte do Nastavení > Profil a upravte své informace, fotky a preference.",
+        "answer": "Otevřete v menu Profil a zvolte tlačítko pro úpravu.",
         "question": "Jak upravit můj profil?"
       },
       "registration": {
-        "answer": "Ano, základní registrace je zcela zdarma. Některé prémiové funkce mohou být placené.",
+        "answer": "Ano, registrace je zdarma.",
         "question": "Je registrace zdarma?"
       },
       "vehiclePurchase": {
-        "answer": "Ano, platforma umožňuje nákup a prodej vozidel. Všechny transakce jsou bezpečné a transparentní.",
+        "answer": "Ano, členové tu kupují a prodávají vozidla. Dohoda i platba jsou mezi vámi a druhou stranou, proto si vozidlo a doklady nejdřív prohlédněte.",
         "question": "Můžu si koupit vozidlo přes platformu?"
       }
     },
@@ -743,10 +692,6 @@
       "jobSearch": {
         "description": "Tipy a triky pro efektivní hledání práce v zahraničí.",
         "title": "Průvodce hledáním práce"
-      },
-      "profile": {
-        "description": "Naučte se vytvořit atraktivní profil, který zaujme zaměstnavatele a komunitu.",
-        "title": "Vytvoření dokonalého profilu"
       },
       "safety": {
         "description": "Důležité informace o bezpečnosti při práci a cestování v zahraničí.",

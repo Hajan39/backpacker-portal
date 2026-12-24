@@ -130,19 +130,14 @@ const HelpPage: React.FC = () => {
 
   const guides = [
     {
-      title: t("help.guides.profile.title"),
-      description: t("help.guides.profile.description"),
-      link: "#",
-    },
-    {
       title: t("help.guides.jobSearch.title"),
       description: t("help.guides.jobSearch.description"),
-      link: "#",
+      link: "/guides/first-seasonal-job",
     },
     {
       title: t("help.guides.safety.title"),
       description: t("help.guides.safety.description"),
-      link: "#",
+      link: "/guides/avoid-job-scams",
     },
   ];
 
@@ -302,17 +297,19 @@ const HelpPage: React.FC = () => {
             <h2 className="mb-8 text-center font-bold text-3xl text-slate-800">
               {t("help.guides.title")}
             </h2>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
               {guides.map((guide) => (
-                <div
+                // The guides are served by the server, outside the router.
+                <a
                   className="group rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-amber-300 hover:shadow-md"
-                  key={`guide-${generateId()}`}
+                  href={guide.link}
+                  key={guide.link}
                 >
                   <h3 className="mb-3 font-semibold text-lg text-slate-800">
                     {guide.title}
                   </h3>
                   <p className="text-slate-600">{guide.description}</p>
-                </div>
+                </a>
               ))}
             </div>
           </div>

@@ -35,6 +35,10 @@ import { getActiveListings } from "@/services/listings/listings-service";
 import { isFeatureEnabled } from "@/settings/features";
 import type { ListingFilters, MapBounds } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
+import {
+  getListingCategoryLabel,
+  getListingConditionLabel,
+} from "@/utils/listing-labels";
 
 /** The marketplace has its own texts for search engines. */
 function RentalsSEO({ children }: { children: ReactNode }) {
@@ -140,27 +144,12 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
     [filters, searchQuery]
   );
 
-  const categoryValue = useMemo(() => {
-    if (!filters.category) {
-      return;
-    }
-    const label =
-      Object.entries(LISTING_CATEGORIES).find(
-        ([, value]) => value === filters.category
-      )?.[1] ?? filters.category;
-    return label.replace("_", " ").replace(/\b\w/g, (l) => l.toUpperCase());
-  }, [filters.category]);
-
-  const conditionValue = useMemo(() => {
-    if (!filters.condition) {
-      return;
-    }
-    const label =
-      Object.entries(LISTING_CONDITION).find(
-        ([, value]) => value === filters.condition
-      )?.[1] ?? filters.condition;
-    return label.charAt(0).toUpperCase() + label.slice(1);
-  }, [filters.condition]);
+  const categoryValue = filters.category
+    ? getListingCategoryLabel(t, filters.category)
+    : undefined;
+  const conditionValue = filters.condition
+    ? getListingConditionLabel(t, filters.condition)
+    : undefined;
 
   // Create active filters array for display
   const activeFilters = useActiveFilters(
@@ -307,9 +296,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
           .filter(([, value]) => !(forRent && value === "vehicle"))
           .map(([_key, value]) => ({
             value,
-            label: value
-              .replace("_", " ")
-              .replace(/\b\w/g, (l) => l.toUpperCase()),
+            label: getListingCategoryLabel(t, value),
           }))}
         value={filters.category || ""}
       />
@@ -325,7 +312,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
         }
         options={Object.entries(LISTING_CONDITION).map(([_key, value]) => ({
           value,
-          label: value.charAt(0).toUpperCase() + value.slice(1),
+          label: getListingConditionLabel(t, value),
         }))}
         value={filters.condition || ""}
       />
