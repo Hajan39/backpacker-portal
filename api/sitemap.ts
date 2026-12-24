@@ -243,10 +243,7 @@ async function index(): Promise<string> {
 
 export default async function handler(req: Request): Promise<Response> {
   const part = new URL(req.url).searchParams.get("part");
-  if (
-    part &&
-    Object.getOwnPropertyDescriptor(PARTS, part) === undefined
-  ) {
+  if (part && Object.getOwnPropertyDescriptor(PARTS, part) === undefined) {
     return new Response("Not found", { status: 404 });
   }
   try {
