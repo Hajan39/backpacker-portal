@@ -121,10 +121,13 @@ test("a review is public only after approval, without its author", async ({
     (await author.db.from("employer_reviews").select("id")).data
   ).toHaveLength(1);
 
-  // Rejected with a reason, which the author reads.
+  // Create the moderator before submitting the review: the insert trigger
+  // notifies existing admins, so creating the admin afterwards misses the event.
   const moderator = await newMember("Moderator");
-  const admin = await signIn(browser, moderator);
   makeAdmin(moderator.id);
+  const admin = await signIn(browser, moderator);
+
+  // Rejected with a reason, which the author reads.
   await admin.goto("/admin/employer-reviews");
   const item = admin.getByTestId("moderation-item").filter({ hasText: name });
   await item
