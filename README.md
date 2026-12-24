@@ -121,6 +121,8 @@ previous app version.
 | daily 03:00 | Import jobs | `scrape-jobs.yml` |
 | daily 04:00 | Delete expired and stale imported jobs, remind about rentals and expire unanswered requests | `cleanup-jobs.yml` |
 | Sunday 02:17 | Schema backup | `db-backup.yml` |
+| Daily 01:41 | Encrypted backup of data and files, when set up | `data-backup.yml` |
+| Monthly, 1st 04:23 | Restore drill with made-up data | `backup-drill.yml` |
 | daily 08:00 | Database keep-alive | Vercel cron `/api/health` |
 | daily 16:00 | Notifications that were not delivered at once | Vercel cron `/api/notify` |
 | Monday 09:00 | Job alert emails | Vercel cron `/api/send-job-alerts` |
@@ -173,13 +175,50 @@ Turn it off with `ready: false` for `rentals` in `src/settings/features.ts`.
 
 ## Backup and restore
 
-**This repository does not back up any data.** `db-backup.yml` stores only the
-`public` and `private` schemas and the storage rules, as a 90-day artifact. It deliberately uploads no rows: artifacts
-of a public repository can be downloaded by any signed-in GitHub user.
+`db-backup.yml` stores only the `public` and `private` schemas and the storage
+rules, as a 90-day artifact. It deliberately holds no rows: artifacts of a public
+repository can be downloaded by any signed-in GitHub user.
 
-The project owner must confirm in the Supabase dashboard which backups the plan
-includes (daily backups or point-in-time recovery, and their retention), or set
-up a scheduled dump to a private, access-controlled destination.
+`data-backup.yml` backs up rows, accounts and files every day at 01:41 UTC,
+**once the owner has set it up**. Until then it only warns that nothing is backed
+up. The file is encrypted before it leaves the machine, for a public key; the
+private one is never on GitHub.
+
+| | |
+| --- | --- |
+| In the backup | Schemas `public` and `private`, `auth.users`, `auth.identities`, files with owners, buckets and their rules, triggers, live updates |
+| Not in it | Settings of the Supabase project (sign-in providers, e-mail texts, keys), secrets of GitHub and Vercel, linked second factors. Members sign in again |
+| Lost at worst | One day |
+| Kept | 35 days, and always the newest seven |
+| When it fails | GitHub e-mails whoever last changed the schedule; the runs are under Actions → Data Backup |
+
+#### Setting it up
+
+1. Create a **private** bucket at an S3-compatible service (Cloudflare R2, AWS
+   S3, ...) and an access key that can read, write and delete only there.
+2. On your own computer run `age-keygen -o backup-key.txt`
+   ([age](https://github.com/FiloSottile/age)). Keep the file in the password
+   manager and in a second place. **Without it no backup can be opened.**
+3. In GitHub under Settings → Secrets and variables → Actions add the variable
+   `BACKUP_AGE_RECIPIENT` (the line `age1...`, which is public) and the secrets
+   `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_ACCESS_KEY_ID`,
+   `BACKUP_S3_SECRET_ACCESS_KEY`.
+4. Start Actions → Data Backup by hand and check that a file arrived.
+
+#### Restoring
+
+Only into a **new, empty** Supabase project or a local stack; the script refuses
+anything else. With `DB_URL`, `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` of
+the target in the environment, and `pg_restore` 17, `age` and Node 22 installed:
+
+```bash
+scripts/backup/restore.sh 20270101T014100Z.tar.age backup-key.txt
+```
+
+Then set up sign-in and e-mail in the new project, point Vercel and the GitHub
+secrets at it, and check sign-in and the job list. `backup-drill.yml` does all of
+this monthly with made-up data and compares every row, rule and file. It cannot
+show that *your* key and bucket work: restore a real backup now and then.
 
 ### Schema baseline
 
@@ -206,18 +245,3 @@ pg_dump "$SUPABASE_DB_URL" --data-only -t auth.users -t auth.identities -Fc -f a
 ```
 
 Files in Supabase Storage are not part of any database dump.
-
-### Restore drill
-
-Run this periodically against a **new, empty** Supabase project or a local
-`supabase start`, never against production. `TARGET_DB_URL` is that database.
-
-1. Restore the schema:
-   `pg_restore --no-owner --section=pre-data -d "$TARGET_DB_URL" public.dump`
-2. Restore accounts:
-   `pg_restore --data-only -d "$TARGET_DB_URL" auth.dump`
-3. Restore rows, then indexes, constraints and policies:
-   `pg_restore --no-owner --section=data --section=post-data -d "$TARGET_DB_URL" public.dump`
-4. Review every reported error, compare row counts with production, and check
-   sign-in and the job list with the app pointed at the target.
-5. Record the date, duration and problems, then delete the target and dumps.
