@@ -111,6 +111,12 @@ const PrivacyPolicyPage: React.FC = () => {
       safeguards: t("privacy.sharing.serviceProviders.safeguards"),
     },
     {
+      partner: t("privacy.sharing.backups.title"),
+      purpose: t("privacy.sharing.backups.purpose"),
+      data: t("privacy.sharing.backups.data"),
+      safeguards: t("privacy.sharing.backups.safeguards"),
+    },
+    {
       partner: t("privacy.sharing.analytics.title"),
       purpose: t("privacy.sharing.analytics.purpose"),
       data: t("privacy.sharing.analytics.data"),

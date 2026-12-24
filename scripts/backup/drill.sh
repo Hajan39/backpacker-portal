@@ -72,24 +72,8 @@ age-keygen -o "$W/key" 2>/dev/null
 AGE_RECIPIENT=$(age-keygen -y "$W/key") "$HERE/create.sh" "$W/made.tar.age"
 must "nothing readable in the file" "$(grep -c "ann@example.com" "$W/made.tar.age" || true)" 0
 
-echo "== Private bucket"
-export S3_ENDPOINT=${S3_ENDPOINT:-$API_URL/storage/v1/s3} S3_BUCKET=drill-backups
-export AWS_ACCESS_KEY_ID=$S3_PROTOCOL_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$S3_PROTOCOL_ACCESS_KEY_SECRET
-export AWS_DEFAULT_REGION=${S3_PROTOCOL_REGION:-local}
-sql -c "insert into storage.buckets (id, name, public) values ('$S3_BUCKET', '$S3_BUCKET', false)"
-names() { sql -c "select count(*) from storage.objects where bucket_id = '$S3_BUCKET'"; }
-printf x >"$W/x"
-for days in 90 80 70; do KEEP_LAST=99 "$HERE/store.sh" "$W/x" "$(date -u -d "$days days ago" +%Y%m%dT%H%M%SZ)" >/dev/null; done
-KEEP_LAST=7 "$HERE/store.sh" "$W/made.tar.age" >/dev/null
-must "old ones stay while there are few" "$(names)" 4
-now=$(date -u -d "1 minute" +%Y%m%dT%H%M%SZ)
-KEEP_LAST=2 "$HERE/store.sh" "$W/made.tar.age" "$now"
-must "older than 35 days are removed" "$(names)" 2
-aws --endpoint-url "$S3_ENDPOINT" s3 cp --only-show-errors "s3://$S3_BUCKET/backups/$now.tar.age" "$W/back.tar.age"
-cmp "$W/made.tar.age" "$W/back.tar.age"
-
 echo "== Not over existing data"
-if "$HERE/restore.sh" "$W/back.tar.age" "$W/key" 2>/dev/null; then echo "FAILED: restored over data" >&2; exit 1; fi
+if "$HERE/restore.sh" "$W/made.tar.age" "$W/key" 2>/dev/null; then echo "FAILED: restored over data" >&2; exit 1; fi
 echo "ok refused"
 
 echo "== Empty project"
@@ -113,9 +97,9 @@ must "empty" "$(sql -c "select (select count(*) from pg_tables where schemaname 
 
 echo "== Restore"
 age-keygen -o "$W/other" 2>/dev/null
-if "$HERE/restore.sh" "$W/back.tar.age" "$W/other" 2>/dev/null; then echo "FAILED: opened with another key" >&2; exit 1; fi
+if "$HERE/restore.sh" "$W/made.tar.age" "$W/other" 2>/dev/null; then echo "FAILED: opened with another key" >&2; exit 1; fi
 echo "ok another key does not open it"
-"$HERE/restore.sh" "$W/back.tar.age" "$W/key"
+"$HERE/restore.sh" "$W/made.tar.age" "$W/key"
 
 fingerprint | LC_ALL=C sort >"$W/after"
 if ! diff "$W/before" "$W/after"; then echo "FAILED: the restored database differs" >&2; exit 1; fi

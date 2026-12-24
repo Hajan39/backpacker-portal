@@ -1590,7 +1590,7 @@
     },
     "principles": {
       "dataRetention": {
-        "description": "Uchováváme vaše data pouze tak dlouho, jak je nezbytné pro účely uvedené v této politice.",
+        "description": "Uchováváme vaše data pouze tak dlouho, jak je nezbytné pro účely uvedené v této politice. Co smažete, zmizí z webu hned. V šifrovaných zálohách to zůstane zhruba tři dny, případně déle, pokud nové zálohy přestaly vznikat, protože poslední tři si necháváme vždy.",
         "title": "Uchovávání dat"
       },
       "globalCompliance": {
@@ -1654,6 +1654,12 @@
         "purpose": "Pro splnění právních povinností",
         "safeguards": "Právní soulad, soudní příkazy",
         "title": "Právní požadavky"
+      },
+      "backups": {
+        "title": "Zálohy (Vercel)",
+        "purpose": "Abychom mohli web obnovit, kdyby se data ztratila nebo poškodila",
+        "data": "Každodenní šifrovaná kopie databáze, účtů a nahraných fotek",
+        "safeguards": "Kopie se šifruje před odesláním a leží v soukromém úložišti. Vercel ji uchovává, ale nemá klíč, kterým by ji přečetl. Používáme ji jen k obnově."
       },
       "serviceProviders": {
         "data": "Osobní informace, údaje o používání",

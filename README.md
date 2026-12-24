@@ -191,20 +191,21 @@ private one is never on GitHub.
 | In the backup | Schemas `public` and `private`, `auth.users`, `auth.identities`, files with owners, buckets and their rules, triggers, live updates |
 | Not in it | Settings of the Supabase project (sign-in providers, e-mail texts, keys), secrets of GitHub and Vercel, linked second factors. Members sign in again |
 | Lost at worst | One day |
-| Kept | 35 days, and always the newest seven |
+| Kept | The newest three. Damage nobody notices for three days is then in all of them |
+| Space | The script stops at 800 MB, so one backup may have about 200 MB. The free 1 GB of Vercel must not be exceeded, or the files cannot be reached for 30 days |
 | When it fails | GitHub e-mails whoever last changed the schedule; the runs are under Actions → Data Backup |
 
 #### Setting it up
 
-1. Create a **private** bucket at an S3-compatible service (Cloudflare R2, AWS
-   S3, ...) and an access key that can read, write and delete only there.
+1. In Vercel under Storage → Create → Blob make a new store with **Private**
+   access, only for backups; if a region is offered, one in the EU. Have it add a
+   read-write token and copy that token.
 2. On your own computer run `age-keygen -o backup-key.txt`
    ([age](https://github.com/FiloSottile/age)). Keep the file in the password
    manager and in a second place. **Without it no backup can be opened.**
 3. In GitHub under Settings → Secrets and variables → Actions add the variable
-   `BACKUP_AGE_RECIPIENT` (the line `age1...`, which is public) and the secrets
-   `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_ACCESS_KEY_ID`,
-   `BACKUP_S3_SECRET_ACCESS_KEY`.
+   `BACKUP_AGE_RECIPIENT` (the line `age1...`, which is public) and the secret
+   `BACKUP_BLOB_TOKEN` (the token from step 1).
 4. Start Actions → Data Backup by hand and check that a file arrived.
 
 #### Restoring
@@ -214,13 +215,16 @@ anything else. With `DB_URL`, `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` of
 the target in the environment, and `pg_restore` 17, `age` and Node 22 installed:
 
 ```bash
+npm ci --prefix scripts/backup
+node scripts/backup/blob.mjs list      # needs BACKUP_BLOB_TOKEN
+node scripts/backup/blob.mjs download backups/20270101T014100Z.tar.age 20270101T014100Z.tar.age
 scripts/backup/restore.sh 20270101T014100Z.tar.age backup-key.txt
 ```
 
 Then set up sign-in and e-mail in the new project, point Vercel and the GitHub
 secrets at it, and check sign-in and the job list. `backup-drill.yml` does all of
 this monthly with made-up data and compares every row, rule and file. It cannot
-show that *your* key and bucket work: restore a real backup now and then.
+show that *your* key and store work: restore a real backup now and then.
 
 ### Schema baseline
 
