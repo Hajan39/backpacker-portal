@@ -66,10 +66,15 @@ export function AccountData({ userId }: { userId: string }) {
         )}
         {remove.isError && (
           <p className="text-red-700 text-sm" role="alert">
-            {t(
-              "settings.account.failed",
-              "The account could not be deleted. Please try again."
-            )}
+            {remove.error.message.includes("rental_open")
+              ? t(
+                  "settings.account.rentalOpen",
+                  "You have a thing lent or borrowed. Finish the loan first, then you can delete the account."
+                )
+              : t(
+                  "settings.account.failed",
+                  "The account could not be deleted. Please try again."
+                )}
           </p>
         )}
       </CardContent>

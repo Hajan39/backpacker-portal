@@ -23,6 +23,7 @@ import { ShareButton } from "@/components/common/share-button";
 import { MyPendingOffer } from "@/components/listings/counter-offer";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
 import { TransferStatus } from "@/components/listings/transfer-status";
+import { RequestRental } from "@/components/rentals/request-rental";
 import { MemberRating } from "@/components/reviews/member-rating";
 import { RateDeals } from "@/components/reviews/rate-deals";
 import { ListingDetailSEO } from "@/components/seo/seo-wrapper";
@@ -36,6 +37,7 @@ import {
   getListingWithOwner,
   getMyOfferForListing,
 } from "@/services/listings/listings-service";
+import { getRentalOffer } from "@/services/rentals/rentals-service";
 import { isFeatureEnabled } from "@/settings/features";
 import type { CreateConversationData } from "@/types/messages";
 import type { CurrencyCode } from "@/utils/currency";
@@ -84,7 +86,17 @@ const ListingDetailPage: React.FC = () => {
     enabled: isSessionReady && isVisitor,
   });
 
-  if (loading || transferLoading) {
+  const { data: rentalOffer = null, isLoading: offerLoading } = useQuery({
+    queryKey: ["rentals", "offer", listingId],
+    queryFn: () => getRentalOffer(listingId),
+    enabled: isFeatureEnabled("rentals") && listing !== null,
+  });
+  const forRent = rentalOffer?.active ? rentalOffer : null;
+
+  // What is for sale can be shown without knowing whether it is also lent.
+  const waitsForOffer = offerLoading && listing?.status !== "for_sale";
+
+  if (loading || transferLoading || waitsForOffer) {
     return (
       <PageLayout title={t("listings.detail.title", "Listing Details")}>
         <div className="flex items-center justify-center py-12">
@@ -126,8 +138,9 @@ const ListingDetailPage: React.FC = () => {
     transfer?.buyer_id === currentUser?.id &&
     (transfer?.status === "pending" || transfer?.status === "in_progress");
 
-  // Non-owners should only see for_sale listings, or ones they are buying
-  if (!(isOwner || isForSale || hasPendingTransfer)) {
+  // Non-owners should only see listings for sale or for rent, or ones they
+  // are buying
+  if (!(isOwner || isForSale || forRent || hasPendingTransfer)) {
     return (
       <PageLayout title={t("listings.detail.title", "Listing Details")}>
         <div className="rounded-lg bg-yellow-50 p-4 text-yellow-800">
@@ -498,6 +511,8 @@ const ListingDetailPage: React.FC = () => {
                 />
               </div>
             )}
+
+            {forRent && <RequestRental isOwner={isOwner} offer={forRent} />}
 
             <RateDeals listingId={listing.id} />
 

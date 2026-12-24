@@ -28,5 +28,9 @@
   "watches": {
     "title": "Thông báo chợ",
     "text": "Chúng tôi báo khi có thứ bạn tìm."
+  },
+  "rentals": {
+    "title": "Đồ cho mượn",
+    "text": "Mượn lều một tuần, hoặc cho mượn lều của bạn."
   }
 }

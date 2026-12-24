@@ -28,5 +28,9 @@
   "watches": {
     "title": "Marketplace alerts",
     "text": "We tell you when what you want turns up."
+  },
+  "rentals": {
+    "title": "Gear to borrow",
+    "text": "Borrow a tent for a week, or lend yours."
   }
 }

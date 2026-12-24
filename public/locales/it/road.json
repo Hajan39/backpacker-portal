@@ -28,5 +28,9 @@
   "watches": {
     "title": "Avvisi dal mercatino",
     "text": "Ti avvisiamo quando compare ciò che cerchi."
+  },
+  "rentals": {
+    "title": "Attrezzatura in prestito",
+    "text": "Prendi in prestito una tenda per una settimana o presta la tua."
   }
 }

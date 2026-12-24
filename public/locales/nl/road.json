@@ -28,5 +28,9 @@
   "watches": {
     "title": "Marktplaatsmeldingen",
     "text": "We laten het weten als er is wat je zoekt."
+  },
+  "rentals": {
+    "title": "Spullen te leen",
+    "text": "Leen een tent voor een week, of leen de jouwe uit."
   }
 }

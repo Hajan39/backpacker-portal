@@ -26,6 +26,7 @@ import { Route as EmployersSlugRouteImport } from './routes/employers/$slug'
 import { Route as EmployersReviewRouteImport } from './routes/employers/review'
 import { Route as MarketplaceJobsRouteImport } from './routes/marketplace/jobs'
 import { Route as MarketplaceListingsRouteImport } from './routes/marketplace/listings'
+import { Route as MarketplaceRentalsRouteImport } from './routes/marketplace/rentals'
 import { Route as MeApplicationsRouteImport } from './routes/me/applications'
 import { Route as MeFavoritesRouteImport } from './routes/me/favorites'
 import { Route as MeJobsRouteImport } from './routes/me/jobs'
@@ -54,6 +55,7 @@ import { Route as MeJobsCreateRouteImport } from './routes/me/jobs/create'
 import { Route as MeListingsIndexRouteImport } from './routes/me/listings/index'
 import { Route as MeListingsIdRouteImport } from './routes/me/listings/$id'
 import { Route as MeListingsCreateRouteImport } from './routes/me/listings/create'
+import { Route as MeRentalsRentalIdRouteImport } from './routes/me/rentals/$rentalId'
 import { Route as MeTravelIndexRouteImport } from './routes/me/travel/index'
 import { Route as MeTravelIdRouteImport } from './routes/me/travel/$id'
 import { Route as MeTravelCreateRouteImport } from './routes/me/travel/create'
@@ -218,6 +220,11 @@ const MarketplaceJobsRoute = MarketplaceJobsRouteImport.update({
 const MarketplaceListingsRoute = MarketplaceListingsRouteImport.update({
   id: '/listings',
   path: '/listings',
+  getParentRoute: () => MarketplaceRoute,
+} as any)
+const MarketplaceRentalsRoute = MarketplaceRentalsRouteImport.update({
+  id: '/rentals',
+  path: '/rentals',
   getParentRoute: () => MarketplaceRoute,
 } as any)
 const MeApplicationsRoute = MeApplicationsRouteImport.update({
@@ -413,6 +420,11 @@ const MeListingsCreateRoute = MeListingsCreateRouteImport.update({
 } as any).lazy(() =>
   import('./routes/me/listings/create.lazy').then((d) => d.Route),
 )
+const MeRentalsRentalIdRoute = MeRentalsRentalIdRouteImport.update({
+  id: '/me/rentals/$rentalId',
+  path: '/me/rentals/$rentalId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MeTravelIndexRoute = MeTravelIndexRouteImport.update({
   id: '/me/travel/',
   path: '/me/travel/',
@@ -453,6 +465,7 @@ export interface FileRoutesByFullPath {
   '/employers/review': typeof EmployersReviewRoute
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
+  '/marketplace/rentals': typeof MarketplaceRentalsRoute
   '/me/applications': typeof MeApplicationsRoute
   '/me/favorites': typeof MeFavoritesRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
@@ -491,6 +504,7 @@ export interface FileRoutesByFullPath {
   '/me/jobs/create': typeof MeJobsCreateRoute
   '/me/listings/$id': typeof MeListingsIdRoute
   '/me/listings/create': typeof MeListingsCreateRoute
+  '/me/rentals/$rentalId': typeof MeRentalsRentalIdRoute
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
   '/travel-logs/$logId/edit': typeof TravelLogsLogIdEditRoute
@@ -516,6 +530,7 @@ export interface FileRoutesByTo {
   '/community/$uid': typeof CommunityUidRoute
   '/employers/$slug': typeof EmployersSlugRoute
   '/employers/review': typeof EmployersReviewRoute
+  '/marketplace/rentals': typeof MarketplaceRentalsRoute
   '/me/applications': typeof MeApplicationsRoute
   '/me/favorites': typeof MeFavoritesRoute
   '/me/messages': typeof MeMessagesRoute
@@ -552,6 +567,7 @@ export interface FileRoutesByTo {
   '/me/jobs/create': typeof MeJobsCreateRoute
   '/me/listings/$id': typeof MeListingsIdRoute
   '/me/listings/create': typeof MeListingsCreateRoute
+  '/me/rentals/$rentalId': typeof MeRentalsRentalIdRoute
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
   '/travel-logs/$logId/edit': typeof TravelLogsLogIdEditRoute
@@ -581,6 +597,7 @@ export interface FileRoutesById {
   '/employers/review': typeof EmployersReviewRoute
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
+  '/marketplace/rentals': typeof MarketplaceRentalsRoute
   '/me/applications': typeof MeApplicationsRoute
   '/me/favorites': typeof MeFavoritesRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
@@ -619,6 +636,7 @@ export interface FileRoutesById {
   '/me/jobs/create': typeof MeJobsCreateRoute
   '/me/listings/$id': typeof MeListingsIdRoute
   '/me/listings/create': typeof MeListingsCreateRoute
+  '/me/rentals/$rentalId': typeof MeRentalsRentalIdRoute
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
   '/travel-logs/$logId_/edit': typeof TravelLogsLogIdEditRoute
@@ -649,6 +667,7 @@ export interface FileRouteTypes {
     | '/employers/review'
     | '/marketplace/jobs'
     | '/marketplace/listings'
+    | '/marketplace/rentals'
     | '/me/applications'
     | '/me/favorites'
     | '/me/jobs'
@@ -687,6 +706,7 @@ export interface FileRouteTypes {
     | '/me/jobs/create'
     | '/me/listings/$id'
     | '/me/listings/create'
+    | '/me/rentals/$rentalId'
     | '/me/travel/$id'
     | '/me/travel/create'
     | '/travel-logs/$logId/edit'
@@ -712,6 +732,7 @@ export interface FileRouteTypes {
     | '/community/$uid'
     | '/employers/$slug'
     | '/employers/review'
+    | '/marketplace/rentals'
     | '/me/applications'
     | '/me/favorites'
     | '/me/messages'
@@ -748,6 +769,7 @@ export interface FileRouteTypes {
     | '/me/jobs/create'
     | '/me/listings/$id'
     | '/me/listings/create'
+    | '/me/rentals/$rentalId'
     | '/me/travel/$id'
     | '/me/travel/create'
     | '/travel-logs/$logId/edit'
@@ -776,6 +798,7 @@ export interface FileRouteTypes {
     | '/employers/review'
     | '/marketplace/jobs'
     | '/marketplace/listings'
+    | '/marketplace/rentals'
     | '/me/applications'
     | '/me/favorites'
     | '/me/jobs'
@@ -814,6 +837,7 @@ export interface FileRouteTypes {
     | '/me/jobs/create'
     | '/me/listings/$id'
     | '/me/listings/create'
+    | '/me/rentals/$rentalId'
     | '/me/travel/$id'
     | '/me/travel/create'
     | '/travel-logs/$logId_/edit'
@@ -872,6 +896,7 @@ export interface RootRouteChildren {
   RidesIndexRoute: typeof RidesIndexRoute
   TravelIndexRoute: typeof TravelIndexRoute
   TravelLogsIndexLazyRoute: typeof TravelLogsIndexLazyRoute
+  MeRentalsRentalIdRoute: typeof MeRentalsRentalIdRoute
   MeTravelIdRoute: typeof MeTravelIdRoute
   MeTravelCreateRoute: typeof MeTravelCreateRoute
   TravelLogsLogIdEditRoute: typeof TravelLogsLogIdEditRoute
@@ -1060,6 +1085,13 @@ declare module '@tanstack/react-router' {
       path: '/listings'
       fullPath: '/marketplace/listings'
       preLoaderRoute: typeof MarketplaceListingsRouteImport
+      parentRoute: typeof MarketplaceRoute
+    }
+    '/marketplace/rentals': {
+      id: '/marketplace/rentals'
+      path: '/rentals'
+      fullPath: '/marketplace/rentals'
+      preLoaderRoute: typeof MarketplaceRentalsRouteImport
       parentRoute: typeof MarketplaceRoute
     }
     '/me/applications': {
@@ -1300,6 +1332,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MeListingsCreateRouteImport
       parentRoute: typeof MeListingsRoute
     }
+    '/me/rentals/$rentalId': {
+      id: '/me/rentals/$rentalId'
+      path: '/me/rentals/$rentalId'
+      fullPath: '/me/rentals/$rentalId'
+      preLoaderRoute: typeof MeRentalsRentalIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/me/travel/': {
       id: '/me/travel/'
       path: '/me/travel'
@@ -1361,12 +1400,14 @@ const MarketplaceListingsRouteWithChildren =
 interface MarketplaceRouteChildren {
   MarketplaceJobsRoute: typeof MarketplaceJobsRouteWithChildren
   MarketplaceListingsRoute: typeof MarketplaceListingsRouteWithChildren
+  MarketplaceRentalsRoute: typeof MarketplaceRentalsRoute
   MarketplaceIndexLazyRoute: typeof MarketplaceIndexLazyRoute
 }
 
 const MarketplaceRouteChildren: MarketplaceRouteChildren = {
   MarketplaceJobsRoute: MarketplaceJobsRouteWithChildren,
   MarketplaceListingsRoute: MarketplaceListingsRouteWithChildren,
+  MarketplaceRentalsRoute: MarketplaceRentalsRoute,
   MarketplaceIndexLazyRoute: MarketplaceIndexLazyRoute,
 }
 
@@ -1453,6 +1494,7 @@ const rootRouteChildren: RootRouteChildren = {
   RidesIndexRoute: RidesIndexRoute,
   TravelIndexRoute: TravelIndexRoute,
   TravelLogsIndexLazyRoute: TravelLogsIndexLazyRoute,
+  MeRentalsRentalIdRoute: MeRentalsRentalIdRoute,
   MeTravelIdRoute: MeTravelIdRoute,
   MeTravelCreateRoute: MeTravelCreateRoute,
   TravelLogsLogIdEditRoute: TravelLogsLogIdEditRoute,

@@ -17,6 +17,7 @@ const MEMBER_PAGES = [
   "/me/travel",
   "/me/travel/create",
   "/travel-logs/create",
+  "/me/listings?tab=rentals",
   "/rides/new",
   "/employers/review",
   "/nearby",

@@ -407,9 +407,7 @@
       "offlineSupport": "离线支持",
       "offlineSupportDesc": "通过 Service Worker 离线使用基本功能，恢复连接后同步数据。",
       "pwaFeatures": "PWA 功能",
-      "pwaFeaturesDesc": "渐进式 Web 应用，支持添加到主屏幕、离线模式和推送通知。",
-      "vehicleRental": "车辆租赁",
-      "vehicleRentalDesc": "在现有市场基础上增加短期和长期车辆租赁，配备保险和评分系统。"
+      "pwaFeaturesDesc": "渐进式 Web 应用，支持添加到主屏幕、离线模式和推送通知。"
     },
     "future": {
       "languages": "你们支持哪些语言？",
@@ -417,7 +415,7 @@
       "mobileApp": "会推出手机应用吗？",
       "mobileAppAnswer": "会！我们正计划推出 iOS 和 Android 原生应用，支持推送通知和离线模式，移动端体验更好。",
       "whatsNext": "你们计划推出哪些功能？",
-      "whatsNextAnswer": "我们计划推出车辆租赁、离线支持、深色模式、PWA 功能、高级搜索、AI 推荐等。欢迎关注我们的开发路线图！"
+      "whatsNextAnswer": "我们正在计划离线使用、更智能的推荐等功能。缺少什么,请在反馈页面告诉我们。"
     },
     "futureFeatures": {
       "subtitle": "我们为 Backpacker Portal 未来版本筹备的内容",
@@ -1337,7 +1335,17 @@
     "createNewTitle": "创建新刊登",
     "loginToCreate": "请登录后创建刊登",
     "offerLoginRequired": "需登录后才能出价",
-    "offerInvalidPrice": "请输入有效价格"
+    "offerInvalidPrice": "请输入有效价格",
+    "rental": {
+      "tab": "出借",
+      "buy": "购买",
+      "rent": "借入",
+      "forRent": "可借用",
+      "perDay": "每天 {{price}}",
+      "free": "免费借用",
+      "open": "这件物品已借给或答应借给别人。请先完成或取消那次借用。",
+      "vehicle": "这件物品已开放出借,但车辆不能出借。请先关闭出借。"
+    }
   },
   "location": {
     "backToCountries": "← 返回国家列表",
@@ -1361,9 +1369,6 @@
     },
     "subtitle": "背包冒险所需的一切，都能在这里找到",
     "title": "背包客市场",
-    "vehicles": {
-      "description": "为旅途买车、卖车或租车"
-    },
     "viewToggle": {
       "combined": "组合",
       "combinedView": "组合视图",
@@ -1561,7 +1566,8 @@
       "export": "下载我的数据",
       "delete": "删除账号",
       "confirm": "你的个人资料、商品、招聘信息、消息、旅行计划和照片将被永久删除，且无法恢复。",
-      "failed": "账号删除失败，请重试。"
+      "failed": "账号删除失败，请重试。",
+      "rentalOpen": "你还有借出或借入的物品。请先结束借用,然后才能删除账号。"
     }
   },
   "travel": {
@@ -1941,7 +1947,19 @@
     "ride_declined": "你加入行程“{{title}}”的请求被拒绝",
     "ride_cancelled": "行程“{{title}}”已取消",
     "review_pending": "有一条雇主评价等待审核",
-    "ride_withdrawn": "有人放弃了你的行程“{{title}}”中的座位"
+    "ride_withdrawn": "有人放弃了你的行程“{{title}}”中的座位",
+    "rental_request": "有人想借用{{title}}",
+    "rental_changed": "有人更改了借用{{title}}的申请日期",
+    "rental_approved": "你可以借用{{title}}了",
+    "rental_declined": "你借用{{title}}的申请被拒绝了",
+    "rental_cancelled": "{{title}}的借用已取消",
+    "rental_expired": "{{title}}的借用未在期限内得到确认",
+    "rental_active": "{{title}}已交到你手中",
+    "rental_returned": "{{title}}已归还。请确认你已收到。",
+    "rental_completed": "{{title}}的借用已完成",
+    "rental_starts": "{{title}}的借用即将开始",
+    "rental_ends": "{{title}}的借用即将结束",
+    "rental_overdue": "{{title}}已超过归还日期"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",

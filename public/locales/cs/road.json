@@ -28,5 +28,9 @@
   "watches": {
     "title": "Hlídání bazaru",
     "text": "Dáme vědět, až se objeví, co hledáte."
+  },
+  "rentals": {
+    "title": "Vybavení k zapůjčení",
+    "text": "Půjčte si stan na týden, nebo půjčte ten svůj."
   }
 }

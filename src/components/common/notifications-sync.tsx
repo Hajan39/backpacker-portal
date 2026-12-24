@@ -18,6 +18,7 @@ const AFFECTED = [
   ["transfer"],
   ["deals-to-rate"],
   ["rides"],
+  ["rentals"],
   ["employer-moderation"],
 ];
 
