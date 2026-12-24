@@ -45,6 +45,10 @@ jobs:
   test:
     name: Unit Tests
     runs-on: ubuntu-latest
+    env:
+      # Unit tests mock Supabase; do not rely on committed local .env files.
+      VITE_SUPABASE_URL: https://unit-test.supabase.co
+      VITE_SUPABASE_ANON_KEY: unit-test-anon-key
     steps:
       - uses: actions/checkout@v4
 
