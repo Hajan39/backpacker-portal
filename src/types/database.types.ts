@@ -1377,6 +1377,103 @@ export type Database = {
           },
         ];
       };
+      listing_rentals: {
+        Row: {
+          listing_id: string;
+          active: boolean;
+          price_per_day: number;
+          deposit: number;
+          currency: string;
+          min_days: number;
+          max_days: number;
+          available_from: string | null;
+          available_to: string | null;
+          conditions: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: "listing_rentals_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: true;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      rental_periods: {
+        Row: {
+          id: string;
+          listing_id: string;
+          first_day: string;
+          last_day: string;
+          rental_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          listing_id: string;
+          first_day: string;
+          last_day: string;
+        };
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: "rental_periods_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: false;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      rental_events: {
+        Row: {
+          id: number;
+          rental_id: string | null;
+          listing_id: string | null;
+          actor_id: string | null;
+          action: string;
+          details: Json | null;
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      rentals: {
+        Row: {
+          id: string;
+          listing_id: string | null;
+          owner_id: string | null;
+          borrower_id: string | null;
+          title: string;
+          first_day: string;
+          last_day: string;
+          price_per_day: number;
+          deposit: number;
+          currency: string;
+          total_price: number;
+          status: string;
+          status_since: string;
+          message: string | null;
+          handover_note: string | null;
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: "rentals_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: false;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       ride_requests: {
         Row: {
           id: string;
@@ -1897,6 +1994,67 @@ export type Database = {
           p_reason?: string;
           p_reply?: string;
         };
+        Returns: undefined;
+      };
+      set_rental_offer: {
+        Args: {
+          p_active: boolean;
+          p_available_from?: string;
+          p_available_to?: string;
+          p_conditions?: string;
+          p_currency: string;
+          p_deposit: number;
+          p_listing: string;
+          p_max_days: number;
+          p_min_days: number;
+          p_price_per_day: number;
+        };
+        Returns: undefined;
+      };
+      rental_busy_days: {
+        Args: { p_listing: string };
+        Returns: { first_day: string; last_day: string }[];
+      };
+      request_rental: {
+        Args: {
+          p_currency: string;
+          p_deposit: number;
+          p_first_day: string;
+          p_last_day: string;
+          p_listing: string;
+          p_message?: string;
+          p_price_per_day: number;
+        };
+        Returns: string;
+      };
+      change_rental_days: {
+        Args: {
+          p_currency: string;
+          p_deposit: number;
+          p_first_day: string;
+          p_last_day: string;
+          p_price_per_day: number;
+          p_rental: string;
+        };
+        Returns: undefined;
+      };
+      answer_rental: {
+        Args: {
+          p_accept: boolean;
+          p_first_day: string;
+          p_handover_note?: string;
+          p_last_day: string;
+          p_rental: string;
+        };
+        Returns: undefined;
+      };
+      cancel_rental: { Args: { p_rental: string }; Returns: undefined };
+      set_rental_handover: {
+        Args: { p_note: string; p_rental: string };
+        Returns: undefined;
+      };
+      advance_rental: {
+        Args: { p_rental: string; p_to: string };
         Returns: undefined;
       };
       answer_ride_request: {

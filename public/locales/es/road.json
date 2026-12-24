@@ -28,5 +28,9 @@
   "watches": {
     "title": "Alertas del mercado",
     "text": "Te avisamos cuando aparezca lo que buscas."
+  },
+  "rentals": {
+    "title": "Material para pedir prestado",
+    "text": "Pide prestada una tienda de campaña para una semana o presta la tuya."
   }
 }

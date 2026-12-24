@@ -24,8 +24,8 @@ const MarketplaceIndexPage: React.FC = () => {
     {
       title: t("navigation.vehicles", "Vehicles"),
       description: t(
-        "marketplace.vehicles.description",
-        "Buy, sell, or rent vehicles for your travels"
+        "listings.description",
+        "Browse vehicles, gear, and equipment for sale"
       ),
       icon: Car,
       to: "/marketplace/listings",

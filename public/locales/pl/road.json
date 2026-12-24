@@ -28,5 +28,9 @@
   "watches": {
     "title": "Powiadomienia z giełdy",
     "text": "Damy znać, gdy pojawi się to, czego szukasz."
+  },
+  "rentals": {
+    "title": "Sprzęt do wypożyczenia",
+    "text": "Wypożycz namiot na tydzień albo udostępnij swój."
   }
 }

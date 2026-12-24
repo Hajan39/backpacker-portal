@@ -407,9 +407,7 @@
       "offlineSupport": "Çevrimdışı Destek",
       "offlineSupportDesc": "Temel işlevlere çevrimdışı erişim için Service Worker, bağlantı geri gelince veri eşitleme.",
       "pwaFeatures": "PWA Özellikleri",
-      "pwaFeaturesDesc": "Ana ekrana eklenebilen, çevrimdışı modlu ve anlık bildirimli Progressive Web App.",
-      "vehicleRental": "Araç Kiralama",
-      "vehicleRentalDesc": "Mevcut pazar yerine, sigorta ve puanlama sistemiyle kısa ve uzun süreli araç kiralama eklenmesi."
+      "pwaFeaturesDesc": "Ana ekrana eklenebilen, çevrimdışı modlu ve anlık bildirimli Progressive Web App."
     },
     "future": {
       "languages": "Hangi dilleri destekliyorsunuz?",
@@ -417,7 +415,7 @@
       "mobileApp": "Mobil uygulama olacak mı?",
       "mobileAppAnswer": "Evet! Anlık bildirimli, çevrimdışı modlu ve mobil cihazlarda daha iyi bir deneyim sunan iOS ve Android yerel uygulamaları planlıyoruz.",
       "whatsNext": "Hangi özellikleri planlıyorsunuz?",
-      "whatsNextAnswer": "Araç kiralama, çevrimdışı destek, karanlık mod, PWA özellikleri, gelişmiş arama, yapay zeka önerileri ve çok daha fazlasını planlıyoruz. Geliştirme yol haritamızı takip et!"
+      "whatsNextAnswer": "Çevrimdışı kullanım, daha akıllı öneriler ve daha fazlasını planlıyoruz. Neyin eksik olduğunu geri bildirim sayfasından bize yaz."
     },
     "futureFeatures": {
       "subtitle": "Backpacker Portal'ın gelecek sürümleri için hazırladıklarımız",
@@ -1337,7 +1335,17 @@
     "createNewTitle": "Yeni ilan oluştur",
     "loginToCreate": "İlan oluşturmak için giriş yap",
     "offerLoginRequired": "Teklif vermek için giriş yapmalısın",
-    "offerInvalidPrice": "Geçerli bir fiyat gir"
+    "offerInvalidPrice": "Geçerli bir fiyat gir",
+    "rental": {
+      "tab": "Ödünç verme",
+      "buy": "Satın al",
+      "rent": "Ödünç al",
+      "forRent": "Ödünç verilir",
+      "perDay": "Günlük {{price}}",
+      "free": "Ücretsiz ödünç alınır",
+      "open": "Bu eşya ödünçte ya da birine söz verilmiş. Önce o işlemi tamamla ya da iptal et.",
+      "vehicle": "Bu eşya ödünç vermeye açık, ancak araçlar ödünç verilemez. Önce ödünç vermeyi kapat."
+    }
   },
   "location": {
     "backToCountries": "← Ülkelere dön",
@@ -1361,9 +1369,6 @@
     },
     "subtitle": "Sırt çantalı maceraların için ihtiyacın olan her şeyi bul",
     "title": "Sırt Çantalı Pazarı",
-    "vehicles": {
-      "description": "Seyahatlerin için araç al, sat veya kirala"
-    },
     "viewToggle": {
       "combined": "Birlikte",
       "combinedView": "Birleşik görünüm",
@@ -1561,7 +1566,8 @@
       "export": "Verilerimi indir",
       "delete": "Hesabı sil",
       "confirm": "Profilin, ilanların, iş ilanların, mesajların, seyahat planların ve fotoğrafların kalıcı olarak silinir. Bu işlem geri alınamaz.",
-      "failed": "Hesap silinemedi. Lütfen tekrar dene."
+      "failed": "Hesap silinemedi. Lütfen tekrar dene.",
+      "rentalOpen": "Ödünç verdiğin ya da aldığın bir eşya var. Önce o işlemi tamamla, sonra hesabı silebilirsin."
     }
   },
   "travel": {
@@ -1941,7 +1947,19 @@
     "ride_declined": "{{title}} yolculuğu için isteğiniz reddedildi",
     "ride_cancelled": "{{title}} yolculuğu iptal edildi",
     "review_pending": "Bir işveren yorumu onay bekliyor",
-    "ride_withdrawn": "Biri {{title}} yolculuğunuzdaki yerinden vazgeçti"
+    "ride_withdrawn": "Biri {{title}} yolculuğunuzdaki yerinden vazgeçti",
+    "rental_request": "Biri {{title}} adlı eşyayı ödünç almak istiyor",
+    "rental_changed": "Biri {{title}} için gönderdiği isteğin günlerini değiştirdi",
+    "rental_approved": "{{title}} adlı eşyayı ödünç alabilirsin",
+    "rental_declined": "{{title}} için ödünç isteğin reddedildi",
+    "rental_cancelled": "{{title}} için ödünç işlemi iptal edildi",
+    "rental_expired": "{{title}} için ödünç işlemini kimse zamanında onaylamadı",
+    "rental_active": "{{title}} sana teslim edildi",
+    "rental_returned": "{{title}} iade edildi. Eline ulaştığını onayla.",
+    "rental_completed": "{{title}} için ödünç işlemi tamamlandı",
+    "rental_starts": "{{title}} için ödünç süresi yakında başlıyor",
+    "rental_ends": "{{title}} için ödünç süresi yakında bitiyor",
+    "rental_overdue": "{{title}} çoktan iade edilmiş olmalıydı"
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",

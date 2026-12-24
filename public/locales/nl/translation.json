@@ -407,9 +407,7 @@
       "offlineSupport": "Offline ondersteuning",
       "offlineSupportDesc": "Service Worker voor offline toegang tot basisfuncties, met synchronisatie zodra de verbinding terug is.",
       "pwaFeatures": "PWA-functies",
-      "pwaFeaturesDesc": "Progressive Web App met installatie op het startscherm, offline modus en pushmeldingen.",
-      "vehicleRental": "Voertuigverhuur",
-      "vehicleRentalDesc": "Uitbreiding van de huidige marktplaats met kort- en langdurige voertuigverhuur, inclusief verzekering en beoordelingen."
+      "pwaFeaturesDesc": "Progressive Web App met installatie op het startscherm, offline modus en pushmeldingen."
     },
     "future": {
       "languages": "Welke talen ondersteunen jullie?",
@@ -417,7 +415,7 @@
       "mobileApp": "Komt er een mobiele app?",
       "mobileAppAnswer": "Ja! We plannen native apps voor iOS en Android met pushmeldingen, offline modus en een betere UX op mobiel.",
       "whatsNext": "Welke functies zijn jullie van plan?",
-      "whatsNextAnswer": "We plannen voertuigverhuur, offline ondersteuning, donkere modus, PWA-functies, geavanceerd zoeken, AI-aanbevelingen en nog veel meer. Volg onze roadmap!"
+      "whatsNextAnswer": "We plannen offline gebruik, slimmere aanbevelingen en meer. Vertel ons op de feedbackpagina wat je mist."
     },
     "futureFeatures": {
       "subtitle": "Wat we voorbereiden voor toekomstige versies van Backpacker Portal",
@@ -1337,7 +1335,17 @@
     "createNewTitle": "Nieuwe advertentie maken",
     "loginToCreate": "Log in om een advertentie te maken",
     "offerLoginRequired": "Je moet ingelogd zijn om een bod te doen",
-    "offerInvalidPrice": "Voer een geldige prijs in"
+    "offerInvalidPrice": "Voer een geldige prijs in",
+    "rental": {
+      "tab": "Uitlenen",
+      "buy": "Kopen",
+      "rent": "Lenen",
+      "forRent": "Te leen",
+      "perDay": "{{price}} per dag",
+      "free": "Gratis te leen",
+      "open": "Dit ding is uitgeleend of aan iemand beloofd. Rond die lening eerst af of annuleer haar.",
+      "vehicle": "Dit ding wordt te leen aangeboden, en dat kan niet bij voertuigen. Zet uitlenen eerst uit."
+    }
   },
   "location": {
     "backToCountries": "← Terug naar landen",
@@ -1361,9 +1369,6 @@
     },
     "subtitle": "Vind alles wat je nodig hebt voor je backpackavonturen",
     "title": "Backpackersmarktplaats",
-    "vehicles": {
-      "description": "Koop, verkoop of huur voertuigen voor je reizen"
-    },
     "viewToggle": {
       "combined": "Gecombineerd",
       "combinedView": "Gecombineerde weergave",
@@ -1561,7 +1566,8 @@
       "export": "Mijn gegevens downloaden",
       "delete": "Account verwijderen",
       "confirm": "Je profiel, advertenties, vacatures, berichten, reisplannen en foto’s worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
-      "failed": "Het account kon niet worden verwijderd. Probeer het opnieuw."
+      "failed": "Het account kon niet worden verwijderd. Probeer het opnieuw.",
+      "rentalOpen": "Je hebt iets uitgeleend of geleend. Rond eerst de lening af, daarna kun je het account verwijderen."
     }
   },
   "travel": {
@@ -1941,7 +1947,19 @@
     "ride_declined": "Je verzoek voor de rit {{title}} is afgewezen",
     "ride_cancelled": "De rit {{title}} is geannuleerd",
     "review_pending": "Een ervaring met een werkgever wacht op goedkeuring",
-    "ride_withdrawn": "Iemand heeft de plek in je rit {{title}} afgezegd"
+    "ride_withdrawn": "Iemand heeft de plek in je rit {{title}} afgezegd",
+    "rental_request": "Iemand wil {{title}} lenen",
+    "rental_changed": "Iemand heeft de dagen van de aanvraag voor {{title}} gewijzigd",
+    "rental_approved": "Je kunt {{title}} lenen",
+    "rental_declined": "Je aanvraag om {{title}} te lenen is geweigerd",
+    "rental_cancelled": "De lening van {{title}} is geannuleerd",
+    "rental_expired": "Niemand heeft de lening van {{title}} op tijd bevestigd",
+    "rental_active": "{{title}} is aan jou overhandigd",
+    "rental_returned": "{{title}} is teruggebracht. Bevestig dat je het hebt.",
+    "rental_completed": "De lening van {{title}} is afgerond",
+    "rental_starts": "De lening van {{title}} begint binnenkort",
+    "rental_ends": "De lening van {{title}} eindigt binnenkort",
+    "rental_overdue": "{{title}} had al terug moeten zijn"
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",

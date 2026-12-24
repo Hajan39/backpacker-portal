@@ -407,9 +407,7 @@
       "offlineSupport": "Mode hors ligne",
       "offlineSupportDesc": "Service Worker pour accéder aux fonctions de base hors ligne, synchronisation des données au retour de la connexion.",
       "pwaFeatures": "Fonctions PWA",
-      "pwaFeaturesDesc": "Progressive Web App avec ajout à l'écran d'accueil, mode hors ligne et notifications push.",
-      "vehicleRental": "Location de véhicules",
-      "vehicleRentalDesc": "Extension du marché actuel à la location de véhicules à court et long terme, avec assurance et système d'évaluation."
+      "pwaFeaturesDesc": "Progressive Web App avec ajout à l'écran d'accueil, mode hors ligne et notifications push."
     },
     "future": {
       "languages": "Quelles langues sont disponibles ?",
@@ -417,7 +415,7 @@
       "mobileApp": "Y aura-t-il une application mobile ?",
       "mobileAppAnswer": "Oui ! Nous prévoyons des applications natives pour iOS et Android avec notifications push, mode hors ligne et une meilleure UX sur mobile.",
       "whatsNext": "Quelles fonctionnalités sont prévues ?",
-      "whatsNextAnswer": "Nous prévoyons la location de véhicules, le mode hors ligne, le mode sombre, des fonctions PWA, la recherche avancée, des recommandations IA et bien plus. Suis notre feuille de route !"
+      "whatsNextAnswer": "Nous prévoyons une utilisation hors ligne, des recommandations plus intelligentes et plus encore. Dites-nous sur la page des retours ce qui vous manque."
     },
     "futureFeatures": {
       "subtitle": "Ce que nous préparons pour les prochaines versions de Backpacker Portal",
@@ -1339,7 +1337,17 @@
     "createNewTitle": "Créer une nouvelle annonce",
     "loginToCreate": "Connecte-toi pour créer une annonce",
     "offerLoginRequired": "Connecte-toi pour faire une offre",
-    "offerInvalidPrice": "Saisis un prix valide"
+    "offerInvalidPrice": "Saisis un prix valide",
+    "rental": {
+      "tab": "Prêt",
+      "buy": "Acheter",
+      "rent": "Emprunter",
+      "forRent": "À emprunter",
+      "perDay": "{{price}} par jour",
+      "free": "Prêt gratuit",
+      "open": "Cet objet est prêté ou promis à quelqu'un. Terminez ou annulez d'abord ce prêt.",
+      "vehicle": "Cet objet est proposé au prêt, ce qui n'est pas possible pour les véhicules. Désactivez d'abord le prêt."
+    }
   },
   "location": {
     "backToCountries": "← Retour aux pays",
@@ -1363,9 +1371,6 @@
     },
     "subtitle": "Tout ce qu'il te faut pour tes aventures de backpacker",
     "title": "Marché des backpackers",
-    "vehicles": {
-      "description": "Achète, vends ou loue des véhicules pour tes voyages"
-    },
     "viewToggle": {
       "combined": "Combinée",
       "combinedView": "Vue combinée",
@@ -1563,7 +1568,8 @@
       "export": "Télécharger mes données",
       "delete": "Supprimer le compte",
       "confirm": "Ton profil, tes annonces, offres d’emploi, messages, projets de voyage et photos seront supprimés définitivement. C’est irréversible.",
-      "failed": "Le compte n’a pas pu être supprimé. Réessaie."
+      "failed": "Le compte n’a pas pu être supprimé. Réessaie.",
+      "rentalOpen": "Vous avez un objet prêté ou emprunté. Terminez d'abord le prêt, puis vous pourrez supprimer le compte."
     }
   },
   "travel": {
@@ -1943,7 +1949,19 @@
     "ride_declined": "Votre demande pour le trajet {{title}} a été refusée",
     "ride_cancelled": "Le trajet {{title}} a été annulé",
     "review_pending": "Un avis sur un employeur attend d'être approuvé",
-    "ride_withdrawn": "Quelqu'un a renoncé à sa place dans votre trajet {{title}}"
+    "ride_withdrawn": "Quelqu'un a renoncé à sa place dans votre trajet {{title}}",
+    "rental_request": "Quelqu'un souhaite emprunter {{title}}",
+    "rental_changed": "Quelqu'un a modifié les jours de sa demande pour {{title}}",
+    "rental_approved": "Vous pouvez emprunter {{title}}",
+    "rental_declined": "Votre demande pour emprunter {{title}} a été refusée",
+    "rental_cancelled": "Le prêt de {{title}} a été annulé",
+    "rental_expired": "Personne n'a confirmé à temps le prêt de {{title}}",
+    "rental_active": "{{title}} vous a été remis",
+    "rental_returned": "{{title}} a été rendu. Confirmez que vous l'avez récupéré.",
+    "rental_completed": "Le prêt de {{title}} est terminé",
+    "rental_starts": "Le prêt de {{title}} commence bientôt",
+    "rental_ends": "Le prêt de {{title}} se termine bientôt",
+    "rental_overdue": "{{title}} devrait déjà être rendu"
   },
   "reviews": {
     "rate": "Comment ça s’est passé avec {{name}} ?",

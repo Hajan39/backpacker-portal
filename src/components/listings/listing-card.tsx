@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Calendar, Eye, ImageOff, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { CurrencyCode } from "@/utils/currency";
+import { type CurrencyCode, formatPrice } from "@/utils/currency";
 import {
   getListingCategoryLabel,
   getListingConditionLabel,
@@ -38,6 +38,7 @@ export function ListingCard({
   const hasImages = listing.photos && listing.photos.length > 0;
   const location = listing.primary_location;
   const sale = listing.sale;
+  const rental = listing.rental?.active ? listing.rental : null;
 
   return (
     <div
@@ -130,7 +131,20 @@ export function ListingCard({
                 variant="native"
               />
             )}
-            {listing.status === "owned" && (
+            {rental && (
+              <p className="font-semibold text-primary-700">
+                {rental.price_per_day > 0
+                  ? t("listings.rental.perDay", {
+                      price: formatPrice(
+                        rental.price_per_day,
+                        rental.currency,
+                        i18n.language
+                      ),
+                    })
+                  : t("listings.rental.free")}
+              </p>
+            )}
+            {listing.status === "owned" && !rental && (
               <Badge variant="secondary">
                 {t("listings.card.inInventory")}
               </Badge>

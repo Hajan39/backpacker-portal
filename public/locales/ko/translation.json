@@ -407,9 +407,7 @@
       "offlineSupport": "오프라인 지원",
       "offlineSupportDesc": "Service Worker로 기본 기능을 오프라인에서도 사용하고, 연결이 복구되면 데이터를 동기화해요.",
       "pwaFeatures": "PWA 기능",
-      "pwaFeaturesDesc": "홈 화면 설치, 오프라인 모드, 푸시 알림을 지원하는 프로그레시브 웹 앱.",
-      "vehicleRental": "차량 렌털",
-      "vehicleRentalDesc": "현재 마켓을 확장해 보험과 평점 시스템을 갖춘 단기·장기 차량 렌털을 제공해요."
+      "pwaFeaturesDesc": "홈 화면 설치, 오프라인 모드, 푸시 알림을 지원하는 프로그레시브 웹 앱."
     },
     "future": {
       "languages": "어떤 언어를 지원하나요?",
@@ -417,7 +415,7 @@
       "mobileApp": "모바일 앱이 나오나요?",
       "mobileAppAnswer": "네! 푸시 알림, 오프라인 모드, 모바일에 더 편한 사용성을 갖춘 iOS, Android 네이티브 앱을 계획하고 있어요.",
       "whatsNext": "어떤 기능을 준비하고 있나요?",
-      "whatsNextAnswer": "차량 렌털, 오프라인 지원, 다크 모드, PWA 기능, 고급 검색, AI 추천 등 다양한 기능을 계획하고 있어요. 개발 로드맵을 지켜봐 주세요!"
+      "whatsNextAnswer": "오프라인 사용, 더 똑똑한 추천 등을 계획하고 있어요. 아쉬운 점은 피드백 페이지에서 알려 주세요."
     },
     "futureFeatures": {
       "subtitle": "Backpacker Portal의 다음 버전을 위해 준비 중인 기능",
@@ -1337,7 +1335,17 @@
     "createNewTitle": "새 게시글 만들기",
     "loginToCreate": "게시글을 만들려면 로그인하세요",
     "offerLoginRequired": "제안하려면 로그인해야 합니다",
-    "offerInvalidPrice": "올바른 가격을 입력하세요"
+    "offerInvalidPrice": "올바른 가격을 입력하세요",
+    "rental": {
+      "tab": "빌려주기",
+      "buy": "구매",
+      "rent": "빌리기",
+      "forRent": "대여 가능",
+      "perDay": "하루 {{price}}",
+      "free": "무료 대여",
+      "open": "누군가에게 빌려줬거나 빌려주기로 한 물건이에요. 먼저 그 대여를 완료하거나 취소하세요.",
+      "vehicle": "대여로 내놓은 물건인데 차량은 빌려줄 수 없어요. 먼저 대여를 꺼 주세요."
+    }
   },
   "location": {
     "backToCountries": "← 나라 목록으로",
@@ -1361,9 +1369,6 @@
     },
     "subtitle": "배낭여행 모험에 필요한 모든 것을 찾아보세요",
     "title": "배낭여행자 마켓",
-    "vehicles": {
-      "description": "여행에 필요한 차량을 사고, 팔고, 빌려 보세요"
-    },
     "viewToggle": {
       "combined": "통합",
       "combinedView": "통합 보기",
@@ -1561,7 +1566,8 @@
       "export": "내 데이터 다운로드",
       "delete": "계정 삭제",
       "confirm": "프로필, 판매 글, 구인 글, 메시지, 여행 계획, 사진이 영구적으로 삭제돼요. 되돌릴 수 없어요.",
-      "failed": "계정을 삭제하지 못했어요. 다시 시도해 주세요."
+      "failed": "계정을 삭제하지 못했어요. 다시 시도해 주세요.",
+      "rentalOpen": "빌려주거나 빌린 물건이 있어요. 대여를 먼저 끝내야 계정을 삭제할 수 있어요."
     }
   },
   "travel": {
@@ -1941,7 +1947,19 @@
     "ride_declined": "카풀 {{title}} 참여 요청이 거절되었습니다",
     "ride_cancelled": "카풀 {{title}}이(가) 취소되었습니다",
     "review_pending": "고용주 후기가 승인을 기다리고 있습니다",
-    "ride_withdrawn": "카풀 {{title}}에서 확정된 자리가 취소되었습니다"
+    "ride_withdrawn": "카풀 {{title}}에서 확정된 자리가 취소되었습니다",
+    "rental_request": "{{title}}을(를) 빌리고 싶어 하는 사람이 있어요",
+    "rental_changed": "{{title}} 신청 날짜가 변경됐어요",
+    "rental_approved": "{{title}}을(를) 빌릴 수 있게 됐어요",
+    "rental_declined": "{{title}} 대여 신청이 거절됐어요",
+    "rental_cancelled": "{{title}} 대여가 취소됐어요",
+    "rental_expired": "{{title}} 대여를 기한 안에 아무도 확인하지 않았어요",
+    "rental_active": "{{title}}을(를) 전달받았어요",
+    "rental_returned": "{{title}}이(가) 반납됐어요. 받았는지 확인해 주세요.",
+    "rental_completed": "{{title}} 대여가 완료됐어요",
+    "rental_starts": "{{title}} 대여가 곧 시작돼요",
+    "rental_ends": "{{title}} 대여가 곧 끝나요",
+    "rental_overdue": "{{title}}의 반납 기한이 지났어요"
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",

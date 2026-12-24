@@ -437,9 +437,7 @@
       "offlineSupport": "Offline Support",
       "offlineSupportDesc": "Service Worker for offline access to basic functions, data synchronization when connection is restored.",
       "pwaFeatures": "PWA Features",
-      "pwaFeaturesDesc": "Progressive Web App with home screen installation, offline mode and push notifications.",
-      "vehicleRental": "Vehicle Rental",
-      "vehicleRentalDesc": "Extension of current marketplace with vehicle rental for short-term and long-term periods with insurance and rating system."
+      "pwaFeaturesDesc": "Progressive Web App with home screen installation, offline mode and push notifications."
     },
     "future": {
       "languages": "What languages do you support?",
@@ -447,7 +445,7 @@
       "mobileApp": "Will there be a mobile app?",
       "mobileAppAnswer": "Yes! We're planning native mobile apps for iOS and Android with push notifications, offline mode and better UX for mobile devices.",
       "whatsNext": "What features are you planning?",
-      "whatsNextAnswer": "We're planning vehicle rental, offline support, dark mode, PWA features, advanced search, AI recommendations and much more. Follow our development roadmap!"
+      "whatsNextAnswer": "We are planning offline use, smarter recommendations and more. Tell us on the feedback page what you miss."
     },
     "futureFeatures": {
       "subtitle": "What we're preparing for future versions of Backpacker Portal",
@@ -1367,7 +1365,17 @@
     "createNewTitle": "Create New Listing",
     "loginToCreate": "Please log in to create a listing",
     "offerLoginRequired": "You must be logged in to make an offer",
-    "offerInvalidPrice": "Please enter a valid price"
+    "offerInvalidPrice": "Please enter a valid price",
+    "rental": {
+      "tab": "Lending",
+      "buy": "Buy",
+      "rent": "Borrow",
+      "forRent": "For rent",
+      "perDay": "{{price}} per day",
+      "free": "Free to borrow",
+      "open": "This thing is lent or promised to somebody. Finish or cancel that loan first.",
+      "vehicle": "This thing is offered for rent, and vehicles cannot be. Switch lending off first."
+    }
   },
   "location": {
     "backToCountries": "← Back to countries",
@@ -1391,9 +1399,6 @@
     },
     "subtitle": "Find everything you need for your backpacking adventures",
     "title": "Backpacker Marketplace",
-    "vehicles": {
-      "description": "Buy, sell, or rent vehicles for your travels"
-    },
     "viewToggle": {
       "combined": "Combined",
       "combinedView": "Combined View",
@@ -1756,7 +1761,8 @@
       "export": "Download my data",
       "delete": "Delete account",
       "confirm": "This deletes your profile, listings, job ads, messages, travel plans and photos for good. It cannot be undone.",
-      "failed": "The account could not be deleted. Please try again."
+      "failed": "The account could not be deleted. Please try again.",
+      "rentalOpen": "You have a thing lent or borrowed. Finish the loan first, then you can delete the account."
     }
   },
   "terms": {
@@ -1826,7 +1832,8 @@
         "feedback": "Providing feedback",
         "jobs": "Finding and offering jobs",
         "title": "Allowed activities",
-        "vehicleSales": "Buying and selling vehicles"
+        "vehicleSales": "Buying and selling vehicles",
+        "gearLending": "Lending and borrowing gear. The agreement is between the two members only; we are not a party to it, and no payment, deposit or insurance goes through us"
       },
       "disclaimer": {
         "accuracy": "We do not guarantee the accuracy of user information",
@@ -2260,7 +2267,19 @@
     "ride_declined": "Your request for the ride {{title}} was declined",
     "ride_cancelled": "The ride {{title}} was cancelled",
     "review_pending": "A review of an employer is waiting for approval",
-    "ride_withdrawn": "Somebody gave up their seat in your ride {{title}}"
+    "ride_withdrawn": "Somebody gave up their seat in your ride {{title}}",
+    "rental_request": "Somebody wants to borrow {{title}}",
+    "rental_changed": "Somebody changed the days of their request for {{title}}",
+    "rental_approved": "You can borrow {{title}}",
+    "rental_declined": "Your request to borrow {{title}} was declined",
+    "rental_cancelled": "The loan of {{title}} was cancelled",
+    "rental_expired": "Nobody confirmed the loan of {{title}} in time",
+    "rental_active": "{{title}} was handed over to you",
+    "rental_returned": "{{title}} was returned. Confirm that you have it.",
+    "rental_completed": "The loan of {{title}} is finished",
+    "rental_starts": "The loan of {{title}} starts soon",
+    "rental_ends": "The loan of {{title}} ends soon",
+    "rental_overdue": "{{title}} should already be back"
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",
