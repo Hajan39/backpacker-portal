@@ -47,24 +47,25 @@ fingerprint() {
     order by schemaname, tablename" | sql -f -
   sql <<'SQL'
 select 'policy', schemaname, tablename, policyname, permissive, roles, cmd, qual, with_check from pg_policies
-  where schemaname in ('public', 'private', 'storage') order by 2, 3, 4;
+  where schemaname in ('public', 'private', 'storage');
 select 'table', c.oid::regclass, c.relrowsecurity, c.relforcerowsecurity,
   (select string_agg(a::text, ',' order by a::text) from unnest(c.relacl) a)
-  from pg_class c where c.relkind in ('r', 'v') and c.relnamespace in ('public'::regnamespace, 'private'::regnamespace) order by 2::text;
+  from pg_class c where c.relkind in ('r', 'v') and c.relnamespace in ('public'::regnamespace, 'private'::regnamespace);
 select 'function', p.oid::regprocedure, md5(pg_get_functiondef(p.oid)),
   (select string_agg(a::text, ',' order by a::text) from unnest(p.proacl) a)
-  from pg_proc p where p.prokind = 'f' and p.pronamespace in ('public'::regnamespace, 'private'::regnamespace) order by 2::text;
+  from pg_proc p where p.prokind = 'f' and p.pronamespace in ('public'::regnamespace, 'private'::regnamespace);
 select 'trigger', tgrelid::regclass, pg_get_triggerdef(oid) from pg_trigger where not tgisinternal
-  and tgfoid in (select oid from pg_proc where pronamespace in ('public'::regnamespace, 'private'::regnamespace)) order by 2::text, 3;
+  and tgfoid in (select oid from pg_proc where pronamespace in ('public'::regnamespace, 'private'::regnamespace));
 select 'constraint', conrelid::regclass, conname, pg_get_constraintdef(oid) from pg_constraint
-  where connamespace in ('public'::regnamespace, 'private'::regnamespace) order by 2::text, 3;
-select 'index', indexdef from pg_indexes where schemaname in ('public', 'private') order by 2;
-select 'live', tablename from pg_publication_tables where pubname = 'supabase_realtime' order by 2;
-select 'bucket', id, public, file_size_limit, allowed_mime_types from storage.buckets order by 2;
-select 'file', bucket_id, name, owner_id, created_at, metadata ->> 'mimetype', metadata ->> 'size' from storage.objects order by 2, 3;
+  where connamespace in ('public'::regnamespace, 'private'::regnamespace);
+select 'index', indexdef from pg_indexes where schemaname in ('public', 'private');
+select 'live', tablename from pg_publication_tables where pubname = 'supabase_realtime';
+select 'bucket', id, public, file_size_limit, allowed_mime_types from storage.buckets;
+select 'file', bucket_id, name, owner_id, created_at, metadata ->> 'mimetype', metadata ->> 'size' from storage.objects;
 SQL
 }
-fingerprint >"$W/before"
+fingerprint | LC_ALL=C sort >"$W/before"
+must "something to compare" "$([ "$(wc -l <"$W/before")" -gt 500 ] && echo yes)" yes
 
 echo "== Backup"
 age-keygen -o "$W/key" 2>/dev/null
@@ -116,8 +117,11 @@ if "$HERE/restore.sh" "$W/back.tar.age" "$W/other" 2>/dev/null; then echo "FAILE
 echo "ok another key does not open it"
 "$HERE/restore.sh" "$W/back.tar.age" "$W/key"
 
-fingerprint >"$W/after"
-diff "$W/before" "$W/after" && echo "ok $(wc -l <"$W/before") rows of counts, contents and rules are the same"
-api "$API_URL/storage/v1/object/listings/$ann/drill%20photo.jpg" | cmp - "$W/photo" && echo "ok the photo is the same"
+fingerprint | LC_ALL=C sort >"$W/after"
+if ! diff "$W/before" "$W/after"; then echo "FAILED: the restored database differs" >&2; exit 1; fi
+echo "ok $(wc -l <"$W/before") lines of counts, contents and rules are the same"
+api "$API_URL/storage/v1/object/listings/$ann/drill%20photo.jpg" >"$W/photo.back"
+cmp "$W/photo" "$W/photo.back"
+echo "ok the photo is the same"
 must "signing in with the old password" "$(sign_in correct-horse-ann)" 200
 must "signing in with a wrong one" "$(sign_in wrong)" 400
