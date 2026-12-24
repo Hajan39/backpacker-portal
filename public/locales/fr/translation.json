@@ -84,7 +84,7 @@
       "emailNotConfirmed": "Confirme ton adresse e-mail avant de te connecter.",
       "userAlreadyRegistered": "Un compte existe déjà avec cet e-mail.",
       "rateLimit": "Trop de requêtes. Patiente un instant et réessaie.",
-      "weakPassword": "Ce mot de passe est trop faible. Utilise au moins 8 caractères.",
+      "weakPassword": "Ce mot de passe est faible ou figure dans une fuite de données. Choisis-en un autre.",
       "captchaFailed": "Impossible de vérifier que vous n'êtes pas un robot. Réessayez ou désactivez votre bloqueur de publicités."
     },
     "forgotPassword": "Mot de passe oublié ?",
@@ -123,7 +123,7 @@
     "verifyingResetLink": "Vérification du lien...",
     "verifyEmailTitle": "Vérifie ton e-mail",
     "signInToContinue": "Connecte-toi pour continuer",
-    "passwordMinLength": "Le mot de passe doit contenir au moins 8 caractères",
+    "passwordRules": "Au moins 8 caractères, dont une minuscule (a–z), une majuscule (A–Z) et un chiffre.",
     "checkYourEmail": "Consulte ta boîte mail",
     "passwordResetNeutral": "Si un compte existe pour cette adresse, nous avons envoyé un lien de réinitialisation.",
     "close": "Fermer",

@@ -84,7 +84,7 @@
       "emailNotConfirmed": "로그인하기 전에 이메일 주소를 인증해 주세요.",
       "userAlreadyRegistered": "이 이메일로 가입한 계정이 이미 있어요.",
       "rateLimit": "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.",
-      "weakPassword": "비밀번호가 너무 약해요. 8자 이상 입력하세요.",
+      "weakPassword": "비밀번호가 약하거나 유출된 적이 있어요. 다른 비밀번호를 선택하세요.",
       "captchaFailed": "로봇이 아님을 확인하지 못했습니다. 다시 시도하거나 광고 차단기를 꺼 주세요."
     },
     "forgotPassword": "비밀번호를 잊었나요?",
@@ -123,7 +123,7 @@
     "verifyingResetLink": "재설정 링크를 확인하는 중...",
     "verifyEmailTitle": "이메일 인증",
     "signInToContinue": "계속하려면 로그인하세요",
-    "passwordMinLength": "비밀번호는 8자 이상이어야 해요",
+    "passwordRules": "8자 이상이며 소문자(a–z), 대문자(A–Z), 숫자를 각각 하나 이상 포함해야 해요.",
     "checkYourEmail": "이메일을 확인하세요",
     "passwordResetNeutral": "이 주소로 가입한 계정이 있다면 재설정 링크를 보냈어요.",
     "close": "닫기",

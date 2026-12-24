@@ -14,7 +14,7 @@ import {
 test("registers from the site and signs in", async ({ browser }) => {
   const page = await openPage(browser);
   const email = `new-${randomUUID()}@example.test`;
-  const password = randomUUID();
+  const password = `Aa1-${randomUUID()}`;
   await page.goto("/");
   await page.locator('header [data-auth="register"]').first().click();
   const form = page.getByTestId("register-form");

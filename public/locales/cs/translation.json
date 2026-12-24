@@ -84,7 +84,7 @@
       "emailNotConfirmed": "Před přihlášením potvrďte svou e-mailovou adresu.",
       "userAlreadyRegistered": "Účet s tímto e-mailem už existuje.",
       "rateLimit": "Příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.",
-      "weakPassword": "Heslo je příliš slabé. Použijte alespoň 8 znaků.",
+      "weakPassword": "Toto heslo je slabé nebo už uniklo na internet. Zvolte prosím jiné.",
       "captchaFailed": "Nepodařilo se ověřit, že nejste robot. Zkuste to znovu, případně vypněte blokování reklam."
     },
     "forgotPassword": "Zapomněli jste heslo?",
@@ -123,7 +123,7 @@
     "verifyingResetLink": "Ověřujeme odkaz pro obnovení hesla...",
     "verifyEmailTitle": "Ověřte svůj email",
     "signInToContinue": "Pro pokračování se přihlaste",
-    "passwordMinLength": "Heslo musí mít alespoň 8 znaků",
+    "passwordRules": "Aspoň 8 znaků, z toho malé písmeno, velké písmeno a číslice (bez háčků a čárek).",
     "checkYourEmail": "Zkontrolujte svůj e-mail",
     "passwordResetNeutral": "Pokud k této adrese existuje účet, poslali jsme na ni odkaz pro obnovení hesla.",
     "close": "Zavřít",

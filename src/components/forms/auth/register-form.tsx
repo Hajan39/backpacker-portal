@@ -6,8 +6,7 @@ import { useAppForm } from "../form-context";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthDescription, AuthTitle } from "./auth-heading";
 import { CaptchaSlot } from "./captcha-slot";
-
-const MIN_PASSWORD_LENGTH = 8;
+import { MIN_PASSWORD_LENGTH, meetsPasswordRules } from "./password-rules";
 
 type RegisterFormProps = {
   onToggleMode: () => void;
@@ -39,10 +38,12 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       setLoading(true);
       setError("");
 
-      // Validate password length
-      if (value.password.length < MIN_PASSWORD_LENGTH) {
+      if (!meetsPasswordRules(value.password)) {
         setError(
-          t("auth.passwordMinLength", "Password must be at least 8 characters")
+          t(
+            "auth.passwordRules",
+            "At least 8 characters, including a lowercase letter (a–z), an uppercase letter (A–Z) and a number."
+          )
         );
         setLoading(false);
         return;
@@ -192,6 +193,10 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           {(field) => (
             <field.TextField
               autoComplete="new-password"
+              helperText={t(
+                "auth.passwordRules",
+                "At least 8 characters, including a lowercase letter (a–z), an uppercase letter (A–Z) and a number."
+              )}
               label={t("auth.password")}
               minLength={MIN_PASSWORD_LENGTH}
               name="password"

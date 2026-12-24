@@ -84,7 +84,7 @@
       "emailNotConfirmed": "请先验证邮箱，再登录。",
       "userAlreadyRegistered": "该邮箱已注册过账号。",
       "rateLimit": "请求过于频繁，请稍后再试。",
-      "weakPassword": "密码强度太弱，请至少使用 8 个字符。",
+      "weakPassword": "此密码强度太弱或曾在数据泄露中出现，请换一个。",
       "captchaFailed": "无法确认你不是机器人。请重试，或关闭广告拦截器。"
     },
     "forgotPassword": "忘记密码？",
@@ -123,7 +123,7 @@
     "verifyingResetLink": "正在验证重置链接...",
     "verifyEmailTitle": "验证你的邮箱",
     "signInToContinue": "登录后继续",
-    "passwordMinLength": "密码至少需要 8 个字符",
+    "passwordRules": "至少 8 个字符，并包含小写字母（a–z）、大写字母（A–Z）和数字。",
     "checkYourEmail": "请查收邮件",
     "passwordResetNeutral": "如果该邮箱已注册账号，我们已向其发送重置链接。",
     "close": "关闭",

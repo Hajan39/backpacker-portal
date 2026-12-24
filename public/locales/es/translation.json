@@ -84,7 +84,7 @@
       "emailNotConfirmed": "Confirma tu correo electrónico antes de iniciar sesión.",
       "userAlreadyRegistered": "Ya existe una cuenta con este correo.",
       "rateLimit": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
-      "weakPassword": "Esta contraseña es demasiado débil. Usa al menos 8 caracteres.",
+      "weakPassword": "Esta contraseña es débil o apareció en una filtración de datos. Elige otra.",
       "captchaFailed": "No pudimos comprobar que no eres un robot. Inténtalo de nuevo o desactiva el bloqueador de anuncios."
     },
     "forgotPassword": "¿Olvidaste tu contraseña?",
@@ -123,7 +123,7 @@
     "verifyingResetLink": "Verificando el enlace...",
     "verifyEmailTitle": "Verifica tu correo electrónico",
     "signInToContinue": "Inicia sesión para continuar",
-    "passwordMinLength": "La contraseña debe tener al menos 8 caracteres",
+    "passwordRules": "Al menos 8 caracteres, con una minúscula (a–z), una mayúscula (A–Z) y un número.",
     "checkYourEmail": "Revisa tu correo",
     "passwordResetNeutral": "Si existe una cuenta con esta dirección, hemos enviado un enlace de restablecimiento.",
     "close": "Cerrar",

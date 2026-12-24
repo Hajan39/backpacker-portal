@@ -84,7 +84,7 @@
       "emailNotConfirmed": "Confirme seu e-mail antes de entrar.",
       "userAlreadyRegistered": "Já existe uma conta com este e-mail.",
       "rateLimit": "Muitas solicitações. Aguarde um momento e tente novamente.",
-      "weakPassword": "Esta senha é muito fraca. Use pelo menos 8 caracteres.",
+      "weakPassword": "Esta senha é fraca ou apareceu em um vazamento de dados. Escolha outra.",
       "captchaFailed": "Não foi possível confirmar que não é um robô. Tente novamente ou desative o bloqueador de anúncios."
     },
     "forgotPassword": "Esqueceu a senha?",
@@ -123,7 +123,7 @@
     "verifyingResetLink": "Verificando o link...",
     "verifyEmailTitle": "Verifique seu e-mail",
     "signInToContinue": "Entre para continuar",
-    "passwordMinLength": "A senha deve ter pelo menos 8 caracteres",
+    "passwordRules": "Pelo menos 8 caracteres, com uma letra minúscula (a–z), uma maiúscula (A–Z) e um número.",
     "checkYourEmail": "Confira seu e-mail",
     "passwordResetNeutral": "Se houver uma conta com este endereço, enviamos um link de redefinição.",
     "close": "Fechar",

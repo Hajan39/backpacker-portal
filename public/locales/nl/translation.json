@@ -84,7 +84,7 @@
       "emailNotConfirmed": "Bevestig je e-mailadres voordat je inlogt.",
       "userAlreadyRegistered": "Er bestaat al een account met dit e-mailadres.",
       "rateLimit": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
-      "weakPassword": "Dit wachtwoord is te zwak. Gebruik minstens 8 tekens.",
+      "weakPassword": "Dit wachtwoord is zwak of komt voor in een datalek. Kies een ander wachtwoord.",
       "captchaFailed": "We konden niet controleren dat je geen robot bent. Probeer het opnieuw of zet je adblocker uit."
     },
     "forgotPassword": "Wachtwoord vergeten?",
@@ -123,7 +123,7 @@
     "verifyingResetLink": "Resetlink controleren...",
     "verifyEmailTitle": "Bevestig je e-mailadres",
     "signInToContinue": "Log in om verder te gaan",
-    "passwordMinLength": "Je wachtwoord moet minstens 8 tekens lang zijn",
+    "passwordRules": "Minstens 8 tekens, met een kleine letter (a–z), een hoofdletter (A–Z) en een cijfer.",
     "checkYourEmail": "Check je e-mail",
     "passwordResetNeutral": "Als er een account bestaat voor dit adres, hebben we een resetlink gestuurd.",
     "close": "Sluiten",

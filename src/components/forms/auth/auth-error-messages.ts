@@ -38,7 +38,8 @@ const KNOWN_ERRORS = [
     codes: ["weak_password"],
     pattern: /password should|weak password/i,
     key: "auth.errors.weakPassword",
-    fallback: "This password is too weak. Use at least 8 characters.",
+    fallback:
+      "This password is weak or known from a data leak. Please choose another one.",
   },
 ] as const;
 

@@ -84,7 +84,7 @@
       "emailNotConfirmed": "Przed zalogowaniem potwierdź swój adres e-mail.",
       "userAlreadyRegistered": "Konto z tym adresem e-mail już istnieje.",
       "rateLimit": "Zbyt wiele żądań. Odczekaj chwilę i spróbuj ponownie.",
-      "weakPassword": "To hasło jest zbyt słabe. Użyj co najmniej 8 znaków.",
+      "weakPassword": "To hasło jest słabe lub pochodzi z wycieku danych. Wybierz inne.",
       "captchaFailed": "Nie udało się sprawdzić, że nie jesteś robotem. Spróbuj ponownie lub wyłącz blokowanie reklam."
     },
     "forgotPassword": "Nie pamiętasz hasła?",
@@ -123,7 +123,7 @@
     "verifyingResetLink": "Sprawdzanie linku...",
     "verifyEmailTitle": "Zweryfikuj e-mail",
     "signInToContinue": "Zaloguj się, aby kontynuować",
-    "passwordMinLength": "Hasło musi mieć co najmniej 8 znaków",
+    "passwordRules": "Co najmniej 8 znaków, w tym mała litera (a–z), wielka litera (A–Z) i cyfra.",
     "checkYourEmail": "Sprawdź pocztę",
     "passwordResetNeutral": "Jeśli dla tego adresu istnieje konto, link resetujący został wysłany.",
     "close": "Zamknij",

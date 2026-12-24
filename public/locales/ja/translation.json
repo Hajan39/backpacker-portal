@@ -84,7 +84,7 @@
       "emailNotConfirmed": "ログインする前にメールアドレスの確認を完了してください。",
       "userAlreadyRegistered": "このメールアドレスのアカウントはすでに存在します。",
       "rateLimit": "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
-      "weakPassword": "パスワードの強度が足りません。8文字以上にしてください。",
+      "weakPassword": "このパスワードは弱いか、過去に流出したものです。別のパスワードを選んでください。",
       "captchaFailed": "ロボットでないことを確認できませんでした。もう一度お試しいただくか、広告ブロッカーをオフにしてください。"
     },
     "forgotPassword": "パスワードをお忘れですか？",
@@ -123,7 +123,7 @@
     "verifyingResetLink": "再設定リンクを確認しています...",
     "verifyEmailTitle": "メールアドレスの確認",
     "signInToContinue": "続けるにはログインしてください",
-    "passwordMinLength": "パスワードは8文字以上にしてください",
+    "passwordRules": "8文字以上で、小文字（a–z）、大文字（A–Z）、数字をそれぞれ1文字以上含めてください。",
     "checkYourEmail": "メールを確認してください",
     "passwordResetNeutral": "このアドレスのアカウントがある場合は、再設定リンクを送信しました。",
     "close": "閉じる",

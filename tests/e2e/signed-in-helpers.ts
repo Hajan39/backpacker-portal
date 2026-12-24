@@ -20,7 +20,7 @@ const pageErrors = new WeakMap<Page, string[]>();
 
 export async function newMember(name: string): Promise<Member> {
   const email = `member-${randomUUID()}@example.test`;
-  const password = randomUUID();
+  const password = `Aa1-${randomUUID()}`;
   const db = createClient(URL, KEY, { auth: { persistSession: false } });
   const { data, error } = await db.auth.signUp({
     email,

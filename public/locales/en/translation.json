@@ -84,7 +84,7 @@
       "emailNotConfirmed": "Please confirm your email address before signing in.",
       "userAlreadyRegistered": "An account with this email already exists.",
       "rateLimit": "Too many requests. Please wait a moment and try again.",
-      "weakPassword": "This password is too weak. Use at least 8 characters.",
+      "weakPassword": "This password is weak or known from a data leak. Please choose another one.",
       "captchaFailed": "We could not verify that you are not a robot. Please try again, or turn off your ad blocker."
     },
     "forgotPassword": "Forgot Password?",
@@ -123,7 +123,7 @@
     "verifyingResetLink": "Verifying reset link...",
     "verifyEmailTitle": "Verify Your Email",
     "signInToContinue": "Sign in to continue",
-    "passwordMinLength": "Password must be at least 8 characters",
+    "passwordRules": "At least 8 characters, including a lowercase letter (a–z), an uppercase letter (A–Z) and a number.",
     "checkYourEmail": "Check your email",
     "passwordResetNeutral": "If an account exists for this address, we sent a reset link.",
     "close": "Close",

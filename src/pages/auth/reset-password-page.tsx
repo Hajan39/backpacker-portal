@@ -6,13 +6,16 @@ import { CheckCircle, Eye, EyeOff, KeyRound, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getAuthErrorMessage } from "@/components/forms/auth/auth-error-messages";
+import {
+  MIN_PASSWORD_LENGTH,
+  meetsPasswordRules,
+} from "@/components/forms/auth/password-rules";
 import { requestAuth } from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
 import { supabase } from "@/settings/supabase";
 
 const FAILED_LINK = /[?#&](code|error|error_code)=/;
 const LINK_TIMEOUT_MS = 5000;
-const MIN_PASSWORD_LENGTH = 8;
 
 const ResetPasswordPage: React.FC = () => {
   const { t } = useTranslation();
@@ -67,9 +70,12 @@ const ResetPasswordPage: React.FC = () => {
     e.preventDefault();
     setError(null);
 
-    if (password.length < MIN_PASSWORD_LENGTH) {
+    if (!meetsPasswordRules(password)) {
       setError(
-        t("auth.passwordMinLength", "Password must be at least 8 characters")
+        t(
+          "auth.passwordRules",
+          "At least 8 characters, including a lowercase letter (a–z), an uppercase letter (A–Z) and a number."
+        )
       );
       return;
     }
@@ -204,6 +210,7 @@ const ResetPasswordPage: React.FC = () => {
             </label>
             <div className="relative">
               <input
+                aria-describedby="password-rules"
                 autoComplete="new-password"
                 className="w-full rounded-md border border-gray-300 px-3 py-2 pr-10 text-base focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 md:text-sm"
                 id="password"
@@ -227,6 +234,12 @@ const ResetPasswordPage: React.FC = () => {
                 )}
               </button>
             </div>
+            <p className="mt-1 text-gray-500 text-sm" id="password-rules">
+              {t(
+                "auth.passwordRules",
+                "At least 8 characters, including a lowercase letter (a–z), an uppercase letter (A–Z) and a number."
+              )}
+            </p>
           </div>
 
           <div>

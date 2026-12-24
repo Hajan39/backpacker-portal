@@ -84,7 +84,7 @@
       "emailNotConfirmed": "Vui lòng xác nhận địa chỉ email trước khi đăng nhập.",
       "userAlreadyRegistered": "Email này đã được dùng cho một tài khoản.",
       "rateLimit": "Quá nhiều yêu cầu. Vui lòng đợi một lát rồi thử lại.",
-      "weakPassword": "Mật khẩu này quá yếu. Hãy dùng ít nhất 8 ký tự.",
+      "weakPassword": "Mật khẩu này yếu hoặc đã bị lộ trong một vụ rò rỉ dữ liệu. Hãy chọn mật khẩu khác.",
       "captchaFailed": "Không thể xác minh bạn không phải là robot. Hãy thử lại hoặc tắt trình chặn quảng cáo."
     },
     "forgotPassword": "Quên mật khẩu?",
@@ -123,7 +123,7 @@
     "verifyingResetLink": "Đang xác minh liên kết đặt lại...",
     "verifyEmailTitle": "Xác minh email",
     "signInToContinue": "Đăng nhập để tiếp tục",
-    "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự",
+    "passwordRules": "Ít nhất 8 ký tự, gồm một chữ thường (a–z), một chữ hoa (A–Z) và một chữ số.",
     "checkYourEmail": "Kiểm tra email của bạn",
     "passwordResetNeutral": "Nếu có tài khoản dùng địa chỉ này, chúng tôi đã gửi liên kết đặt lại.",
     "close": "Đóng",
