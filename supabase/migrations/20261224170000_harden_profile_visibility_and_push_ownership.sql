@@ -14,6 +14,32 @@ as $function$
     and (u.is_visible_in_community is true or u.id = (select auth.uid()));
 $function$;
 
+-- Aggregate ratings follow the same community visibility rule as profiles.
+-- Keep the one-row aggregate shape so existing callers need no changes.
+create or replace function public.get_user_rating(user_uuid uuid)
+returns table (average_rating numeric, review_count bigint)
+language sql
+stable
+security definer
+set search_path = ''
+as $function$
+  select
+    round(avg(r.rating)::numeric, 2) as average_rating,
+    count(r.id) as review_count
+  from public.reviews r
+  where r.reviewed_id = user_uuid
+    and exists (
+      select 1
+      from public.users u
+      where u.id = user_uuid
+        and u.deleted_at is null
+        and (u.is_visible_in_community is true or u.id = (select auth.uid()))
+    );
+$function$;
+
+revoke all on function public.get_user_rating(uuid) from public;
+grant execute on function public.get_user_rating(uuid) to anon, authenticated, service_role;
+
 -- A push endpoint is an account-bound credential. Never let another member
 -- reassign an endpoint that is already registered to a different account.
 create or replace function public.save_push_subscription(p_endpoint text)
