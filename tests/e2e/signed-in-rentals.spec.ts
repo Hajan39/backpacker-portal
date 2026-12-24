@@ -468,6 +468,22 @@ test("goes only from one step to the next", async () => {
       borrower.db.from("rentals").select("status, owner_id, listing_id").eq("id", rental).single()
     )
   ).toEqual({ status: "completed", owner_id: null, listing_id: null });
+  const copy = (await must(borrower.db.rpc("export_my_data"))) as unknown as {
+    rental_events: { rental_id: string; action: string; by: string }[];
+  };
+  expect(
+    copy.rental_events
+      .filter(({ rental_id }) => rental_id === rental)
+      .map(({ action, by }) => `${action} ${by}`)
+  ).toEqual([
+    "requested me",
+    "days_changed me",
+    "approved site or former member",
+    "active site or former member",
+    "returned me",
+    "completed site or former member",
+  ]);
+  expect(JSON.stringify(copy)).not.toContain(owner.id);
 });
 
 test("never lends the same day twice, whatever happens at once", async () => {
