@@ -93,7 +93,10 @@ const ListingDetailPage: React.FC = () => {
   });
   const forRent = rentalOffer?.active ? rentalOffer : null;
 
-  if (loading || transferLoading || offerLoading) {
+  // What is for sale can be shown without knowing whether it is also lent.
+  const waitsForOffer = offerLoading && listing?.status !== "for_sale";
+
+  if (loading || transferLoading || waitsForOffer) {
     return (
       <PageLayout title={t("listings.detail.title", "Listing Details")}>
         <div className="flex items-center justify-center py-12">
