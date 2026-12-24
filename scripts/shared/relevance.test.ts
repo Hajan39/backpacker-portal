@@ -4,6 +4,17 @@ import { detectCategory, isTravelJob } from "./relevance.ts";
 type Case = [string, boolean, Partial<Parameters<typeof isTravelJob>[0]>?];
 
 const cases: Case[] = [
+  [
+    "Athletic Trainer",
+    false,
+    { description: "Occasional weekend work and travel required throughout the year." },
+  ],
+  ["Athletic Trainer", true, { description: "Join our Work and Travel program." }],
+  [
+    "Athletic Trainer",
+    true,
+    { description: "Summer camp role. Weekend work and travel required." },
+  ],
   ["Fruit Pickers Wanted", true],
   ["Seasonal Farm Hand", true],
   ["Ski Resort Lift Operator", true],
