@@ -33,7 +33,19 @@ jobs:
       - name: Install psql
         run: sudo apt-get install -y postgresql-client
 
+      # Reminders before a loan starts or ends, and an end for forgotten ones.
+      - name: Remind about rentals
+        if: ${{ !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          DB_URL=$(printf '%s' "$DB_URL" | tr -d '\r\n')
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "SELECT public.run_rental_schedule();"
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PGSSLMODE: require
+
       - name: Delete expired jobs
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           DB_URL=$(printf '%s' "$DB_URL" | tr -d '\r\n')
