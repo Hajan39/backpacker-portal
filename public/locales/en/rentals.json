@@ -46,6 +46,7 @@
   "offer": {
     "title": "Lending",
     "text": "Lend this thing to other members. It stays yours, and you can sell it at the same time.",
+    "public": "While it is offered, everybody can see this thing with its photos and its place. A town is enough as the place, never your address.",
     "on": "Offer it for rent",
     "price": "Price per day",
     "priceHint": "0 means for free.",

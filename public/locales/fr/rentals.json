@@ -46,6 +46,7 @@
   "offer": {
     "title": "Prêt",
     "text": "Prêtez cet objet à d'autres membres. Il reste à vous et vous pouvez le vendre en même temps.",
+    "public": "Tant qu'il est proposé, tout le monde peut voir cet objet avec ses photos et son lieu. La ville suffit comme lieu, jamais votre adresse.",
     "on": "Proposer au prêt",
     "price": "Prix par jour",
     "priceHint": "0 signifie gratuit.",

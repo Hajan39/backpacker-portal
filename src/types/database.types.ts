@@ -1449,6 +1449,7 @@ export type Database = {
           listing_id: string | null;
           owner_id: string | null;
           borrower_id: string | null;
+          conditions: string | null;
           title: string;
           first_day: string;
           last_day: string;
@@ -2041,9 +2042,12 @@ export type Database = {
       answer_rental: {
         Args: {
           p_accept: boolean;
+          p_currency: string;
+          p_deposit: number;
           p_first_day: string;
           p_handover_note?: string;
           p_last_day: string;
+          p_price_per_day: number;
           p_rental: string;
         };
         Returns: undefined;

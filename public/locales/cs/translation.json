@@ -1572,9 +1572,10 @@
           "stays": "Město a termín pobytu s vaší poznámkou. Uvidí je členové, jejichž vlastní pobyt se tam s vaším překrývá, nikdy však vaši přesnou polohu.",
           "rides": "Jízdy, které nabízíte, a místa, o která žádáte. Nadcházející jízdy vidí přihlášení členové, žádosti jen ten, kdo řídí.",
           "reviews": "Recenze zaměstnavatelů. Zveřejní se po schválení a bez vašeho jména, pokud si nezvolíte jinak.",
-          "alerts": "Co hlídáte v bazaru. Vidíte to jen vy."
+          "alerts": "Co hlídáte v bazaru. Vidíte to jen vy.",
+          "loans": "Vybavení, které půjčujete nebo si půjčujete: termín, cena, vaše žádost, poznámka k předání a fotky stavu. Vidí je jen oba účastníci, ostatní vidí pouze obsazené dny. Když smažete účet, druhému zůstane záznam o zápůjčce bez vašeho profilu a vaše fotky se smažou."
         },
-        "purpose": "Abychom je ukázali výše uvedeným členům. Pobyty, recenze a hlídání můžete smazat sami, s účtem se smaže vše."
+        "purpose": "Abychom je ukázali výše uvedeným členům. Pobyty, recenze a hlídání můžete smazat sami, s účtem se kromě záznamu o zápůjčkách smaže vše."
       }
     },
     "hero": {

@@ -48,6 +48,7 @@
   "offer": {
     "title": "Půjčování",
     "text": "Půjčujte tuto věc ostatním členům. Zůstává vaše a můžete ji zároveň prodávat.",
+    "public": "Dokud věc nabízíte, vidí ji i s fotkami a místem každý. Jako místo stačí město, nikdy ne vaše adresa.",
     "on": "Nabídnout k zapůjčení",
     "price": "Cena za den",
     "priceHint": "0 znamená zdarma.",

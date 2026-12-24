@@ -228,7 +228,8 @@ export async function changeRentalDays(
 }
 
 export async function answerRental(
-  rental: Pick<Rental, "id" | "first_day" | "last_day">,
+  // As it is on the screen of the owner.
+  rental: Rental,
   accept: boolean,
   handoverNote = ""
 ): Promise<void> {
@@ -237,6 +238,9 @@ export async function answerRental(
     p_accept: accept,
     p_first_day: rental.first_day,
     p_last_day: rental.last_day,
+    p_price_per_day: rental.price_per_day,
+    p_deposit: rental.deposit,
+    p_currency: rental.currency,
     p_handover_note: handoverNote,
   });
   if (error) {

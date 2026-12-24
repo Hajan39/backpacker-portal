@@ -46,6 +46,7 @@
   "offer": {
     "title": "Verleihen",
     "text": "Verleih diese Sache an andere Mitglieder. Sie bleibt deine, und du kannst sie gleichzeitig verkaufen.",
+    "public": "Solange die Sache angeboten wird, sehen alle sie mit Fotos und Ort. Als Ort genügt die Stadt, nie die Adresse.",
     "on": "Zum Ausleihen anbieten",
     "price": "Preis pro Tag",
     "priceHint": "0 bedeutet kostenlos.",

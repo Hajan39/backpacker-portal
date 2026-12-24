@@ -50,6 +50,7 @@ create table public.rentals (
   price_per_day numeric(10,2) not null check (price_per_day >= 0),
   deposit numeric(10,2) not null check (deposit >= 0),
   currency text not null check (currency ~ '^[A-Z]{3}$'),
+  conditions text,
   total_price numeric(12,2) not null
     generated always as (price_per_day * (last_day - first_day + 1)) stored,
   status text not null default 'pending' check (status in
@@ -63,6 +64,7 @@ create table public.rentals (
   check (last_day >= first_day),
   check (owner_id <> borrower_id)
 );
+create index listing_rentals_active on public.listing_rentals (listing_id) where active;
 create index rentals_owner on public.rentals (owner_id, created_at desc);
 create index rentals_borrower on public.rentals (borrower_id, created_at desc);
 create index rentals_listing on public.rentals (listing_id, status);
@@ -136,8 +138,18 @@ revoke all on function private.is_for_rent(uuid) from public;
 grant execute on function private.is_for_rent(uuid) to anon, authenticated, service_role;
 
 -- What is offered for rent is as public as what is offered for sale.
+-- The ids are read once per query, not once per row.
+create function private.offered_for_rent() returns setof uuid
+language sql stable security definer set search_path = '' as $$
+  select r.listing_id from public.listing_rentals r where r.active;
+$$;
+revoke all on function private.offered_for_rent() from public;
+grant execute on function private.offered_for_rent() to anon, authenticated, service_role;
 create policy listings_select_for_rent on public.listings
-  for select using (private.is_for_rent(id));
+  for select using (
+    status in ('owned', 'for_sale') and category <> 'vehicle'
+    and id in (select private.offered_for_rent())
+  );
 
 create policy listing_rentals_select on public.listing_rentals
   for select using (
@@ -197,6 +209,23 @@ language sql security definer set search_path = '' as $$
     jsonb_build_object('title', left(p_title, 120)), '/me/rentals/' || p_rental);
 $$;
 revoke all on function private.tell_about_rental(uuid, uuid, text, text) from public;
+
+/** The latest date anywhere on earth; earliest_today() is the other end. */
+create function private.latest_today() returns date
+language sql stable set search_path = '' as $$
+  select ((now() at time zone 'UTC') + interval '14 hours')::date;
+$$;
+revoke all on function private.latest_today() from public;
+
+/** Back early: the remaining days can be had again. */
+create function private.free_rest(p_rental uuid) returns void
+language sql security definer set search_path = '' as $$
+  update public.rental_periods p
+  set last_day = greatest(p.first_day, private.latest_today())
+  where p.rental_id = p_rental
+    and p.last_day > greatest(p.first_day, private.latest_today());
+$$;
+revoke all on function private.free_rest(uuid) from public;
 
 /** Moves a rental that ends without a handover and frees its days. */
 create function private.drop_rental(
@@ -329,6 +358,7 @@ begin
      or p_price_per_day <> round(p_price_per_day, 2) or p_deposit <> round(p_deposit, 2)
      or p_min_days is null or p_max_days is null
      or p_min_days < 1 or p_max_days > 90 or p_min_days > p_max_days
+     or not isfinite(p_available_from) or not isfinite(p_available_to)
      or p_available_from > p_available_to then
     raise exception 'rental_offer' using errcode = '23514';
   end if;
@@ -341,6 +371,14 @@ begin
   perform public.count_write(auth.uid()::text, 'listing_rentals', 30, 100);
 
   select r.active into was_active from public.listing_rentals r where r.listing_id = p_listing;
+  -- The place comes with a bought thing, but it is where the seller was. An
+  -- offer makes it public, so it goes; the new owner can fill in their own.
+  if p_active and was_active is not true then
+    delete from public.listing_locations p
+    where p.listing_id = p_listing and p.created_at < (
+      select max(t.completed_at) from public.listing_transfers t
+      where t.listing_id = p_listing and t.buyer_id = auth.uid() and t.status = 'completed');
+  end if;
   insert into public.listing_rentals as r
     (listing_id, active, price_per_day, deposit, currency, min_days, max_days,
      available_from, available_to, conditions)
@@ -399,7 +437,8 @@ begin
     raise exception 'rental_dates' using errcode = '23514';
   end if;
   if (select count(*) from public.rental_periods p
-      where p.listing_id = new.listing_id and p.rental_id is null) >= 100 then
+      where p.listing_id = new.listing_id and p.rental_id is null
+        and p.last_day >= public.earliest_today()) >= 100 then
     raise exception 'rental_limit' using errcode = '23514';
   end if;
   return new;
@@ -436,7 +475,9 @@ begin
   -- A second click, or a second tab, is the same request.
   select r.id into made from public.rentals r
   where r.listing_id = p_listing and r.borrower_id = me and r.status = 'pending'
-    and r.first_day = p_first_day and r.last_day = p_last_day;
+    and r.first_day = p_first_day and r.last_day = p_last_day
+    and (r.price_per_day, r.deposit, r.currency)
+        = (offer.price_per_day, offer.deposit, offer.currency);
   if made is not null then
     return made;
   end if;
@@ -457,13 +498,16 @@ begin
 
   insert into public.rentals
     (listing_id, owner_id, borrower_id, title, first_day, last_day,
-     price_per_day, deposit, currency, message)
+     price_per_day, deposit, currency, conditions, message)
   values
     (item.id, item.owner_id, me, item.title, p_first_day, p_last_day,
-     offer.price_per_day, offer.deposit, offer.currency, nullif(btrim(p_message), ''))
+     offer.price_per_day, offer.deposit, offer.currency, offer.conditions,
+     nullif(btrim(p_message), ''))
   returning id into made;
   perform private.log_rental(made, item.id, 'requested',
-    jsonb_build_object('first_day', p_first_day, 'last_day', p_last_day));
+    jsonb_build_object('first_day', p_first_day, 'last_day', p_last_day,
+      'price_per_day', offer.price_per_day, 'deposit', offer.deposit,
+      'currency', offer.currency));
   perform private.tell_about_rental(item.owner_id, made, 'rental_request', item.title);
   return made;
 end;
@@ -495,19 +539,23 @@ begin
   end if;
   offer := private.check_rental(item, me, p_first_day, p_last_day,
     p_price_per_day, p_deposit, p_currency);
-  if (request.first_day, request.last_day, request.price_per_day, request.deposit, request.currency)
+  if (request.first_day, request.last_day, request.price_per_day, request.deposit,
+      request.currency, request.conditions)
      is not distinct from
-     (p_first_day, p_last_day, offer.price_per_day, offer.deposit, offer.currency) then
+     (p_first_day, p_last_day, offer.price_per_day, offer.deposit,
+      offer.currency, offer.conditions) then
     return;
   end if;
   perform public.count_write(me::text, 'rentals', 10, 30);
   update public.rentals
   set first_day = p_first_day, last_day = p_last_day,
       price_per_day = offer.price_per_day, deposit = offer.deposit,
-      currency = offer.currency
+      currency = offer.currency, conditions = offer.conditions
   where id = p_rental;
   perform private.log_rental(p_rental, item.id, 'days_changed',
-    jsonb_build_object('first_day', p_first_day, 'last_day', p_last_day));
+    jsonb_build_object('first_day', p_first_day, 'last_day', p_last_day,
+      'price_per_day', offer.price_per_day, 'deposit', offer.deposit,
+      'currency', offer.currency));
   perform private.tell_about_rental(item.owner_id, p_rental, 'rental_changed', item.title);
 end;
 $$;
@@ -515,11 +563,13 @@ $$;
 -- ---------------------------------------------------------------- both sides
 
 /**
- * The owner's answer. The days are the ones on the owner's screen: if the
- * borrower has changed them in the meantime, nothing is approved.
+ * The owner's answer. Days, price and deposit are the ones on the owner's
+ * screen: if the borrower has changed the request in the meantime, nothing is
+ * approved.
  */
 create function public.answer_rental(
   p_rental uuid, p_accept boolean, p_first_day date, p_last_day date,
+  p_price_per_day numeric, p_deposit numeric, p_currency text,
   p_handover_note text default null
 ) returns void
 language plpgsql security definer set search_path = '' as $$
@@ -551,7 +601,10 @@ begin
     return;
   end if;
 
-  if (request.first_day, request.last_day) is distinct from (p_first_day, p_last_day) then
+  if (request.first_day, request.last_day, request.price_per_day, request.deposit,
+      request.currency)
+     is distinct from
+     (p_first_day, p_last_day, p_price_per_day, p_deposit, p_currency) then
     raise exception 'rental_terms' using errcode = '23514';
   end if;
   if item.id is null or item.owner_id is distinct from me
@@ -608,15 +661,22 @@ $$;
 /** Where and when to meet; the borrower sees it from the approval on. */
 create function public.set_rental_handover(p_rental uuid, p_note text) returns void
 language plpgsql security definer set search_path = '' as $$
+declare
+  rental public.rentals;
+  note text := nullif(btrim(p_note), '');
 begin
-  update public.rentals
-  set handover_note = nullif(btrim(p_note), '')
-  where id = p_rental and owner_id = auth.uid() and status in ('approved', 'active');
-  if not found then
+  select * into rental from public.rentals r
+  where r.id = p_rental and r.owner_id = auth.uid() and r.status in ('approved', 'active')
+  for update;
+  if rental.id is null then
     raise exception 'rental_not_found' using errcode = '42501';
   end if;
-  perform private.log_rental(p_rental, r.listing_id, 'handover_note')
-  from public.rentals r where r.id = p_rental;
+  if rental.handover_note is not distinct from note then
+    return;
+  end if;
+  perform public.count_write(auth.uid()::text, 'rental_handover', 20, 60);
+  update public.rentals set handover_note = note where id = p_rental;
+  perform private.log_rental(p_rental, rental.listing_id, 'handover_note');
 end;
 $$;
 
@@ -630,8 +690,7 @@ language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := auth.uid();
   rental public.rentals;
-  -- The latest date anywhere on earth.
-  today date := ((now() at time zone 'UTC') + interval '14 hours')::date;
+  today date := private.latest_today();
 begin
   perform 1 from public.listings l
   join public.rentals r on r.listing_id = l.id
@@ -665,10 +724,7 @@ begin
     update public.rentals
     set status = 'completed', status_since = now(), handover_note = null
     where id = p_rental;
-    -- Back early: the remaining days are free again.
-    update public.rental_periods p
-    set last_day = greatest(p.first_day, today)
-    where p.rental_id = p_rental and p.last_day > greatest(p.first_day, today);
+    perform private.free_rest(p_rental);
     perform private.log_rental(p_rental, rental.listing_id, 'completed');
     perform private.tell_about_rental(rental.borrower_id, p_rental, 'rental_completed', rental.title);
   elsif rental.status = p_to then
@@ -704,9 +760,15 @@ begin
                    and r.status in ('approved', 'active', 'returned')) then
     raise exception 'rental_open' using errcode = '23514';
   end if;
-  if new.category::text = 'vehicle' and new.category is distinct from old.category
-     and private.is_for_rent(new.id) then
-    raise exception 'rental_vehicle' using errcode = '23514';
+  if new.category::text = 'vehicle' and new.category is distinct from old.category then
+    if private.is_for_rent(new.id) then
+      raise exception 'rental_vehicle' using errcode = '23514';
+    end if;
+    if exists (select 1 from public.rentals r
+               where r.listing_id = new.id
+                 and r.status in ('approved', 'active', 'returned')) then
+      raise exception 'rental_open' using errcode = '23514';
+    end if;
   end if;
   return new;
 end;
@@ -724,10 +786,10 @@ begin
     return null;
   end if;
   if new.owner_id is distinct from old.owner_id then
-    -- The new owner starts from nothing: no terms, no blocked days.
+    -- The new owner starts from nothing: no terms and no days.
     perform private.decline_waiting(new.id, 'item_sold');
     delete from public.listing_rentals where listing_id = new.id;
-    delete from public.rental_periods where listing_id = new.id and rental_id is null;
+    delete from public.rental_periods where listing_id = new.id;
     perform private.log_rental(null, new.id, 'item_transferred');
   elsif new.status is distinct from old.status then
     if new.status::text in ('sold', 'deleted') then
@@ -778,6 +840,7 @@ begin
     else
       update public.rentals set status = 'completed', status_since = now()
       where id = rental.id;
+      perform private.free_rest(rental.id);
       perform private.log_rental(rental.id, rental.listing_id, 'completed',
         '{"reason": "account_deleted"}');
     end if;
@@ -859,7 +922,7 @@ revoke all on function
   public.rental_busy_days(uuid),
   public.request_rental(uuid, date, date, numeric, numeric, text, text),
   public.change_rental_days(uuid, date, date, numeric, numeric, text),
-  public.answer_rental(uuid, boolean, date, date, text),
+  public.answer_rental(uuid, boolean, date, date, numeric, numeric, text, text),
   public.cancel_rental(uuid),
   public.set_rental_handover(uuid, text),
   public.advance_rental(uuid, text),
@@ -870,7 +933,7 @@ grant execute on function
   public.set_rental_offer(uuid, boolean, numeric, numeric, text, integer, integer, date, date, text),
   public.request_rental(uuid, date, date, numeric, numeric, text, text),
   public.change_rental_days(uuid, date, date, numeric, numeric, text),
-  public.answer_rental(uuid, boolean, date, date, text),
+  public.answer_rental(uuid, boolean, date, date, numeric, numeric, text, text),
   public.cancel_rental(uuid),
   public.set_rental_handover(uuid, text),
   public.advance_rental(uuid, text)

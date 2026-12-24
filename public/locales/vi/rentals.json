@@ -45,6 +45,7 @@
   "offer": {
     "title": "Cho mượn",
     "text": "Cho thành viên khác mượn món đồ này. Đồ vẫn là của bạn và bạn vẫn có thể rao bán cùng lúc.",
+    "public": "Khi món đồ đang được cho mượn, ai cũng có thể xem nó cùng ảnh và địa điểm. Chỉ cần ghi thành phố, đừng bao giờ ghi địa chỉ của bạn.",
     "on": "Cho mượn món này",
     "price": "Giá mỗi ngày",
     "priceHint": "0 nghĩa là miễn phí.",

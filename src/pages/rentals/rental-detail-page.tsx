@@ -356,6 +356,14 @@ function Detail({
           </Fact>
         </dl>
         <p className="text-slate-600 text-sm">{t("detail.unpaid")}</p>
+        {rental.conditions && (
+          <div>
+            <h2 className="font-semibold text-slate-900">{t("conditions")}</h2>
+            <p className="whitespace-pre-line break-words text-slate-800">
+              {rental.conditions}
+            </p>
+          </div>
+        )}
         {rental.message && (
           <div>
             <h2 className="font-semibold text-slate-900">

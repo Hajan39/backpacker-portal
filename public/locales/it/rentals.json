@@ -46,6 +46,7 @@
   "offer": {
     "title": "Dare in prestito",
     "text": "Presta questo oggetto ad altri membri. Resta tuo e puoi venderlo nello stesso tempo.",
+    "public": "Finché è offerto, tutti possono vedere questo oggetto con le foto e il luogo. Come luogo basta la città, mai il tuo indirizzo.",
     "on": "Offrilo in prestito",
     "price": "Prezzo al giorno",
     "priceHint": "0 significa gratis.",

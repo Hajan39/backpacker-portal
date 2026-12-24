@@ -46,6 +46,7 @@
   "offer": {
     "title": "Ödünç verme",
     "text": "Bu eşyayı diğer üyelere ödünç ver. Eşya senin olarak kalır ve aynı zamanda satışa da sunabilirsin.",
+    "public": "Teklif açık olduğu sürece herkes bu eşyayı fotoğrafları ve yeriyle görebilir. Yer olarak şehir yeterlidir, adresinizi asla yazmayın.",
     "on": "Ödünç vermeye aç",
     "price": "Günlük ücret",
     "priceHint": "0 ücretsiz demektir.",

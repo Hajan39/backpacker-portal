@@ -162,6 +162,7 @@ function OfferForm({
           </div>
         </div>
       )}
+      {active && <p className="text-slate-700 text-sm">{t("offer.public")}</p>}
       {!active && offer?.active && (
         <p className="text-slate-700 text-sm">{t("offer.off")}</p>
       )}

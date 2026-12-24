@@ -46,6 +46,7 @@
   "offer": {
     "title": "Emprestar",
     "text": "Empreste este objeto a outros membros. Continua a ser seu e pode vendê-lo ao mesmo tempo.",
+    "public": "Enquanto for oferecido, qualquer pessoa pode ver este objeto com as fotografias e o local. Como local basta a cidade, nunca a sua morada.",
     "on": "Disponibilizar para empréstimo",
     "price": "Preço por dia",
     "priceHint": "0 significa de graça.",

@@ -143,6 +143,7 @@ const SECTIONS: { title: string; links: [label: string, path: string][] }[] = [
     links: [
       ["Working holiday guides", "/guides"],
       ["Second-hand gear and vehicles", "/marketplace/listings"],
+      ["Gear to borrow", "/marketplace/rentals"],
       ["Trip budget", "/tools/budget"],
       ["Checklist before you go", "/tools/checklist"],
       ["Buying or selling a car", "/tools/car-sale"],

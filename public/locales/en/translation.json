@@ -1569,9 +1569,10 @@
           "stays": "The town and dates of a stay, with your note. Shown to members whose own stay there overlaps, never your exact position.",
           "rides": "Rides you offer and seats you ask for. Upcoming rides are shown to signed-in members, requests only to the driver.",
           "reviews": "Reviews of employers. Published after approval, without your name unless you choose to show it.",
-          "alerts": "What you watch in the marketplace. Only you see it."
+          "alerts": "What you watch in the marketplace. Only you see it.",
+          "loans": "Gear you lend or borrow: the days, the price, your request, the handover note and photos of the condition. Only the two people see them; everyone else sees only which days are taken. After you delete your account, the other person keeps the record of the loan without your profile, and your photos are deleted."
         },
-        "purpose": "To show it to the members described above. You can delete stays, reviews and alerts yourself; all of it goes with your account."
+        "purpose": "To show it to the members described above. You can delete stays, reviews and alerts yourself; except for the record of loans, all of it goes with your account."
       }
     },
     "hero": {

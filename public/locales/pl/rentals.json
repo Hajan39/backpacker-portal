@@ -48,6 +48,7 @@
   "offer": {
     "title": "Wypożyczanie innym",
     "text": "Wypożyczaj tę rzecz innym członkom. Nadal należy do ciebie i możesz ją jednocześnie sprzedawać.",
+    "public": "Dopóki rzecz jest w ofercie, każdy widzi ją ze zdjęciami i miejscem. Jako miejsce wystarczy miasto, nigdy Twój adres.",
     "on": "Zaoferuj do wypożyczenia",
     "price": "Cena za dzień",
     "priceHint": "0 oznacza za darmo.",

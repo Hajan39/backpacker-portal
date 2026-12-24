@@ -96,13 +96,15 @@ const answer = (
   rental: string,
   from: number,
   to: number,
-  accept = true
+  accept = true,
+  terms: object = TERMS
 ) =>
   who.db.rpc("answer_rental", {
     p_rental: rental,
     p_accept: accept,
     p_first_day: day(from),
     p_last_day: day(to),
+    ...terms,
   });
 
 const advance = (who: Member, rental: string, to: string) =>
@@ -254,7 +256,7 @@ test("who is not signed in sees the offer and nothing else", async () => {
   }
   const calls: [string, object][] = [
     ["request_rental", { p_listing: listing, p_first_day: day(9), p_last_day: day(9), ...TERMS }],
-    ["answer_rental", { p_rental: rental, p_accept: true, p_first_day: day(3), p_last_day: day(4) }],
+    ["answer_rental", { p_rental: rental, p_accept: true, p_first_day: day(3), p_last_day: day(4), ...TERMS }],
     ["cancel_rental", { p_rental: rental }],
     ["advance_rental", { p_rental: rental, p_to: "active" }],
     ["set_rental_handover", { p_rental: rental, p_note: "x" }],
@@ -379,6 +381,11 @@ test("takes only days, terms and texts that make sense", async () => {
   );
   expect(again.map(({ data }) => data)).toEqual([rental, rental, rental]);
   await refused(ask(borrower, listing, 8, 9), "rental_waiting");
+  // Approving needs the price that was asked for, not another one.
+  await refused(
+    answer(owner, rental, 3, 5, true, { ...TERMS, p_deposit: 500 }),
+    "rental_terms"
+  );
 
   // A new price is for new requests.
   expect((await offer(owner, listing, { p_price_per_day: 99 })).error).toBeNull();
@@ -617,6 +624,17 @@ test("photos of the handover are for the two people only", async () => {
   for (const [index, { error }] of (await Promise.all(uploads)).entries()) {
     expect(error, `upload ${index}`).not.toBeNull();
   }
+
+  // One side cannot use up the space of the other.
+  const many = await Promise.all(
+    Array.from({ length: 14 }, () =>
+      files(borrower.db).upload(path("handover", borrower), JPEG, jpeg)
+    )
+  );
+  expect(many.some(({ error }) => error)).toBe(true);
+  expect(
+    (await files(owner.db).upload(path("handover", owner), JPEG, jpeg)).error
+  ).toBeNull();
 
   expect((await files(owner.db).download(photo)).error).toBeNull();
   for (const who of [stranger.db, anonymous()]) {

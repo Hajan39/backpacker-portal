@@ -11,7 +11,7 @@ set public = false, file_size_limit = excluded.file_size_limit,
     allowed_mime_types = excluded.allowed_mime_types;
 
 create function private.rental_photo(p_name text, p_action text) returns boolean
-language plpgsql stable security definer set search_path = '' as $$
+language plpgsql volatile security definer set search_path = '' as $$
 declare
   me uuid := auth.uid();
   part text[] := regexp_match(p_name,
@@ -36,9 +36,10 @@ begin
     return state = any (case part[2]
         when 'handover' then array['approved', 'active']
         else array['active', 'returned'] end)
+      -- Counted for each side and stage, so nobody uses up the other's space.
       and (select count(*) from storage.objects o
            where o.bucket_id = 'rental-photos'
-             and o.name like part[1] || '/%') < 20;
+             and o.name like part[1] || '/' || part[2] || '-' || part[3] || '-%') < 10;
   end if;
   -- Not while they may still be needed to settle the return.
   return p_action = 'delete' and state not in ('active', 'returned');

@@ -46,6 +46,7 @@
   "offer": {
     "title": "Uitlenen",
     "text": "Leen dit ding uit aan andere leden. Het blijft van jou en je kunt het tegelijk verkopen.",
+    "public": "Zolang het wordt aangeboden, kan iedereen dit voorwerp met de foto's en de plaats zien. Een stad is genoeg als plaats, nooit je adres.",
     "on": "Te leen aanbieden",
     "price": "Prijs per dag",
     "priceHint": "0 betekent gratis.",
