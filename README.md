@@ -15,6 +15,8 @@ Production: <https://www.backpackerportal.com>.
   guides (`guides.ts`), sitemaps (`sitemap.ts`), a read-only MCP server for AI
   assistants at `/mcp` (`mcp.ts`), email and job alerts, unsubscribe, health
   and photos of rentals (`rental-photo.ts`, the only one on Node). What assistants can use is described in `public/llms.txt`.
+  `src/utils/web-mcp.ts` offers the same tools to assistants built into the
+  browser (WebMCP), where the browser has such a thing.
 - **GitHub Actions**: job import, cleanup, database migrations, schema
   backup and CI.
 - **Static data**: city lists per country in `public/data/cities/`.
