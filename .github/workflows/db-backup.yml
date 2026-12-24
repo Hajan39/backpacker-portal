@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   schema-backup:
-    name: Dump public schema
+    name: Dump the application schemas
     runs-on: ubuntu-latest
     steps:
       - name: Install PostgreSQL client
@@ -40,7 +40,7 @@ jobs:
           DB_URL=$(printf '%s' "$DB_URL" | tr -d '\r\n')
           PG_DUMP=/usr/lib/postgresql/17/bin/pg_dump
           [ -x "$PG_DUMP" ] || PG_DUMP=pg_dump
-          "$PG_DUMP" "$DB_URL" --schema-only --schema=public --no-owner \
+          "$PG_DUMP" "$DB_URL" --schema-only --schema=public --schema=private --no-owner \
             --format=custom --file=schema.dump
           # File storage: buckets and who may use them, never the files.
           psql "$DB_URL" -v ON_ERROR_STOP=1 -At >storage.sql <<'SQL'

@@ -148,7 +148,7 @@ out with the daily run. Texts live under `activity` in `public/locales`: run
 ## Backup and restore
 
 **This repository does not back up any data.** `db-backup.yml` stores only the
-`public` schema and the storage rules, as a 90-day artifact. It deliberately uploads no rows: artifacts
+`public` and `private` schemas and the storage rules, as a 90-day artifact. It deliberately uploads no rows: artifacts
 of a public repository can be downloaded by any signed-in GitHub user.
 
 The project owner must confirm in the Supabase dashboard which backups the plan
@@ -164,9 +164,9 @@ Dumps contain personal data: keep them encrypted and private.
 
 ```bash
 # schema only
-pg_dump "$SUPABASE_DB_URL" --schema-only --schema=public --no-owner -Fc -f schema.dump
+pg_dump "$SUPABASE_DB_URL" --schema-only --schema=public --schema=private --no-owner -Fc -f schema.dump
 # application schema and data
-pg_dump "$SUPABASE_DB_URL" --schema=public --no-owner -Fc -f public.dump
+pg_dump "$SUPABASE_DB_URL" --schema=public --schema=private --no-owner -Fc -f public.dump
 # accounts (public tables reference them)
 pg_dump "$SUPABASE_DB_URL" --data-only -t auth.users -t auth.identities -Fc -f auth.dump
 ```
