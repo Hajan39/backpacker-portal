@@ -36,11 +36,8 @@ export async function getPushState(): Promise<PushState> {
   return (await currentSubscription()) ? "on" : "off";
 }
 
-/** Call from a click: browsers only then show the permission question. */
-export async function enablePush(): Promise<PushState> {
-  if ((await Notification.requestPermission()) !== "granted") {
-    return getPushState();
-  }
+/** The reason it failed, if it did. */
+async function register(): Promise<string | null> {
   const registration = await navigator.serviceWorker.ready;
   const subscription = await registration.pushManager.subscribe({
     userVisibleOnly: true,
@@ -51,7 +48,20 @@ export async function enablePush(): Promise<PushState> {
   });
   if (error) {
     await subscription.unsubscribe();
-    throw new Error(error.message);
+  }
+  return error?.message ?? null;
+}
+
+/** Call from a click: browsers only then show the permission question. */
+export async function enablePush(): Promise<PushState> {
+  if ((await Notification.requestPermission()) !== "granted") {
+    return getPushState();
+  }
+  // The address may still belong to whoever used this browser before. It is
+  // dropped then, and the second try gets a new one.
+  const error = (await register()) && (await register());
+  if (error) {
+    throw new Error(error);
   }
   return "on";
 }
