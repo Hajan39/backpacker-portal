@@ -1,0 +1,57 @@
+name: Backup drill
+
+# Proves on a throwaway Supabase with made-up data that a backup can be
+# restored: same rows, rules, files and passwords. No access to production.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/backup/**", ".github/workflows/backup-drill.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["scripts/backup/**", "supabase/migrations/**", ".github/workflows/backup-drill.yml"]
+  schedule:
+    - cron: "23 4 1 * *" # monthly, the schema and the tools change
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: backup-drill-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  drill:
+    name: Back up, erase, restore, compare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install tools
+        run: scripts/backup/install-tools.sh
+
+      - name: Get the latest schema dump
+        run: |
+          set -euo pipefail
+          run=$(gh run list --workflow db-backup.yml --branch main --status success \
+            --limit 1 --json databaseId --jq '.[0].databaseId')
+          gh run download "$run" --dir "$RUNNER_TEMP/schema"
+          mv "$RUNNER_TEMP"/schema/*/* "$RUNNER_TEMP/"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Drill
+        run: |
+          set -euo pipefail
+          STACK_DIR="$RUNNER_TEMP/stack" scripts/e2e/start-supabase.sh \
+            "$RUNNER_TEMP/schema.dump" >"$RUNNER_TEMP/stack.env"
+          cut -d= -f1 "$RUNNER_TEMP/stack.env"
+          # Fixed development keys of a local stack, not secrets.
+          set -a; . "$RUNNER_TEMP/stack.env"; set +a
+          scripts/backup/drill.sh
