@@ -155,6 +155,14 @@ The project owner must confirm in the Supabase dashboard which backups the plan
 includes (daily backups or point-in-time recovery, and their retention), or set
 up a scheduled dump to a private, access-controlled destination.
 
+### Schema baseline
+
+`supabase/migrations` cannot build the database alone: the first tables predate
+it. `supabase/schema.sql` is the whole schema as of the migration named at its
+top. For a new database load it and then the later migrations. Storage rules and
+the realtime publication are not in it; `scripts/e2e/start-supabase.sh` shows
+the full order. Replace the file with a fresh dump when it falls far behind.
+
 ### Manual dump
 
 Use PostgreSQL client tools at least as new as the server. Provide the
