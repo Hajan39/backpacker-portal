@@ -1,5 +1,43 @@
+-- Members the caller has something in common with: a conversation, a deal, a
+-- rental, a ride, a plan or an application. They need to know who the other
+-- person is, also when that person hides from the community. Everybody else
+-- does not get to know a hidden member by guessing or keeping their id.
+create or replace function private.deals_with(p_member uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $function$
+  select (select auth.uid()) is not null and (
+    exists (select 1 from public.conversations c
+            where c.participant_ids @> array[(select auth.uid())::text, p_member::text])
+    or exists (select 1 from public.listing_offers o
+               where (o.buyer_id = (select auth.uid()) and o.seller_id = p_member)
+                  or (o.seller_id = (select auth.uid()) and o.buyer_id = p_member))
+    or exists (select 1 from public.listing_transfers t
+               where (t.buyer_id = (select auth.uid()) and t.seller_id = p_member)
+                  or (t.seller_id = (select auth.uid()) and t.buyer_id = p_member))
+    or exists (select 1 from public.ride_requests q
+               join public.rides r on r.id = q.ride_id
+               where (r.driver_id = (select auth.uid()) and q.member_id = p_member)
+                  or (q.member_id = (select auth.uid()) and r.driver_id = p_member))
+    or exists (select 1 from public.applications a
+               join public.jobs j on j.id = a.job_id
+               where (j.author_id = (select auth.uid()) and a.applicant_id = p_member)
+                  or (a.applicant_id = (select auth.uid()) and j.author_id = p_member))
+    or exists (select 1 from public.travel_plans p
+               where (p.owner_id = (select auth.uid()) or (select auth.uid())::text = any (p.participant_ids))
+                 and (p.owner_id = p_member or p_member::text = any (p.participant_ids)))
+    or exists (select 1 from public.rentals r
+               where (r.owner_id = (select auth.uid()) and r.borrower_id = p_member)
+                  or (r.borrower_id = (select auth.uid()) and r.owner_id = p_member))
+  );
+$function$;
+revoke all on function private.deals_with(uuid) from public;
+
 -- Respect community visibility when resolving a profile by ID.
--- A member may still retrieve their own profile while hidden from the community.
+-- A hidden member is still known to themselves and to whom they deal with.
 create or replace function public.get_user_profile(p_user_id uuid)
 returns setof public.users
 language sql
@@ -11,7 +49,8 @@ as $function$
   from public.users u
   where u.id = p_user_id
     and u.deleted_at is null
-    and (u.is_visible_in_community is true or u.id = (select auth.uid()));
+    and (u.is_visible_in_community is true or u.id = (select auth.uid())
+         or private.deals_with(u.id));
 $function$;
 
 -- Aggregate ratings follow the same community visibility rule as profiles.
@@ -33,7 +72,8 @@ as $function$
       from public.users u
       where u.id = user_uuid
         and u.deleted_at is null
-        and (u.is_visible_in_community is true or u.id = (select auth.uid()))
+        and (u.is_visible_in_community is true or u.id = (select auth.uid())
+             or private.deals_with(u.id))
     );
 $function$;
 

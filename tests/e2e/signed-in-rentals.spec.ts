@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { createClient } from "@supabase/supabase-js";
 import { problems } from "./accessibility";
 import {
+  anonymous,
   expectClean,
   type Member,
+  member,
   must,
   newMember,
   signIn,
@@ -24,25 +25,6 @@ const JPEG = Buffer.from(
 
 const day = (offset: number) =>
   new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
-
-const anonymous = () =>
-  createClient(
-    process.env.VITE_SUPABASE_URL ?? "",
-    process.env.VITE_SUPABASE_ANON_KEY ?? "",
-    { auth: { persistSession: false } }
-  );
-
-/** The site creates the profile at the first sign-in; not everybody signs in. */
-async function member(name: string): Promise<Member> {
-  const created = await newMember(name);
-  await must(
-    created.db
-      .from("users")
-      .insert({ id: created.id, email: created.email, name })
-      .select("id")
-  );
-  return created;
-}
 
 async function item(
   owner: Member,

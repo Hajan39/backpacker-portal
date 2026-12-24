@@ -105,3 +105,23 @@ export async function must<T>(
   }
   return data as NonNullable<T>;
 }
+
+/** Whoever opens the API without an account. */
+export const anonymous = () =>
+  createClient(
+    process.env.VITE_SUPABASE_URL ?? "",
+    process.env.VITE_SUPABASE_ANON_KEY ?? "",
+    { auth: { persistSession: false } }
+  );
+
+/** The site creates the profile at the first sign-in; not everybody signs in. */
+export async function member(name: string): Promise<Member> {
+  const created = await newMember(name);
+  await must(
+    created.db
+      .from("users")
+      .insert({ id: created.id, email: created.email, name })
+      .select("id")
+  );
+  return created;
+}
