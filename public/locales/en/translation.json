@@ -1587,7 +1587,7 @@
     },
     "principles": {
       "dataRetention": {
-        "description": "We retain your data only for as long as necessary for the purposes outlined in this policy.",
+        "description": "We retain your data only for as long as necessary for the purposes outlined in this policy. What you delete disappears from the site at once. In encrypted backups it stays for up to 35 days, or longer if new backups have stopped, because we always keep the last seven.",
         "title": "Data Retention"
       },
       "globalCompliance": {
@@ -1651,6 +1651,12 @@
         "purpose": "To comply with legal obligations",
         "safeguards": "Legal compliance, court orders",
         "title": "Legal Requirements"
+      },
+      "backups": {
+        "title": "Backups (Cloudflare R2)",
+        "purpose": "To be able to restore the site if data is lost or damaged",
+        "data": "A daily encrypted copy of the database, accounts and uploaded photos",
+        "safeguards": "Encrypted before it is sent, in private storage. Cloudflare stores the copy but has no key to read it. We use it only for restoring."
       },
       "serviceProviders": {
         "data": "Personal information, usage data",
