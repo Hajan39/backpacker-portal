@@ -47,7 +47,7 @@ begin
         ) <= 20
       )
     order by n.created_at
-    limit pg_catalog.least(pg_catalog.greatest(p_limit, 1), 100)
+    limit least(greatest(p_limit, 1), 100)
     for update skip locked
   ), done as (
     update public.member_notifications n
