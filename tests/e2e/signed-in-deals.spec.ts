@@ -213,5 +213,17 @@ test("accepting outside the function never leaves a deal without a handover", as
     .from("listing_offers")
     .update({ status: "accepted" })
     .eq("id", offer);
-  expect(error).not.toBeNull();
+  expect(error?.message).toContain("accept_offer()");
+  const started = await seller.db.from("listing_transfers").insert({
+    listing_id: listing,
+    offer_id: offer,
+    seller_id: seller.id,
+    buyer_id: buyer.id,
+    buyer_email: buyer.email,
+    final_price: 100,
+    currency: "EUR",
+  } as never);
+  expect(started.error?.code).toBe("42501");
+  // The proper way still works afterwards.
+  expect((await accept(seller, offer)).error).toBeNull();
 });

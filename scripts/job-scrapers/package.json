@@ -6,9 +6,7 @@
   "scripts": {
     "import": "npx tsx import-all.ts",
     "import:dry": "npx tsx import-all.ts --dry-run",
-    "import:test": "npx tsx import-all.ts --dry-run --max-jobs=5",
-    "import:coolworks": "npx tsx import-all.ts --sites=coolworks",
-    "import:seasonworkers": "npx tsx import-all.ts --sites=seasonworkers"
+    "import:test": "npx tsx import-all.ts --dry-run --max-jobs=5"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.76.1",

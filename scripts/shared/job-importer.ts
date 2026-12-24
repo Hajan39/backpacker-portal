@@ -11,8 +11,8 @@ import type { ScrapedJob, SourceBatch, SourceResult } from "./types.ts";
 
 // Polyfill WebSocket for Node < 22 (required by @supabase/realtime-js)
 if (!globalThis.WebSocket) {
-  // @ts-expect-error — ws satisfies the WebSocket interface at runtime
-  globalThis.WebSocket = ws;
+  // ws satisfies the WebSocket interface at runtime.
+  globalThis.WebSocket = ws as unknown as typeof WebSocket;
 }
 
 const HTTP_URL = /^https?:\/\//i;

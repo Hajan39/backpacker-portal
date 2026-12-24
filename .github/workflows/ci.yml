@@ -39,6 +39,9 @@ jobs:
       - name: TypeScript check (api)
         run: npm run tsc:api
 
+      - name: TypeScript check (scripts)
+        run: npm run tsc:scripts
+
   test:
     name: Unit Tests
     runs-on: ubuntu-latest

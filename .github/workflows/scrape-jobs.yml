@@ -15,10 +15,6 @@ on:
           - api
           - backpackerboard
           - anyworkanywhere
-          - coolworks
-          - seasonworkers
-          - eslcafe
-          - backdoorjobs
       max_jobs:
         description: "Max jobs to import per site (default: 50)"
         required: false

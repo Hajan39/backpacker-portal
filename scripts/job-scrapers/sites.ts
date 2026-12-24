@@ -1,30 +1,8 @@
 import type { SiteConfig } from "./types.ts";
 
+// CoolWorks, SeasonWorkers, Dave's ESL Cafe and Backdoor Jobs were dropped in
+// December 2026: their pages no longer list anything this importer can read.
 export const SITES: SiteConfig[] = [
-  {
-    source: "coolworks",
-    name: "CoolWorks",
-    listingUrl: "https://www.coolworks.com/find-a-job",
-    jobLinkPatterns: ["/jobs/", "/employer/", "/show-job"],
-    idPrefix: "cw-",
-    idRegex: /\/(\d+)\/?$/,
-    defaultLocation: "USA",
-    defaultCurrency: "USD",
-    locale: "en-US",
-    timezoneId: "America/Denver",
-  },
-  {
-    source: "seasonworkers",
-    name: "SeasonWorkers",
-    listingUrl: "https://www.seasonworkers.com/jobs/",
-    jobLinkPatterns: ["/jobs/", "/job/"],
-    idPrefix: "sw-",
-    idRegex: /\/jobs\/([^/]+)\/?$/,
-    defaultLocation: "Europe",
-    defaultCurrency: "GBP",
-    locale: "en-GB",
-    timezoneId: "Europe/London",
-  },
   {
     source: "anyworkanywhere",
     name: "Anywork Anywhere",
@@ -36,38 +14,5 @@ export const SITES: SiteConfig[] = [
     defaultCurrency: "USD",
     locale: "en-GB",
     timezoneId: "Europe/London",
-  },
-  {
-    source: "eslcafe",
-    name: "Dave's ESL Cafe",
-    // listingUrl is one category page; seedUrls covers the other main regions
-    listingUrl: "https://www.eslcafe.com/jobs/korea/",
-    seedUrls: [
-      "https://www.eslcafe.com/jobs/international/",
-      "https://www.eslcafe.com/jobs/china/",
-      "https://www.eslcafe.com/jobs/japan/",
-      "https://www.eslcafe.com/jobs/se-asia/",
-    ],
-    jobLinkPatterns: ["/jobs/"],
-    idPrefix: "esl-",
-    idRegex: /\/jobs\/[^/]+\/([^/]+)\/?$/,
-    defaultLocation: "Asia",
-    defaultCurrency: "USD",
-    locale: "en-US",
-    timezoneId: "Asia/Seoul",
-    // Require /jobs/[region]/[job-slug] depth; filters out bare category pages
-    minPathSegments: 3,
-  },
-  {
-    source: "backdoorjobs",
-    name: "Backdoor Jobs",
-    listingUrl: "https://www.backdoorjobs.com/",
-    jobLinkPatterns: ["/jobs/", "/job/", "/listing/", "/position/"],
-    idPrefix: "bdj-",
-    idRegex: /\/(?:job|listing|position)s?\/([^/]+)\/?$/,
-    defaultLocation: "USA",
-    defaultCurrency: "USD",
-    locale: "en-US",
-    timezoneId: "America/New_York",
   },
 ];
