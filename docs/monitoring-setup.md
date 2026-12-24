@@ -9,7 +9,7 @@ Sentry je už nakonfigurovaný v `src/settings/sentry.ts` a aktivuje se automati
 ### Nastavení:
 1. Vytvořte projekt na https://sentry.io
 2. Získejte DSN z Settings > Projects > [project] > Client Keys
-3. Přidejte do `.env.production`: `VITE_SENTRY_DSN=your_dsn_here`
+3. Přidejte do nastavení projektu ve Vercelu (lokálně `.env.local`): `VITE_SENTRY_DSN=your_dsn_here`
 
 ### Funkce:
 - ✅ Error tracking s kontextem
@@ -97,7 +97,7 @@ Aktivuje se automaticky přes Sentry s 10% vzorkováním transakcí.
 ## 📈 Business Metrics
 
 ### Google Analytics 4 (volitelné)
-Nastavení v `.env.production`:
+Nastavení v nastavení projektu ve Vercelu (lokálně `.env.local`):
 ```
 VITE_GA_TRACKING_ID=G-XXXXXXXXXX
 ```

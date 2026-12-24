@@ -21,7 +21,7 @@ Tento dokument popisuje nastavení Google Analytics 4 pro Backpacker Portal s GD
 
 ### 3. Nastavení v aplikaci
 
-Přidejte do `.env.production`:
+Přidejte do nastavení projektu ve Vercelu (lokálně `.env.local`):
 ```bash
 VITE_GA_TRACKING_ID=G-XXXXXXXXXX
 ```

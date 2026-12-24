@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
+import sharp from "sharp";
+import { POST } from "../../api/rental-photo";
 import { problems } from "./accessibility";
 import {
   anonymous,
@@ -18,10 +20,25 @@ import {
 
 const TERMS = { p_price_per_day: 10.1, p_deposit: 50, p_currency: "EUR" };
 const ROUNDS = 5;
-const JPEG = Buffer.from(
-  "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=",
-  "base64"
-);
+/** The site's own function; the preview server of these tests has none. */
+const sendPhoto = (token: string, rental: string, stage: string, body: Buffer) =>
+  POST(
+    new Request(
+      `http://site.test/api/rental-photo?rental=${rental}&stage=${stage}`,
+      {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: new Uint8Array(body),
+      }
+    )
+  );
+const tokenOf = async (who: Member) =>
+  (await who.db.auth.getSession()).data.session?.access_token ?? "";
+const picture = () =>
+  sharp({ create: { width: 60, height: 40, channels: 3, background: "#a33" } })
+    .withExif({ IFD0: { Model: "Secret Phone" } })
+    .jpeg()
+    .toBuffer();
 
 const day = (offset: number) =>
   new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
@@ -122,6 +139,20 @@ test("lends a tent from the offer to the return", async ({ browser }) => {
     signIn(browser, borrower),
   ]);
   const title = `Tent ${name}`;
+  await borrowerPage.route("**/api/rental-photo?*", async (route) => {
+    const request = route.request();
+    const query = new URL(request.url()).searchParams;
+    const response = await sendPhoto(
+      request.headers().authorization.replace("Bearer ", ""),
+      query.get("rental") ?? "",
+      query.get("stage") ?? "",
+      request.postDataBuffer() ?? Buffer.alloc(0)
+    );
+    await route.fulfill({
+      status: response.status,
+      body: await response.text(),
+    });
+  });
   const listing = await item(owner, { title });
 
   // My things are private until I offer them.
@@ -333,7 +364,13 @@ test("takes only days, terms and texts that make sense", async () => {
   const listing = await lent(owner);
   await refused(offer(owner, listing, { p_price_per_day: -1 }), "check");
   await refused(offer(owner, listing, { p_deposit: -1 }), "check");
-  await refused(offer(owner, listing, { p_currency: "eur'--" }), "check");
+  await refused(
+    offer(owner, listing, { p_currency: "eur'--" }),
+    "rental_offer"
+  );
+  // Three letters are not a currency yet; small ones are.
+  await refused(offer(owner, listing, { p_currency: "ZZZ" }), "rental_offer");
+  expect((await offer(owner, listing, { p_currency: "eur" })).error).toBeNull();
   await refused(offer(owner, listing, { p_price_per_day: 1.001 }), "rental_offer");
   await refused(offer(owner, listing, { p_min_days: 9, p_max_days: 2 }), "rental_offer");
   await refused(
@@ -582,43 +619,54 @@ test("photos of the handover are for the two people only", async () => {
   const rental = (await ask(borrower, listing, 0, 1)).data as string;
   const files = (who: { storage: Member["db"]["storage"] }) =>
     who.storage.from("rental-photos");
-  const path = (stage: string, who: Member, end = "jpg") =>
-    `${rental}/${stage}-${who.id}-${randomUUID()}.${end}`;
-  const jpeg = { contentType: "image/jpeg" };
+  const jpeg = await picture();
+  const add = async (who: Member, stage = "handover", body = jpeg) =>
+    sendPhoto(await tokenOf(who), rental, stage, body);
 
-  // Nothing before the approval.
-  expect((await files(borrower.db).upload(path("handover", borrower), JPEG, jpeg)).error).not.toBeNull();
+  // Nothing before the approval, nothing about the return before the handover.
+  expect((await add(borrower)).status).toBe(400);
   await answer(owner, rental, 0, 1);
-  const photo = path("handover", borrower);
-  expect((await files(borrower.db).upload(photo, JPEG, jpeg)).error).toBeNull();
+  expect((await add(borrower, "return")).status).toBe(400);
+  expect((await add(stranger)).status).toBe(403);
+  expect((await sendPhoto("x", rental, "handover", jpeg)).status).toBe(401);
+  expect((await add(borrower, "handover", Buffer.from("<html>"))).status).toBe(415);
 
+  const added = await add(borrower);
+  expect(added.status).toBe(201);
+  const { path: photo } = (await added.json()) as { path: string };
+  expect(photo).toContain(`${rental}/handover-${borrower.id}-`);
+
+  // Nobody gets around the function, not even with a name that would be right.
+  const right = photo.replace(/[0-9a-f-]{36}\.jpg$/, `${randomUUID()}.jpg`);
+  const type = { contentType: "image/jpeg" };
   const uploads = [
-    files(stranger.db).upload(path("handover", stranger), JPEG, jpeg),
-    files(borrower.db).upload(path("handover", owner), JPEG, jpeg),
-    files(borrower.db).upload(path("return", borrower), JPEG, jpeg),
-    files(borrower.db).upload(path("handover", borrower, "html"), JPEG, jpeg),
-    files(borrower.db).upload(path("handover", borrower), "<script>", { contentType: "text/html" }),
-    files(borrower.db).upload(path("handover", borrower), Buffer.alloc(6_000_000), jpeg),
-    files(owner.db).upload(photo, JPEG, { ...jpeg, upsert: true }),
-    files(borrower.db).upload(photo, JPEG, { ...jpeg, upsert: true }),
-    files(anonymous()).upload(path("handover", borrower), JPEG, jpeg),
+    files(borrower.db).upload(right, jpeg, type),
+    files(borrower.db).upload(photo, jpeg, { ...type, upsert: true }),
+    files(owner.db).upload(photo, jpeg, { ...type, upsert: true }),
+    files(borrower.db).createSignedUploadUrl(right),
+    files(borrower.db).move(photo, right),
+    files(borrower.db).copy(photo, right),
+    files(anonymous()).upload(right, jpeg, type),
   ];
   for (const [index, { error }] of (await Promise.all(uploads)).entries()) {
     expect(error, `upload ${index}`).not.toBeNull();
   }
 
-  // One side cannot use up the space of the other.
+  // One side cannot use up the space of the other, nor exceed its own.
   const many = await Promise.all(
-    Array.from({ length: 14 }, () =>
-      files(borrower.db).upload(path("handover", borrower), JPEG, jpeg)
-    )
+    Array.from({ length: 14 }, () => add(borrower))
   );
-  expect(many.some(({ error }) => error)).toBe(true);
+  const taken = many.filter(({ status }) => status === 201).length;
+  expect(taken).toBeGreaterThan(0);
   expect(
-    (await files(owner.db).upload(path("handover", owner), JPEG, jpeg)).error
-  ).toBeNull();
+    (await must(files(borrower.db).list(rental))).length
+  ).toBeLessThanOrEqual(10);
+  expect((await add(owner)).status).toBe(201);
 
-  expect((await files(owner.db).download(photo)).error).toBeNull();
+  const kept = await must(files(owner.db).download(photo));
+  const seen = await sharp(Buffer.from(await kept.arrayBuffer())).metadata();
+  expect(seen).toMatchObject({ format: "jpeg", width: 60 });
+  expect(seen.exif).toBeUndefined();
   for (const who of [stranger.db, anonymous()]) {
     expect((await files(who).download(photo)).error).not.toBeNull();
     expect((await files(who).createSignedUrl(photo, 60)).error).not.toBeNull();
@@ -629,7 +677,9 @@ test("photos of the handover are for the two people only", async () => {
   expect((await fetch(open)).ok).toBe(false);
   const signed = await must(files(owner.db).createSignedUrl(photo, 60));
   expect((await fetch(signed.signedUrl)).ok).toBe(true);
-  expect((await fetch(signed.signedUrl.replace(/token=.*/, "token=x"))).ok).toBe(false);
+  expect(
+    (await fetch(signed.signedUrl.replace(/token=.*/, "token=x"))).ok
+  ).toBe(false);
 
   // Evidence stays while the thing is out; others never delete it.
   await advance(owner, rental, "active");
@@ -638,5 +688,35 @@ test("photos of the handover are for the two people only", async () => {
   }
   await advance(owner, rental, "completed");
   expect((await files(owner.db).remove([photo])).data ?? []).toEqual([]);
+
+  // The copy of my data has the whole story, but not that of others.
+  type Copy = {
+    rental_events: { action: string; by: string }[] | null;
+    rental_photos: string[] | null;
+  };
+  const copy = async (who: Member) =>
+    (await must(who.db.rpc("export_my_data"))) as unknown as Copy;
+  const [mine, theirs, nothing] = await Promise.all([
+    copy(borrower),
+    copy(owner),
+    copy(stranger),
+  ]);
+  const story = ({ rental_events: events }: Copy) =>
+    (events ?? [])
+      .filter(({ action }) => !action.startsWith("offer"))
+      .map(({ action, by }) => `${action} ${by}`);
+  expect(story(mine)).toEqual([
+    "requested me",
+    "approved other",
+    "active other",
+    "returned other",
+    "completed other",
+  ]);
+  expect(story(theirs)[0]).toBe("requested other");
+  expect(JSON.stringify(mine.rental_events)).not.toContain(owner.id);
+  expect(mine.rental_photos).toContain(photo);
+  expect(theirs.rental_photos).toHaveLength(1);
+  expect(nothing).toMatchObject({ rental_events: null, rental_photos: null });
+
   expect((await files(borrower.db).remove([photo])).data).toHaveLength(1);
 });

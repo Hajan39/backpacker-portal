@@ -49,7 +49,7 @@ export function RentalPhotos({
     setFailed(false);
     const done = await run(async () => {
       for (const file of files) {
-        await addRentalPhoto(rental.id, stage, userId, file);
+        await addRentalPhoto(rental.id, stage, file);
       }
     });
     setFailed(!done);

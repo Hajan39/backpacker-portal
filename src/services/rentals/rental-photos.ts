@@ -56,23 +56,29 @@ export async function getRentalPhotos(
 }
 
 /**
- * Drawing the photo again proves that it is one, whatever the file is called,
- * and drops the place where it was taken.
+ * Drawn again here to send little and to turn any format into a JPEG. The
+ * server does it once more, because it cannot know that this happened.
  */
 export async function addRentalPhoto(
   rentalId: string,
   stage: PhotoStage,
-  userId: string,
   file: File
 ): Promise<void> {
   const photo = await redraw(file);
-  const { error } = await files().upload(
-    `${rentalId}/${stage}-${userId}-${crypto.randomUUID()}.jpg`,
-    photo,
-    { contentType: "image/jpeg", cacheControl: "300" }
+  const { data } = await supabase.auth.getSession();
+  const response = await fetch(
+    `/api/rental-photo?${new URLSearchParams({ rental: rentalId, stage })}`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${data.session?.access_token ?? ""}`,
+        "Content-Type": "image/jpeg",
+      },
+      body: photo,
+    }
   );
-  if (error) {
-    throw error;
+  if (!response.ok) {
+    throw new Error(`The photo was refused: ${response.status}`);
   }
 }
 
