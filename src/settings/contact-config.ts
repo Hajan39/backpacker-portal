@@ -79,7 +79,7 @@ export const CONTACT_CONFIG = {
     latitude: 50.0755,
     longitude: 14.4378,
     zoom: 12,
-    city: "Povrly",
+    city: "Prague",
   },
 } as const;
 
