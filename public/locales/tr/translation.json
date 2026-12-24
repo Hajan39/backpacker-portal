@@ -387,39 +387,11 @@
     }
   },
   "faq": {
-    "categories": {
-      "future": "Gelecek",
-      "general": "Genel",
-      "technical": "Teknik"
-    },
-    "features": {
-      "advancedSearch": "Gelişmiş Arama",
-      "advancedSearchDesc": "Tam metin arama; konum, fiyat, müsaitlik ve diğer ölçütlere göre filtreler.",
-      "aiRecommendations": "Yapay Zeka Önerileri",
-      "aiRecommendationsDesc": "Kullanıcı tercihlerine ve davranışına göre iş, araç ve gezgin için akıllı öneriler.",
-      "darkMode": "Karanlık Mod",
-      "darkModeDesc": "Gece daha rahat okuma ve mobil cihazlarda pil tasarrufu için karanlık mod.",
-      "estimatedVersion": "Sürüm",
-      "mobileApps": "Mobil Uygulamalar",
-      "mobileAppsDesc": "Anlık bildirimli ve daha iyi kullanıcı deneyimine sahip iOS ve Android yerel uygulamaları.",
-      "multiLanguage": "Çoklu Dil Desteği",
-      "multiLanguageDesc": "İspanyolca, Almanca, Fransızca ve diğer Avrupa dilleri için destek.",
-      "offlineSupport": "Çevrimdışı Destek",
-      "offlineSupportDesc": "Temel işlevlere çevrimdışı erişim için Service Worker, bağlantı geri gelince veri eşitleme.",
-      "pwaFeatures": "PWA Özellikleri",
-      "pwaFeaturesDesc": "Ana ekrana eklenebilen, çevrimdışı modlu ve anlık bildirimli Progressive Web App."
-    },
     "future": {
       "languages": "Hangi dilleri destekliyorsunuz?",
       "languagesAnswer": "Site 16 dilde kullanılabilir. İngilizce ve Çekçe metinleri biz yazıyoruz; diğer diller makine çevirisidir, bir şey yanlış görünüyorsa bize bildir.",
       "mobileApp": "Mobil uygulama olacak mı?",
-      "mobileAppAnswer": "Evet! Anlık bildirimli, çevrimdışı modlu ve mobil cihazlarda daha iyi bir deneyim sunan iOS ve Android yerel uygulamaları planlıyoruz.",
-      "whatsNext": "Hangi özellikleri planlıyorsunuz?",
-      "whatsNextAnswer": "Çevrimdışı kullanım, daha akıllı öneriler ve daha fazlasını planlıyoruz. Neyin eksik olduğunu geri bildirim sayfasından bize yaz."
-    },
-    "futureFeatures": {
-      "subtitle": "Backpacker Portal'ın gelecek sürümleri için hazırladıklarımız",
-      "title": "Planlanan Özellikler"
+      "mobileAppAnswer": "Uygulama mağazalarında bir uygulamamız yok. Siteyi tarayıcından ana ekranına ekleyebilirsin, uygulama gibi açılır."
     },
     "general": {
       "howToUse": "Platform nasıl kullanılır?",
@@ -429,33 +401,10 @@
       "whatIsAnswer": "Backpacker Portal, iş arayan, araç alıp satan ve topluluk kuran insanları buluşturan bir gezgin platformudur. Amaç, sırt çantalılar için güvenli ve faydalı bir ortam yaratmaktır.",
       "securityAnswer": "Giriş işlemleri Supabase Auth ile yapılır, veriler şifreli bağlantılarla iletilir ve çerez onayın senin kontrolündedir."
     },
-    "changelog": {
-      "breaking": "Uyumluluğu bozan değişiklik",
-      "bugfix": "Hata düzeltmesi",
-      "feature": "Özellik",
-      "improvement": "İyileştirme"
-    },
     "page": {
-      "subtitle": "Sık sorulan soruların yanıtları ve Backpacker Portal için planlanan özelliklere genel bakış",
+      "subtitle": "Sık sorulan soruların yanıtları",
       "heading": "SSS"
-    },
-    "priority": {
-      "high": "Yüksek",
-      "low": "Düşük",
-      "medium": "Orta"
-    },
-    "status": {
-      "completed": "Tamamlandı",
-      "in-progress": "Devam ediyor",
-      "planned": "Planlandı"
-    },
-    "technical": {
-      "performance": "Performans nasıl optimize ediliyor?",
-      "performanceAnswer": "En yüksek hız için lazy loading, kod bölme, sanal kaydırma, görsel optimizasyonu, önbellekleme ve diğer modern teknikleri kullanıyoruz.",
-      "techStack": "Hangi teknolojileri kullanıyorsunuz?",
-      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS ve Vite."
-    },
-    "viewChangelog": "Değişiklik günlüğünü gör"
+    }
   },
   "feedback": {
     "anonymous": "Anonim",
@@ -681,11 +630,11 @@
         "question": "BackpackerPortal'ı kullanmaya nasıl başlanır?"
       },
       "jobApplication": {
-        "answer": "İş ilanına tıkla, ayrıntıları oku ve işverene ulaşmak için 'İletişim' düğmesini kullan.",
+        "answer": "İlanı aç ve başvuru düğmesini kullan. İçe aktarılan ilanlar asıl sitede devam eder. Bir üyenin ilanına burada, ücretsiz hesapla başvurursun.",
         "question": "Bir işe nasıl başvurulur?"
       },
       "jobSearch": {
-        "answer": "Konum, iş türü ve diğer ölçütlere göre ara. İşverenlerle doğrudan platform üzerinden iletişime geç.",
+        "answer": "Yere, iş türüne ve konaklama gibi olanaklara göre listede veya haritada ara.",
         "question": "Yurt dışında iş nasıl bulunur?"
       },
       "messaging": {
@@ -697,15 +646,15 @@
         "resetAnswer": "Çıkış yap, Giriş ekranını aç, \"Şifremi unuttum\" seçeneğini seç ve e-postayla gönderdiğimiz bağlantıyı izle."
       },
       "profileEdit": {
-        "answer": "Ayarlar > Profil bölümüne git ve bilgilerini, fotoğraflarını ve tercihlerini düzenle.",
+        "answer": "Menüden Profil'i aç ve düzenleme düğmesini seç.",
         "question": "Profilimi nasıl düzenlerim?"
       },
       "registration": {
-        "answer": "Evet, temel üyelik tamamen ücretsiz. Bazı premium özellikler ücretli olabilir.",
+        "answer": "Evet, üyelik ücretsiz.",
         "question": "Kayıt ücretsiz mi?"
       },
       "vehiclePurchase": {
-        "answer": "Evet, platform araç alım satımına olanak tanır. Tüm işlemler güvenli ve şeffaftır.",
+        "answer": "Evet, üyeler burada araç alıp satıyor. Anlaşma ve ödeme seninle diğer kişi arasındadır, bu yüzden önce aracı ve belgelerini kontrol et.",
         "question": "Platformdan araç satın alabilir miyim?"
       }
     },
@@ -713,10 +662,6 @@
       "jobSearch": {
         "description": "Yurt dışında etkili iş arama için ipuçları.",
         "title": "İş Arama Rehberi"
-      },
-      "profile": {
-        "description": "İşverenleri ve topluluğu etkileyecek çekici bir profil oluşturmayı öğren.",
-        "title": "Kusursuz Profil Oluşturma"
       },
       "safety": {
         "description": "Yurt dışında çalışırken ve seyahat ederken güvenlikle ilgili önemli bilgiler.",

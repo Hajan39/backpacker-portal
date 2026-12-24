@@ -387,39 +387,11 @@
     }
   },
   "faq": {
-    "categories": {
-      "future": "Tương lai",
-      "general": "Chung",
-      "technical": "Kỹ thuật"
-    },
-    "features": {
-      "advancedSearch": "Tìm kiếm nâng cao",
-      "advancedSearchDesc": "Tìm kiếm toàn văn, lọc theo địa điểm, giá, tình trạng sẵn có và các tiêu chí khác.",
-      "aiRecommendations": "Gợi ý từ AI",
-      "aiRecommendationsDesc": "Gợi ý thông minh về việc làm, xe và lữ khách dựa trên sở thích và hành vi người dùng.",
-      "darkMode": "Chế độ tối",
-      "darkModeDesc": "Chế độ tối giúp đọc ban đêm dễ chịu hơn và tiết kiệm pin trên thiết bị di động.",
-      "estimatedVersion": "Phiên bản",
-      "mobileApps": "Ứng dụng di động",
-      "mobileAppsDesc": "Ứng dụng gốc cho iOS và Android với thông báo đẩy và trải nghiệm tốt hơn.",
-      "multiLanguage": "Hỗ trợ đa ngôn ngữ",
-      "multiLanguageDesc": "Hỗ trợ tiếng Tây Ban Nha, Đức, Pháp và các ngôn ngữ châu Âu khác.",
-      "offlineSupport": "Hỗ trợ ngoại tuyến",
-      "offlineSupportDesc": "Service Worker để dùng chức năng cơ bản khi ngoại tuyến, đồng bộ dữ liệu khi có kết nối trở lại.",
-      "pwaFeatures": "Tính năng PWA",
-      "pwaFeaturesDesc": "Ứng dụng web lũy tiến có thể thêm vào màn hình chính, có chế độ ngoại tuyến và thông báo đẩy."
-    },
     "future": {
       "languages": "Bạn hỗ trợ những ngôn ngữ nào?",
       "languagesAnswer": "Trang web có 16 ngôn ngữ. Tiếng Anh và tiếng Séc do chúng tôi viết; các ngôn ngữ khác được dịch bằng máy, hãy báo cho chúng tôi nếu có chỗ nào chưa đúng.",
       "mobileApp": "Sẽ có ứng dụng di động không?",
-      "mobileAppAnswer": "Có! Chúng tôi đang lên kế hoạch làm ứng dụng gốc cho iOS và Android với thông báo đẩy, chế độ ngoại tuyến và trải nghiệm tốt hơn trên thiết bị di động.",
-      "whatsNext": "Bạn định làm thêm tính năng gì?",
-      "whatsNextAnswer": "Chúng tôi đang lên kế hoạch cho việc dùng ngoại tuyến, gợi ý thông minh hơn và nhiều thứ nữa. Hãy cho chúng tôi biết trên trang góp ý bạn còn thiếu gì."
-    },
-    "futureFeatures": {
-      "subtitle": "Những gì chúng tôi đang chuẩn bị cho các phiên bản sau của Backpacker Portal",
-      "title": "Tính năng dự kiến"
+      "mobileAppAnswer": "Không có ứng dụng trên các cửa hàng ứng dụng. Bạn có thể thêm trang web vào màn hình chính từ trình duyệt và trang sẽ mở như một ứng dụng."
     },
     "general": {
       "howToUse": "Sử dụng nền tảng như thế nào?",
@@ -429,33 +401,10 @@
       "whatIsAnswer": "Backpacker Portal là nền tảng dành cho lữ khách, kết nối những người tìm việc, mua bán xe và xây dựng cộng đồng. Mục tiêu là tạo ra môi trường an toàn và hữu ích cho dân du lịch bụi.",
       "securityAnswer": "Việc đăng nhập do Supabase Auth xử lý, dữ liệu được truyền qua kết nối mã hóa và bạn kiểm soát việc đồng ý dùng cookie."
     },
-    "changelog": {
-      "breaking": "Thay đổi không tương thích",
-      "bugfix": "Sửa lỗi",
-      "feature": "Tính năng",
-      "improvement": "Cải tiến"
-    },
     "page": {
-      "subtitle": "Giải đáp câu hỏi thường gặp và tổng quan các tính năng dự kiến của Backpacker Portal",
+      "subtitle": "Giải đáp câu hỏi thường gặp",
       "heading": "Câu hỏi thường gặp"
-    },
-    "priority": {
-      "high": "Cao",
-      "low": "Thấp",
-      "medium": "Trung bình"
-    },
-    "status": {
-      "completed": "Đã hoàn thành",
-      "in-progress": "Đang thực hiện",
-      "planned": "Đã lên kế hoạch"
-    },
-    "technical": {
-      "performance": "Hiệu năng được tối ưu ra sao?",
-      "performanceAnswer": "Chúng tôi dùng lazy loading, chia tách mã, cuộn ảo, tối ưu hình ảnh, bộ nhớ đệm và các kỹ thuật hiện đại khác để đạt tốc độ tối đa.",
-      "techStack": "Bạn dùng công nghệ gì?",
-      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS và Vite."
-    },
-    "viewChangelog": "Xem nhật ký thay đổi"
+    }
   },
   "feedback": {
     "anonymous": "Ẩn danh",
@@ -681,11 +630,11 @@
         "question": "Bắt đầu dùng BackpackerPortal như thế nào?"
       },
       "jobApplication": {
-        "answer": "Nhấp vào tin tuyển dụng, đọc chi tiết rồi dùng nút 'Liên hệ' để kết nối với nhà tuyển dụng.",
+        "answer": "Mở việc làm và chọn nút ứng tuyển. Việc làm được nhập về sẽ tiếp tục trên trang gốc. Với việc do thành viên đăng, bạn ứng tuyển tại đây bằng tài khoản miễn phí.",
         "question": "Làm sao để ứng tuyển?"
       },
       "jobSearch": {
-        "answer": "Tìm theo địa điểm, loại công việc và các tiêu chí khác. Liên hệ trực tiếp với nhà tuyển dụng qua nền tảng.",
+        "answer": "Tìm theo địa điểm, loại công việc và phúc lợi như chỗ ở, trong danh sách hoặc trên bản đồ.",
         "question": "Làm sao để tìm việc ở nước ngoài?"
       },
       "messaging": {
@@ -697,15 +646,15 @@
         "resetAnswer": "Đăng xuất, mở trang Đăng nhập, chọn \"Quên mật khẩu\" rồi làm theo liên kết chúng tôi gửi qua email."
       },
       "profileEdit": {
-        "answer": "Vào Cài đặt > Hồ sơ để chỉnh sửa thông tin, ảnh và tùy chọn của bạn.",
+        "answer": "Mở Hồ sơ trong menu và chọn nút chỉnh sửa.",
         "question": "Làm sao để chỉnh sửa hồ sơ?"
       },
       "registration": {
-        "answer": "Có, đăng ký cơ bản hoàn toàn miễn phí. Một số tính năng cao cấp có thể phải trả phí.",
+        "answer": "Có, đăng ký miễn phí.",
         "question": "Đăng ký có miễn phí không?"
       },
       "vehiclePurchase": {
-        "answer": "Có, nền tảng cho phép mua bán xe. Mọi giao dịch đều an toàn và minh bạch.",
+        "answer": "Có, thành viên mua bán xe tại đây. Thỏa thuận và thanh toán là giữa bạn và người kia, vì vậy hãy kiểm tra xe và giấy tờ trước.",
         "question": "Tôi có thể mua xe qua nền tảng không?"
       }
     },
@@ -713,10 +662,6 @@
       "jobSearch": {
         "description": "Mẹo và cách tìm việc hiệu quả ở nước ngoài.",
         "title": "Cẩm nang tìm việc"
-      },
-      "profile": {
-        "description": "Tìm hiểu cách tạo hồ sơ hấp dẫn, gây ấn tượng với nhà tuyển dụng và cộng đồng.",
-        "title": "Tạo hồ sơ hoàn hảo"
       },
       "safety": {
         "description": "Thông tin quan trọng về an toàn khi làm việc và du lịch ở nước ngoài.",

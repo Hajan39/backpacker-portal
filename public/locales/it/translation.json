@@ -387,39 +387,11 @@
     }
   },
   "faq": {
-    "categories": {
-      "future": "Futuro",
-      "general": "Generale",
-      "technical": "Tecnico"
-    },
-    "features": {
-      "advancedSearch": "Ricerca avanzata",
-      "advancedSearchDesc": "Ricerca full-text, filtri per luogo, prezzo, disponibilità e altri criteri.",
-      "aiRecommendations": "Consigli IA",
-      "aiRecommendationsDesc": "Consigli intelligenti su lavori, veicoli e viaggiatori in base a preferenze e comportamento dell'utente.",
-      "darkMode": "Modalità scura",
-      "darkModeDesc": "Modalità scura per leggere meglio di notte e risparmiare batteria sui dispositivi mobili.",
-      "estimatedVersion": "Versione",
-      "mobileApps": "App mobile",
-      "mobileAppsDesc": "App native per iOS e Android con notifiche push e una UX migliore.",
-      "multiLanguage": "Supporto multilingue",
-      "multiLanguageDesc": "Supporto per spagnolo, tedesco, francese e altre lingue europee.",
-      "offlineSupport": "Uso offline",
-      "offlineSupportDesc": "Service Worker per accedere offline alle funzioni di base, sincronizzazione dei dati al ritorno della connessione.",
-      "pwaFeatures": "Funzioni PWA",
-      "pwaFeaturesDesc": "Progressive Web App con installazione sulla schermata home, modalità offline e notifiche push."
-    },
     "future": {
       "languages": "Quali lingue sono supportate?",
       "languagesAnswer": "Il sito è disponibile in 16 lingue. Inglese e ceco li scriviamo noi; le altre lingue sono tradotte automaticamente, quindi segnalaci se qualcosa non va.",
       "mobileApp": "Ci sarà un'app mobile?",
-      "mobileAppAnswer": "Sì! Stiamo progettando app native per iOS e Android con notifiche push, modalità offline e una UX migliore su mobile.",
-      "whatsNext": "Quali funzioni avete in programma?",
-      "whatsNextAnswer": "Stiamo pensando all'uso offline, a consigli più intelligenti e ad altro. Scrivici nella pagina dei commenti cosa ti manca."
-    },
-    "futureFeatures": {
-      "subtitle": "Cosa stiamo preparando per le prossime versioni di Backpacker Portal",
-      "title": "Funzioni in programma"
+      "mobileAppAnswer": "Non c'è un'app negli store. Puoi aggiungere il sito alla schermata Home dal browser e si apre come un'app."
     },
     "general": {
       "howToUse": "Come si usa la piattaforma?",
@@ -429,33 +401,10 @@
       "whatIsAnswer": "Backpacker Portal è una piattaforma per viaggiatori che riunisce ricerca di lavoro, compravendita di veicoli e community. L'obiettivo è creare un ambiente sicuro e utile per i backpacker.",
       "securityAnswer": "L'accesso è gestito da Supabase Auth, i dati viaggiano su connessioni cifrate e hai il controllo del tuo consenso ai cookie."
     },
-    "changelog": {
-      "breaking": "Modifica incompatibile",
-      "bugfix": "Correzione bug",
-      "feature": "Funzionalità",
-      "improvement": "Miglioramento"
-    },
     "page": {
-      "subtitle": "Risposte alle domande frequenti e panoramica delle funzioni in programma per Backpacker Portal",
+      "subtitle": "Risposte alle domande frequenti",
       "heading": "FAQ"
-    },
-    "priority": {
-      "high": "Alta",
-      "low": "Bassa",
-      "medium": "Media"
-    },
-    "status": {
-      "completed": "Completata",
-      "in-progress": "In corso",
-      "planned": "In programma"
-    },
-    "technical": {
-      "performance": "Come vengono ottimizzate le prestazioni?",
-      "performanceAnswer": "Usiamo lazy loading, code splitting, scorrimento virtuale, ottimizzazione delle immagini, caching e altre tecniche moderne per la massima velocità.",
-      "techStack": "Quali tecnologie usate?",
-      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS e Vite."
-    },
-    "viewChangelog": "Vedi le novità"
+    }
   },
   "feedback": {
     "anonymous": "Anonimo",
@@ -681,11 +630,11 @@
         "question": "Come iniziare a usare BackpackerPortal?"
       },
       "jobApplication": {
-        "answer": "Clicca sull'offerta, leggi i dettagli e usa il pulsante 'Contatta' per metterti in contatto con il datore di lavoro.",
+        "answer": "Apri l'offerta e usa il pulsante per candidarti. Le offerte importate proseguono sul sito originale. Per un'offerta pubblicata da un membro ti candidi qui, con un account gratuito.",
         "question": "Come ci si candida a un lavoro?"
       },
       "jobSearch": {
-        "answer": "Cerca per luogo, tipo di lavoro e altri criteri. Contatta i datori di lavoro direttamente tramite la piattaforma.",
+        "answer": "Cerca per luogo, tipo di lavoro e vantaggi come l'alloggio, in un elenco o sulla mappa.",
         "question": "Come trovare lavoro all'estero?"
       },
       "messaging": {
@@ -697,15 +646,15 @@
         "resetAnswer": "Esci, apri la pagina \"Accedi\", scegli \"Password dimenticata?\" e segui il link che ti inviamo via e-mail."
       },
       "profileEdit": {
-        "answer": "Vai su Impostazioni > Profilo e modifica informazioni, foto e preferenze.",
+        "answer": "Apri Profilo nel menu e scegli il pulsante di modifica.",
         "question": "Come modifico il mio profilo?"
       },
       "registration": {
-        "answer": "Sì, la registrazione di base è completamente gratuita. Alcune funzioni premium potrebbero essere a pagamento.",
+        "answer": "Sì, la registrazione è gratuita.",
         "question": "La registrazione è gratuita?"
       },
       "vehiclePurchase": {
-        "answer": "Sì, la piattaforma permette di comprare e vendere veicoli. Tutte le transazioni sono sicure e trasparenti.",
+        "answer": "Sì, qui i membri comprano e vendono veicoli. L'accordo e il pagamento sono tra te e l'altra persona, quindi controlla prima il veicolo e i documenti.",
         "question": "Posso comprare un veicolo tramite la piattaforma?"
       }
     },
@@ -713,10 +662,6 @@
       "jobSearch": {
         "description": "Consigli e trucchi per cercare lavoro all'estero in modo efficace.",
         "title": "Guida alla ricerca di lavoro"
-      },
-      "profile": {
-        "description": "Scopri come creare un profilo accattivante che colpisca datori di lavoro e community.",
-        "title": "Creare il profilo perfetto"
       },
       "safety": {
         "description": "Informazioni importanti sulla sicurezza quando si lavora e si viaggia all'estero.",

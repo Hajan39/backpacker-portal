@@ -387,39 +387,11 @@
     }
   },
   "faq": {
-    "categories": {
-      "future": "향후 계획",
-      "general": "일반",
-      "technical": "기술"
-    },
-    "features": {
-      "advancedSearch": "고급 검색",
-      "advancedSearchDesc": "전체 텍스트 검색과 위치, 가격, 이용 가능 여부 등의 조건 필터.",
-      "aiRecommendations": "AI 추천",
-      "aiRecommendationsDesc": "사용자의 취향과 행동을 바탕으로 일자리, 차량, 여행자를 똑똑하게 추천해요.",
-      "darkMode": "다크 모드",
-      "darkModeDesc": "밤에 읽기 편하고 모바일 기기의 배터리도 아껴 주는 다크 모드.",
-      "estimatedVersion": "버전",
-      "mobileApps": "모바일 앱",
-      "mobileAppsDesc": "푸시 알림과 더 나은 사용성을 갖춘 iOS, Android 네이티브 앱.",
-      "multiLanguage": "다국어 지원",
-      "multiLanguageDesc": "스페인어, 독일어, 프랑스어 등 유럽 언어 지원.",
-      "offlineSupport": "오프라인 지원",
-      "offlineSupportDesc": "Service Worker로 기본 기능을 오프라인에서도 사용하고, 연결이 복구되면 데이터를 동기화해요.",
-      "pwaFeatures": "PWA 기능",
-      "pwaFeaturesDesc": "홈 화면 설치, 오프라인 모드, 푸시 알림을 지원하는 프로그레시브 웹 앱."
-    },
     "future": {
       "languages": "어떤 언어를 지원하나요?",
       "languagesAnswer": "이 사이트는 16개 언어로 제공돼요. 영어와 체코어는 직접 작성하고, 나머지 언어는 기계 번역이에요. 어색한 표현이 있으면 알려 주세요.",
       "mobileApp": "모바일 앱이 나오나요?",
-      "mobileAppAnswer": "네! 푸시 알림, 오프라인 모드, 모바일에 더 편한 사용성을 갖춘 iOS, Android 네이티브 앱을 계획하고 있어요.",
-      "whatsNext": "어떤 기능을 준비하고 있나요?",
-      "whatsNextAnswer": "오프라인 사용, 더 똑똑한 추천 등을 계획하고 있어요. 아쉬운 점은 피드백 페이지에서 알려 주세요."
-    },
-    "futureFeatures": {
-      "subtitle": "Backpacker Portal의 다음 버전을 위해 준비 중인 기능",
-      "title": "예정된 기능"
+      "mobileAppAnswer": "앱 스토어에는 앱이 없어요. 브라우저에서 사이트를 홈 화면에 추가하면 앱처럼 열려요."
     },
     "general": {
       "howToUse": "플랫폼은 어떻게 이용하나요?",
@@ -429,33 +401,10 @@
       "whatIsAnswer": "Backpacker Portal은 일자리를 찾고, 차량을 사고팔고, 커뮤니티를 만드는 사람들을 이어 주는 여행자용 플랫폼이에요. 배낭여행자에게 안전하고 유용한 공간을 만드는 것이 목표예요.",
       "securityAnswer": "로그인은 Supabase Auth가 처리하고, 데이터는 암호화된 연결로 전송되며, 쿠키 동의는 직접 관리할 수 있어요."
     },
-    "changelog": {
-      "breaking": "호환되지 않는 변경",
-      "bugfix": "버그 수정",
-      "feature": "새 기능",
-      "improvement": "개선"
-    },
     "page": {
-      "subtitle": "자주 묻는 질문에 대한 답변과 Backpacker Portal의 예정 기능 안내",
+      "subtitle": "자주 묻는 질문에 대한 답변",
       "heading": "자주 묻는 질문"
-    },
-    "priority": {
-      "high": "높음",
-      "low": "낮음",
-      "medium": "보통"
-    },
-    "status": {
-      "completed": "완료",
-      "in-progress": "진행 중",
-      "planned": "예정"
-    },
-    "technical": {
-      "performance": "성능은 어떻게 최적화하나요?",
-      "performanceAnswer": "지연 로딩, 코드 분할, 가상 스크롤, 이미지 최적화, 캐싱 등 최신 기법으로 속도를 최대한 높여요.",
-      "techStack": "어떤 기술을 사용하나요?",
-      "stackAnswer": "React 19, TypeScript, TanStack Router, Supabase, Tailwind CSS, Vite를 사용해요."
-    },
-    "viewChangelog": "변경 내역 보기"
+    }
   },
   "feedback": {
     "anonymous": "익명",
@@ -681,11 +630,11 @@
         "question": "BackpackerPortal은 어떻게 시작하나요?"
       },
       "jobApplication": {
-        "answer": "채용 공고를 클릭해 내용을 읽고 ‘연락하기’ 버튼으로 고용주에게 연락하세요.",
+        "answer": "일자리를 열고 지원 버튼을 선택하세요. 가져온 일자리는 원래 사이트에서 이어져요. 회원이 올린 일자리는 무료 계정으로 여기서 지원해요.",
         "question": "일자리에는 어떻게 지원하나요?"
       },
       "jobSearch": {
-        "answer": "지역, 직종 등의 조건으로 검색하세요. 플랫폼에서 고용주에게 직접 연락할 수 있어요.",
+        "answer": "장소, 일의 종류, 숙소 같은 혜택으로 목록이나 지도에서 검색하세요.",
         "question": "해외 일자리는 어떻게 찾나요?"
       },
       "messaging": {
@@ -697,15 +646,15 @@
         "resetAnswer": "로그아웃한 뒤 로그인 화면에서 ‘비밀번호를 잊었나요’를 선택하고, 이메일로 받은 링크를 따라 진행하세요."
       },
       "profileEdit": {
-        "answer": "설정 > 프로필에서 정보, 사진, 환경설정을 수정하세요.",
+        "answer": "메뉴에서 프로필을 열고 수정 버튼을 선택하세요.",
         "question": "프로필은 어떻게 수정하나요?"
       },
       "registration": {
-        "answer": "네, 기본 가입은 완전히 무료예요. 일부 프리미엄 기능은 유료일 수 있어요.",
+        "answer": "네, 가입은 무료예요.",
         "question": "가입은 무료인가요?"
       },
       "vehiclePurchase": {
-        "answer": "네, 플랫폼에서 차량을 사고팔 수 있어요. 모든 거래는 안전하고 투명해요.",
+        "answer": "네, 회원들이 여기서 차량을 사고팔아요. 합의와 결제는 당사자끼리 하므로 먼저 차량과 서류를 확인하세요.",
         "question": "플랫폼에서 차량을 살 수 있나요?"
       }
     },
@@ -713,10 +662,6 @@
       "jobSearch": {
         "description": "해외에서 효과적으로 일자리를 구하는 팁과 요령.",
         "title": "구직 가이드"
-      },
-      "profile": {
-        "description": "고용주와 커뮤니티의 눈길을 끄는 매력적인 프로필 작성법을 알아보세요.",
-        "title": "완벽한 프로필 만들기"
       },
       "safety": {
         "description": "해외에서 일하고 여행할 때 꼭 알아야 할 안전 정보.",

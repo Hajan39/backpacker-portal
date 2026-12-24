@@ -1,9 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import {
-  formatCount,
-  getLandingStats,
-} from "@/services/stats/landing-stats-service";
+import { JobsService } from "@/services/jobs/jobs-service";
+import { formatCount } from "@/services/stats/landing-stats-service";
 
 /**
  * Homepage facts strip. The job count is live and only shown when available
@@ -13,14 +11,14 @@ import {
 export function LandingStats() {
   const { t } = useTranslation();
 
-  const { data, isLoading } = useQuery({
+  // The same count as the job list shows, so the two can never disagree.
+  const { data: jobs, isLoading } = useQuery({
     queryKey: ["landing-stats"],
-    queryFn: getLandingStats,
+    queryFn: () => JobsService.countJobs(),
     staleTime: 1000 * 60 * 30,
     gcTime: 1000 * 60 * 60,
   });
 
-  const jobs = data?.jobs;
   const facts = [
     {
       key: "free",

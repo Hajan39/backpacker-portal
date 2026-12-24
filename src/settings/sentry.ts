@@ -111,11 +111,15 @@ export function initSentry(): void {
       queue = [];
     });
   };
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(start, { timeout: LOAD_DELAY_MS });
-  } else {
-    setTimeout(start, LOAD_DELAY_MS);
-  }
+  // The first idle moment comes while the page still waits for its data, and
+  // on a slow phone the SDK would then compete with that data.
+  setTimeout(() => {
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(start, { timeout: LOAD_DELAY_MS });
+    } else {
+      start();
+    }
+  }, LOAD_DELAY_MS);
 }
 
 // Utility funkce pro manuální error reporting
