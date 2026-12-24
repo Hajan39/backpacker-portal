@@ -2,7 +2,7 @@
 
 A travel job board, marketplace and community for backpackers: seasonal,
 working-holiday and remote jobs (imported daily and posted by members), buy/sell
-listings (vehicles and gear), travel plans, travel logs and in-app messaging.
+listings (vehicles and gear), lending of gear between members, travel plans, travel logs and in-app messaging.
 Production: <https://www.backpackerportal.com>.
 
 ## Architecture
@@ -119,7 +119,7 @@ previous app version.
 | Schedule | Job | Where |
 | --- | --- | --- |
 | daily 03:00 | Import jobs | `scrape-jobs.yml` |
-| daily 04:00 | Delete expired and stale imported jobs | `cleanup-jobs.yml` |
+| daily 04:00 | Delete expired and stale imported jobs, remind about rentals and expire unanswered requests | `cleanup-jobs.yml` |
 | Sunday 02:17 | Schema backup | `db-backup.yml` |
 | daily 08:00 | Database keep-alive | Vercel cron `/api/keep-alive` |
 | daily 16:00 | Notifications that were not delivered at once | Vercel cron `/api/notify` |
@@ -133,6 +133,31 @@ travel plan. The bell reads that table live. The member who caused it also calls
 `POST /api/notify`, which sends the e-mail and the push; whatever is missed goes
 out with the daily run. Texts live under `activity` in `public/locales`: run
 `npm run i18n:notifications` after changing them.
+
+## Lending between members
+
+One thing is one row in `listings`, whether it is for sale, for rent or both.
+`listing_rentals` holds the terms, `rentals` one row per request, `rental_periods`
+the taken days and `rental_events` who did what and when.
+
+- Members never write to `rentals` or `rental_events`. Everything goes through
+  functions (`request_rental`, `answer_rental`, `cancel_rental`,
+  `advance_rental` and others) that take the person from `auth.uid()`, check the
+  whole situation again and lock the listing first.
+- Two approved rentals cannot share a day: an exclusion constraint on
+  `rental_periods` refuses it, whatever the application does. Both the first and
+  the last day count.
+- `pending → approved → active → returned → completed`; `rejected`, `cancelled`
+  and `expired` are ends. Only the owner confirms the handover and the end.
+- Price, deposit and currency are copied into the request, so a later change of
+  the offer does not touch it. No money goes through the site.
+- An approved rental blocks selling and deleting the thing. A sale declines
+  whoever still waits.
+- Photos of the condition are in the private bucket `rental-photos`, read
+  through links that expire in five minutes. The bucket limits size and declared
+  type; the content is not inspected on the server.
+
+Turn it off with `ready: false` for `rentals` in `src/settings/features.ts`.
 
 ## Operations
 

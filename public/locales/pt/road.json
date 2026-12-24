@@ -28,5 +28,9 @@
   "watches": {
     "title": "Alertas do mercado",
     "text": "Avisamos quando aparecer o que procura."
+  },
+  "rentals": {
+    "title": "Equipamento para pedir emprestado",
+    "text": "Peça emprestada uma tenda por uma semana ou empreste a sua."
   }
 }

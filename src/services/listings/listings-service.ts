@@ -10,6 +10,7 @@ import type {
   ListingOffer,
   ListingOfferWithListing,
   ListingQueryOptions,
+  ListingRental,
   ListingSale,
   ListingStats,
   ListingTransfer,
@@ -70,6 +71,8 @@ function assertParticipant(
 const LISTING_SELECT =
   "*, listing_vehicle_details(*), listing_sales(*), listing_locations(*)";
 
+const RENT_SELECT = `${LISTING_SELECT}, listing_rentals!inner(*)` as const;
+
 // Batch size when scanning for listings that match client-side filters.
 const FILTER_SCAN_BATCH = 200;
 
@@ -80,6 +83,7 @@ type ListingRow = Listing & {
     | null;
   listing_sales?: ListingSale[] | null;
   listing_locations?: ListingLocation[] | null;
+  listing_rentals?: ListingRental | null;
 };
 
 /**
@@ -94,9 +98,13 @@ function toListingWithDetails(
     listing_vehicle_details: vehicle,
     listing_sales: sales,
     listing_locations: rawLocations,
+    listing_rentals: rental,
     ...listing
   } = row;
   const result: ListingWithDetails = { ...listing };
+  if (rental) {
+    result.rental = rental;
+  }
 
   if (listing.category === "vehicle") {
     result.vehicle_details =
@@ -320,15 +328,19 @@ function buildClientChecks(options?: ListingQueryOptions): ListingCheck[] {
   } = filters;
   const model = filters.model?.toLowerCase();
   const location = filters.location?.toLowerCase();
+  const priceOf = (l: ListingWithDetails) =>
+    options?.forRent ? l.rental?.price_per_day : l.sale?.price;
 
   if (minPrice !== undefined) {
-    checks.push((l) => Boolean(l.sale && l.sale.price >= minPrice));
+    checks.push((l) => (priceOf(l) ?? Number.NEGATIVE_INFINITY) >= minPrice);
   }
   if (maxPrice !== undefined) {
-    checks.push((l) => Boolean(l.sale && l.sale.price <= maxPrice));
+    checks.push((l) => (priceOf(l) ?? Number.POSITIVE_INFINITY) <= maxPrice);
   }
   if (currency) {
-    checks.push((l) => l.sale?.currency === currency);
+    checks.push(
+      (l) => (options?.forRent ? l.rental : l.sale)?.currency === currency
+    );
   }
   if (make) {
     checks.push((l) => l.vehicle_details?.make === make);
@@ -389,10 +401,16 @@ async function fetchActiveListings(
   options: ListingQueryOptions | undefined,
   range: { from: number; to: number } | null
 ): Promise<ListingWithDetails[]> {
-  let query = supabase
-    .from("listings")
-    .select(LISTING_SELECT)
-    .eq("status", "for_sale");
+  // Only the lending catalogue asks for the terms of lending, so the
+  // marketplace does not depend on that table.
+  const source = supabase.from("listings");
+  let query = options?.forRent
+    ? source
+        .select(RENT_SELECT)
+        .eq("listing_rentals.active", true)
+        .in("status", ["owned", "for_sale"])
+        .neq("category", "vehicle")
+    : source.select(LISTING_SELECT).eq("status", "for_sale");
 
   const { category, condition, search } = options?.filters ?? {};
   if (category) {

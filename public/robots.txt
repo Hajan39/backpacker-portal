@@ -9,6 +9,7 @@ Content-Signal: search=yes, ai-input=yes
 Allow: /
 Allow: /marketplace/jobs
 Allow: /marketplace/listings
+Allow: /marketplace/rentals
 Allow: /travel
 Allow: /travel-logs
 Allow: /community

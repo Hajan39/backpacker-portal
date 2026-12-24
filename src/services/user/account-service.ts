@@ -1,3 +1,4 @@
+import { deleteMyRentalPhotos } from "@/services/rentals/rental-photos";
 import { supabase } from "@/settings/supabase";
 
 // Every upload goes to a folder named after the member.
@@ -38,6 +39,8 @@ export async function exportMyData(): Promise<Blob> {
 
 /** Deletes the account for good, files first: afterwards nobody may. */
 export async function deleteMyAccount(userId: string): Promise<void> {
+  // First, because it refuses while something is lent.
+  await deleteMyRentalPhotos(userId);
   await deleteFiles(userId);
   const { error } = await supabase.rpc("delete_my_account");
   if (error) {

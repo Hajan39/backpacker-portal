@@ -407,9 +407,7 @@
       "offlineSupport": "Hỗ trợ ngoại tuyến",
       "offlineSupportDesc": "Service Worker để dùng chức năng cơ bản khi ngoại tuyến, đồng bộ dữ liệu khi có kết nối trở lại.",
       "pwaFeatures": "Tính năng PWA",
-      "pwaFeaturesDesc": "Ứng dụng web lũy tiến có thể thêm vào màn hình chính, có chế độ ngoại tuyến và thông báo đẩy.",
-      "vehicleRental": "Thuê xe",
-      "vehicleRentalDesc": "Mở rộng chợ hiện tại với dịch vụ thuê xe ngắn hạn và dài hạn, kèm bảo hiểm và hệ thống đánh giá."
+      "pwaFeaturesDesc": "Ứng dụng web lũy tiến có thể thêm vào màn hình chính, có chế độ ngoại tuyến và thông báo đẩy."
     },
     "future": {
       "languages": "Bạn hỗ trợ những ngôn ngữ nào?",
@@ -417,7 +415,7 @@
       "mobileApp": "Sẽ có ứng dụng di động không?",
       "mobileAppAnswer": "Có! Chúng tôi đang lên kế hoạch làm ứng dụng gốc cho iOS và Android với thông báo đẩy, chế độ ngoại tuyến và trải nghiệm tốt hơn trên thiết bị di động.",
       "whatsNext": "Bạn định làm thêm tính năng gì?",
-      "whatsNextAnswer": "Chúng tôi dự định thêm thuê xe, hỗ trợ ngoại tuyến, chế độ tối, tính năng PWA, tìm kiếm nâng cao, gợi ý từ AI và nhiều hơn nữa. Hãy theo dõi lộ trình phát triển!"
+      "whatsNextAnswer": "Chúng tôi đang lên kế hoạch cho việc dùng ngoại tuyến, gợi ý thông minh hơn và nhiều thứ nữa. Hãy cho chúng tôi biết trên trang góp ý bạn còn thiếu gì."
     },
     "futureFeatures": {
       "subtitle": "Những gì chúng tôi đang chuẩn bị cho các phiên bản sau của Backpacker Portal",
@@ -1337,7 +1335,17 @@
     "createNewTitle": "Tạo tin mới",
     "loginToCreate": "Đăng nhập để tạo tin",
     "offerLoginRequired": "Bạn cần đăng nhập để trả giá",
-    "offerInvalidPrice": "Vui lòng nhập giá hợp lệ"
+    "offerInvalidPrice": "Vui lòng nhập giá hợp lệ",
+    "rental": {
+      "tab": "Cho mượn",
+      "buy": "Mua",
+      "rent": "Mượn",
+      "forRent": "Có cho mượn",
+      "perDay": "{{price}} mỗi ngày",
+      "free": "Mượn miễn phí",
+      "open": "Đồ đang cho mượn hoặc đã hứa cho người khác. Hãy hoàn tất hoặc hủy lượt đó trước.",
+      "vehicle": "Món này đang được cho mượn, nhưng xe cộ thì không được. Hãy tắt cho mượn trước."
+    }
   },
   "location": {
     "backToCountries": "← Quay lại danh sách quốc gia",
@@ -1361,9 +1369,6 @@
     },
     "subtitle": "Tìm mọi thứ bạn cần cho chuyến du lịch bụi",
     "title": "Chợ của dân du lịch bụi",
-    "vehicles": {
-      "description": "Mua, bán hoặc thuê xe cho chuyến đi của bạn"
-    },
     "viewToggle": {
       "combined": "Kết hợp",
       "combinedView": "Xem kết hợp",
@@ -1561,7 +1566,8 @@
       "export": "Tải dữ liệu của tôi",
       "delete": "Xóa tài khoản",
       "confirm": "Hồ sơ, tin rao bán, tin tuyển dụng, tin nhắn, kế hoạch du lịch và ảnh của bạn sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
-      "failed": "Không thể xóa tài khoản. Vui lòng thử lại."
+      "failed": "Không thể xóa tài khoản. Vui lòng thử lại.",
+      "rentalOpen": "Bạn đang có đồ cho mượn hoặc đang mượn. Hãy hoàn tất lượt mượn trước, sau đó mới xóa được tài khoản."
     }
   },
   "travel": {
@@ -1941,7 +1947,19 @@
     "ride_declined": "Yêu cầu tham gia chuyến {{title}} của bạn bị từ chối",
     "ride_cancelled": "Chuyến {{title}} đã bị hủy",
     "review_pending": "Một đánh giá về nhà tuyển dụng đang chờ duyệt",
-    "ride_withdrawn": "Có người đã bỏ chỗ trong chuyến {{title}} của bạn"
+    "ride_withdrawn": "Có người đã bỏ chỗ trong chuyến {{title}} của bạn",
+    "rental_request": "Có người muốn mượn {{title}}",
+    "rental_changed": "Có người đã đổi ngày trong yêu cầu mượn {{title}}",
+    "rental_approved": "Bạn được mượn {{title}}",
+    "rental_declined": "Yêu cầu mượn {{title}} của bạn đã bị từ chối",
+    "rental_cancelled": "Lượt mượn {{title}} đã bị hủy",
+    "rental_expired": "Không ai xác nhận lượt mượn {{title}} kịp thời",
+    "rental_active": "{{title}} đã được giao cho bạn",
+    "rental_returned": "{{title}} đã được trả. Hãy xác nhận bạn đã nhận lại.",
+    "rental_completed": "Lượt mượn {{title}} đã hoàn tất",
+    "rental_starts": "Lượt mượn {{title}} sắp bắt đầu",
+    "rental_ends": "Lượt mượn {{title}} sắp kết thúc",
+    "rental_overdue": "{{title}} đã quá hạn trả"
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",

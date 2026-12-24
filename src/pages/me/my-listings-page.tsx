@@ -1,11 +1,12 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { DollarSign, Package, ShoppingBag, Tag } from "lucide-react";
+import { DollarSign, Package, ShoppingBag, Tag, Tent } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { ListingsList } from "@/components/listings/listings-list";
 import { MyOffersList } from "@/components/listings/my-offers-list";
+import { MyRentals } from "@/components/rentals/my-rentals";
 import { RateDeals } from "@/components/reviews/rate-deals";
 import { SEOHead } from "@/components/seo/seo-head";
 import { ConfirmDialog } from "@/components/ui/alert-dialog";
@@ -17,7 +18,10 @@ import {
   deleteListing,
   getMyListings,
 } from "@/services/listings/listings-service";
+import { getRentalOffers } from "@/services/rentals/rentals-service";
+import { isFeatureEnabled } from "@/settings/features";
 import type { ListingWithDetails } from "@/types/listings";
+import { rentalRefusal } from "@/utils/rental-refusal";
 import { showError, showSuccess } from "@/utils/toast";
 
 const MyListingsPage: React.FC = () => {
@@ -38,6 +42,10 @@ const MyListingsPage: React.FC = () => {
     item.link.startsWith("/me/listings/")
   ).length;
   const unreadAsBuyer = offerNews.length - unreadAsSeller;
+  const lending = isFeatureEnabled("rentals");
+  const rentalNews = useNotifications().unread.filter((item) =>
+    item.link.startsWith("/me/rentals/")
+  ).length;
 
   // Get active tab from URL or default to "listings"
   const activeTab = (search as { tab?: string })?.tab || "listings";
@@ -52,6 +60,13 @@ const MyListingsPage: React.FC = () => {
       try {
         const data = await getMyListings(currentUser.id);
         setListings(data);
+        if (lending) {
+          // Only a badge: without it the list is still the list.
+          const offers = await getRentalOffers(data.map(({ id }) => id)).catch(
+            () => ({}) as Awaited<ReturnType<typeof getRentalOffers>>
+          );
+          setListings(data.map((l) => ({ ...l, rental: offers[l.id] })));
+        }
       } catch (err) {
         console.error("Error loading listings:", err);
         setError(t("listings.my.loadError", "Failed to load listings"));
@@ -61,7 +76,7 @@ const MyListingsPage: React.FC = () => {
     };
 
     loadListings();
-  }, [currentUser, t]);
+  }, [currentUser, t, lending]);
 
   const handleEdit = (listing: ListingWithDetails) => {
     navigate({
@@ -88,7 +103,10 @@ const MyListingsPage: React.FC = () => {
           );
         } catch (err) {
           console.error("Error deleting listing:", err);
-          showError(t("listings.delete.error", "Failed to delete listing"));
+          showError(
+            rentalRefusal(t, err) ??
+              t("listings.delete.error", "Failed to delete listing")
+          );
         }
       },
     });
@@ -148,7 +166,9 @@ const MyListingsPage: React.FC = () => {
       <RateDeals />
       {/* Tabs */}
       <Tabs onValueChange={handleTabChange} value={activeTab}>
-        <TabsList className="mb-6 grid w-full grid-cols-2">
+        <TabsList
+          className={`mb-6 grid h-auto w-full ${lending ? "grid-cols-3" : "grid-cols-2"}`}
+        >
           <TabsTrigger className="relative" value="listings">
             <Package className="mr-2 h-4 w-4" />
             {t("listings.tabs.myListings", "My Listings")}
@@ -169,6 +189,17 @@ const MyListingsPage: React.FC = () => {
               </span>
             )}
           </TabsTrigger>
+          {lending && (
+            <TabsTrigger className="relative" value="rentals">
+              <Tent className="mr-2 h-4 w-4" />
+              {t("listings.rental.tab", "Lending")}
+              {rentalNews > 0 && (
+                <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+                  {rentalNews > 99 ? "99+" : rentalNews}
+                </span>
+              )}
+            </TabsTrigger>
+          )}
         </TabsList>
 
         {/* My Listings Tab */}
@@ -239,6 +270,12 @@ const MyListingsPage: React.FC = () => {
         <TabsContent value="offers">
           {currentUser && <MyOffersList buyerId={currentUser.id} />}
         </TabsContent>
+
+        {lending && (
+          <TabsContent value="rentals">
+            <MyRentals userId={currentUser.id} />
+          </TabsContent>
+        )}
       </Tabs>
 
       {/* Delete Confirmation Dialog */}

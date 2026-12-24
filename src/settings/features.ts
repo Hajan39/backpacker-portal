@@ -7,6 +7,7 @@ import {
   type LucideIcon,
   MapPin,
   Star,
+  Tent,
   Users,
 } from "lucide-react";
 
@@ -19,6 +20,7 @@ export type FeatureId =
   | "watches"
   | "nearby"
   | "rides"
+  | "rentals"
   | "employers"
   | "budget"
   | "checklist"
@@ -35,6 +37,7 @@ type Feature = {
 export const FEATURES: Feature[] = [
   { id: "nearby", path: "/nearby", icon: MapPin, ready: true },
   { id: "rides", path: "/rides", icon: Users, ready: true },
+  { id: "rentals", path: "/marketplace/rentals", icon: Tent, ready: true },
   { id: "employers", path: "/employers", icon: Star, ready: true },
   { id: "budget", path: "/tools/budget", icon: Calculator, ready: true },
   { id: "checklist", path: "/tools/checklist", icon: ListChecks, ready: true },

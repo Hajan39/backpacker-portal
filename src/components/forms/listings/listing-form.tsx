@@ -29,6 +29,7 @@ import {
   getListingCategoryLabel,
   getListingConditionLabel,
 } from "@/utils/listing-labels";
+import { rentalRefusal } from "@/utils/rental-refusal";
 
 const MIN_VEHICLE_YEAR = 1900;
 
@@ -260,7 +261,8 @@ export function ListingForm({
       } catch (error) {
         console.error("Failed to save listing:", error);
         setSubmitError(
-          t("listings.form.saveError", "Failed to save the listing.")
+          rentalRefusal(t, error) ??
+            t("listings.form.saveError", "Failed to save the listing.")
         );
       }
     },

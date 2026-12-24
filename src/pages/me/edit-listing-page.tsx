@@ -10,6 +10,7 @@ import {
 } from "@/components/forms/listings/listing-form";
 import { OffersList } from "@/components/listings/offers-list";
 import { TransferStatus } from "@/components/listings/transfer-status";
+import { RentalSettings } from "@/components/rentals/rental-offer-form";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,8 +24,10 @@ import {
   unpublishListing,
   updateListing,
 } from "@/services/listings/listings-service";
+import { isFeatureEnabled } from "@/settings/features";
 import type { CreateListingData } from "@/types/listings";
 import { getListingStatusLabel } from "@/utils/listing-labels";
+import { rentalRefusal } from "@/utils/rental-refusal";
 
 const EditListingPage: React.FC = () => {
   const { t } = useTranslation();
@@ -105,7 +108,10 @@ const EditListingPage: React.FC = () => {
       navigate({ to: "/me/listings" });
     } catch (err) {
       console.error("Error deleting listing:", err);
-      setError(t("listings.delete.error", "Failed to delete listing"));
+      setError(
+        rentalRefusal(t, err) ??
+          t("listings.delete.error", "Failed to delete listing")
+      );
     }
   };
 
@@ -220,6 +226,11 @@ const EditListingPage: React.FC = () => {
           onSubmit={handleSubmit}
           submitLabel={t("common.saveChanges", "Save Changes")}
         />
+
+        {isFeatureEnabled("rentals") &&
+          (listing.status === "owned" || listing.status === "for_sale") && (
+            <RentalSettings listing={listing} />
+          )}
 
         {/* Offers Section */}
         {listing.status === "for_sale" && (

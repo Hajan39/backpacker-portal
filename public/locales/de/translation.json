@@ -407,9 +407,7 @@
       "offlineSupport": "Offline-Unterstützung",
       "offlineSupportDesc": "Service Worker für den Offline-Zugriff auf Grundfunktionen, Datensynchronisierung, sobald die Verbindung wieder da ist.",
       "pwaFeatures": "PWA-Funktionen",
-      "pwaFeaturesDesc": "Progressive Web App mit Installation auf dem Startbildschirm, Offline-Modus und Push-Benachrichtigungen.",
-      "vehicleRental": "Fahrzeugvermietung",
-      "vehicleRentalDesc": "Erweiterung des Marktplatzes um die kurz- und langfristige Fahrzeugmiete mit Versicherung und Bewertungssystem."
+      "pwaFeaturesDesc": "Progressive Web App mit Installation auf dem Startbildschirm, Offline-Modus und Push-Benachrichtigungen."
     },
     "future": {
       "languages": "Welche Sprachen unterstützt ihr?",
@@ -417,7 +415,7 @@
       "mobileApp": "Wird es eine App geben?",
       "mobileAppAnswer": "Ja! Wir planen native Apps für iOS und Android mit Push-Benachrichtigungen, Offline-Modus und besserer UX auf Mobilgeräten.",
       "whatsNext": "Welche Funktionen plant ihr?",
-      "whatsNextAnswer": "Wir planen Fahrzeugvermietung, Offline-Unterstützung, Dunkelmodus, PWA-Funktionen, erweiterte Suche, KI-Empfehlungen und vieles mehr. Verfolge unsere Roadmap!"
+      "whatsNextAnswer": "Wir planen die Nutzung ohne Internet, klügere Empfehlungen und mehr. Schreib uns auf der Feedbackseite, was dir fehlt."
     },
     "futureFeatures": {
       "subtitle": "Was wir für künftige Versionen von Backpacker Portal vorbereiten",
@@ -1337,7 +1335,17 @@
     "createNewTitle": "Neue Anzeige erstellen",
     "loginToCreate": "Melde dich an, um eine Anzeige zu erstellen",
     "offerLoginRequired": "Du musst angemeldet sein, um ein Angebot zu machen",
-    "offerInvalidPrice": "Gib einen gültigen Preis ein"
+    "offerInvalidPrice": "Gib einen gültigen Preis ein",
+    "rental": {
+      "tab": "Verleih",
+      "buy": "Kaufen",
+      "rent": "Ausleihen",
+      "forRent": "Zum Ausleihen",
+      "perDay": "{{price}} pro Tag",
+      "free": "Kostenlos ausleihen",
+      "open": "Diese Sache ist verliehen oder jemandem zugesagt. Schließ diese Ausleihe zuerst ab oder storniere sie.",
+      "vehicle": "Diese Sache wird zum Ausleihen angeboten, und bei Fahrzeugen geht das nicht. Schalte zuerst den Verleih aus."
+    }
   },
   "location": {
     "backToCountries": "← Zurück zu den Ländern",
@@ -1361,9 +1369,6 @@
     },
     "subtitle": "Alles, was du für deine Backpacking-Abenteuer brauchst",
     "title": "Backpacker-Marktplatz",
-    "vehicles": {
-      "description": "Fahrzeuge für deine Reisen kaufen, verkaufen oder mieten"
-    },
     "viewToggle": {
       "combined": "Kombiniert",
       "combinedView": "Kombinierte Ansicht",
@@ -1567,7 +1572,8 @@
       "export": "Meine Daten herunterladen",
       "delete": "Konto löschen",
       "confirm": "Dein Profil, deine Anzeigen, Jobangebote, Nachrichten, Reisepläne und Fotos werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
-      "failed": "Das Konto konnte nicht gelöscht werden. Bitte versuche es erneut."
+      "failed": "Das Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "rentalOpen": "Du hast etwas verliehen oder ausgeliehen. Schließ zuerst die Ausleihe ab, dann kannst du das Konto löschen."
     }
   },
   "terms": {
@@ -1953,7 +1959,19 @@
     "ride_declined": "Deine Anfrage für die Fahrt {{title}} wurde abgelehnt",
     "ride_cancelled": "Die Fahrt {{title}} wurde abgesagt",
     "review_pending": "Eine Arbeitgeber-Bewertung wartet auf Freigabe",
-    "ride_withdrawn": "In deiner Fahrt {{title}} ist ein vergebener Platz wieder frei"
+    "ride_withdrawn": "In deiner Fahrt {{title}} ist ein vergebener Platz wieder frei",
+    "rental_request": "Jemand möchte {{title}} ausleihen",
+    "rental_changed": "Jemand hat die Tage seiner Anfrage für {{title}} geändert",
+    "rental_approved": "Du kannst {{title}} ausleihen",
+    "rental_declined": "Deine Anfrage, {{title}} auszuleihen, wurde abgelehnt",
+    "rental_cancelled": "Die Ausleihe von {{title}} wurde storniert",
+    "rental_expired": "Die Ausleihe von {{title}} wurde nicht rechtzeitig bestätigt",
+    "rental_active": "{{title}} wurde an dich übergeben",
+    "rental_returned": "{{title}} wurde zurückgegeben. Bestätige, dass du die Sache hast.",
+    "rental_completed": "Die Ausleihe von {{title}} ist abgeschlossen",
+    "rental_starts": "Die Ausleihe von {{title}} beginnt bald",
+    "rental_ends": "Die Ausleihe von {{title}} endet bald",
+    "rental_overdue": "{{title}} sollte schon zurück sein"
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",

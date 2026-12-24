@@ -29,6 +29,7 @@ const STATIC_PAGES: Record<string, string> = {
   "/": "2026-12-23",
   "/marketplace/jobs": "2026-12-23",
   "/marketplace/listings": "2026-12-23",
+  "/marketplace/rentals": "2026-12-24",
   "/community": "2026-12-23",
   "/travel": "2026-12-23",
   "/travel-logs": "2026-12-23",
@@ -39,9 +40,9 @@ const STATIC_PAGES: Record<string, string> = {
   "/info/about": "2026-12-23",
   "/info/contact": "2026-12-23",
   "/info/help": "2026-12-23",
-  "/faq": "2026-12-23",
-  "/legal/privacy-policy": "2026-12-23",
-  "/legal/terms-of-service": "2026-12-22",
+  "/faq": "2026-12-24",
+  "/legal/privacy-policy": "2026-12-24",
+  "/legal/terms-of-service": "2026-12-24",
   "/legal/cookies": "2026-12-22",
 };
 // These show the newest jobs, so they change with them.
