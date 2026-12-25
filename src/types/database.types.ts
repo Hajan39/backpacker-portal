@@ -1218,6 +1218,20 @@ export type Database = {
           },
         ];
       };
+      listing_vins: {
+        Row: { listing_id: string; vin: string };
+        Insert: { listing_id: string; vin: string };
+        Update: { listing_id?: string; vin?: string };
+        Relationships: [
+          {
+            foreignKeyName: "listing_vins_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: true;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       listing_watch_hits: {
         Row: { created_at: string; listing_id: string; watch_id: string };
         Insert: { created_at?: string; listing_id: string; watch_id: string };

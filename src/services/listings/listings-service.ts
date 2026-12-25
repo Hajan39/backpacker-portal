@@ -296,6 +296,30 @@ export function getListingById(listingId: string): Promise<Listing | null> {
   return fetchOne<Listing>("listings", listingId);
 }
 
+/** The VIN is nobody else's business: only the owner may read it. */
+async function withOwnVin(
+  listing: ListingWithDetails
+): Promise<ListingWithDetails> {
+  if (!listing.vehicle_details) {
+    return listing;
+  }
+  const { data } = await supabase.auth.getSession();
+  if (data.session?.user.id !== listing.owner_id) {
+    return listing;
+  }
+  const { data: own } = await supabase
+    .from("listing_vins")
+    .select("vin")
+    .eq("listing_id", listing.id)
+    .maybeSingle();
+  return own
+    ? {
+        ...listing,
+        vehicle_details: { ...listing.vehicle_details, vin: own.vin },
+      }
+    : listing;
+}
+
 export async function getListingWithDetails(
   listingId: string
 ): Promise<ListingWithDetails> {
@@ -309,7 +333,7 @@ export async function getListingWithDetails(
     throw new Error(`Failed to fetch listing: ${listingError.message}`);
   }
 
-  return toListingWithDetails(listing);
+  return withOwnVin(toListingWithDetails(listing));
 }
 
 export async function getListingWithOwner(
