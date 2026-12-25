@@ -167,7 +167,11 @@ const Header: React.FC = () => {
           <div className="flex h-16 items-center justify-between">
             {/* Left: Logo and Brand */}
             <div className="flex items-center">
-              <Link className="group flex items-center gap-2 sm:gap-3" to="/">
+              <Link
+                className="group flex shrink-0 items-center gap-2 sm:gap-3"
+                data-testid="brand"
+                to="/"
+              >
                 <img
                   alt={t("ui.brandLogo", "BackpackerPortal logo")}
                   className="h-8 w-8 rounded-lg"
@@ -177,7 +181,7 @@ const Header: React.FC = () => {
                 />
                 {/* Four buttons for members leave no room on narrow phones. */}
                 <span
-                  className={`whitespace-nowrap font-bold text-base text-primary tracking-tight sm:text-lg ${currentUser ? "max-[439px]:hidden" : ""}`}
+                  className={`whitespace-nowrap font-bold text-base text-primary tracking-tight sm:text-lg lg:hidden xl:inline ${currentUser ? "max-[439px]:hidden" : ""}`}
                 >
                   {t("brand.name")}
                 </span>
@@ -190,7 +194,7 @@ const Header: React.FC = () => {
             </div>
 
             {/* Global Search - Desktop */}
-            <GlobalSearch className="hidden w-56 xl:flex" />
+            <GlobalSearch className="hidden w-44 xl:flex" />
 
             {/* Right: Desktop Notifications, Messages, Auth and Language + Mobile Messages & Menu Button */}
             <div className="flex items-center gap-1 md:gap-3">

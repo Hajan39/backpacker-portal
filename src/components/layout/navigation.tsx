@@ -14,7 +14,7 @@ import { canAccessCommunity } from "@/utils/auth-utils";
 import { useMainAreas } from "./main-areas";
 
 const LINK_CLASS =
-  "whitespace-nowrap rounded-full px-2 py-2 text-sm transition-colors xl:px-4";
+  "whitespace-nowrap rounded-full px-2 py-2 text-sm transition-colors xl:px-3";
 const ACTIVE_CLASS = "bg-muted font-semibold text-primary";
 const INACTIVE_CLASS =
   "font-medium text-muted-foreground hover:bg-muted hover:text-primary";
@@ -44,7 +44,7 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
   return (
     <nav
       aria-label={t("ui.navigation.main", "Main")}
-      className={`flex items-center xl:gap-1 ${className}`}
+      className={`flex items-center ${className}`}
     >
       {main.map(({ to, label, active }) => (
         <Link
