@@ -109,6 +109,16 @@ export async function must<T>(
   return data as NonNullable<T>;
 }
 
+/** A write that returns nothing. */
+export async function done(
+  query: PromiseLike<{ error: { message: string } | null }>
+): Promise<void> {
+  const { error } = await query;
+  if (error) {
+    throw new Error(error.message);
+  }
+}
+
 /** The server itself, with its own key of the throwaway database. */
 export const service = () =>
   createClient(URL, process.env.SUPABASE_SERVICE_ROLE_KEY ?? "", {

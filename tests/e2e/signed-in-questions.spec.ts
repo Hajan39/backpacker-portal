@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { problems } from "./accessibility";
 import {
   anonymous,
+  done,
   expectClean,
   type Member,
   makeAdmin,
@@ -107,8 +108,17 @@ test("nobody changes, chooses or votes in place of somebody else", async () => {
     p_body: ANSWER,
   });
   expect(saved.error).toBeNull();
+  // The name is as public as the profile.
+  expect(await answersOf(id)).toMatchObject([
+    { author_id: local.id, author_name: "Local" },
+  ]);
+  await done(
+    local.db
+      .from("users")
+      .update({ is_visible_in_community: false })
+      .eq("id", local.id)
+  );
   const [answer] = await answersOf(id);
-  // The profile is not public, so the name is not either.
   expect(answer).toMatchObject({ author_id: null, author_name: null });
 
   const refused = async (
