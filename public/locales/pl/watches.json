@@ -1,6 +1,6 @@
 {
-  "title": "Powiadomienia z giełdy",
-  "subtitle": "Damy znać, gdy to, czego szukasz, trafi na sprzedaż.",
+  "title": "Zapisane wyszukiwania",
+  "subtitle": "Damy znać, gdy pojawi się coś nowego.",
   "form": {
     "title": "Nowe powiadomienie",
     "hint": "Wypełnij co najmniej jedno pole.",
@@ -10,16 +10,27 @@
     "currency": "Waluta",
     "currencyNote": "Przy najwyższej cenie pasują tylko ogłoszenia z ceną w tej samej walucie.",
     "place": "Miasto lub kraj",
-    "submit": "Utwórz powiadomienie"
+    "submit": "Utwórz powiadomienie",
+    "kind": "Czego szukasz?",
+    "name": "Nazwa (opcjonalnie)",
+    "from": "Skąd",
+    "to": "Dokąd",
+    "dateFrom": "Nie wcześniej niż",
+    "dateTo": "Nie później niż",
+    "jobNote": "Nowe oferty pracy sprawdzamy raz dziennie i wysyłamy w jednej wiadomości."
   },
   "empty": {
-    "title": "Nie masz jeszcze powiadomień",
-    "text": "Napisz, czego szukasz, na przykład vana do określonej ceny w określonym mieście. Gdy pasujące ogłoszenie trafi na sprzedaż, dostaniesz powiadomienie."
+    "title": "Brak zapisanych wyszukiwań",
+    "text": "Napisz, czego szukasz: vana do określonej ceny, namiotu do wypożyczenia, pracy w Nowej Zelandii albo przejazdu do Auckland. Gdy pojawi się coś nowego, dostaniesz powiadomienie."
   },
   "list": {
     "lastFound": "Ostatnie dopasowanie: {{date}}",
     "nothingYet": "Na razie nic nie pasuje",
-    "delete": "Usuń powiadomienie: {{what}}"
+    "delete": "Usuń powiadomienie: {{what}}",
+    "paused": "Wstrzymane",
+    "pause": "Wstrzymaj: {{what}}",
+    "resume": "Włącz ponownie: {{what}}",
+    "edit": "Zmień: {{what}}"
   },
   "confirm": "Usunąć to powiadomienie?",
   "button": {
@@ -31,14 +42,24 @@
   "summary": {
     "search": "„{{search}}”",
     "price": "do {{price}}",
-    "place": "miejsce: {{place}}"
+    "place": "miejsce: {{place}}",
+    "priceDay": "do {{price}} za dzień"
   },
   "error": {
     "empty": "Wypełnij co najmniej jedno pole.",
-    "limit": "Możesz mieć najwyżej 10 powiadomień. Usuń jedno, aby dodać kolejne.",
+    "limit": "Możesz mieć najwyżej 20 powiadomień. Usuń jedno, aby dodać kolejne.",
     "duplicate": "Masz już takie powiadomienie.",
     "failed": "Nie udało się utworzyć powiadomienia. Spróbuj ponownie.",
     "load": "Nie udało się wczytać Twoich powiadomień.",
-    "delete": "Nie udało się usunąć powiadomienia. Spróbuj ponownie."
-  }
+    "delete": "Nie udało się usunąć powiadomienia. Spróbuj ponownie.",
+    "save": "Nie udało się zapisać zmiany. Spróbuj ponownie."
+  },
+  "kinds": {
+    "listing": "Czegoś do kupienia",
+    "rental": "Czegoś do wypożyczenia",
+    "job": "Pracy",
+    "ride": "Wspólnego przejazdu"
+  },
+  "editTitle": "Zmień wyszukiwanie",
+  "save": "Zapisz"
 }

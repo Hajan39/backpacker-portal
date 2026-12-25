@@ -1915,7 +1915,10 @@
     "rental_starts": "Le prêt de {{title}} commence bientôt",
     "rental_ends": "Le prêt de {{title}} se termine bientôt",
     "rental_overdue": "{{title}} devrait déjà être rendu",
-    "report_new": "Un signalement attend la modération"
+    "report_new": "Un signalement attend la modération",
+    "rental_match": "Nouveau à emprunter : {{title}}, {{price}} par jour",
+    "job_match": "Nouveaux jobs pour « {{title}} » : {{total}}",
+    "ride_match": "Un nouveau covoiturage : {{title}}"
   },
   "reviews": {
     "rate": "Comment ça s’est passé avec {{name}} ?",

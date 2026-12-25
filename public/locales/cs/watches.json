@@ -1,6 +1,6 @@
 {
-  "title": "Hlídání bazaru",
-  "subtitle": "Dáme vám vědět, až se začne prodávat, co hledáte.",
+  "title": "Uložená hledání",
+  "subtitle": "Dáme vám vědět, když se objeví něco, co hledáte.",
   "form": {
     "title": "Nové hlídání",
     "hint": "Vyplňte alespoň jedno pole.",
@@ -10,16 +10,27 @@
     "currency": "Měna",
     "currencyNote": "Pokud zadáte nejvyšší cenu, najdou se jen inzeráty s cenou ve stejné měně.",
     "place": "Město nebo země",
-    "submit": "Vytvořit hlídání"
+    "submit": "Vytvořit hlídání",
+    "kind": "Co hledáte?",
+    "name": "Název (nepovinný)",
+    "from": "Odkud",
+    "to": "Kam",
+    "dateFrom": "Nejdřív",
+    "dateTo": "Nejpozději",
+    "jobNote": "Nové nabídky práce procházíme jednou denně a pošleme je v jedné zprávě."
   },
   "empty": {
-    "title": "Zatím nic nehlídáte",
-    "text": "Napište, co hledáte, například dodávku do určité ceny v určitém městě. Až se začne prodávat něco, co tomu odpovídá, přijde vám oznámení."
+    "title": "Zatím žádná uložená hledání",
+    "text": "Napište, co hledáte: dodávku do určité ceny, stan k půjčení, práci na Novém Zélandu nebo jízdu do Aucklandu. Když se objeví něco nového, dostanete upozornění."
   },
   "list": {
     "lastFound": "Poslední nález: {{date}}",
     "nothingYet": "Zatím se nic nenašlo",
-    "delete": "Smazat hlídání: {{what}}"
+    "delete": "Smazat hlídání: {{what}}",
+    "paused": "Pozastaveno",
+    "pause": "Pozastavit: {{what}}",
+    "resume": "Znovu zapnout: {{what}}",
+    "edit": "Upravit: {{what}}"
   },
   "confirm": "Smazat toto hlídání?",
   "button": {
@@ -31,14 +42,24 @@
   "summary": {
     "search": "„{{search}}“",
     "price": "do {{price}}",
-    "place": "místo: {{place}}"
+    "place": "místo: {{place}}",
+    "priceDay": "do {{price}} za den"
   },
   "error": {
     "empty": "Vyplňte alespoň jedno pole.",
-    "limit": "Můžete mít nejvýše 10 hlídání. Pro přidání dalšího některé smažte.",
+    "limit": "Můžete mít nejvýše 20 hlídání. Pro přidání dalšího některé smažte.",
     "duplicate": "Toto hlídání už máte.",
     "failed": "Hlídání se nepodařilo vytvořit. Zkuste to prosím znovu.",
     "load": "Vaše hlídání se nepodařilo načíst.",
-    "delete": "Hlídání se nepodařilo smazat. Zkuste to prosím znovu."
-  }
+    "delete": "Hlídání se nepodařilo smazat. Zkuste to prosím znovu.",
+    "save": "Změnu se nepodařilo uložit. Zkuste to prosím znovu."
+  },
+  "kinds": {
+    "listing": "Něco koupit",
+    "rental": "Něco si půjčit",
+    "job": "Práci",
+    "ride": "Spolujízdu"
+  },
+  "editTitle": "Upravit hledání",
+  "save": "Uložit"
 }

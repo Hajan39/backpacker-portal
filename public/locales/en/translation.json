@@ -1496,7 +1496,7 @@
           "stays": "The town and dates of a stay, with your note. Shown to members whose own stay there overlaps, never your exact position.",
           "rides": "Rides you offer and seats you ask for. Upcoming rides are shown to signed-in members, requests only to the driver.",
           "reviews": "Reviews of employers. Published after approval, without your name unless you choose to show it.",
-          "alerts": "What you watch in the marketplace. Only you see it.",
+          "alerts": "What you search for: things, jobs and rides. Only you see it.",
           "loans": "Gear you lend or borrow: the days, the price, your request, the handover note and photos of the condition. Only the two people see them; everyone else sees only which days are taken. After you delete your account, the other person keeps the record of the loan without your profile, and your photos are deleted.",
           "reports": "What you report: the reason, your words and a copy of the thing as it was. Only moderators see it. It is deleted a year after the decision; after you delete your account it stays without your name.",
           "trust": "Ratings after a finished sale or loan. Everybody sees them, but not who wrote them. How many deals you have finished is shown only if you switch it on."
@@ -2212,7 +2212,10 @@
     "rental_starts": "The loan of {{title}} starts soon",
     "rental_ends": "The loan of {{title}} ends soon",
     "rental_overdue": "{{title}} should already be back",
-    "report_new": "A report is waiting for a moderator"
+    "report_new": "A report is waiting for a moderator",
+    "rental_match": "New to borrow: {{title}}, {{price}} a day",
+    "job_match": "New jobs for “{{title}}”: {{total}}",
+    "ride_match": "A new ride: {{title}}"
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",

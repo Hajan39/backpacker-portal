@@ -1,139 +1,30 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, Trash2 } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { Bell, Pause, Pencil, Play, Trash2 } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/common/empty-state";
-import { FilterInput } from "@/components/common/filter-input";
-import { FilterSelect } from "@/components/common/filter-select";
 import { PageLayout } from "@/components/common/page-layout";
-import { CurrencySelect } from "@/components/forms/currency-select";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { WatchForm } from "@/components/watches/watch-form";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { MAX_WATCHES } from "@/services/watches/watch-criteria";
+import { useDescribeWatch } from "@/services/watches/watch-summary";
 import {
-  MAX_WATCHES,
-  toWatchCriteria,
-  type WatchCriteria,
-} from "@/services/watches/watch-criteria";
-import {
-  categoryKey,
-  useDescribeWatch,
-} from "@/services/watches/watch-summary";
-import {
-  createWatch,
   deleteWatch,
   type ListingWatch,
   listWatches,
-  type WatchError,
+  pauseWatch,
 } from "@/services/watches/watches-service";
-import { LISTING_CATEGORIES } from "@/types/listings";
-
-const EMPTY = {
-  search: "",
-  category: "",
-  maxPrice: "",
-  currency: "CZK",
-  place: "",
-};
-
-function WatchForm({ ownerId, full }: { ownerId: string; full: boolean }) {
-  const { t } = useTranslation(["watches", "translation"]);
-  const queryClient = useQueryClient();
-  const [values, setValues] = useState(EMPTY);
-  const [nothing, setNothing] = useState(false);
-  const create = useMutation({
-    mutationFn: (criteria: WatchCriteria) => createWatch(ownerId, criteria),
-    onSuccess: () => {
-      setValues(EMPTY);
-      return queryClient.invalidateQueries({ queryKey: ["listing-watches"] });
-    },
-  });
-  const set = (name: keyof typeof EMPTY) => (value: string) => {
-    setNothing(false);
-    create.reset();
-    setValues((previous) => ({ ...previous, [name]: value }));
-  };
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    const criteria = toWatchCriteria({
-      ...values,
-      maxPrice: Number(values.maxPrice),
-    });
-    if (criteria) {
-      create.mutate(criteria);
-    } else {
-      setNothing(true);
-    }
-  };
-  const failure = create.error
-    ? ((create.error as WatchError).reason ?? "failed")
-    : null;
-
-  return (
-    <Card>
-      <CardContent className="pt-6">
-        <form className="space-y-4" noValidate onSubmit={submit}>
-          <h2 className="font-semibold text-lg text-slate-900">
-            {t("watches:form.title")}
-          </h2>
-          <p className="text-slate-600 text-sm">{t("watches:form.hint")}</p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FilterInput
-              id="watch-search"
-              label={t("watches:form.search")}
-              onChange={set("search")}
-              value={values.search}
-            />
-            <FilterSelect
-              id="watch-category"
-              label={t("watches:form.category")}
-              onChange={set("category")}
-              options={Object.values(LISTING_CATEGORIES).map((value) => ({
-                value,
-                label: t(categoryKey(value)),
-              }))}
-              value={values.category}
-            />
-            <FilterInput
-              id="watch-price"
-              label={t("watches:form.maxPrice")}
-              onChange={set("maxPrice")}
-              type="number"
-              value={values.maxPrice}
-            />
-            <CurrencySelect
-              className="min-w-0 [&_button]:min-h-11"
-              label={t("watches:form.currency")}
-              onChange={set("currency")}
-              value={values.currency as "CZK"}
-            />
-            <FilterInput
-              className="sm:col-span-2"
-              id="watch-place"
-              label={t("watches:form.place")}
-              onChange={set("place")}
-              value={values.place}
-            />
-          </div>
-          <p className="text-slate-600 text-sm">
-            {t("watches:form.currencyNote")}
-          </p>
-          <div aria-live="polite" className="text-red-700 text-sm">
-            {nothing && <p>{t("watches:error.empty")}</p>}
-            {failure && <p>{t(`watches:error.${failure}`)}</p>}
-            {full && !failure && <p>{t("watches:error.limit")}</p>}
-          </div>
-          <Button disabled={full} loading={create.isPending} type="submit">
-            {t("watches:form.submit")}
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
-  );
-}
 
 const WatchesPage: React.FC = () => {
   const { t, i18n } = useTranslation(["watches", "translation"]);
@@ -141,6 +32,7 @@ const WatchesPage: React.FC = () => {
   const queryClient = useQueryClient();
   const describe = useDescribeWatch();
   const [deleting, setDeleting] = useState<ListingWatch | null>(null);
+  const [changing, setChanging] = useState<ListingWatch | null>(null);
   const ownerId = currentUser?.id ?? "";
   const {
     data: watches,
@@ -157,6 +49,22 @@ const WatchesPage: React.FC = () => {
       queryClient.invalidateQueries({ queryKey: ["listing-watches"] }),
     onError: () => toast.error(t("watches:error.delete")),
   });
+  const pause = useMutation({
+    mutationFn: (watch: ListingWatch) => pauseWatch(watch.id, !watch.paused_at),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: ["listing-watches"] }),
+    onError: () => toast.error(t("watches:error.save")),
+  });
+  const found = (watch: ListingWatch) => {
+    if (watch.paused_at) {
+      return t("watches:list.paused");
+    }
+    return watch.last_used_at
+      ? t("watches:list.lastFound", {
+          date: new Date(watch.last_used_at).toLocaleDateString(i18n.language),
+        })
+      : t("watches:list.nothingYet");
+  };
 
   let list: React.ReactNode;
   if (isError) {
@@ -185,34 +93,63 @@ const WatchesPage: React.FC = () => {
   } else {
     list = (
       <ul className="space-y-3">
-        {watches.map((watch) => (
-          <li
-            className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4"
-            key={watch.id}
-          >
-            <div className="min-w-0 flex-1 break-words">
-              <p className="font-medium text-slate-900">{describe(watch)}</p>
-              <p className="text-slate-600 text-sm">
-                {watch.last_used_at
-                  ? t("watches:list.lastFound", {
-                      date: new Date(watch.last_used_at).toLocaleDateString(
-                        i18n.language
-                      ),
-                    })
-                  : t("watches:list.nothingYet")}
-              </p>
-            </div>
-            <Button
-              aria-label={t("watches:list.delete", { what: describe(watch) })}
-              className="shrink-0"
-              onClick={() => setDeleting(watch)}
-              size="icon"
-              variant="destructive"
+        {watches.map((watch) => {
+          const what = describe(watch);
+          return (
+            <li
+              className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center"
+              data-testid="watch"
+              key={watch.id}
             >
-              <Trash2 aria-hidden className="size-4" />
-            </Button>
-          </li>
-        ))}
+              <div className="min-w-0 flex-1 break-words">
+                <p className="font-medium text-slate-900">
+                  {watch.name ?? what}
+                </p>
+                <p className="text-slate-600 text-sm">
+                  {t(`watches:kinds.${watch.kind}`)}
+                  {watch.name !== null && watch.name !== what && ` · ${what}`}
+                </p>
+                <p className="text-slate-600 text-sm">{found(watch)}</p>
+              </div>
+              <div className="flex shrink-0 gap-2">
+                <Button
+                  aria-label={t(
+                    watch.paused_at
+                      ? "watches:list.resume"
+                      : "watches:list.pause",
+                    { what }
+                  )}
+                  disabled={pause.isPending}
+                  onClick={() => pause.mutate(watch)}
+                  size="icon"
+                  variant="outline"
+                >
+                  {watch.paused_at ? (
+                    <Play aria-hidden className="size-4" />
+                  ) : (
+                    <Pause aria-hidden className="size-4" />
+                  )}
+                </Button>
+                <Button
+                  aria-label={t("watches:list.edit", { what })}
+                  onClick={() => setChanging(watch)}
+                  size="icon"
+                  variant="outline"
+                >
+                  <Pencil aria-hidden className="size-4" />
+                </Button>
+                <Button
+                  aria-label={t("watches:list.delete", { what })}
+                  onClick={() => setDeleting(watch)}
+                  size="icon"
+                  variant="destructive"
+                >
+                  <Trash2 aria-hidden className="size-4" />
+                </Button>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     );
   }
@@ -230,13 +167,40 @@ const WatchesPage: React.FC = () => {
       />
       <div className="space-y-6">
         {ownerId && (
-          <WatchForm
-            full={(watches?.length ?? 0) >= MAX_WATCHES}
-            ownerId={ownerId}
-          />
+          <Card>
+            <CardContent className="space-y-2 pt-6">
+              <h2 className="font-semibold text-lg text-slate-900">
+                {t("watches:form.title")}
+              </h2>
+              <WatchForm
+                full={(watches?.length ?? 0) >= MAX_WATCHES}
+                ownerId={ownerId}
+              />
+            </CardContent>
+          </Card>
         )}
         {list}
       </div>
+      <Dialog
+        onOpenChange={(open) => !open && setChanging(null)}
+        open={changing !== null}
+      >
+        <DialogContent
+          aria-describedby={undefined}
+          className="max-h-[90dvh] overflow-y-auto"
+        >
+          <DialogHeader>
+            <DialogTitle>{t("watches:editTitle")}</DialogTitle>
+          </DialogHeader>
+          {changing && (
+            <WatchForm
+              onSaved={() => setChanging(null)}
+              ownerId={ownerId}
+              watch={changing}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
       <ConfirmDialog
         confirmLabel={t("translation:common.delete")}
         description={deleting ? describe(deleting) : undefined}

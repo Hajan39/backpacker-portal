@@ -1913,7 +1913,10 @@
     "rental_starts": "การยืม {{title}} จะเริ่มเร็ว ๆ นี้",
     "rental_ends": "การยืม {{title}} จะสิ้นสุดเร็ว ๆ นี้",
     "rental_overdue": "{{title}} เลยกำหนดคืนแล้ว",
-    "report_new": "มีรายงานรอผู้ดูแล"
+    "report_new": "มีรายงานรอผู้ดูแล",
+    "rental_match": "ของใหม่ให้ยืม: {{title}} {{price}} ต่อวัน",
+    "job_match": "งานใหม่สำหรับ “{{title}}”: {{total}}",
+    "ride_match": "รถร่วมทางใหม่: {{title}}"
   },
   "reviews": {
     "rate": "การซื้อขายกับ {{name}} เป็นอย่างไรบ้าง",

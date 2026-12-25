@@ -1,6 +1,6 @@
 {
-  "title": "Marketplace alerts",
-  "subtitle": "We tell you when what you want goes on sale.",
+  "title": "Saved searches",
+  "subtitle": "We tell you when something new fits.",
   "form": {
     "title": "New alert",
     "hint": "Fill in at least one field.",
@@ -10,16 +10,27 @@
     "currency": "Currency",
     "currencyNote": "With a highest price, only listings priced in the same currency match.",
     "place": "City or country",
-    "submit": "Create alert"
+    "submit": "Create alert",
+    "kind": "What are you looking for?",
+    "name": "Name (optional)",
+    "from": "From",
+    "to": "To",
+    "dateFrom": "Not before",
+    "dateTo": "Not after",
+    "jobNote": "New jobs are checked once a day and come in one message."
   },
   "empty": {
-    "title": "No alerts yet",
-    "text": "Say what you are looking for, for example a van up to a certain price in a certain city. When a matching listing goes on sale, you get a notification."
+    "title": "No saved searches yet",
+    "text": "Say what you are looking for: a van up to a certain price, a tent to borrow, a job in New Zealand or a ride to Auckland. When something new fits, you get a notification."
   },
   "list": {
     "lastFound": "Last match: {{date}}",
     "nothingYet": "Nothing has matched yet",
-    "delete": "Delete alert: {{what}}"
+    "delete": "Delete alert: {{what}}",
+    "paused": "Paused",
+    "pause": "Pause: {{what}}",
+    "resume": "Switch on again: {{what}}",
+    "edit": "Change: {{what}}"
   },
   "confirm": "Delete this alert?",
   "button": {
@@ -31,14 +42,24 @@
   "summary": {
     "search": "“{{search}}”",
     "price": "up to {{price}}",
-    "place": "in {{place}}"
+    "place": "in {{place}}",
+    "priceDay": "up to {{price}} a day"
   },
   "error": {
     "empty": "Fill in at least one field.",
-    "limit": "You can have at most 10 alerts. Delete one to add another.",
+    "limit": "You can have at most 20 alerts. Delete one to add another.",
     "duplicate": "You already have this alert.",
     "failed": "The alert could not be created. Please try again.",
     "load": "Your alerts could not be loaded.",
-    "delete": "The alert could not be deleted. Please try again."
-  }
+    "delete": "The alert could not be deleted. Please try again.",
+    "save": "The change could not be saved. Please try again."
+  },
+  "kinds": {
+    "listing": "Something to buy",
+    "rental": "Something to borrow",
+    "job": "A job",
+    "ride": "A ride"
+  },
+  "editTitle": "Change the search",
+  "save": "Save"
 }

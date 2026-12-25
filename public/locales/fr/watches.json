@@ -1,6 +1,6 @@
 {
-  "title": "Alertes du marché",
-  "subtitle": "Nous vous prévenons quand ce que vous cherchez est mis en vente.",
+  "title": "Recherches enregistrées",
+  "subtitle": "Nous te prévenons quand quelque chose de nouveau correspond.",
   "form": {
     "title": "Nouvelle alerte",
     "hint": "Remplissez au moins un champ.",
@@ -10,16 +10,27 @@
     "currency": "Devise",
     "currencyNote": "Avec un prix maximum, seules les annonces affichées dans la même devise correspondent.",
     "place": "Ville ou pays",
-    "submit": "Créer l’alerte"
+    "submit": "Créer l’alerte",
+    "kind": "Que cherches-tu ?",
+    "name": "Nom (facultatif)",
+    "from": "De",
+    "to": "À",
+    "dateFrom": "Pas avant le",
+    "dateTo": "Pas après le",
+    "jobNote": "Les nouveaux jobs sont vérifiés une fois par jour et arrivent dans un seul message."
   },
   "empty": {
-    "title": "Aucune alerte pour le moment",
-    "text": "Indiquez ce que vous cherchez, par exemple un van jusqu’à un certain prix dans une certaine ville. Quand une annonce correspondante est mise en vente, vous recevez une notification."
+    "title": "Pas encore de recherche enregistrée",
+    "text": "Dis ce que tu cherches : un van jusqu'à un certain prix, une tente à emprunter, un job en Nouvelle-Zélande ou un trajet vers Auckland. Quand quelque chose de nouveau correspond, tu reçois une notification."
   },
   "list": {
     "lastFound": "Dernière correspondance : {{date}}",
     "nothingYet": "Rien ne correspond pour le moment",
-    "delete": "Supprimer l’alerte : {{what}}"
+    "delete": "Supprimer l’alerte : {{what}}",
+    "paused": "En pause",
+    "pause": "Mettre en pause : {{what}}",
+    "resume": "Réactiver : {{what}}",
+    "edit": "Modifier : {{what}}"
   },
   "confirm": "Supprimer cette alerte ?",
   "button": {
@@ -31,14 +42,24 @@
   "summary": {
     "search": "« {{search}} »",
     "price": "jusqu’à {{price}}",
-    "place": "lieu : {{place}}"
+    "place": "lieu : {{place}}",
+    "priceDay": "jusqu'à {{price}} par jour"
   },
   "error": {
     "empty": "Remplissez au moins un champ.",
-    "limit": "Vous pouvez avoir au maximum 10 alertes. Supprimez-en une pour en ajouter une autre.",
+    "limit": "Vous pouvez avoir au maximum 20 alertes. Supprimez-en une pour en ajouter une autre.",
     "duplicate": "Vous avez déjà cette alerte.",
     "failed": "Impossible de créer l’alerte. Veuillez réessayer.",
     "load": "Impossible de charger vos alertes.",
-    "delete": "Impossible de supprimer l’alerte. Veuillez réessayer."
-  }
+    "delete": "Impossible de supprimer l’alerte. Veuillez réessayer.",
+    "save": "La modification n'a pas pu être enregistrée. Réessaie."
+  },
+  "kinds": {
+    "listing": "Quelque chose à acheter",
+    "rental": "Quelque chose à emprunter",
+    "job": "Un job",
+    "ride": "Un covoiturage"
+  },
+  "editTitle": "Modifier la recherche",
+  "save": "Enregistrer"
 }

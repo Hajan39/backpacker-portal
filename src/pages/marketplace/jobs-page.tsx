@@ -18,12 +18,15 @@ import {
 } from "@/components/jobs/job-filters";
 import { categoryLabel } from "@/components/jobs/labels";
 import { SourceCredits } from "@/components/jobs/source-credits";
+import { WatchButton } from "@/components/watches/watch-button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { useJobFacets } from "@/hooks/use-job-facets";
 import { useJobSearch } from "@/hooks/use-job-search";
 import { cn } from "@/lib/utils";
 import { JobsService } from "@/services/jobs/jobs-service";
+import { watchFromJobSearch } from "@/services/watches/watch-criteria";
+import { isFeatureEnabled } from "@/settings/features";
 import { countryName } from "@/utils/job-format";
 import { toJobFilters } from "@/utils/job-search";
 import { JobsPageSEO } from "../../components/seo/seo-wrapper";
@@ -249,6 +252,10 @@ const JobsPage: React.FC = () => {
               ))}
             </div>
           </div>
+
+          {isFeatureEnabled("watches") && (
+            <WatchButton criteria={watchFromJobSearch(search)} />
+          )}
 
           {view === "list" && <SourceCredits jobs={jobs} />}
 

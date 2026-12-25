@@ -1915,7 +1915,10 @@
     "rental_starts": "Il prestito di {{title}} inizia presto",
     "rental_ends": "Il prestito di {{title}} finisce presto",
     "rental_overdue": "La restituzione di {{title}} è in ritardo",
-    "report_new": "Una segnalazione aspetta un moderatore"
+    "report_new": "Una segnalazione aspetta un moderatore",
+    "rental_match": "Nuovo in prestito: {{title}}, {{price}} al giorno",
+    "job_match": "Nuovi lavori per «{{title}}»: {{total}}",
+    "ride_match": "Un nuovo passaggio: {{title}}"
   },
   "reviews": {
     "rate": "Com’è andata con {{name}}?",

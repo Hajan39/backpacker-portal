@@ -29,7 +29,12 @@ const PLACEHOLDER = /\{\{(\w+)\}\}/g;
 type Notification = {
   id: string;
   kind: string;
-  params: { title?: string; price?: number; currency?: string };
+  params: {
+    title?: string;
+    price?: number;
+    currency?: string;
+    total?: number;
+  };
   link: string;
   /** Null when the member switched e-mails off. */
   email: string | null;
@@ -109,7 +114,11 @@ export function notificationText(
     params.price === undefined
       ? ""
       : `${params.price.toLocaleString(language)} ${params.currency ?? ""}`.trim();
-  const values: Record<string, string> = { title: params.title ?? "", price };
+  const values: Record<string, string> = {
+    title: params.title ?? "",
+    price,
+    total: String(params.total ?? ""),
+  };
   return texts[kind]
     .replace(PLACEHOLDER, (_, name: string) => values[name] ?? "")
     .replace(LINE_BREAKS, " ");
@@ -156,6 +165,15 @@ async function pushAll(env: Env, item: Notification): Promise<number> {
     })
   );
   return results.filter((result) => result === "sent").length;
+}
+
+/** Looks for new jobs that fit saved searches; how many members it told. */
+async function reportJobs(env: Env): Promise<number> {
+  const response = await database(env, "rpc/report_jobs_to_watches", {
+    method: "POST",
+    body: {},
+  });
+  return (await response.json()) as number;
 }
 
 export async function deliver(env: Env, userId: string | null = null) {
@@ -229,12 +247,23 @@ export default async function handler(req: Request): Promise<Response> {
       }
       await new Promise((resolve) => setTimeout(resolve, HEAD_START_MS));
     }
+    let jobAlerts: number | null = null;
+    if (fromCron) {
+      // Before the delivery, so that it goes out in the same run. Everything
+      // else is delivered even when it fails; the next day makes up for it.
+      jobAlerts = await reportJobs(env).catch((error) => {
+        console.error("Job searches failed:", error);
+        return null;
+      });
+    }
     const counts = await deliver(env, notificationUserId);
     if (counts.claimed > 0) {
       console.log("Notifications:", JSON.stringify(counts));
     }
     // Members learn nothing about other people's notifications.
-    return fromCron ? json(counts) : new Response(null, { status: 204 });
+    return fromCron
+      ? json({ ...counts, jobAlerts })
+      : new Response(null, { status: 204 });
   } catch (error) {
     console.error("Notification run failed:", error);
     return json({ error: "Notification run failed" }, 500);

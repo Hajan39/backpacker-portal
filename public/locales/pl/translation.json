@@ -1917,7 +1917,10 @@
     "rental_starts": "Wypożyczenie rzeczy „{{title}}” wkrótce się zaczyna",
     "rental_ends": "Wypożyczenie rzeczy „{{title}}” wkrótce się kończy",
     "rental_overdue": "Rzecz „{{title}}” powinna już być zwrócona",
-    "report_new": "Zgłoszenie czeka na moderatora"
+    "report_new": "Zgłoszenie czeka na moderatora",
+    "rental_match": "Nowe do wypożyczenia: {{title}}, {{price}} za dzień",
+    "job_match": "Nowe oferty pracy dla „{{title}}”: {{total}}",
+    "ride_match": "Nowy przejazd: {{title}}"
   },
   "reviews": {
     "rate": "Jak poszło z {{name}}?",

@@ -6,27 +6,37 @@ import { useTranslation } from "react-i18next";
 import { requestAuth } from "@/components/layout/auth-events";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
-import { watchFromFilters } from "@/services/watches/watch-criteria";
+import {
+  MAX_NAME,
+  type WatchCriteria,
+} from "@/services/watches/watch-criteria";
 import { useDescribeWatch } from "@/services/watches/watch-summary";
 import {
   createWatch,
   type WatchError,
 } from "@/services/watches/watches-service";
-import type { ListingFilters } from "@/types/listings";
 
-type WatchButtonProps = { filters: ListingFilters; search: string };
+type WatchButtonProps = {
+  /** Null when the page is not filtered. */
+  criteria: WatchCriteria | null;
+  /** Some filter of the page is not part of the saved search. */
+  leftOut?: boolean;
+};
 
-function Offer({ filters, search }: WatchButtonProps) {
+function Offer({ criteria, leftOut }: WatchButtonProps) {
   const { t } = useTranslation("watches");
   const describe = useDescribeWatch();
   const { currentUser, isSessionReady } = useAuth();
   const queryClient = useQueryClient();
-  const criteria = watchFromFilters(filters, search);
   const key = JSON.stringify(criteria);
   const create = useMutation({
     mutationFn: async (_key: string) => {
       if (currentUser && criteria) {
-        await createWatch(currentUser.id, criteria);
+        await createWatch(
+          currentUser.id,
+          criteria,
+          describe(criteria).slice(0, MAX_NAME).trim()
+        );
       }
     },
     onSuccess: () =>
@@ -43,7 +53,6 @@ function Offer({ filters, search }: WatchButtonProps) {
       ? ((create.error as WatchError).reason ?? "failed")
       : null;
   const done = current && (create.isSuccess || reason === "duplicate");
-  const leftOut = Boolean(filters.condition || filters.min_price);
 
   return (
     <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-4">
@@ -93,7 +102,7 @@ function Offer({ filters, search }: WatchButtonProps) {
   );
 }
 
-/** "Tell me about new ones": an alert made from the current filters. */
+/** "Tell me about new ones": saves the current filters as a search. */
 export function WatchButton(props: WatchButtonProps) {
   // Its texts load on their own; the list must not wait for them.
   return (

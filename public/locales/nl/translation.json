@@ -1913,7 +1913,10 @@
     "rental_starts": "De lening van {{title}} begint binnenkort",
     "rental_ends": "De lening van {{title}} eindigt binnenkort",
     "rental_overdue": "{{title}} had al terug moeten zijn",
-    "report_new": "Een melding wacht op een moderator"
+    "report_new": "Een melding wacht op een moderator",
+    "rental_match": "Nieuw te leen: {{title}}, {{price}} per dag",
+    "job_match": "Nieuw werk voor ‘{{title}}’: {{total}}",
+    "ride_match": "Een nieuwe lift: {{title}}"
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",

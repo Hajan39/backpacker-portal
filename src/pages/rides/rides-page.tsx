@@ -16,12 +16,15 @@ import {
 } from "@/components/meet/meet-ui";
 import { RideCard } from "@/components/meet/ride-summary";
 import { SEOHead } from "@/components/seo/seo-head";
+import { WatchButton } from "@/components/watches/watch-button";
 import {
   myRequests,
   myRides,
   type RideSearch,
   searchRides,
 } from "@/services/rides/rides-service";
+import { toWatchCriteria } from "@/services/watches/watch-criteria";
+import { isFeatureEnabled } from "@/settings/features";
 import { earliestToday } from "@/utils/local-date";
 
 function State({
@@ -111,6 +114,16 @@ function Lists({ userId }: { userId: string }) {
           </Field>
           <Button type="submit">{t("search")}</Button>
         </form>
+        {isFeatureEnabled("watches") && (
+          <WatchButton
+            criteria={toWatchCriteria({
+              kind: "ride",
+              place: search.from,
+              toPlace: search.to,
+              dateFrom: search.date,
+            })}
+          />
+        )}
         <State query={found}>
           {found.data?.length === 0 ? (
             <EmptyState description={t("noneFound")} icon={Car} title="" />

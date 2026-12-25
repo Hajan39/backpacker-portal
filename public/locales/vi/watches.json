@@ -1,6 +1,6 @@
 {
-  "title": "Thông báo chợ đồ",
-  "subtitle": "Chúng tôi báo cho bạn khi thứ bạn cần được rao bán.",
+  "title": "Tìm kiếm đã lưu",
+  "subtitle": "Chúng tôi báo cho bạn khi có thứ mới phù hợp.",
   "form": {
     "title": "Thông báo mới",
     "hint": "Điền ít nhất một ô.",
@@ -10,16 +10,27 @@
     "currency": "Loại tiền",
     "currencyNote": "Khi đặt giá cao nhất, chỉ những tin đăng giá bằng cùng loại tiền mới khớp.",
     "place": "Thành phố hoặc quốc gia",
-    "submit": "Tạo thông báo"
+    "submit": "Tạo thông báo",
+    "kind": "Bạn đang tìm gì?",
+    "name": "Tên (không bắt buộc)",
+    "from": "Từ",
+    "to": "Đến",
+    "dateFrom": "Không trước ngày",
+    "dateTo": "Không sau ngày",
+    "jobNote": "Việc làm mới được kiểm tra mỗi ngày một lần và gửi trong một thông báo."
   },
   "empty": {
-    "title": "Chưa có thông báo nào",
-    "text": "Hãy cho biết bạn đang tìm gì, ví dụ một chiếc xe van dưới một mức giá nhất định ở một thành phố nhất định. Khi có tin phù hợp được rao bán, bạn sẽ nhận được thông báo."
+    "title": "Chưa có tìm kiếm nào được lưu",
+    "text": "Hãy cho biết bạn tìm gì: xe van dưới một mức giá, lều để mượn, việc làm ở New Zealand hay chuyến đi tới Auckland. Khi có thứ mới phù hợp, bạn sẽ nhận thông báo."
   },
   "list": {
     "lastFound": "Lần khớp gần nhất: {{date}}",
     "nothingYet": "Chưa có tin nào khớp",
-    "delete": "Xóa thông báo: {{what}}"
+    "delete": "Xóa thông báo: {{what}}",
+    "paused": "Đã tạm dừng",
+    "pause": "Tạm dừng: {{what}}",
+    "resume": "Bật lại: {{what}}",
+    "edit": "Sửa: {{what}}"
   },
   "confirm": "Xóa thông báo này?",
   "button": {
@@ -31,14 +42,24 @@
   "summary": {
     "search": "“{{search}}”",
     "price": "tối đa {{price}}",
-    "place": "địa điểm: {{place}}"
+    "place": "địa điểm: {{place}}",
+    "priceDay": "tối đa {{price}} mỗi ngày"
   },
   "error": {
     "empty": "Điền ít nhất một ô.",
-    "limit": "Bạn có thể có tối đa 10 thông báo. Hãy xóa một cái để thêm cái mới.",
+    "limit": "Bạn có thể có tối đa 20 thông báo. Hãy xóa một cái để thêm cái mới.",
     "duplicate": "Bạn đã có thông báo này.",
     "failed": "Không thể tạo thông báo. Vui lòng thử lại.",
     "load": "Không thể tải các thông báo của bạn.",
-    "delete": "Không thể xóa thông báo. Vui lòng thử lại."
-  }
+    "delete": "Không thể xóa thông báo. Vui lòng thử lại.",
+    "save": "Không lưu được thay đổi. Vui lòng thử lại."
+  },
+  "kinds": {
+    "listing": "Thứ để mua",
+    "rental": "Thứ để mượn",
+    "job": "Việc làm",
+    "ride": "Chuyến đi chung"
+  },
+  "editTitle": "Sửa tìm kiếm",
+  "save": "Lưu"
 }

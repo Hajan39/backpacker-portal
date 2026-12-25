@@ -1913,7 +1913,10 @@
     "rental_starts": "Lượt mượn {{title}} sắp bắt đầu",
     "rental_ends": "Lượt mượn {{title}} sắp kết thúc",
     "rental_overdue": "{{title}} đã quá hạn trả",
-    "report_new": "Có báo cáo đang chờ người kiểm duyệt"
+    "report_new": "Có báo cáo đang chờ người kiểm duyệt",
+    "rental_match": "Mới cho mượn: {{title}}, {{price}} mỗi ngày",
+    "job_match": "Việc làm mới cho “{{title}}”: {{total}}",
+    "ride_match": "Chuyến đi mới: {{title}}"
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",

@@ -1,6 +1,6 @@
 {
-  "title": "Pazar yeri uyarıları",
-  "subtitle": "Aradığınız şey satışa çıkınca size haber veririz.",
+  "title": "Kayıtlı aramalar",
+  "subtitle": "Aradığına uyan yeni bir şey çıkınca haber veririz.",
   "form": {
     "title": "Yeni uyarı",
     "hint": "En az bir alanı doldurun.",
@@ -10,16 +10,27 @@
     "currency": "Para birimi",
     "currencyNote": "En yüksek fiyat girildiğinde yalnızca aynı para biriminde fiyatlandırılmış ilanlar eşleşir.",
     "place": "Şehir veya ülke",
-    "submit": "Uyarı oluştur"
+    "submit": "Uyarı oluştur",
+    "kind": "Ne arıyorsun?",
+    "name": "Ad (isteğe bağlı)",
+    "from": "Nereden",
+    "to": "Nereye",
+    "dateFrom": "En erken",
+    "dateTo": "En geç",
+    "jobNote": "Yeni işlere günde bir kez bakılır ve tek mesajla gelir."
   },
   "empty": {
-    "title": "Henüz uyarı yok",
-    "text": "Ne aradığınızı yazın, örneğin belirli bir şehirde belirli bir fiyata kadar bir minivan. Uygun bir ilan satışa çıktığında bildirim alırsınız."
+    "title": "Henüz kayıtlı arama yok",
+    "text": "Ne aradığını yaz: belirli bir fiyata kadar bir minivan, ödünç bir çadır, Yeni Zelanda'da bir iş veya Auckland'a bir yolculuk. Yeni bir şey çıkınca bildirim alırsın."
   },
   "list": {
     "lastFound": "Son eşleşme: {{date}}",
     "nothingYet": "Henüz eşleşen olmadı",
-    "delete": "Uyarıyı sil: {{what}}"
+    "delete": "Uyarıyı sil: {{what}}",
+    "paused": "Duraklatıldı",
+    "pause": "Duraklat: {{what}}",
+    "resume": "Yeniden aç: {{what}}",
+    "edit": "Değiştir: {{what}}"
   },
   "confirm": "Bu uyarı silinsin mi?",
   "button": {
@@ -31,14 +42,24 @@
   "summary": {
     "search": "“{{search}}”",
     "price": "en fazla {{price}}",
-    "place": "yer: {{place}}"
+    "place": "yer: {{place}}",
+    "priceDay": "günlük en fazla {{price}}"
   },
   "error": {
     "empty": "En az bir alanı doldurun.",
-    "limit": "En fazla 10 uyarınız olabilir. Yenisini eklemek için birini silin.",
+    "limit": "En fazla 20 uyarınız olabilir. Yenisini eklemek için birini silin.",
     "duplicate": "Bu uyarı zaten var.",
     "failed": "Uyarı oluşturulamadı. Lütfen tekrar deneyin.",
     "load": "Uyarılarınız yüklenemedi.",
-    "delete": "Uyarı silinemedi. Lütfen tekrar deneyin."
-  }
+    "delete": "Uyarı silinemedi. Lütfen tekrar deneyin.",
+    "save": "Değişiklik kaydedilemedi. Lütfen yeniden dene."
+  },
+  "kinds": {
+    "listing": "Satın alınacak bir şey",
+    "rental": "Ödünç alınacak bir şey",
+    "job": "Bir iş",
+    "ride": "Bir yolculuk"
+  },
+  "editTitle": "Aramayı değiştir",
+  "save": "Kaydet"
 }

@@ -1913,7 +1913,10 @@
     "rental_starts": "{{title}} için ödünç süresi yakında başlıyor",
     "rental_ends": "{{title}} için ödünç süresi yakında bitiyor",
     "rental_overdue": "{{title}} çoktan iade edilmiş olmalıydı",
-    "report_new": "Bir bildirim moderatör bekliyor"
+    "report_new": "Bir bildirim moderatör bekliyor",
+    "rental_match": "Ödünç alınabilecek yeni eşya: {{title}}, günlük {{price}}",
+    "job_match": "“{{title}}” için yeni işler: {{total}}",
+    "ride_match": "Yeni bir yolculuk: {{title}}"
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",
