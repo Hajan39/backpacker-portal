@@ -11,13 +11,13 @@ import {
 } from "@/components/ui/popover";
 import { enabledFeatures } from "@/settings/features";
 import { canAccessCommunity } from "@/utils/auth-utils";
+import { useMainAreas } from "./main-areas";
 
-const LINK_CLASS = "rounded-full px-3 py-2 text-sm transition-colors lg:px-4";
+const LINK_CLASS =
+  "whitespace-nowrap rounded-full px-2 py-2 text-sm transition-colors xl:px-4";
 const ACTIVE_CLASS = "bg-muted font-semibold text-primary";
 const INACTIVE_CLASS =
   "font-medium text-muted-foreground hover:bg-muted hover:text-primary";
-const ACTIVE_PROPS = { className: ACTIVE_CLASS };
-const INACTIVE_PROPS = { className: INACTIVE_CLASS };
 
 type NavigationProps = {
   className?: string;
@@ -29,12 +29,9 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
 
+  const main = useMainAreas();
   const more = [
-    {
-      to: "/marketplace/listings",
-      label: t("navigation.listings", "Marketplace"),
-    },
-    { to: "/travel", label: t("navigation.travelPlans", "Travel plans") },
+    { to: "/saved", label: t("navigation.saved", "Saved") },
     ...(enabledFeatures().length > 0
       ? [{ to: "/road", label: t("navigation.road", "On the road") }]
       : []),
@@ -47,32 +44,18 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
   return (
     <nav
       aria-label={t("ui.navigation.main", "Main")}
-      className={`flex items-center gap-1 ${className}`}
+      className={`flex items-center xl:gap-1 ${className}`}
     >
-      <Link
-        activeProps={ACTIVE_PROPS}
-        className={LINK_CLASS}
-        inactiveProps={INACTIVE_PROPS}
-        to="/marketplace/jobs"
-      >
-        {t("navigation.jobsShort", "Jobs")}
-      </Link>
-      <Link
-        activeProps={ACTIVE_PROPS}
-        className={LINK_CLASS}
-        inactiveProps={INACTIVE_PROPS}
-        to="/guides"
-      >
-        {t("navigation.guides", "Guides")}
-      </Link>
-      <Link
-        activeProps={ACTIVE_PROPS}
-        className={LINK_CLASS}
-        inactiveProps={INACTIVE_PROPS}
-        to="/saved"
-      >
-        {t("navigation.saved", "Saved")}
-      </Link>
+      {main.map(({ to, label, active }) => (
+        <Link
+          aria-current={active ? "page" : undefined}
+          className={`${LINK_CLASS} ${active ? ACTIVE_CLASS : INACTIVE_CLASS}`}
+          key={to}
+          to={to}
+        >
+          {label}
+        </Link>
+      ))}
 
       <Popover onOpenChange={setOpen} open={open}>
         <PopoverTrigger

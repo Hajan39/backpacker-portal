@@ -37,21 +37,30 @@ const SUPPORTED_LANGUAGES = [
   "zh",
 ];
 
+// /cs/guides is in Czech whatever the browser prefers.
+const GUIDE_LANGUAGE = /^\/([a-z]{2})\/guides(?:\/|$)/;
+const detector = new LanguageDetector();
+detector.addDetector({
+  name: "guideAddress",
+  lookup: () => window.location.pathname.match(GUIDE_LANGUAGE)?.[1],
+});
+
 i18n
   .use(Backend) // load translations using http (default public/assets/locals/en/translations)
-  .use(LanguageDetector) // detect user language
+  .use(detector) // detect user language
   .use(initReactI18next) // pass the i18n instance to react-i18next.
   .init({
     // No hard-coded `lng`: let the detector pick the visitor's language.
     // Real users see their own language automatically; crawlers (no
     // localStorage, no matching Accept-Language) fall back to English, so the
-    // indexed content stays single-language and no hreflang is required.
+    // indexed content stays in one language. Only the guides have an address
+    // for each language.
     fallbackLng: "en",
     supportedLngs: SUPPORTED_LANGUAGES,
     load: "languageOnly", // map "cs-CZ" -> "cs"
     detection: {
       // Remember an explicit switch first; otherwise use the browser language.
-      order: ["localStorage", "navigator"],
+      order: ["guideAddress", "localStorage", "navigator"],
       caches: ["localStorage"],
       // Store "cs", not "cs-CZ": the rest of the app keys flags, labels and
       // date locales by the bare language code.

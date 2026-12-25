@@ -339,6 +339,14 @@
       "destination": "/api/guides?slug=:slug"
     },
     {
+      "source": "/:lang(cs|de|es|fr|it|ja|ko|nl|pl|pt|ru|th|tr|vi|zh)/guides",
+      "destination": "/api/guides?lang=:lang"
+    },
+    {
+      "source": "/:lang(cs|de|es|fr|it|ja|ko|nl|pl|pt|ru|th|tr|vi|zh)/guides/:slug",
+      "destination": "/api/guides?lang=:lang&slug=:slug"
+    },
+    {
       "source": "/community/:uid",
       "destination": "/app.html"
     },

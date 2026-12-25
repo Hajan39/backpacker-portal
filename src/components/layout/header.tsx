@@ -177,15 +177,15 @@ const Header: React.FC = () => {
                 />
                 {/* Four buttons for members leave no room on narrow phones. */}
                 <span
-                  className={`whitespace-nowrap font-bold text-base text-primary tracking-tight sm:text-lg md:hidden lg:inline ${currentUser ? "max-[439px]:hidden" : ""}`}
+                  className={`whitespace-nowrap font-bold text-base text-primary tracking-tight sm:text-lg ${currentUser ? "max-[439px]:hidden" : ""}`}
                 >
                   {t("brand.name")}
                 </span>
               </Link>
             </div>
 
-            {/* Center: Navigation Menu - Desktop */}
-            <div className="hidden justify-center md:flex">
+            {/* Below this width the tabs at the bottom lead to the same places. */}
+            <div className="hidden justify-center lg:flex">
               <Navigation />
             </div>
 

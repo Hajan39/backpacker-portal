@@ -56,3 +56,20 @@ test("the tabs at the bottom lead to the main parts", async ({ page }) => {
       .evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).length)
   ).toBe(0);
 });
+
+test("the top menu fits its row in the longest language", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 700 });
+  await page.addInitScript(() => localStorage.setItem("i18nextLng", "ru"));
+  await mockSite(page);
+  await page.goto("/info/contact");
+  const links = page.locator("header nav a");
+  await expect(links).toHaveText(["Работа", "Рынок", "Поездки", "Гиды"]);
+  const brand = await page.getByText("Backpacker Portal").first().boundingBox();
+  const first = await links.first().boundingBox();
+  expect((brand?.x ?? 0) + (brand?.width ?? 0)).toBeLessThan(first?.x ?? 0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    )
+  ).toBeLessThanOrEqual(0);
+});
