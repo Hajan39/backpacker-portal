@@ -1031,7 +1031,7 @@
     },
     "alert": {
       "title": "Wysyłaj mi takie oferty",
-      "summary": "Cotygodniowy e-mail: nowe oferty — {{what}}",
+      "summary": "Cotygodniowy e-mail: nowe oferty, {{what}}",
       "summaryAll": "Cotygodniowy e-mail: wszystkie nowe oferty",
       "noDuration": "Filtr długości umowy nie dotyczy e-maila.",
       "email": "Twój e-mail",
@@ -1510,7 +1510,7 @@
     "noProfile": "Nie masz jeszcze profilu",
     "privacy": "Ustawienia prywatności",
     "private": "Prywatny",
-    "profileDescription": "Uzupełnij profil i poznaj innych backpackerów, aby odkrywać nowe możliwości.",
+    "profileDescription": "Napisz, kim jesteś, dokąd jedziesz i czego szukasz.",
     "profileInfo": "Informacje o profilu",
     "profileVisibility": "Widoczność profilu",
     "public": "Publiczny",
@@ -1628,7 +1628,7 @@
       "date": "Data"
     },
     "my": {
-      "badge": "Twoje wyprawy",
+      "badge": "Twoje podróże",
       "description": "Zarządzaj swoimi planami podróży i trasami",
       "empty": "Nie masz jeszcze planów podróży.",
       "emptyTitle": "Brak planów podróży",
@@ -1709,7 +1709,7 @@
     "edit": {
       "title": "Edytuj dziennik podróży"
     },
-    "emptyMyLogs": "Nie masz jeszcze żadnych historii z podróży. Opisz swoją pierwszą przygodę!",
+    "emptyMyLogs": "Nie masz jeszcze żadnej relacji z podróży.",
     "errors": {
       "contentRequired": "Treść jest wymagana",
       "createFailed": "Nie udało się utworzyć dziennika podróży",
@@ -1736,7 +1736,7 @@
     "myStories": "Moje historie",
     "myTravelStories": "Moje historie z podróży",
     "noStories": "Brak publicznych historii. Dodaj pierwszą!",
-    "shareDescription": "Opowiedz światu o swoich przygodach i przeżyciach",
+    "shareDescription": "Napisz, gdzie to było i co inni powinni wiedzieć",
     "shareStory": "Udostępnij historię",
     "shareYourStory": "Podziel się historią z podróży",
     "title": "Historie podróży",
@@ -1840,9 +1840,9 @@
   },
   "invite": {
     "title": "Zaproś znajomych, powiększ ekipę",
-    "subtitle": "Udostępnij swój link — każdy nowy podróżnik pomaga całej społeczności.",
+    "subtitle": "Wyślij link komuś, kto planuje podróż.",
     "linkLabel": "Twój link z zaproszeniem",
-    "shareText": "Dołącz do mnie na Backpacker Portal — praca w podróży, sprzęt i globalna społeczność.",
+    "shareText": "Dołącz do mnie na Backpacker Portal, praca w podróży, sprzęt i globalna społeczność.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "Zwiadowca",

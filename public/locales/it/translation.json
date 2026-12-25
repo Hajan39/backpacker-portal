@@ -1029,7 +1029,7 @@
     },
     "alert": {
       "title": "Inviami lavori come questi",
-      "summary": "E-mail settimanale: nuovi lavori — {{what}}",
+      "summary": "E-mail settimanale: nuovi lavori, {{what}}",
       "summaryAll": "E-mail settimanale: tutti i nuovi lavori",
       "noDuration": "Il filtro sulla durata del contratto non si applica all'e-mail.",
       "email": "La tua e-mail",
@@ -1508,7 +1508,7 @@
     "noProfile": "Ancora nessun profilo",
     "privacy": "Impostazioni privacy",
     "private": "Privato",
-    "profileDescription": "Completa il tuo profilo e conosci altri backpacker per scoprire nuove opportunità.",
+    "profileDescription": "Scrivi chi sei, dove vai e che cosa cerchi.",
     "profileInfo": "Informazioni del profilo",
     "profileVisibility": "Visibilità del profilo",
     "public": "Pubblico",
@@ -1707,7 +1707,7 @@
     "edit": {
       "title": "Modifica diario di viaggio"
     },
-    "emptyMyLogs": "Non hai ancora condiviso storie di viaggio. Condividi la tua prima avventura!",
+    "emptyMyLogs": "Non hai ancora scritto racconti di viaggio.",
     "errors": {
       "contentRequired": "Il contenuto è obbligatorio",
       "createFailed": "Impossibile creare il diario di viaggio",
@@ -1734,7 +1734,7 @@
     "myStories": "Le mie storie",
     "myTravelStories": "Le mie storie di viaggio",
     "noStories": "Ancora nessuna storia pubblica. Sii il primo a condividere!",
-    "shareDescription": "Racconta al mondo le tue avventure ed esperienze",
+    "shareDescription": "Scrivi dove sei stato e che cosa gli altri dovrebbero sapere",
     "shareStory": "Condividi storia",
     "shareYourStory": "Condividi la tua storia di viaggio",
     "title": "Storie di viaggio",
@@ -1838,7 +1838,7 @@
   },
   "invite": {
     "title": "Invita amici, allarga il gruppo",
-    "subtitle": "Condividi il tuo link: ogni viaggiatore che si unisce aiuta tutta la community.",
+    "subtitle": "Manda il tuo link a chi sta preparando un viaggio.",
     "linkLabel": "Il tuo link d'invito",
     "shareText": "Unisciti a me su Backpacker Portal: lavori di viaggio, attrezzatura e una community globale.",
     "shareTitle": "Backpacker Portal",

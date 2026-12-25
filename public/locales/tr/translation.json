@@ -1027,7 +1027,7 @@
     },
     "alert": {
       "title": "Bunun gibi işleri e-postayla gönder",
-      "summary": "Haftalık e-posta: yeni işler — {{what}}",
+      "summary": "Haftalık e-posta: yeni işler, {{what}}",
       "summaryAll": "Haftalık e-posta: tüm yeni işler",
       "noDuration": "Sözleşme süresi filtresi e-postaya uygulanmaz.",
       "email": "E-posta adresin",
@@ -1506,7 +1506,7 @@
     "noProfile": "Henüz profil yok",
     "privacy": "Gizlilik ayarları",
     "private": "Gizli",
-    "profileDescription": "Profilini tamamla, diğer sırt çantalılarla tanış ve yeni fırsatlar keşfet.",
+    "profileDescription": "Kim olduğunu, nereye gittiğini ve ne aradığını yaz.",
     "profileInfo": "Profil bilgileri",
     "profileVisibility": "Profil görünürlüğü",
     "public": "Herkese açık",
@@ -1624,7 +1624,7 @@
       "date": "Tarih"
     },
     "my": {
-      "badge": "Yolculukların",
+      "badge": "Gezilerin",
       "description": "Seyahat planlarını ve gezi programlarını yönet",
       "empty": "Henüz seyahat planın yok.",
       "emptyTitle": "Seyahat planı yok",
@@ -1705,7 +1705,7 @@
     "edit": {
       "title": "Seyahat günlüğünü düzenle"
     },
-    "emptyMyLogs": "Henüz seyahat hikayesi paylaşmadın. İlk maceranı paylaş!",
+    "emptyMyLogs": "Henüz bir gezi yazısı yazmadın.",
     "errors": {
       "contentRequired": "İçerik zorunlu",
       "createFailed": "Seyahat günlüğü oluşturulamadı",
@@ -1732,7 +1732,7 @@
     "myStories": "Hikayelerim",
     "myTravelStories": "Seyahat Hikayelerim",
     "noStories": "Henüz herkese açık seyahat hikayesi yok. İlk paylaşan sen ol!",
-    "shareDescription": "Maceralarını ve deneyimlerini dünyaya anlat",
+    "shareDescription": "Nereye gittiğini ve başkalarının ne bilmesi gerektiğini yaz",
     "shareStory": "Hikaye paylaş",
     "shareYourStory": "Seyahat hikayeni paylaş",
     "title": "Seyahat Hikayeleri",
@@ -1836,9 +1836,9 @@
   },
   "invite": {
     "title": "Arkadaşlarını davet et, ekibini büyüt",
-    "subtitle": "Bağlantını paylaş — katılan her gezgin tüm topluluğa yardım eder.",
+    "subtitle": "Bağlantını gezi planlayan birine gönder.",
     "linkLabel": "Davet bağlantın",
-    "shareText": "Backpacker Portal'da bana katıl — seyahat işleri, ekipman ve küresel bir topluluk.",
+    "shareText": "Backpacker Portal'da bana katıl, seyahat işleri, ekipman ve küresel bir topluluk.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "İzci",

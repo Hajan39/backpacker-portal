@@ -1030,7 +1030,7 @@
     },
     "alert": {
       "title": "Posílejte mi podobné nabídky",
-      "summary": "Týdenní e-mail: nové nabídky — {{what}}",
+      "summary": "Týdenní e-mail: nové nabídky, {{what}}",
       "summaryAll": "Týdenní e-mail: všechny nové nabídky",
       "noDuration": "Filtr délky práce se na e-mail nevztahuje.",
       "email": "Váš e-mail",
@@ -1687,7 +1687,7 @@
     "noProfile": "Zatím žádný profil",
     "privacy": "Nastavení soukromí",
     "private": "Soukromý",
-    "profileDescription": "Dokončete svůj profil a spojte se s dalšími backpackery a objevte nové příležitosti.",
+    "profileDescription": "Napište, kdo jste, kam máte namířeno a co hledáte.",
     "profileInfo": "Informace o profilu",
     "profileVisibility": "Viditelnost profilu",
     "public": "Veřejný",
@@ -2011,7 +2011,7 @@
     "edit": {
       "title": "Upravit cestovatelský příběh"
     },
-    "emptyMyLogs": "Zatím jste nesdíleli žádné cestovatelské příběhy. Sdílejte své první dobrodružství!",
+    "emptyMyLogs": "Zatím jste nenapsali žádný zážitek z cest.",
     "errors": {
       "contentRequired": "Obsah je povinný",
       "createFailed": "Nepodařilo se vytvořit travel log",
@@ -2038,7 +2038,7 @@
     "myStories": "Mé příběhy",
     "myTravelStories": "Mé cestovatelské příběhy",
     "noStories": "Zatím žádné veřejné příběhy. Buďte první, kdo se podělí!",
-    "shareDescription": "Podělte se se světem o svá dobrodružství a zážitky",
+    "shareDescription": "Napište, kde jste byli a co by ostatní měli vědět",
     "shareStory": "Sdílet příběh",
     "shareYourStory": "Sdílejte svůj cestovatelský příběh",
     "title": "Cestovatelské příběhy",
@@ -2142,7 +2142,7 @@
   },
   "invite": {
     "title": "Pozvi přátele, rozšiř partu",
-    "subtitle": "Sdílejte svůj odkaz, každý nový cestovatel pomůže celé komunitě.",
+    "subtitle": "Pošlete odkaz někomu, kdo plánuje cestu.",
     "linkLabel": "Váš zvací odkaz",
     "shareText": "Sezónní a working holiday práce na Backpacker Portal.",
     "shareTitle": "Backpacker Portal",

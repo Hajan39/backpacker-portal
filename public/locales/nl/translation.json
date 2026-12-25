@@ -1027,7 +1027,7 @@
     },
     "alert": {
       "title": "Mail me banen zoals deze",
-      "summary": "Wekelijkse e-mail: nieuwe banen — {{what}}",
+      "summary": "Wekelijkse e-mail: nieuwe banen, {{what}}",
       "summaryAll": "Wekelijkse e-mail: alle nieuwe banen",
       "noDuration": "Het filter op contractduur geldt niet voor de e-mail.",
       "email": "Je e-mailadres",
@@ -1506,7 +1506,7 @@
     "noProfile": "Nog geen profiel",
     "privacy": "Privacyinstellingen",
     "private": "Privé",
-    "profileDescription": "Vul je profiel aan en kom in contact met andere backpackers om nieuwe kansen te ontdekken.",
+    "profileDescription": "Schrijf wie je bent, waar je heen gaat en wat je zoekt.",
     "profileInfo": "Profielgegevens",
     "profileVisibility": "Zichtbaarheid van profiel",
     "public": "Openbaar",
@@ -1705,7 +1705,7 @@
     "edit": {
       "title": "Reisverslag bewerken"
     },
-    "emptyMyLogs": "Je hebt nog geen reisverhalen gedeeld. Deel je eerste avontuur!",
+    "emptyMyLogs": "Je hebt nog geen reisverhaal geschreven.",
     "errors": {
       "contentRequired": "Inhoud is verplicht",
       "createFailed": "Reisverslag aanmaken mislukt",
@@ -1732,7 +1732,7 @@
     "myStories": "Mijn verhalen",
     "myTravelStories": "Mijn reisverhalen",
     "noStories": "Nog geen openbare reisverhalen. Wees de eerste die er een deelt!",
-    "shareDescription": "Vertel de wereld over je avonturen en ervaringen",
+    "shareDescription": "Schrijf op waar je was en wat anderen moeten weten",
     "shareStory": "Verhaal delen",
     "shareYourStory": "Deel je reisverhaal",
     "title": "Reisverhalen",
@@ -1836,9 +1836,9 @@
   },
   "invite": {
     "title": "Nodig vrienden uit, vergroot je crew",
-    "subtitle": "Deel je link — elke reiziger die zich aansluit helpt de hele community.",
+    "subtitle": "Stuur je link naar iemand die een reis plant.",
     "linkLabel": "Jouw uitnodigingslink",
-    "shareText": "Doe met me mee op Backpacker Portal — reisbanen, uitrusting en een wereldwijde community.",
+    "shareText": "Doe met me mee op Backpacker Portal, reisbanen, uitrusting en een wereldwijde community.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "Verkenner",

@@ -1029,7 +1029,7 @@
     },
     "alert": {
       "title": "Recevoir des offres similaires",
-      "summary": "E-mail hebdo : nouvelles offres — {{what}}",
+      "summary": "E-mail hebdo : nouvelles offres, {{what}}",
       "summaryAll": "E-mail hebdo : toutes les nouvelles offres",
       "noDuration": "Le filtre de durée du contrat ne s'applique pas à l'e-mail.",
       "email": "Ton e-mail",
@@ -1508,7 +1508,7 @@
     "noProfile": "Pas encore de profil",
     "privacy": "Confidentialité",
     "private": "Privé",
-    "profileDescription": "Complète ton profil et rencontre d'autres backpackers pour découvrir de nouvelles opportunités.",
+    "profileDescription": "Dis qui tu es, où tu vas et ce que tu cherches.",
     "profileInfo": "Informations du profil",
     "profileVisibility": "Visibilité du profil",
     "public": "Public",
@@ -1707,7 +1707,7 @@
     "edit": {
       "title": "Modifier le journal de voyage"
     },
-    "emptyMyLogs": "Tu n'as pas encore partagé de récits. Partage ta première aventure !",
+    "emptyMyLogs": "Tu n'as pas encore écrit de récit de voyage.",
     "errors": {
       "contentRequired": "Le contenu est obligatoire",
       "createFailed": "Impossible de créer le journal de voyage",
@@ -1734,7 +1734,7 @@
     "myStories": "Mes récits",
     "myTravelStories": "Mes récits de voyage",
     "noStories": "Pas encore de récits publics. Sois le premier à partager !",
-    "shareDescription": "Raconte au monde tes aventures et expériences",
+    "shareDescription": "Raconte où tu es allé et ce que les autres devraient savoir",
     "shareStory": "Partager un récit",
     "shareYourStory": "Partage ton récit de voyage",
     "title": "Récits de voyage",
@@ -1838,9 +1838,9 @@
   },
   "invite": {
     "title": "Invite tes amis, agrandis ton équipe",
-    "subtitle": "Partage ton lien — chaque voyageur qui rejoint aide toute la communauté.",
+    "subtitle": "Envoie ton lien à quelqu'un qui prépare un voyage.",
     "linkLabel": "Ton lien d'invitation",
-    "shareText": "Rejoins-moi sur Backpacker Portal — emplois de voyage, équipement et une communauté mondiale.",
+    "shareText": "Rejoins-moi sur Backpacker Portal, emplois de voyage, équipement et une communauté mondiale.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "Éclaireur",

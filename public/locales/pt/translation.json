@@ -1029,7 +1029,7 @@
     },
     "alert": {
       "title": "Receber vagas como estas",
-      "summary": "E-mail semanal: novas vagas — {{what}}",
+      "summary": "E-mail semanal: novas vagas, {{what}}",
       "summaryAll": "E-mail semanal: todas as novas vagas",
       "noDuration": "O filtro de duração do contrato não se aplica ao e-mail.",
       "email": "Seu e-mail",
@@ -1508,7 +1508,7 @@
     "noProfile": "Você ainda não tem perfil",
     "privacy": "Configurações de privacidade",
     "private": "Privado",
-    "profileDescription": "Complete seu perfil e conecte-se com outros mochileiros para descobrir novas oportunidades.",
+    "profileDescription": "Diga quem você é, para onde vai e o que procura.",
     "profileInfo": "Informações do perfil",
     "profileVisibility": "Visibilidade do perfil",
     "public": "Público",
@@ -1707,7 +1707,7 @@
     "edit": {
       "title": "Editar diário de viagem"
     },
-    "emptyMyLogs": "Você ainda não compartilhou nenhuma história de viagem. Compartilhe sua primeira aventura!",
+    "emptyMyLogs": "Você ainda não escreveu nenhum relato de viagem.",
     "errors": {
       "contentRequired": "O conteúdo é obrigatório",
       "createFailed": "Não foi possível criar o diário de viagem",
@@ -1734,7 +1734,7 @@
     "myStories": "Minhas histórias",
     "myTravelStories": "Minhas histórias de viagem",
     "noStories": "Ainda sem histórias públicas. Seja o primeiro a compartilhar!",
-    "shareDescription": "Conte ao mundo suas aventuras e experiências",
+    "shareDescription": "Conte onde você esteve e o que os outros deveriam saber",
     "shareStory": "Compartilhar história",
     "shareYourStory": "Compartilhe sua história de viagem",
     "title": "Histórias de viagem",
@@ -1838,9 +1838,9 @@
   },
   "invite": {
     "title": "Convide amigos, aumente seu grupo",
-    "subtitle": "Compartilhe seu link — cada viajante que entra ajuda toda a comunidade.",
+    "subtitle": "Envie seu link a alguém que está planejando uma viagem.",
     "linkLabel": "Seu link de convite",
-    "shareText": "Junte-se a mim no Backpacker Portal — empregos de viagem, equipamentos e uma comunidade global.",
+    "shareText": "Junte-se a mim no Backpacker Portal, empregos de viagem, equipamentos e uma comunidade global.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "Explorador",

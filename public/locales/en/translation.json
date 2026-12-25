@@ -1027,7 +1027,7 @@
     },
     "alert": {
       "title": "Email me jobs like these",
-      "summary": "Weekly email: new jobs — {{what}}",
+      "summary": "Weekly email: new jobs, {{what}}",
       "summaryAll": "Weekly email: all new jobs",
       "noDuration": "The contract length filter does not apply to the email.",
       "email": "Your email",
@@ -1684,7 +1684,7 @@
     "noProfile": "No profile yet",
     "privacy": "Privacy Settings",
     "private": "Private",
-    "profileDescription": "Complete your profile and connect with other backpackers to discover new opportunities.",
+    "profileDescription": "Say who you are, where you are heading and what you are looking for.",
     "profileInfo": "Profile Information",
     "profileVisibility": "Profile Visibility",
     "public": "Public",
@@ -1927,7 +1927,7 @@
       "date": "Date"
     },
     "my": {
-      "badge": "Your Journeys",
+      "badge": "Your trips",
       "description": "Manage your travel plans and itineraries",
       "empty": "You don't have any travel plans yet.",
       "emptyTitle": "No travel plans",
@@ -2008,7 +2008,7 @@
     "edit": {
       "title": "Edit Travel Log"
     },
-    "emptyMyLogs": "You haven't shared any travel stories yet. Share your first adventure!",
+    "emptyMyLogs": "You have not written any travel stories yet.",
     "errors": {
       "contentRequired": "Content is required",
       "createFailed": "Failed to create travel log",
@@ -2035,7 +2035,7 @@
     "myStories": "My Stories",
     "myTravelStories": "My Travel Stories",
     "noStories": "No public travel stories yet. Be the first to share!",
-    "shareDescription": "Tell the world about your adventures and experiences",
+    "shareDescription": "Write down where you went and what others should know",
     "shareStory": "Share Story",
     "shareYourStory": "Share Your Travel Story",
     "title": "Travel Stories",
@@ -2139,7 +2139,7 @@
   },
   "invite": {
     "title": "Invite friends, grow your crew",
-    "subtitle": "Share your link — every traveler who joins helps the whole community.",
+    "subtitle": "Send your link to somebody who is planning a trip.",
     "linkLabel": "Your invite link",
     "shareText": "Seasonal and working-holiday jobs on Backpacker Portal.",
     "shareTitle": "Backpacker Portal",

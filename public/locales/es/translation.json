@@ -1029,7 +1029,7 @@
     },
     "alert": {
       "title": "Recibe trabajos como estos",
-      "summary": "Correo semanal: nuevos trabajos — {{what}}",
+      "summary": "Correo semanal: nuevos trabajos, {{what}}",
       "summaryAll": "Correo semanal: todos los trabajos nuevos",
       "noDuration": "El filtro de duración del contrato no se aplica al correo.",
       "email": "Tu correo",
@@ -1686,7 +1686,7 @@
     "noProfile": "Aún no tienes perfil",
     "privacy": "Configuración de privacidad",
     "private": "Privado",
-    "profileDescription": "Completa tu perfil y conecta con otros mochileros para descubrir nuevas oportunidades.",
+    "profileDescription": "Di quién eres, adónde vas y qué buscas.",
     "profileInfo": "Información del perfil",
     "profileVisibility": "Visibilidad del perfil",
     "public": "Público",
@@ -1885,7 +1885,7 @@
     "edit": {
       "title": "Editar diario de viaje"
     },
-    "emptyMyLogs": "Aún no has compartido ninguna historia de viaje. ¡Comparte tu primera aventura!",
+    "emptyMyLogs": "Todavía no has escrito ninguna historia de viaje.",
     "errors": {
       "contentRequired": "El contenido es obligatorio",
       "createFailed": "No se pudo crear el diario de viaje",
@@ -1912,7 +1912,7 @@
     "myStories": "Mis historias",
     "myTravelStories": "Mis historias de viaje",
     "noStories": "Aún no hay historias de viaje públicas. ¡Sé el primero en compartir!",
-    "shareDescription": "Comparte tus aventuras y experiencias con el mundo",
+    "shareDescription": "Cuenta dónde estuviste y qué deberían saber los demás",
     "shareStory": "Compartir historia",
     "shareYourStory": "Comparte tu historia de viaje",
     "title": "Historias de viaje",
@@ -2016,7 +2016,7 @@
   },
   "invite": {
     "title": "Invita a amigos, amplía tu grupo",
-    "subtitle": "Comparte tu enlace: cada viajero que se une ayuda a toda la comunidad.",
+    "subtitle": "Envía tu enlace a alguien que esté planeando un viaje.",
     "linkLabel": "Tu enlace de invitación",
     "shareText": "Únete a mí en Backpacker Portal: trabajos de viaje, equipo y una comunidad global.",
     "shareTitle": "Backpacker Portal",

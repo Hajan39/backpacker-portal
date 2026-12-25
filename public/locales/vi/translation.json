@@ -1027,7 +1027,7 @@
     },
     "alert": {
       "title": "Gửi việc tương tự qua email",
-      "summary": "Email hằng tuần: việc mới — {{what}}",
+      "summary": "Email hằng tuần: việc mới, {{what}}",
       "summaryAll": "Email hằng tuần: tất cả việc mới",
       "noDuration": "Bộ lọc thời hạn hợp đồng không áp dụng cho email.",
       "email": "Email của bạn",
@@ -1506,7 +1506,7 @@
     "noProfile": "Chưa có hồ sơ",
     "privacy": "Cài đặt quyền riêng tư",
     "private": "Riêng tư",
-    "profileDescription": "Hoàn thiện hồ sơ và kết nối với những người du lịch bụi khác để khám phá cơ hội mới.",
+    "profileDescription": "Cho biết bạn là ai, sắp đi đâu và đang tìm gì.",
     "profileInfo": "Thông tin hồ sơ",
     "profileVisibility": "Hiển thị hồ sơ",
     "public": "Công khai",
@@ -1624,7 +1624,7 @@
       "date": "Ngày"
     },
     "my": {
-      "badge": "Hành trình của bạn",
+      "badge": "Chuyến đi của bạn",
       "description": "Quản lý kế hoạch du lịch và lịch trình",
       "empty": "Bạn chưa có kế hoạch du lịch nào.",
       "emptyTitle": "Không có kế hoạch du lịch",
@@ -1705,7 +1705,7 @@
     "edit": {
       "title": "Sửa nhật ký du lịch"
     },
-    "emptyMyLogs": "Bạn chưa chia sẻ câu chuyện du lịch nào. Hãy kể về chuyến phiêu lưu đầu tiên!",
+    "emptyMyLogs": "Bạn chưa viết câu chuyện du lịch nào.",
     "errors": {
       "contentRequired": "Vui lòng nhập nội dung",
       "createFailed": "Không tạo được nhật ký du lịch",
@@ -1732,7 +1732,7 @@
     "myStories": "Chuyện của tôi",
     "myTravelStories": "Câu chuyện du lịch của tôi",
     "noStories": "Chưa có câu chuyện du lịch công khai nào. Hãy là người đầu tiên chia sẻ!",
-    "shareDescription": "Kể cho cả thế giới nghe về những chuyến phiêu lưu và trải nghiệm của bạn",
+    "shareDescription": "Viết bạn đã đi đâu và người khác nên biết điều gì",
     "shareStory": "Chia sẻ chuyện",
     "shareYourStory": "Chia sẻ câu chuyện du lịch của bạn",
     "title": "Câu chuyện du lịch",
@@ -1836,9 +1836,9 @@
   },
   "invite": {
     "title": "Mời bạn bè, mở rộng nhóm",
-    "subtitle": "Chia sẻ liên kết của bạn — mỗi lữ khách tham gia đều giúp cả cộng đồng.",
+    "subtitle": "Gửi liên kết cho người đang lên kế hoạch cho chuyến đi.",
     "linkLabel": "Liên kết mời của bạn",
-    "shareText": "Tham gia cùng tôi trên Backpacker Portal — việc làm du lịch, thiết bị và cộng đồng toàn cầu.",
+    "shareText": "Tham gia cùng tôi trên Backpacker Portal, việc làm du lịch, thiết bị và cộng đồng toàn cầu.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "Trinh sát",
