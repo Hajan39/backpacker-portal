@@ -249,3 +249,7 @@ AS $function$
     'answer_votes', (select jsonb_agg(x.answer_id) from public.answer_votes x where x.member_id = me)
   );
 $function$;
+
+-- The badge on a profile: meant for everybody (20261224000035), yet guests are
+-- refused by the live database. The function checks who may see the profile.
+grant execute on function public.get_referral_count(uuid) to anon, authenticated, service_role;
