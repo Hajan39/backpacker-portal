@@ -200,7 +200,7 @@ it("takes the price from the server and one page per order", async () => {
     p_currency: "CZK",
     p_live: true,
   });
-  const created = calls.find(({ url }) => url.includes("api.stripe.com"));
+  const created = calls.find(({ url }) => new URL(url).hostname === "api.stripe.com");
   expect(created?.headers.get("idempotency-key")).toBe(`boost-${ORDER.id}`);
   const form = new URLSearchParams(created?.body);
   expect(form.get("line_items[0][price_data][unit_amount]")).toBe("9900");

@@ -76,7 +76,10 @@ test("an assistant finds adverts on offer and nothing hidden", async () => {
       p_max_days: 30,
     })
   );
-  expect(await search({ query: word, kind: "rental" })).toMatchObject([
+  // Another question: the same one is answered from memory for a minute.
+  expect(
+    await search({ query: word, kind: "rental", category: "camping_gear" })
+  ).toMatchObject([
     { id: hidden, price: 5, priceUnit: "day" },
   ]);
 });
