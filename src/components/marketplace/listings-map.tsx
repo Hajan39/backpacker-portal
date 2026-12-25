@@ -177,7 +177,7 @@ export function ListingsMap({
           }
 
           // Create custom icon - blue for featured, gray for regular
-          const isFeatured = listing.sale?.is_top;
+          const isFeatured = Boolean(listing.promoted_until);
           const backgroundColor = isFeatured ? "var(--primary)" : "#52645c";
           const isSelected = selectedListingId === listing.id;
           const borderColor = isSelected ? "var(--accent)" : "white";

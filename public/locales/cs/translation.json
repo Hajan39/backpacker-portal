@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "Spojte se s ostatními cestovateli a sdílejte zkušenosti.",
+        "description": "Otázky k místům, plány cest a zážitky, které píšou členové.",
         "title": "Komunita cestovatelů"
       },
       "jobs": {
-        "description": "Najděte práci v zahraničí, která vám umožní cestovat a vydělat si peníze.",
+        "description": "Sezónní a working holiday práce podle země, oboru a toho, co nabízí.",
         "title": "Práce po celém světě"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "Vozidla pro cestovatele",
-        "buySellDescription": "Kupte nebo prodejte vozidlo pro své dobrodružství."
+        "buySellDescription": "Auta, dodávky a vybavení, které prodávají členové."
       }
     },
     "hero": {
-      "description": "Spojujeme cestovatele s příležitostmi, které mění životy a otevírají nové obzory.",
-      "subtitle": "Vaše brána k práci, vozidlům a komunitě cestovatelů po celém světě",
+      "description": "Prohlížet můžete bez účtu. Většina nabídek práce pochází z jiných webů a vždy odkazujeme na originál.",
+      "subtitle": "Práce, vybavení a auta pro lidi na working holiday",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "Chceme umožnit každému cestovateli najít práci, dopravu a komunitu kdekoli na světě. Věříme, že cestování by mělo být dostupné, bezpečné a obohacující pro všechny.",
-      "title": "Naše mise"
+      "description": "Největší část webu tvoří nabídky práce. Členové přidávají inzeráty, jízdy a odpovědi na otázky ostatních.",
+      "title": "Co tu najdete"
     },
     "story": {
-      "description": "BackpackerPortal vznikl z touhy po tom, aby cestování bylo dostupnější a jednodušší. Jako bývalí cestovatelé jsme zažili problémy s hledáním práce, dopravy a spojení s místní komunitou.",
-      "title": "Náš příběh",
-      "vision": "Dnes budujeme platformu, která tyto problémy řeší a umožňuje každému cestovateli žít svůj sen o dobrodružství a objevování."
-    },
-    "values": {
-      "innovation": {
-        "description": "Neustále vylepšujeme naši platformu podle potřeb uživatelů.",
-        "title": "Inovace"
-      },
-      "passion": {
-        "description": "Rozumíme touze po dobrodružství a nových zkušenostech.",
-        "title": "Vášeň pro cestování"
-      },
-      "quality": {
-        "title": "Kvalita služeb",
-        "sourcesDescription": "Nabídky pocházejí z veřejných zdrojů a od našich členů. Neověřujeme každou z nich, proto si údaje před závazkem zkontrolujte."
-      },
-      "title": "Naše hodnoty",
-      "transparency": {
-        "description": "Všechny informace jsou jasné a srozumitelné.",
-        "title": "Transparentnost"
-      }
+      "title": "Kdo web provozuje"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Pokračovat s Google",
     "signOut": "Odhlášení",
     "signUp": "Registrace",
-    "signUpDescription": "Vytvořte si účet a začněte svou backpackerskou cestu",
+    "signUpDescription": "S účtem si můžete ukládat nabídky, psát členům a přidávat vlastní inzeráty.",
     "tooManyAttempts": "Příliš mnoho pokusů o přihlášení. Zkuste to prosím později.",
     "tryAgainIn": "Zkuste to znovu za {{time}}",
     "updatePassword": "Změnit heslo",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "Tahle stránka neexistuje. Nevadí, každé dobrodružství má pár zajížděk. Vrátíme vás na správnou cestu.",
-    "404Title": "Ups! Tudy cesta nevede",
+    "404Message": "V adrese může být překlep, nebo jsme stránku odstranili.",
+    "404Title": "Tato stránka neexistuje",
     "boundary": {
       "detailsTitle": "Detaily chyby (vývoj)",
       "errorLabel": "Chyba",
@@ -395,7 +374,7 @@
     "goHome": "Domů",
     "needHelp": "Potřebujete pomoc?",
     "pageNotFound": "Stránka nenalezena",
-    "popularPages": "Pokračuj v cestě",
+    "popularPages": "Stránky, které lidé hledají",
     "somethingWentWrong": "Něco se pokazilo",
     "route": {
       "message": "Omlouváme se, ale na této stránce nastala neočekávaná chyba."
@@ -705,13 +684,16 @@
       "text": "S bezplatným účtem budete mít uložené nabídky na všech zařízeních."
     },
     "hero": {
-      "headline": "Najděte si práci",
-      "headlineAccent": "na cestách",
+      "headline": "Práce, cestování a život v zahraničí.",
+      "headlineAccent": "Na jednom místě.",
       "searchButton": "Hledat práci",
       "searchLabel": "Hledat práci",
-      "subline": "Sezónní a working holiday práce na Novém Zélandu, v USA, Kanadě, Austrálii, Británii a dalších zemích.",
+      "subline": "Sezónní práce, vybavení z druhé ruky a spolujízdy pro lidi na working holiday. A když si nevíte rady, zeptáte se někoho, kdo to tam zná.",
       "keywordPlaceholder": "Pozice, firma nebo místo",
-      "shortcuts": "Rychlá hledání"
+      "shortcuts": "Rychlá hledání",
+      "explore": "Prozkoumat portál",
+      "findWork": "Najít práci",
+      "jobsHint": "Hledáte práci? Začněte tady."
     },
     "latest": {
       "seeAll": "Zobrazit všechny nabídky",
@@ -719,8 +701,8 @@
       "titleAccent": "pro cestovatele"
     },
     "seo": {
-      "description": "Sezónní práce, working holiday a práce na dálku pro cestovatele. Hledejte nabídky podle země i oboru, zdarma a bez registrace.",
-      "title": "Working holiday a sezónní práce v zahraničí"
+      "description": "Working holiday a sezónní práce, vybavení a auta z druhé ruky, půjčování vybavení, spolujízdy, plánování cest a rady cestovatelů. Prohlížení zdarma.",
+      "title": "Working holiday: práce, vybavení a spolujízdy"
     },
     "stats": {
       "daily": {
@@ -756,6 +738,57 @@
         "title": "Odpovězte přímo",
         "text": "Odpovídáte na daném webu, zaměstnavateli nebo agentuře. Na nabídky od členů portálu potřebujete bezplatný účet."
       }
+    },
+    "areas": {
+      "title": "Co tu",
+      "titleAccent": "najdete",
+      "work": {
+        "title": "Práce v zahraničí",
+        "text": "Sezónní a working holiday práce, každý den nové nabídky."
+      },
+      "market": {
+        "title": "Bazar",
+        "text": "Kupujte a prodávejte vybavení a auta mezi cestovateli."
+      },
+      "rentals": {
+        "title": "Půjčovna vybavení",
+        "text": "Stany, prkna a nářadí na den i na týden."
+      },
+      "rides": {
+        "title": "Spolujízdy",
+        "text": "Nabídněte volné místo, nebo si ho najděte. Jízdy uvidíte s bezplatným účtem."
+      },
+      "trips": {
+        "title": "Cesty a zážitky",
+        "text": "Naplánujte cestu s přáteli a čtěte, co zažili ostatní."
+      },
+      "community": {
+        "title": "Komunita",
+        "text": "Zeptejte se na místo a odpoví vám lidé, kteří ho znají."
+      }
+    },
+    "value": {
+      "title": "Kdy se vám",
+      "titleAccent": "to hodí",
+      "before": {
+        "title": "Než odletíte",
+        "text": "Přečtěte si, kdo dostane vízum a kolik stojí. Kalkulačka rozpočtu pak ukáže, kolik by vám zbylo po pár měsících práce."
+      },
+      "on": {
+        "title": "Když už tam jste",
+        "text": "O víkendu možná někdo jede stejným směrem a stan si můžete půjčit."
+      },
+      "back": {
+        "title": "Než se vrátíte domů",
+        "text": "Auto a vybavení prodáte lidem, kteří právě přijeli. V průvodci prodejem auta najdete, jaké papíry kupující potřebuje."
+      }
+    },
+    "ai": {
+      "title": "Funguje s vaším AI asistentem",
+      "text": "Pokud už používáte AI asistenta, můžete ho propojit s Backpacker Portalem. Bude pak za vás hledat v aktuálních nabídkách práce a vybavení. Nic to nestojí a účet nepotřebujete.",
+      "example": "„Najdi sezónní práci v Austrálii s ubytováním, kam můžu nastoupit v březnu.“",
+      "note": "Které asistenty lze propojit a jestli umějí hledání pravidelně opakovat, záleží na nich. Sami tato upozornění neposíláme.",
+      "link": "Jak ho propojit"
     }
   },
   "jobs": {
@@ -997,7 +1030,7 @@
     },
     "alert": {
       "title": "Posílejte mi podobné nabídky",
-      "summary": "Týdenní e-mail: nové nabídky — {{what}}",
+      "summary": "Týdenní e-mail: nové nabídky, {{what}}",
       "summaryAll": "Týdenní e-mail: všechny nové nabídky",
       "noDuration": "Filtr délky práce se na e-mail nevztahuje.",
       "email": "Váš e-mail",
@@ -1047,7 +1080,7 @@
     "card": {
       "delete": "Smazat",
       "edit": "Upravit",
-      "featured": "Zvýrazněno",
+      "featured": "Placený inzerát",
       "inInventory": "V inventáři",
       "noImage": "Bez obrázku",
       "pendingTransfer": "Čeká na převod",
@@ -1171,7 +1204,6 @@
       "descriptionPlaceholder": "Popište svou položku podrobně...",
       "equipment": "Výbava",
       "equipmentPlaceholder": "např. GPS, Střešní nosiče, atd. (Stiskněte Enter pro přidání)",
-      "featureAsTop": "Zvýraznit jako top inzerát (prémiové umístění)",
       "inspectionNotes": "Poznámky k STK",
       "inspectionValidUntil": "Platnost STK do",
       "listForSale": "Nabídnout tuto položku k prodeji na tržišti",
@@ -1328,7 +1360,7 @@
       "noListingsWithLocation": "Žádné inzeráty s lokací k zobrazení",
       "viewDetails": "Zobrazit detail"
     },
-    "subtitle": "Najděte vše, co potřebujete pro své backpackerské dobrodružství",
+    "subtitle": "Vybavení a auta, která prodávají cestovatelé",
     "title": "Tržiště backpackerů",
     "viewToggle": {
       "combined": "Kombinovaný",
@@ -1623,7 +1655,7 @@
     "bio": "O mně",
     "bioPlaceholder": "Řekněte nám o sobě a svých cestovatelských snech...",
     "createProfile": "Vytvořit profil",
-    "createProfilePrompt": "Vytvořte si profil a začněte svou backpackerskou cestu.",
+    "createProfilePrompt": "Vytvořte si profil, ať ostatní vědí, kdo jim píše.",
     "createSuccess": "Profil byl úspěšně vytvořen",
     "dateOfBirth": "Datum narození",
     "displayName": "Zobrazované jméno",
@@ -1655,7 +1687,7 @@
     "noProfile": "Zatím žádný profil",
     "privacy": "Nastavení soukromí",
     "private": "Soukromý",
-    "profileDescription": "Dokončete svůj profil a spojte se s dalšími backpackery a objevte nové příležitosti.",
+    "profileDescription": "Napište, kdo jste, kam máte namířeno a co hledáte.",
     "profileInfo": "Informace o profilu",
     "profileVisibility": "Viditelnost profilu",
     "public": "Veřejný",
@@ -1880,7 +1912,7 @@
       "error": "Nepodařilo se smazat cestovní plán. Zkuste to prosím znovu.",
       "confirm": "Opravdu chcete tento cestovní plán smazat?"
     },
-    "description": "Plánujte své backpackerské dobrodružství a spojte se s dalšími cestovateli",
+    "description": "Plány cest, které členové zveřejnili",
     "duration": "Doba trvání",
     "endOfList": "To jsou všechny cestovní plány",
     "filters": {
@@ -1969,7 +2001,7 @@
       "success": "Cestovatelský příběh byl úspěšně smazán",
       "title": "Smazat cestovatelský příběh?"
     },
-    "description": "Prozkoumejte dobrodružství a zážitky cestovatelů z celého světa",
+    "description": "Cesty popsané lidmi, kteří je projeli",
     "detail": {
       "author": "Autor",
       "photos": "Fotografie",
@@ -1979,7 +2011,7 @@
     "edit": {
       "title": "Upravit cestovatelský příběh"
     },
-    "emptyMyLogs": "Zatím jste nesdíleli žádné cestovatelské příběhy. Sdílejte své první dobrodružství!",
+    "emptyMyLogs": "Zatím jste nenapsali žádný zážitek z cest.",
     "errors": {
       "contentRequired": "Obsah je povinný",
       "createFailed": "Nepodařilo se vytvořit travel log",
@@ -2006,7 +2038,7 @@
     "myStories": "Mé příběhy",
     "myTravelStories": "Mé cestovatelské příběhy",
     "noStories": "Zatím žádné veřejné příběhy. Buďte první, kdo se podělí!",
-    "shareDescription": "Podělte se se světem o svá dobrodružství a zážitky",
+    "shareDescription": "Napište, kde jste byli a co by ostatní měli vědět",
     "shareStory": "Sdílet příběh",
     "shareYourStory": "Sdílejte svůj cestovatelský příběh",
     "title": "Cestovatelské příběhy",
@@ -2110,7 +2142,7 @@
   },
   "invite": {
     "title": "Pozvi přátele, rozšiř partu",
-    "subtitle": "Sdílejte svůj odkaz, každý nový cestovatel pomůže celé komunitě.",
+    "subtitle": "Pošlete odkaz někomu, kdo plánuje cestu.",
     "linkLabel": "Váš zvací odkaz",
     "shareText": "Sezónní a working holiday práce na Backpacker Portal.",
     "shareTitle": "Backpacker Portal",

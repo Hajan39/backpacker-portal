@@ -9,6 +9,7 @@ import {
   expectClean,
   expectOnlyGoneAccount,
   must,
+  newListing,
 } from "./signed-in-helpers";
 
 test("registers from the site and signs in", async ({ browser }) => {
@@ -202,34 +203,6 @@ test("posts a job, another member saves it, applies and writes", async ({
 });
 
 /** A listing on sale, created the way the app does it. */
-async function newListing(
-  seller: Member,
-  values: { title: string; category: string; price: number }
-): Promise<string> {
-  const listing = await must(
-    seller.db
-      .from("listings")
-      .insert({
-        owner_id: seller.id,
-        title: values.title,
-        description: "Used for one summer, no damage.",
-        category: values.category,
-        condition: "good",
-        photos: [],
-        status: "for_sale",
-      })
-      .select("id")
-      .single()
-  );
-  await must(
-    seller.db
-      .from("listing_sales")
-      .insert({ listing_id: listing.id, price: values.price, currency: "EUR" })
-      .select("id")
-  );
-  return listing.id;
-}
-
 async function makeOffer(page: Page, listingId: string, price: string) {
   await page.goto(`/marketplace/listings/${listingId}`);
   await page.getByRole("button", { name: /make (an )?offer/i }).click();

@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "Kom in contact met andere reizigers en deel ervaringen.",
+        "description": "Vragen over plekken, reisplannen en verhalen van leden.",
         "title": "Reiscommunity"
       },
       "jobs": {
-        "description": "Vind werk in het buitenland waarmee je kunt reizen en geld verdienen.",
+        "description": "Seizoens- en working-holidaybanen per land, soort werk en wat ze bieden.",
         "title": "Banen over de hele wereld"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "Voertuigen voor reizigers",
-        "buySellDescription": "Koop of verkoop een voertuig voor je avontuur."
+        "buySellDescription": "Auto's, busjes en spullen die leden verkopen."
       }
     },
     "hero": {
-      "description": "We verbinden reizigers met kansen die levens veranderen en nieuwe horizonten openen.",
-      "subtitle": "Jouw toegang tot banen, voertuigen en een community van reizigers over de hele wereld",
+      "description": "Je kunt rondkijken zonder account. De meeste banen komen van andere vacaturesites en we linken naar het origineel.",
+      "subtitle": "Banen, spullen en auto's voor mensen op working holiday",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "We willen dat elke reiziger overal ter wereld werk, vervoer en een community kan vinden. We geloven dat reizen voor iedereen toegankelijk, veilig en verrijkend moet zijn.",
-      "title": "Onze missie"
+      "description": "De vacatures zijn het grootste deel. Leden plaatsen advertenties en ritten en beantwoorden vragen van anderen.",
+      "title": "Wat je hier vindt"
     },
     "story": {
-      "description": "BackpackerPortal is ontstaan uit de wens om reizen toegankelijker en makkelijker te maken. Als oud-reizigers liepen we zelf tegen problemen aan bij het vinden van werk en vervoer en bij het contact met lokale gemeenschappen.",
-      "title": "Ons verhaal",
-      "vision": "Nu bouwen we een platform dat deze problemen oplost en elke reiziger in staat stelt zijn droom van avontuur en ontdekking te leven."
-    },
-    "values": {
-      "innovation": {
-        "description": "We verbeteren ons platform voortdurend op basis van wat gebruikers nodig hebben.",
-        "title": "Innovatie"
-      },
-      "passion": {
-        "description": "We begrijpen het verlangen naar avontuur en nieuwe ervaringen.",
-        "title": "Passie voor reizen"
-      },
-      "quality": {
-        "title": "Kwaliteit van de service",
-        "sourcesDescription": "Advertenties komen uit openbare vacaturefeeds en van onze leden. We controleren ze niet allemaal, dus check de details voordat je je vastlegt."
-      },
-      "title": "Onze waarden",
-      "transparency": {
-        "description": "Alle informatie is duidelijk en begrijpelijk.",
-        "title": "Transparantie"
-      }
+      "title": "Wie de site beheert"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Doorgaan met Google",
     "signOut": "Uitloggen",
     "signUp": "Registreren",
-    "signUpDescription": "Maak een account aan en begin je backpackreis",
+    "signUpDescription": "Met een account kun je banen bewaren, leden schrijven en eigen advertenties plaatsen.",
     "tooManyAttempts": "Te veel inlogpogingen. Probeer het later opnieuw.",
     "tryAgainIn": "Probeer het opnieuw over {{time}}",
     "updatePassword": "Wachtwoord bijwerken",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "Dit pad bestaat niet. Geen zorgen, elk groot avontuur heeft een paar omwegen! We helpen je weer op weg.",
-    "404Title": "Oeps! Je bent van de gebaande paden afgedwaald",
+    "404Message": "Misschien zit er een typefout in het adres, of de pagina is verwijderd.",
+    "404Title": "Deze pagina bestaat niet",
     "boundary": {
       "detailsTitle": "Foutdetails (ontwikkeling)",
       "errorLabel": "Fout",
@@ -395,7 +374,7 @@
     "goHome": "Home",
     "needHelp": "Hulp nodig?",
     "pageNotFound": "Pagina niet gevonden",
-    "popularPages": "Vervolg je reis",
+    "popularPages": "Pagina's die mensen zoeken",
     "somethingWentWrong": "Er ging iets mis",
     "route": {
       "message": "Sorry, er is een onverwachte fout opgetreden op deze pagina."
@@ -705,13 +684,16 @@
       "text": "Maak een gratis account en houd je opgeslagen vacatures op al je apparaten."
     },
     "hero": {
-      "headline": "Vind werk",
-      "headlineAccent": "terwijl je reist",
+      "headline": "Werk, reizen en leven in het buitenland.",
+      "headlineAccent": "Alles op één plek.",
       "searchButton": "Banen zoeken",
       "searchLabel": "Banen zoeken",
-      "subline": "Seizoenswerk en working-holidaybanen in Nieuw-Zeeland, de VS, Canada, Australië, het VK en meer.",
+      "subline": "Seizoenswerk, tweedehands spullen en ritten voor mensen op working holiday. En als je iets niet weet, vraag je het aan iemand die de plek kent.",
       "keywordPlaceholder": "Functie, bedrijf of plaats",
-      "shortcuts": "Snel zoeken"
+      "shortcuts": "Snel zoeken",
+      "explore": "Ontdek het portaal",
+      "findWork": "Vind werk",
+      "jobsHint": "Zoek je een baan? Begin hier."
     },
     "latest": {
       "seeAll": "Alle banen bekijken",
@@ -719,8 +701,8 @@
       "titleAccent": "voor reizigers"
     },
     "seo": {
-      "description": "Seizoenswerk, working-holiday- en remote banen voor reizigers. Zoek vacatures per land en categorie, gratis en zonder account.",
-      "title": "Working holiday & seizoenswerk"
+      "description": "Working-holiday- en seizoensbanen, tweedehands spullen en voertuigen, spullen lenen, meerijden, reisplannen en advies van reizigers. Gratis te bekijken.",
+      "title": "Working holiday: werk, spullen en ritten"
     },
     "stats": {
       "daily": {
@@ -756,6 +738,57 @@
         "title": "Solliciteer direct",
         "text": "Je solliciteert op die site, bij de werkgever of recruiter. Voor vacatures van leden heb je een gratis account nodig."
       }
+    },
+    "areas": {
+      "title": "Wat je hier",
+      "titleAccent": "kunt doen",
+      "work": {
+        "title": "Werk in het buitenland",
+        "text": "Seizoenswerk en working-holidaybanen, elke dag nieuwe."
+      },
+      "market": {
+        "title": "Marktplaats",
+        "text": "Koop en verkoop spullen en voertuigen onder reizigers."
+      },
+      "rentals": {
+        "title": "Spullen lenen",
+        "text": "Tenten, boards en gereedschap per dag."
+      },
+      "rides": {
+        "title": "Meerijden",
+        "text": "Bied een plek aan of vind er een. Je hebt een gratis account nodig om ritten te zien."
+      },
+      "trips": {
+        "title": "Reizen en verhalen",
+        "text": "Plan een reis met vrienden en lees wat anderen meemaakten."
+      },
+      "community": {
+        "title": "Community",
+        "text": "Stel een vraag over een plek en krijg antwoord van mensen die hem kennen."
+      }
+    },
+    "value": {
+      "title": "Wanneer je er",
+      "titleAccent": "iets aan hebt",
+      "before": {
+        "title": "Voor je vliegt",
+        "text": "Lees wie het visum kan krijgen en wat het kost. De budgetcalculator laat daarna zien wat je na een paar maanden werk overhoudt."
+      },
+      "on": {
+        "title": "Als je er bent",
+        "text": "Misschien rijdt er in het weekend iemand jouw kant op, en die tent kun je lenen."
+      },
+      "back": {
+        "title": "Voor je naar huis gaat",
+        "text": "Verkoop je auto en spullen aan mensen die net aankomen. In de autogids staat welke papieren de koper nodig heeft."
+      }
+    },
+    "ai": {
+      "title": "Werkt met jouw AI-assistent",
+      "text": "Gebruik je al een AI-assistent, dan kun je hem aan Backpacker Portal koppelen. Hij zoekt dan voor je in actuele banen en spullen. Het kost niets en je hebt geen account nodig.",
+      "example": "“Zoek seizoenswerk in Australië met onderdak waar ik in maart kan beginnen.”",
+      "note": "Welke assistenten je kunt koppelen en of ze een zoekopdracht regelmatig kunnen herhalen, hangt van de assistent af. Wij sturen die meldingen niet zelf.",
+      "link": "Zo koppel je hem"
     }
   },
   "jobs": {
@@ -994,7 +1027,7 @@
     },
     "alert": {
       "title": "Mail me banen zoals deze",
-      "summary": "Wekelijkse e-mail: nieuwe banen — {{what}}",
+      "summary": "Wekelijkse e-mail: nieuwe banen, {{what}}",
       "summaryAll": "Wekelijkse e-mail: alle nieuwe banen",
       "noDuration": "Het filter op contractduur geldt niet voor de e-mail.",
       "email": "Je e-mailadres",
@@ -1044,7 +1077,7 @@
     "card": {
       "delete": "Verwijderen",
       "edit": "Bewerken",
-      "featured": "Uitgelicht",
+      "featured": "Betaald",
       "inInventory": "In voorraad",
       "noImage": "Geen afbeelding",
       "pendingTransfer": "Overdracht loopt",
@@ -1168,7 +1201,6 @@
       "descriptionPlaceholder": "Beschrijf je item in detail...",
       "equipment": "Uitrusting",
       "equipmentPlaceholder": "bijv. GPS, dakdrager, enz. (druk op Enter om toe te voegen)",
-      "featureAsTop": "Uitlichten als topadvertentie (premium plaatsing)",
       "inspectionNotes": "Opmerkingen bij de keuring",
       "inspectionValidUntil": "Keuring geldig tot",
       "listForSale": "Zet dit item te koop op de marktplaats",
@@ -1325,7 +1357,7 @@
       "noListingsWithLocation": "Geen advertenties met locatiegegevens beschikbaar",
       "viewDetails": "Details bekijken"
     },
-    "subtitle": "Vind alles wat je nodig hebt voor je backpackavonturen",
+    "subtitle": "Spullen en voertuigen die reizigers verkopen",
     "title": "Backpackersmarktplaats",
     "viewToggle": {
       "combined": "Gecombineerd",
@@ -1442,7 +1474,7 @@
     "bio": "Over mij",
     "bioPlaceholder": "Vertel ons over jezelf en je reisdromen...",
     "createProfile": "Profiel aanmaken",
-    "createProfilePrompt": "Maak een profiel en begin je backpackreis.",
+    "createProfilePrompt": "Maak een profiel, dan weten anderen wie hun schrijft.",
     "createSuccess": "Profiel aangemaakt",
     "dateOfBirth": "Geboortedatum",
     "displayName": "Weergavenaam",
@@ -1474,7 +1506,7 @@
     "noProfile": "Nog geen profiel",
     "privacy": "Privacyinstellingen",
     "private": "Privé",
-    "profileDescription": "Vul je profiel aan en kom in contact met andere backpackers om nieuwe kansen te ontdekken.",
+    "profileDescription": "Schrijf wie je bent, waar je heen gaat en wat je zoekt.",
     "profileInfo": "Profielgegevens",
     "profileVisibility": "Zichtbaarheid van profiel",
     "public": "Openbaar",
@@ -1574,7 +1606,7 @@
       "error": "Reisplan verwijderen mislukt. Probeer het opnieuw.",
       "confirm": "Weet je zeker dat je dit reisplan wilt verwijderen?"
     },
-    "description": "Plan je backpackavonturen en kom in contact met andere reizigers",
+    "description": "Reisplannen die leden openbaar hebben gemaakt",
     "duration": "Duur",
     "endOfList": "Je hebt alle reisplannen gezien",
     "filters": {
@@ -1663,7 +1695,7 @@
       "success": "Reisverslag verwijderd",
       "title": "Reisverslag verwijderen?"
     },
-    "description": "Ontdek avonturen en ervaringen van reizigers over de hele wereld",
+    "description": "Reizen, opgeschreven door wie ze maakte",
     "detail": {
       "author": "Auteur",
       "photos": "Foto's",
@@ -1673,7 +1705,7 @@
     "edit": {
       "title": "Reisverslag bewerken"
     },
-    "emptyMyLogs": "Je hebt nog geen reisverhalen gedeeld. Deel je eerste avontuur!",
+    "emptyMyLogs": "Je hebt nog geen reisverhaal geschreven.",
     "errors": {
       "contentRequired": "Inhoud is verplicht",
       "createFailed": "Reisverslag aanmaken mislukt",
@@ -1700,7 +1732,7 @@
     "myStories": "Mijn verhalen",
     "myTravelStories": "Mijn reisverhalen",
     "noStories": "Nog geen openbare reisverhalen. Wees de eerste die er een deelt!",
-    "shareDescription": "Vertel de wereld over je avonturen en ervaringen",
+    "shareDescription": "Schrijf op waar je was en wat anderen moeten weten",
     "shareStory": "Verhaal delen",
     "shareYourStory": "Deel je reisverhaal",
     "title": "Reisverhalen",
@@ -1804,9 +1836,9 @@
   },
   "invite": {
     "title": "Nodig vrienden uit, vergroot je crew",
-    "subtitle": "Deel je link — elke reiziger die zich aansluit helpt de hele community.",
+    "subtitle": "Stuur je link naar iemand die een reis plant.",
     "linkLabel": "Jouw uitnodigingslink",
-    "shareText": "Doe met me mee op Backpacker Portal — reisbanen, uitrusting en een wereldwijde community.",
+    "shareText": "Doe met me mee op Backpacker Portal, reisbanen, uitrusting en een wereldwijde community.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "Verkenner",

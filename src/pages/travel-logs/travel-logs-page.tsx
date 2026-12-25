@@ -35,7 +35,7 @@ const TravelLogsPage: React.FC = () => {
       <MainPageLayout
         description={t(
           "travelLogs.description",
-          "Explore adventures and experiences from travelers around the world"
+          "Trips written up by the people who took them"
         )}
         error={error}
         headerExtra={

@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { useTranslation } from "react-i18next";
+import { PromotedListings } from "@/components/boost/promoted-listings";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
 import { FilterSelect } from "@/components/common/filter-select";
@@ -480,6 +481,9 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
         useHeroMode={true}
         usePageLayout={false}
       >
+        {viewMode === "list" && !forRent && (
+          <PromotedListings filters={filtersWithSearch} />
+        )}
         {viewMode === "list" && (
           <InfiniteScrollContainer
             endMessage={
@@ -499,6 +503,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
                   <ListingCard
                     key={listing.id}
                     listing={listing}
+                    placement="results"
                     showActions={false}
                   />
                 ))}

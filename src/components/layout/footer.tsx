@@ -48,6 +48,7 @@ const Footer: React.FC = () => {
     { to: "/travel", label: t("navigation.travelPlans", "Travel plans") },
     { to: "/info/about", label: t("footer.about.aboutUs") },
     { to: "/info/contact", label: t("footer.about.contact") },
+    { to: "/ai", label: t("homepage.ai.title") },
     { to: "/info/help", label: t("footer.about.help") },
     { to: "/legal/privacy-policy", label: t("footer.legal.privacy") },
     { to: "/legal/terms-of-service", label: t("footer.legal.terms") },
@@ -210,6 +211,14 @@ const Footer: React.FC = () => {
                   to="/info/help"
                 >
                   {t("footer.about.help")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className="text-night-muted transition-colors hover:text-white"
+                  to="/ai"
+                >
+                  {t("homepage.ai.title")}
                 </Link>
               </li>
             </ul>

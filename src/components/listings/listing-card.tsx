@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Calendar, Eye, ImageOff, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { BoostLink } from "@/components/boost/boost-link";
+import { analyticsService } from "@/services/analytics/analytics-service";
 import { type CurrencyCode, formatPrice } from "@/utils/currency";
 import {
   getListingCategoryLabel,
@@ -14,6 +16,8 @@ import { Badge } from "../ui/badge";
 type ListingCardProps = {
   listing: ListingWithDetails;
   showActions?: boolean;
+  /** Where the card is shown, to tell paid places from the results. */
+  placement?: "promoted" | "results";
   onEdit?: (listing: ListingWithDetails) => void;
   onDelete?: (listing: ListingWithDetails) => void;
   owner?: {
@@ -29,6 +33,7 @@ export function ListingCard({
   onEdit,
   onDelete,
   owner,
+  placement,
 }: ListingCardProps) {
   const { t, i18n } = useTranslation();
 
@@ -38,6 +43,14 @@ export function ListingCard({
   const hasImages = listing.photos && listing.photos.length > 0;
   const location = listing.primary_location;
   const sale = listing.sale;
+  const opened = () => {
+    if (placement) {
+      analyticsService.trackEvent("select_item", {
+        item_list_name: placement,
+        item_id: listing.id,
+      });
+    }
+  };
   const rental = listing.rental?.active ? listing.rental : null;
 
   return (
@@ -48,6 +61,7 @@ export function ListingCard({
       {/* Image */}
       <Link
         className="block"
+        onClick={opened}
         params={{ listingId: listing.id }}
         to="/marketplace/listings/$listingId"
       >
@@ -68,8 +82,8 @@ export function ListingCard({
               </span>
             </div>
           )}
-          {sale?.is_top && (
-            <Badge className="absolute top-2 right-2 bg-warning">
+          {listing.promoted_until && (
+            <Badge className="absolute top-2 right-2 bg-accent text-accent-foreground">
               {t("listings.card.featured")}
             </Badge>
           )}
@@ -86,6 +100,7 @@ export function ListingCard({
         {/* Header */}
         <Link
           className="mb-2 block"
+          onClick={opened}
           params={{ listingId: listing.id }}
           to="/marketplace/listings/$listingId"
         >
@@ -191,6 +206,11 @@ export function ListingCard({
         )}
 
         {/* Actions */}
+        {showActions && (
+          <div className="mt-3 empty:hidden">
+            <BoostLink listing={listing} />
+          </div>
+        )}
         {showActions && (
           <div className="mt-3 flex gap-2 border-t pt-3">
             <button

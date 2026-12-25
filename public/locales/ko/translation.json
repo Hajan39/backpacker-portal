@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "다른 여행자들과 교류하고 경험을 나눠 보세요.",
+        "description": "장소에 관한 질문, 여행 계획, 회원이 쓴 이야기.",
         "title": "여행자 커뮤니티"
       },
       "jobs": {
-        "description": "여행하면서 돈도 벌 수 있는 해외 일자리를 찾아보세요.",
+        "description": "나라, 분야, 제공 조건으로 찾는 시즌·워킹홀리데이 일자리.",
         "title": "전 세계 일자리"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "여행자를 위한 차량",
-        "buySellDescription": "모험에 필요한 차량을 사고팔아 보세요."
+        "buySellDescription": "회원이 파는 승용차, 밴, 장비."
       }
     },
     "hero": {
-      "description": "삶을 바꾸고 새로운 세상을 여는 기회와 여행자를 이어 드려요.",
-      "subtitle": "일자리, 차량, 전 세계 여행자 커뮤니티로 가는 관문",
+      "description": "계정 없이 둘러볼 수 있어요. 일자리 대부분은 다른 구인 사이트에서 가져오고 원문으로 연결해요.",
+      "subtitle": "워킹홀리데이 중인 사람을 위한 일자리, 장비, 차",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "모든 여행자가 세계 어디서든 일자리, 이동 수단, 커뮤니티를 찾을 수 있도록 돕고 싶어요. 여행은 누구에게나 가깝고 안전하며 풍요로운 것이어야 한다고 믿어요.",
-      "title": "우리의 미션"
+      "description": "가장 큰 부분은 일자리예요. 회원들은 광고와 함께 탈 차를 올리고 서로의 질문에 답해요.",
+      "title": "여기에 있는 것"
     },
     "story": {
-      "description": "BackpackerPortal은 여행을 더 가깝고 쉽게 만들고 싶다는 바람에서 시작됐어요. 우리도 여행자 시절에 일자리와 이동 수단을 구하고 현지 커뮤니티와 어울리는 데 어려움을 겪었어요.",
-      "title": "우리의 이야기",
-      "vision": "지금 우리는 이런 문제를 해결하고, 모든 여행자가 모험과 발견의 꿈을 이룰 수 있는 플랫폼을 만들고 있어요."
-    },
-    "values": {
-      "innovation": {
-        "description": "사용자의 필요에 맞춰 플랫폼을 꾸준히 개선해요.",
-        "title": "혁신"
-      },
-      "passion": {
-        "description": "모험과 새로운 경험을 바라는 마음을 잘 알아요.",
-        "title": "여행에 대한 열정"
-      },
-      "quality": {
-        "title": "서비스 품질",
-        "sourcesDescription": "게시물은 공개 채용 피드와 회원들이 올린 것이에요. 하나하나 검증하지는 않으니 결정하기 전에 내용을 꼭 확인하세요."
-      },
-      "title": "우리의 가치",
-      "transparency": {
-        "description": "모든 정보를 명확하고 이해하기 쉽게 제공해요.",
-        "title": "투명성"
-      }
+      "title": "운영자"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Google로 계속하기",
     "signOut": "로그아웃",
     "signUp": "회원가입",
-    "signUpDescription": "계정을 만들고 배낭여행을 시작해 보세요",
+    "signUpDescription": "계정이 있으면 일자리를 저장하고, 회원에게 연락하고, 광고를 올릴 수 있어요.",
     "tooManyAttempts": "로그인 시도가 너무 많아요. 나중에 다시 시도해 주세요.",
     "tryAgainIn": "{{time}} 후에 다시 시도하세요",
     "updatePassword": "비밀번호 변경",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "이 길은 없는 것 같아요. 걱정 마세요, 멋진 모험에는 늘 우회로가 있으니까요! 다시 제 길로 안내해 드릴게요.",
-    "404Title": "앗! 길을 벗어났어요",
+    "404Message": "주소를 잘못 입력했거나 페이지가 삭제됐을 수 있어요.",
+    "404Title": "이 페이지는 없어요",
     "boundary": {
       "detailsTitle": "오류 세부 정보(개발용)",
       "errorLabel": "오류",
@@ -395,7 +374,7 @@
     "goHome": "홈으로",
     "needHelp": "도움이 필요한가요?",
     "pageNotFound": "페이지를 찾을 수 없습니다",
-    "popularPages": "여행 계속하기",
+    "popularPages": "자주 찾는 페이지",
     "somethingWentWrong": "문제가 발생했어요",
     "route": {
       "message": "죄송합니다. 이 페이지에서 예기치 않은 오류가 발생했습니다."
@@ -705,13 +684,16 @@
       "text": "무료 계정을 만들면 저장한 일자리를 모든 기기에서 볼 수 있어요."
     },
     "hero": {
-      "headline": "일자리를 찾아보세요,",
-      "headlineAccent": "여행하면서",
+      "headline": "해외에서 일하고, 여행하고, 살아가기.",
+      "headlineAccent": "한곳에서 모두.",
       "searchButton": "일자리 검색",
       "searchLabel": "일자리 검색",
-      "subline": "뉴질랜드, 미국, 캐나다, 호주, 영국 등의 시즌 일자리와 워킹홀리데이 일자리.",
+      "subline": "워킹홀리데이 중인 사람을 위한 시즌 일자리, 중고 장비, 차 함께 타기. 모르는 건 그 동네를 아는 사람에게 물어보세요.",
       "keywordPlaceholder": "직무, 회사 또는 지역",
-      "shortcuts": "빠른 검색"
+      "shortcuts": "빠른 검색",
+      "explore": "포털 둘러보기",
+      "findWork": "일자리 찾기",
+      "jobsHint": "일자리를 찾고 있나요? 여기서 검색하세요."
     },
     "latest": {
       "seeAll": "모든 일자리 보기",
@@ -719,8 +701,8 @@
       "titleAccent": "여행자 일자리"
     },
     "seo": {
-      "description": "여행자를 위한 시즌, 워킹홀리데이, 원격 일자리. 나라와 카테고리별로 계정 없이 무료로 검색하세요.",
-      "title": "워킹홀리데이·시즌 일자리"
+      "description": "워킹홀리데이와 시즌 일자리, 중고 장비와 차량, 장비 대여, 차 함께 타기, 여행 계획, 여행자의 조언. 무료로 둘러보세요.",
+      "title": "워킹홀리데이 일자리, 장비, 차 함께 타기"
     },
     "stats": {
       "daily": {
@@ -756,6 +738,57 @@
         "title": "직접 지원",
         "text": "해당 사이트에서 고용주나 채용 담당자에게 직접 지원해요. 회원이 올린 일자리에 지원하려면 무료 계정이 필요해요."
       }
+    },
+    "areas": {
+      "title": "여기서",
+      "titleAccent": "할 수 있는 것",
+      "work": {
+        "title": "해외 일자리",
+        "text": "시즌·워킹홀리데이 일자리가 매일 새로 올라와요."
+      },
+      "market": {
+        "title": "장터",
+        "text": "여행자끼리 장비와 차를 사고팔아요."
+      },
+      "rentals": {
+        "title": "장비 빌리기",
+        "text": "텐트, 보드, 공구를 하루 단위로 빌려요."
+      },
+      "rides": {
+        "title": "차 함께 타기",
+        "text": "빈자리를 내놓거나 찾아보세요. 보려면 무료 계정이 필요해요."
+      },
+      "trips": {
+        "title": "여행과 이야기",
+        "text": "친구와 여행을 계획하고 다른 사람의 경험을 읽어 보세요."
+      },
+      "community": {
+        "title": "커뮤니티",
+        "text": "장소에 대해 물어보면 잘 아는 사람이 답해 줘요."
+      }
+    },
+    "value": {
+      "title": "이럴 때",
+      "titleAccent": "쓸모 있어요",
+      "before": {
+        "title": "비행기 타기 전",
+        "text": "누가 비자를 받을 수 있고 얼마가 드는지 읽어 보세요. 예산 계산기로 몇 달 일한 뒤 얼마가 남을지 볼 수 있어요."
+      },
+      "on": {
+        "title": "도착한 뒤",
+        "text": "주말에 같은 방향으로 가는 사람이 있을 수도 있어요. 텐트는 빌리면 돼요."
+      },
+      "back": {
+        "title": "집에 돌아가기 전",
+        "text": "차와 장비는 막 도착한 사람에게 팔면 돼요. 사는 사람에게 필요한 서류는 자동차 가이드에 있어요."
+      }
+    },
+    "ai": {
+      "title": "쓰고 있는 AI 비서와 함께 써요",
+      "text": "이미 AI 비서를 쓰고 있다면 Backpacker Portal에 연결할 수 있어요. 최신 일자리와 장비를 대신 찾아 줘요. 비용도 계정도 필요 없어요.",
+      "example": "“호주에서 3월에 시작할 수 있는 숙소 제공 시즌 일자리를 찾아 줘.”",
+      "note": "어떤 비서를 연결할 수 있는지, 검색을 정기적으로 반복할 수 있는지는 비서마다 달라요. 이런 알림은 저희가 보내지 않아요.",
+      "link": "연결 방법 보기"
     }
   },
   "jobs": {
@@ -994,7 +1027,7 @@
     },
     "alert": {
       "title": "이런 일자리를 이메일로 받기",
-      "summary": "주간 이메일: 새 일자리 — {{what}}",
+      "summary": "주간 이메일: 새 일자리, {{what}}",
       "summaryAll": "주간 이메일: 모든 새 일자리",
       "noDuration": "계약 기간 필터는 이메일에 적용되지 않아요.",
       "email": "이메일",
@@ -1044,7 +1077,7 @@
     "card": {
       "delete": "삭제",
       "edit": "편집",
-      "featured": "추천",
+      "featured": "유료",
       "inInventory": "보유 중",
       "noImage": "이미지 없음",
       "pendingTransfer": "양도 대기 중",
@@ -1168,7 +1201,6 @@
       "descriptionPlaceholder": "물품을 자세히 설명해 주세요...",
       "equipment": "장착 장비",
       "equipmentPlaceholder": "예: GPS, 루프랙 등(Enter로 추가)",
-      "featureAsTop": "상단 추천 상품으로 노출(프리미엄 배치)",
       "inspectionNotes": "차량 검사 메모",
       "inspectionValidUntil": "차량 검사 만료일",
       "listForSale": "이 물품을 마켓에서 판매하기",
@@ -1325,7 +1357,7 @@
       "noListingsWithLocation": "위치 정보가 있는 상품이 없어요",
       "viewDetails": "자세히 보기"
     },
-    "subtitle": "배낭여행 모험에 필요한 모든 것을 찾아보세요",
+    "subtitle": "여행자가 파는 장비와 차량",
     "title": "배낭여행자 마켓",
     "viewToggle": {
       "combined": "통합",
@@ -1442,7 +1474,7 @@
     "bio": "자기소개",
     "bioPlaceholder": "자신과 여행의 꿈에 대해 들려주세요...",
     "createProfile": "프로필 만들기",
-    "createProfilePrompt": "프로필을 만들고 배낭여행을 시작해 보세요.",
+    "createProfilePrompt": "누가 연락하는지 알 수 있게 프로필을 만들어 주세요.",
     "createSuccess": "프로필을 만들었어요",
     "dateOfBirth": "생년월일",
     "displayName": "표시 이름",
@@ -1474,7 +1506,7 @@
     "noProfile": "아직 프로필이 없어요",
     "privacy": "개인정보 설정",
     "private": "비공개",
-    "profileDescription": "프로필을 완성하고 다른 배낭여행자들과 교류하며 새로운 기회를 발견하세요.",
+    "profileDescription": "내가 누구인지, 어디로 가는지, 무엇을 찾는지 적어 주세요.",
     "profileInfo": "프로필 정보",
     "profileVisibility": "프로필 공개 범위",
     "public": "공개",
@@ -1574,7 +1606,7 @@
       "error": "여행 계획을 삭제하지 못했어요. 다시 시도해 주세요.",
       "confirm": "이 여행 계획을 삭제할까요?"
     },
-    "description": "배낭여행 모험을 계획하고 다른 여행자들과 교류하세요",
+    "description": "회원이 공개한 여행 계획",
     "duration": "기간",
     "endOfList": "모든 여행 계획을 확인했어요",
     "filters": {
@@ -1592,7 +1624,7 @@
       "date": "날짜"
     },
     "my": {
-      "badge": "내 여정",
+      "badge": "내 여행",
       "description": "여행 계획과 일정을 관리하세요",
       "empty": "아직 여행 계획이 없어요.",
       "emptyTitle": "여행 계획 없음",
@@ -1663,7 +1695,7 @@
       "success": "여행 일지를 삭제했어요",
       "title": "여행 일지를 삭제할까요?"
     },
-    "description": "전 세계 여행자들의 모험과 경험을 둘러보세요",
+    "description": "직접 다녀온 사람이 쓴 여행기",
     "detail": {
       "author": "작성자",
       "photos": "사진",
@@ -1673,7 +1705,7 @@
     "edit": {
       "title": "여행 일지 편집"
     },
-    "emptyMyLogs": "아직 공유한 여행 이야기가 없어요. 첫 모험을 공유해 보세요!",
+    "emptyMyLogs": "아직 쓴 여행기가 없어요.",
     "errors": {
       "contentRequired": "내용을 입력해 주세요",
       "createFailed": "여행 일지를 만들지 못했어요",
@@ -1700,7 +1732,7 @@
     "myStories": "내 이야기",
     "myTravelStories": "내 여행 이야기",
     "noStories": "아직 공개된 여행 이야기가 없어요. 첫 번째로 공유해 보세요!",
-    "shareDescription": "모험과 경험을 세상에 들려주세요",
+    "shareDescription": "다녀온 곳과 다른 사람이 알면 좋을 점을 적어 주세요",
     "shareStory": "이야기 공유",
     "shareYourStory": "여행 이야기 공유하기",
     "title": "여행 이야기",
@@ -1804,9 +1836,9 @@
   },
   "invite": {
     "title": "친구를 초대하고 팀을 키우세요",
-    "subtitle": "링크를 공유하세요 — 합류하는 모든 여행자가 커뮤니티에 도움이 됩니다.",
+    "subtitle": "여행을 계획하는 사람에게 링크를 보내 주세요.",
     "linkLabel": "내 초대 링크",
-    "shareText": "Backpacker Portal에서 함께해요 — 여행 일자리, 장비, 글로벌 커뮤니티.",
+    "shareText": "Backpacker Portal에서 함께해요, 여행 일자리, 장비, 글로벌 커뮤니티.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "스카우트",

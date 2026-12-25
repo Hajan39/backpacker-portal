@@ -1,0 +1,59 @@
+{
+  "title": "Kết nối trợ lý AI của bạn",
+  "intro": "Trợ lý bạn đang dùng có thể tìm việc làm và đồ dùng mới nhất trên Backpacker Portal.",
+  "free": "Miễn phí, không cần tài khoản, mật khẩu hay khóa ở đây. Đừng bao giờ đưa mật khẩu Backpacker Portal cho trợ lý.",
+  "can": {
+    "title": "Trợ lý có thể tra cứu",
+    "jobs": "Việc làm hiện có theo quốc gia, địa điểm, ngành và quyền lợi",
+    "gear": "Đồ dùng và xe đang bán, đồ dùng cho mượn",
+    "guides": "Hướng dẫn của chúng tôi về thị thực, việc thời vụ và lừa đảo"
+  },
+  "cannot": {
+    "title": "Trợ lý không thể",
+    "private": "Xem chuyến đi chung, liên hệ của thành viên, tin nhắn, mục đã lưu hay bất cứ thứ gì cần tài khoản",
+    "act": "Ứng tuyển, mua, đặt, viết cho ai hoặc thay đổi gì; bạn tự làm trên trang web"
+  },
+  "setup": {
+    "title": "Cách kết nối"
+  },
+  "address": "Địa chỉ máy chủ",
+  "copy": "Sao chép",
+  "copied": "Đã sao chép",
+  "testedOn": "Chúng tôi đã thử ngày {{date}}",
+  "code": "Chạy lệnh này trong terminal, mở Claude Code rồi hỏi.",
+  "others": {
+    "title": "Các trợ lý khác",
+    "intro": "Địa chỉ này dùng được với mọi trợ lý hỗ trợ máy chủ MCP từ xa không cần đăng nhập. Chúng tôi chưa tự thử những trợ lý dưới đây, vì vậy hãy làm theo trợ giúp của họ:"
+  },
+  "claude": "Claude trên web và máy tính: mở Customize, Connectors, Add custom connector, dán địa chỉ và chọn “No sign-in”.",
+  "gemini": "Gemini: theo Google, ứng dụng tùy chỉnh được kết nối trong Gemini bản web và hiện cần tài khoản cá nhân, từ 18 tuổi, ở Hoa Kỳ và bật lịch sử. Có thể có giới hạn khác, ví dụ về ngôn ngữ.",
+  "conditions": "Điều kiện hiện tại",
+  "prompts": {
+    "title": "Nên hỏi gì",
+    "jobs": "Tìm trên Backpacker Portal việc thời vụ có chỗ ở tại New Zealand. Cho tôi năm việc mới nhất kèm liên kết.",
+    "gear": "Có ai bán đồ cắm trại ở Queenstown trên Backpacker Portal không? Tôi có thể mượn gì ở đó?",
+    "guide": "Hướng dẫn của Backpacker Portal nói gì về working holiday ở Canada?"
+  },
+  "schedule": {
+    "title": "Lặp lại tìm kiếm",
+    "text": "Một số trợ lý có thể chạy tác vụ theo lịch. Hãy nhờ trợ lý lặp lại tìm kiếm, ví dụ mỗi thứ Hai, và chỉ hiện các tin mới. Lịch và thông báo do trợ lý thực hiện, tùy vào gói, cài đặt và khu vực của bạn. Backpacker Portal không chạy chúng."
+  },
+  "data": {
+    "title": "Bạn nhận được gì",
+    "text": "Các tin giống trên trang web, cũ nhất là một phút. Mỗi tin có ID cố định, liên kết và ngày đăng. Luôn mở liên kết và kiểm tra lương, thị thực và chỗ ở trước khi quyết định."
+  },
+  "limits": {
+    "title": "Sử dụng hợp lý",
+    "text": "Một địa chỉ có thể tìm khoảng 20 lần mỗi phút và nhận 20 kết quả mỗi lần. Tìm kiếm cá nhân và theo lịch đều được hoan nghênh. Không được sao chép, nhân bản hay bán lại toàn bộ cơ sở dữ liệu."
+  },
+  "privacy": {
+    "title": "Quyền riêng tư",
+    "text": "Chúng tôi chỉ ghi lại công cụ nào được dùng, mất bao lâu và có thành công không, không ghi câu hỏi của bạn. Dịch vụ lưu trữ của chúng tôi thấy địa chỉ của yêu cầu như với mọi trang. Trợ lý lưu gì tùy vào nhà cung cấp."
+  },
+  "trouble": {
+    "title": "Khi không hoạt động",
+    "limit": "“Too many requests”: chờ một phút. Với trợ lý trên đám mây, bạn có thể dùng chung giới hạn với người khác.",
+    "empty": "Không tìm thấy gì: dùng ít bộ lọc hơn hoặc quốc gia thay vì thành phố.",
+    "missing": "Không thấy chỗ thêm máy chủ: gói, khu vực hoặc tổ chức của bạn có thể chưa cho phép."
+  }
+}

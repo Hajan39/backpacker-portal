@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "Diğer gezginlerle tanış ve deneyimlerini paylaş.",
+        "description": "Yerler hakkında sorular, gezi planları ve üyelerin yazdığı hikâyeler.",
         "title": "Gezgin Topluluğu"
       },
       "jobs": {
-        "description": "Yurt dışında hem gezip hem para kazanabileceğin işler bul.",
+        "description": "Ülkeye, alana ve sunulanlara göre sezonluk ve working holiday işleri.",
         "title": "Dünyanın Dört Yanında İş"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "Gezginler için Araçlar",
-        "buySellDescription": "Maceran için araç al veya sat."
+        "buySellDescription": "Üyelerin sattığı araba, van ve ekipman."
       }
     },
     "hero": {
-      "description": "Gezginleri hayat değiştiren ve yeni ufuklar açan fırsatlarla buluşturuyoruz.",
-      "subtitle": "Dünyanın her yerinden iş, araç ve gezgin topluluğuna açılan kapın",
+      "description": "Hesap açmadan bakabilirsin. İşlerin çoğu başka iş sitelerinden gelir ve asıl ilana bağlantı veririz.",
+      "subtitle": "Working holiday yapanlar için iş, ekipman ve araba",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "Her gezginin dünyanın neresinde olursa olsun iş, ulaşım ve topluluk bulabilmesini istiyoruz. Seyahatin herkes için erişilebilir, güvenli ve zenginleştirici olması gerektiğine inanıyoruz.",
-      "title": "Misyonumuz"
+      "description": "En büyük bölüm iş ilanları. Üyeler ilan ve yolculuk ekler, birbirlerinin sorularını yanıtlar.",
+      "title": "Burada ne var"
     },
     "story": {
-      "description": "BackpackerPortal, seyahati daha erişilebilir ve kolay hale getirme isteğinden doğdu. Eski gezginler olarak iş bulmakta, ulaşımda ve yerel topluluklarla bağ kurmakta zorluk yaşadık.",
-      "title": "Hikayemiz",
-      "vision": "Bugün bu sorunları çözen ve her gezginin macera ve keşif hayalini yaşamasını sağlayan bir platform kuruyoruz."
-    },
-    "values": {
-      "innovation": {
-        "description": "Platformumuzu kullanıcı ihtiyaçlarına göre sürekli geliştiriyoruz.",
-        "title": "Yenilikçilik"
-      },
-      "passion": {
-        "description": "Macera ve yeni deneyim arzusunu anlıyoruz.",
-        "title": "Seyahat Tutkusu"
-      },
-      "quality": {
-        "title": "Hizmet Kalitesi",
-        "sourcesDescription": "İlanlar herkese açık iş akışlarından ve üyelerimizden gelir. Her birini tek tek doğrulamıyoruz; karar vermeden önce ayrıntıları kontrol et."
-      },
-      "title": "Değerlerimiz",
-      "transparency": {
-        "description": "Tüm bilgiler açık ve anlaşılır.",
-        "title": "Şeffaflık"
-      }
+      "title": "Siteyi kim yönetiyor"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Google ile devam et",
     "signOut": "Çıkış yap",
     "signUp": "Kayıt ol",
-    "signUpDescription": "Sırt çantalı yolculuğuna başlamak için hesap oluştur",
+    "signUpDescription": "Hesabınla ilan kaydedebilir, üyelere yazabilir ve kendi ilanlarını ekleyebilirsin.",
     "tooManyAttempts": "Çok fazla giriş denemesi. Lütfen daha sonra tekrar dene.",
     "tryAgainIn": "Tekrar deneme süresi: {{time}}",
     "updatePassword": "Şifreyi güncelle",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "Görünüşe göre bu patika yok. Merak etme, her büyük maceranın birkaç sapağı olur! Seni tekrar yola çıkaralım.",
-    "404Title": "Eyvah! Bilinen yoldan saptın",
+    "404Message": "Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir.",
+    "404Title": "Böyle bir sayfa yok",
     "boundary": {
       "detailsTitle": "Hata Ayrıntıları (Geliştirme)",
       "errorLabel": "Hata",
@@ -395,7 +374,7 @@
     "goHome": "Ana sayfa",
     "needHelp": "Yardım mı lazım?",
     "pageNotFound": "Sayfa bulunamadı",
-    "popularPages": "Yolculuğuna devam et",
+    "popularPages": "Çok aranan sayfalar",
     "somethingWentWrong": "Bir şeyler ters gitti",
     "route": {
       "message": "Üzgünüz, bu sayfada beklenmeyen bir hata oluştu."
@@ -705,13 +684,16 @@
       "text": "Kaydettiğin işleri tüm cihazlarında tutmak için ücretsiz hesap oluştur."
     },
     "hero": {
-      "headline": "Gezerken",
-      "headlineAccent": "iş bul",
+      "headline": "Yurt dışında iş, gezi ve yaşam.",
+      "headlineAccent": "Hepsi tek yerde.",
       "searchButton": "İş ara",
       "searchLabel": "İş ara",
-      "subline": "Yeni Zelanda, ABD, Kanada, Avustralya, Birleşik Krallık ve daha fazlasında sezonluk ve working holiday işleri.",
+      "subline": "Working holiday yapanlar için sezonluk işler, ikinci el ekipman ve yolculuk paylaşımı. Bilmediğin bir şey olursa orayı bilen birine sorarsın.",
       "keywordPlaceholder": "İş, şirket veya yer",
-      "shortcuts": "Hızlı aramalar"
+      "shortcuts": "Hızlı aramalar",
+      "explore": "Portalı keşfet",
+      "findWork": "İş bul",
+      "jobsHint": "İş mi arıyorsun? Buradan başla."
     },
     "latest": {
       "seeAll": "Tüm ilanları gör",
@@ -719,8 +701,8 @@
       "titleAccent": "gezginler için"
     },
     "seo": {
-      "description": "Gezginler için sezonluk, working holiday ve uzaktan işler. Ülkeye ve kategoriye göre ilan ara; ücretsiz ve hesap gerekmez.",
-      "title": "Working Holiday ve Sezonluk İşler"
+      "description": "Working holiday ve sezonluk işler, ikinci el ekipman ve araçlar, ödünç ekipman, yolculuk paylaşımı, gezi planları ve gezginlerden tavsiyeler. Göz atmak ücretsiz.",
+      "title": "Working holiday: iş, ekipman ve yolculuk"
     },
     "stats": {
       "daily": {
@@ -756,6 +738,57 @@
         "title": "Doğrudan başvur",
         "text": "O sitede, işverene veya işe alım uzmanına başvurursun. Üyelerin verdiği ilanlar için ücretsiz hesap gerekir."
       }
+    },
+    "areas": {
+      "title": "Burada",
+      "titleAccent": "neler yapabilirsin",
+      "work": {
+        "title": "Yurt dışında iş",
+        "text": "Sezonluk ve working holiday işleri, her gün yenileri."
+      },
+      "market": {
+        "title": "Pazar",
+        "text": "Gezginlerle ekipman ve araç alıp sat."
+      },
+      "rentals": {
+        "title": "Ekipman ödünç al",
+        "text": "Çadır, tahta ve aletler, günlük."
+      },
+      "rides": {
+        "title": "Yolculuk paylaşımı",
+        "text": "Boş koltuk sun veya bul. Yolculukları görmek için ücretsiz hesap gerekir."
+      },
+      "trips": {
+        "title": "Geziler ve hikâyeler",
+        "text": "Arkadaşlarınla gezi planla ve başkalarının yaşadıklarını oku."
+      },
+      "community": {
+        "title": "Topluluk",
+        "text": "Bir yer hakkında sor, orayı bilenler yanıtlasın."
+      }
+    },
+    "value": {
+      "title": "Ne zaman",
+      "titleAccent": "işine yarar",
+      "before": {
+        "title": "Uçmadan önce",
+        "text": "Vizeyi kimin alabildiğini ve ne kadar tuttuğunu oku. Bütçe hesaplayıcı da birkaç ay çalıştıktan sonra ne kalacağını gösterir."
+      },
+      "on": {
+        "title": "Oraya vardığında",
+        "text": "Hafta sonu senin yönüne giden biri olabilir, çadırı da ödünç alabilirsin."
+      },
+      "back": {
+        "title": "Eve dönmeden önce",
+        "text": "Arabayı ve ekipmanı yeni gelenlere sat. Alıcıya hangi belgelerin gerektiği araba rehberinde yazıyor."
+      }
+    },
+    "ai": {
+      "title": "Yapay zekâ asistanınla çalışır",
+      "text": "Zaten bir yapay zekâ asistanı kullanıyorsan onu Backpacker Portal'a bağlayabilirsin. Güncel işleri ve ekipmanları senin için arar. Ücretsizdir, hesap gerekmez.",
+      "example": "“Avustralya'da martta başlayabileceğim, konaklamalı sezonluk işler bul.”",
+      "note": "Hangi asistanların bağlanabildiği ve aramayı düzenli tekrarlayıp tekrarlayamadığı asistana bağlıdır. Bu bildirimleri biz göndermiyoruz.",
+      "link": "Nasıl bağlanır"
     }
   },
   "jobs": {
@@ -994,7 +1027,7 @@
     },
     "alert": {
       "title": "Bunun gibi işleri e-postayla gönder",
-      "summary": "Haftalık e-posta: yeni işler — {{what}}",
+      "summary": "Haftalık e-posta: yeni işler, {{what}}",
       "summaryAll": "Haftalık e-posta: tüm yeni işler",
       "noDuration": "Sözleşme süresi filtresi e-postaya uygulanmaz.",
       "email": "E-posta adresin",
@@ -1044,7 +1077,7 @@
     "card": {
       "delete": "Sil",
       "edit": "Düzenle",
-      "featured": "Öne çıkan",
+      "featured": "Ücretli",
       "inInventory": "Envanterde",
       "noImage": "Görsel yok",
       "pendingTransfer": "Devir bekliyor",
@@ -1168,7 +1201,6 @@
       "descriptionPlaceholder": "Ürününü ayrıntılı anlat...",
       "equipment": "Donanım",
       "equipmentPlaceholder": "örn. GPS, tavan bagajı vb. (eklemek için Enter'a bas)",
-      "featureAsTop": "Üst sırada öne çıkar (premium yerleşim)",
       "inspectionNotes": "Muayene notları",
       "inspectionValidUntil": "Muayene geçerlilik tarihi",
       "listForSale": "Bu ürünü pazar yerinde satışa çıkar",
@@ -1325,7 +1357,7 @@
       "noListingsWithLocation": "Konum bilgisi olan ilan yok",
       "viewDetails": "Ayrıntıları gör"
     },
-    "subtitle": "Sırt çantalı maceraların için ihtiyacın olan her şeyi bul",
+    "subtitle": "Gezginlerin sattığı ekipman ve araçlar",
     "title": "Sırt Çantalı Pazarı",
     "viewToggle": {
       "combined": "Birlikte",
@@ -1442,7 +1474,7 @@
     "bio": "Hakkımda",
     "bioPlaceholder": "Kendinden ve seyahat hayallerinden bahset...",
     "createProfile": "Profil oluştur",
-    "createProfilePrompt": "Profil oluştur ve sırt çantalı yolculuğuna başla.",
+    "createProfilePrompt": "Bir profil oluştur ki başkaları kendilerine kimin yazdığını bilsin.",
     "createSuccess": "Profil oluşturuldu",
     "dateOfBirth": "Doğum tarihi",
     "displayName": "Görünen ad",
@@ -1474,7 +1506,7 @@
     "noProfile": "Henüz profil yok",
     "privacy": "Gizlilik ayarları",
     "private": "Gizli",
-    "profileDescription": "Profilini tamamla, diğer sırt çantalılarla tanış ve yeni fırsatlar keşfet.",
+    "profileDescription": "Kim olduğunu, nereye gittiğini ve ne aradığını yaz.",
     "profileInfo": "Profil bilgileri",
     "profileVisibility": "Profil görünürlüğü",
     "public": "Herkese açık",
@@ -1574,7 +1606,7 @@
       "error": "Seyahat planı silinemedi. Lütfen tekrar dene.",
       "confirm": "Bu seyahat planını silmek istediğine emin misin?"
     },
-    "description": "Sırt çantalı maceralarını planla ve diğer gezginlerle tanış",
+    "description": "Üyelerin herkese açtığı gezi planları",
     "duration": "Süre",
     "endOfList": "Tüm seyahat planlarını gördün",
     "filters": {
@@ -1592,7 +1624,7 @@
       "date": "Tarih"
     },
     "my": {
-      "badge": "Yolculukların",
+      "badge": "Gezilerin",
       "description": "Seyahat planlarını ve gezi programlarını yönet",
       "empty": "Henüz seyahat planın yok.",
       "emptyTitle": "Seyahat planı yok",
@@ -1663,7 +1695,7 @@
       "success": "Seyahat günlüğü silindi",
       "title": "Seyahat günlüğü silinsin mi?"
     },
-    "description": "Dünyanın dört yanındaki gezginlerin maceralarını ve deneyimlerini keşfet",
+    "description": "Yapanların kaleminden geziler",
     "detail": {
       "author": "Yazar",
       "photos": "Fotoğraflar",
@@ -1673,7 +1705,7 @@
     "edit": {
       "title": "Seyahat günlüğünü düzenle"
     },
-    "emptyMyLogs": "Henüz seyahat hikayesi paylaşmadın. İlk maceranı paylaş!",
+    "emptyMyLogs": "Henüz bir gezi yazısı yazmadın.",
     "errors": {
       "contentRequired": "İçerik zorunlu",
       "createFailed": "Seyahat günlüğü oluşturulamadı",
@@ -1700,7 +1732,7 @@
     "myStories": "Hikayelerim",
     "myTravelStories": "Seyahat Hikayelerim",
     "noStories": "Henüz herkese açık seyahat hikayesi yok. İlk paylaşan sen ol!",
-    "shareDescription": "Maceralarını ve deneyimlerini dünyaya anlat",
+    "shareDescription": "Nereye gittiğini ve başkalarının ne bilmesi gerektiğini yaz",
     "shareStory": "Hikaye paylaş",
     "shareYourStory": "Seyahat hikayeni paylaş",
     "title": "Seyahat Hikayeleri",
@@ -1804,9 +1836,9 @@
   },
   "invite": {
     "title": "Arkadaşlarını davet et, ekibini büyüt",
-    "subtitle": "Bağlantını paylaş — katılan her gezgin tüm topluluğa yardım eder.",
+    "subtitle": "Bağlantını gezi planlayan birine gönder.",
     "linkLabel": "Davet bağlantın",
-    "shareText": "Backpacker Portal'da bana katıl — seyahat işleri, ekipman ve küresel bir topluluk.",
+    "shareText": "Backpacker Portal'da bana katıl, seyahat işleri, ekipman ve küresel bir topluluk.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "İzci",

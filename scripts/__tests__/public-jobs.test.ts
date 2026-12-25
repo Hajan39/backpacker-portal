@@ -167,7 +167,7 @@ describe("MCP server", () => {
     const tools = list.body.result.tools as {
       annotations: { readOnlyHint: boolean };
     }[];
-    expect(tools).toHaveLength(4);
+    expect(tools).toHaveLength(5);
     expect(tools.every((t) => t.annotations.readOnlyHint)).toBe(true);
   });
 
@@ -175,7 +175,7 @@ describe("MCP server", () => {
     stubJobs([job]);
     const ok = await tool("search_jobs", { country: "New Zealand", limit: 99 });
     expect(ok.structuredContent.jobs[0].url).toContain(ID);
-    expect(requested[0]).toContain("limit=25");
+    expect(requested[0]).toContain("limit=20");
     for (const args of [
       { country: "Narnia" },
       { perks: ["x"] },

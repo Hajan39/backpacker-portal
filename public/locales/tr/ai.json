@@ -1,0 +1,59 @@
+{
+  "title": "Yapay zekâ asistanını bağla",
+  "intro": "Zaten kullandığın asistan Backpacker Portal'daki güncel işleri ve ekipmanları arayabilir.",
+  "free": "Ücretsizdir; burada hesap, parola veya anahtar gerekmez. Backpacker Portal parolanı asla bir asistana verme.",
+  "can": {
+    "title": "Neye bakabilir",
+    "jobs": "Ülkeye, yere, alana ve sunulanlara göre güncel işler",
+    "gear": "Satılık ekipman ve araçlar ile ödünç alınabilen ekipman",
+    "guides": "Vize, sezonluk iş ve dolandırıcılık rehberlerimiz"
+  },
+  "cannot": {
+    "title": "Ne yapamaz",
+    "private": "Yolculukları, üyelerin iletişim bilgilerini, mesajları, kaydedilenleri veya hesap gerektiren başka bir şeyi göremez",
+    "act": "Başvuramaz, satın alamaz, ayırtamaz, kimseye yazamaz ve bir şeyi değiştiremez; bunları sitede sen yaparsın"
+  },
+  "setup": {
+    "title": "Nasıl bağlanır"
+  },
+  "address": "Sunucunun adresi",
+  "copy": "Kopyala",
+  "copied": "Kopyalandı",
+  "testedOn": "{{date}} tarihinde denedik",
+  "code": "Bu komutu terminalde çalıştır, Claude Code'u aç ve sor.",
+  "others": {
+    "title": "Diğer asistanlar",
+    "intro": "Adres, giriş gerektirmeyen uzak MCP sunucularını destekleyen her asistanla çalışır. Aşağıdakileri kendimiz denemedik, bu yüzden kendi yardım sayfalarını izle:"
+  },
+  "claude": "Web'de ve masaüstünde Claude: Customize, Connectors, Add custom connector yolunu izle, adresi yapıştır ve “No sign-in” seç.",
+  "gemini": "Gemini: Google'a göre özel uygulamalar Gemini web uygulamasında bağlanır ve şimdilik kişisel hesap, 18 yaş ve üzeri olmak, ABD'de bulunmak ve geçmişin açık olması gerekir. Dil gibi başka sınırlar da olabilir.",
+  "conditions": "Güncel koşullar",
+  "prompts": {
+    "title": "Ne sorabilirsin",
+    "jobs": "Backpacker Portal'da Yeni Zelanda'da konaklamalı sezonluk işler ara. En yeni beşini bağlantılarıyla ver.",
+    "gear": "Backpacker Portal'da Queenstown'da kamp ekipmanı satan var mı? Orada ne ödünç alabilirim?",
+    "guide": "Backpacker Portal rehberi Kanada'da working holiday hakkında ne diyor?"
+  },
+  "schedule": {
+    "title": "Aramayı tekrarlamak",
+    "text": "Bazı asistanlar zamanlanmış görev çalıştırabilir. Seninkinden aramayı örneğin her pazartesi tekrarlamasını ve yalnızca yeni ilanları göstermesini iste. Zamanlama ve bildirimler asistandan gelir; planına, ayarlarına ve bölgene bağlıdır. Bunları Backpacker Portal çalıştırmaz."
+  },
+  "data": {
+    "title": "Ne alırsın",
+    "text": "Sitedekiyle aynı ilanlar, en fazla bir dakika önceki hâliyle. Her birinin kalıcı bir kimliği, bağlantısı ve yayın günü vardır. Karar vermeden önce her zaman bağlantıyı aç; ücreti, vizeyi ve konaklamayı kontrol et."
+  },
+  "limits": {
+    "title": "Adil kullanım",
+    "text": "Bir adres dakikada yaklaşık 20 arama yapabilir ve her seferinde 20 sonuç alır. Kişisel ve zamanlanmış aramalar serbesttir. Tüm veritabanını kopyalamak, yansıtmak veya yeniden satmak yasaktır."
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "text": "Yalnızca hangi aracın kullanıldığını, ne kadar sürdüğünü ve başarılı olup olmadığını kaydederiz, ne sorduğunu değil. Barındırma hizmetimiz her sayfada olduğu gibi isteğin adresini görür. Asistanın ne sakladığı sağlayıcısına bağlıdır."
+  },
+  "trouble": {
+    "title": "Çalışmadığında",
+    "limit": "“Too many requests”: bir dakika bekle. Buluttaki bir asistanda sınırı başkalarıyla paylaşıyor olabilirsin.",
+    "empty": "Sonuç yok: daha az filtre kullan veya şehir yerine ülke yaz.",
+    "missing": "Sunucu ekleme yerini görmüyorsun: planın, bölgen veya kuruluşun henüz izin vermiyor olabilir."
+  }
+}

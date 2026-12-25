@@ -1,0 +1,344 @@
+import Stripe from "stripe";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import handler from "../../api/newsletter";
+
+/* The real library of Stripe signs and reads; only the network is replaced. */
+
+const LISTING = "00000000-0000-4000-8000-0000000000b1";
+const MEMBER = "00000000-0000-4000-8000-0000000000aa";
+const ORDER = {
+  id: "00000000-0000-4000-8000-0000000000c1",
+  listing_id: LISTING,
+  title: "Tent",
+  days: 7,
+  amount: 9900,
+  currency: "CZK",
+  live: true,
+  session_id: "cs_1" as string | null,
+  created_at: "2026-12-25T10:00:00Z",
+};
+const SECRET = "whsec_for_this_test";
+
+type Call = { url: string; body: string; headers: Headers };
+let calls: Call[];
+let role: string;
+let seen: object[];
+let refusal: { status: number; message: string } | null;
+let session: Record<string, unknown>;
+let disputes: { status: string }[];
+
+const reply = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+
+function answer(url: string, method: string): Response {
+  if (url.includes("/auth/v1/user")) {
+    return reply({ id: MEMBER });
+  }
+  if (url.includes("/rest/v1/users")) {
+    return reply([{ role }]);
+  }
+  if (url.includes("/rest/v1/boost_events")) {
+    return reply(seen);
+  }
+  if (url.includes("/rpc/open_boost_order")) {
+    return refusal
+      ? reply({ message: refusal.message }, refusal.status)
+      : reply(ORDER);
+  }
+  if (url.includes("/rpc/settle_boost_order")) {
+    return reply("paid");
+  }
+  if (url.includes("/rest/v1/boost_orders")) {
+    return reply(method === "GET" ? [ORDER] : null);
+  }
+  if (url.includes("/v1/disputes")) {
+    return reply({ object: "list", data: disputes });
+  }
+  if (url.includes("/v1/checkout/sessions")) {
+    return reply(session);
+  }
+  throw new Error(`Unexpected request: ${method} ${url}`);
+}
+
+beforeEach(() => {
+  calls = [];
+  role = "TRAVELER";
+  seen = [];
+  refusal = null;
+  disputes = [];
+  session = {
+    id: "cs_1",
+    url: "https://checkout.stripe.test/cs_1",
+    status: "complete",
+    payment_status: "paid",
+    amount_total: 9900,
+    currency: "czk",
+    livemode: true,
+    metadata: { order: ORDER.id },
+    payment_intent: {
+      id: "pi_1",
+      status: "succeeded",
+      latest_charge: { refunded: false, disputed: false, amount_refunded: 0 },
+    },
+  };
+  vi.stubEnv("SUPABASE_URL", "https://db.test");
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
+  vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_x");
+  vi.stubEnv("STRIPE_WEBHOOK_SECRET", SECRET);
+  vi.stubEnv("BOOST_PRICE", "99.00 CZK");
+  vi.stubEnv("BOOST_VAT", "none");
+  vi.stubEnv("BOOST_LIVE", "1");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (input: string | URL, init: RequestInit = {}) => {
+      const url = String(input);
+      const body =
+        init.body instanceof Uint8Array
+          ? new TextDecoder().decode(init.body)
+          : String(init.body ?? "");
+      calls.push({ url, body, headers: new Headers(init.headers) });
+      return answer(url, init.method ?? "GET");
+    })
+  );
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+const URL_OF = "https://preview.test/api/newsletter?do=boost";
+const post = (body: string, headers: Record<string, string>) =>
+  handler(new Request(URL_OF, { method: "POST", body, headers }));
+const ask = (body: object) =>
+  post(JSON.stringify(body), { authorization: "Bearer token" });
+const offer = async () => (await handler(new Request(URL_OF))).json();
+const settled = () =>
+  calls
+    .filter(({ url }) => url.includes("settle_boost_order"))
+    .map(({ body }) => JSON.parse(body));
+
+function message(type: string, object: object, extra: object = {}) {
+  const payload = JSON.stringify({
+    id: "evt_1",
+    object: "event",
+    type,
+    livemode: true,
+    data: { object },
+    ...extra,
+  });
+  return {
+    payload,
+    signature: new Stripe("sk_test_x").webhooks.generateTestHeaderString({
+      payload,
+      secret: SECRET,
+    }),
+  };
+}
+const deliver = ({ payload, signature }: ReturnType<typeof message>) =>
+  post(payload, { "stripe-signature": signature });
+const PAID = () =>
+  message("checkout.session.completed", {
+    id: "cs_1",
+    metadata: { order: ORDER.id },
+  });
+
+it("is off until everything is set", async () => {
+  expect(await offer()).toEqual({
+    available: true,
+    test: false,
+    amount: 9900,
+    currency: "CZK",
+    days: 7,
+    vat: "none",
+  });
+  for (const name of [
+    "STRIPE_SECRET_KEY",
+    "STRIPE_WEBHOOK_SECRET",
+    "BOOST_PRICE",
+    "BOOST_VAT",
+    "BOOST_LIVE",
+  ]) {
+    const before = process.env[name];
+    vi.stubEnv(name, "");
+    expect(await offer(), name).toEqual({ available: false });
+    expect((await ask({ listing: LISTING, agreed: true })).status).toBe(503);
+    vi.stubEnv(name, before);
+  }
+  for (const price of ["99", "0.00 CZK", "99.5 CZK", "500 JPY", "-5 CZK"]) {
+    vi.stubEnv("BOOST_PRICE", price);
+    expect(await offer(), price).toEqual({ available: false });
+  }
+});
+
+it("lets only moderators try a test key", async () => {
+  vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_x");
+  vi.stubEnv("BOOST_LIVE", "");
+  expect((await offer()).test).toBe(true);
+  expect((await ask({ listing: LISTING, agreed: true })).status).toBe(403);
+  role = "ADMIN";
+  expect((await ask({ listing: LISTING, agreed: true })).status).toBe(200);
+  const opened = calls.find(({ url }) => url.includes("open_boost_order"));
+  expect(JSON.parse(opened?.body ?? "").p_live).toBe(false);
+});
+
+it("takes the price from the server and one page per order", async () => {
+  const response = await ask({ listing: LISTING, agreed: true, amount: 1 });
+  expect(await response.json()).toEqual({
+    url: "https://checkout.stripe.test/cs_1",
+  });
+  const opened = calls.find(({ url }) => url.includes("open_boost_order"));
+  expect(JSON.parse(opened?.body ?? "")).toEqual({
+    p_owner: MEMBER,
+    p_listing: LISTING,
+    p_days: 7,
+    p_amount: 9900,
+    p_currency: "CZK",
+    p_live: true,
+  });
+  const created = calls.find(({ url }) => new URL(url).hostname === "api.stripe.com");
+  expect(created?.headers.get("idempotency-key")).toBe(`boost-${ORDER.id}`);
+  const form = new URLSearchParams(created?.body);
+  expect(form.get("line_items[0][price_data][unit_amount]")).toBe("9900");
+  expect(form.get("metadata[order]")).toBe(ORDER.id);
+  expect(form.get("payment_intent_data[metadata][order]")).toBe(ORDER.id);
+  expect(form.get("expires_at")).toBe(
+    String(Date.parse("2026-12-25T11:00:00Z") / 1000)
+  );
+  // Back to the real site, wherever the request came from.
+  expect(form.get("success_url")).toBe(
+    `https://www.backpackerportal.com/me/boost/${LISTING}?back=paid`
+  );
+});
+
+it("sells nothing without a member, their consent and their own advert", async () => {
+  expect((await post("{}", {})).status).toBe(401);
+  expect((await ask({ listing: LISTING })).status).toBe(400);
+  expect((await ask({ listing: "x", agreed: true })).status).toBe(400);
+  expect(calls.some(({ url }) => url.includes("stripe"))).toBe(false);
+  refusal = { status: 403, message: "not_yours" };
+  const refused = await ask({ listing: LISTING, agreed: true });
+  expect(refused.status).toBe(409);
+  expect(await refused.json()).toEqual({ error: "not_yours" });
+  refusal = { status: 500, message: "secret details" };
+  expect(
+    await (await ask({ listing: LISTING, agreed: true })).json()
+  ).toEqual({ error: "failed" });
+});
+
+it("believes only a signed message", async () => {
+  const { payload, signature } = PAID();
+  for (const [body, header] of [
+    [payload, "t=1,v1=00"],
+    [payload.replace("evt_1", "evt_2"), signature],
+    [
+      payload,
+      new Stripe("sk_test_x").webhooks.generateTestHeaderString({
+        payload,
+        secret: SECRET,
+        timestamp: Math.floor(Date.now() / 1000) - 3600,
+      }),
+    ],
+  ]) {
+    expect((await post(body, { "stripe-signature": header })).status).toBe(400);
+  }
+  expect(calls).toEqual([]);
+});
+
+it("asks Stripe what is true and passes that on", async () => {
+  expect((await deliver(PAID())).status).toBe(200);
+  expect(settled()).toEqual([
+    {
+      p_order: ORDER.id,
+      p_payment: "paid",
+      p_session: "cs_1",
+      p_intent: "pi_1",
+      p_amount: 9900,
+      p_currency: "czk",
+      p_live: true,
+      p_refunded: 0,
+      p_event: "evt_1",
+      p_type: "checkout.session.completed",
+    },
+  ]);
+});
+
+it("reads every state of a payment", async () => {
+  const intent = session.payment_intent as Record<string, unknown>;
+  const charge = intent.latest_charge as Record<string, unknown>;
+  const state = async () => {
+    calls = [];
+    await deliver(PAID());
+    return settled()[0].p_payment;
+  };
+  charge.amount_refunded = 100;
+  expect(await state()).toBe("paid");
+  Object.assign(charge, { refunded: true, amount_refunded: 9900 });
+  expect(await state()).toBe("refunded");
+  Object.assign(charge, { refunded: false, disputed: true });
+  disputes = [{ status: "needs_response" }];
+  expect(await state()).toBe("disputed");
+  disputes = [{ status: "won" }];
+  expect(await state()).toBe("paid");
+  intent.latest_charge = null;
+  session.payment_status = "unpaid";
+  intent.status = "processing";
+  expect(await state()).toBe("processing");
+  intent.status = "requires_payment_method";
+  expect(await state()).toBe("failed");
+  session.status = "expired";
+  expect(await state()).toBe("expired");
+  session.status = "open";
+  expect(await state()).toBe("pending");
+});
+
+it("still hears of refunds when nothing is on sale", async () => {
+  vi.stubEnv("BOOST_LIVE", "");
+  expect(await offer()).toEqual({ available: false });
+  expect((await deliver(PAID())).status).toBe(200);
+  expect(settled()).toHaveLength(1);
+});
+
+it("finds the order of a disputed payment", async () => {
+  await deliver(
+    message("charge.dispute.created", { id: "dp_1", payment_intent: "pi_1" })
+  );
+  expect(calls.some(({ url }) => url.includes("payment_intent=eq.pi_1"))).toBe(
+    true
+  );
+  expect(settled()).toHaveLength(1);
+});
+
+it("leaves out what was seen, what is a trial and what is not ours", async () => {
+  seen = [{ id: "evt_1" }];
+  expect((await deliver(PAID())).status).toBe(200);
+  seen = [];
+  await deliver(
+    message(
+      "checkout.session.completed",
+      { id: "cs_1", metadata: { order: ORDER.id } },
+      { livemode: false }
+    )
+  );
+  await deliver(message("checkout.session.completed", { id: "cs_other" }));
+  await deliver(message("customer.created", { id: "cus_1" }));
+  expect(settled()).toEqual([]);
+});
+
+it("asks Stripe to send again when something fails", async () => {
+  session.metadata = { order: "somebody else" };
+  expect((await deliver(PAID())).status).toBe(502);
+  expect(settled()).toEqual([]);
+});
+
+it("lets only a moderator compare an order", async () => {
+  expect((await ask({ order: ORDER.id })).status).toBe(403);
+  role = "ADMIN";
+  expect(await (await ask({ order: ORDER.id })).json()).toEqual({
+    payment: "paid",
+  });
+});

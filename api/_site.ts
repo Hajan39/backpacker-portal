@@ -23,7 +23,7 @@ export const OPERATOR = {
 export const OPERATOR_ADDRESS = `${OPERATOR.street}, ${OPERATOR.postalCode} ${OPERATOR.city}, ${OPERATOR.country}`;
 
 const DESCRIPTION =
-  "Free job board for people who work while they travel: working-holiday, seasonal, hospitality, farm, ski and tourism jobs, mostly in New Zealand, Australia, Canada, the United Kingdom and the United States.";
+  "Jobs, gear and shared rides for people who work and live abroad for a while: working-holiday, seasonal, hospitality, farm, ski and tourism jobs, mostly in New Zealand, Australia, Canada, the United Kingdom and the United States, second-hand gear and vehicles, gear to borrow, trip plans and answers from travellers.";
 
 /**
  * Only profiles that were checked. The official business register confirms
@@ -90,7 +90,7 @@ const homePage = {
   "@type": "WebPage",
   "@id": `${SITE}/#webpage`,
   url: `${SITE}/`,
-  name: "Backpacker Portal: Working Holiday & Seasonal Jobs",
+  name: "Backpacker Portal: work, travel and life abroad",
   description: DESCRIPTION,
   isPartOf: WEBSITE,
   about: ORGANIZATION,
@@ -99,11 +99,11 @@ const homePage = {
 const searchApi = {
   "@type": "WebAPI",
   "@id": `${SITE}/#api`,
-  name: "Backpacker Portal job search for AI assistants",
+  name: "Backpacker Portal search for AI assistants",
   description:
-    "Read-only job search without login: an MCP server, JSON, Markdown and RSS.",
+    "Read-only search of jobs and adverts without login: an MCP server, and jobs as JSON, Markdown and RSS.",
   url: `${SITE}/mcp`,
-  documentation: `${SITE}/llms.txt`,
+  documentation: `${SITE}/ai`,
   provider: ORGANIZATION,
 };
 
@@ -118,8 +118,8 @@ export function siteJsonLd(isHome: boolean): string {
   }).replace(/</g, "\\u003c");
 }
 
-const HEADING = "Working holiday and seasonal jobs";
-const INTRO = `${DESCRIPTION} Refreshed daily. No account is needed to browse; people apply on the original posting.`;
+const HEADING = "Work, travel and life abroad";
+const INTRO = `${DESCRIPTION} Jobs are refreshed daily. Browsing is free and needs no account; for most jobs people apply on the original posting.`;
 
 const SECTIONS: { title: string; links: [label: string, path: string][] }[] = [
   {
@@ -144,6 +144,8 @@ const SECTIONS: { title: string; links: [label: string, path: string][] }[] = [
       ["Working holiday guides", "/guides"],
       ["Second-hand gear and vehicles", "/marketplace/listings"],
       ["Gear to borrow", "/marketplace/rentals"],
+      ["Trip plans of members", "/travel"],
+      ["Travel stories", "/travel-logs"],
       ["Trip budget", "/tools/budget"],
       ["Checklist before you go", "/tools/checklist"],
       ["Questions and answers from travellers", "/questions"],
@@ -154,7 +156,8 @@ const SECTIONS: { title: string; links: [label: string, path: string][] }[] = [
   {
     title: "For AI assistants",
     links: [
-      ["Guide to the search API and MCP server", "/llms.txt"],
+      ["How to connect an AI assistant", "/ai"],
+      ["Search API and MCP server for machines", "/llms.txt"],
       ["MCP server card", "/.well-known/mcp/server-card.json"],
       ["Sitemap", "/sitemap.xml"],
     ],

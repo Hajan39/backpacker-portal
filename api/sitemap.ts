@@ -26,7 +26,8 @@ type Row = {
 
 /** When the page itself last changed. Update the date with its content. */
 const STATIC_PAGES: Record<string, string> = {
-  "/": "2026-12-23",
+  "/": "2026-12-25",
+  "/ai": "2026-12-25",
   "/marketplace/jobs": "2026-12-23",
   "/marketplace/listings": "2026-12-23",
   "/marketplace/rentals": "2026-12-24",
@@ -39,7 +40,7 @@ const STATIC_PAGES: Record<string, string> = {
   "/tools/checklist": "2026-12-23",
   "/safety": "2026-12-25",
   "/questions": "2026-12-25",
-  "/info/about": "2026-12-23",
+  "/info/about": "2026-12-25",
   "/info/contact": "2026-12-23",
   "/info/help": "2026-12-23",
   "/faq": "2026-12-24",

@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "Poznawaj innych podróżników i dziel się doświadczeniami.",
+        "description": "Pytania o miejsca, plany podróży i relacje członków.",
         "title": "Społeczność podróżników"
       },
       "jobs": {
-        "description": "Znajdź pracę za granicą, dzięki której możesz podróżować i zarabiać.",
+        "description": "Praca sezonowa i working holiday według kraju, branży i warunków.",
         "title": "Praca na całym świecie"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "Pojazdy dla podróżników",
-        "buySellDescription": "Kup lub sprzedaj pojazd na swoją przygodę."
+        "buySellDescription": "Samochody, vany i sprzęt sprzedawane przez członków."
       }
     },
     "hero": {
-      "description": "Łączymy podróżników z możliwościami, które zmieniają życie i otwierają nowe horyzonty.",
-      "subtitle": "Twoja brama do pracy, pojazdów i społeczności podróżników z całego świata",
+      "description": "Przeglądać możesz bez konta. Większość ofert pracy pochodzi z innych serwisów i odsyłamy do oryginału.",
+      "subtitle": "Praca, sprzęt i samochody dla ludzi na working holiday",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "Chcemy, aby każdy podróżnik mógł znaleźć pracę, transport i społeczność w dowolnym miejscu na świecie. Wierzymy, że podróżowanie powinno być dostępne, bezpieczne i wzbogacające dla każdego.",
-      "title": "Nasza misja"
+      "description": "Największą część stanowią oferty pracy. Członkowie dodają ogłoszenia, przejazdy i odpowiedzi na pytania innych.",
+      "title": "Co tu znajdziesz"
     },
     "story": {
-      "description": "BackpackerPortal powstał z chęci, by podróżowanie było łatwiejsze i bardziej dostępne. Sami byliśmy w drodze i znamy problemy ze znalezieniem pracy i transportu oraz z nawiązywaniem kontaktów z lokalnymi społecznościami.",
-      "title": "Nasza historia",
-      "vision": "Dziś budujemy platformę, która rozwiązuje te problemy i pozwala każdemu podróżnikowi spełniać marzenia o przygodzie i odkrywaniu."
-    },
-    "values": {
-      "innovation": {
-        "description": "Stale ulepszamy platformę zgodnie z potrzebami użytkowników.",
-        "title": "Innowacyjność"
-      },
-      "passion": {
-        "description": "Rozumiemy pragnienie przygód i nowych doświadczeń.",
-        "title": "Pasja do podróży"
-      },
-      "quality": {
-        "title": "Jakość usług",
-        "sourcesDescription": "Ogłoszenia pochodzą z publicznych kanałów ofert i od naszych użytkowników. Nie weryfikujemy każdego z nich, więc sprawdź szczegóły, zanim się zdecydujesz."
-      },
-      "title": "Nasze wartości",
-      "transparency": {
-        "description": "Wszystkie informacje są jasne i zrozumiałe.",
-        "title": "Przejrzystość"
-      }
+      "title": "Kto prowadzi stronę"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Kontynuuj z Google",
     "signOut": "Wyloguj się",
     "signUp": "Zarejestruj się",
-    "signUpDescription": "Załóż konto i rozpocznij swoją przygodę z plecakiem",
+    "signUpDescription": "Z kontem możesz zapisywać oferty, pisać do członków i dodawać własne ogłoszenia.",
     "tooManyAttempts": "Zbyt wiele prób logowania. Spróbuj ponownie później.",
     "tryAgainIn": "Spróbuj ponownie za {{time}}",
     "updatePassword": "Zmień hasło",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "Wygląda na to, że ten szlak nie istnieje. Spokojnie - każda wielka przygoda ma swoje objazdy! Wróćmy na właściwą drogę.",
-    "404Title": "Ups! To już poza utartym szlakiem",
+    "404Message": "W adresie może być literówka albo strona została usunięta.",
+    "404Title": "Ta strona nie istnieje",
     "boundary": {
       "detailsTitle": "Szczegóły błędu (tryb deweloperski)",
       "errorLabel": "Błąd",
@@ -395,7 +374,7 @@
     "goHome": "Strona główna",
     "needHelp": "Potrzebujesz pomocy?",
     "pageNotFound": "Strona nie znaleziona",
-    "popularPages": "Kontynuuj podróż",
+    "popularPages": "Strony, których ludzie szukają",
     "somethingWentWrong": "Coś poszło nie tak",
     "route": {
       "message": "Przepraszamy, na tej stronie wystąpił nieoczekiwany błąd."
@@ -705,13 +684,16 @@
       "text": "Załóż darmowe konto, aby mieć zapisane oferty na wszystkich swoich urządzeniach."
     },
     "hero": {
-      "headline": "Znajdź pracę",
-      "headlineAccent": "w podróży",
+      "headline": "Praca, podróże i życie za granicą.",
+      "headlineAccent": "Wszystko w jednym miejscu.",
       "searchButton": "Szukaj pracy",
       "searchLabel": "Szukaj pracy",
-      "subline": "Praca sezonowa i working holiday w Nowej Zelandii, USA, Kanadzie, Australii, Wielkiej Brytanii i nie tylko.",
+      "subline": "Praca sezonowa, używany sprzęt i przejazdy dla ludzi na working holiday. A gdy czegoś nie wiesz, pytasz kogoś, kto zna to miejsce.",
       "keywordPlaceholder": "Stanowisko, firma lub miejsce",
-      "shortcuts": "Szybkie wyszukiwania"
+      "shortcuts": "Szybkie wyszukiwania",
+      "explore": "Poznaj portal",
+      "findWork": "Znajdź pracę",
+      "jobsHint": "Szukasz pracy? Zacznij tutaj."
     },
     "latest": {
       "seeAll": "Zobacz wszystkie oferty",
@@ -719,8 +701,8 @@
       "titleAccent": "dla podróżników"
     },
     "seo": {
-      "description": "Praca sezonowa, working holiday i zdalna dla podróżników. Szukaj ofert według kraju i kategorii, za darmo i bez konta.",
-      "title": "Working Holiday i praca sezonowa"
+      "description": "Praca sezonowa i working holiday, używany sprzęt i pojazdy, wypożyczanie sprzętu, wspólne przejazdy, plany podróży i rady podróżników. Przeglądanie za darmo.",
+      "title": "Working holiday: praca, sprzęt i przejazdy"
     },
     "stats": {
       "daily": {
@@ -756,6 +738,57 @@
         "title": "Aplikuj bezpośrednio",
         "text": "Aplikujesz w tamtym serwisie, do pracodawcy lub rekrutera. Oferty dodane przez członków wymagają darmowego konta."
       }
+    },
+    "areas": {
+      "title": "Co możesz",
+      "titleAccent": "tu zrobić",
+      "work": {
+        "title": "Praca za granicą",
+        "text": "Praca sezonowa i working holiday, codziennie nowe oferty."
+      },
+      "market": {
+        "title": "Ogłoszenia",
+        "text": "Kupuj i sprzedawaj sprzęt oraz pojazdy wśród podróżników."
+      },
+      "rentals": {
+        "title": "Wypożyczanie sprzętu",
+        "text": "Namioty, deski i narzędzia na dni."
+      },
+      "rides": {
+        "title": "Wspólne przejazdy",
+        "text": "Zaoferuj miejsce lub je znajdź. Aby zobaczyć przejazdy, potrzebujesz bezpłatnego konta."
+      },
+      "trips": {
+        "title": "Podróże i historie",
+        "text": "Zaplanuj wyjazd ze znajomymi i czytaj, co przeżyli inni."
+      },
+      "community": {
+        "title": "Społeczność",
+        "text": "Zapytaj o miejsce, a odpowiedzą ci ludzie, którzy je znają."
+      }
+    },
+    "value": {
+      "title": "Kiedy się",
+      "titleAccent": "przydaje",
+      "before": {
+        "title": "Przed wylotem",
+        "text": "Sprawdź, kto może dostać wizę i ile ona kosztuje. Kalkulator budżetu pokaże potem, ile zostałoby ci po kilku miesiącach pracy."
+      },
+      "on": {
+        "title": "Gdy już tam jesteś",
+        "text": "Może w weekend ktoś jedzie w twoją stronę, a namiot da się pożyczyć."
+      },
+      "back": {
+        "title": "Przed powrotem do domu",
+        "text": "Sprzedaj samochód i sprzęt ludziom, którzy właśnie przyjechali. W poradniku o samochodach znajdziesz, jakich papierów potrzebuje kupujący."
+      }
+    },
+    "ai": {
+      "title": "Działa z twoim asystentem AI",
+      "text": "Jeśli korzystasz już z asystenta AI, możesz połączyć go z Backpacker Portal. Będzie wtedy szukać za ciebie w aktualnych ofertach pracy i sprzętu. To nic nie kosztuje i nie wymaga konta.",
+      "example": "„Znajdź pracę sezonową w Australii z zakwaterowaniem, którą mogę zacząć w marcu”.",
+      "note": "To, których asystentów można połączyć i czy potrafią regularnie powtarzać wyszukiwanie, zależy od nich. Sami nie wysyłamy takich powiadomień.",
+      "link": "Jak go połączyć"
     }
   },
   "jobs": {
@@ -998,7 +1031,7 @@
     },
     "alert": {
       "title": "Wysyłaj mi takie oferty",
-      "summary": "Cotygodniowy e-mail: nowe oferty — {{what}}",
+      "summary": "Cotygodniowy e-mail: nowe oferty, {{what}}",
       "summaryAll": "Cotygodniowy e-mail: wszystkie nowe oferty",
       "noDuration": "Filtr długości umowy nie dotyczy e-maila.",
       "email": "Twój e-mail",
@@ -1048,7 +1081,7 @@
     "card": {
       "delete": "Usuń",
       "edit": "Edytuj",
-      "featured": "Wyróżnione",
+      "featured": "Płatne",
       "inInventory": "W magazynie",
       "noImage": "Brak zdjęcia",
       "pendingTransfer": "Przekazanie w toku",
@@ -1172,7 +1205,6 @@
       "descriptionPlaceholder": "Opisz szczegółowo przedmiot...",
       "equipment": "Wyposażenie",
       "equipmentPlaceholder": "np. GPS, bagażnik dachowy itp. (Enter, aby dodać)",
-      "featureAsTop": "Wyróżnij na górze listy (miejsce premium)",
       "inspectionNotes": "Uwagi z przeglądu",
       "inspectionValidUntil": "Przegląd ważny do",
       "listForSale": "Wystaw ten przedmiot na sprzedaż na rynku",
@@ -1329,7 +1361,7 @@
       "noListingsWithLocation": "Brak ogłoszeń z danymi o lokalizacji",
       "viewDetails": "Zobacz szczegóły"
     },
-    "subtitle": "Znajdź wszystko, czego potrzebujesz na wyprawę z plecakiem",
+    "subtitle": "Sprzęt i pojazdy sprzedawane przez podróżników",
     "title": "Rynek backpackerów",
     "viewToggle": {
       "combined": "Łączony",
@@ -1446,7 +1478,7 @@
     "bio": "O mnie",
     "bioPlaceholder": "Opowiedz o sobie i swoich podróżniczych marzeniach...",
     "createProfile": "Utwórz profil",
-    "createProfilePrompt": "Utwórz profil i rozpocznij swoją przygodę z plecakiem.",
+    "createProfilePrompt": "Utwórz profil, żeby inni wiedzieli, kto do nich pisze.",
     "createSuccess": "Profil utworzony",
     "dateOfBirth": "Data urodzenia",
     "displayName": "Nazwa wyświetlana",
@@ -1478,7 +1510,7 @@
     "noProfile": "Nie masz jeszcze profilu",
     "privacy": "Ustawienia prywatności",
     "private": "Prywatny",
-    "profileDescription": "Uzupełnij profil i poznaj innych backpackerów, aby odkrywać nowe możliwości.",
+    "profileDescription": "Napisz, kim jesteś, dokąd jedziesz i czego szukasz.",
     "profileInfo": "Informacje o profilu",
     "profileVisibility": "Widoczność profilu",
     "public": "Publiczny",
@@ -1578,7 +1610,7 @@
       "error": "Nie udało się usunąć planu podróży. Spróbuj ponownie.",
       "confirm": "Na pewno usunąć ten plan podróży?"
     },
-    "description": "Planuj wyprawy z plecakiem i poznawaj innych podróżników",
+    "description": "Plany podróży udostępnione publicznie przez członków",
     "duration": "Czas trwania",
     "endOfList": "To już wszystkie plany podróży",
     "filters": {
@@ -1596,7 +1628,7 @@
       "date": "Data"
     },
     "my": {
-      "badge": "Twoje wyprawy",
+      "badge": "Twoje podróże",
       "description": "Zarządzaj swoimi planami podróży i trasami",
       "empty": "Nie masz jeszcze planów podróży.",
       "emptyTitle": "Brak planów podróży",
@@ -1667,7 +1699,7 @@
       "success": "Dziennik podróży usunięty",
       "title": "Usunąć dziennik podróży?"
     },
-    "description": "Odkryj przygody i doświadczenia podróżników z całego świata",
+    "description": "Podróże opisane przez tych, którzy je odbyli",
     "detail": {
       "author": "Autor",
       "photos": "Zdjęcia",
@@ -1677,7 +1709,7 @@
     "edit": {
       "title": "Edytuj dziennik podróży"
     },
-    "emptyMyLogs": "Nie masz jeszcze żadnych historii z podróży. Opisz swoją pierwszą przygodę!",
+    "emptyMyLogs": "Nie masz jeszcze żadnej relacji z podróży.",
     "errors": {
       "contentRequired": "Treść jest wymagana",
       "createFailed": "Nie udało się utworzyć dziennika podróży",
@@ -1704,7 +1736,7 @@
     "myStories": "Moje historie",
     "myTravelStories": "Moje historie z podróży",
     "noStories": "Brak publicznych historii. Dodaj pierwszą!",
-    "shareDescription": "Opowiedz światu o swoich przygodach i przeżyciach",
+    "shareDescription": "Napisz, gdzie to było i co inni powinni wiedzieć",
     "shareStory": "Udostępnij historię",
     "shareYourStory": "Podziel się historią z podróży",
     "title": "Historie podróży",
@@ -1808,9 +1840,9 @@
   },
   "invite": {
     "title": "Zaproś znajomych, powiększ ekipę",
-    "subtitle": "Udostępnij swój link — każdy nowy podróżnik pomaga całej społeczności.",
+    "subtitle": "Wyślij link komuś, kto planuje podróż.",
     "linkLabel": "Twój link z zaproszeniem",
-    "shareText": "Dołącz do mnie na Backpacker Portal — praca w podróży, sprzęt i globalna społeczność.",
+    "shareText": "Dołącz do mnie na Backpacker Portal, praca w podróży, sprzęt i globalna społeczność.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "Zwiadowca",

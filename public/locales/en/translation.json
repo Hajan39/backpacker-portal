@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "Connect with other travelers and share experiences.",
+        "description": "Questions about places, trip plans and stories written by members.",
         "title": "Traveler Community"
       },
       "jobs": {
-        "description": "Find work abroad that allows you to travel and earn money.",
+        "description": "Seasonal and working-holiday jobs by country, category and what they offer.",
         "title": "Jobs Around the World"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "Vehicles for Travelers",
-        "buySellDescription": "Buy or sell a vehicle for your adventure."
+        "buySellDescription": "Cars, vans and gear sold by members."
       }
     },
     "hero": {
-      "description": "We connect travelers with opportunities that change lives and open new horizons.",
-      "subtitle": "Your gateway to jobs, vehicles, and community of travelers around the world",
+      "description": "You can look around without an account. Most jobs come from other job sites, and we link to the original.",
+      "subtitle": "Jobs, gear and cars for people on a working holiday",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "We want to enable every traveler to find work, transportation, and community anywhere in the world. We believe that travel should be accessible, safe, and enriching for everyone.",
-      "title": "Our Mission"
+      "description": "The job board is the largest part. Members add adverts, rides and answers to each other's questions.",
+      "title": "What you will find here"
     },
     "story": {
-      "description": "BackpackerPortal was born from the desire to make travel more accessible and easier. As former travelers, we experienced problems finding work, transportation, and connecting with local communities.",
-      "title": "Our Story",
-      "vision": "Today we're building a platform that solves these problems and enables every traveler to live their dream of adventure and discovery."
-    },
-    "values": {
-      "innovation": {
-        "description": "We continuously improve our platform based on user needs.",
-        "title": "Innovation"
-      },
-      "passion": {
-        "description": "We understand the desire for adventure and new experiences.",
-        "title": "Passion for Travel"
-      },
-      "quality": {
-        "title": "Service Quality",
-        "sourcesDescription": "Listings come from public job feeds and our members. We do not verify each one, so check the details before you commit."
-      },
-      "title": "Our Values",
-      "transparency": {
-        "description": "All information is clear and understandable.",
-        "title": "Transparency"
-      }
+      "title": "Who runs the site"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Continue with Google",
     "signOut": "Sign Out",
     "signUp": "Sign Up",
-    "signUpDescription": "Create an account to start your backpacking journey",
+    "signUpDescription": "With an account you can save jobs, write to members and add your own adverts.",
     "tooManyAttempts": "Too many login attempts. Please try again later.",
     "tryAgainIn": "Try again in {{time}}",
     "updatePassword": "Update Password",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "Looks like this trail doesn't exist. Don't worry - every great adventure has a few detours! Let's get you back on track.",
-    "404Title": "Oops! You've wandered off the beaten path",
+    "404Message": "The address may be mistyped, or the page was removed.",
+    "404Title": "This page does not exist",
     "boundary": {
       "detailsTitle": "Error Details (Development)",
       "errorLabel": "Error",
@@ -395,7 +374,7 @@
     "goHome": "Go Home",
     "needHelp": "Need help?",
     "pageNotFound": "Page Not Found",
-    "popularPages": "Continue Your Journey",
+    "popularPages": "Pages people look for",
     "somethingWentWrong": "Something went wrong",
     "route": {
       "message": "Sorry, an unexpected error occurred on this page."
@@ -705,13 +684,16 @@
       "text": "Create a free account to keep your saved jobs on all your devices."
     },
     "hero": {
-      "headline": "Find work",
-      "headlineAccent": "while you travel",
+      "headline": "Work, travel and life abroad.",
+      "headlineAccent": "All in one place.",
       "searchButton": "Search jobs",
       "searchLabel": "Search jobs",
-      "subline": "Seasonal and working-holiday jobs in New Zealand, the US, Canada, Australia, the UK and more.",
+      "subline": "Seasonal jobs, second-hand gear and shared rides for people on a working holiday, and a place to ask somebody who already knows the town.",
       "keywordPlaceholder": "Job, company or place",
-      "shortcuts": "Quick searches"
+      "shortcuts": "Quick searches",
+      "explore": "Explore the portal",
+      "findWork": "Find work",
+      "jobsHint": "Looking for a job? Search here."
     },
     "latest": {
       "seeAll": "See all jobs",
@@ -719,8 +701,8 @@
       "titleAccent": "for travellers"
     },
     "seo": {
-      "description": "Seasonal, working-holiday and remote jobs for travellers. Search openings by country and category, free and without an account.",
-      "title": "Working Holiday & Seasonal Jobs"
+      "description": "Working-holiday and seasonal jobs, second-hand gear and vehicles, gear to borrow, shared rides, trip plans and advice from travellers. Free to browse.",
+      "title": "Working holiday jobs, used gear and shared rides"
     },
     "stats": {
       "daily": {
@@ -756,6 +738,57 @@
         "title": "Apply directly",
         "text": "You apply on that site, to the employer or recruiter. Jobs posted by members need a free account."
       }
+    },
+    "areas": {
+      "title": "What you can",
+      "titleAccent": "do here",
+      "work": {
+        "title": "Work abroad",
+        "text": "Seasonal and working-holiday jobs, new ones every day."
+      },
+      "market": {
+        "title": "Marketplace",
+        "text": "Buy and sell gear and vehicles with other travellers."
+      },
+      "rentals": {
+        "title": "Borrow gear",
+        "text": "Tents, boards and tools by the day."
+      },
+      "rides": {
+        "title": "Shared rides",
+        "text": "Offer a seat or find one. You need a free account to see rides."
+      },
+      "trips": {
+        "title": "Trips and stories",
+        "text": "Plan a trip with friends and read what others went through."
+      },
+      "community": {
+        "title": "Community",
+        "text": "Ask about a place and get answers from people who know it."
+      }
+    },
+    "value": {
+      "title": "When it",
+      "titleAccent": "comes in handy",
+      "before": {
+        "title": "Before you fly",
+        "text": "Read who can get the visa and what it costs. The budget calculator then shows what would be left after a few months of work."
+      },
+      "on": {
+        "title": "Once you are there",
+        "text": "Somebody may be driving your way at the weekend, and the tent can be borrowed."
+      },
+      "back": {
+        "title": "Before you go home",
+        "text": "Sell the car and the gear to people who have just arrived. The car guide says which papers the buyer needs."
+      }
+    },
+    "ai": {
+      "title": "Works with your AI assistant",
+      "text": "If you already use an AI assistant, you can connect it to Backpacker Portal. It can then search current jobs and gear for you. It costs nothing and needs no account.",
+      "example": "“Find seasonal jobs in Australia with accommodation that I could start in March.”",
+      "note": "Which assistants can be connected, and whether they can repeat a search on a schedule, depends on the assistant. We do not send these alerts ourselves.",
+      "link": "How to connect it"
     }
   },
   "jobs": {
@@ -994,7 +1027,7 @@
     },
     "alert": {
       "title": "Email me jobs like these",
-      "summary": "Weekly email: new jobs — {{what}}",
+      "summary": "Weekly email: new jobs, {{what}}",
       "summaryAll": "Weekly email: all new jobs",
       "noDuration": "The contract length filter does not apply to the email.",
       "email": "Your email",
@@ -1044,7 +1077,7 @@
     "card": {
       "delete": "Delete",
       "edit": "Edit",
-      "featured": "Featured",
+      "featured": "Promoted",
       "inInventory": "In Inventory",
       "noImage": "No image",
       "pendingTransfer": "Pending Transfer",
@@ -1168,7 +1201,6 @@
       "descriptionPlaceholder": "Describe your item in detail...",
       "equipment": "Equipment",
       "equipmentPlaceholder": "e.g. GPS, Roof Rack, etc. (Press Enter to add)",
-      "featureAsTop": "Feature as top listing (premium placement)",
       "inspectionNotes": "Inspection Notes",
       "inspectionValidUntil": "Inspection Valid Until",
       "listForSale": "List this item for sale in the marketplace",
@@ -1325,7 +1357,7 @@
       "noListingsWithLocation": "No listings with location data available",
       "viewDetails": "View Details"
     },
-    "subtitle": "Find everything you need for your backpacking adventures",
+    "subtitle": "Gear and vehicles sold by travellers",
     "title": "Backpacker Marketplace",
     "viewToggle": {
       "combined": "Combined",
@@ -1620,7 +1652,7 @@
     "bio": "About Me",
     "bioPlaceholder": "Tell us about yourself and your travel dreams...",
     "createProfile": "Create Profile",
-    "createProfilePrompt": "Create a profile and start your backpacking journey.",
+    "createProfilePrompt": "Create a profile so that others know who is writing to them.",
     "createSuccess": "Profile created successfully",
     "dateOfBirth": "Date of Birth",
     "displayName": "Display Name",
@@ -1652,7 +1684,7 @@
     "noProfile": "No profile yet",
     "privacy": "Privacy Settings",
     "private": "Private",
-    "profileDescription": "Complete your profile and connect with other backpackers to discover new opportunities.",
+    "profileDescription": "Say who you are, where you are heading and what you are looking for.",
     "profileInfo": "Profile Information",
     "profileVisibility": "Profile Visibility",
     "public": "Public",
@@ -1877,7 +1909,7 @@
       "error": "Failed to delete travel plan. Please try again.",
       "confirm": "Are you sure you want to delete this travel plan?"
     },
-    "description": "Plan your backpacking adventures and connect with fellow travelers",
+    "description": "Trip plans that members made public",
     "duration": "Duration",
     "endOfList": "You've seen all travel plans",
     "filters": {
@@ -1895,7 +1927,7 @@
       "date": "Date"
     },
     "my": {
-      "badge": "Your Journeys",
+      "badge": "Your trips",
       "description": "Manage your travel plans and itineraries",
       "empty": "You don't have any travel plans yet.",
       "emptyTitle": "No travel plans",
@@ -1966,7 +1998,7 @@
       "success": "Travel log deleted successfully",
       "title": "Delete travel log?"
     },
-    "description": "Explore adventures and experiences from travelers around the world",
+    "description": "Trips written up by the people who took them",
     "detail": {
       "author": "Author",
       "photos": "Photos",
@@ -1976,7 +2008,7 @@
     "edit": {
       "title": "Edit Travel Log"
     },
-    "emptyMyLogs": "You haven't shared any travel stories yet. Share your first adventure!",
+    "emptyMyLogs": "You have not written any travel stories yet.",
     "errors": {
       "contentRequired": "Content is required",
       "createFailed": "Failed to create travel log",
@@ -2003,7 +2035,7 @@
     "myStories": "My Stories",
     "myTravelStories": "My Travel Stories",
     "noStories": "No public travel stories yet. Be the first to share!",
-    "shareDescription": "Tell the world about your adventures and experiences",
+    "shareDescription": "Write down where you went and what others should know",
     "shareStory": "Share Story",
     "shareYourStory": "Share Your Travel Story",
     "title": "Travel Stories",
@@ -2107,7 +2139,7 @@
   },
   "invite": {
     "title": "Invite friends, grow your crew",
-    "subtitle": "Share your link — every traveler who joins helps the whole community.",
+    "subtitle": "Send your link to somebody who is planning a trip.",
     "linkLabel": "Your invite link",
     "shareText": "Seasonal and working-holiday jobs on Backpacker Portal.",
     "shareTitle": "Backpacker Portal",

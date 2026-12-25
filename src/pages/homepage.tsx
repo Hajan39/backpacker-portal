@@ -4,7 +4,10 @@ import { LandingStats } from "@/components/common/landing-stats";
 import { BrowseCategories } from "@/components/home/browse-categories";
 import { BrowseCountries } from "@/components/home/browse-countries";
 import { GuidesTeaser } from "@/components/home/guides-teaser";
+import { HomeAreas } from "@/components/home/home-areas";
+import { HomeAssistant } from "@/components/home/home-assistant";
 import { HomeHero } from "@/components/home/home-hero";
+import { HomeStages } from "@/components/home/home-stages";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { LatestJobs } from "@/components/home/latest-jobs";
 import { SignupCta } from "@/components/home/signup-cta";
@@ -27,6 +30,8 @@ const HomePage: React.FC = () => {
         "working holiday jobs",
         "remote jobs",
         "work abroad",
+        "used camping gear",
+        "campervan for sale",
         "backpacker portal",
       ]}
       ogImage="/images/backpacker.webp"
@@ -35,13 +40,16 @@ const HomePage: React.FC = () => {
     >
       <div className="bg-page-wash pb-6">
         <HomeHero />
-        <LandingStats />
+        <HomeAreas />
         <LatestJobs />
         <RecentJobs />
+        <LandingStats />
+        <HowItWorks />
         <BrowseCountries />
         <BrowseCategories />
         <GuidesTeaser />
-        <HowItWorks />
+        <HomeStages />
+        <HomeAssistant />
 
         {/* Invite / referral (logged-in only). Restyled from here so the
             heading and background match the rest of the page. */}

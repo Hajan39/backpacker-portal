@@ -1,3 +1,4 @@
+import { boost } from "./_boost.js";
 import { escapeHtml } from "./_jobs.js";
 import { mailService, sendMail } from "./_mail.js";
 import { notificationTexts } from "./_notification-texts.js";
@@ -14,6 +15,9 @@ export const config = {
  *   POST { email, language }   send the confirmation, at most once a day
  *   GET  ?token=…&lang=…       a page with a button; mail scanners follow links
  *   POST ?token=…&lang=…       the button
+ *
+ * It also answers for /api/boost, which has nothing to do with it: the hosting
+ * plan allows twelve functions and all are taken.
  */
 
 const SITE = "https://www.backpackerportal.com";
@@ -122,6 +126,9 @@ const reply = (body: unknown, status: number): Response =>
   });
 
 export default async function handler(req: Request): Promise<Response> {
+  if (new URL(req.url).searchParams.get("do") === "boost") {
+    return boost(req);
+  }
   if (!["GET", "HEAD", "POST"].includes(req.method)) {
     return reply({ error: "Method not allowed" }, 405);
   }

@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "Rencontre d'autres voyageurs et partage tes expériences.",
+        "description": "Questions sur des lieux, projets de voyage et récits de membres.",
         "title": "Communauté de voyageurs"
       },
       "jobs": {
-        "description": "Trouve à l'étranger un travail qui te permet de voyager et de gagner de l'argent.",
+        "description": "Jobs saisonniers et PVT par pays, domaine et avantages.",
         "title": "Des jobs partout dans le monde"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "Véhicules pour voyageurs",
-        "buySellDescription": "Achète ou vends un véhicule pour ton aventure."
+        "buySellDescription": "Voitures, vans et matériel vendus par les membres."
       }
     },
     "hero": {
-      "description": "Nous connectons les voyageurs avec des opportunités qui changent des vies et ouvrent de nouveaux horizons.",
-      "subtitle": "Ta porte d'entrée vers les emplois, véhicules et la communauté de voyageurs du monde entier",
+      "description": "Tu peux tout regarder sans compte. La plupart des jobs viennent d'autres sites et nous renvoyons vers l'original.",
+      "subtitle": "Jobs, matériel et voitures pour ceux qui partent en PVT",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "Nous voulons permettre à chaque voyageur de trouver du travail, des transports et une communauté partout dans le monde. Nous croyons que le voyage doit être accessible, sûr et enrichissant pour tous.",
-      "title": "Notre mission"
+      "description": "Les offres d'emploi forment la plus grande partie. Les membres ajoutent des annonces, des trajets et des réponses aux questions.",
+      "title": "Ce que tu trouves ici"
     },
     "story": {
-      "description": "BackpackerPortal est né de l'envie de rendre le voyage plus accessible et plus facile. Anciens voyageurs nous-mêmes, nous avons eu du mal à trouver du travail, des moyens de transport et à tisser des liens avec les communautés locales.",
-      "title": "Notre histoire",
-      "vision": "Aujourd'hui, nous construisons une plateforme qui résout ces problèmes et permet à chaque voyageur de vivre son rêve d'aventure et de découverte."
-    },
-    "values": {
-      "innovation": {
-        "description": "Nous améliorons sans cesse notre plateforme selon les besoins des utilisateurs.",
-        "title": "Innovation"
-      },
-      "passion": {
-        "description": "Nous comprenons l'envie d'aventure et de nouvelles expériences.",
-        "title": "Passion du voyage"
-      },
-      "quality": {
-        "title": "Qualité de service",
-        "sourcesDescription": "Les annonces proviennent de flux d'emploi publics et de nos membres. Nous ne les vérifions pas une par une : contrôle les détails avant de t'engager."
-      },
-      "title": "Nos valeurs",
-      "transparency": {
-        "description": "Toutes les informations sont claires et compréhensibles.",
-        "title": "Transparence"
-      }
+      "title": "Qui gère le site"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Continuer avec Google",
     "signOut": "Se déconnecter",
     "signUp": "S'inscrire",
-    "signUpDescription": "Crée un compte pour commencer ton voyage de backpacker",
+    "signUpDescription": "Avec un compte, tu peux enregistrer des jobs, écrire aux membres et publier tes annonces.",
     "tooManyAttempts": "Trop de tentatives de connexion. Réessaie plus tard.",
     "tryAgainIn": "Réessaie dans {{time}}",
     "updatePassword": "Mettre à jour",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "On dirait que ce sentier n'existe pas. Pas de panique, toute grande aventure a ses détours ! On te remet sur la bonne voie.",
-    "404Title": "Oups ! Tu t'es égaré",
+    "404Message": "L'adresse est peut-être mal écrite, ou la page a été supprimée.",
+    "404Title": "Cette page n'existe pas",
     "boundary": {
       "detailsTitle": "Détails de l'erreur (développement)",
       "errorLabel": "Erreur",
@@ -395,7 +374,7 @@
     "goHome": "Accueil",
     "needHelp": "Besoin d'aide ?",
     "pageNotFound": "Page non trouvée",
-    "popularPages": "Poursuis ton voyage",
+    "popularPages": "Pages souvent cherchées",
     "somethingWentWrong": "Un problème est survenu",
     "route": {
       "message": "Désolé, une erreur inattendue s'est produite sur cette page."
@@ -705,13 +684,16 @@
       "text": "Crée un compte gratuit pour retrouver tes offres enregistrées sur tous tes appareils."
     },
     "hero": {
-      "headline": "Trouve un job",
-      "headlineAccent": "en voyageant",
+      "headline": "Travail, voyage et vie à l'étranger.",
+      "headlineAccent": "Au même endroit.",
       "searchButton": "Rechercher",
       "searchLabel": "Rechercher un job",
-      "subline": "Jobs saisonniers et PVT en Nouvelle-Zélande, aux États-Unis, au Canada, en Australie, au Royaume-Uni et ailleurs.",
+      "subline": "Jobs saisonniers, matériel d'occasion et covoiturage pour ceux qui partent en PVT. Et si tu hésites, tu demandes à quelqu'un qui connaît le coin.",
       "keywordPlaceholder": "Poste, entreprise ou lieu",
-      "shortcuts": "Recherches rapides"
+      "shortcuts": "Recherches rapides",
+      "explore": "Explorer le portail",
+      "findWork": "Trouver un job",
+      "jobsHint": "Tu cherches un job ? Commence ici."
     },
     "latest": {
       "seeAll": "Voir toutes les offres",
@@ -719,8 +701,8 @@
       "titleAccent": "pour les voyageurs"
     },
     "seo": {
-      "description": "Jobs saisonniers, PVT et à distance pour les voyageurs. Cherche des offres par pays et catégorie, gratuitement et sans compte.",
-      "title": "Jobs saisonniers et PVT"
+      "description": "Jobs saisonniers et PVT, matériel et véhicules d'occasion, matériel à emprunter, covoiturage, projets de voyage et conseils de voyageurs. Consultation gratuite.",
+      "title": "PVT : jobs, matériel et covoiturage"
     },
     "stats": {
       "daily": {
@@ -756,6 +738,57 @@
         "title": "Postule directement",
         "text": "Tu postules sur ce site, auprès de l'employeur ou du recruteur. Les offres publiées par des membres nécessitent un compte gratuit."
       }
+    },
+    "areas": {
+      "title": "Ce que tu peux",
+      "titleAccent": "faire ici",
+      "work": {
+        "title": "Travailler à l'étranger",
+        "text": "Jobs saisonniers et PVT, de nouveaux chaque jour."
+      },
+      "market": {
+        "title": "Petites annonces",
+        "text": "Achète et vends du matériel et des véhicules entre voyageurs."
+      },
+      "rentals": {
+        "title": "Emprunter du matériel",
+        "text": "Tentes, planches et outils à la journée."
+      },
+      "rides": {
+        "title": "Covoiturage",
+        "text": "Propose une place ou trouves-en une. Il faut un compte gratuit pour voir les trajets."
+      },
+      "trips": {
+        "title": "Voyages et récits",
+        "text": "Prépare un voyage entre amis et lis ce que d'autres ont vécu."
+      },
+      "community": {
+        "title": "Communauté",
+        "text": "Pose une question sur un lieu, des gens qui le connaissent te répondent."
+      }
+    },
+    "value": {
+      "title": "Quand ça",
+      "titleAccent": "te sert",
+      "before": {
+        "title": "Avant l'avion",
+        "text": "Regarde qui peut avoir le visa et combien il coûte. Le calculateur montre ensuite ce qu'il te resterait après quelques mois de travail."
+      },
+      "on": {
+        "title": "Une fois sur place",
+        "text": "Quelqu'un va peut-être dans ta direction ce week-end, et la tente peut s'emprunter."
+      },
+      "back": {
+        "title": "Avant de rentrer",
+        "text": "Vends la voiture et le matériel à ceux qui arrivent. Le guide auto dit quels papiers il faut à l'acheteur."
+      }
+    },
+    "ai": {
+      "title": "Fonctionne avec ton assistant IA",
+      "text": "Si tu utilises déjà un assistant IA, tu peux le connecter à Backpacker Portal. Il cherchera pour toi parmi les jobs et le matériel du moment. C'est gratuit et sans compte.",
+      "example": "« Trouve des jobs saisonniers en Australie avec logement, pour commencer en mars. »",
+      "note": "Les assistants compatibles et la possibilité de répéter une recherche régulièrement dépendent de chaque assistant. Nous n'envoyons pas ces alertes nous-mêmes.",
+      "link": "Comment le connecter"
     }
   },
   "jobs": {
@@ -996,7 +1029,7 @@
     },
     "alert": {
       "title": "Recevoir des offres similaires",
-      "summary": "E-mail hebdo : nouvelles offres — {{what}}",
+      "summary": "E-mail hebdo : nouvelles offres, {{what}}",
       "summaryAll": "E-mail hebdo : toutes les nouvelles offres",
       "noDuration": "Le filtre de durée du contrat ne s'applique pas à l'e-mail.",
       "email": "Ton e-mail",
@@ -1046,7 +1079,7 @@
     "card": {
       "delete": "Supprimer",
       "edit": "Modifier",
-      "featured": "À la une",
+      "featured": "Payé",
       "inInventory": "En stock",
       "noImage": "Pas d'image",
       "pendingTransfer": "Transfert en attente",
@@ -1170,7 +1203,6 @@
       "descriptionPlaceholder": "Décris ton article en détail...",
       "equipment": "Équipement",
       "equipmentPlaceholder": "ex. GPS, galerie de toit, etc. (Entrée pour ajouter)",
-      "featureAsTop": "Mettre à la une (emplacement premium)",
       "inspectionNotes": "Notes sur le contrôle technique",
       "inspectionValidUntil": "Contrôle technique valable jusqu'au",
       "listForSale": "Mettre cet article en vente sur le marché",
@@ -1327,7 +1359,7 @@
       "noListingsWithLocation": "Aucune annonce géolocalisée",
       "viewDetails": "Voir les détails"
     },
-    "subtitle": "Tout ce qu'il te faut pour tes aventures de backpacker",
+    "subtitle": "Matériel et véhicules vendus par des voyageurs",
     "title": "Marché des backpackers",
     "viewToggle": {
       "combined": "Combinée",
@@ -1444,7 +1476,7 @@
     "bio": "À propos de moi",
     "bioPlaceholder": "Parle-nous de toi et de tes rêves de voyage...",
     "createProfile": "Créer un profil",
-    "createProfilePrompt": "Crée un profil et lance-toi dans ton aventure de backpacker.",
+    "createProfilePrompt": "Crée un profil pour que les autres sachent qui leur écrit.",
     "createSuccess": "Profil créé",
     "dateOfBirth": "Date de naissance",
     "displayName": "Nom affiché",
@@ -1476,7 +1508,7 @@
     "noProfile": "Pas encore de profil",
     "privacy": "Confidentialité",
     "private": "Privé",
-    "profileDescription": "Complète ton profil et rencontre d'autres backpackers pour découvrir de nouvelles opportunités.",
+    "profileDescription": "Dis qui tu es, où tu vas et ce que tu cherches.",
     "profileInfo": "Informations du profil",
     "profileVisibility": "Visibilité du profil",
     "public": "Public",
@@ -1576,7 +1608,7 @@
       "error": "Impossible de supprimer le plan de voyage. Réessaie.",
       "confirm": "Veux-tu vraiment supprimer ce plan de voyage ?"
     },
-    "description": "Planifie tes aventures de backpacker et connecte-toi avec d'autres voyageurs",
+    "description": "Projets de voyage que des membres ont rendus publics",
     "duration": "Durée",
     "endOfList": "Tu as vu tous les plans de voyage",
     "filters": {
@@ -1665,7 +1697,7 @@
       "success": "Journal de voyage supprimé",
       "title": "Supprimer le journal de voyage ?"
     },
-    "description": "Explore les aventures et expériences de voyageurs du monde entier",
+    "description": "Des voyages racontés par ceux qui les ont faits",
     "detail": {
       "author": "Auteur",
       "photos": "Photos",
@@ -1675,7 +1707,7 @@
     "edit": {
       "title": "Modifier le journal de voyage"
     },
-    "emptyMyLogs": "Tu n'as pas encore partagé de récits. Partage ta première aventure !",
+    "emptyMyLogs": "Tu n'as pas encore écrit de récit de voyage.",
     "errors": {
       "contentRequired": "Le contenu est obligatoire",
       "createFailed": "Impossible de créer le journal de voyage",
@@ -1702,7 +1734,7 @@
     "myStories": "Mes récits",
     "myTravelStories": "Mes récits de voyage",
     "noStories": "Pas encore de récits publics. Sois le premier à partager !",
-    "shareDescription": "Raconte au monde tes aventures et expériences",
+    "shareDescription": "Raconte où tu es allé et ce que les autres devraient savoir",
     "shareStory": "Partager un récit",
     "shareYourStory": "Partage ton récit de voyage",
     "title": "Récits de voyage",
@@ -1806,9 +1838,9 @@
   },
   "invite": {
     "title": "Invite tes amis, agrandis ton équipe",
-    "subtitle": "Partage ton lien — chaque voyageur qui rejoint aide toute la communauté.",
+    "subtitle": "Envoie ton lien à quelqu'un qui prépare un voyage.",
     "linkLabel": "Ton lien d'invitation",
-    "shareText": "Rejoins-moi sur Backpacker Portal — emplois de voyage, équipement et une communauté mondiale.",
+    "shareText": "Rejoins-moi sur Backpacker Portal, emplois de voyage, équipement et une communauté mondiale.",
     "shareTitle": "Backpacker Portal",
     "tier": {
       "scout": "Éclaireur",

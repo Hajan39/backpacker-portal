@@ -70,17 +70,14 @@ const NotFoundPage: React.FC = () => {
           <Card className="slide-in-from-bottom-4 mb-8 animate-in border-2 duration-700 [animation-delay:200ms]">
             <CardHeader>
               <h1 className="font-semibold text-2xl leading-tight md:text-3xl">
-                {t(
-                  "error.404Title",
-                  "Oops! You've wandered off the beaten path"
-                )}
+                {t("error.404Title", "This page does not exist")}
               </h1>
             </CardHeader>
             <CardContent>
               <p className="mb-6 text-base text-muted-foreground md:text-lg">
                 {t(
                   "error.404Message",
-                  "Looks like this trail doesn't exist. Don't worry - every great adventure has a few detours! Let's get you back on track."
+                  "The address may be mistyped, or the page was removed."
                 )}
               </p>
 
@@ -116,7 +113,7 @@ const NotFoundPage: React.FC = () => {
             <CardHeader>
               <CardTitle className="flex items-center justify-center gap-2 text-xl">
                 <Compass className="h-5 w-5 text-primary" />
-                {t("error.popularPages", "Continue Your Journey")}
+                {t("error.popularPages", "Pages people look for")}
               </CardTitle>
             </CardHeader>
             <CardContent>

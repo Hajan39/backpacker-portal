@@ -19,7 +19,7 @@ const row = (id: string, more: Record<string, unknown> = {}) => ({
     mileage_km: 200_000,
   },
   listing_sales: [
-    { price: 5000, currency: "NZD", status: "active", is_top: false },
+    { price: 5000, currency: "NZD", status: "active" },
   ],
   listing_locations: [
     {
@@ -112,15 +112,15 @@ describe("marketplace filters", () => {
     ).toEqual(["b", "c"]);
   });
 
-  it("puts promoted listings first", async () => {
+  it("does not move promoted listings in the results", async () => {
     serve([
       row("plain"),
       row("top", {
-        listing_sales: [
-          { price: 1, currency: "NZD", status: "active", is_top: true },
+        listing_promotions: [
+          { starts_at: "2020-01-01T00:00:00Z", ends_at: "2999-01-01T00:00:00Z" },
         ],
       }),
     ]);
-    expect(await found()).toEqual(["top", "plain"]);
+    expect(await found()).toEqual(["plain", "top"]);
   });
 });
