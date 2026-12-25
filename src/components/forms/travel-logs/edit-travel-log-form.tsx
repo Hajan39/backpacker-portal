@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { uploadPhotos } from "@/services/photos-service";
 import { updateTravelLog } from "../../../services/travel-logs/travel-logs-service";
@@ -36,6 +36,8 @@ export function EditTravelLogForm({
   const [error, setError] = useState<string | null>(null);
   const [photoFiles, setPhotoFiles] = useState<File[]>([]);
 
+  // Read once: the page loads the story again when the session is renewed, and
+  // what the author has typed meanwhile must stay.
   const [formData, setFormData] = useState<UpdateTravelLogData>({
     title: log.title,
     content: log.content,
@@ -43,17 +45,6 @@ export function EditTravelLogForm({
     visibility: log.visibility,
     photos: log.photos,
   });
-
-  useEffect(() => {
-    setFormData({
-      title: log.title,
-      content: log.content,
-      location: log.location,
-      visibility: log.visibility,
-      photos: log.photos,
-    });
-    setPhotoFiles([]);
-  }, [log]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

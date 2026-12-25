@@ -27,7 +27,7 @@ import { QuestionFacts } from "./question-parts";
 export type QuestionsSearch = QuestionFilters & { page?: number };
 
 const QuestionsPage: React.FC = () => {
-  const { t, i18n } = useTranslation("questions");
+  const { t, i18n } = useTranslation(["questions", "start"]);
   const language = i18n.resolvedLanguage ?? "en";
   const { currentUser } = useAuth();
   const search: QuestionsSearch = useSearch({ from: "/questions/" });
@@ -142,6 +142,16 @@ const QuestionsPage: React.FC = () => {
           icon={MessageCircleQuestion}
           title={t("empty")}
         />
+      )}
+      {data?.questions.length === 0 && (
+        <p className="text-center">
+          <a
+            className="inline-flex min-h-11 items-center text-primary underline underline-offset-2"
+            href="/guides"
+          >
+            {t("start:guides")}
+          </a>
+        </p>
       )}
       <ul className="space-y-3">
         {data?.questions.map((question) => (

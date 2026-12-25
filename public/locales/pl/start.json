@@ -1,0 +1,22 @@
+{
+  "sale": {
+    "title": "Masz coś na sprzedaż?",
+    "text": "Dodaj jedno z pierwszych ogłoszeń albo zapisz wyszukiwanie. Damy znać, gdy pojawi się coś nowego."
+  },
+  "rent": {
+    "title": "Masz sprzęt, który leży nieużywany?",
+    "text": "Pożycz go innemu podróżnikowi, za darmo albo za dzienną opłatą. Warunki ustalasz ty."
+  },
+  "trips": {
+    "title": "Zaplanuj własną podróż",
+    "text": "Trasa, terminy i wydatki w jednym miejscu, możesz też zaprosić innych. Budżet i lista rzeczy do spakowania działają bez konta."
+  },
+  "sell": "Sprzedaj coś",
+  "watch": "Zapisz wyszukiwanie",
+  "lend": "Pożycz coś innym",
+  "plan": "Utwórz plan",
+  "budget": "Policz budżet",
+  "packing": "Lista do spakowania",
+  "rideHint": "Wpisz, dokąd chcesz jechać, i zapisz wyszukiwanie. Damy znać o nowych przejazdach.",
+  "guides": "Przeczytaj poradniki"
+}

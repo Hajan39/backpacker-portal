@@ -1,3 +1,4 @@
+import { trackStep } from "@/services/analytics/steps";
 import { supabase } from "@/settings/supabase";
 import type { Tables } from "@/types/database.types";
 import type { WatchCriteria } from "./watch-criteria";
@@ -44,6 +45,7 @@ export async function createWatch(
   if (error) {
     throw new WatchError(REASONS[error.code] ?? "failed", error.message);
   }
+  trackStep("watch_created", { kind: criteria.kind });
 }
 
 /** What was there before the change does not count as new. */

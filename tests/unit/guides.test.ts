@@ -18,6 +18,9 @@ const OFFICIAL_HOSTS = [
   "fairwork.gov.au",
   "ato.gov.au",
   "scamwatch.gov.au",
+  "nsw.gov.au",
+  "qld.gov.au",
+  "transport.wa.gov.au",
   "immigration.govt.nz",
   "employment.govt.nz",
   "ird.govt.nz",
@@ -70,10 +73,10 @@ const jsonLd = (html: string) =>
   ].map((m) => JSON.parse(m[1]));
 
 describe("guide content", () => {
-  it("has the nine guides with unique slugs", () => {
-    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(9);
-    expect(guideUrls).toHaveLength(10);
-    expect(guideSummaries).toHaveLength(9);
+  it("has the ten guides with unique slugs", () => {
+    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(10);
+    expect(guideUrls).toHaveLength(11);
+    expect(guideSummaries).toHaveLength(10);
   });
 
   it("cites only https pages on official domains", () => {
@@ -168,7 +171,7 @@ describe("handler", () => {
       expect(html).toContain(
         `<link rel="canonical" href="https://www.backpackerportal.com/guides/${slug}">`
       );
-      expect(html).toContain("Updated 22 December 2026");
+      expect(html).toContain(`Updated ${Number(guide.updated.slice(-2))} December 2026`);
       const [article, , faqPage] = jsonLd(html);
       expect(article.dateModified).toBe(guide.updated);
       for (const q of faqPage.mainEntity) {

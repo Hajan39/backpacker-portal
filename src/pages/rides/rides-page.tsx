@@ -58,7 +58,7 @@ function State({
 }
 
 function Lists({ userId }: { userId: string }) {
-  const { t } = useTranslation("rides");
+  const { t } = useTranslation(["rides", "start"]);
   const [search, setSearch] = useState<RideSearch>({
     from: "",
     to: "",
@@ -126,7 +126,11 @@ function Lists({ userId }: { userId: string }) {
         )}
         <State query={found}>
           {found.data?.length === 0 ? (
-            <EmptyState description={t("noneFound")} icon={Car} title="" />
+            <EmptyState
+              description={t("start:rideHint")}
+              icon={Car}
+              title={t("noneFound")}
+            />
           ) : (
             <ul className="space-y-3" data-testid="rides-found">
               {found.data?.map((ride) => (

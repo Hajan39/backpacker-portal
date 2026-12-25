@@ -1,4 +1,12 @@
-import { Car, DollarSign, MapPin, Package, Plus, X } from "lucide-react";
+import {
+  Car,
+  ChevronDown,
+  DollarSign,
+  MapPin,
+  Package,
+  Plus,
+  X,
+} from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorMessage } from "@/components/common/error-message";
@@ -10,7 +18,6 @@ import {
 } from "@/components/forms/user/location-select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -32,6 +39,34 @@ import {
 import { rentalRefusal } from "@/utils/rental-refusal";
 
 const MIN_VEHICLE_YEAR = 1900;
+
+/** Where most travellers sell. Elsewhere the currency stays as it is. */
+const CURRENCY_OF: Record<string, string> = {
+  AU: "AUD",
+  CA: "CAD",
+  CZ: "CZK",
+  GB: "GBP",
+  JP: "JPY",
+  NZ: "NZD",
+  PL: "PLN",
+  US: "USD",
+  ...Object.fromEntries(
+    [
+      "AT",
+      "BE",
+      "DE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "IE",
+      "IT",
+      "NL",
+      "PT",
+      "SK",
+    ].map((country) => [country, "EUR"])
+  ),
+};
 
 const ImageGalleryUpload = lazy(() =>
   import("@/components/forms/image-gallery-upload").then((m) => ({
@@ -217,7 +252,8 @@ export function ListingForm({
     category: "other",
     condition: "good",
     photos: [],
-    forSale: false,
+    // Somebody who writes an advert wants it to be seen.
+    forSale: true,
     price: 0,
     currency: "CZK",
     vehicleDetails: {
@@ -358,8 +394,19 @@ export function ListingForm({
   }
 
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [currencyChosen, setCurrencyChosen] = useState(
+    Boolean(initialValues?.currency)
+  );
   const [equipmentInput, setEquipmentInput] = useState("");
   const [photoFiles, setPhotoFiles] = useState<File[]>([]);
+
+  const vehicle = initialValues?.vehicleDetails;
+  const hasMoreVehicle = Boolean(
+    vehicle?.vin ||
+      vehicle?.inspection_valid_until ||
+      vehicle?.inspection_notes ||
+      vehicle?.equipment.length
+  );
 
   // Load country ISO2 for locations if we have country names but not ISO2
   // This is needed when editing existing listings
@@ -607,133 +654,166 @@ export function ListingForm({
                         </Label>
                         <Input
                           id="vehicle-mileage"
+                          inputMode="numeric"
+                          min="0"
                           onChange={(e) =>
                             field.handleChange(Number(e.target.value))
                           }
                           type="number"
-                          value={field.state.value}
+                          value={field.state.value || ""}
                         />
                       </div>
                     )}
                   </form.AppField>
                 </div>
 
-                <form.AppField name="vehicleDetails.vin">
-                  {(field) => (
-                    <field.TextField
-                      label={t("listings.form.vin", "VIN")}
-                      maxLength={17}
-                      name="vehicleDetails.vin"
+                <details
+                  className="group rounded-xl border border-border px-4"
+                  open={hasMoreVehicle}
+                >
+                  <summary className="flex min-h-12 cursor-pointer items-center gap-2 font-medium text-foreground">
+                    {t(
+                      "listings.form.moreVehicle",
+                      "More about the vehicle (optional)"
+                    )}
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="size-4 group-open:rotate-180"
                     />
-                  )}
-                </form.AppField>
-
-                <form.AppField name="vehicleDetails.inspection_valid_until">
-                  {(field) => (
-                    <div className="space-y-2">
-                      <Label htmlFor="vehicle-inspection">
-                        {t(
-                          "listings.form.inspectionValidUntil",
-                          "Inspection Valid Until"
-                        )}
-                      </Label>
-                      <Input
-                        id="vehicle-inspection"
-                        onChange={(e) => field.handleChange(e.target.value)}
-                        type="date"
-                        value={field.state.value}
-                      />
-                    </div>
-                  )}
-                </form.AppField>
-
-                <form.AppField name="vehicleDetails.inspection_notes">
-                  {(field) => (
-                    <field.Textarea
-                      label={t(
-                        "listings.form.inspectionNotes",
-                        "Inspection Notes"
+                  </summary>
+                  <div className="space-y-4 pt-2 pb-4">
+                    <form.AppField name="vehicleDetails.vin">
+                      {(field) => (
+                        <field.TextField
+                          label={t("listings.form.vin", "VIN")}
+                          maxLength={17}
+                          name="vehicleDetails.vin"
+                        />
                       )}
-                      name="vehicleDetails.inspection_notes"
-                      rows={3}
-                    />
-                  )}
-                </form.AppField>
+                    </form.AppField>
 
-                <form.AppField name="vehicleDetails.equipment">
-                  {(field) => (
-                    <div className="space-y-2">
-                      <Label>{t("listings.form.equipment", "Equipment")}</Label>
-                      <div className="space-y-2">
-                        <div className="flex gap-2">
-                          <Input
-                            onChange={(e) => setEquipmentInput(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter" && equipmentInput.trim()) {
-                                e.preventDefault();
-                                const current = field.state.value || [];
-                                if (!current.includes(equipmentInput.trim())) {
-                                  field.handleChange([
-                                    ...current,
-                                    equipmentInput.trim(),
-                                  ]);
-                                }
-                                setEquipmentInput("");
-                              }
-                            }}
-                            placeholder={t(
-                              "listings.form.equipmentPlaceholder",
-                              "e.g. GPS, Roof Rack, etc. (Press Enter to add)"
+                    <form.AppField name="vehicleDetails.inspection_valid_until">
+                      {(field) => (
+                        <div className="space-y-2">
+                          <Label htmlFor="vehicle-inspection">
+                            {t(
+                              "listings.form.inspectionValidUntil",
+                              "Inspection Valid Until"
                             )}
-                            value={equipmentInput}
+                          </Label>
+                          <Input
+                            id="vehicle-inspection"
+                            onChange={(e) => field.handleChange(e.target.value)}
+                            type="date"
+                            value={field.state.value}
                           />
-                          <Button
-                            onClick={() => {
-                              if (equipmentInput.trim()) {
-                                const current = field.state.value || [];
-                                if (!current.includes(equipmentInput.trim())) {
-                                  field.handleChange([
-                                    ...current,
-                                    equipmentInput.trim(),
-                                  ]);
-                                }
-                                setEquipmentInput("");
-                              }
-                            }}
-                            type="button"
-                            variant="outline"
-                          >
-                            {t("common.add", "Add")}
-                          </Button>
                         </div>
-                        {field.state.value && field.state.value.length > 0 && (
-                          <div className="flex flex-wrap gap-2">
-                            {field.state.value.map((item) => (
-                              <div
-                                className="flex items-center gap-1 rounded-md bg-muted px-2 py-1 text-sm"
-                                key={item}
-                              >
-                                <span>{item}</span>
-                                <button
-                                  className="text-muted-foreground hover:text-foreground"
-                                  onClick={() => {
+                      )}
+                    </form.AppField>
+
+                    <form.AppField name="vehicleDetails.inspection_notes">
+                      {(field) => (
+                        <field.Textarea
+                          label={t(
+                            "listings.form.inspectionNotes",
+                            "Inspection Notes"
+                          )}
+                          name="vehicleDetails.inspection_notes"
+                          rows={3}
+                        />
+                      )}
+                    </form.AppField>
+
+                    <form.AppField name="vehicleDetails.equipment">
+                      {(field) => (
+                        <div className="space-y-2">
+                          <Label>
+                            {t("listings.form.equipment", "Equipment")}
+                          </Label>
+                          <div className="space-y-2">
+                            <div className="flex gap-2">
+                              <Input
+                                onChange={(e) =>
+                                  setEquipmentInput(e.target.value)
+                                }
+                                onKeyDown={(e) => {
+                                  if (
+                                    e.key === "Enter" &&
+                                    equipmentInput.trim()
+                                  ) {
+                                    e.preventDefault();
                                     const current = field.state.value || [];
-                                    field.handleChange(
-                                      current.filter((i) => i !== item)
-                                    );
-                                  }}
-                                  type="button"
-                                >
-                                  <X className="h-3 w-3" />
-                                </button>
-                              </div>
-                            ))}
+                                    if (
+                                      !current.includes(equipmentInput.trim())
+                                    ) {
+                                      field.handleChange([
+                                        ...current,
+                                        equipmentInput.trim(),
+                                      ]);
+                                    }
+                                    setEquipmentInput("");
+                                  }
+                                }}
+                                placeholder={t(
+                                  "listings.form.equipmentPlaceholder",
+                                  "e.g. GPS, Roof Rack, etc. (Press Enter to add)"
+                                )}
+                                value={equipmentInput}
+                              />
+                              <Button
+                                onClick={() => {
+                                  if (equipmentInput.trim()) {
+                                    const current = field.state.value || [];
+                                    if (
+                                      !current.includes(equipmentInput.trim())
+                                    ) {
+                                      field.handleChange([
+                                        ...current,
+                                        equipmentInput.trim(),
+                                      ]);
+                                    }
+                                    setEquipmentInput("");
+                                  }
+                                }}
+                                type="button"
+                                variant="outline"
+                              >
+                                {t("common.add", "Add")}
+                              </Button>
+                            </div>
+                            {field.state.value &&
+                              field.state.value.length > 0 && (
+                                <div className="flex flex-wrap gap-2">
+                                  {field.state.value.map((item) => (
+                                    <div
+                                      className="flex items-center gap-1 rounded-md bg-muted px-2 py-1 text-sm"
+                                      key={item}
+                                    >
+                                      <span>{item}</span>
+                                      <button
+                                        aria-label={`${t("common.remove", "Remove")}: ${item}`}
+                                        className="text-muted-foreground hover:text-foreground"
+                                        onClick={() => {
+                                          const current =
+                                            field.state.value || [];
+                                          field.handleChange(
+                                            current.filter((i) => i !== item)
+                                          );
+                                        }}
+                                        type="button"
+                                      >
+                                        <X className="h-3 w-3" />
+                                      </button>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
                           </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </form.AppField>
+                        </div>
+                      )}
+                    </form.AppField>
+                  </div>
+                </details>
               </CardContent>
             </Card>
           )
@@ -784,7 +864,9 @@ export function ListingForm({
                   <LocationItem
                     canRemove={locationsField.state.value.length > 1}
                     index={index}
-                    key={`${location.countryName}-${location.cityName}-${index}`}
+                    // Stays open while the city is being chosen.
+                    // biome-ignore lint/suspicious/noArrayIndexKey: places have no id.
+                    key={index}
                     location={location}
                     onRemove={() => {
                       const current = locationsField.state.value;
@@ -797,6 +879,10 @@ export function ListingForm({
                       const newLocations = [...current];
                       newLocations[index] = updatedLocation;
                       locationsField.handleChange(newLocations);
+                      const currency = CURRENCY_OF[updatedLocation.countryIso2];
+                      if (index === 0 && currency && !currencyChosen) {
+                        form.setFieldValue("currency", currency);
+                      }
                     }}
                   />
                 ))}
@@ -852,21 +938,44 @@ export function ListingForm({
         <CardContent className="space-y-4">
           <form.AppField name="forSale">
             {(field) => (
-              <div className="flex items-center space-x-2">
-                <Checkbox
-                  checked={field.state.value}
-                  id="forSale"
-                  onCheckedChange={(checked) =>
-                    field.handleChange(checked as boolean)
-                  }
-                />
-                <Label className="cursor-pointer font-normal" htmlFor="forSale">
+              <fieldset className="space-y-2">
+                <legend className="mb-2 font-medium text-foreground text-sm">
                   {t(
-                    "listings.form.listForSale",
-                    "List this item for sale in the marketplace"
+                    "listings.form.whatNext",
+                    "What do you want to do with it?"
                   )}
-                </Label>
-              </div>
+                </legend>
+                {[
+                  {
+                    sale: true,
+                    label: t(
+                      "listings.form.listForSale",
+                      "List this item for sale in the marketplace"
+                    ),
+                  },
+                  {
+                    sale: false,
+                    label: t(
+                      "listings.form.onlySave",
+                      "Only save it. You can set up lending afterwards."
+                    ),
+                  },
+                ].map(({ sale, label }) => (
+                  <label
+                    className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-border px-4 py-2 text-foreground has-checked:border-primary"
+                    key={label}
+                  >
+                    <input
+                      checked={field.state.value === sale}
+                      className="size-5 shrink-0 accent-primary"
+                      name="forSale"
+                      onChange={() => field.handleChange(sale)}
+                      type="radio"
+                    />
+                    {label}
+                  </label>
+                ))}
+              </fieldset>
             )}
           </form.AppField>
 
@@ -883,12 +992,15 @@ export function ListingForm({
                           </Label>
                           <Input
                             id="listing-price"
+                            inputMode="decimal"
+                            min="0"
                             onChange={(e) =>
                               field.handleChange(Number(e.target.value))
                             }
                             required
+                            step="any"
                             type="number"
-                            value={field.state.value}
+                            value={field.state.value || ""}
                           />
                         </div>
                       )}
@@ -898,7 +1010,10 @@ export function ListingForm({
                       {(field) => (
                         <CurrencySelect
                           label={t("listings.form.currency", "Currency")}
-                          onChange={(value) => field.handleChange(value)}
+                          onChange={(value) => {
+                            setCurrencyChosen(true);
+                            field.handleChange(value);
+                          }}
                           required
                           value={field.state.value as CurrencyCode}
                         />

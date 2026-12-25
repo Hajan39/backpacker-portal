@@ -1,0 +1,22 @@
+{
+  "sale": {
+    "title": "Hai qualcosa da vendere?",
+    "text": "Pubblica uno dei primi annunci o salva una ricerca. Ti avvisiamo quando arriva qualcosa di nuovo."
+  },
+  "rent": {
+    "title": "Hai attrezzatura che non usi?",
+    "text": "Prestala a un altro viaggiatore, gratis o a un prezzo al giorno. Le condizioni le decidi tu."
+  },
+  "trips": {
+    "title": "Pianifica il tuo viaggio",
+    "text": "Percorso, date e spese in un unico posto, e puoi invitare altre persone. Il budget e la lista dei bagagli funzionano senza account."
+  },
+  "sell": "Vendi qualcosa",
+  "watch": "Salva una ricerca",
+  "lend": "Presta qualcosa",
+  "plan": "Crea un piano",
+  "budget": "Calcola il budget",
+  "packing": "Lista dei bagagli",
+  "rideHint": "Indica dove vuoi andare e salva la ricerca. Ti avviseremo dei nuovi passaggi.",
+  "guides": "Leggi le guide"
+}

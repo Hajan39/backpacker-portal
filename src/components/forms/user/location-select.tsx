@@ -145,6 +145,16 @@ export function LocationSelect({
       // If country is selected, set it and keep popover open for city selection
       setSelectedCountryIso2(item.countryIso2 || null);
       setSearchQuery("");
+      // The country alone counts too, if the member stops here.
+      if (returnStructured && item.countryIso2 && item.countryName) {
+        onChange({
+          countryIso2: item.countryIso2,
+          cityName: "",
+          countryName: item.countryName,
+          latitude: null,
+          longitude: null,
+        });
+      }
     } else {
       // City selected, close and set value
       if (returnStructured && item.countryIso2 && item.countryName) {
@@ -189,7 +199,7 @@ export function LocationSelect({
         return `${value.cityName}, ${value.countryName}`;
       }
       // Fallback to city or country name
-      return value.cityName || value.countryName || "";
+      return value.cityName || value.countryName || defaultPlaceholder;
     }
 
     return defaultPlaceholder;

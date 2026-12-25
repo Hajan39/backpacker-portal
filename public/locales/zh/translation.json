@@ -1227,7 +1227,10 @@
       "invalidYear": "请输入 {{min}} 到 {{max}} 之间的年份。",
       "priceRequired": "要出售物品，请输入大于 0 的价格。",
       "saveError": "信息保存失败。",
-      "loadingGallery": "相册加载中…"
+      "loadingGallery": "相册加载中…",
+      "onlySave": "仅保存。之后可以再设置出借。",
+      "whatNext": "你想怎么处理它？",
+      "moreVehicle": "更多车辆信息（选填）"
     },
     "my": {
       "badge": "你的市场",

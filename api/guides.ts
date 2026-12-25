@@ -1,6 +1,5 @@
 import {
   type Block,
-  CHECKED_ON_LABEL,
   findGuide,
   GUIDES,
   type Guide,
@@ -16,6 +15,15 @@ import {
   THEME_SCRIPT,
   THEME_STYLE,
 } from "./_site.js";
+
+/** "22 December 2026" */
+const dayLabel = (day: string) =>
+  new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
 export const config = {
   runtime: "edge",
@@ -276,7 +284,7 @@ export function renderGuideHtml(guide: Guide): string {
     )
     .join("");
   const sourcesHtml = order.length
-    ? `<p>Figures were collected from these official sources on ${CHECKED_ON_LABEL}. Rules and fees change, so confirm them on the linked page before you apply or pay.</p><ol>${sources}</ol>`
+    ? `<p>Figures were collected from these official sources on ${dayLabel(guide.updated)}. Rules and fees change, so confirm them on the linked page before you apply or pay.</p><ol>${sources}</ol>`
     : "<p>This guide is practical advice and quotes no official figures.</p>";
 
   const organization = {
@@ -319,7 +327,7 @@ export function renderGuideHtml(guide: Guide): string {
   const body = `<article>
 <p class="crumbs"><a href="/guides">Guides</a> / ${escapeHtml(guide.title)}</p>
 <h1>${escapeHtml(guide.title)}</h1>
-<p class="meta">Updated ${CHECKED_ON_LABEL} · <a href="#sources">Sources</a></p>
+<p class="meta">Updated ${dayLabel(guide.updated)} · <a href="#sources">Sources</a></p>
 <div class="answer">${guide.answer.map((b) => blockHtml(b, order)).join("")}</div>
 <nav class="toc" aria-label="Contents"><strong>On this page</strong><ul>${toc}</ul></nav>
 ${sections}
@@ -394,7 +402,7 @@ export function renderGuideMarkdown(guide: Guide): string {
   const order = guideSources(guide);
   const parts = [
     `# ${guide.title}`,
-    `Updated ${CHECKED_ON_LABEL}. Canonical: ${SITE}/guides/${guide.slug}`,
+    `Updated ${dayLabel(guide.updated)}. Canonical: ${SITE}/guides/${guide.slug}`,
     ...guide.answer.map((b) => blockMarkdown(b, order)),
     ...guide.sections.flatMap((s) => [
       `## ${s.heading}`,

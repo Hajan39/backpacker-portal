@@ -23,6 +23,7 @@ import { useAuth } from "@/contexts/auth/auth-context";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { useJobFacets } from "@/hooks/use-job-facets";
 import { useJobSearch } from "@/hooks/use-job-search";
+import { useTrackSearch } from "@/hooks/use-track-search";
 import { cn } from "@/lib/utils";
 import { JobsService } from "@/services/jobs/jobs-service";
 import { watchFromJobSearch } from "@/services/watches/watch-criteria";
@@ -79,6 +80,11 @@ const JobsPage: React.FC = () => {
     placeholderData: keepPreviousData,
   });
   const count = total ?? (isLoading ? undefined : jobs.length);
+  useTrackSearch(
+    "jobs",
+    Object.values(filters).some(Boolean) ? JSON.stringify(filters) : null,
+    isLoading ? undefined : total
+  );
   const formattedCount = count?.toLocaleString(i18n.language);
 
   const clearAll = () =>

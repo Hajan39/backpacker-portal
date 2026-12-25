@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
@@ -13,6 +13,7 @@ const CreateListingPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
+  const forRent = useSearch({ from: "/me/listings/create" }).for === "rent";
 
   const handleSubmit = async (data: Parameters<typeof createListing>[0]) => {
     if (!currentUser) {
@@ -67,6 +68,7 @@ const CreateListingPage: React.FC = () => {
       {/* Form */}
       <ListingForm
         cancelLabel={t("common.cancel", "Cancel")}
+        initialValues={forRent ? { forSale: false } : undefined}
         onCancel={() => navigate({ to: "/me/listings" })}
         onSubmit={handleSubmit}
         submitLabel={t("listings.create", "Create Listing")}

@@ -633,7 +633,10 @@ test("adds photos to a car, a story and the profile", async ({ browser }) => {
   await page.getByLabel("Year").fill("2012");
   await page.getByLabel("Mileage (km)").fill("210000");
   await page.locator('input[type="file"]').setInputFiles(PHOTO);
-  await page.getByLabel("List this item for sale in the marketplace").click();
+  // For sale unless the member says otherwise.
+  await expect(
+    page.getByLabel("List this item for sale in the marketplace")
+  ).toBeChecked();
   await page.getByLabel("Price").fill("4500");
   await page.locator('main form button[type="submit"]').click();
   await expect
