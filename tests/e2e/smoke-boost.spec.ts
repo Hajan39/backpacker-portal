@@ -71,3 +71,26 @@ test("without paid adverts there is no box, and filters reach it", async ({
     .poll(() => asked.some((search) => search.includes("title.ilike.%kayak%")))
     .toBe(true);
 });
+
+test("the box does not hide the page while its texts load", async ({
+  page,
+}) => {
+  let release = () => undefined as void;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let asked = false;
+  await page.route("**/locales/*/boost.json*", async (route) => {
+    asked = true;
+    await held;
+    await route.continue();
+  });
+  await open(page, [PAID]);
+  const search = page.getByPlaceholder("Search listings...").first();
+  await expect.poll(() => asked).toBe(true);
+  await expect(search).toBeVisible();
+  await search.fill("tent");
+  release();
+  await expect(page.getByRole("region", { name: "Promoted adverts" })).toBeVisible();
+  await expect(search).toHaveValue("tent");
+});

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ListingCard } from "@/components/listings/listing-card";
 import { analyticsService } from "@/services/analytics/analytics-service";
@@ -52,5 +52,10 @@ export function PromotedListings({ filters }: { filters: ListingFilters }) {
     queryFn: () => getPromotedListings(filters),
     staleTime: FRESH_MS,
   });
-  return data.length > 0 ? <Box listings={data} /> : null;
+  // Its texts load on their own; the page must not wait for them.
+  return data.length > 0 ? (
+    <Suspense fallback={null}>
+      <Box listings={data} />
+    </Suspense>
+  ) : null;
 }
