@@ -55,7 +55,7 @@ test("says where to be and finds who else is there", async ({ browser }) => {
     secondPage.getByText("Looking for hiking company")
   ).toBeVisible();
   await expect(
-    secondPage.getByRole("link", { name: "Report a problem" })
+    secondPage.getByRole("button", { name: "Report a problem" })
   ).toBeVisible();
 
   // Nobody lists the stays of others, and without a stay there is nobody.

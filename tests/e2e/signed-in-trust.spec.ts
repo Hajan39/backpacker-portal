@@ -243,6 +243,12 @@ test("a report is written, read by a moderator and decided", async ({
     newMember("Moderator"),
   ]);
   const listing = await item(seller, "for_sale", name);
+  const statusOf = async (id: string) =>
+    (
+      await must(
+        seller.db.from("listings").select("status").eq("id", id).single()
+      )
+    ).status;
   const page = await signIn(browser, reporter);
 
   await page.goto(`/marketplace/listings/${listing}`);
@@ -301,7 +307,7 @@ test("a report is written, read by a moderator and decided", async ({
   await admin.getByRole("button", { name: "Dismissed" }).click();
   await expect(report.getByText("dismissed, Looks real.")).toBeVisible();
   expect(
-    (await must(seller.db.from("listings").select("status").single())).status
+    await statusOf(listing)
   ).toBe("for_sale");
 
   // Reported once more, and this time it goes.
@@ -314,7 +320,7 @@ test("a report is written, read by a moderator and decided", async ({
     .click();
   await expect(report).toHaveCount(0);
   expect(
-    (await must(seller.db.from("listings").select("status").single())).status
+    await statusOf(listing)
   ).toBe("owned");
   const history = await must(
     moderator.db
