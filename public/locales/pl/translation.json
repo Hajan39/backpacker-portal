@@ -1923,7 +1923,9 @@
     "job_match": "Nowe oferty pracy dla „{{title}}”: {{total}}",
     "ride_match": "Nowy przejazd: {{title}}",
     "verification_new": "Pracodawca czeka na sprawdzenie",
-    "verification_done": "Sprawdzanie firmy {{title}} zakończone"
+    "verification_done": "Sprawdzanie firmy {{title}} zakończone",
+    "answer_new": "Ktoś odpowiedział na twoje pytanie {{title}}",
+    "answer_accepted": "Twoja odpowiedź na {{title}} została wybrana jako rozwiązanie"
   },
   "reviews": {
     "rate": "Jak poszło z {{name}}?",

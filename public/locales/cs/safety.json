@@ -1,0 +1,35 @@
+{
+  "title": "Bezpečně na cestě",
+  "intro": "Tísňová čísla, oficiální stránky a co si připravit před cestou.",
+  "noWatch": "Tento web nesleduje, kde jste, a nikdy nevolá pomoc. V nebezpečí zavolejte tísňovou linku sami.",
+  "country": "Země",
+  "emergency": "V nouzi",
+  "lines": {
+    "all": "Policie, hasiči a záchranka",
+    "police": "Policie",
+    "fireAmbulance": "Hasiči a záchranka",
+    "mobile": "Z mobilu také",
+    "text": "Textovou zprávou, když nemůžete volat",
+    "tty": "Z textového telefonu (TTY)",
+    "notUrgent": "Policie, když to nespěchá",
+    "health": "Zdravotní rada, když to nespěchá",
+    "visitors": "Linka pro návštěvníky"
+  },
+  "source": "Zdroj:",
+  "checked": "ověřeno {{date}}",
+  "stale": "Tato čísla nikdo neověřil déle než rok. Než se na ně spolehnete, otevřete oficiální stránku.",
+  "local": "Oficiální stránky",
+  "elsewhere": "Jedete jinam? Najděte si čísla před odjezdem v cestovních doporučeních své vlády.",
+  "before": "Než vyrazíte",
+  "prepare": {
+    "tell": "Řekněte někomu, kam jdete a kdy se vrátíte.",
+    "weather": "V den cesty zkontrolujte počasí a výstrahy.",
+    "documents": "Kopie pasu, víza a pojištění mějte jinde než originály.",
+    "insurance": "Vězte, co kryje vaše pojištění a na jaké číslo volat.",
+    "signal": "Počítejte s místy bez signálu. Mějte vodu, teplé oblečení a nabitou powerbanku.",
+    "swim": "Plavte tam, kde jsou plavčíci, a na proudy se ptejte místních."
+  },
+  "plan": "Připravit plán cesty",
+  "planHint": "Doplňte data, místa a nouzový kontakt a dejte někomu, komu věříte, odkaz jen ke čtení. Kdykoli ho můžete ukončit.",
+  "checklist": "Seznam před odjezdem"
+}

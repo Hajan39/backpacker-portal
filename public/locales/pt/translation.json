@@ -1921,7 +1921,9 @@
     "job_match": "Novos trabalhos para “{{title}}”: {{total}}",
     "ride_match": "Uma nova carona: {{title}}",
     "verification_new": "Um empregador espera a verificação",
-    "verification_done": "A verificação de {{title}} terminou"
+    "verification_done": "A verificação de {{title}} terminou",
+    "answer_new": "Alguém respondeu à sua pergunta {{title}}",
+    "answer_accepted": "Sua resposta a {{title}} foi escolhida como solução"
   },
   "reviews": {
     "rate": "Como foi com {{name}}?",

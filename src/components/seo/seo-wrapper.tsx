@@ -798,8 +798,10 @@ export const TravelPlanDetailSEO: React.FC<{
   title?: string;
   description?: string;
   destinations?: string[];
+  noIndex?: boolean;
 }> = ({
   children,
+  noIndex,
   title = "Travel Plan",
   description = "View this travel plan on BackpackerPortal.",
   destinations,
@@ -814,6 +816,7 @@ export const TravelPlanDetailSEO: React.FC<{
         ? `${description} Destinations: ${destinations.join(", ")}.`
         : description
     }
+    noIndex={noIndex}
     ogType="article"
     title={title}
   >

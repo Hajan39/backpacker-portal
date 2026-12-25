@@ -1,0 +1,35 @@
+{
+  "title": "Bezpiecznie w drodze",
+  "intro": "Numery alarmowe, oficjalne strony i co przygotować przed wyjazdem.",
+  "noWatch": "Ta strona nie śledzi, gdzie jesteś, i nigdy nie wzywa pomocy. W niebezpieczeństwie zadzwoń na numer alarmowy.",
+  "country": "Kraj",
+  "emergency": "W nagłym wypadku",
+  "lines": {
+    "all": "Policja, straż pożarna i pogotowie",
+    "police": "Policja",
+    "fireAmbulance": "Straż pożarna i pogotowie",
+    "mobile": "Z komórki także",
+    "text": "SMS-em, jeśli nie możesz dzwonić",
+    "tty": "Z telefonu tekstowego (TTY)",
+    "notUrgent": "Policja, gdy to niepilne",
+    "health": "Porada zdrowotna, gdy to niepilne",
+    "visitors": "Infolinia dla odwiedzających"
+  },
+  "source": "Źródło:",
+  "checked": "sprawdzono {{date}}",
+  "stale": "Od ponad roku nikt nie sprawdził tych numerów. Zanim na nich polegasz, otwórz oficjalną stronę.",
+  "local": "Oficjalne strony",
+  "elsewhere": "Jedziesz gdzie indziej? Przed wyjazdem znajdź numery w poradach dla podróżnych swojego rządu.",
+  "before": "Zanim wyruszysz",
+  "prepare": {
+    "tell": "Powiedz komuś, dokąd idziesz i kiedy wrócisz.",
+    "weather": "Sprawdź pogodę i ostrzeżenia tego samego dnia.",
+    "documents": "Trzymaj kopie paszportu, wizy i ubezpieczenia osobno od oryginałów.",
+    "insurance": "Wiedz, co obejmuje twoje ubezpieczenie i jaki jest jego numer.",
+    "signal": "Licz się z miejscami bez zasięgu. Weź wodę, ciepłe ubranie i naładowany powerbank.",
+    "swim": "Pływaj tam, gdzie są ratownicy, i pytaj miejscowych o prądy."
+  },
+  "plan": "Przygotuj plan podróży",
+  "planHint": "Dodaj daty, miejsca i kontakt alarmowy, a zaufanej osobie daj link tylko do czytania, który możesz zakończyć.",
+  "checklist": "Lista przed wyjazdem"
+}

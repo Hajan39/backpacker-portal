@@ -146,6 +146,8 @@ const SECTIONS: { title: string; links: [label: string, path: string][] }[] = [
       ["Gear to borrow", "/marketplace/rentals"],
       ["Trip budget", "/tools/budget"],
       ["Checklist before you go", "/tools/checklist"],
+      ["Questions and answers from travellers", "/questions"],
+      ["Emergency numbers and safety", "/safety"],
       ["Buying or selling a car", "/tools/car-sale"],
     ],
   },

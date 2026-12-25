@@ -1919,7 +1919,9 @@
     "job_match": "“{{title}}” için yeni işler: {{total}}",
     "ride_match": "Yeni bir yolculuk: {{title}}",
     "verification_new": "Bir işveren doğrulama bekliyor",
-    "verification_done": "{{title}} doğrulaması tamamlandı"
+    "verification_done": "{{title}} doğrulaması tamamlandı",
+    "answer_new": "{{title}} sorun cevaplandı",
+    "answer_accepted": "{{title}} için cevabın çözüm olarak seçildi"
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",

@@ -5,6 +5,7 @@ type SentryModule = typeof import("@sentry/react");
 type Level = "fatal" | "error" | "warning" | "log" | "info" | "debug";
 
 // Regex patterns for ignoreErrors (top-level for performance)
+const withoutHash = (address: string) => address.split("#")[0];
 const EXTENSION_CONTEXT_REGEX = /Extension context invalidated/;
 const REACT_DEVTOOLS_REGEX = /__REACT_DEVTOOLS_GLOBAL_HOOK__/;
 const SERVICE_WORKER_REGEX = /ServiceWorker/;
@@ -65,7 +66,19 @@ async function loadSentry(): Promise<void> {
         return null;
       }
 
+      // What follows # may be a secret, as in a link to a shared trip.
+      if (event.request?.url) {
+        event.request.url = withoutHash(event.request.url);
+      }
       return event;
+    },
+    beforeBreadcrumb(breadcrumb) {
+      for (const key of ["from", "to", "url"]) {
+        if (typeof breadcrumb.data?.[key] === "string") {
+          breadcrumb.data[key] = withoutHash(breadcrumb.data[key]);
+        }
+      }
+      return breadcrumb;
     },
 
     // Ignorujeme určité chyby

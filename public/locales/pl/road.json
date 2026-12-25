@@ -32,5 +32,13 @@
   "rentals": {
     "title": "Sprzęt do wypożyczenia",
     "text": "Wypożycz namiot na tydzień albo udostępnij swój."
+  },
+  "safety": {
+    "title": "Bezpiecznie w drodze",
+    "text": "Numery alarmowe, oficjalne strony i plan podróży do udostępnienia."
+  },
+  "questions": {
+    "title": "Pytania i odpowiedzi",
+    "text": "Co o miejscu mówią ludzie, którzy tam byli."
   }
 }

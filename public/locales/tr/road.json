@@ -32,5 +32,13 @@
   "rentals": {
     "title": "Ödünç alınabilecek ekipman",
     "text": "Bir haftalığına çadır ödünç al ya da kendininkini ödünç ver."
+  },
+  "safety": {
+    "title": "Yolda güvenlik",
+    "text": "Acil numaralar, resmî sayfalar ve paylaşılacak bir gezi planı."
+  },
+  "questions": {
+    "title": "Sorular ve cevaplar",
+    "text": "Orada bulunanların bir yer hakkında söyledikleri."
   }
 }

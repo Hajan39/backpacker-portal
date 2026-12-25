@@ -32,5 +32,13 @@
   "rentals": {
     "title": "Spullen te leen",
     "text": "Leen een tent voor een week, of leen de jouwe uit."
+  },
+  "safety": {
+    "title": "Veilig onderweg",
+    "text": "Alarmnummers, officiële pagina's en een reisplan om te delen."
+  },
+  "questions": {
+    "title": "Vragen en antwoorden",
+    "text": "Wat mensen die er waren over een plek zeggen."
   }
 }

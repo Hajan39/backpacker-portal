@@ -172,6 +172,30 @@
       "destination": "/app.html"
     },
     {
+      "source": "/safety",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/questions",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/questions/ask",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/questions/:id",
+      "destination": "/api/render?type=question&id=:id"
+    },
+    {
+      "source": "/trip",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/trip/join",
+      "destination": "/app.html"
+    },
+    {
       "source": "/travel",
       "destination": "/app.html"
     },

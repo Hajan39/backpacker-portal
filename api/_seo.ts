@@ -21,7 +21,8 @@ export type DetailType =
   | "listing"
   | "travel_log"
   | "travel_plan"
-  | "employer";
+  | "employer"
+  | "question";
 
 export type PageMeta = {
   title: string;
@@ -81,14 +82,84 @@ export const TYPE_CONFIG: Record<
     path: "/employers",
     key: "slug",
   },
+  question: {
+    table: "public_questions",
+    select:
+      "title,body,country_code,place,tags,answer_count,created_at,top_answers",
+    path: "/questions",
+  },
 };
 
 /** The same switch the app reads, see src/settings/features.ts. */
-export const employersEnabled = (): boolean =>
+export const featureOn = (feature: string): boolean =>
   !(process.env.VITE_DISABLED_FEATURES ?? "")
     .split(",")
     .map((id) => id.trim())
-    .includes("employers");
+    .includes(feature);
+export const employersEnabled = (): boolean => featureOn("employers");
+
+type TopAnswer = {
+  body: string;
+  helpful: number;
+  accepted: boolean | null;
+  created_at: string;
+};
+
+/** The question with its answers, for readers that do not run JavaScript. */
+function questionMeta(
+  entity: Record<string, unknown>,
+  title: string,
+  canonical: string
+): PageMeta {
+  const body = (entity.body as string) || title;
+  const answers = (entity.top_answers as TopAnswer[] | null) ?? [];
+  const place = [entity.place, countryName(entity.country_code as string)]
+    .filter(Boolean)
+    .join(", ");
+  const markup = ({ body: text, helpful, created_at }: TopAnswer) => ({
+    "@type": "Answer",
+    text,
+    upvoteCount: helpful,
+    datePublished: created_at,
+    url: canonical,
+  });
+  const accepted = answers.find((answer) => answer.accepted);
+  const others = answers.filter((answer) => answer !== accepted);
+  return {
+    title,
+    description: truncate(entity.body ? body : `${title} ${place}`),
+    image: DEFAULT_IMAGE,
+    canonical,
+    ogType: "website",
+    noindex: answers.length === 0,
+    ...(answers.length > 0 && {
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "QAPage",
+        mainEntity: {
+          "@type": "Question",
+          name: title,
+          text: body,
+          answerCount: entity.answer_count,
+          datePublished: entity.created_at,
+          ...(accepted && { acceptedAnswer: markup(accepted) }),
+          ...(others.length > 0 && { suggestedAnswer: others.map(markup) }),
+        },
+      },
+    }),
+    bodyHtml: contentHtml({
+      heading: title,
+      facts: [
+        ["Place", place],
+        ["Answers", String(entity.answer_count ?? 0)],
+      ],
+      text: [entity.body, ...answers.map((answer) => answer.body)]
+        .filter(Boolean)
+        .join("\n\n"),
+      links: [[`${SITE}/questions`, "All questions"]],
+    }),
+  };
+}
 
 function employerMeta(
   entity: Record<string, unknown>,
@@ -312,6 +383,10 @@ export function buildMeta(
 
   if (type === "employer") {
     return employerMeta(entity, title, canonical);
+  }
+
+  if (type === "question") {
+    return questionMeta(entity, title, canonical);
   }
 
   if (type === "job") {

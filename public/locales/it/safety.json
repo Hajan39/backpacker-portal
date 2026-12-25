@@ -1,0 +1,35 @@
+{
+  "title": "Sicurezza in viaggio",
+  "intro": "Numeri di emergenza, pagine ufficiali e cosa preparare prima di partire.",
+  "noWatch": "Questo sito non controlla dove sei e non chiama mai i soccorsi. In pericolo, chiama tu il numero di emergenza.",
+  "country": "Paese",
+  "emergency": "In caso di emergenza",
+  "lines": {
+    "all": "Polizia, vigili del fuoco e ambulanza",
+    "police": "Polizia",
+    "fireAmbulance": "Vigili del fuoco e ambulanza",
+    "mobile": "Dal cellulare anche",
+    "text": "Con un SMS, se non puoi chiamare",
+    "tty": "Da un telefono testuale (TTY)",
+    "notUrgent": "Polizia, se non è urgente",
+    "health": "Consigli sulla salute, se non è urgente",
+    "visitors": "Linea di aiuto per visitatori"
+  },
+  "source": "Fonte:",
+  "checked": "controllato il {{date}}",
+  "stale": "Nessuno controlla questi numeri da più di un anno. Apri la pagina ufficiale prima di farci affidamento.",
+  "local": "Pagine ufficiali",
+  "elsewhere": "Vai altrove? Cerca i numeri nei consigli di viaggio del tuo governo prima di partire.",
+  "before": "Prima di partire",
+  "prepare": {
+    "tell": "Di' a qualcuno dove vai e quando torni.",
+    "weather": "Controlla il meteo e gli avvisi il giorno stesso.",
+    "documents": "Tieni copie di passaporto, visto e assicurazione lontano dagli originali.",
+    "insurance": "Sappi cosa copre la tua assicurazione e il suo numero di telefono.",
+    "signal": "Aspettati luoghi senza segnale. Porta acqua, vestiti caldi e un power bank carico.",
+    "swim": "Nuota dove ci sono i bagnini e chiedi delle correnti a chi vive lì."
+  },
+  "plan": "Prepara un piano di viaggio",
+  "planHint": "Aggiungi date, luoghi e un contatto di emergenza, poi dai a una persona di fiducia un link di sola lettura che puoi terminare.",
+  "checklist": "Lista prima di partire"
+}

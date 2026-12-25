@@ -45,6 +45,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "Nová spolujízda: {{title}}",
     verification_new: "Zaměstnavatel čeká na ověření",
     verification_done: "Ověření firmy {{title}} je hotové",
+    answer_new: "Na vaši otázku {{title}} někdo odpověděl",
+    answer_accepted: "Vaše odpověď na {{title}} byla vybrána jako řešení",
     open: "Otevřít",
     reason:
       "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
@@ -104,6 +106,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "Eine neue Mitfahrt: {{title}}",
     verification_new: "Ein Arbeitgeber wartet auf die Prüfung",
     verification_done: "Die Prüfung von {{title}} ist fertig",
+    answer_new: "Jemand hat deine Frage {{title}} beantwortet",
+    answer_accepted: "Deine Antwort auf {{title}} wurde als Lösung ausgewählt",
     open: "Öffnen",
     reason:
       "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
@@ -158,6 +162,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "A new ride: {{title}}",
     verification_new: "An employer is waiting for a check",
     verification_done: "The check of {{title}} is finished",
+    answer_new: "Somebody answered your question {{title}}",
+    answer_accepted: "Your answer to {{title}} was chosen as the solution",
     open: "Open",
     reason: "You get this because someone reacted to you on Backpacker Portal.",
     stop: "Stop these emails",
@@ -212,6 +218,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "Un viaje nuevo: {{title}}",
     verification_new: "Un empleador espera la comprobación",
     verification_done: "La comprobación de {{title}} ha terminado",
+    answer_new: "Alguien respondió a tu pregunta {{title}}",
+    answer_accepted: "Tu respuesta a {{title}} fue elegida como solución",
     open: "Abrir",
     reason:
       "Recibes este correo porque alguien te ha respondido en Backpacker Portal.",
@@ -270,6 +278,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "Un nouveau covoiturage : {{title}}",
     verification_new: "Un employeur attend une vérification",
     verification_done: "La vérification de {{title}} est terminée",
+    answer_new: "Quelqu'un a répondu à ta question {{title}}",
+    answer_accepted: "Ta réponse à {{title}} a été choisie comme solution",
     open: "Ouvrir",
     reason:
       "Tu reçois cet e-mail parce que quelqu'un t'a répondu sur Backpacker Portal.",
@@ -331,6 +341,9 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "Un nuovo passaggio: {{title}}",
     verification_new: "Un datore di lavoro aspetta la verifica",
     verification_done: "La verifica di {{title}} è conclusa",
+    answer_new: "Qualcuno ha risposto alla tua domanda {{title}}",
+    answer_accepted:
+      "La tua risposta a {{title}} è stata scelta come soluzione",
     open: "Apri",
     reason:
       "Ricevi questa e-mail perché qualcuno ti ha risposto su Backpacker Portal.",
@@ -387,6 +400,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "新しい相乗り：{{title}}",
     verification_new: "確認を待つ雇用主がいます",
     verification_done: "{{title}}の確認が終わりました",
+    answer_new: "質問「{{title}}」に回答がありました",
+    answer_accepted: "「{{title}}」へのあなたの回答が解決策に選ばれました",
     open: "開く",
     reason:
       "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
@@ -441,6 +456,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "새 카풀: {{title}}",
     verification_new: "확인을 기다리는 고용주가 있어요",
     verification_done: "{{title}} 확인이 끝났어요",
+    answer_new: "{{title}} 질문에 답변이 달렸어요",
+    answer_accepted: "{{title}}에 쓴 답변이 해결책으로 뽑혔어요",
     open: "열기",
     reason:
       "Backpacker Portal에서 누군가 회원님에게 반응해서 보내드리는 메일이에요.",
@@ -497,6 +514,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "Een nieuwe lift: {{title}}",
     verification_new: "Een werkgever wacht op controle",
     verification_done: "De controle van {{title}} is klaar",
+    answer_new: "Iemand beantwoordde je vraag {{title}}",
+    answer_accepted: "Je antwoord op {{title}} is als oplossing gekozen",
     open: "Openen",
     reason:
       "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
@@ -555,6 +574,9 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "Nowy przejazd: {{title}}",
     verification_new: "Pracodawca czeka na sprawdzenie",
     verification_done: "Sprawdzanie firmy {{title}} zakończone",
+    answer_new: "Ktoś odpowiedział na twoje pytanie {{title}}",
+    answer_accepted:
+      "Twoja odpowiedź na {{title}} została wybrana jako rozwiązanie",
     open: "Otwórz",
     reason:
       "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
@@ -610,6 +632,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "Uma nova carona: {{title}}",
     verification_new: "Um empregador espera a verificação",
     verification_done: "A verificação de {{title}} terminou",
+    answer_new: "Alguém respondeu à sua pergunta {{title}}",
+    answer_accepted: "Sua resposta a {{title}} foi escolhida como solução",
     open: "Abrir",
     reason:
       "Você recebeu este e-mail porque alguém interagiu com você no Backpacker Portal.",
@@ -665,6 +689,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "Новая поездка: {{title}}",
     verification_new: "Работодатель ждёт проверки",
     verification_done: "Проверка компании {{title}} завершена",
+    answer_new: "На твой вопрос {{title}} ответили",
+    answer_accepted: "Твой ответ на {{title}} выбран решением",
     open: "Открыть",
     reason:
       "Ты получаешь это письмо, потому что кто-то откликнулся тебе на Backpacker Portal.",
@@ -717,6 +743,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "รถร่วมทางใหม่: {{title}}",
     verification_new: "มีนายจ้างรอการตรวจสอบ",
     verification_done: "การตรวจสอบ {{title}} เสร็จแล้ว",
+    answer_new: "มีคนตอบคำถาม {{title}} ของคุณ",
+    answer_accepted: "คำตอบของคุณใน {{title}} ถูกเลือกเป็นคำตอบที่ใช่",
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะมีคนตอบสนองต่อคุณบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
@@ -770,6 +798,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "Yeni bir yolculuk: {{title}}",
     verification_new: "Bir işveren doğrulama bekliyor",
     verification_done: "{{title}} doğrulaması tamamlandı",
+    answer_new: "{{title}} sorun cevaplandı",
+    answer_accepted: "{{title}} için cevabın çözüm olarak seçildi",
     open: "Aç",
     reason:
       "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
@@ -825,6 +855,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "Chuyến đi mới: {{title}}",
     verification_new: "Có nhà tuyển dụng đang chờ kiểm tra",
     verification_done: "Đã kiểm tra xong {{title}}",
+    answer_new: "Có người đã trả lời câu hỏi {{title}} của bạn",
+    answer_accepted: "Câu trả lời của bạn cho {{title}} được chọn làm lời giải",
     open: "Mở",
     reason:
       "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
@@ -877,6 +909,8 @@ export const notificationTexts: Record<string, Texts> = {
     ride_match: "新的拼车：{{title}}",
     verification_new: "有雇主等待核实",
     verification_done: "{{title}} 的核实已完成",
+    answer_new: "有人回答了您的问题 {{title}}",
+    answer_accepted: "您对 {{title}} 的回答被选为解决方案",
     open: "打开",
     reason: "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
     stop: "不再接收此类邮件",

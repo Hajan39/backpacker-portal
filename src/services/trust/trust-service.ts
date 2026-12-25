@@ -13,6 +13,9 @@ export const REPORT_TARGETS = [
   "ride",
   "member_review",
   "employer_review",
+  "question",
+  "answer",
+  "question_comment",
 ] as const;
 export type ReportTarget = (typeof REPORT_TARGETS)[number];
 

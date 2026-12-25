@@ -1,0 +1,35 @@
+{
+  "title": "Segurança na estrada",
+  "intro": "Números de emergência, páginas oficiais e o que preparar antes de sair.",
+  "noWatch": "Este site não acompanha onde você está e nunca chama ajuda. Em perigo, ligue você para o número de emergência.",
+  "country": "País",
+  "emergency": "Em uma emergência",
+  "lines": {
+    "all": "Polícia, bombeiros e ambulância",
+    "police": "Polícia",
+    "fireAmbulance": "Bombeiros e ambulância",
+    "mobile": "Do celular também",
+    "text": "Por mensagem de texto, se você não puder ligar",
+    "tty": "De um telefone de texto (TTY)",
+    "notUrgent": "Polícia, quando não é urgente",
+    "health": "Orientação de saúde, quando não é urgente",
+    "visitors": "Linha de ajuda para visitantes"
+  },
+  "source": "Fonte:",
+  "checked": "verificado em {{date}}",
+  "stale": "Ninguém verificou estes números há mais de um ano. Abra a página oficial antes de confiar neles.",
+  "local": "Páginas oficiais",
+  "elsewhere": "Vai para outro lugar? Procure os números nas recomendações de viagem do seu governo antes de sair.",
+  "before": "Antes de sair",
+  "prepare": {
+    "tell": "Diga a alguém aonde vai e quando volta.",
+    "weather": "Veja o tempo e os alertas no próprio dia.",
+    "documents": "Guarde cópias do passaporte, do visto e do seguro longe dos originais.",
+    "insurance": "Saiba o que seu seguro cobre e o telefone dele.",
+    "signal": "Espere lugares sem sinal. Leve água, roupa quente e uma bateria carregada.",
+    "swim": "Nade onde há salva-vidas e pergunte aos moradores sobre as correntes."
+  },
+  "plan": "Preparar um plano de viagem",
+  "planHint": "Adicione datas, lugares e um contato de emergência e dê a alguém de confiança um link só de leitura, que você pode encerrar.",
+  "checklist": "Lista antes de ir"
+}

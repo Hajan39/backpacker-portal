@@ -1923,7 +1923,9 @@
     "job_match": "Новые вакансии по запросу «{{title}}»: {{total}}",
     "ride_match": "Новая поездка: {{title}}",
     "verification_new": "Работодатель ждёт проверки",
-    "verification_done": "Проверка компании {{title}} завершена"
+    "verification_done": "Проверка компании {{title}} завершена",
+    "answer_new": "На твой вопрос {{title}} ответили",
+    "answer_accepted": "Твой ответ на {{title}} выбран решением"
   },
   "reviews": {
     "rate": "Как прошла сделка с {{name}}?",

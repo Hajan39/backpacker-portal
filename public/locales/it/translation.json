@@ -1921,7 +1921,9 @@
     "job_match": "Nuovi lavori per «{{title}}»: {{total}}",
     "ride_match": "Un nuovo passaggio: {{title}}",
     "verification_new": "Un datore di lavoro aspetta la verifica",
-    "verification_done": "La verifica di {{title}} è conclusa"
+    "verification_done": "La verifica di {{title}} è conclusa",
+    "answer_new": "Qualcuno ha risposto alla tua domanda {{title}}",
+    "answer_accepted": "La tua risposta a {{title}} è stata scelta come soluzione"
   },
   "reviews": {
     "rate": "Com’è andata con {{name}}?",

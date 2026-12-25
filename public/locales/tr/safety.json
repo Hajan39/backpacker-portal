@@ -1,0 +1,35 @@
+{
+  "title": "Yolda güvenlik",
+  "intro": "Acil numaralar, resmî sayfalar ve yola çıkmadan önce hazırlaman gerekenler.",
+  "noWatch": "Bu site nerede olduğunu izlemez ve asla yardım çağırmaz. Tehlikede acil numarayı kendin ara.",
+  "country": "Ülke",
+  "emergency": "Acil durumda",
+  "lines": {
+    "all": "Polis, itfaiye ve ambulans",
+    "police": "Polis",
+    "fireAmbulance": "İtfaiye ve ambulans",
+    "mobile": "Cep telefonundan ayrıca",
+    "text": "Arayamıyorsan kısa mesajla",
+    "tty": "Yazılı telefondan (TTY)",
+    "notUrgent": "Acil olmayan durumda polis",
+    "health": "Acil olmayan durumda sağlık danışma",
+    "visitors": "Ziyaretçi yardım hattı"
+  },
+  "source": "Kaynak:",
+  "checked": "{{date}} tarihinde kontrol edildi",
+  "stale": "Bu numaraları bir yıldan uzun süredir kimse kontrol etmedi. Güvenmeden önce resmî sayfayı aç.",
+  "local": "Resmî sayfalar",
+  "elsewhere": "Başka bir yere mi gidiyorsun? Yola çıkmadan önce numaraları kendi hükûmetinin seyahat tavsiyelerinde bul.",
+  "before": "Yola çıkmadan önce",
+  "prepare": {
+    "tell": "Birine nereye gittiğini ve ne zaman döneceğini söyle.",
+    "weather": "Hava durumunu ve uyarıları aynı gün kontrol et.",
+    "documents": "Pasaport, vize ve sigorta kopyalarını asıllarından ayrı tut.",
+    "insurance": "Sigortanın neyi karşıladığını ve telefon numarasını bil.",
+    "signal": "Sinyalsiz yerler olabileceğini hesaba kat. Su, sıcak tutan giysi ve dolu bir powerbank taşı.",
+    "swim": "Cankurtaran olan yerlerde yüz ve akıntıları yerel halka sor."
+  },
+  "plan": "Gezi planı hazırla",
+  "planHint": "Tarihleri, yerleri ve acil durum kişisini ekle; güvendiğin birine yalnızca okunabilen ve sonlandırabileceğin bir bağlantı ver.",
+  "checklist": "Gitmeden önce kontrol listesi"
+}

@@ -1919,7 +1919,9 @@
     "job_match": "งานใหม่สำหรับ “{{title}}”: {{total}}",
     "ride_match": "รถร่วมทางใหม่: {{title}}",
     "verification_new": "มีนายจ้างรอการตรวจสอบ",
-    "verification_done": "การตรวจสอบ {{title}} เสร็จแล้ว"
+    "verification_done": "การตรวจสอบ {{title}} เสร็จแล้ว",
+    "answer_new": "มีคนตอบคำถาม {{title}} ของคุณ",
+    "answer_accepted": "คำตอบของคุณใน {{title}} ถูกเลือกเป็นคำตอบที่ใช่"
   },
   "reviews": {
     "rate": "การซื้อขายกับ {{name}} เป็นอย่างไรบ้าง",

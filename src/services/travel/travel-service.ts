@@ -14,6 +14,9 @@ import {
   pickDefined,
 } from "@/utils/supabase-helpers";
 
+/** The plan is not the one the member was looking at any more. */
+export class PlanConflictError extends Error {}
+
 export const TravelService = {
   async getMyPlans(currentUser: User | null): Promise<TravelPlan[]> {
     requireAuthentication(currentUser);
@@ -68,15 +71,15 @@ export const TravelService = {
 
     const { data, error } = await supabase
       .from("travel_plans")
-      .select("*")
-      .contains("participant_ids", [currentUser.id])
+      .select("*, travel_plan_members!inner(user_id)")
+      .eq("travel_plan_members.user_id", currentUser.id)
       .order("created_at", { ascending: false });
 
     if (error) {
       throw new Error(`Failed to fetch shared travel plans: ${error.message}`);
     }
 
-    return data as TravelPlan[];
+    return data as unknown as TravelPlan[];
   },
 
   getById(id: string): Promise<TravelPlan | null> {
@@ -119,7 +122,9 @@ export const TravelService = {
   async updatePlan(
     id: string,
     data: UpdateTravelPlanData,
-    currentUser: User | null
+    currentUser: User | null,
+    /** `updated_at` of the version that was edited. */
+    seen?: string | null
   ): Promise<TravelPlan> {
     requireAuthentication(currentUser);
     if (!currentUser) {
@@ -143,20 +148,22 @@ export const TravelService = {
 
     const updateData = pickDefined(data as Record<string, unknown>);
 
-    const { data: updated, error } = await supabase
+    let query = supabase
       .from("travel_plans")
       .update(updateData as TablesUpdate<"travel_plans">)
-      .eq("id", id)
-      .select()
-      .single();
+      .eq("id", id);
+    if (seen) {
+      query = query.eq("updated_at", seen);
+    }
+    const { data: updated, error } = await query.select().single();
 
+    if (seen && error?.code === "PGRST116") {
+      throw new PlanConflictError("The plan was changed meanwhile");
+    }
     if (error) {
       throw new Error(`Failed to update travel plan: ${error.message}`);
     }
 
-    if (data.participant_ids) {
-      void deliverNotifications();
-    }
     return updated as TravelPlan;
   },
 

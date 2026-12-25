@@ -94,13 +94,6 @@ export function TravelPlanCard({
       {/* Footer */}
       <div className="mt-auto flex items-center justify-between text-gray-500 text-xs">
         <div className="flex items-center gap-1">
-          <Users className="h-3 w-3" />
-          <span>
-            {plan.participant_ids ? plan.participant_ids.length + 1 : 1}{" "}
-            {t("travel.participants", "participants")}
-          </span>
-        </div>
-        <div className="flex items-center gap-1">
           <Globe className="h-3 w-3" />
           <span>
             {plan.visibility === "PUBLIC"

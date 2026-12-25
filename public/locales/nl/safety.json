@@ -1,0 +1,35 @@
+{
+  "title": "Veilig onderweg",
+  "intro": "Alarmnummers, officiële pagina's en wat je voorbereidt voor je vertrekt.",
+  "noWatch": "Deze site houdt niet bij waar je bent en roept nooit hulp in. Bel bij gevaar zelf het alarmnummer.",
+  "country": "Land",
+  "emergency": "In nood",
+  "lines": {
+    "all": "Politie, brandweer en ambulance",
+    "police": "Politie",
+    "fireAmbulance": "Brandweer en ambulance",
+    "mobile": "Vanaf een mobiel ook",
+    "text": "Per sms, als je niet kunt bellen",
+    "tty": "Vanaf een teksttelefoon (TTY)",
+    "notUrgent": "Politie, als het niet dringend is",
+    "health": "Gezondheidsadvies, als het niet dringend is",
+    "visitors": "Hulplijn voor bezoekers"
+  },
+  "source": "Bron:",
+  "checked": "gecontroleerd op {{date}}",
+  "stale": "Niemand heeft deze nummers in meer dan een jaar gecontroleerd. Open de officiële pagina voor je erop vertrouwt.",
+  "local": "Officiële pagina's",
+  "elsewhere": "Ga je ergens anders heen? Zoek de nummers voor vertrek op in het reisadvies van je eigen overheid.",
+  "before": "Voor je vertrekt",
+  "prepare": {
+    "tell": "Vertel iemand waar je heen gaat en wanneer je terug bent.",
+    "weather": "Bekijk op de dag zelf het weer en de waarschuwingen.",
+    "documents": "Bewaar kopieën van paspoort, visum en verzekering apart van de originelen.",
+    "insurance": "Weet wat je verzekering dekt en wat het telefoonnummer is.",
+    "signal": "Reken op plekken zonder bereik. Neem water, warme kleding en een opgeladen powerbank mee.",
+    "swim": "Zwem waar strandwachten zijn en vraag mensen uit de buurt naar stromingen."
+  },
+  "plan": "Reisplan voorbereiden",
+  "planHint": "Voeg data, plaatsen en een noodcontact toe en geef iemand die je vertrouwt een link om alleen te lezen, die je kunt beëindigen.",
+  "checklist": "Checklist voor vertrek"
+}

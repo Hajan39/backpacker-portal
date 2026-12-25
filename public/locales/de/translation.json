@@ -1919,7 +1919,9 @@
     "job_match": "Neue Jobs für „{{title}}“: {{total}}",
     "ride_match": "Eine neue Mitfahrt: {{title}}",
     "verification_new": "Ein Arbeitgeber wartet auf die Prüfung",
-    "verification_done": "Die Prüfung von {{title}} ist fertig"
+    "verification_done": "Die Prüfung von {{title}} ist fertig",
+    "answer_new": "Jemand hat deine Frage {{title}} beantwortet",
+    "answer_accepted": "Deine Antwort auf {{title}} wurde als Lösung ausgewählt"
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",

@@ -32,5 +32,13 @@
   "rentals": {
     "title": "Material para pedir prestado",
     "text": "Pide prestada una tienda de campaña para una semana o presta la tuya."
+  },
+  "safety": {
+    "title": "Seguridad en ruta",
+    "text": "Números de emergencia, páginas oficiales y un plan de viaje para compartir."
+  },
+  "questions": {
+    "title": "Preguntas y respuestas",
+    "text": "Lo que dice de un lugar quien ya estuvo allí."
   }
 }
