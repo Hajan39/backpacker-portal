@@ -42,10 +42,13 @@ jobs:
           gh run download "$run" --dir "$RUNNER_TEMP/schema"
           mv "$RUNNER_TEMP"/schema/*/* "$RUNNER_TEMP/"
           # Migrations this commit has and the dumped database does not.
-          gh api "repos/$GITHUB_REPOSITORY/compare/$sha...$GITHUB_SHA" --jq '.files[]
-            | select(.status == "added")
-            | .filename | select(test("^supabase/migrations/.*[.]sql$"))' \
-            | sort >"$RUNNER_TEMP/newer-migrations"
+          # Two lists of files: a comparison of commits ends at 300 files.
+          migrations() {
+            gh api "repos/$GITHUB_REPOSITORY/contents/supabase/migrations?ref=$1" \
+              --jq '.[].path | select(endswith(".sql"))' | sort
+          }
+          comm -13 <(migrations "$sha") <(migrations "$GITHUB_SHA") \
+            >"$RUNNER_TEMP/newer-migrations"
         env:
           GH_TOKEN: ${{ github.token }}
 

@@ -249,7 +249,7 @@ test("links let people read or join until they end", async ({ browser }) => {
   await guest.goto(share);
   await expect(guest.getByTestId("shared-stop")).toContainText("Hut");
   await expect(guest.getByText("Back on Friday")).toBeVisible();
-  await expect(guest.getByText("77")).toHaveCount(0);
+  await expect(guest.getByTestId("shared-stop")).not.toContainText(/77|NZD/);
   await expect(guest.getByText("never calls for help")).toBeVisible();
   await expect(guest.locator('meta[name="robots"]').last()).toHaveAttribute(
     "content",
