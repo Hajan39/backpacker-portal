@@ -204,8 +204,7 @@
       "search": "Buscar moedas...",
       "notFound": "Nenhuma moeda encontrada",
       "select": "Selecione a moeda"
-    },
-    "report": "Denunciar um problema"
+    }
   },
   "community": {
     "description": "Conecte-se com outros mochileiros",
@@ -1915,7 +1914,8 @@
     "rental_completed": "O empréstimo de {{title}} está concluído",
     "rental_starts": "O empréstimo de {{title}} começa em breve",
     "rental_ends": "O empréstimo de {{title}} termina em breve",
-    "rental_overdue": "A devolução de {{title}} está atrasada"
+    "rental_overdue": "A devolução de {{title}} está atrasada",
+    "report_new": "Uma denúncia espera a moderação"
   },
   "reviews": {
     "rate": "Como foi com {{name}}?",

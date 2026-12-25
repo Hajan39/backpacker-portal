@@ -100,6 +100,12 @@ test("functions for members refuse everybody else", async () => {
   const calls: Record<string, object> = {
     accept_offer: { p_offer_id: NOBODY, p_price: 1 },
     answer_ride_request: { p_request_id: NOBODY, p_accept: true },
+    create_report: { p_type: "member", p_id: NOBODY, p_reason: "spam" },
+    decide_report: {
+      p_report: NOBODY,
+      p_seen: "2026-01-01",
+      p_status: "resolved",
+    },
     delete_my_account: {},
     delete_push_subscription: { p_endpoint: "x" },
     drives_ride: { p_ride: NOBODY },

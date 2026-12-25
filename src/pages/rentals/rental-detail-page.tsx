@@ -21,6 +21,7 @@ import {
   useRentalChange,
   useRentalTexts,
 } from "@/components/rentals/rental-ui";
+import { RateDeals } from "@/components/reviews/rate-deals";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -454,6 +455,7 @@ const RentalDetailPage: React.FC = () => {
         >
           {t("all")}
         </Link>
+        <RateDeals contextId={rentalId} />
         {content}
       </div>
     </PageLayout>

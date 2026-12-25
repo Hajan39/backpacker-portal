@@ -204,8 +204,7 @@
       "search": "Tìm tiền tệ...",
       "notFound": "Không tìm thấy tiền tệ",
       "select": "Chọn tiền tệ"
-    },
-    "report": "Báo cáo vấn đề"
+    }
   },
   "community": {
     "description": "Kết nối với những người du lịch bụi khác",
@@ -1913,7 +1912,8 @@
     "rental_completed": "Lượt mượn {{title}} đã hoàn tất",
     "rental_starts": "Lượt mượn {{title}} sắp bắt đầu",
     "rental_ends": "Lượt mượn {{title}} sắp kết thúc",
-    "rental_overdue": "{{title}} đã quá hạn trả"
+    "rental_overdue": "{{title}} đã quá hạn trả",
+    "report_new": "Có báo cáo đang chờ người kiểm duyệt"
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",

@@ -20,8 +20,9 @@ import {
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { ReportLink } from "@/components/common/report-link";
 import { MemberRating } from "@/components/reviews/member-rating";
+import { MemberTrustCard } from "@/components/trust/member-trust-card";
+import { ReportButton } from "@/components/trust/report-button";
 import { BlockButton } from "@/components/user/block-button";
 import {
   getReferralCountRpc,
@@ -239,9 +240,10 @@ const UserPublicProfilePage: React.FC = () => {
             </CardContent>
           </Card>
 
+          <MemberTrustCard userId={uid} />
           <MemberRating userId={uid} />
           <div className="flex flex-wrap items-center gap-4">
-            {currentUser?.id !== uid && <ReportLink path={`/users/${uid}`} />}
+            {currentUser?.id !== uid && <ReportButton id={uid} type="member" />}
             <BlockButton
               memberId={uid}
               name={profile.display_name || profile.name}

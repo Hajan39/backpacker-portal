@@ -18,15 +18,15 @@ import { CarSaleLink } from "@/components/car-sale/car-sale-link";
 import { readPrefill } from "@/components/car-sale/contract";
 import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
-import { ReportLink } from "@/components/common/report-link";
 import { ShareButton } from "@/components/common/share-button";
 import { MyPendingOffer } from "@/components/listings/counter-offer";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
 import { TransferStatus } from "@/components/listings/transfer-status";
 import { RequestRental } from "@/components/rentals/request-rental";
-import { MemberRating } from "@/components/reviews/member-rating";
+import { MemberRatingLine } from "@/components/reviews/member-rating";
 import { RateDeals } from "@/components/reviews/rate-deals";
 import { ListingDetailSEO } from "@/components/seo/seo-wrapper";
+import { ReportButton } from "@/components/trust/report-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -514,11 +514,9 @@ const ListingDetailPage: React.FC = () => {
 
             {forRent && <RequestRental isOwner={isOwner} offer={forRent} />}
 
-            <RateDeals listingId={listing.id} />
+            <RateDeals contextId={listing.id} />
 
-            {!isOwner && (
-              <ReportLink path={`/marketplace/listings/${listing.id}`} />
-            )}
+            {!isOwner && <ReportButton id={listing.id} type="listing" />}
 
             {/* Seller Info & Actions */}
             <div className="border-t pt-6">
@@ -537,7 +535,7 @@ const ListingDetailPage: React.FC = () => {
                         {listing.owner.name}
                       </Link>
                       <div>
-                        <MemberRating summary userId={listing.owner_id} />
+                        <MemberRatingLine userId={listing.owner_id} />
                       </div>
                     </>
                   )}

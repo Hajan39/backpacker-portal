@@ -1,0 +1,23 @@
+import { Link } from "@tanstack/react-router";
+
+/** Between the pages of the moderators. English only, like all of them. */
+export const AdminNav = () => (
+  <nav aria-label="Moderation" className="mb-6 flex flex-wrap gap-x-6">
+    {(
+      [
+        ["/admin/reports", "Reports"],
+        ["/admin/employer-reviews", "Employer reviews"],
+        ["/admin/imports", "Imported jobs"],
+      ] as const
+    ).map(([to, label]) => (
+      <Link
+        activeProps={{ className: "font-semibold no-underline" }}
+        className="inline-flex min-h-11 items-center text-primary-800 underline underline-offset-2"
+        key={to}
+        to={to}
+      >
+        {label}
+      </Link>
+    ))}
+  </nav>
+);

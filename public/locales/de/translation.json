@@ -204,8 +204,7 @@
       "search": "Währungen suchen...",
       "notFound": "Keine Währungen gefunden",
       "select": "Währung wählen"
-    },
-    "report": "Problem melden"
+    }
   },
   "community": {
     "description": "Vernetze dich mit anderen Backpackern",
@@ -1913,7 +1912,8 @@
     "rental_completed": "Die Ausleihe von {{title}} ist abgeschlossen",
     "rental_starts": "Die Ausleihe von {{title}} beginnt bald",
     "rental_ends": "Die Ausleihe von {{title}} endet bald",
-    "rental_overdue": "{{title}} sollte schon zurück sein"
+    "rental_overdue": "{{title}} sollte schon zurück sein",
+    "report_new": "Eine Meldung wartet auf die Moderation"
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",

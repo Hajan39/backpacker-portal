@@ -1,0 +1,46 @@
+{
+  "report": {
+    "button": "Báo cáo vấn đề",
+    "title": "Có gì không ổn?",
+    "reason": "Lý do",
+    "reasons": {
+      "scam": "Lừa đảo hoặc đòi tiền",
+      "fake": "Không thật hoặc của người khác",
+      "abuse": "Xúc phạm hoặc đe dọa",
+      "illegal": "Trái pháp luật",
+      "spam": "Quảng cáo hoặc đăng lặp lại",
+      "other": "Lý do khác"
+    },
+    "details": "Chuyện gì đã xảy ra? (không bắt buộc)",
+    "privacy": "Chỉ người kiểm duyệt đọc báo cáo của bạn. Người bị báo cáo không biết ai đã gửi.",
+    "send": "Gửi báo cáo",
+    "done": "Cảm ơn bạn. Người kiểm duyệt sẽ xem.",
+    "already": "Bạn đã báo cáo việc này. Người kiểm duyệt sẽ xem.",
+    "failed": "Không gửi được báo cáo. Vui lòng thử lại.",
+    "limit": "Hôm nay bạn đã gửi nhiều báo cáo. Vui lòng thử lại vào ngày mai.",
+    "guest": "Hãy đăng nhập để báo cáo. Nếu không có tài khoản, bạn có thể viết cho chúng tôi.",
+    "contact": "Viết cho chúng tôi"
+  },
+  "trust": {
+    "title": "Những gì chúng tôi biết về thành viên này",
+    "since": "Tham gia từ {{date}}",
+    "emailOn": "Email đã xác nhận",
+    "emailOff": "Email chưa xác nhận",
+    "emailNote": "Email đã xác nhận nghĩa là người đó đọc được hộp thư ấy. Nó không chứng minh họ là ai.",
+    "deals": "Giao dịch đã xong: {{deals}}, với số người khác nhau: {{people}}",
+    "dealsNote": "Các lần bán và cho mượn mà cả hai bên đã xác nhận tại đây.",
+    "noRatings": "Chưa có đánh giá",
+    "note": "Chúng tôi không kiểm tra danh tính hay quá khứ của ai. Hãy gặp ở nơi công cộng và xem món đồ trước khi trả tiền."
+  },
+  "ratings": {
+    "basis": "Chỉ người đã hoàn tất việc bán hoặc cho mượn với thành viên này mới được đánh giá.",
+    "sale": "Sau khi mua bán",
+    "rental": "Sau khi cho mượn",
+    "row": "{{stars}} ★: {{total}}"
+  },
+  "settings": {
+    "deals": "Hiện trên hồ sơ của tôi số giao dịch đã xong",
+    "dealsNote": "Người khác thấy số lần bán, cho mượn và với bao nhiêu người. Không bao giờ thấy đó là gì hay với ai.",
+    "failed": "Không lưu được. Vui lòng thử lại."
+  }
+}

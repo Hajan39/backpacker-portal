@@ -1,55 +1,88 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { ReportButton } from "@/components/trust/report-button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ReviewsService } from "@/services/reviews/reviews-service";
+import { useAuth } from "@/contexts/auth/auth-context";
+import {
+  getMemberReviews,
+  getMemberTrust,
+} from "@/services/trust/trust-service";
 
-const SHOWN = 100;
-
-/**
- * What others say about a member. `summary` is one line for tight places.
- * Renders nothing before the first rating.
- */
-export function MemberRating({
-  userId,
-  summary = false,
-}: {
-  userId: string;
-  summary?: boolean;
-}) {
+/** The average in one line. Renders nothing before the first rating. */
+export function MemberRatingLine({ userId }: { userId: string }) {
   const { t, i18n } = useTranslation();
+  const { data } = useQuery({
+    queryKey: ["member-trust", userId],
+    queryFn: () => getMemberTrust(userId),
+  });
+  if (!data?.rating_count) {
+    return null;
+  }
+  return (
+    <span className="text-gray-600 text-sm">
+      {t("reviews.average", {
+        defaultValue: "{{rating}} ★ from {{total}} ratings",
+        rating: data.rating?.toLocaleString(i18n.resolvedLanguage),
+        total: data.rating_count,
+      })}
+    </span>
+  );
+}
+
+function Breakdown({ stars }: { stars: number[] }) {
+  const { t } = useTranslation("trust");
+  const most = Math.max(...stars, 1);
+  return (
+    <ul className="max-w-sm space-y-1">
+      {[5, 4, 3, 2, 1].map((n) => (
+        <li className="flex items-center gap-3 text-gray-700 text-sm" key={n}>
+          <span className="w-14 shrink-0 tabular-nums">
+            {t("ratings.row", { stars: n, total: stars[n - 1] })}
+          </span>
+          <span aria-hidden className="h-2 flex-1 rounded-full bg-gray-100">
+            <span
+              className="block h-2 rounded-full bg-amber-500"
+              style={{ width: `${(100 * stars[n - 1]) / most}%` }}
+            />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** What others say about a member after a finished sale or loan. */
+export function MemberRating({ userId }: { userId: string }) {
+  const { t, i18n } = useTranslation(["trust", "translation"]);
+  const { currentUser } = useAuth();
   const locale = i18n.resolvedLanguage;
+  const { data: trust } = useQuery({
+    queryKey: ["member-trust", userId],
+    queryFn: () => getMemberTrust(userId),
+  });
   const { data: reviews = [] } = useQuery({
     queryKey: ["reviews", userId],
-    queryFn: () => ReviewsService.getReviewsForUser(userId, SHOWN),
+    queryFn: () => getMemberReviews(userId),
   });
   if (reviews.length === 0) {
     return null;
   }
-
-  const average =
-    reviews.reduce((sum, { rating }) => sum + rating, 0) / reviews.length;
-  const line = t("reviews.average", {
-    defaultValue: "{{rating}} ★ from {{total}} ratings",
-    rating: average.toLocaleString(locale, { maximumFractionDigits: 1 }),
-    total: reviews.length,
-  });
-  if (summary) {
-    return <span className="text-gray-600 text-sm">{line}</span>;
-  }
-
   return (
     <Card>
       <CardContent className="space-y-4 pt-6">
         <h2 className="font-semibold text-gray-900 text-lg">
-          {t("reviews.title", "Ratings from other members")}
+          {t("translation:reviews.title")}
         </h2>
-        <p className="text-gray-700">{line}</p>
+        {trust && <Breakdown stars={trust.stars} />}
         <ul className="space-y-3">
           {reviews.map((review) => (
-            <li className="border-gray-100 border-t pt-3" key={review.id}>
+            <li
+              className="border-gray-100 border-t pt-3"
+              data-testid="member-review"
+              key={review.id}
+            >
               <span
-                aria-label={t("reviews.stars", {
-                  defaultValue: "{{rating}} out of 5 stars",
+                aria-label={t("translation:reviews.stars", {
                   rating: review.rating,
                 })}
                 className="text-amber-600"
@@ -57,11 +90,22 @@ export function MemberRating({
               >
                 {"★".repeat(review.rating)}
               </span>{" "}
-              <time className="text-gray-500 text-xs">
-                {new Date(review.created_at ?? "").toLocaleDateString(locale)}
-              </time>
+              <span className="text-gray-600 text-xs">
+                {t(
+                  review.deal === "rental"
+                    ? "trust:ratings.rental"
+                    : "trust:ratings.sale"
+                )}
+                {" · "}
+                <time dateTime={review.created_at}>
+                  {new Date(review.created_at).toLocaleDateString(locale)}
+                </time>
+              </span>
               {review.comment && (
                 <p className="wrap-anywhere text-gray-700">{review.comment}</p>
+              )}
+              {currentUser && (
+                <ReportButton id={review.id} type="member_review" />
               )}
             </li>
           ))}

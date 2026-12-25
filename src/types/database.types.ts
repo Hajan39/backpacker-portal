@@ -1326,6 +1326,53 @@ export type Database = {
         };
         Relationships: [];
       };
+      profile_visibility: {
+        Row: { user_id: string; show_deals: boolean };
+        Insert: { user_id: string; show_deals?: boolean };
+        Update: { user_id?: string; show_deals?: boolean };
+        Relationships: [];
+      };
+      reports: {
+        Row: {
+          id: string;
+          reporter_id: string | null;
+          target_type: string;
+          target_id: string;
+          target_owner: string | null;
+          reason: string;
+          details: string | null;
+          link: string;
+          evidence: Json;
+          status: string;
+          created_at: string;
+          updated_at: string;
+        };
+        // Only through create_report() and decide_report().
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      report_events: {
+        Row: {
+          id: number;
+          report_id: string;
+          actor_id: string | null;
+          action: string;
+          note: string | null;
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: "report_events_report_id_fkey";
+            columns: ["report_id"];
+            isOneToOne: false;
+            referencedRelation: "reports";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       reviews: {
         Row: {
           comment: string | null;
@@ -1337,6 +1384,8 @@ export type Database = {
           reviewed_id: string;
           reviewer_id: string;
           updated_at: string | null;
+          verified: boolean;
+          hidden_at: string | null;
         };
         Insert: {
           comment?: string | null;
@@ -1348,6 +1397,8 @@ export type Database = {
           reviewed_id: string;
           reviewer_id: string;
           updated_at?: string | null;
+          verified?: boolean;
+          hidden_at?: string | null;
         };
         Update: {
           comment?: string | null;
@@ -1359,6 +1410,8 @@ export type Database = {
           reviewed_id?: string;
           reviewer_id?: string;
           updated_at?: string | null;
+          verified?: boolean;
+          hidden_at?: string | null;
         };
         Relationships: [
           {
@@ -1953,6 +2006,47 @@ export type Database = {
       };
     };
     Functions: {
+      member_trust: {
+        Args: { p_member: string };
+        Returns: {
+          member_since: string;
+          email_confirmed: boolean;
+          deals: number | null;
+          deal_partners: number | null;
+          rating: number | null;
+          rating_count: number;
+          stars: number[];
+        }[];
+      };
+      member_reviews: {
+        Args: { p_member: string; p_limit?: number };
+        Returns: {
+          id: string;
+          rating: number;
+          comment: string | null;
+          deal: string;
+          created_at: string;
+        }[];
+      };
+      create_report: {
+        Args: {
+          p_type: string;
+          p_id: string;
+          p_reason: string;
+          p_details?: string;
+        };
+        Returns: boolean;
+      };
+      decide_report: {
+        Args: {
+          p_report: string;
+          p_seen: string;
+          p_status: string;
+          p_note?: string;
+          p_take_down?: boolean;
+        };
+        Returns: undefined;
+      };
       employer_for_job: {
         Args: { p_company: string; p_country?: string; p_location?: string };
         Returns: { slug: string; rating: number; review_count: number }[];

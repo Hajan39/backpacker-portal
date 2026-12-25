@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { type Browser, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -126,4 +127,24 @@ export async function member(name: string): Promise<Member> {
       .select("id")
   );
   return created;
+}
+
+/**
+ * No member can make themselves an admin, so this goes into the database of the
+ * throwaway stack (scripts/e2e/start-supabase.sh) directly.
+ */
+export function makeAdmin(id: string) {
+  execFileSync("docker", [
+    "exec",
+    "supabase_db_e2e",
+    "psql",
+    "-U",
+    "postgres",
+    "-d",
+    "postgres",
+    "-v",
+    "ON_ERROR_STOP=1",
+    "-c",
+    `update public.users set role = 'ADMIN' where id = '${id}'`,
+  ]);
 }

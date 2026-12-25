@@ -8,7 +8,6 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
-import { ReportLink } from "@/components/common/report-link";
 import {
   Avatar,
   Field,
@@ -19,6 +18,7 @@ import {
 } from "@/components/meet/meet-ui";
 import { RideFacts } from "@/components/meet/ride-summary";
 import { SEOHead } from "@/components/seo/seo-head";
+import { ReportButton } from "@/components/trust/report-button";
 import {
   answerRequest,
   cancelRide,
@@ -328,13 +328,12 @@ function Detail({ rideId, userId }: { rideId: string; userId: string }) {
             />
             <div className="flex flex-wrap items-center gap-4">
               <MessageButton memberId={ride.driver_id} />
-              <ReportLink path={`/rides/${ride.id}`} />
+              <ReportButton id={ride.id} type="ride" />
             </div>
           </>
         )}
       </section>
       {driving ? <DriverSide {...props} /> : <PassengerSide {...props} />}
-      {driving && <ReportLink path={`/rides/${ride.id}`} />}
     </>
   );
 }

@@ -39,6 +39,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "Zapůjčení {{title}} brzy začíná",
     rental_ends: "Zapůjčení {{title}} brzy končí",
     rental_overdue: "Věc {{title}} už měla být vrácená",
+    report_new: "Nahlášení čeká na moderátora",
     open: "Otevřít",
     reason:
       "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
@@ -92,6 +93,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "Die Ausleihe von {{title}} beginnt bald",
     rental_ends: "Die Ausleihe von {{title}} endet bald",
     rental_overdue: "{{title}} sollte schon zurück sein",
+    report_new: "Eine Meldung wartet auf die Moderation",
     open: "Öffnen",
     reason:
       "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
@@ -140,6 +142,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "The loan of {{title}} starts soon",
     rental_ends: "The loan of {{title}} ends soon",
     rental_overdue: "{{title}} should already be back",
+    report_new: "A report is waiting for a moderator",
     open: "Open",
     reason: "You get this because someone reacted to you on Backpacker Portal.",
     stop: "Stop these emails",
@@ -188,6 +191,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "El préstamo de {{title}} empieza pronto",
     rental_ends: "El préstamo de {{title}} termina pronto",
     rental_overdue: "La devolución de {{title}} está atrasada",
+    report_new: "Una denuncia espera a la moderación",
     open: "Abrir",
     reason:
       "Recibes este correo porque alguien te ha respondido en Backpacker Portal.",
@@ -240,6 +244,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "Le prêt de {{title}} commence bientôt",
     rental_ends: "Le prêt de {{title}} se termine bientôt",
     rental_overdue: "{{title}} devrait déjà être rendu",
+    report_new: "Un signalement attend la modération",
     open: "Ouvrir",
     reason:
       "Tu reçois cet e-mail parce que quelqu'un t'a répondu sur Backpacker Portal.",
@@ -295,6 +300,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "Il prestito di {{title}} inizia presto",
     rental_ends: "Il prestito di {{title}} finisce presto",
     rental_overdue: "La restituzione di {{title}} è in ritardo",
+    report_new: "Una segnalazione aspetta un moderatore",
     open: "Apri",
     reason:
       "Ricevi questa e-mail perché qualcuno ti ha risposto su Backpacker Portal.",
@@ -345,6 +351,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "{{title}}の貸し借りがまもなく始まります",
     rental_ends: "{{title}}の貸し借りがまもなく終わります",
     rental_overdue: "{{title}}の返却期限を過ぎています",
+    report_new: "モデレーターの確認を待つ報告があります",
     open: "開く",
     reason:
       "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
@@ -393,6 +400,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "{{title}} 대여가 곧 시작돼요",
     rental_ends: "{{title}} 대여가 곧 끝나요",
     rental_overdue: "{{title}}의 반납 기한이 지났어요",
+    report_new: "운영자를 기다리는 신고가 있어요",
     open: "열기",
     reason:
       "Backpacker Portal에서 누군가 회원님에게 반응해서 보내드리는 메일이에요.",
@@ -443,6 +451,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "De lening van {{title}} begint binnenkort",
     rental_ends: "De lening van {{title}} eindigt binnenkort",
     rental_overdue: "{{title}} had al terug moeten zijn",
+    report_new: "Een melding wacht op een moderator",
     open: "Openen",
     reason:
       "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
@@ -495,6 +504,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "Wypożyczenie rzeczy „{{title}}” wkrótce się zaczyna",
     rental_ends: "Wypożyczenie rzeczy „{{title}}” wkrótce się kończy",
     rental_overdue: "Rzecz „{{title}}” powinna już być zwrócona",
+    report_new: "Zgłoszenie czeka na moderatora",
     open: "Otwórz",
     reason:
       "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
@@ -544,6 +554,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "O empréstimo de {{title}} começa em breve",
     rental_ends: "O empréstimo de {{title}} termina em breve",
     rental_overdue: "A devolução de {{title}} está atrasada",
+    report_new: "Uma denúncia espera a moderação",
     open: "Abrir",
     reason:
       "Você recebeu este e-mail porque alguém interagiu com você no Backpacker Portal.",
@@ -593,6 +604,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "Скоро начинается аренда «{{title}}»",
     rental_ends: "Скоро заканчивается аренда «{{title}}»",
     rental_overdue: "Вещь «{{title}}» уже пора было вернуть",
+    report_new: "Сообщение ждёт модератора",
     open: "Открыть",
     reason:
       "Ты получаешь это письмо, потому что кто-то откликнулся тебе на Backpacker Portal.",
@@ -639,6 +651,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "การยืม {{title}} จะเริ่มเร็ว ๆ นี้",
     rental_ends: "การยืม {{title}} จะสิ้นสุดเร็ว ๆ นี้",
     rental_overdue: "{{title}} เลยกำหนดคืนแล้ว",
+    report_new: "มีรายงานรอผู้ดูแล",
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะมีคนตอบสนองต่อคุณบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
@@ -686,6 +699,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "{{title}} için ödünç süresi yakında başlıyor",
     rental_ends: "{{title}} için ödünç süresi yakında bitiyor",
     rental_overdue: "{{title}} çoktan iade edilmiş olmalıydı",
+    report_new: "Bir bildirim moderatör bekliyor",
     open: "Aç",
     reason:
       "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
@@ -735,6 +749,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "Lượt mượn {{title}} sắp bắt đầu",
     rental_ends: "Lượt mượn {{title}} sắp kết thúc",
     rental_overdue: "{{title}} đã quá hạn trả",
+    report_new: "Có báo cáo đang chờ người kiểm duyệt",
     open: "Mở",
     reason:
       "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
@@ -781,6 +796,7 @@ export const notificationTexts: Record<string, Texts> = {
     rental_starts: "{{title}}的借用即将开始",
     rental_ends: "{{title}}的借用即将结束",
     rental_overdue: "{{title}}已超过归还日期",
+    report_new: "有举报等待管理员处理",
     open: "打开",
     reason: "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
     stop: "不再接收此类邮件",

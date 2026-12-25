@@ -204,8 +204,7 @@
       "search": "통화 검색...",
       "notFound": "통화를 찾을 수 없습니다",
       "select": "통화 선택"
-    },
-    "report": "문제 신고"
+    }
   },
   "community": {
     "description": "다른 배낭여행자들과 교류하세요",
@@ -1913,7 +1912,8 @@
     "rental_completed": "{{title}} 대여가 완료됐어요",
     "rental_starts": "{{title}} 대여가 곧 시작돼요",
     "rental_ends": "{{title}} 대여가 곧 끝나요",
-    "rental_overdue": "{{title}}의 반납 기한이 지났어요"
+    "rental_overdue": "{{title}}의 반납 기한이 지났어요",
+    "report_new": "운영자를 기다리는 신고가 있어요"
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",

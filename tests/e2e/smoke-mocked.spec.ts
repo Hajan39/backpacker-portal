@@ -110,3 +110,19 @@ test("unknown route shows the not-found page", async ({ page }) => {
     /noindex/
   );
 });
+
+test("a visitor who wants to report something is told how", async ({
+  page,
+}) => {
+  await page.goto(`/marketplace/jobs/${JOBS[0].id}`);
+  await page.getByRole("button", { name: "Report a problem" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("Sign in to send a report.")).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "Write to us" })).toHaveAttribute(
+    "href",
+    "/info/contact"
+  );
+  await expect(dialog.getByRole("button", { name: "Send report" })).toHaveCount(
+    0
+  );
+});

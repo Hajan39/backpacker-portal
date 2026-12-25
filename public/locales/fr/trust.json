@@ -1,0 +1,46 @@
+{
+  "report": {
+    "button": "Signaler un problème",
+    "title": "Qu'est-ce qui ne va pas ?",
+    "reason": "Motif",
+    "reasons": {
+      "scam": "Fraude ou demande d'argent",
+      "fake": "Faux, ou appartient à quelqu'un d'autre",
+      "abuse": "Insultes ou menaces",
+      "illegal": "Contraire à la loi",
+      "spam": "Publicité ou messages répétés",
+      "other": "Autre chose"
+    },
+    "details": "Que s'est-il passé ? (facultatif)",
+    "privacy": "Seule la modération lit ton signalement. La personne concernée ne saura pas qui l'a envoyé.",
+    "send": "Envoyer le signalement",
+    "done": "Merci. La modération va regarder.",
+    "already": "Tu l'as déjà signalé. La modération va regarder.",
+    "failed": "Le signalement n'a pas pu être envoyé. Réessaie.",
+    "limit": "Tu as envoyé beaucoup de signalements aujourd'hui. Réessaie demain.",
+    "guest": "Connecte-toi pour signaler. Sans compte, tu peux nous écrire.",
+    "contact": "Nous écrire"
+  },
+  "trust": {
+    "title": "Ce que nous savons de ce membre",
+    "since": "Sur le portail depuis {{date}}",
+    "emailOn": "Adresse e-mail confirmée",
+    "emailOff": "Adresse e-mail non confirmée",
+    "emailNote": "Une adresse confirmée veut dire que la personne lit cette boîte. Cela ne prouve pas qui elle est.",
+    "deals": "Échanges terminés : {{deals}}, avec des personnes différentes : {{people}}",
+    "dealsNote": "Ventes et prêts que les deux parties ont confirmés ici.",
+    "noRatings": "Pas encore d'avis",
+    "note": "Nous ne vérifions ni l'identité ni le passé des membres. Rencontrez-vous dans un lieu public et regarde l'objet avant de payer."
+  },
+  "ratings": {
+    "basis": "Seules les personnes qui ont terminé une vente ou un prêt avec ce membre peuvent le noter.",
+    "sale": "Après une vente",
+    "rental": "Après un prêt",
+    "row": "{{stars}} ★ : {{total}}"
+  },
+  "settings": {
+    "deals": "Afficher sur mon profil combien d'échanges j'ai terminés",
+    "dealsNote": "Les autres voient le nombre de ventes et de prêts et avec combien de personnes. Jamais ce que c'était ni avec qui.",
+    "failed": "L'enregistrement a échoué. Réessaie."
+  }
+}

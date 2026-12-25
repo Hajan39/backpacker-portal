@@ -1,0 +1,46 @@
+{
+  "report": {
+    "button": "Report a problem",
+    "title": "What is wrong?",
+    "reason": "Reason",
+    "reasons": {
+      "scam": "Fraud or a demand for money",
+      "fake": "Not real, or somebody else's",
+      "abuse": "Insults or threats",
+      "illegal": "Against the law",
+      "spam": "Advertising or repeated posts",
+      "other": "Something else"
+    },
+    "details": "What happened? (optional)",
+    "privacy": "Only moderators read your report. The person it is about is not told who sent it.",
+    "send": "Send report",
+    "done": "Thank you. A moderator will look at it.",
+    "already": "You have already reported this. A moderator will look at it.",
+    "failed": "The report could not be sent. Please try again.",
+    "limit": "You have sent many reports today. Please try again tomorrow.",
+    "guest": "Sign in to send a report. Without an account you can write to us.",
+    "contact": "Write to us"
+  },
+  "trust": {
+    "title": "What we know about this member",
+    "since": "On the portal since {{date}}",
+    "emailOn": "E-mail address confirmed",
+    "emailOff": "E-mail address not confirmed",
+    "emailNote": "A confirmed address means they can read that mailbox. It does not prove who they are.",
+    "deals": "Finished deals: {{deals}}, with different people: {{people}}",
+    "dealsNote": "Sales and loans that both sides confirmed here.",
+    "noRatings": "No ratings yet",
+    "note": "We do not check anybody's identity or past. Meet in a public place and see the thing before you pay."
+  },
+  "ratings": {
+    "basis": "Only people who finished a sale or a loan with this member can rate them.",
+    "sale": "After a sale",
+    "rental": "After a loan",
+    "row": "{{stars}} ★: {{total}}"
+  },
+  "settings": {
+    "deals": "Show on my profile how many deals I have finished",
+    "dealsNote": "Others see the number of sales and loans and with how many people. Never what they were or with whom.",
+    "failed": "This could not be saved. Please try again."
+  }
+}

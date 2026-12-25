@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { PushToggle } from "@/components/common/push-toggle";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { SettingsPageSEO } from "@/components/seo/seo-wrapper";
+import { ShowDealsToggle } from "@/components/trust/show-deals-toggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Toggle } from "@/components/ui/toggle";
@@ -310,6 +311,7 @@ const SettingsPage: React.FC = () => {
                       </option>
                     </select>
                   </div>
+                  <ShowDealsToggle userId={currentUser.id} />
                 </CardContent>
               </Card>
             )}

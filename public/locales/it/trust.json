@@ -1,0 +1,46 @@
+{
+  "report": {
+    "button": "Segnala un problema",
+    "title": "Che cosa non va?",
+    "reason": "Motivo",
+    "reasons": {
+      "scam": "Truffa o richiesta di denaro",
+      "fake": "Non è reale o è di qualcun altro",
+      "abuse": "Insulti o minacce",
+      "illegal": "Contro la legge",
+      "spam": "Pubblicità o messaggi ripetuti",
+      "other": "Altro"
+    },
+    "details": "Che cosa è successo? (facoltativo)",
+    "privacy": "Solo i moderatori leggono la tua segnalazione. La persona interessata non saprà chi l'ha inviata.",
+    "send": "Invia segnalazione",
+    "done": "Grazie. Un moderatore controllerà.",
+    "already": "L'hai già segnalato. Un moderatore controllerà.",
+    "failed": "Impossibile inviare la segnalazione. Riprova.",
+    "limit": "Oggi hai inviato molte segnalazioni. Riprova domani.",
+    "guest": "Accedi per segnalare. Senza un account puoi scriverci.",
+    "contact": "Scrivici"
+  },
+  "trust": {
+    "title": "Che cosa sappiamo di questo membro",
+    "since": "Sul portale da {{date}}",
+    "emailOn": "Indirizzo e-mail confermato",
+    "emailOff": "Indirizzo e-mail non confermato",
+    "emailNote": "Un indirizzo confermato vuol dire che la persona legge quella casella. Non dimostra chi è.",
+    "deals": "Affari conclusi: {{deals}}, con persone diverse: {{people}}",
+    "dealsNote": "Vendite e prestiti confermati qui da entrambe le parti.",
+    "noRatings": "Ancora nessuna valutazione",
+    "note": "Non controlliamo l'identità né il passato di nessuno. Incontratevi in un luogo pubblico e guarda l'oggetto prima di pagare."
+  },
+  "ratings": {
+    "basis": "Può valutare solo chi ha concluso una vendita o un prestito con questo membro.",
+    "sale": "Dopo una vendita",
+    "rental": "Dopo un prestito",
+    "row": "{{stars}} ★: {{total}}"
+  },
+  "settings": {
+    "deals": "Mostra sul mio profilo quanti affari ho concluso",
+    "dealsNote": "Gli altri vedono il numero di vendite e prestiti e con quante persone. Mai che cosa fosse o con chi.",
+    "failed": "Salvataggio non riuscito. Riprova."
+  }
+}
