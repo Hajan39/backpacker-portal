@@ -36,7 +36,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
       <section>
         <div className="mx-auto max-w-7xl px-4 pt-6 pb-2 sm:px-6 sm:pt-12 lg:px-8">
           {badge && (
-            <span className="mb-3 inline-block rounded-full bg-primary px-3 py-1 font-semibold text-primary text-xs uppercase tracking-wide">
+            <span className="mb-3 inline-block rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground text-xs uppercase tracking-wide">
               {badge}
             </span>
           )}
