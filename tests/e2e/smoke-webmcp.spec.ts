@@ -35,7 +35,7 @@ test("offers tools to an assistant in the browser", async ({ page }) => {
   }
   await page.goto("/");
   await page.waitForFunction(
-    () => (window as unknown as { seen: Seen }).seen.tools.length === 4
+    () => (window as unknown as { seen: Seen }).seen.tools.length === 5
   );
   const answer = await page.evaluate(() =>
     (window as unknown as { seen: Seen }).seen.tools
