@@ -75,6 +75,10 @@ body {
       transparent 60%
     ), var(--background);
 }
+/* On a dark page the clay is a brown stain. */
+.dark .bg-page-wash {
+  background: var(--background);
+}
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
@@ -179,6 +183,20 @@ body {
 
 /* iOS specific fixes */
 @supports (-webkit-touch-callout: none) {
+  /* Safari gives dates a width of their own, which sticks out of the form. */
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 2.75rem;
+  }
+  ::-webkit-date-and-time-value {
+    text-align: start;
+  }
+
   /* iOS Safari specific styles */
   .ios-fix {
     -webkit-appearance: none;

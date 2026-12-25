@@ -58,7 +58,6 @@
     "conditionsHint": "What belongs to it, how to treat it. Everybody sees this, so no address or phone number.",
     "save": "Save lending",
     "saved": "Lending was saved.",
-    "vehicle": "Vehicles cannot be lent here, because insurance and liability are not something this site can take care of.",
     "off": "If you switch it off, open requests are declined. Approved loans stay."
   },
   "blocks": {

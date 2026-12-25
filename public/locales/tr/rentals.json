@@ -58,7 +58,6 @@
     "conditionsHint": "Yanında neler var, nasıl kullanılmalı. Bunu herkes görür, bu yüzden adres ya da telefon yazma.",
     "save": "Ayarları kaydet",
     "saved": "Ödünç verme ayarları kaydedildi.",
-    "vehicle": "Araçlar burada ödünç verilemez, çünkü sigorta ve sorumluluk bu sitenin üstlenebileceği konular değil.",
     "off": "Kapatırsan açık istekler reddedilir. Onaylanmış olanlar geçerli kalır."
   },
   "blocks": {

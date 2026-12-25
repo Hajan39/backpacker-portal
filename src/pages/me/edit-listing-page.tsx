@@ -19,6 +19,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
   deleteListing,
+  getListingOffers,
   getListingWithDetails,
   publishListing,
   unpublishListing,
@@ -42,6 +43,12 @@ const EditListingPage: React.FC = () => {
   } = useQuery({
     queryKey: ["listing", id],
     queryFn: () => getListingWithDetails(id),
+  });
+  // The same key as OffersList, so it is loaded once.
+  const { data: offers = [] } = useQuery({
+    queryKey: ["offers", id],
+    queryFn: () => getListingOffers(id),
+    enabled: listing?.status === "for_sale",
   });
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
@@ -182,7 +189,7 @@ const EditListingPage: React.FC = () => {
       />
       {/* Back Button */}
       <Button
-        className="mb-6 flex items-center gap-2"
+        className="-mt-4 -ml-4 mb-4 flex items-center gap-2"
         onClick={() => navigate({ to: "/me/listings" })}
         variant="ghost"
       >
@@ -193,10 +200,7 @@ const EditListingPage: React.FC = () => {
       {/* Header with Delete Button */}
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-bold text-2xl text-foreground">
-            {t("listings.edit.title", "Edit Listing")}
-          </h1>
-          <Badge className="mt-2" variant="secondary">
+          <Badge variant="secondary">
             {listing.status ? getListingStatusLabel(t, listing.status) : ""}
           </Badge>
         </div>
@@ -217,23 +221,9 @@ const EditListingPage: React.FC = () => {
         </div>
       )}
 
-      {/* Form */}
       <div className="space-y-8">
-        <ListingForm
-          cancelLabel={t("common.cancel", "Cancel")}
-          initialValues={listingToFormData(listing)}
-          onCancel={() => navigate({ to: "/me/listings" })}
-          onSubmit={handleSubmit}
-          submitLabel={t("common.saveChanges", "Save Changes")}
-        />
-
-        {isFeatureEnabled("rentals") &&
-          (listing.status === "owned" || listing.status === "for_sale") && (
-            <RentalSettings listing={listing} />
-          )}
-
-        {/* Offers Section */}
-        {listing.status === "for_sale" && (
+        {/* Somebody is waiting for an answer, so this goes first. */}
+        {listing.status === "for_sale" && offers.length > 0 && (
           <Card>
             <CardHeader>
               <CardTitle>
@@ -249,6 +239,20 @@ const EditListingPage: React.FC = () => {
             </CardContent>
           </Card>
         )}
+
+        <ListingForm
+          cancelLabel={t("common.cancel", "Cancel")}
+          initialValues={listingToFormData(listing)}
+          onCancel={() => navigate({ to: "/me/listings" })}
+          onSubmit={handleSubmit}
+          submitLabel={t("common.saveChanges", "Save Changes")}
+        />
+
+        {isFeatureEnabled("rentals") &&
+          listing.category !== "vehicle" &&
+          (listing.status === "owned" || listing.status === "for_sale") && (
+            <RentalSettings listing={listing} />
+          )}
 
         {/* Transfer Status Section */}
         {listing.status === "pending_transfer" && currentUser && (

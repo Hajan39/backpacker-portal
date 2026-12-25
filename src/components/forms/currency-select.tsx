@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useCallback, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Label } from "@/components/ui/label";
 import {
@@ -41,7 +41,13 @@ export function CurrencySelect({
   error,
   showSearch = false,
 }: CurrencySelectProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = i18n.resolvedLanguage ?? "en";
+  const currencyName = useCallback(
+    (code: string) =>
+      new Intl.DisplayNames([language], { type: "currency" }).of(code) ?? code,
+    [language]
+  );
   const id = useId();
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -74,9 +80,10 @@ export function CurrencySelect({
       (currency) =>
         currency.code.toLowerCase().includes(query) ||
         currency.name.toLowerCase().includes(query) ||
+        currencyName(currency.code).toLowerCase().includes(query) ||
         currency.symbol_native.includes(query)
     );
-  }, [searchQuery, popularCurrencies]);
+  }, [searchQuery, popularCurrencies, currencyName]);
 
   const filteredOther = useMemo(() => {
     if (!searchQuery) {
@@ -88,9 +95,10 @@ export function CurrencySelect({
       (currency) =>
         currency.code.toLowerCase().includes(query) ||
         currency.name.toLowerCase().includes(query) ||
+        currencyName(currency.code).toLowerCase().includes(query) ||
         currency.symbol_native.includes(query)
     );
-  }, [searchQuery, otherCurrencies]);
+  }, [searchQuery, otherCurrencies, currencyName]);
 
   const selectedCurrency = value ? getCurrency(value) : undefined;
 
@@ -127,7 +135,8 @@ export function CurrencySelect({
                   {selectedCurrency.symbol_native}
                 </span>
                 <span className="text-muted-foreground">
-                  {selectedCurrency.code} - {selectedCurrency.name}
+                  {selectedCurrency.code} -{" "}
+                  {currencyName(selectedCurrency.code)}
                 </span>
               </span>
             )}
@@ -161,7 +170,7 @@ export function CurrencySelect({
                       {currency.symbol_native}
                     </span>
                     <span>
-                      {currency.code} - {currency.name}
+                      {currency.code} - {currencyName(currency.code)}
                     </span>
                   </span>
                 </SelectItem>
@@ -185,7 +194,7 @@ export function CurrencySelect({
                       {currency.symbol_native}
                     </span>
                     <span>
-                      {currency.code} - {currency.name}
+                      {currency.code} - {currencyName(currency.code)}
                     </span>
                   </span>
                 </SelectItem>

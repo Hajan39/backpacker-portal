@@ -1170,7 +1170,8 @@
       "loadingGallery": "Ładowanie galerii…",
       "onlySave": "Tylko zapisz. Wypożyczanie możesz ustawić później.",
       "whatNext": "Co chcesz z tym zrobić?",
-      "moreVehicle": "Więcej o pojeździe (opcjonalnie)"
+      "moreVehicle": "Więcej o pojeździe (opcjonalnie)",
+      "onlySaveVehicle": "Tylko zapisz"
     },
     "my": {
       "badge": "Twój rynek",

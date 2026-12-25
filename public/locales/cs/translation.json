@@ -1169,7 +1169,8 @@
       "loadingGallery": "Načítání galerie…",
       "onlySave": "Jen uložit. Půjčování můžete nastavit potom.",
       "whatNext": "Co s tím chcete udělat?",
-      "moreVehicle": "Další údaje o vozidle (nepovinné)"
+      "moreVehicle": "Další údaje o vozidle (nepovinné)",
+      "onlySaveVehicle": "Jen uložit"
     },
     "my": {
       "badge": "Vaše tržiště",

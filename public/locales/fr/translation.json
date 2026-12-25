@@ -1168,7 +1168,8 @@
       "loadingGallery": "Chargement de la galerie…",
       "onlySave": "Seulement l’enregistrer. Tu pourras régler le prêt ensuite.",
       "whatNext": "Que veux-tu en faire ?",
-      "moreVehicle": "Plus de détails sur le véhicule (facultatif)"
+      "moreVehicle": "Plus de détails sur le véhicule (facultatif)",
+      "onlySaveVehicle": "Seulement l’enregistrer"
     },
     "my": {
       "badge": "Ton marché",

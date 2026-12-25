@@ -269,9 +269,7 @@ export function RentalSettings({ listing }: { listing: ListingWithDetails }) {
   let content = (
     <p className="text-foreground">{t("translation:common.loading")}</p>
   );
-  if (listing.category === "vehicle") {
-    content = <p className="text-foreground">{t("offer.vehicle")}</p>;
-  } else if (offer.isError) {
+  if (offer.isError) {
     content = <ErrorText>{t("loadError")}</ErrorText>;
   } else if (offer.data !== undefined) {
     content = (

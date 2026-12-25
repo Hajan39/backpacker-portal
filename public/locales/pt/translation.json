@@ -1168,7 +1168,8 @@
       "loadingGallery": "Carregando galeria…",
       "onlySave": "Apenas salvar. O empréstimo pode ser configurado depois.",
       "whatNext": "O que você quer fazer com ele?",
-      "moreVehicle": "Mais dados do veículo (opcional)"
+      "moreVehicle": "Mais dados do veículo (opcional)",
+      "onlySaveVehicle": "Apenas salvar"
     },
     "my": {
       "badge": "Seu mercado",
