@@ -102,7 +102,9 @@ create policy question_revisions_select on public.question_revisions
 create function private.question_author(p_author uuid)
 returns table (id uuid, name text)
 language sql stable security definer set search_path = '' as $$
-  select u.id, coalesce(u.display_name, u.name) from public.users u
+  -- A name may be the address somebody signed up with.
+  select u.id, case when x.name like '%@%' then split_part(x.name, '@', 1) else x.name end
+  from public.users u cross join lateral (select coalesce(u.display_name, u.name) as name) x
   where u.id = p_author and private.sees_member(u.id);
 $$;
 
