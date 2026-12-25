@@ -20,7 +20,7 @@ type Tool = {
   }>;
 };
 
-const NAMES = ["search_jobs", "get_job", "job_overview", "travel_work_guides"];
+const NAMES = ["search_jobs", "get_job", "job_overview", "search_listings", "travel_work_guides"];
 const fetched = vi.fn();
 
 /** Like a browser: a name fits once, and refusals come as a rejection. */

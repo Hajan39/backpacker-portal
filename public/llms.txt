@@ -10,12 +10,18 @@
 
 - MCP server (Streamable HTTP, no login, read-only):
   https://www.backpackerportal.com/mcp
-  Tools: search_jobs, get_job, job_overview, travel_work_guides
+  Tools: search_jobs, get_job, job_overview, search_listings (gear and vehicles
+  for sale, gear to borrow), travel_work_guides
+  How to connect an assistant: https://www.backpackerportal.com/ai
   Server card: https://www.backpackerportal.com/.well-known/mcp/server-card.json
   The same tools are offered to assistants built into a browser (WebMCP).
 - JSON search: https://www.backpackerportal.com/jobs/search.json?q=barista&country=NZ&perks=accommodation
 - Markdown search: https://www.backpackerportal.com/jobs/search.md?country=AU&category=agriculture
 - RSS of any search: https://www.backpackerportal.com/jobs/feed.xml?country=CA&perks=ski
+
+Free and without a key. Please keep to about 20 searches a minute, use filters
+instead of reading everything, and wait as long as `Retry-After` says after a
+429. Personal and scheduled searches are welcome; copying the database is not.
 
 All filters are optional and combined with AND:
 

@@ -181,11 +181,12 @@ export type JobRow = {
   apply_url: string | null;
   source: string | null;
   created_at: string | null;
+  updated_at?: string | null;
   valid_until: string | null;
 };
 
 export const JOB_COLUMNS =
-  "id,title,company,location,country,category,duration,perks,salary_amount,salary_currency,salary_frequency,description,apply_url,source,created_at,valid_until";
+  "id,title,company,location,country,category,duration,perks,salary_amount,salary_currency,salary_frequency,description,apply_url,source,created_at,updated_at,valid_until";
 
 export type JobQuery = {
   q?: string;
@@ -373,6 +374,8 @@ export function publicJob(job: JobRow, descriptionLength = 300) {
     duration: job.duration || null,
     perks: job.perks ?? [],
     posted: job.created_at?.slice(0, 10) ?? null,
+    updated: job.updated_at?.slice(0, 10) ?? null,
+    validUntil: job.valid_until ?? null,
     source: job.source,
     description: plainText(job.description, descriptionLength),
     url: jobUrl(job.id),

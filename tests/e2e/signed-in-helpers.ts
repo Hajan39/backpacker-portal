@@ -164,3 +164,32 @@ export function makeAdmin(id: string) {
     `update public.users set role = 'ADMIN' where id = '${id}'`,
   ]);
 }
+
+/** Something a member sells. */
+export async function newListing(
+  seller: Member,
+  values: { title: string; category: string; price: number }
+): Promise<string> {
+  const listing = await must(
+    seller.db
+      .from("listings")
+      .insert({
+        owner_id: seller.id,
+        title: values.title,
+        description: "Used for one summer, no damage.",
+        category: values.category,
+        condition: "good",
+        photos: [],
+        status: "for_sale",
+      })
+      .select("id")
+      .single()
+  );
+  await must(
+    seller.db
+      .from("listing_sales")
+      .insert({ listing_id: listing.id, price: values.price, currency: "EUR" })
+      .select("id")
+  );
+  return listing.id;
+}
