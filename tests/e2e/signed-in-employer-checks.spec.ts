@@ -86,7 +86,15 @@ test("an employer is checked, marked and revoked", async ({ browser }) => {
       .eq("id", check.id),
     boss.db
       .from("employer_verifications")
-      .insert({ ...check, id: randomUUID(), status: "approved" } as never),
+      .insert({
+        member_id: boss.id,
+        name: "Another farm",
+        town: "Auckland",
+        country_code: "NZ",
+        register_url: "https://register.example/2",
+        position: "Owner",
+        status: "approved",
+      } as never),
     boss.db
       .from("employer_verification_events")
       .insert({ verification_id: check.id } as never),
