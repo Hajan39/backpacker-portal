@@ -10,11 +10,13 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import sharp from "sharp";
 
 const require = createRequire(import.meta.url);
 const OUT = fileURLToPath(
   new URL("../../docs/marketing/images/", import.meta.url)
 );
+const PUBLIC = fileURLToPath(new URL("../../public/images/", import.meta.url));
 const REFUSE = /^(Essential Only|Pouze nezbytné)$/;
 const SITE = "https://www.backpackerportal.com";
 const data = (type, bytes) =>
@@ -29,6 +31,12 @@ const font = (name) =>
 const logo = data(
   "image/svg+xml",
   readFileSync(new URL("../../public/icons/icon.svg", import.meta.url))
+);
+
+// By the owner of the site; the number plate is painted over.
+const motorbike = data(
+  "image/webp",
+  readFileSync(new URL("./photos/motorbike.webp", import.meta.url))
 );
 
 const PHONES = {
@@ -178,8 +186,20 @@ const cover = (text) =>
   page(
     1640,
     624,
-    "body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center}h1{font-size:76px;max-width:1060px}.brand{font-size:44px}",
+    `body.dark{background:linear-gradient(#17231fa6,#17231fa6),url(${motorbike}) 50% 62%/cover}
+     body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center}h1{font-size:76px;max-width:1060px}.brand{font-size:44px}`,
     `<body class="dark">${brand}<h1>${text}</h1>`
+  );
+
+// What people see when somebody shares a link to the site.
+const card = () =>
+  page(
+    1200,
+    630,
+    `body{background:#17231f;color:#fff;padding:64px 0 0 72px}
+     h1{margin-top:76px;font-size:78px;width:560px}p{margin-top:32px;font-size:31px;color:#b5c6be;width:500px}
+     .photo{position:absolute;right:0;top:0;width:560px;height:630px;background:url(${motorbike}) 68% 50%/cover;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}`,
+    `<body><div class="photo"></div>${brand}<h1>Work, travel and life on the road</h1><p>Jobs, gear, rides, trips and people who have been there.</p>`
   );
 
 const browser = await chromium.launch({
@@ -204,11 +224,14 @@ async function shoot({ path, locale }) {
   return data("image/png", image);
 }
 
-async function draw(name, width, height, html) {
+async function draw(name, width, height, html, folder = OUT) {
   const tab = await browser.newPage({ viewport: { width, height } });
   await tab.setContent(html, { waitUntil: "load" });
   await tab.evaluate(() => document.fonts.ready);
-  await tab.screenshot({ path: `${OUT}${name}.png` });
+  // A palette makes the photos a third of the size.
+  await sharp(await tab.screenshot())
+    .png({ palette: true, quality: 92, effort: 8 })
+    .toFile(`${folder}${name}.png`);
   await tab.close();
 }
 
@@ -220,6 +243,7 @@ await Promise.all([
   draw("sell-en", 1080, 1350, sell(COPY.en.sell)),
   draw("car-guide-en", 1080, 1350, guide()),
   draw("cover-cs", 1640, 624, cover(COPY.cs.cover)),
+  draw("og-card", 1200, 630, card(), PUBLIC),
   draw("cover-en", 1640, 624, cover(COPY.en.cover)),
 ]);
 await browser.close();

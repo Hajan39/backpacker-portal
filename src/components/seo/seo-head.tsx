@@ -85,7 +85,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   title,
   description,
   keywords = [],
-  ogImage = "/images/backpacker.webp",
+  ogImage = "/images/og-card.png",
   canonicalUrl,
   structuredData,
   ogType = "website",

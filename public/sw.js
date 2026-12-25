@@ -1,7 +1,7 @@
 // Deliberately small: it shows an offline page and push notifications.
 // It never caches the app or API responses. An earlier version did, and
 // people were left with stale pages, so every other cache is deleted.
-const CACHE = "offline-v1";
+const CACHE = "offline-v2";
 const OFFLINE_URL = "/offline.html";
 const FALLBACK_TEXT = "There is something new for you";
 
