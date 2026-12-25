@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { THEME_SCRIPT, THEME_STYLE } from "../../api/_site.ts";
 
@@ -119,4 +119,19 @@ it("components name a colour by its meaning, not by its shade", () => {
     // Nothing found.
   }
   expect(found).toBe("");
+});
+
+it("no text has the colour of its own background", () => {
+  const bad = globSync("src/**/*.tsx").flatMap((file) =>
+    [...readFileSync(file, "utf8").matchAll(/["`]([^"`\n]*)["`]/g)]
+      .map(([, classes]) => classes.split(" "))
+      .filter((classes) =>
+        ["primary", "accent", "success", "warning", "danger", "info"].some(
+          (name) =>
+            classes.includes(`bg-${name}`) && classes.includes(`text-${name}`)
+        )
+      )
+      .map((classes) => `${file}: ${classes.join(" ")}`)
+  );
+  expect(bad).toEqual([]);
 });
