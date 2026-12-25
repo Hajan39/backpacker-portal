@@ -66,11 +66,14 @@ test("an assistant finds adverts on offer and nothing hidden", async () => {
   // To borrow, only once the owner offers it.
   expect(await search({ query: word, kind: "rental" })).toEqual([]);
   await done(
-    seller.db.from("listing_rentals").insert({
-      listing_id: hidden,
-      active: true,
-      price_per_day: 5,
-      currency: "EUR",
+    seller.db.rpc("set_rental_offer", {
+      p_listing: hidden,
+      p_active: true,
+      p_price: 5,
+      p_deposit: 0,
+      p_currency: "EUR",
+      p_min_days: 1,
+      p_max_days: 30,
     })
   );
   expect(await search({ query: word, kind: "rental" })).toMatchObject([
