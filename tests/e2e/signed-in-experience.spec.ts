@@ -71,6 +71,10 @@ test("a member shows one section and nothing else", async ({ browser }) => {
     )
     .toEqual(["Kiwi picking"]);
 
+  const invited = await anonymous().rpc("get_referral_count", {
+    uid: owner.id,
+  });
+  expect(invited.error).toBeNull();
   await guest.goto(`/users/${owner.id}`);
   const portfolio = guest.getByTestId("portfolio");
   await expect(portfolio).toContainText("2023–2024");
