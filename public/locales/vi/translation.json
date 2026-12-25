@@ -578,8 +578,6 @@
       "dataActions": "Thao tác dữ liệu",
       "deleteData": "Xóa dữ liệu của tôi",
       "exportData": "Xuất dữ liệu của tôi",
-      "marketing": "Cookie tiếp thị",
-      "marketingDescription": "Dùng để hiển thị quảng cáo cá nhân hóa",
       "requestData": "Yêu cầu thay đổi dữ liệu",
       "save": "Lưu cài đặt",
       "thirdParty": "Dịch vụ bên thứ ba",
@@ -598,9 +596,7 @@
       "save": "Lưu tùy chọn",
       "categories": {
         "necessary": "Cần thiết (luôn bật)",
-        "functional": "Chức năng",
-        "analytics": "Phân tích",
-        "marketing": "Tiếp thị"
+        "analytics": "Phân tích"
       }
     }
   },
@@ -1500,10 +1496,6 @@
       "analyticsDesc": "Giúp chúng tôi cải thiện trang web",
       "essential": "Cookie thiết yếu",
       "essentialDesc": "Bắt buộc để trang web hoạt động",
-      "functional": "Cookie chức năng",
-      "functionalDesc": "Ghi nhớ tùy chọn của bạn",
-      "marketing": "Cookie tiếp thị",
-      "marketingDesc": "Quảng cáo cá nhân hóa",
       "title": "Cookie và quyền riêng tư"
     },
     "description": "Quản lý tùy chọn của bạn",
