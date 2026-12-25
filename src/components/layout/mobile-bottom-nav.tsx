@@ -1,12 +1,7 @@
-import { Link, useLocation } from "@tanstack/react-router";
-import {
-  BookOpen,
-  Briefcase,
-  Ellipsis,
-  Map as MapIcon,
-  ShoppingBag,
-} from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Ellipsis, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useMainAreas } from "./main-areas";
 import { OPEN_MOBILE_MENU_EVENT } from "./menu-events";
 
 const ITEM_CLASS =
@@ -17,7 +12,7 @@ function ItemBody({
   label,
   active = false,
 }: {
-  Icon: typeof Briefcase;
+  Icon: LucideIcon;
   label: string;
   active?: boolean;
 }) {
@@ -42,42 +37,12 @@ function ItemBody({
   );
 }
 
-const MARKET = /^\/marketplace\/(listings|rentals)/;
-const TRIPS = /^\/travel(\/|$)/;
-
 const itemClass = (active: boolean) =>
   `${ITEM_CLASS} ${active ? "text-primary" : "text-muted-foreground hover:text-primary"}`;
 
 export const MobileBottomNav: React.FC = () => {
   const { t } = useTranslation();
-  const { pathname } = useLocation();
-  // What people come for. What they saved is under More.
-  const tabs = [
-    {
-      to: "/marketplace/jobs",
-      Icon: Briefcase,
-      label: t("nav.mobile.jobs", "Jobs"),
-      active: pathname.startsWith("/marketplace/jobs"),
-    },
-    {
-      to: "/marketplace/listings",
-      Icon: ShoppingBag,
-      label: t("nav.mobile.market", "Market"),
-      active: MARKET.test(pathname),
-    },
-    {
-      to: "/travel",
-      Icon: MapIcon,
-      label: t("nav.mobile.trips", "Trips"),
-      active: TRIPS.test(pathname),
-    },
-    {
-      to: "/guides",
-      Icon: BookOpen,
-      label: t("nav.mobile.guides", "Guides"),
-      active: pathname.startsWith("/guides"),
-    },
-  ] as const;
+  const tabs = useMainAreas();
 
   return (
     <nav

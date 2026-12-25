@@ -1,18 +1,26 @@
 import { Link, useParams } from "@tanstack/react-router";
+import { useMemo } from "react";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
-import { formatDay } from "@/pages/tools/format";
-import { findGuide, guideSources, SOURCES } from "../../../api/_guides";
+import {
+  findGuide,
+  guideAlternates,
+  guideDay,
+  guidePath,
+  guideSources,
+  LABELS,
+  SOURCES,
+} from "../../../api/_guides";
 import { GuideBlock, Inline, LINK, Refs } from "./guide-blocks";
-import { LABELS } from "./labels";
 import { useGuideText } from "./use-guide-text";
 
 const H2 = "border-border border-t pt-6 font-bold text-2xl text-foreground";
 
 const GuidePage: React.FC = () => {
-  const { slug } = useParams({ from: "/guides/$slug" });
-  const { text, language, loading } = useGuideText();
+  const { slug = "", lang } = useParams({ strict: false });
+  const { text, language, loading } = useGuideText(lang, slug);
+  const alternates = useMemo(() => guideAlternates(slug), [slug]);
   const guide = findGuide(slug);
   if (!guide) {
     return null;
@@ -25,8 +33,7 @@ const GuidePage: React.FC = () => {
     );
   }
   const order = guideSources(guide);
-  // The Thai texts use the same years as the official pages.
-  const date = formatDay(guide.updated, `${language}-u-ca-gregory`);
+  const date = guideDay(guide.updated, language);
   const source = text(LABELS.source);
   const contents = [
     ...guide.sections.map(({ id, heading }) => [id, heading]),
@@ -39,13 +46,14 @@ const GuidePage: React.FC = () => {
   return (
     <PageLayout maxWidth="lg" title={text(guide.title)}>
       <SEOHead
+        alternates={alternates}
         description={text(guide.description)}
         ogType="article"
         title={text(guide.title)}
       />
       <article className="wrap-anywhere space-y-6 text-foreground leading-relaxed [&_[id]]:scroll-mt-24">
         <p className="text-muted-foreground text-sm">
-          <Link className={LINK} to="/guides">
+          <Link className={LINK} to={guidePath(language)}>
             {text(LABELS.all)}
           </Link>{" "}
           · {text(LABELS.updated, { date })}

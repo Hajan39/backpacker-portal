@@ -1,9 +1,13 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { type Block, GUIDES } from "../../api/_guides";
-import { LABELS } from "../../src/pages/guides/labels";
+import {
+  type Block,
+  GUIDE_LANGUAGES,
+  GUIDES,
+  LABELS,
+} from "../../api/_guides";
 
-const DIR = "src/pages/guides/translations";
+const DIR = "public/guide-texts";
 const LANGUAGES = readdirSync("public/locales").filter((l) => l !== "en");
 
 const blockTexts = (block: Block): string[] => {
@@ -49,6 +53,15 @@ const marks = (text: string) => [
 ];
 
 describe("guides in other languages", () => {
+  it("cover every language of the site", () => {
+    expect([...GUIDE_LANGUAGES].sort()).toEqual([...LANGUAGES].sort());
+    const { rewrites } = JSON.parse(readFileSync("vercel.json", "utf8"));
+    const rule = `/:lang(${GUIDE_LANGUAGES.join("|")})/guides`;
+    const sources = rewrites.map((r: { source: string }) => r.source);
+    expect(sources).toContain(rule);
+    expect(sources).toContain(`${rule}/:slug`);
+  });
+
   it.each(LANGUAGES)("%s says the same as the English text", (language) => {
     const texts: Record<string, string> = JSON.parse(
       readFileSync(`${DIR}/${language}.json`, "utf8")

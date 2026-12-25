@@ -1,13 +1,20 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useParams } from "@tanstack/react-router";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
-import { GUIDES } from "../../../api/_guides";
-import { LABELS } from "./labels";
+import {
+  GUIDES,
+  guideAlternates,
+  guidePath,
+  LABELS,
+} from "../../../api/_guides";
 import { useGuideText } from "./use-guide-text";
 
+const ALTERNATES = guideAlternates();
+
 const GuidesPage: React.FC = () => {
-  const { text, loading } = useGuideText();
+  const { lang } = useParams({ strict: false });
+  const { text, language, loading } = useGuideText(lang);
   if (loading) {
     return (
       <PageLayout maxWidth="lg">
@@ -21,14 +28,17 @@ const GuidesPage: React.FC = () => {
       maxWidth="lg"
       title={text(LABELS.index)}
     >
-      <SEOHead description={text(LABELS.intro)} title={text(LABELS.index)} />
+      <SEOHead
+        alternates={ALTERNATES}
+        description={text(LABELS.intro)}
+        title={text(LABELS.index)}
+      />
       <ul className="grid gap-4 sm:grid-cols-2">
         {GUIDES.map(({ slug, title, description }) => (
           <li key={slug}>
             <Link
               className="block h-full rounded-xl border border-border bg-card p-5 hover:border-primary"
-              params={{ slug }}
-              to="/guides/$slug"
+              to={guidePath(language, slug)}
             >
               <h2 className="mb-1 font-semibold text-lg text-primary">
                 {text(title)}

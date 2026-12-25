@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type Block,
@@ -75,7 +76,7 @@ const jsonLd = (html: string) =>
 describe("guide content", () => {
   it("has the ten guides with unique slugs", () => {
     expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(10);
-    expect(guideUrls).toHaveLength(11);
+    expect(guideUrls).toHaveLength(11 * 16);
     expect(guideSummaries).toHaveLength(10);
   });
 
@@ -160,7 +161,7 @@ describe("escaping", () => {
 });
 
 const SHELL =
-  '<html><head><title>x</title></head><body><div id="root"></div><script src="/app.js"></script></body></html>';
+  '<html lang="en"><head><title>x</title></head><body><div id="root"></div><script src="/app.js"></script></body></html>';
 
 describe("handler", () => {
   beforeEach(() => {
@@ -168,6 +169,43 @@ describe("handler", () => {
   });
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it("serves the guide in the language of the address", async () => {
+    const texts = readFileSync("public/guide-texts/cs.json", "utf8");
+    const site = (translation: () => Response) =>
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: URL) =>
+          url.pathname === "/guide-texts/cs.json"
+            ? translation()
+            : new Response(SHELL)
+        )
+      );
+    site(() => new Response(texts));
+    const path = "/api/guides?lang=cs&slug=working-holiday-canada";
+    const canonical = "https://www.backpackerportal.com/cs/guides/working-holiday-canada";
+    const html = await (await get(path)).text();
+    expect(html).toContain('<html lang="cs"');
+    expect(html).toContain("Minimální mzda podle provincií");
+    expect(html).toContain("CAN$17,95");
+    expect(html).toContain(`<link rel="canonical" href="${canonical}">`);
+    expect(html).toContain(`hreflang="cs" href="${canonical}"`);
+    expect(html).toContain('hreflang="x-default"');
+    expect(jsonLd(html)[0].inLanguage).toBe("cs");
+    const index = await (await get("/cs/guides")).text();
+    expect(index).toContain('href="/cs/guides/ski-season-jobs"');
+    const markdown = await (await get(`${path}.md`)).text();
+    expect(markdown).toContain("## Časté otázky");
+
+    // Without the translation: English, under the English address, not kept.
+    site(() => new Response("", { status: 500 }));
+    const res = await get(path);
+    expect(res.headers.get("cache-control")).toBe("public, s-maxage=60");
+    expect(await res.text()).toContain(
+      '<link rel="canonical" href="https://www.backpackerportal.com/guides/working-holiday-canada">'
+    );
+    expect((await get("/api/guides?lang=xx")).status).toBe(404);
   });
 
   it("puts the guide into the app, and stands alone without it", async () => {

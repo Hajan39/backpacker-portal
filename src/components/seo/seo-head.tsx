@@ -22,26 +22,6 @@ const OG_LOCALE_MAP: Record<string, string> = {
   zh: "zh_CN",
 };
 
-// All languages served by this site
-const SUPPORTED_LANGUAGES = [
-  "cs",
-  "de",
-  "en",
-  "es",
-  "fr",
-  "it",
-  "ja",
-  "ko",
-  "nl",
-  "pl",
-  "pt",
-  "ru",
-  "th",
-  "tr",
-  "vi",
-  "zh",
-] as const;
-
 const SITE_ORIGIN = "https://www.backpackerportal.com";
 const PRIVATE_PATH_REGEX = /^\/(?:me|admin|auth)(?:\/|$)/;
 const TRAILING_SLASHES_REGEX = /\/+$/;
@@ -79,6 +59,8 @@ export type SEOHeadProps = {
   tags?: string[];
   noIndex?: boolean;
   noFollow?: boolean;
+  /** Addresses of the same page in other languages, by language. */
+  alternates?: Record<string, string>;
 };
 
 export const SEOHead: React.FC<SEOHeadProps> = ({
@@ -96,6 +78,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   tags = [],
   noIndex = false,
   noFollow = false,
+  alternates,
 }) => {
   const { i18n } = useTranslation();
   const currentLang = (i18n.language || "en").split("-")[0];
@@ -235,26 +218,20 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       script.textContent = JSON.stringify(structuredData);
     }
 
-    // Hreflang — tell crawlers this page is available in all supported languages.
-    // Since i18n is client-side (no URL prefixes), all variants point to the same URL.
+    // Only pages that have an address of their own in each language get these.
     const existingHreflangs = document.querySelectorAll(
       'link[rel="alternate"][hreflang]'
     );
     for (const el of existingHreflangs) {
       el.remove();
     }
-    for (const lang of SUPPORTED_LANGUAGES) {
+    for (const [lang, href] of Object.entries(alternates ?? {})) {
       const link = document.createElement("link");
       link.setAttribute("rel", "alternate");
       link.setAttribute("hreflang", lang);
-      link.setAttribute("href", pageUrl);
+      link.setAttribute("href", href);
       document.head.appendChild(link);
     }
-    const xDefault = document.createElement("link");
-    xDefault.setAttribute("rel", "alternate");
-    xDefault.setAttribute("hreflang", "x-default");
-    xDefault.setAttribute("href", pageUrl);
-    document.head.appendChild(xDefault);
 
     // Cleanup function
     return () => {
@@ -285,6 +262,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     noFollow,
     title,
     currentLang,
+    alternates,
   ]);
 
   // This component doesn't render anything visible
