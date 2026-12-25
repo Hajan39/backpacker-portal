@@ -579,8 +579,6 @@
       "dataActions": "数据操作",
       "deleteData": "删除我的数据",
       "exportData": "导出我的数据",
-      "marketing": "营销类 Cookie",
-      "marketingDescription": "用于投放个性化广告",
       "requestData": "申请更改数据",
       "save": "保存设置",
       "thirdParty": "第三方服务",
@@ -599,9 +597,7 @@
       "save": "保存偏好",
       "categories": {
         "necessary": "必要（始终开启）",
-        "functional": "功能类",
-        "analytics": "分析类",
-        "marketing": "营销类"
+        "analytics": "分析类"
       }
     }
   },
@@ -1501,10 +1497,6 @@
       "analyticsDesc": "帮助我们改进网站",
       "essential": "必要 Cookie",
       "essentialDesc": "网站运行所必需",
-      "functional": "功能类 Cookie",
-      "functionalDesc": "记住你的偏好",
-      "marketing": "营销类 Cookie",
-      "marketingDesc": "个性化广告",
       "title": "Cookie 与隐私"
     },
     "description": "管理你的偏好设置",

@@ -579,8 +579,6 @@
       "dataActions": "Správa údajů",
       "deleteData": "Smazat moje údaje",
       "exportData": "Exportovat moje údaje",
-      "marketing": "Marketingové cookies",
-      "marketingDescription": "Slouží k zobrazování personalizované reklamy",
       "requestData": "Požádat o změnu údajů",
       "save": "Uložit nastavení",
       "thirdParty": "Služby třetích stran",
@@ -599,9 +597,7 @@
       "save": "Uložit nastavení",
       "categories": {
         "necessary": "Nezbytné (vždy zapnuté)",
-        "functional": "Funkční",
-        "analytics": "Analytické",
-        "marketing": "Marketingové"
+        "analytics": "Analytické"
       }
     }
   },
@@ -1676,10 +1672,6 @@
       "analyticsDesc": "Pomáhají nám web vylepšovat",
       "essential": "Nezbytné cookies",
       "essentialDesc": "Nutné pro fungování webu",
-      "functional": "Funkční cookies",
-      "functionalDesc": "Pamatují si vaše předvolby",
-      "marketing": "Marketingové cookies",
-      "marketingDesc": "Personalizovaná reklama",
       "title": "Cookies a soukromí"
     },
     "description": "Spravujte své předvolby",

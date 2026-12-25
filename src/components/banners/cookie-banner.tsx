@@ -43,9 +43,7 @@ const CookieBanner: React.FC = () => {
       // Accept all cookie types
       await gdprService.saveConsent({
         essential: true,
-        functional: true,
         analytics: true,
-        marketing: true,
       });
 
       // Update analytics consent
@@ -62,9 +60,7 @@ const CookieBanner: React.FC = () => {
       // Accept only essential cookies
       await gdprService.saveConsent({
         essential: true,
-        functional: false,
         analytics: false,
-        marketing: false,
       });
 
       // Update analytics consent (disabled)

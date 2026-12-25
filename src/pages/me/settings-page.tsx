@@ -31,9 +31,7 @@ const SettingsPage: React.FC = () => {
 
   const defaultCookies: CookieConsents = {
     essential: true,
-    functional: false,
     analytics: false,
-    marketing: false,
   };
 
   const [notifications, setNotifications] =
@@ -222,28 +220,6 @@ const SettingsPage: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-medium text-gray-900">
-                      {t("settings.cookies.functional", "Functional Cookies")}
-                    </h3>
-                    <p className="text-gray-500 text-sm">
-                      {t(
-                        "settings.cookies.functionalDesc",
-                        "Remember your preferences"
-                      )}
-                    </p>
-                  </div>
-                  <Toggle
-                    checked={cookies.functional}
-                    label={t(
-                      "settings.cookies.functional",
-                      "Functional Cookies"
-                    )}
-                    onChange={() => handleCookieChange("functional")}
-                  />
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="font-medium text-gray-900">
                       {t("settings.cookies.analytics", "Analytics Cookies")}
                     </h3>
                     <p className="text-gray-500 text-sm">
@@ -257,25 +233,6 @@ const SettingsPage: React.FC = () => {
                     checked={cookies.analytics}
                     label={t("settings.cookies.analytics", "Analytics Cookies")}
                     onChange={() => handleCookieChange("analytics")}
-                  />
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="font-medium text-gray-900">
-                      {t("settings.cookies.marketing", "Marketing Cookies")}
-                    </h3>
-                    <p className="text-gray-500 text-sm">
-                      {t(
-                        "settings.cookies.marketingDesc",
-                        "Personalized advertisements"
-                      )}
-                    </p>
-                  </div>
-                  <Toggle
-                    checked={cookies.marketing}
-                    label={t("settings.cookies.marketing", "Marketing Cookies")}
-                    onChange={() => handleCookieChange("marketing")}
                   />
                 </div>
               </CardContent>

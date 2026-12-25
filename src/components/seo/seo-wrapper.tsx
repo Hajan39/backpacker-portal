@@ -322,7 +322,7 @@ export const CookiesPageSEO: React.FC<{
 }> = ({
   children,
   title = "Cookie Policy",
-  description = "Learn about how Backpacker Portal uses cookies to improve your experience. Essential, analytics, and marketing cookies explained.",
+  description = "Learn about how Backpacker Portal uses cookies to improve your experience. What we store in your browser and why.",
   keywords = [
     "cookie policy",
     "cookies",

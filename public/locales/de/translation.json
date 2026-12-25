@@ -579,8 +579,6 @@
       "dataActions": "Datenaktionen",
       "deleteData": "Meine Daten löschen",
       "exportData": "Meine Daten exportieren",
-      "marketing": "Marketing-Cookies",
-      "marketingDescription": "Werden für personalisierte Werbung verwendet",
       "requestData": "Datenänderung anfragen",
       "save": "Einstellungen speichern",
       "thirdParty": "Dienste von Drittanbietern",
@@ -599,9 +597,7 @@
       "save": "Auswahl speichern",
       "categories": {
         "necessary": "Notwendig (immer aktiv)",
-        "functional": "Funktional",
-        "analytics": "Analyse",
-        "marketing": "Marketing"
+        "analytics": "Analyse"
       }
     }
   },
@@ -1501,10 +1497,6 @@
       "analyticsDesc": "Helfen uns, die Seite zu verbessern",
       "essential": "Essenzielle Cookies",
       "essentialDesc": "Für die Funktion der Seite erforderlich",
-      "functional": "Funktionale Cookies",
-      "functionalDesc": "Speichern deine Einstellungen",
-      "marketing": "Marketing-Cookies",
-      "marketingDesc": "Personalisierte Werbung",
       "title": "Cookies & Datenschutz"
     },
     "description": "Verwalte deine Einstellungen",

@@ -17,9 +17,7 @@ export type ConsentType =
 
 export type CookieConsents = {
   essential: boolean;
-  functional: boolean;
   analytics: boolean;
-  marketing: boolean;
 };
 
 const LOCALSTORAGE_KEY = "cookie_consents";
@@ -59,9 +57,7 @@ function mapSettingsToConsents(
 ): CookieConsents {
   return {
     essential: settings.allow_cookies,
-    functional: settings.allow_data_processing,
     analytics: settings.allow_analytics,
-    marketing: settings.allow_marketing,
   };
 }
 
@@ -72,10 +68,10 @@ function mapConsentsToSettings(
   return {
     user_id: userId,
     allow_analytics: consents.analytics,
-    allow_marketing: consents.marketing,
+    allow_marketing: false,
     allow_third_party: false,
-    allow_data_processing: consents.functional,
-    allow_communications: consents.marketing,
+    allow_data_processing: false,
+    allow_communications: false,
     allow_cookies: consents.essential,
   };
 }

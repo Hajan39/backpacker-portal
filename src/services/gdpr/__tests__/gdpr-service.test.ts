@@ -29,16 +29,12 @@ const LOCALSTORAGE_KEY = "cookie_consents";
 
 const allAccepted: CookieConsents = {
   essential: true,
-  functional: true,
   analytics: true,
-  marketing: true,
 };
 
 const essentialOnly: CookieConsents = {
   essential: true,
-  functional: false,
   analytics: false,
-  marketing: false,
 };
 
 function mockGuest(): void {
@@ -67,11 +63,11 @@ function getStoredLocal(): { consents: CookieConsents } | null {
 const mockDbSettings = (consents: CookieConsents) => ({
   user_id: "user-123",
   allow_cookies: consents.essential,
-  allow_data_processing: consents.functional,
+  allow_data_processing: false,
   allow_analytics: consents.analytics,
-  allow_marketing: consents.marketing,
+  allow_marketing: false,
   allow_third_party: false,
-  allow_communications: consents.marketing,
+  allow_communications: false,
   created_at: null,
   updated_at: null,
   last_updated: null,
@@ -222,8 +218,8 @@ describe("gdprService.migrateLocalStorageToDatabase", () => {
       expect.objectContaining({
         user_id: "user-789",
         allow_analytics: true,
-        allow_marketing: true,
-        allow_data_processing: true,
+        allow_marketing: false,
+        allow_data_processing: false,
         allow_cookies: true,
       }),
       { onConflict: "user_id" }
@@ -274,7 +270,6 @@ describe("gdprService.hasConsent", () => {
     mockGuest();
 
     expect(await gdprService.hasConsent("analytics")).toBe(false);
-    expect(await gdprService.hasConsent("marketing")).toBe(false);
   });
 
   it("returns correct value for specific consent type", async () => {
@@ -282,9 +277,7 @@ describe("gdprService.hasConsent", () => {
     setLocalConsent(essentialOnly);
 
     expect(await gdprService.hasConsent("essential")).toBe(true);
-    expect(await gdprService.hasConsent("functional")).toBe(false);
     expect(await gdprService.hasConsent("analytics")).toBe(false);
-    expect(await gdprService.hasConsent("marketing")).toBe(false);
   });
 
   it("returns true for all types when all accepted", async () => {
@@ -292,9 +285,7 @@ describe("gdprService.hasConsent", () => {
     setLocalConsent(allAccepted);
 
     expect(await gdprService.hasConsent("essential")).toBe(true);
-    expect(await gdprService.hasConsent("functional")).toBe(true);
     expect(await gdprService.hasConsent("analytics")).toBe(true);
-    expect(await gdprService.hasConsent("marketing")).toBe(true);
   });
 });
 
@@ -326,7 +317,7 @@ describe("gdprService.savePrivacySettings", () => {
       allow_analytics: true,
       allow_marketing: false,
       allow_third_party: false,
-      allow_data_processing: true,
+      allow_data_processing: false,
       allow_communications: false,
       allow_cookies: true,
     });
