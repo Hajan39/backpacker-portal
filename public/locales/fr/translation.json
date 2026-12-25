@@ -1802,7 +1802,8 @@
   "user": {
     "myProfile": "Mon profil",
     "profile": "Profil utilisateur",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "administration": "Administration"
   },
   "commandPalette": {
     "navigate": "Naviguer",

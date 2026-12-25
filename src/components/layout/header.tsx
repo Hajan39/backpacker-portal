@@ -27,6 +27,7 @@ import {
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AdminLink } from "@/components/admin/admin-link";
 import { Sheet } from "@/components/common/sheet";
 import { useMergeGuestSavedJobs } from "@/hooks/use-favorites";
 import { enabledFeatures } from "@/settings/features";
@@ -282,6 +283,7 @@ const Header: React.FC = () => {
                     <button
                       aria-expanded={showUserMenu}
                       className="flex items-center space-x-2 rounded-full p-2 text-sm hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring"
+                      data-testid="user-menu"
                       onClick={() => setShowUserMenu(!showUserMenu)}
                       type="button"
                     >
@@ -457,6 +459,12 @@ const Header: React.FC = () => {
                             </span>
                           </div>
                         </Link>
+
+                        <AdminLink
+                          className="flex items-center space-x-2 px-4 py-2 text-foreground text-sm hover:bg-muted"
+                          iconClassName="h-4 w-4"
+                          onClick={() => setShowUserMenu(false)}
+                        />
 
                         <Link
                           className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
@@ -756,6 +764,11 @@ const Header: React.FC = () => {
                 />
                 {t("navigation.favorites", "Favorites")}
               </Link>
+              <AdminLink
+                className={MENU_LINK_CLASS}
+                iconClassName="h-5 w-5 text-muted-foreground"
+                onClick={closeMenu}
+              />
               <Link
                 className={MENU_LINK_CLASS}
                 onClick={closeMenu}

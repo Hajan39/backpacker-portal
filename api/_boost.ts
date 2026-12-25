@@ -1,4 +1,11 @@
 import Stripe from "stripe";
+import {
+  type Offer,
+  offerNow,
+  type Settings,
+  stripeSettings,
+} from "./_boost-settings.js";
+import { database, memberOf, rows, UUID_RE } from "./_member.js";
 import { SITE } from "./_site.js";
 
 /**
@@ -15,14 +22,9 @@ import { SITE } from "./_site.js";
  * code. Setup and the conditions for taking money: docs/boost.md.
  */
 
-const DAYS = 7;
 const OPEN_MINUTES = 60;
 const TIMEOUT_MS = 15_000;
 const MAX_BODY = 200_000;
-const BEARER_RE = /^Bearer\s+(\S+)$/i;
-const UUID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-const PRICE_RE = /^(\d{1,5})(?:\.(\d{2}))? (CZK|EUR|GBP|USD|AUD|NZD|CAD)$/;
-const LIVE_KEY_RE = /^[a-z]+_live_/;
 
 /** All that can change what we know about an order. */
 const EVENTS = new Set([
@@ -72,29 +74,6 @@ const json = (body: object, status = 200) =>
     },
   });
 
-/** Enough to hear from Stripe; refunds count even when nothing is on sale. */
-function stripeSettings() {
-  const key = process.env.STRIPE_SECRET_KEY;
-  const webhook = process.env.STRIPE_WEBHOOK_SECRET;
-  return key && webhook ? { key, webhook, live: LIVE_KEY_RE.test(key) } : null;
-}
-type Settings = NonNullable<ReturnType<typeof stripeSettings>>;
-
-/** What can be bought now. Real money only once the owner says so. */
-function offerNow(settings: Settings | null) {
-  const price = process.env.BOOST_PRICE?.match(PRICE_RE);
-  const vat = process.env.BOOST_VAT;
-  if (!(settings && price && (vat === "included" || vat === "none"))) {
-    return null;
-  }
-  const amount = Number(price[1]) * 100 + Number(price[2] ?? 0);
-  if (amount === 0 || (settings.live && process.env.BOOST_LIVE !== "1")) {
-    return null;
-  }
-  return { test: !settings.live, amount, currency: price[3], days: DAYS, vat };
-}
-type Offer = NonNullable<ReturnType<typeof offerNow>>;
-
 const stripeOf = ({ key }: Settings) =>
   new Stripe(key, {
     httpClient: Stripe.createFetchHttpClient(),
@@ -102,54 +81,11 @@ const stripeOf = ({ key }: Settings) =>
     maxNetworkRetries: 1,
   });
 
-function database(path: string, init: RequestInit = {}): Promise<Response> {
-  const url = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
-  return fetch(`${url}${path}`, {
-    ...init,
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-      ...init.headers,
-    },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-}
-
-async function rows<T>(path: string): Promise<T[]> {
-  const res = await database(`/rest/v1/${path}`);
-  if (!res.ok) {
-    throw new Error(`Boost: database returned ${res.status}`);
-  }
-  return (await res.json()) as T[];
-}
-
 const call = (name: string, args: object) =>
   database(`/rest/v1/rpc/${name}`, {
     method: "POST",
     body: JSON.stringify(args),
   });
-
-async function memberOf(
-  req: Request
-): Promise<{ id: string; admin: boolean } | null> {
-  const token = req.headers.get("authorization")?.match(BEARER_RE)?.[1];
-  if (!token) {
-    return null;
-  }
-  const res = await database("/auth/v1/user", {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  const { id } = res.ok ? ((await res.json()) as { id?: string }) : {};
-  if (!(id && UUID_RE.test(id))) {
-    return null;
-  }
-  const [user] = await rows<{ role: string }>(
-    `users?id=eq.${id}&deleted_at=is.null&select=role`
-  );
-  return user ? { id, admin: user.role === "ADMIN" } : null;
-}
 
 const orderBy = async (column: string, value: string) =>
   (

@@ -2106,7 +2106,8 @@
   "user": {
     "myProfile": "Můj profil",
     "profile": "Uživatelský profil",
-    "settings": "Nastavení"
+    "settings": "Nastavení",
+    "administration": "Administrace"
   },
   "commandPalette": {
     "navigate": "Přejít",

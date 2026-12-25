@@ -1804,7 +1804,8 @@
   "user": {
     "myProfile": "Mój profil",
     "profile": "Profil użytkownika",
-    "settings": "Ustawienia"
+    "settings": "Ustawienia",
+    "administration": "Administracja"
   },
   "commandPalette": {
     "navigate": "Nawiguj",

@@ -1,0 +1,33 @@
+/** What /health?setup answers: whether a thing is set, never its value. */
+export type ServerState = {
+  captcha: {
+    siteKey: boolean;
+    /** Null when it could not be found out, here and below. */
+    enforced: boolean | null;
+  };
+  /** From `mailState()`: "off", "verified" or what the service says. */
+  mail: string;
+  adminEmail: boolean;
+  cron: boolean;
+  push: boolean;
+  boost: {
+    key: "none" | "test" | "live";
+    webhook: boolean;
+    price: boolean;
+    vat: boolean;
+    onSale: boolean;
+  };
+  testAdverts: { id: string; title: string }[] | null;
+  newestJob: string | null;
+};
+
+/** What the public repository shows to anybody. */
+export type RepositoryState = {
+  /** Numbers of the open issues. */
+  issues: number[] | null;
+  /** Kinds of the rules that hold for the main branch. */
+  rules: string[] | null;
+  backup: { state: "off" | "failed" | "done"; at: string | null } | null;
+};
+
+export type SetupState = ServerState & RepositoryState;

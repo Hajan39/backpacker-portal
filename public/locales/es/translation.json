@@ -1980,7 +1980,8 @@
   "user": {
     "myProfile": "Mi perfil",
     "profile": "Perfil de usuario",
-    "settings": "Configuración"
+    "settings": "Configuración",
+    "administration": "Administración"
   },
   "commandPalette": {
     "navigate": "Navegar",

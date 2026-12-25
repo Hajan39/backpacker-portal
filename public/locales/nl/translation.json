@@ -1800,7 +1800,8 @@
   "user": {
     "myProfile": "Mijn profiel",
     "profile": "Gebruikersprofiel",
-    "settings": "Instellingen"
+    "settings": "Instellingen",
+    "administration": "Beheer"
   },
   "commandPalette": {
     "navigate": "Navigeren",

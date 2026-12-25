@@ -2103,7 +2103,8 @@
   "user": {
     "myProfile": "My Profile",
     "profile": "User Profile",
-    "settings": "Settings"
+    "settings": "Settings",
+    "administration": "Administration"
   },
   "commandPalette": {
     "navigate": "Navigate",

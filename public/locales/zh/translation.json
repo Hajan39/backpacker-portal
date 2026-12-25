@@ -1800,7 +1800,8 @@
   "user": {
     "myProfile": "我的资料",
     "profile": "用户资料",
-    "settings": "设置"
+    "settings": "设置",
+    "administration": "管理"
   },
   "commandPalette": {
     "navigate": "导航",

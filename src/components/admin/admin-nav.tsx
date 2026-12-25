@@ -5,6 +5,7 @@ export const AdminNav = () => (
   <nav aria-label="Moderation" className="mb-6 flex flex-wrap gap-x-6">
     {(
       [
+        ["/admin/setup", "Setup"],
         ["/admin/reports", "Reports"],
         ["/admin/employer-checks", "Employers"],
         ["/admin/employer-reviews", "Employer reviews"],
