@@ -1,0 +1,37 @@
+{
+  "title": "Expérience sur la route",
+  "intro": "Montre ce que tu as fait aux personnes avec qui tu veux travailler ou voyager. Rien n'est public tant que tu ne l'actives pas.",
+  "sections": {
+    "travel": "Voyages",
+    "work": "Travail",
+    "volunteer": "Bénévolat",
+    "skills": "Compétences"
+  },
+  "selfReported": "Écrit par le membre, non vérifié par nous.",
+  "switches": {
+    "show_logs": "Récits de voyage publics",
+    "show_checked": "Employeur vérifié par nous",
+    "in_search": "Autoriser mon profil dans les moteurs de recherche"
+  },
+  "checkedNote": "Nous avons vérifié que le membre agit pour cette entreprise. Cela ne dit rien de la qualité du travail.",
+  "nothingShown": "Les autres ne voient encore rien de ton expérience.",
+  "edit": "Modifier mon expérience",
+  "shown": "Ce que voient les autres",
+  "shownNote": "Au départ, tout est désactivé. Ton profil doit aussi être public dans les paramètres.",
+  "careful": "N'écris ni téléphone, ni adresse, ni numéro de document, ni nom d'autres personnes.",
+  "add": "Ajouter une expérience",
+  "preview": "Voir mon profil comme les autres",
+  "form": {
+    "section": "Type",
+    "title": "Ce que c'était",
+    "titleHint": "Par exemple : cueillette de kiwis, trois mois en Patagonie, barista.",
+    "country": "Pays (facultatif)",
+    "from": "De l'année (facultatif)",
+    "to": "À l'année (facultatif)",
+    "details": "Plus (facultatif)",
+    "detailsHint": "Ce que tu as fait et appris."
+  },
+  "takenDown": "La modération l'a retiré. Les autres ne le voient pas.",
+  "deleteTitle": "Supprimer cette entrée ?",
+  "failed": "Cela n'a pas marché. Réessaie."
+}

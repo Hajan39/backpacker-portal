@@ -1,0 +1,37 @@
+{
+  "title": "Erfahrung unterwegs",
+  "intro": "Zeig Leuten, mit denen du arbeiten oder reisen willst, was du gemacht hast. Nichts ist öffentlich, bis du es einschaltest.",
+  "sections": {
+    "travel": "Reisen",
+    "work": "Arbeit",
+    "volunteer": "Freiwilligenarbeit",
+    "skills": "Fähigkeiten"
+  },
+  "selfReported": "Vom Mitglied geschrieben, von uns nicht geprüft.",
+  "switches": {
+    "show_logs": "Öffentliche Reiseberichte",
+    "show_checked": "Von uns geprüfter Arbeitgeber",
+    "in_search": "Mein Profil in Suchmaschinen erlauben"
+  },
+  "checkedNote": "Wir haben geprüft, dass das Mitglied für diesen Betrieb handelt. Über die Qualität der Arbeit sagt das nichts.",
+  "nothingShown": "Andere sehen noch keine deiner Erfahrungen.",
+  "edit": "Meine Erfahrung bearbeiten",
+  "shown": "Was andere sehen",
+  "shownNote": "Am Anfang ist alles ausgeschaltet. Auch dein Profil muss in den Einstellungen öffentlich sein.",
+  "careful": "Schreib keine Telefonnummern, Adressen, Ausweisnummern oder Namen anderer Leute.",
+  "add": "Erfahrung hinzufügen",
+  "preview": "Mein Profil so sehen wie andere",
+  "form": {
+    "section": "Art",
+    "title": "Was es war",
+    "titleHint": "Zum Beispiel: Kiwi-Ernte, drei Monate in Patagonien, Barista.",
+    "country": "Land (optional)",
+    "from": "Von Jahr (optional)",
+    "to": "Bis Jahr (optional)",
+    "details": "Mehr (optional)",
+    "detailsHint": "Was du gemacht und gelernt hast."
+  },
+  "takenDown": "Die Moderation hat das entfernt. Andere sehen es nicht.",
+  "deleteTitle": "Diesen Eintrag löschen?",
+  "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal."
+}

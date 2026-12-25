@@ -1,0 +1,37 @@
+{
+  "title": "Kinh nghiệm trên đường",
+  "intro": "Cho những người bạn muốn cùng làm việc hoặc du lịch biết bạn đã làm gì. Không có gì công khai cho đến khi bạn bật.",
+  "sections": {
+    "travel": "Chuyến đi",
+    "work": "Công việc",
+    "volunteer": "Tình nguyện",
+    "skills": "Kỹ năng"
+  },
+  "selfReported": "Do thành viên tự viết, chúng tôi chưa kiểm tra.",
+  "switches": {
+    "show_logs": "Câu chuyện du lịch công khai",
+    "show_checked": "Nhà tuyển dụng đã được chúng tôi kiểm tra",
+    "in_search": "Cho phép công cụ tìm kiếm hiển thị hồ sơ của tôi"
+  },
+  "checkedNote": "Chúng tôi đã kiểm tra rằng thành viên đại diện cho doanh nghiệp này. Điều đó không nói gì về chất lượng công việc.",
+  "nothingShown": "Người khác chưa thấy kinh nghiệm nào của bạn.",
+  "edit": "Sửa kinh nghiệm của tôi",
+  "shown": "Những gì người khác thấy",
+  "shownNote": "Ban đầu mọi thứ đều tắt. Hồ sơ của bạn cũng phải công khai trong phần cài đặt.",
+  "careful": "Đừng ghi số điện thoại, địa chỉ, số giấy tờ hay tên người khác.",
+  "add": "Thêm kinh nghiệm",
+  "preview": "Xem hồ sơ của tôi như người khác",
+  "form": {
+    "section": "Loại",
+    "title": "Đó là gì",
+    "titleHint": "Ví dụ: hái kiwi, ba tháng ở Patagonia, pha cà phê.",
+    "country": "Quốc gia (không bắt buộc)",
+    "from": "Từ năm (không bắt buộc)",
+    "to": "Đến năm (không bắt buộc)",
+    "details": "Thêm (không bắt buộc)",
+    "detailsHint": "Bạn đã làm gì và học được gì."
+  },
+  "takenDown": "Người kiểm duyệt đã gỡ mục này. Người khác không thấy.",
+  "deleteTitle": "Xóa mục này?",
+  "failed": "Không thành công. Vui lòng thử lại."
+}

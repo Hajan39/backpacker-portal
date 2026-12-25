@@ -1,0 +1,37 @@
+{
+  "title": "Ervaring onderweg",
+  "intro": "Laat mensen met wie je wilt werken of reizen zien wat je hebt gedaan. Niets is openbaar tot je het aanzet.",
+  "sections": {
+    "travel": "Reizen",
+    "work": "Werk",
+    "volunteer": "Vrijwilligerswerk",
+    "skills": "Vaardigheden"
+  },
+  "selfReported": "Geschreven door het lid, niet door ons gecontroleerd.",
+  "switches": {
+    "show_logs": "Openbare reisverhalen",
+    "show_checked": "Werkgever door ons gecontroleerd",
+    "in_search": "Mijn profiel in zoekmachines toestaan"
+  },
+  "checkedNote": "We hebben gecontroleerd dat het lid namens dit bedrijf handelt. Het zegt niets over de kwaliteit van het werk.",
+  "nothingShown": "Anderen zien nog niets van je ervaring.",
+  "edit": "Mijn ervaring bewerken",
+  "shown": "Wat anderen zien",
+  "shownNote": "In het begin staat alles uit. Je profiel moet ook openbaar zijn in de instellingen.",
+  "careful": "Schrijf geen telefoonnummers, adressen, documentnummers of namen van anderen.",
+  "add": "Ervaring toevoegen",
+  "preview": "Mijn profiel zien zoals anderen",
+  "form": {
+    "section": "Soort",
+    "title": "Wat het was",
+    "titleHint": "Bijvoorbeeld: kiwi's plukken, drie maanden in Patagonië, barista.",
+    "country": "Land (optioneel)",
+    "from": "Vanaf jaar (optioneel)",
+    "to": "Tot jaar (optioneel)",
+    "details": "Meer (optioneel)",
+    "detailsHint": "Wat je deed en wat je leerde."
+  },
+  "takenDown": "Een moderator heeft dit weggehaald. Anderen zien het niet.",
+  "deleteTitle": "Dit item verwijderen?",
+  "failed": "Dat lukte niet. Probeer het opnieuw."
+}

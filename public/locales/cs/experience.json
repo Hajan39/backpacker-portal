@@ -1,0 +1,37 @@
+{
+  "title": "Zkušenosti z cest",
+  "intro": "Ukažte lidem, se kterými chcete pracovat nebo cestovat, co máte za sebou. Nic není veřejné, dokud to nezapnete.",
+  "sections": {
+    "travel": "Cesty",
+    "work": "Práce",
+    "volunteer": "Dobrovolnictví",
+    "skills": "Dovednosti"
+  },
+  "selfReported": "Napsal to člen, my jsme to neověřovali.",
+  "switches": {
+    "show_logs": "Veřejné cestovní příběhy",
+    "show_checked": "Zaměstnavatel, kterého jsme ověřili",
+    "in_search": "Povolit můj profil ve vyhledávačích"
+  },
+  "checkedNote": "Ověřili jsme, že člen jedná za tuto firmu. O kvalitě práce to nic neříká.",
+  "nothingShown": "Ostatní zatím žádné vaše zkušenosti nevidí.",
+  "edit": "Upravit mé zkušenosti",
+  "shown": "Co vidí ostatní",
+  "shownNote": "Na začátku je vše vypnuté. Veřejný musí být i váš profil v nastavení.",
+  "careful": "Nepište telefony, adresy, čísla dokladů ani jména jiných lidí.",
+  "add": "Přidat zkušenost",
+  "preview": "Zobrazit můj profil jako ostatní",
+  "form": {
+    "section": "Druh",
+    "title": "Co to bylo",
+    "titleHint": "Například: sběr kiwi, tři měsíce v Patagonii, barista.",
+    "country": "Země (nepovinné)",
+    "from": "Od roku (nepovinné)",
+    "to": "Do roku (nepovinné)",
+    "details": "Více (nepovinné)",
+    "detailsHint": "Co jste dělali a co jste se naučili."
+  },
+  "takenDown": "Moderátor to stáhl. Ostatní to nevidí.",
+  "deleteTitle": "Smazat tento záznam?",
+  "failed": "Nepovedlo se to. Zkuste to prosím znovu."
+}

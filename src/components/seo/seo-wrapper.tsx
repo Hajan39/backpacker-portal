@@ -783,12 +783,19 @@ export const PublicProfileSEO: React.FC<{
   children: React.ReactNode;
   name?: string;
   description?: string;
+  noIndex?: boolean;
 }> = ({
   children,
+  noIndex,
   name = "Traveler Profile",
   description = "View this traveler's profile on BackpackerPortal.",
 }) => (
-  <SEOWrapper description={description} ogType="website" title={name}>
+  <SEOWrapper
+    description={description}
+    noIndex={noIndex}
+    ogType="website"
+    title={name}
+  >
     {children}
   </SEOWrapper>
 );

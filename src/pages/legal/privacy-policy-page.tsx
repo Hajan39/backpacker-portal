@@ -103,6 +103,7 @@ const PrivacyPolicyPage: React.FC = () => {
         t("privacy.data.road.examples.employerChecks"),
         t("privacy.data.road.examples.trips"),
         t("privacy.data.road.examples.questions"),
+        t("privacy.data.road.examples.experience"),
       ],
       purpose: t("privacy.data.road.purpose"),
     },

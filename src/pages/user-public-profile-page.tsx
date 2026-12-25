@@ -1,6 +1,7 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { useMessages } from "@contexts/messages/messages-context";
 import { UserService } from "@services/user/user-service";
+import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/card";
@@ -20,6 +21,10 @@ import {
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import {
+  PortfolioCard,
+  portfolioQuery,
+} from "@/components/experience/portfolio-card";
 import { MemberRating } from "@/components/reviews/member-rating";
 import { MemberTrustCard } from "@/components/trust/member-trust-card";
 import { ReportButton } from "@/components/trust/report-button";
@@ -47,6 +52,7 @@ const UserPublicProfilePage: React.FC = () => {
   const { openOrStartConversation } = useMessages();
   const { currentUser } = useAuth();
   const { t } = useTranslation();
+  const { data: portfolio } = useQuery(portfolioQuery(uid));
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>();
@@ -137,6 +143,8 @@ const UserPublicProfilePage: React.FC = () => {
     <PublicProfileSEO
       description={profile.bio?.substring(0, 160) ?? undefined}
       name={profile.display_name ?? "Traveler Profile"}
+      // Only for members who allowed it.
+      noIndex={!portfolio?.in_search}
     >
       <PageLayout
         maxWidth="2xl"
@@ -241,6 +249,7 @@ const UserPublicProfilePage: React.FC = () => {
           </Card>
 
           <MemberTrustCard userId={uid} />
+          <PortfolioCard memberId={uid} own={currentUser?.id === uid} />
           <MemberRating userId={uid} />
           <div className="flex flex-wrap items-center gap-4">
             {currentUser?.id !== uid && <ReportButton id={uid} type="member" />}

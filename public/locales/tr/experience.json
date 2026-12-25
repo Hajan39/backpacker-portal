@@ -1,0 +1,37 @@
+{
+  "title": "Yoldaki deneyim",
+  "intro": "Birlikte çalışmak veya gezmek istediğin kişilere neler yaptığını göster. Sen açana kadar hiçbir şey herkese açık değil.",
+  "sections": {
+    "travel": "Geziler",
+    "work": "İş",
+    "volunteer": "Gönüllülük",
+    "skills": "Beceriler"
+  },
+  "selfReported": "Üyenin yazdığı bilgi, biz kontrol etmedik.",
+  "switches": {
+    "show_logs": "Herkese açık gezi yazıları",
+    "show_checked": "Kontrol ettiğimiz işveren",
+    "in_search": "Profilim arama motorlarında görünsün"
+  },
+  "checkedNote": "Üyenin bu işletme adına hareket ettiğini kontrol ettik. İşin kalitesi hakkında bir şey söylemez.",
+  "nothingShown": "Başkaları henüz deneyimlerini görmüyor.",
+  "edit": "Deneyimimi düzenle",
+  "shown": "Başkalarının gördüğü",
+  "shownNote": "Başta her şey kapalı. Profilinin ayarlarda da herkese açık olması gerekir.",
+  "careful": "Telefon, adres, belge numarası veya başkalarının adını yazma.",
+  "add": "Deneyim ekle",
+  "preview": "Profilimi başkalarının gözünden gör",
+  "form": {
+    "section": "Tür",
+    "title": "Neydi",
+    "titleHint": "Örneğin: kivi toplama, Patagonya'da üç ay, barista.",
+    "country": "Ülke (isteğe bağlı)",
+    "from": "Başlangıç yılı (isteğe bağlı)",
+    "to": "Bitiş yılı (isteğe bağlı)",
+    "details": "Daha fazlası (isteğe bağlı)",
+    "detailsHint": "Ne yaptın ve ne öğrendin."
+  },
+  "takenDown": "Bir moderatör bunu kaldırdı. Başkaları görmüyor.",
+  "deleteTitle": "Bu kayıt silinsin mi?",
+  "failed": "Olmadı. Lütfen yeniden dene."
+}

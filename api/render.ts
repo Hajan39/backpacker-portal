@@ -32,6 +32,7 @@ const MEMBER_TYPES = new Set<string>([
   "listing",
   "employer",
   "question",
+  "member",
 ]);
 
 async function getShell(req: Request): Promise<string> {
@@ -63,12 +64,12 @@ const ROBOTS_META = /<meta\s+name="robots"[^>]*>/i;
  * real 404 and noindex. Returning 200 here made Google file thousands of
  * expired job URLs as duplicates of the homepage.
  */
-function notFoundResponse(shell: string): Response {
+function notFoundResponse(shell: string, status = 404): Response {
   const tag = '<meta name="robots" content="noindex, follow">';
   const html = ROBOTS_META.test(shell)
     ? shell.replace(ROBOTS_META, tag)
     : shell.replace("</head>", `${tag}</head>`);
-  return htmlResponse(html, 404, MEMBER_CACHE_HEADER);
+  return htmlResponse(html, status, MEMBER_CACHE_HEADER);
 }
 
 export default async function handler(req: Request): Promise<Response> {
@@ -118,7 +119,8 @@ export default async function handler(req: Request): Promise<Response> {
     const rows = (await res.json()) as Record<string, unknown>[];
     const entity = rows?.[0];
     if (!entity) {
-      return notFoundResponse(shell);
+      // A profile that search engines may not keep still opens for people.
+      return notFoundResponse(shell, type === "member" ? 200 : 404);
     }
     const meta = buildMeta(type, entity, id);
     if (!meta) {

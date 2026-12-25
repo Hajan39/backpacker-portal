@@ -206,6 +206,8 @@ const PARTS: Record<string, () => Promise<Entry[]>> = {
   travel: () => travel(),
   employers: () => employers(),
   questions: () => questions(),
+  members: async () =>
+    details("/users", await read("public_portfolios", "select=id,updated_at")),
 };
 
 const lastmodTag = (date?: string | null) =>

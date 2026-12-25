@@ -4,6 +4,7 @@ import {
   settingsService,
   type UserNotifications,
 } from "@services/settings/settings-service";
+import { Link } from "@tanstack/react-router";
 import { Bell, Cookie, Settings, Shield } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -312,6 +313,12 @@ const SettingsPage: React.FC = () => {
                     </select>
                   </div>
                   <ShowDealsToggle userId={currentUser.id} />
+                  <Link
+                    className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+                    to="/me/experience"
+                  >
+                    {t("experience:edit")}
+                  </Link>
                 </CardContent>
               </Card>
             )}

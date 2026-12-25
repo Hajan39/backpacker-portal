@@ -16,6 +16,7 @@ export const REPORT_TARGETS = [
   "question",
   "answer",
   "question_comment",
+  "experience",
 ] as const;
 export type ReportTarget = (typeof REPORT_TARGETS)[number];
 
