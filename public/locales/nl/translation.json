@@ -579,8 +579,6 @@
       "dataActions": "Gegevensacties",
       "deleteData": "Mijn gegevens verwijderen",
       "exportData": "Mijn gegevens exporteren",
-      "marketing": "Marketingcookies",
-      "marketingDescription": "Gebruikt om gepersonaliseerde advertenties te tonen",
       "requestData": "Gegevenswijziging aanvragen",
       "save": "Instellingen opslaan",
       "thirdParty": "Diensten van derden",
@@ -599,9 +597,7 @@
       "save": "Voorkeuren opslaan",
       "categories": {
         "necessary": "Noodzakelijk (altijd aan)",
-        "functional": "Functioneel",
-        "analytics": "Analytisch",
-        "marketing": "Marketing"
+        "analytics": "Analytisch"
       }
     }
   },
@@ -1501,10 +1497,6 @@
       "analyticsDesc": "Helpen ons de site te verbeteren",
       "essential": "Essentiële cookies",
       "essentialDesc": "Nodig om de site te laten werken",
-      "functional": "Functionele cookies",
-      "functionalDesc": "Onthouden je voorkeuren",
-      "marketing": "Marketingcookies",
-      "marketingDesc": "Gepersonaliseerde advertenties",
       "title": "Cookies & privacy"
     },
     "description": "Beheer je voorkeuren",

@@ -579,8 +579,6 @@
       "dataActions": "Data Actions",
       "deleteData": "Delete My Data",
       "exportData": "Export My Data",
-      "marketing": "Marketing Cookies",
-      "marketingDescription": "Used to deliver personalized advertisements",
       "requestData": "Request Data Changes",
       "save": "Save Settings",
       "thirdParty": "Third-Party Services",
@@ -599,9 +597,7 @@
       "save": "Save preferences",
       "categories": {
         "necessary": "Necessary (always on)",
-        "functional": "Functional",
-        "analytics": "Analytics",
-        "marketing": "Marketing"
+        "analytics": "Analytics"
       }
     }
   },
@@ -1673,10 +1669,6 @@
       "analyticsDesc": "Help us improve the site",
       "essential": "Essential Cookies",
       "essentialDesc": "Required for the site to function",
-      "functional": "Functional Cookies",
-      "functionalDesc": "Remember your preferences",
-      "marketing": "Marketing Cookies",
-      "marketingDesc": "Personalized advertisements",
       "title": "Cookies & Privacy"
     },
     "description": "Manage your preferences",

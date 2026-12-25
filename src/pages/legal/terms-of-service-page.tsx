@@ -24,7 +24,7 @@ const TermsOfServicePage: React.FC = () => {
   const legal = useLegalLanguage("terms");
   const contact = getLocalizedContactInfo(i18n.language);
 
-  const lastUpdated = "2025-08-20";
+  const lastUpdated = "2026-12-24";
 
   const sections = [
     {

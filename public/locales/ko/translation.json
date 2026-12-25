@@ -579,8 +579,6 @@
       "dataActions": "데이터 관리",
       "deleteData": "내 데이터 삭제",
       "exportData": "내 데이터 내보내기",
-      "marketing": "마케팅 쿠키",
-      "marketingDescription": "맞춤 광고를 제공하는 데 사용해요",
       "requestData": "데이터 변경 요청",
       "save": "설정 저장",
       "thirdParty": "제3자 서비스",
@@ -599,9 +597,7 @@
       "save": "설정 저장",
       "categories": {
         "necessary": "필수(항상 사용)",
-        "functional": "기능",
-        "analytics": "분석",
-        "marketing": "마케팅"
+        "analytics": "분석"
       }
     }
   },
@@ -1501,10 +1497,6 @@
       "analyticsDesc": "사이트 개선에 도움이 돼요",
       "essential": "필수 쿠키",
       "essentialDesc": "사이트 작동에 필요해요",
-      "functional": "기능 쿠키",
-      "functionalDesc": "설정을 기억해요",
-      "marketing": "마케팅 쿠키",
-      "marketingDesc": "맞춤 광고",
       "title": "쿠키 및 개인정보"
     },
     "description": "환경설정을 관리하세요",

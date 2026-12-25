@@ -3,7 +3,7 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { CookieConsents } from "@/services/gdpr/gdpr-service";
 
-type OptionalConsent = "functional" | "analytics" | "marketing";
+type OptionalConsent = "analytics";
 
 type CookiePreferencesProps = {
   onSave: (consents: CookieConsents) => void;
@@ -14,23 +14,13 @@ export function CookiePreferences({ onSave }: CookiePreferencesProps) {
   const { t } = useTranslation();
   const id = useId();
   const [choice, setChoice] = useState<Record<OptionalConsent, boolean>>({
-    functional: false,
     analytics: false,
-    marketing: false,
   });
 
   const categories: { key: OptionalConsent; label: string }[] = [
     {
-      key: "functional",
-      label: t("gdpr.cookieBanner.categories.functional", "Functional"),
-    },
-    {
       key: "analytics",
       label: t("gdpr.cookieBanner.categories.analytics", "Analytics"),
-    },
-    {
-      key: "marketing",
-      label: t("gdpr.cookieBanner.categories.marketing", "Marketing"),
     },
   ];
 

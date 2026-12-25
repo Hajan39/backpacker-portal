@@ -579,8 +579,6 @@
       "dataActions": "データの操作",
       "deleteData": "データを削除",
       "exportData": "データをエクスポート",
-      "marketing": "マーケティングCookie",
-      "marketingDescription": "パーソナライズ広告の配信に使用します",
       "requestData": "データの変更をリクエスト",
       "save": "設定を保存",
       "thirdParty": "第三者サービス",
@@ -599,9 +597,7 @@
       "save": "設定を保存",
       "categories": {
         "necessary": "必須（常に有効）",
-        "functional": "機能性",
-        "analytics": "分析",
-        "marketing": "マーケティング"
+        "analytics": "分析"
       }
     }
   },
@@ -1501,10 +1497,6 @@
       "analyticsDesc": "サイトの改善に役立ちます",
       "essential": "必須Cookie",
       "essentialDesc": "サイトの動作に必要です",
-      "functional": "機能性Cookie",
-      "functionalDesc": "設定内容を記憶します",
-      "marketing": "マーケティングCookie",
-      "marketingDesc": "パーソナライズ広告",
       "title": "Cookieとプライバシー"
     },
     "description": "各種設定を管理します",

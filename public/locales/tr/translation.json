@@ -579,8 +579,6 @@
       "dataActions": "Veri işlemleri",
       "deleteData": "Verilerimi sil",
       "exportData": "Verilerimi dışa aktar",
-      "marketing": "Pazarlama çerezleri",
-      "marketingDescription": "Kişiselleştirilmiş reklam göstermek için kullanılır",
       "requestData": "Veri değişikliği talep et",
       "save": "Ayarları kaydet",
       "thirdParty": "Üçüncü taraf hizmetleri",
@@ -599,9 +597,7 @@
       "save": "Tercihleri kaydet",
       "categories": {
         "necessary": "Gerekli (her zaman açık)",
-        "functional": "İşlevsel",
-        "analytics": "Analitik",
-        "marketing": "Pazarlama"
+        "analytics": "Analitik"
       }
     }
   },
@@ -1501,10 +1497,6 @@
       "analyticsDesc": "Siteyi geliştirmemize yardımcı olur",
       "essential": "Zorunlu çerezler",
       "essentialDesc": "Sitenin çalışması için gerekli",
-      "functional": "İşlevsel çerezler",
-      "functionalDesc": "Tercihlerini hatırlar",
-      "marketing": "Pazarlama çerezleri",
-      "marketingDesc": "Kişiselleştirilmiş reklamlar",
       "title": "Çerezler ve gizlilik"
     },
     "description": "Tercihlerini yönet",
