@@ -4,7 +4,7 @@
  *   node scripts/marketing/render-images.mjs
  *
  * The phone shows the public site as it is now, so run it again when the site
- * changes. Texts are below; every claim has to be true on the day of posting.
+ * changes (SITE_URL=http://127.0.0.1:4173 for a local preview). Texts are below; every claim has to be true on the day of posting.
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -18,7 +18,7 @@ const OUT = fileURLToPath(
 );
 const PUBLIC = fileURLToPath(new URL("../../public/images/", import.meta.url));
 const REFUSE = /^(Essential Only|Pouze nezbytné)$/;
-const SITE = "https://www.backpackerportal.com";
+const SITE = process.env.SITE_URL || "https://www.backpackerportal.com";
 const data = (type, bytes) =>
   `data:${type};base64,${Buffer.from(bytes).toString("base64")}`;
 const font = (name) =>

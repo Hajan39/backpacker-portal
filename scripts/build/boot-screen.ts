@@ -59,7 +59,7 @@ document.documentElement.lang=lang;document.body.appendChild(boot);
 setTimeout(function(){boot.remove()},15000)})()`;
 
 const TEMPLATE = `<template id="boot-template"><div id="boot-screen" class="fixed inset-0 z-60 overflow-hidden bg-page-wash">
-<div class="border-border border-b bg-card"><div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8"><img alt="" class="h-8 w-8 rounded-lg" height="32" src="/icons/icon.svg" width="32"><span class="whitespace-nowrap font-bold text-base text-primary tracking-tight sm:text-lg">Backpacker Portal</span></div></div>
+<div class="border-border border-b bg-card"><div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8"><img alt="" class="h-8 w-8 rounded-lg" height="32" src="/icons/icon.svg" width="32"><span class="whitespace-nowrap font-bold text-base text-foreground tracking-tight sm:text-lg">Backpacker <span class="text-primary">Portal</span></span></div></div>
 <div class="mx-auto max-w-5xl px-4 pt-8 pb-4 text-center sm:px-6 sm:pt-16">
 <p aria-level="1" role="heading" style="font-family:&quot;Lora Variable&quot;,Georgia,&quot;Times New Roman&quot;,serif" class="text-balance font-bold text-3xl text-foreground tracking-tight sm:text-5xl"><span data-t="h"></span> <span class="font-accent text-primary" data-t="a"></span></p>
 <p class="mx-auto mt-3 max-w-2xl text-balance text-base text-muted-foreground sm:text-lg" data-t="s"></p>

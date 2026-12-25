@@ -78,4 +78,15 @@ the first paint, on server-rendered pages too.
   desktop and phone. `SCREENSHOTS=folder` keeps the pictures.
 - `tests/e2e/smoke-a11y.spec.ts`: accessibility rules in both modes.
 
-The icons in `public/icons` are drawn from `icon.svg`; change it and redraw them.
+## Logo
+
+- `public/icons/icon.svg`: the main symbol, white B on teal. Used in the header,
+  as the app icon and as a profile picture.
+- `public/icons/icon-small.svg`: the same with a plain pin and one road, for the
+  browser tab. Use it below 40 px where there is no room for more.
+- `public/brand/mark.svg`: without a background, for light surfaces;
+  `mark-dark.svg` for dark ones; `mark-black.svg` and `mark-white.svg` in one
+  colour, for stamps, engraving and one-colour print.
+- Teal `#0f766e`, dark green `#04343b`, orange `#fda12b` for the pin only.
+- After a change run `node scripts/marketing/render-icons.mjs` (icon files) and
+  `node scripts/marketing/render-images.mjs` (share card and posts).
