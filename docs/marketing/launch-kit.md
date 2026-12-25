@@ -25,6 +25,8 @@ hodí na Facebook i Instagram.
 Obrázek nahrajte k příspěvku a odkaz dejte do textu. Úřední lhůty na
 `car-guide-en.png` jsou z 25. prosince 2026, za pár měsíců je znovu ověřte.
 Když se web nebo texty změní, spusťte `node scripts/marketing/render-images.mjs`.
+Vytvoří znovu i `public/images/og-card.png`, náhled odkazu na sociálních sítích.
+Fotky jsou ze svetzamalo.cz, od provozovatele portálu.
 
 ## Česká skupina o working holiday
 

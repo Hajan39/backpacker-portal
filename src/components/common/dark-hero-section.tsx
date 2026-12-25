@@ -23,7 +23,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
   subtitle,
   badge,
   description,
-  backgroundImage = "/images/backpacker.webp",
+  backgroundImage = "/images/mountains.webp",
   animatedIcons = [],
   children,
   actions,
@@ -31,7 +31,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
 }) => {
   if (compact) {
     // List pages: a light, quiet header so the results are the first thing
-    // people see. The dark photo hero stays for landing-style pages.
+    // people see. The dark hero stays for landing-style pages.
     return (
       <section>
         <div className="mx-auto max-w-7xl px-4 pt-6 pb-2 sm:px-6 sm:pt-12 lg:px-8">
@@ -59,16 +59,16 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
 
   return (
     <section className="relative overflow-hidden bg-night-soft">
-      {/* Background image with overlay */}
+      {/* A photo by the owner of the site, darkened for the text on it */}
       <div className="absolute inset-0">
         <img
           alt=""
-          className="h-full w-full object-cover opacity-30"
-          height={1080}
+          className="h-full w-full object-cover"
+          height={768}
           src={backgroundImage}
-          width={1920}
+          width={1024}
         />
-        <div className="absolute inset-0 bg-night-soft/75" />
+        <div className="absolute inset-0 bg-night/80" />
       </div>
 
       {/* Animated background icons */}

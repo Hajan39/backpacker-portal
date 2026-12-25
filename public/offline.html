@@ -44,12 +44,6 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
     }
 
-    .offline-icon {
-      font-size: 4rem;
-      margin-bottom: 1rem;
-      opacity: 0.7;
-    }
-
     .offline-title {
       font-size: 1.5rem;
       font-weight: 600;
@@ -80,99 +74,57 @@
       background: #115e59;
     }
 
-    .features {
-      margin-top: 2rem;
-      text-align: left;
-    }
-
-    .features h3 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      color: #17231f;
-    }
-
-    .features ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .features li {
-      padding: 0.5rem 0;
-      border-bottom: 1px solid #eef3ef;
-      display: flex;
-      align-items: center;
-    }
-
-    .features li:last-child {
-      border-bottom: none;
-    }
-
-    .features .icon {
-      width: 20px;
-      height: 20px;
-      margin-right: 0.75rem;
-      opacity: 0.7;
-    }
-
-    .backpacker-img {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 1rem;
+    .logo {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.5rem;
       display: block;
-      opacity: 0.8;
     }
     </style>
   </head>
 
   <body>
     <div class="offline-container">
-      <img
-        src="/images/backpacker.webp"
-        alt="Backpacker"
-        class="backpacker-img"
-        onerror="this.style.display='none'"
+      <svg
+        class="logo"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 512 512"
       >
+        <rect width="512" height="512" rx="112" fill="#0f766e"/>
+        <g
+          transform="translate(256 256) scale(0.86) translate(-256 -256)"
+          fill="none"
+          stroke="#fff"
+          stroke-width="22"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        >
+          <path d="M206 120v-24a24 24 0 0 1 24-24h52a24 24 0 0 1 24 24v24"/>
+          <path
+            d="M136 236c0-72 48-116 120-116s120 44 120 116v164a40 40 0 0 1-40 40H176a40 40 0 0 1-40-40z"
+            fill="#fff"
+            fill-opacity=".12"
+          />
+          <path d="M200 212h112"/>
+          <path d="M184 440V336a28 28 0 0 1 28-28h88a28 28 0 0 1 28 28v104"/>
+          <path d="M184 368h144"/>
+          <path
+            d="M136 300h-20a28 28 0 0 0-28 28v64a28 28 0 0 0 28 28h20M376 300h20a28 28 0 0 1 28 28v64a28 28 0 0 1-28 28h-20"
+          />
+        </g>
+      </svg>
 
-      <div class="offline-icon">📶</div>
-
-      <h1 class="offline-title">You're Offline</h1>
+      <h1 class="offline-title">You are offline</h1>
 
       <p class="offline-description">
-        It looks like you've lost your internet connection. Don't worry - you
-        can still browse cached content and your data will sync once you're back
-        online.
+        The site needs an internet connection. It loads again by itself as soon
+        as you are back online.
       </p>
 
       <button class="retry-button" onclick="window.location.reload()">
-        Try Again
+        Try again
       </button>
-
-      <div class="features">
-        <h3>What you can do offline:</h3>
-        <ul>
-          <li>
-            <span class="icon">📝</span>
-            View cached job listings
-          </li>
-          <li>
-            <span class="icon">🚗</span>
-            Browse saved vehicle listings
-          </li>
-          <li>
-            <span class="icon">💬</span>
-            Read previous messages
-          </li>
-          <li>
-            <span class="icon">⭐</span>
-            View your saved feedback
-          </li>
-          <li>
-            <span class="icon">👤</span>
-            Access your profile information
-          </li>
-        </ul>
-      </div>
     </div>
 
     <script>
