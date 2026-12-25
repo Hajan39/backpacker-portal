@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "สำนักงานใหญ่",
+        "description": "ดำเนินการโดย {{name}} เลขทะเบียนบริษัท {{id}}, {{address}}",
         "title": "ที่อยู่"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "BackpackerPortal บน Facebook",
       "linkedin": "BackpackerPortal บน LinkedIn"
     },
-    "operator": "ดำเนินการโดย {{name}} เลขทะเบียนบริษัท {{id}}, {{address}}",
     "popular": "การค้นหางานยอดนิยม",
     "jobsWith": "งาน: {{what}}"
   },
@@ -1413,9 +1412,10 @@
     "vehiclesDesc": "ซื้อและขายรถ",
     "mobile": {
       "jobs": "งาน",
-      "saved": "ที่บันทึก",
       "guides": "คู่มือ",
-      "more": "เพิ่มเติม"
+      "more": "เพิ่มเติม",
+      "market": "ตลาด",
+      "trips": "ทริป"
     }
   },
   "navigation": {

@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "总部",
+        "description": "运营方：{{name}}，公司注册号 {{id}}，{{address}}。",
         "title": "地址"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "BackpackerPortal 的 Facebook",
       "linkedin": "BackpackerPortal 的 LinkedIn"
     },
-    "operator": "运营方：{{name}}，公司注册号 {{id}}，{{address}}。",
     "popular": "热门工作搜索",
     "jobsWith": "工作：{{what}}"
   },
@@ -1413,9 +1412,10 @@
     "vehiclesDesc": "买卖车辆",
     "mobile": {
       "jobs": "工作",
-      "saved": "收藏",
       "guides": "指南",
-      "more": "更多"
+      "more": "更多",
+      "market": "市场",
+      "trips": "行程"
     }
   },
   "navigation": {

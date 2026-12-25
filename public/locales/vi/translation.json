@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "Văn phòng chính",
+        "description": "Vận hành bởi {{name}}, mã số doanh nghiệp {{id}}, {{address}}.",
         "title": "Địa chỉ"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "BackpackerPortal trên Facebook",
       "linkedin": "BackpackerPortal trên LinkedIn"
     },
-    "operator": "Vận hành bởi {{name}}, mã số doanh nghiệp {{id}}, {{address}}.",
     "popular": "Tìm việc phổ biến",
     "jobsWith": "Việc làm: {{what}}"
   },
@@ -1413,9 +1412,10 @@
     "vehiclesDesc": "Mua và bán xe",
     "mobile": {
       "jobs": "Việc làm",
-      "saved": "Đã lưu",
       "guides": "Cẩm nang",
-      "more": "Thêm"
+      "more": "Thêm",
+      "market": "Chợ",
+      "trips": "Chuyến đi"
     }
   },
   "navigation": {

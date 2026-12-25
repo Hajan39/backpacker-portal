@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "Oficina principal",
+        "description": "Operado por {{name}}, número de empresa {{id}}, {{address}}.",
         "title": "Dirección"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "BackpackerPortal en Facebook",
       "linkedin": "BackpackerPortal en LinkedIn"
     },
-    "operator": "Operado por {{name}}, número de empresa {{id}}, {{address}}.",
     "popular": "Búsquedas de trabajo populares",
     "jobsWith": "Trabajos: {{what}}"
   },
@@ -1415,9 +1414,10 @@
     "vehiclesDesc": "Compra y vende vehículos",
     "mobile": {
       "jobs": "Trabajos",
-      "saved": "Guardados",
       "guides": "Guías",
-      "more": "Más"
+      "more": "Más",
+      "market": "Mercado",
+      "trips": "Viajes"
     }
   },
   "navigation": {

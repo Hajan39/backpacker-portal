@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "Merkez ofis",
+        "description": "İşletmeci: {{name}}, şirket sicil no: {{id}}, {{address}}.",
         "title": "Adres"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "Facebook'ta BackpackerPortal",
       "linkedin": "LinkedIn'de BackpackerPortal"
     },
-    "operator": "İşletmeci: {{name}}, şirket sicil no: {{id}}, {{address}}.",
     "popular": "Popüler iş aramaları",
     "jobsWith": "İş ilanları: {{what}}"
   },
@@ -1413,9 +1412,10 @@
     "vehiclesDesc": "Araç al ve sat",
     "mobile": {
       "jobs": "İşler",
-      "saved": "Kayıtlı",
       "guides": "Rehberler",
-      "more": "Daha fazla"
+      "more": "Daha fazla",
+      "market": "Pazar",
+      "trips": "Geziler"
     }
   },
   "navigation": {

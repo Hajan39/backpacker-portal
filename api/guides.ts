@@ -8,7 +8,6 @@ import {
 } from "./_guides";
 import {
   OPERATOR,
-  OPERATOR_ADDRESS,
   prefersMarkdown,
   SITE,
   SITE_NAME,
@@ -240,7 +239,7 @@ ${opts.head ?? ""}
 <header><nav aria-label="Main"><a class="brand" href="/">${SITE_NAME}</a><a href="/marketplace/jobs">Jobs</a><a href="/guides">Guides</a></nav></header>
 <main>${body}</main>
 <footer><div>
-<p>${escapeHtml(OPERATOR.name)} is operated by ${escapeHtml(OPERATOR.legalName)}, company ID (IČO) ${OPERATOR.registrationNumber}, ${escapeHtml(OPERATOR_ADDRESS)}. <a href="mailto:${OPERATOR.email}">${OPERATOR.email}</a></p>
+<p>${escapeHtml(OPERATOR.name)}, <a href="mailto:${OPERATOR.email}">${OPERATOR.email}</a></p>
 <p><a href="/legal/privacy-policy">Privacy</a><a href="/legal/terms-of-service">Terms</a><a href="/info/contact">Contact</a></p>
 </div></footer>
 </body></html>`;

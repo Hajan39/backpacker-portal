@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "Hlavní kancelář",
+        "description": "Provozovatel: {{name}}, IČO {{id}}, {{address}}.",
         "title": "Adresa"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "BackpackerPortal na Facebooku",
       "linkedin": "BackpackerPortal na LinkedInu"
     },
-    "operator": "Provozovatel: {{name}}, IČO {{id}}, {{address}}.",
     "popular": "Oblíbená hledání práce",
     "jobsWith": "Práce: {{what}}"
   },
@@ -1416,9 +1415,10 @@
     "vehiclesDesc": "Kup a prodej vozidla",
     "mobile": {
       "jobs": "Práce",
-      "saved": "Uložené",
       "guides": "Průvodce",
-      "more": "Více"
+      "more": "Více",
+      "market": "Tržiště",
+      "trips": "Cesty"
     }
   },
   "navigation": {

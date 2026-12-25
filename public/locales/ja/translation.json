@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "本社",
+        "description": "運営：{{name}}（企業ID {{id}}）、{{address}}",
         "title": "所在地"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "FacebookのBackpackerPortal",
       "linkedin": "LinkedInのBackpackerPortal"
     },
-    "operator": "運営：{{name}}（企業ID {{id}}）、{{address}}",
     "popular": "人気の求人検索",
     "jobsWith": "求人：{{what}}"
   },
@@ -1413,9 +1412,10 @@
     "vehiclesDesc": "車両を売買する",
     "mobile": {
       "jobs": "求人",
-      "saved": "保存済み",
       "guides": "ガイド",
-      "more": "その他"
+      "more": "その他",
+      "market": "売買",
+      "trips": "旅"
     }
   },
   "navigation": {

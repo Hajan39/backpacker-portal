@@ -100,7 +100,15 @@ const ContactPage: React.FC = () => {
       icon: <MapPin className="h-6 w-6" />,
       title: t("contact.info.address.title", "Address"),
       value: `${CONTACT_CONFIG.address.city}, ${countryName(CONTACT_CONFIG.address.countryCode, i18n.language)}`,
-      description: t("contact.info.address.description", "Central Europe"),
+      description: t(
+        "contact.info.address.description",
+        "Operated by {{name}}, company ID {{id}}, {{address}}.",
+        {
+          name: CONTACT_CONFIG.company.legalName,
+          id: CONTACT_CONFIG.company.registrationNumber,
+          address: `${CONTACT_CONFIG.address.street}, ${CONTACT_CONFIG.address.postalCode} ${CONTACT_CONFIG.address.city}`,
+        }
+      ),
     },
     {
       id: "hours",

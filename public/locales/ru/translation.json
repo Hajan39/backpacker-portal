@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "Главный офис",
+        "description": "Оператор: {{name}}, регистрационный номер компании {{id}}, {{address}}.",
         "title": "Адрес"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "BackpackerPortal в Facebook",
       "linkedin": "BackpackerPortal в LinkedIn"
     },
-    "operator": "Оператор: {{name}}, регистрационный номер компании {{id}}, {{address}}.",
     "popular": "Популярные запросы о работе",
     "jobsWith": "Вакансии: {{what}}"
   },
@@ -1417,9 +1416,10 @@
     "vehiclesDesc": "Покупка и продажа транспорта",
     "mobile": {
       "jobs": "Работа",
-      "saved": "Избранное",
       "guides": "Гиды",
-      "more": "Ещё"
+      "more": "Ещё",
+      "market": "Рынок",
+      "trips": "Поездки"
     }
   },
   "navigation": {
