@@ -533,8 +533,7 @@
       "facebook": "BackpackerPortal on Facebook",
       "linkedin": "BackpackerPortal on LinkedIn"
     },
-    "popular": "Popular job searches",
-    "jobsWith": "Jobs: {{what}}"
+    "popular": "Popular job searches"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "Farm work",
-      "title": "Browse by",
-      "titleAccent": "category"
-    },
-    "countries": {
-      "title": "Browse by",
-      "titleAccent": "country"
+      "agriculture": "Farm work"
     },
     "finalCta": {
       "action": "Create a free account",
@@ -689,10 +682,7 @@
       "searchLabel": "Search jobs",
       "subline": "Seasonal jobs, second-hand gear and shared rides for people on a working holiday, and a place to ask somebody who already knows the town.",
       "keywordPlaceholder": "Job, company or place",
-      "shortcuts": "Quick searches",
-      "explore": "Explore the portal",
-      "findWork": "Find work",
-      "jobsHint": "Looking for a job? Search here."
+      "shortcuts": "Quick searches"
     },
     "latest": {
       "seeAll": "See all jobs",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "Working-holiday and seasonal jobs, second-hand gear and vehicles, gear to borrow, shared rides, trip plans and advice from travellers. Free to browse.",
       "title": "Working holiday jobs, used gear and shared rides"
-    },
-    "stats": {
-      "daily": {
-        "label": "new jobs added",
-        "value": "Daily"
-      },
-      "free": {
-        "label": "to browse, no account needed",
-        "value": "Free"
-      },
-      "jobs": {
-        "label": "Travel jobs"
-      }
     },
     "guides": {
       "title": "Working holiday guides",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "What you can",
       "titleAccent": "do here",
-      "work": {
-        "title": "Work abroad",
-        "text": "Seasonal and working-holiday jobs, new ones every day."
-      },
-      "market": {
-        "title": "Marketplace",
-        "text": "Buy and sell gear and vehicles with other travellers."
-      },
-      "rentals": {
-        "title": "Borrow gear",
-        "text": "Tents, boards and tools by the day."
-      },
-      "rides": {
-        "title": "Shared rides",
-        "text": "Offer a seat or find one. You need a free account to see rides."
-      },
-      "trips": {
-        "title": "Trips and stories",
-        "text": "Plan a trip with friends and read what others went through."
-      },
-      "community": {
-        "title": "Community",
-        "text": "Ask about a place and get answers from people who know it."
-      }
-    },
-    "value": {
-      "title": "When it",
-      "titleAccent": "comes in handy",
-      "before": {
-        "title": "Before you fly",
-        "text": "Read who can get the visa and what it costs. The budget calculator then shows what would be left after a few months of work."
-      },
-      "on": {
-        "title": "Once you are there",
-        "text": "Somebody may be driving your way at the weekend, and the tent can be borrowed."
-      },
-      "back": {
-        "title": "Before you go home",
-        "text": "Sell the car and the gear to people who have just arrived. The car guide says which papers the buyer needs."
-      }
+      "jobs": "Seasonal and working-holiday jobs, new ones every day.",
+      "market": "Buy and sell gear and vehicles with other travellers.",
+      "trips": "Plan a trip with friends and read what others went through.",
+      "guides": "Read about visas and seasonal work before you go."
     },
     "ai": {
-      "title": "Works with your AI assistant",
-      "text": "If you already use an AI assistant, you can connect it to Backpacker Portal. It can then search current jobs and gear for you. It costs nothing and needs no account.",
-      "example": "“Find seasonal jobs in Australia with accommodation that I could start in March.”",
-      "note": "Which assistants can be connected, and whether they can repeat a search on a schedule, depends on the assistant. We do not send these alerts ourselves.",
-      "link": "How to connect it"
+      "title": "Works with your AI assistant"
     }
   },
   "jobs": {
@@ -1287,7 +1224,7 @@
       "sold": "Sold",
       "total": "Total"
     },
-    "title": "Marketplace",
+    "title": "Market",
     "categories": {
       "campingGear": "Camping Gear",
       "electronics": "Electronics",
@@ -1423,8 +1360,7 @@
     "feedback": "Feedback",
     "jobs": "Job Offers",
     "language": "Language",
-    "listings": "Marketplace",
-    "marketplace": "Marketplace",
+    "marketplace": "Market",
     "menu": "Menu",
     "messages": "Messages",
     "myListings": "My Listings",
@@ -1432,15 +1368,11 @@
     "myTravelPlans": "My Travel Plans",
     "profile": "Profile",
     "settings": "Settings",
-    "travelPlans": "Travel Plans",
     "vehicles": "Vehicles",
     "favorites": "Favorites",
-    "jobsShort": "Jobs",
-    "guides": "Guides",
     "saved": "Saved",
     "more": "More",
-    "guestNote": "No account needed to search or save jobs.",
-    "road": "On the road"
+    "guestNote": "No account needed to search or save jobs."
   },
   "offline": {
     "draftMessages": "Draft messages (saved locally)",
@@ -2299,5 +2231,18 @@
     "light": "Light",
     "dark": "Dark",
     "system": "Automatic"
+  },
+  "areaLinks": {
+    "nearby": "Who is nearby",
+    "rides": "Shared rides",
+    "employers": "Employers reviewed",
+    "budget": "Budget calculator",
+    "checklist": "Before you go",
+    "carsale": "Selling a car",
+    "watches": "Saved searches",
+    "rentals": "Gear to borrow",
+    "safety": "Safety on the road",
+    "questions": "Questions and answers",
+    "stories": "Travel Stories"
   }
 }

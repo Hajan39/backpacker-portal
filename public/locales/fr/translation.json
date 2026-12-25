@@ -533,8 +533,7 @@
       "facebook": "BackpackerPortal sur Facebook",
       "linkedin": "BackpackerPortal sur LinkedIn"
     },
-    "popular": "Recherches d'emploi populaires",
-    "jobsWith": "Jobs : {{what}}"
+    "popular": "Recherches d'emploi populaires"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "Travail à la ferme",
-      "title": "Explorer par",
-      "titleAccent": "catégorie"
-    },
-    "countries": {
-      "title": "Explorer par",
-      "titleAccent": "pays"
+      "agriculture": "Travail à la ferme"
     },
     "finalCta": {
       "action": "Créer un compte gratuit",
@@ -689,10 +682,7 @@
       "searchLabel": "Rechercher un job",
       "subline": "Jobs saisonniers, matériel d'occasion et covoiturage pour ceux qui partent en PVT. Et si tu hésites, tu demandes à quelqu'un qui connaît le coin.",
       "keywordPlaceholder": "Poste, entreprise ou lieu",
-      "shortcuts": "Recherches rapides",
-      "explore": "Explorer le portail",
-      "findWork": "Trouver un job",
-      "jobsHint": "Tu cherches un job ? Commence ici."
+      "shortcuts": "Recherches rapides"
     },
     "latest": {
       "seeAll": "Voir toutes les offres",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "Jobs saisonniers et PVT, matériel et véhicules d'occasion, matériel à emprunter, covoiturage, projets de voyage et conseils de voyageurs. Consultation gratuite.",
       "title": "PVT : jobs, matériel et covoiturage"
-    },
-    "stats": {
-      "daily": {
-        "label": "de nouvelles offres",
-        "value": "Chaque jour"
-      },
-      "free": {
-        "label": "à consulter, sans compte",
-        "value": "Gratuit"
-      },
-      "jobs": {
-        "label": "Jobs de voyage"
-      }
     },
     "guides": {
       "title": "Guides PVT",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "Ce que tu peux",
       "titleAccent": "faire ici",
-      "work": {
-        "title": "Travailler à l'étranger",
-        "text": "Jobs saisonniers et PVT, de nouveaux chaque jour."
-      },
-      "market": {
-        "title": "Petites annonces",
-        "text": "Achète et vends du matériel et des véhicules entre voyageurs."
-      },
-      "rentals": {
-        "title": "Emprunter du matériel",
-        "text": "Tentes, planches et outils à la journée."
-      },
-      "rides": {
-        "title": "Covoiturage",
-        "text": "Propose une place ou trouves-en une. Il faut un compte gratuit pour voir les trajets."
-      },
-      "trips": {
-        "title": "Voyages et récits",
-        "text": "Prépare un voyage entre amis et lis ce que d'autres ont vécu."
-      },
-      "community": {
-        "title": "Communauté",
-        "text": "Pose une question sur un lieu, des gens qui le connaissent te répondent."
-      }
-    },
-    "value": {
-      "title": "Quand ça",
-      "titleAccent": "te sert",
-      "before": {
-        "title": "Avant l'avion",
-        "text": "Regarde qui peut avoir le visa et combien il coûte. Le calculateur montre ensuite ce qu'il te resterait après quelques mois de travail."
-      },
-      "on": {
-        "title": "Une fois sur place",
-        "text": "Quelqu'un va peut-être dans ta direction ce week-end, et la tente peut s'emprunter."
-      },
-      "back": {
-        "title": "Avant de rentrer",
-        "text": "Vends la voiture et le matériel à ceux qui arrivent. Le guide auto dit quels papiers il faut à l'acheteur."
-      }
+      "jobs": "Jobs saisonniers et PVT, de nouveaux chaque jour.",
+      "market": "Achète et vends du matériel et des véhicules entre voyageurs.",
+      "trips": "Prépare un voyage entre amis et lis ce que d'autres ont vécu.",
+      "guides": "Informe-toi sur les visas et le travail saisonnier avant de partir."
     },
     "ai": {
-      "title": "Fonctionne avec ton assistant IA",
-      "text": "Si tu utilises déjà un assistant IA, tu peux le connecter à Backpacker Portal. Il cherchera pour toi parmi les jobs et le matériel du moment. C'est gratuit et sans compte.",
-      "example": "« Trouve des jobs saisonniers en Australie avec logement, pour commencer en mars. »",
-      "note": "Les assistants compatibles et la possibilité de répéter une recherche régulièrement dépendent de chaque assistant. Nous n'envoyons pas ces alertes nous-mêmes.",
-      "link": "Comment le connecter"
+      "title": "Fonctionne avec ton assistant IA"
     }
   },
   "jobs": {
@@ -1425,7 +1362,6 @@
     "feedback": "Avis",
     "jobs": "Offres d'emploi",
     "language": "Langue",
-    "listings": "Marché",
     "marketplace": "Marché",
     "menu": "Menu",
     "messages": "Messages",
@@ -1434,15 +1370,11 @@
     "myTravelPlans": "Mes plans de voyage",
     "profile": "Profil",
     "settings": "Paramètres",
-    "travelPlans": "Plans de voyage",
     "vehicles": "Véhicules",
     "favorites": "Favoris",
-    "jobsShort": "Emplois",
-    "guides": "Guides",
     "saved": "Enregistrés",
     "more": "Plus",
-    "guestNote": "Pas besoin de compte pour chercher ou enregistrer des offres.",
-    "road": "En route"
+    "guestNote": "Pas besoin de compte pour chercher ou enregistrer des offres."
   },
   "offline": {
     "draftMessages": "Rédiger des brouillons (enregistrés sur l'appareil)",
@@ -1998,5 +1930,18 @@
     "light": "Clair",
     "dark": "Sombre",
     "system": "Automatique"
+  },
+  "areaLinks": {
+    "nearby": "Qui est à proximité",
+    "rides": "Trajets partagés",
+    "employers": "Avis sur les employeurs",
+    "budget": "Calculateur de budget",
+    "checklist": "Avant de partir",
+    "carsale": "Vendre une voiture",
+    "watches": "Recherches enregistrées",
+    "rentals": "Matériel à emprunter",
+    "safety": "En sécurité sur la route",
+    "questions": "Questions et réponses",
+    "stories": "Récits de voyage"
   }
 }

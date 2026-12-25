@@ -20,6 +20,7 @@ import {
   InfiniteScrollGrid,
 } from "@/components/common/infinite-scroll-container";
 import { ResultsGrid } from "@/components/common/results-grid";
+import { AreaLinks } from "@/components/layout/area-links";
 import { requestAuth } from "@/components/layout/auth-events";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { ListingCard } from "@/components/listings/listing-card";
@@ -452,6 +453,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
             )}
           </>
         }
+        beforeSearch={<AreaLinks area="market" />}
         createButton={createButton}
         description={description}
         error={

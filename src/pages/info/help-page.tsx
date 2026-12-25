@@ -15,6 +15,7 @@ import {
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { HowItWorks } from "@/components/home/how-it-works";
 import { generateId } from "@/utils/utils";
 import { HelpPageSEO } from "../../components/seo/seo-wrapper";
 
@@ -214,6 +215,8 @@ const HelpPage: React.FC = () => {
               />
             </div>
           </div>
+
+          <HowItWorks />
 
           {/* Help Categories */}
           <div className="mb-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

@@ -533,8 +533,7 @@
       "facebook": "BackpackerPortal 的 Facebook",
       "linkedin": "BackpackerPortal 的 LinkedIn"
     },
-    "popular": "热门工作搜索",
-    "jobsWith": "工作：{{what}}"
+    "popular": "热门工作搜索"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "农场工作",
-      "title": "按",
-      "titleAccent": "类别浏览"
-    },
-    "countries": {
-      "title": "按",
-      "titleAccent": "国家浏览"
+      "agriculture": "农场工作"
     },
     "finalCta": {
       "action": "免费注册账号",
@@ -689,10 +682,7 @@
       "searchLabel": "搜索工作",
       "subline": "为打工度假的人提供季节性工作、二手装备和拼车信息。有不清楚的地方，可以问问熟悉当地的人。",
       "keywordPlaceholder": "职位、公司或地点",
-      "shortcuts": "快捷搜索",
-      "explore": "浏览网站",
-      "findWork": "找工作",
-      "jobsHint": "在找工作吗？从这里搜索。"
+      "shortcuts": "快捷搜索"
     },
     "latest": {
       "seeAll": "查看全部工作",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "打工度假和季节性工作、二手装备和车辆、装备借用、拼车、行程规划以及旅行者的建议。免费浏览。",
       "title": "打工度假：工作、装备和拼车"
-    },
-    "stats": {
-      "daily": {
-        "label": "新增工作",
-        "value": "每日"
-      },
-      "free": {
-        "label": "浏览，无需账号",
-        "value": "免费"
-      },
-      "jobs": {
-        "label": "旅行工作"
-      }
     },
     "guides": {
       "title": "打工度假指南",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "您可以",
       "titleAccent": "在这里做什么",
-      "work": {
-        "title": "海外工作",
-        "text": "季节性和打工度假职位，每天更新。"
-      },
-      "market": {
-        "title": "集市",
-        "text": "与其他旅行者买卖装备和车辆。"
-      },
-      "rentals": {
-        "title": "借用装备",
-        "text": "帐篷、滑板和工具，按天借用。"
-      },
-      "rides": {
-        "title": "拼车",
-        "text": "提供或寻找空座。查看行程需要免费账号。"
-      },
-      "trips": {
-        "title": "行程与故事",
-        "text": "和朋友一起规划行程，阅读他人的经历。"
-      },
-      "community": {
-        "title": "社区",
-        "text": "询问某个地方，由熟悉那里的人回答。"
-      }
-    },
-    "value": {
-      "title": "什么时候",
-      "titleAccent": "用得上",
-      "before": {
-        "title": "登机之前",
-        "text": "了解谁可以申请签证、费用是多少。预算计算器会算出工作几个月后能剩下多少钱。"
-      },
-      "on": {
-        "title": "到了当地",
-        "text": "周末也许有人和您同路，帐篷也可以借。"
-      },
-      "back": {
-        "title": "回国之前",
-        "text": "把车和装备卖给刚到的人。买家需要哪些文件，车辆指南里都有说明。"
-      }
+      "jobs": "季节性和打工度假职位，每天更新。",
+      "market": "与其他旅行者买卖装备和车辆。",
+      "trips": "和朋友一起规划行程，阅读他人的经历。",
+      "guides": "出发前先了解签证和季节性工作。"
     },
     "ai": {
-      "title": "可与您的 AI 助手配合使用",
-      "text": "如果您已经在用 AI 助手，可以把它连接到 Backpacker Portal，让它替您搜索当前的职位和装备。不收费，也不需要账号。",
-      "example": "“帮我找澳大利亚提供住宿、三月可以上岗的季节性工作。”",
-      "note": "哪些助手可以连接，以及能否定期重复搜索，取决于助手本身。我们不会发送这类提醒。",
-      "link": "查看连接方法"
+      "title": "可与您的 AI 助手配合使用"
     }
   },
   "jobs": {
@@ -1423,7 +1360,6 @@
     "feedback": "反馈",
     "jobs": "工作",
     "language": "语言",
-    "listings": "市场",
     "marketplace": "市场",
     "menu": "菜单",
     "messages": "消息",
@@ -1432,15 +1368,11 @@
     "myTravelPlans": "我的旅行计划",
     "profile": "个人资料",
     "settings": "设置",
-    "travelPlans": "旅行计划",
     "vehicles": "车辆",
     "favorites": "收藏",
-    "jobsShort": "工作",
-    "guides": "指南",
     "saved": "收藏",
     "more": "更多",
-    "guestNote": "搜索和收藏工作无需账号。",
-    "road": "在路上"
+    "guestNote": "搜索和收藏工作无需账号。"
   },
   "offline": {
     "draftMessages": "起草消息（保存在本地）",
@@ -1996,5 +1928,18 @@
     "light": "浅色",
     "dark": "深色",
     "system": "自动"
+  },
+  "areaLinks": {
+    "nearby": "谁在附近",
+    "rides": "拼车",
+    "employers": "雇主评价",
+    "budget": "预算计算器",
+    "checklist": "出发之前",
+    "carsale": "卖车",
+    "watches": "已保存的搜索",
+    "rentals": "可借的旅行装备",
+    "safety": "旅途安全",
+    "questions": "问答",
+    "stories": "旅行故事"
   }
 }

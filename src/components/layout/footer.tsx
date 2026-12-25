@@ -1,15 +1,12 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { Link } from "@tanstack/react-router";
 import {
-  BookOpen,
-  Briefcase,
+  ChevronDown,
   Facebook,
   Heart,
   Instagram,
   Linkedin,
-  Map as MapIcon,
   MessageSquare,
-  ShoppingBag,
   Users,
 } from "lucide-react";
 import type React from "react";
@@ -19,6 +16,7 @@ import { perkLabel } from "@/components/jobs/labels";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { canAccessCommunity, canSubmitFeedback } from "@/utils/auth-utils";
 import { countryName } from "@/utils/job-format";
+import { useMainAreas } from "./main-areas";
 import { ThemePicker } from "./theme-picker";
 
 // Server-rendered landing pages outside the app router, hence plain anchors.
@@ -43,9 +41,9 @@ const Footer: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { currentUser } = useAuth();
 
+  const areas = useMainAreas();
+  // The tabs at the bottom of a phone lead to the main parts.
   const mobileLinks = [
-    { to: "/marketplace/listings", label: t("navigation.listings") },
-    { to: "/travel", label: t("navigation.travelPlans", "Travel plans") },
     { to: "/info/about", label: t("footer.about.aboutUs") },
     { to: "/info/contact", label: t("footer.about.contact") },
     { to: "/ai", label: t("homepage.ai.title") },
@@ -113,15 +111,17 @@ const Footer: React.FC = () => {
               {t("footer.quickLinks.title")}
             </h3>
             <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  className="flex items-center gap-2 text-night-muted transition-colors hover:text-white"
-                  to="/marketplace/jobs"
-                >
-                  <Briefcase className="h-4 w-4" />
-                  {t("navigation.jobs")}
-                </Link>
-              </li>
+              {areas.map(({ id, to, Icon, label }) => (
+                <li key={id}>
+                  <Link
+                    className="flex items-center gap-2 text-night-muted transition-colors hover:text-white"
+                    to={to}
+                  >
+                    <Icon className="h-4 w-4" />
+                    {label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link
                   className="flex items-center gap-2 text-night-muted transition-colors hover:text-white"
@@ -129,33 +129,6 @@ const Footer: React.FC = () => {
                 >
                   <Heart className="h-4 w-4" />
                   {t("navigation.saved", "Saved")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="flex items-center gap-2 text-night-muted transition-colors hover:text-white"
-                  to="/guides"
-                >
-                  <BookOpen className="h-4 w-4" />
-                  {t("navigation.guides", "Guides")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="flex items-center gap-2 text-night-muted transition-colors hover:text-white"
-                  to="/travel"
-                >
-                  <MapIcon className="h-4 w-4" />
-                  {t("navigation.travelPlans", "Travel plans")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="flex items-center gap-2 text-night-muted transition-colors hover:text-white"
-                  to="/marketplace/listings"
-                >
-                  <ShoppingBag className="h-4 w-4" />
-                  {t("navigation.listings", "Marketplace")}
                 </Link>
               </li>
               {canAccessCommunity(currentUser) && (
@@ -258,32 +231,6 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        <nav
-          aria-label={t("footer.popular", "Popular job searches")}
-          className="md:mt-8 md:border-night-line md:border-t md:pt-4"
-        >
-          <ul className="flex flex-wrap gap-x-4 text-sm">
-            {LANDING_PERKS.map(({ slug, perk }) => (
-              <li key={slug}>
-                <a className={LANDING_CLASS} href={`/jobs/with/${slug}`}>
-                  {t("footer.jobsWith", "Jobs: {{what}}", {
-                    what: perkLabel(t, perk),
-                  })}
-                </a>
-              </li>
-            ))}
-            {LANDING_COUNTRIES.map(({ slug, code }) => (
-              <li key={slug}>
-                <a className={LANDING_CLASS} href={`/jobs/in/${slug}`}>
-                  {t("footer.jobsWith", "Jobs: {{what}}", {
-                    what: countryName(code, i18n.language),
-                  })}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
         {/* Newsletter / job alerts email capture */}
         <NewsletterSignup />
 
@@ -300,6 +247,33 @@ const Footer: React.FC = () => {
             </li>
           ))}
         </ul>
+
+        {/* Closed, but the links are in the page for search engines. */}
+        <details className="group mt-4 border-night-line border-t pt-2 text-sm">
+          <summary className="flex min-h-11 w-fit cursor-pointer items-center gap-1 text-night-muted hover:text-white">
+            {t("footer.popular", "Popular job searches")}
+            <ChevronDown
+              aria-hidden="true"
+              className="size-4 group-open:rotate-180"
+            />
+          </summary>
+          <ul className="flex flex-wrap gap-x-4">
+            {LANDING_PERKS.map(({ slug, perk }) => (
+              <li key={slug}>
+                <a className={LANDING_CLASS} href={`/jobs/with/${slug}`}>
+                  {perkLabel(t, perk)}
+                </a>
+              </li>
+            ))}
+            {LANDING_COUNTRIES.map(({ slug, code }) => (
+              <li key={slug}>
+                <a className={LANDING_CLASS} href={`/jobs/in/${slug}`}>
+                  {countryName(code, i18n.language)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
 
         <ThemePicker className="mt-6 text-night-muted" />
 

@@ -9,7 +9,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { enabledFeatures } from "@/settings/features";
 import { canAccessCommunity } from "@/utils/auth-utils";
 import { useMainAreas } from "./main-areas";
 
@@ -32,12 +31,11 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
   const main = useMainAreas();
   const more = [
     { to: "/saved", label: t("navigation.saved", "Saved") },
-    ...(enabledFeatures().length > 0
-      ? [{ to: "/road", label: t("navigation.road", "On the road") }]
-      : []),
     ...(canAccessCommunity(currentUser)
       ? [{ to: "/community", label: t("navigation.community", "Community") }]
       : []),
+    { to: "/info/help", label: t("footer.about.help", "Help") },
+    { to: "/info/about", label: t("footer.about.aboutUs", "About Us") },
   ] as const;
   const moreActive = more.some(({ to }) => pathname.startsWith(to));
 

@@ -200,9 +200,7 @@ test("the cookie page names everything a guest's browser keeps", async ({
   expect(await page.context().cookies()).toEqual([]);
 });
 
-test("the home page counts jobs by the same rule as the list", async ({
-  page,
-}) => {
+test("the job list counts only offers that still run", async ({ page }) => {
   const rules: string[] = [];
   page.on("request", (request) => {
     const url = new URL(request.url());
@@ -210,12 +208,8 @@ test("the home page counts jobs by the same rule as the list", async ({
       rules.push(url.search);
     }
   });
-  await page.goto("/", { waitUntil: "networkidle" });
-  const home = rules.splice(0);
   await page.goto("/marketplace/jobs", { waitUntil: "networkidle" });
-  expect(home).toHaveLength(1);
-  expect(home[0]).toContain("valid_until");
-  expect(rules).toContain(home[0]);
+  expect(rules[0]).toContain("valid_until");
 });
 
 test("the guides offered in Help lead somewhere", async ({ page }) => {

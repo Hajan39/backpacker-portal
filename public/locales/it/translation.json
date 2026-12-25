@@ -533,8 +533,7 @@
       "facebook": "BackpackerPortal su Facebook",
       "linkedin": "BackpackerPortal su LinkedIn"
     },
-    "popular": "Ricerche di lavoro popolari",
-    "jobsWith": "Lavori: {{what}}"
+    "popular": "Ricerche di lavoro popolari"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "Lavoro in fattoria",
-      "title": "Sfoglia per",
-      "titleAccent": "categoria"
-    },
-    "countries": {
-      "title": "Sfoglia per",
-      "titleAccent": "paese"
+      "agriculture": "Lavoro in fattoria"
     },
     "finalCta": {
       "action": "Crea un account gratis",
@@ -689,10 +682,7 @@
       "searchLabel": "Cerca lavoro",
       "subline": "Lavori stagionali, attrezzatura usata e passaggi per chi fa una working holiday. E se hai un dubbio, chiedi a chi conosce il posto.",
       "keywordPlaceholder": "Lavoro, azienda o luogo",
-      "shortcuts": "Ricerche rapide",
-      "explore": "Esplora il portale",
-      "findWork": "Trova lavoro",
-      "jobsHint": "Cerchi lavoro? Inizia qui."
+      "shortcuts": "Ricerche rapide"
     },
     "latest": {
       "seeAll": "Vedi tutti i lavori",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "Lavori stagionali e working holiday, attrezzatura e veicoli usati, attrezzatura in prestito, passaggi, piani di viaggio e consigli di chi viaggia. Consultazione gratuita.",
       "title": "Working holiday: lavoro, attrezzatura e passaggi"
-    },
-    "stats": {
-      "daily": {
-        "label": "nuovi lavori aggiunti",
-        "value": "Ogni giorno"
-      },
-      "free": {
-        "label": "da sfogliare, senza account",
-        "value": "Gratis"
-      },
-      "jobs": {
-        "label": "Lavori in viaggio"
-      }
     },
     "guides": {
       "title": "Guide working holiday",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "Cosa puoi",
       "titleAccent": "fare qui",
-      "work": {
-        "title": "Lavoro all'estero",
-        "text": "Lavori stagionali e working holiday, nuovi ogni giorno."
-      },
-      "market": {
-        "title": "Mercatino",
-        "text": "Compra e vendi attrezzatura e veicoli tra viaggiatori."
-      },
-      "rentals": {
-        "title": "Attrezzatura in prestito",
-        "text": "Tende, tavole e attrezzi a giornata."
-      },
-      "rides": {
-        "title": "Passaggi",
-        "text": "Offri un posto o trovane uno. Per vedere i passaggi serve un account gratuito."
-      },
-      "trips": {
-        "title": "Viaggi e racconti",
-        "text": "Pianifica un viaggio con gli amici e leggi cosa hanno vissuto gli altri."
-      },
-      "community": {
-        "title": "Community",
-        "text": "Chiedi di un posto e ti risponde chi lo conosce."
-      }
-    },
-    "value": {
-      "title": "Quando",
-      "titleAccent": "ti serve",
-      "before": {
-        "title": "Prima del volo",
-        "text": "Leggi chi può avere il visto e quanto costa. Il calcolatore mostra poi quanto ti resterebbe dopo qualche mese di lavoro."
-      },
-      "on": {
-        "title": "Quando sei lì",
-        "text": "Magari nel weekend qualcuno va nella tua direzione, e la tenda si può prendere in prestito."
-      },
-      "back": {
-        "title": "Prima di tornare a casa",
-        "text": "Vendi l'auto e l'attrezzatura a chi è appena arrivato. La guida auto dice quali documenti servono a chi compra."
-      }
+      "jobs": "Lavori stagionali e working holiday, nuovi ogni giorno.",
+      "market": "Compra e vendi attrezzatura e veicoli tra viaggiatori.",
+      "trips": "Pianifica un viaggio con gli amici e leggi cosa hanno vissuto gli altri.",
+      "guides": "Informati su visti e lavoro stagionale prima di partire."
     },
     "ai": {
-      "title": "Funziona con il tuo assistente IA",
-      "text": "Se usi già un assistente IA, puoi collegarlo a Backpacker Portal. Cercherà per te tra lavori e attrezzatura disponibili. Non costa nulla e non serve un account.",
-      "example": "«Trova lavori stagionali in Australia con alloggio, da iniziare a marzo.»",
-      "note": "Quali assistenti si possono collegare e se sanno ripetere una ricerca a intervalli dipende dall'assistente. Questi avvisi non li inviamo noi.",
-      "link": "Come collegarlo"
+      "title": "Funziona con il tuo assistente IA"
     }
   },
   "jobs": {
@@ -1425,7 +1362,6 @@
     "feedback": "Feedback",
     "jobs": "Lavoro",
     "language": "Lingua",
-    "listings": "Mercato",
     "marketplace": "Mercato",
     "menu": "Menu",
     "messages": "Messaggi",
@@ -1434,15 +1370,11 @@
     "myTravelPlans": "I miei piani di viaggio",
     "profile": "Profilo",
     "settings": "Impostazioni",
-    "travelPlans": "Piani di viaggio",
     "vehicles": "Veicoli",
     "favorites": "Preferiti",
-    "jobsShort": "Lavoro",
-    "guides": "Guide",
     "saved": "Salvati",
     "more": "Altro",
-    "guestNote": "Non serve un account per cercare o salvare lavori.",
-    "road": "In viaggio"
+    "guestNote": "Non serve un account per cercare o salvare lavori."
   },
   "offline": {
     "draftMessages": "Scrivere bozze di messaggi (salvate sul dispositivo)",
@@ -1998,5 +1930,18 @@
     "light": "Chiaro",
     "dark": "Scuro",
     "system": "Automatico"
+  },
+  "areaLinks": {
+    "nearby": "Chi è nelle vicinanze",
+    "rides": "Passaggi condivisi",
+    "employers": "Recensioni dei datori di lavoro",
+    "budget": "Calcolatore del budget",
+    "checklist": "Prima di partire",
+    "carsale": "Vendere un'auto",
+    "watches": "Ricerche salvate",
+    "rentals": "Attrezzatura in prestito",
+    "safety": "Sicurezza in viaggio",
+    "questions": "Domande e risposte",
+    "stories": "Storie di viaggio"
   }
 }

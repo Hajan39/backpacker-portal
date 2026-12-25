@@ -8,7 +8,7 @@ import { JobsLink } from "@/components/jobs/jobs-link";
 import { SourceCredits } from "@/components/jobs/source-credits";
 import { JobsService } from "@/services/jobs/jobs-service";
 
-const LATEST_COUNT = 6;
+const LATEST_COUNT = 4;
 
 /** Recent jobs that suit travellers. Hidden entirely when there is nothing to show. */
 export function LatestJobs() {
