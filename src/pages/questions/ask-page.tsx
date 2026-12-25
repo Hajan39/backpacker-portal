@@ -8,6 +8,7 @@ import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useCountries } from "@/hooks/use-location-data";
+import { trackStep } from "@/services/analytics/steps";
 import {
   getQuestion,
   postProblem,
@@ -35,6 +36,7 @@ function AskForm({ question }: { question?: Question }) {
     mutationFn: () =>
       saveQuestion(draft, question?.language ?? language, question?.id),
     onSuccess: async (id) => {
+      trackStep("question_asked");
       await queryClient.invalidateQueries({ queryKey: ["questions"] });
       await navigate({ to: "/questions/$id", params: { id } });
     },

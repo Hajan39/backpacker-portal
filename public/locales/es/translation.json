@@ -200,7 +200,7 @@
       "message": "Necesitas iniciar sesión para acceder a la comunidad",
       "title": "Acceso restringido"
     },
-    "results": "Mostrando {{count}} viajeros",
+    "results": "Viajeros: {{count}}",
     "search": {
       "placeholder": "Buscar viajeros..."
     },
@@ -1229,7 +1229,10 @@
       "invalidYear": "Introduce un año entre {{min}} y {{max}}.",
       "priceRequired": "Introduce un precio mayor que 0 para poner el artículo en venta.",
       "saveError": "No se pudo guardar el anuncio.",
-      "loadingGallery": "Cargando galería…"
+      "loadingGallery": "Cargando galería…",
+      "onlySave": "Solo guardarlo. Después puedes configurar el préstamo.",
+      "whatNext": "¿Qué quieres hacer con él?",
+      "moreVehicle": "Más datos del vehículo (opcional)"
     },
     "my": {
       "badge": "Tu mercado",
@@ -1277,7 +1280,7 @@
       "myListings": "Mis anuncios",
       "myOffers": "Mis ofertas"
     },
-    "results": "Mostrando {{count}} anuncios",
+    "results": "Anuncios: {{count}}",
     "search": {
       "placeholder": "Buscar anuncios..."
     },
@@ -1817,7 +1820,7 @@
     "participants": "participantes",
     "private": "Privado",
     "public": "Público",
-    "results": "Mostrando {{count}} planes de viaje",
+    "results": "Planes de viaje: {{count}}",
     "search": {
       "placeholder": "Buscar planes de viaje..."
     },

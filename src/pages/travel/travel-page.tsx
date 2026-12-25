@@ -16,10 +16,15 @@ import { ListFilterInput } from "@/components/common/list-filter-input";
 import { ResultsGrid } from "@/components/common/results-grid";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { TravelPageSEO } from "@/components/seo/seo-wrapper";
+import { NextSteps } from "@/components/start/next-steps";
 import { TravelPlanCard } from "@/components/travel/travel-plan-card";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
+import { useTrackSearch } from "@/hooks/use-track-search";
 import type { TravelPlan } from "@/types/travel";
 import { formatDate } from "@/utils/format-date";
+
+/** With so few plans the page also says how to start one. */
+const FEW = 6;
 
 type TravelFilters = {
   destinations?: string[];
@@ -171,6 +176,14 @@ const TravelPage: React.FC = () => {
       }),
     [filters, searchQuery]
   );
+
+  useTrackSearch(
+    "trips",
+    hasActiveFilters ? JSON.stringify([searchQuery, filters]) : null,
+    isLoading ? undefined : resultsCount
+  );
+  const isNearlyEmpty =
+    !(hasActiveFilters || isError || hasNextPage) && resultsCount < FEW;
 
   // Create active filters array for display
   const activeFilters = useMemo<ActiveFilter[]>(() => {
@@ -371,7 +384,7 @@ const TravelPage: React.FC = () => {
         onSearchChange={setSearchQuery}
         onToggleFilters={() => setShowFilters(!showFilters)}
         resultsCount={resultsCount}
-        resultsLabel={t("travel.results", "Showing {{count}} travel plans", {
+        resultsLabel={t("travel.results", "Travel plans: {{count}}", {
           count: resultsCount,
         })}
         searchPlaceholder={t(
@@ -421,7 +434,7 @@ const TravelPage: React.FC = () => {
               ))}
             </InfiniteScrollGrid>
           )}
-          {resultsCount === 0 && (
+          {resultsCount === 0 && hasActiveFilters && (
             <EmptyState
               description={t(
                 "travel.noResults.description",
@@ -431,6 +444,7 @@ const TravelPage: React.FC = () => {
               title={t("travel.noResults.title", "No travel plans found")}
             />
           )}
+          {isNearlyEmpty && <NextSteps area="trips" />}
         </InfiniteScrollContainer>
 
         {/* Shared Plans Section */}

@@ -1,0 +1,22 @@
+{
+  "sale": {
+    "title": "Máte něco na prodej?",
+    "text": "Přidejte první inzeráty, nebo si uložte hledání. Až se objeví něco nového, dáme vám vědět."
+  },
+  "rent": {
+    "title": "Máte doma vybavení, které leží ladem?",
+    "text": "Půjčte ho jinému cestovateli, zdarma nebo za denní cenu. Podmínky určujete vy."
+  },
+  "trips": {
+    "title": "Naplánujte si vlastní cestu",
+    "text": "Trasu, termíny i výdaje máte na jednom místě a můžete přizvat ostatní. Rozpočet a seznam na balení fungují i bez účtu."
+  },
+  "sell": "Prodat něco",
+  "watch": "Uložit hledání",
+  "lend": "Půjčit něco ostatním",
+  "plan": "Vytvořit plán",
+  "budget": "Spočítat rozpočet",
+  "packing": "Seznam na balení",
+  "rideHint": "Zadejte, kam chcete jet, a hledání si uložte. O nových jízdách vám dáme vědět.",
+  "guides": "Přečíst si průvodce"
+}

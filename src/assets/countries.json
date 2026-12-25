@@ -1231,14 +1231,6 @@
     "lng": 5.75,
     "flag": "🇳🇱"
   },
-  "AN": {
-    "name": "Netherlands Antilles",
-    "iso2": "AN",
-    "iso3": "ANT",
-    "lat": 12.25,
-    "lng": -68.75,
-    "flag": "🇦🇳"
-  },
   "NC": {
     "name": "New Caledonia",
     "iso2": "NC",

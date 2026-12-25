@@ -200,7 +200,7 @@
       "message": "You need to be logged in to access the community",
       "title": "Access Restricted"
     },
-    "results": "Showing {{count}} travelers",
+    "results": "Travelers: {{count}}",
     "search": {
       "placeholder": "Search travelers..."
     },
@@ -1227,7 +1227,10 @@
       "invalidYear": "Enter a year between {{min}} and {{max}}.",
       "priceRequired": "Enter a price greater than 0 to list the item for sale.",
       "saveError": "Failed to save the listing.",
-      "loadingGallery": "Loading gallery…"
+      "loadingGallery": "Loading gallery…",
+      "onlySave": "Only save it. You can set up lending afterwards.",
+      "whatNext": "What do you want to do with it?",
+      "moreVehicle": "More about the vehicle (optional)"
     },
     "my": {
       "badge": "Your Marketplace",
@@ -1275,7 +1278,7 @@
       "myListings": "My Listings",
       "myOffers": "My Offers"
     },
-    "results": "Showing {{count}} listings",
+    "results": "Listings: {{count}}",
     "search": {
       "placeholder": "Search listings..."
     },
@@ -1940,7 +1943,7 @@
     "participants": "participants",
     "private": "Private",
     "public": "Public",
-    "results": "Showing {{count}} travel plans",
+    "results": "Travel plans: {{count}}",
     "search": {
       "placeholder": "Search travel plans..."
     },

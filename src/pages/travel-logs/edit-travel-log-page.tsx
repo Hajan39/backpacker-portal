@@ -113,6 +113,7 @@ const EditTravelLogPage: React.FC = () => {
       </Button>
 
       <EditTravelLogForm
+        key={log.id}
         log={log}
         onCancel={() => navigate({ to: "/user/travel-logs" })}
         onSuccess={() => navigate({ to: "/user/travel-logs" })}

@@ -200,7 +200,7 @@
       "message": "Je moet ingelogd zijn om de community te bekijken",
       "title": "Beperkte toegang"
     },
-    "results": "{{count}} reizigers weergegeven",
+    "results": "Reizigers: {{count}}",
     "search": {
       "placeholder": "Reizigers zoeken..."
     },
@@ -1227,7 +1227,10 @@
       "invalidYear": "Voer een jaar tussen {{min}} en {{max}} in.",
       "priceRequired": "Voer een prijs hoger dan 0 in om het item te koop te zetten.",
       "saveError": "Advertentie opslaan mislukt.",
-      "loadingGallery": "Galerij laden…"
+      "loadingGallery": "Galerij laden…",
+      "onlySave": "Alleen bewaren. Uitlenen kun je daarna instellen.",
+      "whatNext": "Wat wil je ermee doen?",
+      "moreVehicle": "Meer over het voertuig (optioneel)"
     },
     "my": {
       "badge": "Jouw marktplaats",
@@ -1275,7 +1278,7 @@
       "myListings": "Mijn advertenties",
       "myOffers": "Mijn biedingen"
     },
-    "results": "{{count}} advertenties weergegeven",
+    "results": "Advertenties: {{count}}",
     "search": {
       "placeholder": "Advertenties zoeken..."
     },
@@ -1637,7 +1640,7 @@
     "participants": "deelnemers",
     "private": "Privé",
     "public": "Openbaar",
-    "results": "{{count}} reisplannen weergegeven",
+    "results": "Reisplannen: {{count}}",
     "search": {
       "placeholder": "Reisplannen zoeken..."
     },

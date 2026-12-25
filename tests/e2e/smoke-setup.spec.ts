@@ -2,21 +2,10 @@ import { mkdirSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { problems } from "./accessibility";
 import { mockSite } from "./smoke-helpers";
-
-const ID = "00000000-0000-4000-8000-000000000009";
-const USER = {
-  id: ID,
-  aud: "authenticated",
-  role: "authenticated",
-  email: "owner@example.com",
-  app_metadata: {},
-  user_metadata: {},
-  created_at: "2026-01-01T00:00:00Z",
-};
+import { ID, signInMocked } from "./smoke-member";
 
 async function openAs(page: Page, role: string) {
   await mockSite(page);
-  await page.route("**/auth/v1/user", (route) => route.fulfill({ json: USER }));
   await page.route("**/rest/v1/users?*", (route) => {
     const one = route.request().headers().accept?.includes("pgrst.object");
     const row = { id: ID, role };
@@ -70,22 +59,7 @@ async function openAs(page: Page, role: string) {
       },
     });
   });
-  await page.addInitScript((user) => {
-    const later = Math.floor(Date.now() / 1000) + 3600;
-    const part = (value: object) =>
-      btoa(JSON.stringify(value)).replaceAll("=", "");
-    localStorage.setItem(
-      "backpacker-portal-auth",
-      JSON.stringify({
-        access_token: `${part({ alg: "HS256", typ: "JWT" })}.${part({ sub: user.id, exp: later })}.c2ln`,
-        refresh_token: "none",
-        token_type: "bearer",
-        expires_in: 3600,
-        expires_at: later,
-        user,
-      })
-    );
-  }, USER);
+  await signInMocked(page);
 }
 
 for (const mode of ["light", "dark"] as const) {

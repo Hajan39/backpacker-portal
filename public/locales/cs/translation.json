@@ -200,7 +200,7 @@
       "message": "Pro přístup ke komunitě se musíte přihlásit",
       "title": "Přístup omezen"
     },
-    "results": "Zobrazuji {{count}} cestovatelů",
+    "results": "Počet cestovatelů: {{count}}",
     "search": {
       "placeholder": "Hledat cestovatele..."
     },
@@ -1230,7 +1230,10 @@
       "invalidYear": "Zadejte rok mezi {{min}} a {{max}}.",
       "priceRequired": "Chcete-li věc nabídnout k prodeji, zadejte cenu vyšší než 0.",
       "saveError": "Inzerát se nepodařilo uložit.",
-      "loadingGallery": "Načítání galerie…"
+      "loadingGallery": "Načítání galerie…",
+      "onlySave": "Jen uložit. Půjčování můžete nastavit potom.",
+      "whatNext": "Co s tím chcete udělat?",
+      "moreVehicle": "Další údaje o vozidle (nepovinné)"
     },
     "my": {
       "badge": "Vaše tržiště",
@@ -1278,7 +1281,7 @@
       "myListings": "Moje inzeráty",
       "myOffers": "Moje nabídky"
     },
-    "results": "Zobrazuji {{count}} inzerátů",
+    "results": "Počet inzerátů: {{count}}",
     "search": {
       "placeholder": "Hledat inzeráty..."
     },
@@ -1943,7 +1946,7 @@
     "participants": "účastníků",
     "private": "Soukromý",
     "public": "Veřejný",
-    "results": "Zobrazuji {{count}} plánů cest",
+    "results": "Počet plánů cest: {{count}}",
     "search": {
       "placeholder": "Hledat plány cest..."
     },

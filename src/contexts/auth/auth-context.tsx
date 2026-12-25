@@ -8,6 +8,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { trackStep } from "@/services/analytics/steps";
 import { authService } from "@/services/auth/auth-service";
 import { gdprService } from "@/services/gdpr/gdpr-service";
 import { forgetPushOnSignOut } from "@/services/notifications/push-service";
@@ -87,6 +88,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const result = await authService.signUp(email, password);
       if (result.error) {
         setError("Failed to sign up. Please try again.");
+      } else if (result.data.user?.identities?.length) {
+        // An address that already has an account comes back without any.
+        trackStep("sign_up", { method: "email" });
       }
       return { error: result.error };
     } catch (err) {
@@ -105,6 +109,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         return { error: result.error };
       }
 
+      trackStep("login", { method: "email" });
       return { error: null };
     } catch (err) {
       const message = err instanceof Error ? err.message : "Sign in failed";

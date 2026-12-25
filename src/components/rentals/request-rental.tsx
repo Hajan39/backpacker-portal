@@ -6,6 +6,7 @@ import { requestAuth } from "@/components/layout/auth-events";
 import { Field, fieldClass, SafetyNote } from "@/components/meet/meet-ui";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { trackStep } from "@/services/analytics/steps";
 import {
   getBusyDays,
   getRentalsOf,
@@ -96,6 +97,7 @@ export function RequestRental({
     );
     void run(async () => {
       const id = await requestRental(listingId, first, last, offer, message);
+      trackStep("rental_requested");
       await navigate({ to: "/me/rentals/$rentalId", params: { rentalId: id } });
     });
   };

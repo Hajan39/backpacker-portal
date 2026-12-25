@@ -39,7 +39,7 @@ import { Button } from "@ui/button";
 - `subtitle?` (string): Subheading in amber color
 - `badge?` (string): Badge text above title
 - `description?` (string | ReactNode): Paragraph below title (supports complex content)
-- `backgroundImage?` (string): Background image path (default: "/images/backpacker.webp")
+- `backgroundImage?` (string): Background image path (default: "/images/mountains.webp")
 - `animatedIcons?` (array): Array of animated icons with position and animation class
 - `actions?` (ReactNode): CTA buttons or other action elements
 - `children?` (ReactNode): Additional custom content
@@ -315,7 +315,7 @@ All components follow the unified design system:
 ```tsx
 <section className="relative overflow-hidden bg-linear-to-br from-slate-800 via-slate-700 to-slate-900">
   <div className="absolute inset-0">
-    <img src="/images/backpacker.webp" className="h-full w-full object-cover opacity-10" />
+    <img src="/images/photo.webp" className="h-full w-full object-cover opacity-10" />
     <div className="absolute inset-0 bg-linear-to-br from-slate-800/95 via-slate-700/95 to-slate-900/95" />
   </div>
   <div className="absolute inset-0 z-10 opacity-10">

@@ -1229,7 +1229,10 @@
       "invalidYear": "Inserisci un anno tra {{min}} e {{max}}.",
       "priceRequired": "Inserisci un prezzo superiore a 0 per mettere in vendita l'articolo.",
       "saveError": "Impossibile salvare l'annuncio.",
-      "loadingGallery": "Caricamento galleria…"
+      "loadingGallery": "Caricamento galleria…",
+      "onlySave": "Solo salvarlo. Il prestito si può impostare dopo.",
+      "whatNext": "Che cosa vuoi farne?",
+      "moreVehicle": "Altri dati del veicolo (facoltativi)"
     },
     "my": {
       "badge": "Il tuo mercato",

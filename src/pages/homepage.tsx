@@ -34,7 +34,6 @@ const HomePage: React.FC = () => {
         "campervan for sale",
         "backpacker portal",
       ]}
-      ogImage="/images/backpacker.webp"
       ogType="website"
       title={t("homepage.seo.title")}
     >

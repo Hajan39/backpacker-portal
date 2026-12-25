@@ -1227,7 +1227,10 @@
       "invalidYear": "Nhập năm từ {{min}} đến {{max}}.",
       "priceRequired": "Nhập giá lớn hơn 0 để rao bán món này.",
       "saveError": "Không lưu được tin đăng.",
-      "loadingGallery": "Đang tải thư viện ảnh…"
+      "loadingGallery": "Đang tải thư viện ảnh…",
+      "onlySave": "Chỉ lưu lại. Bạn có thể thiết lập cho mượn sau.",
+      "whatNext": "Bạn muốn làm gì với món này?",
+      "moreVehicle": "Thêm thông tin về xe (không bắt buộc)"
     },
     "my": {
       "badge": "Chợ của bạn",

@@ -12,7 +12,7 @@ import {
   Package,
   XCircle,
 } from "lucide-react";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BoostLink } from "@/components/boost/boost-link";
 import { CarSaleLink } from "@/components/car-sale/car-sale-link";
@@ -33,6 +33,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useMessages } from "@/contexts/messages/messages-context";
+import { trackStep } from "@/services/analytics/steps";
 import {
   getListingTransfer,
   getListingWithOwner,
@@ -71,6 +72,13 @@ const ListingDetailPage: React.FC = () => {
     queryFn: () => getListingWithOwner(listingId),
     retry: 1,
   });
+
+  const viewed = listing?.category;
+  useEffect(() => {
+    if (viewed) {
+      trackStep("view_item", { category: viewed });
+    }
+  }, [viewed]);
 
   // The signed-in visitor's own offer and transfer, never other people's
   const isVisitor = Boolean(
@@ -178,6 +186,7 @@ const ListingDetailPage: React.FC = () => {
       };
 
       const convId = await openOrStartConversation(data);
+      trackStep("seller_contacted", { category: listing.category });
 
       if (!convId) {
         throw new Error(
@@ -333,9 +342,12 @@ const ListingDetailPage: React.FC = () => {
                     </h3>
                     {listing.primary_location && (
                       <p className="text-foreground">
-                        {listing.primary_location.city}
-                        {listing.primary_location.country &&
-                          `, ${listing.primary_location.country}`}
+                        {[
+                          listing.primary_location.city,
+                          listing.primary_location.country,
+                        ]
+                          .filter(Boolean)
+                          .join(", ")}
                       </p>
                     )}
                     {listing.locations && listing.locations.length > 1 && (

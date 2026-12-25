@@ -1,0 +1,22 @@
+{
+  "sale": {
+    "title": "Bạn có gì muốn bán không?",
+    "text": "Đăng một trong những tin đầu tiên hoặc lưu tìm kiếm. Khi có tin mới, chúng tôi sẽ báo cho bạn."
+  },
+  "rent": {
+    "title": "Bạn có đồ đang để không?",
+    "text": "Cho lữ khách khác mượn, miễn phí hoặc tính giá theo ngày. Bạn đặt điều kiện."
+  },
+  "trips": {
+    "title": "Tự lên kế hoạch chuyến đi",
+    "text": "Lộ trình, ngày giờ và chi phí ở cùng một chỗ, và bạn có thể mời người khác. Ngân sách và danh sách đồ dùng được mà không cần tài khoản."
+  },
+  "sell": "Bán đồ",
+  "watch": "Lưu tìm kiếm",
+  "lend": "Cho mượn đồ",
+  "plan": "Tạo kế hoạch",
+  "budget": "Tính ngân sách",
+  "packing": "Danh sách đồ cần mang",
+  "rideHint": "Nhập nơi bạn muốn đến và lưu tìm kiếm. Khi có chuyến mới, chúng tôi sẽ báo cho bạn.",
+  "guides": "Đọc cẩm nang"
+}

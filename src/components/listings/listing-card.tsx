@@ -125,7 +125,14 @@ export function ListingCard({
             {listing.vehicle_details.make} {listing.vehicle_details.model} •{" "}
             {listing.vehicle_details.year}
             {listing.vehicle_details.mileage_km && (
-              <> • {listing.vehicle_details.mileage_km.toLocaleString()} km</>
+              <>
+                {" "}
+                •{" "}
+                {listing.vehicle_details.mileage_km.toLocaleString(
+                  i18n.language
+                )}{" "}
+                km
+              </>
             )}
           </div>
         )}
@@ -143,7 +150,7 @@ export function ListingCard({
                 amount={sale.price}
                 className="text-primary text-xl"
                 currency={sale.currency as CurrencyCode}
-                variant="native"
+                locale={i18n.language}
               />
             )}
             {rental && (
@@ -178,8 +185,7 @@ export function ListingCard({
             <div className="flex items-center gap-1 text-muted-foreground text-sm">
               <MapPin className="h-4 w-4" />
               <span>
-                {location.city}
-                {location.country && `, ${location.country}`}
+                {[location.city, location.country].filter(Boolean).join(", ")}
               </span>
             </div>
           )}

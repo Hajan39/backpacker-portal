@@ -13,6 +13,7 @@ import {
   SignInNotice,
 } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
+import { trackStep } from "@/services/analytics/steps";
 import { contributionCap } from "@/services/rides/contribution";
 import { createRide } from "@/services/rides/rides-service";
 import { countryOptions } from "@/utils/country-names";
@@ -54,6 +55,7 @@ function RideForm({ userId }: { userId: string }) {
         currency: contribution > 0 ? currency : null,
         note: text("note") || null,
       });
+      trackStep("ride_offered");
       await queryClient.invalidateQueries({ queryKey: ["rides"] });
       await navigate({ to: "/rides/$rideId", params: { rideId: id } });
     } catch (e) {

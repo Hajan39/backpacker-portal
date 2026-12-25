@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/images/backpacker.webp",
+      "destination": "/images/og-card.png",
+      "permanent": true
+    }
+  ],
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": false,
