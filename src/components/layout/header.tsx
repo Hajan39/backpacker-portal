@@ -641,13 +641,13 @@ const Header: React.FC = () => {
             />
             {t("navigation.saved", "Saved")}
           </Link>
-          <a className={MENU_LINK_CLASS} href="/guides">
+          <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/guides">
             <BookOpen
               aria-hidden="true"
               className="h-5 w-5 text-muted-foreground"
             />
             {t("navigation.guides", "Guides")}
-          </a>
+          </Link>
           <Link
             className={MENU_LINK_CLASS}
             onClick={closeMenu}

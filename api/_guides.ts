@@ -8,6 +8,9 @@
  *   Describe the rule in words and link the page.
  * - After re-checking, update CHECKED_ON or the date of the guide (shown to readers, used as
  *   dateModified).
+ * - After changing a text, change it in src/pages/guides/translations too: the
+ *   English text is the key there, and a test compares the figures. Until then
+ *   readers get that text in English.
  *
  * Inline links use Markdown syntax: [label](https://... or /path).
  * This file has no imports so the sitemap script can load it directly.
@@ -2048,6 +2051,16 @@ export const GUIDES: Guide[] = [
 
 export function findGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);
+}
+
+/** Sources used by a guide, numbered in order of first use. */
+export function guideSources(guide: Guide): SourceId[] {
+  const ids = [
+    ...guide.answer,
+    ...guide.sections.flatMap((s) => s.blocks),
+    ...guide.faq,
+  ].flatMap((b) => b.src ?? []);
+  return [...new Set(ids)];
 }
 
 /** Paths and dates for the sitemap generator. */

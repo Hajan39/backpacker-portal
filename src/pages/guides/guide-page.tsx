@@ -1,0 +1,144 @@
+import { Link, useParams } from "@tanstack/react-router";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { PageLayout } from "@/components/common/page-layout";
+import { SEOHead } from "@/components/seo/seo-head";
+import { formatDay } from "@/pages/tools/format";
+import { findGuide, guideSources, SOURCES } from "../../../api/_guides";
+import { GuideBlock, Inline, LINK, Refs } from "./guide-blocks";
+import { LABELS } from "./labels";
+import { useGuideText } from "./use-guide-text";
+
+const H2 = "border-border border-t pt-6 font-bold text-2xl text-foreground";
+
+const GuidePage: React.FC = () => {
+  const { slug } = useParams({ from: "/guides/$slug" });
+  const { text, language, loading } = useGuideText();
+  const guide = findGuide(slug);
+  if (!guide) {
+    return null;
+  }
+  if (loading) {
+    return (
+      <PageLayout maxWidth="lg">
+        <LoadingSpinner />
+      </PageLayout>
+    );
+  }
+  const order = guideSources(guide);
+  // The Thai texts use the same years as the official pages.
+  const date = formatDay(guide.updated, `${language}-u-ca-gregory`);
+  const source = text(LABELS.source);
+  const contents = [
+    ...guide.sections.map(({ id, heading }) => [id, heading]),
+    ["faq", LABELS.questions],
+    ["job-lists", LABELS.jobs],
+    ["sources", LABELS.sources],
+  ];
+  const block = { order, source, text };
+
+  return (
+    <PageLayout maxWidth="lg" title={text(guide.title)}>
+      <SEOHead
+        description={text(guide.description)}
+        ogType="article"
+        title={text(guide.title)}
+      />
+      <article className="wrap-anywhere space-y-6 text-foreground leading-relaxed [&_[id]]:scroll-mt-24">
+        <p className="text-muted-foreground text-sm">
+          <Link className={LINK} to="/guides">
+            {text(LABELS.all)}
+          </Link>{" "}
+          · {text(LABELS.updated, { date })}
+        </p>
+        <div className="space-y-4 rounded-xl border border-primary-line bg-primary-soft p-5">
+          {guide.answer.map((b, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: the text is fixed.
+            <GuideBlock block={b} key={i} {...block} />
+          ))}
+        </div>
+        <nav
+          aria-label={text(LABELS.onThisPage)}
+          className="rounded-xl border border-border bg-card p-5"
+        >
+          <strong>{text(LABELS.onThisPage)}</strong>
+          <ul className="mt-2 gap-x-8 sm:columns-2">
+            {contents.map(([id, heading]) => (
+              <li key={id}>
+                <a
+                  className="inline-flex min-h-11 items-center text-primary underline underline-offset-2 sm:min-h-8"
+                  href={`#${id}`}
+                >
+                  {text(heading)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        {guide.sections.map((section) => (
+          <section className="space-y-4" id={section.id} key={section.id}>
+            <h2 className={H2}>{text(section.heading)}</h2>
+            {section.blocks.map((b, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: the text is fixed.
+              <GuideBlock block={b} key={i} {...block} />
+            ))}
+          </section>
+        ))}
+        <section className="space-y-4" id="faq">
+          <h2 className={H2}>{text(LABELS.questions)}</h2>
+          {guide.faq.map(({ q, a, src }) => (
+            <div key={q}>
+              <h3 className="mb-1 font-semibold text-lg">{text(q)}</h3>
+              <p>
+                <Inline>{text(a)}</Inline>
+                <Refs label={source} order={order} src={src} />
+              </p>
+            </div>
+          ))}
+        </section>
+        <section className="space-y-4" id="job-lists">
+          <h2 className={H2}>{text(LABELS.jobs)}</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {guide.jobs.map(({ href, label }) => (
+              <li key={href}>
+                <a
+                  className="flex h-full min-h-11 items-center rounded-lg border border-border bg-card px-4 py-3 font-semibold text-primary hover:border-primary"
+                  href={href}
+                >
+                  {text(label)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="space-y-4" id="sources">
+          <h2 className={H2}>{text(LABELS.sources)}</h2>
+          <p>
+            {order.length
+              ? text(LABELS.sourcesIntro, { date })
+              : text(LABELS.noSources)}
+          </p>
+          {/* The names of the official pages stay as they are. */}
+          <ol className="list-decimal space-y-1.5 pl-6 text-sm" lang="en">
+            {order.map((id, i) => (
+              <li id={`src-${i + 1}`} key={id}>
+                <a
+                  className={LINK}
+                  href={SOURCES[id].url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {SOURCES[id].title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <p className="text-muted-foreground text-sm">
+          {text(LABELS.disclaimer)}
+        </p>
+      </article>
+    </PageLayout>
+  );
+};
+
+export default GuidePage;

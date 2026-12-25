@@ -43,5 +43,5 @@
     },
     "strictNullChecks": true
   },
-  "include": ["src"]
+  "include": ["src", "api/_guides.ts"]
 }

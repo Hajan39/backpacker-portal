@@ -55,8 +55,6 @@ export type CommandActionItem = {
   label: string;
   icon: LucideIcon;
   to?: string;
-  /** A server-rendered page: needs a full page load. */
-  external?: boolean;
   /** Opens the sign-in or sign-up dialog in the header instead of navigating. */
   authAction?: "login" | "register";
   action?: "logout";
@@ -107,7 +105,6 @@ export function getCommandGroups(
           label: t("commandPalette.guides", "Working holiday guides"),
           icon: BookOpen,
           to: "/guides",
-          external: true,
           keywords: ["visa"],
         },
         {
@@ -332,9 +329,7 @@ export function CommandPalette() {
     if (item.authAction) {
       requestAuth({ mode: item.authAction });
     }
-    if (item.to && item.external) {
-      window.location.assign(item.to);
-    } else if (item.to) {
+    if (item.to) {
       navigate({ to: item.to as never });
     }
   };

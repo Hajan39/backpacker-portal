@@ -9,7 +9,7 @@ import {
 
 const COUNTRIES = ["NZ", "CA", "AU", "GB"];
 
-/** Links to the server-rendered guides, outside the app router. */
+/** Links to the guides of the countries people ask about most. */
 export function GuidesTeaser() {
   const { t, i18n } = useTranslation();
 
