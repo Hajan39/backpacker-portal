@@ -68,6 +68,9 @@ const UNAMBIGUOUS = matchers(UNAMBIGUOUS_KEYWORDS);
 const WORKING_ON_HOLIDAYS =
   /\b(?:open to|available for|including) working holidays?\b/gi;
 
+// A travel requirement is not an invitation to a Work and Travel program.
+const REQUIRED_TRAVEL = /\bwork and travel (?:is |are )?required\b/gi;
+
 // "Seasonal" alone also describes holiday help in a local shop or warehouse.
 const TRAVEL_SPECIFIC = STRONG.filter((re) => !re.test("seasonal"));
 
@@ -252,11 +255,9 @@ function titleScore(title: string): number {
 
 export function isTravelJob(input: TravelJobInput): boolean {
   const title = input.title ?? "";
-  const body =
-    `${input.description ?? ""} ${(input.tags ?? []).join(" ")}`.replace(
-      WORKING_ON_HOLIDAYS,
-      ""
-    );
+  const body = `${input.description ?? ""} ${(input.tags ?? []).join(" ")}`
+    .replace(WORKING_ON_HOLIDAYS, "")
+    .replace(REQUIRED_TRAVEL, "");
 
   if (hasAny(`${title} ${input.company ?? ""}`, NEVER)) {
     return false;
