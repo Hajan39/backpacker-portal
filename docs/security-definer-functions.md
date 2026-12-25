@@ -114,7 +114,8 @@ For the server (service role) or for other functions only:
 
 Used by policies, so the API roles may run them, but the schema `private` is not
 part of the API; they return the ids of the plans of the caller:
-`private.my_plans`, `private.owned_plans`. `private.post_details` gives the views
+`private.my_plans`, `private.owned_plans`. `private.open_portfolios` lists the
+profiles whose members allowed search engines. `private.post_details` gives the views
 of questions the name of an author whose profile the caller may see.
 
 Triggers, which cannot be called at all:
