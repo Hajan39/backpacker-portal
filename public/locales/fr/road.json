@@ -32,5 +32,9 @@
   "rentals": {
     "title": "Matériel à emprunter",
     "text": "Empruntez une tente pour une semaine ou prêtez la vôtre."
+  },
+  "safety": {
+    "title": "En sécurité sur la route",
+    "text": "Numéros d'urgence, pages officielles et un plan de voyage à partager."
   }
 }

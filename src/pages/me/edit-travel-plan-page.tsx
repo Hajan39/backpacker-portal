@@ -1,5 +1,8 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { TravelService } from "@services/travel/travel-service";
+import {
+  PlanConflictError,
+  TravelService,
+} from "@services/travel/travel-service";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
@@ -23,7 +26,7 @@ import type {
 } from "@/types/travel";
 
 const EditTravelPlanPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(["translation", "trips"]);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { currentUser } = useAuth();
@@ -72,15 +75,19 @@ const EditTravelPlanPage: React.FC = () => {
       const updated = await TravelService.updatePlan(
         plan.id,
         data as UpdateTravelPlanData,
-        currentUser
+        currentUser,
+        plan.updated_at
       );
       setPlan(updated);
       queryClient.setQueryData(["travel-plan", planId], updated);
+      void queryClient.invalidateQueries({ queryKey: ["trip", planId] });
       navigate({ to: "/me/travel" });
     } catch (err) {
       console.error(err);
       setFormError(
-        t("travel.edit.updateError", "Failed to update travel plan")
+        err instanceof PlanConflictError
+          ? t("trips:planChanged")
+          : t("travel.edit.updateError", "Failed to update travel plan")
       );
     } finally {
       setSaving(false);
@@ -197,6 +204,7 @@ const EditTravelPlanPage: React.FC = () => {
       {/* Form */}
       <TravelPlanForm
         cancelLabel={t("common.cancel", "Cancel")}
+        editing
         error={formError}
         initialValues={travelPlanToFormData(plan)}
         loading={saving}

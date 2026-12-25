@@ -1,0 +1,35 @@
+{
+  "title": "En sécurité sur la route",
+  "intro": "Numéros d'urgence, pages officielles et ce qu'il faut préparer avant de partir.",
+  "noWatch": "Ce site ne surveille pas où tu es et n'appelle jamais les secours. En danger, appelle toi-même le numéro d'urgence.",
+  "country": "Pays",
+  "emergency": "En cas d'urgence",
+  "lines": {
+    "all": "Police, pompiers et ambulance",
+    "police": "Police",
+    "fireAmbulance": "Pompiers et ambulance",
+    "mobile": "Depuis un mobile aussi",
+    "text": "Par SMS, si tu ne peux pas appeler",
+    "tty": "Depuis un téléphone à texte (TTY)",
+    "notUrgent": "Police, si ce n'est pas urgent",
+    "health": "Conseil de santé, si ce n'est pas urgent",
+    "visitors": "Ligne d'aide aux visiteurs"
+  },
+  "source": "Source :",
+  "checked": "vérifié le {{date}}",
+  "stale": "Personne n'a vérifié ces numéros depuis plus d'un an. Ouvre la page officielle avant de t'y fier.",
+  "local": "Pages officielles",
+  "elsewhere": "Tu vas ailleurs ? Cherche les numéros dans les conseils aux voyageurs de ton gouvernement avant de partir.",
+  "before": "Avant de partir",
+  "prepare": {
+    "tell": "Dis à quelqu'un où tu vas et quand tu reviens.",
+    "weather": "Regarde la météo et les alertes le jour même.",
+    "documents": "Garde des copies du passeport, du visa et de l'assurance loin des originaux.",
+    "insurance": "Sache ce que couvre ton assurance et garde son numéro.",
+    "signal": "Attends-toi à des endroits sans réseau. Prends de l'eau, des vêtements chauds et une batterie chargée.",
+    "swim": "Nage là où il y a des sauveteurs et renseigne-toi sur les courants auprès des gens du coin."
+  },
+  "plan": "Préparer un plan de voyage",
+  "planHint": "Ajoute les dates, les lieux et un contact d'urgence, puis donne à une personne de confiance un lien en lecture seule que tu peux arrêter.",
+  "checklist": "Liste avant le départ"
+}

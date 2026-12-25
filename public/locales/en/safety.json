@@ -1,0 +1,35 @@
+{
+  "title": "Safety on the road",
+  "intro": "Emergency numbers, official pages and what to prepare before you set off.",
+  "noWatch": "This site does not watch where you are and never calls for help. In danger, call the emergency number yourself.",
+  "country": "Country",
+  "emergency": "In an emergency",
+  "lines": {
+    "all": "Police, fire and ambulance",
+    "police": "Police",
+    "fireAmbulance": "Fire and ambulance",
+    "mobile": "From a mobile phone also",
+    "text": "By text message, if you cannot call",
+    "tty": "From a textphone (TTY)",
+    "notUrgent": "Police, when it is not urgent",
+    "health": "Health advice, when it is not urgent",
+    "visitors": "Help line for visitors"
+  },
+  "source": "Source:",
+  "checked": "checked on {{date}}",
+  "stale": "Nobody has checked these numbers for more than a year. Open the official page before you rely on them.",
+  "local": "Official pages",
+  "elsewhere": "Going somewhere else? Find the numbers in the travel advice of your own government before you leave.",
+  "before": "Before you set off",
+  "prepare": {
+    "tell": "Tell somebody where you are going and when you will be back.",
+    "weather": "Check the weather and warnings on the day.",
+    "documents": "Keep copies of your passport, visa and insurance apart from the originals.",
+    "insurance": "Know what your insurance covers and its phone number.",
+    "signal": "Expect places without a signal. Carry water, warm clothes and a charged power bank.",
+    "swim": "Swim where there are lifeguards and ask locals about currents."
+  },
+  "plan": "Prepare a trip plan",
+  "planHint": "Add dates, places and an emergency contact, then give somebody you trust a link that only reads and that you can end.",
+  "checklist": "Checklist before you go"
+}

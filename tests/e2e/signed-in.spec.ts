@@ -347,10 +347,11 @@ test("shares a travel plan with another member", async ({ browser }) => {
   await expect(
     ownerPage.getByRole("button", { name: "Create Plan" })
   ).toHaveCount(0);
-  await ownerPage.locator('input[name="title"]').last().fill("Hot springs");
-  await ownerPage.getByRole("button", { name: "Add", exact: true }).click();
-  await expect(ownerPage.getByText("Hot springs")).toBeVisible();
-  await ownerPage.getByRole("button", { name: "Save itinerary" }).click();
+  await ownerPage.getByRole("button", { name: "Add a stop" }).click();
+  const stop = ownerPage.locator("form").filter({ hasText: "Currency" });
+  await stop.getByLabel("Activity").fill("Hot springs");
+  await stop.getByRole("button", { name: "Save" }).click();
+  await expect(ownerPage.getByTestId("plan-stop")).toContainText("Hot springs");
 
   // The plan is private, yet the friend is told about it and can open it.
   await friendPage

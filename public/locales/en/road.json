@@ -32,5 +32,9 @@
   "rentals": {
     "title": "Gear to borrow",
     "text": "Borrow a tent for a week, or lend yours."
+  },
+  "safety": {
+    "title": "Safety on the road",
+    "text": "Emergency numbers, official pages and a trip plan to share."
   }
 }

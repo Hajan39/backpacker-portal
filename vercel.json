@@ -172,6 +172,18 @@
       "destination": "/app.html"
     },
     {
+      "source": "/safety",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/trip",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/trip/join",
+      "destination": "/app.html"
+    },
+    {
       "source": "/travel",
       "destination": "/app.html"
     },

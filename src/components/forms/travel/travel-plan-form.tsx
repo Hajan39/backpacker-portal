@@ -52,6 +52,8 @@ type TravelPlanFormProps = {
   cancelLabel?: string;
   loading?: boolean;
   error?: string | null;
+  /** Stops and people have a place of their own once the plan exists. */
+  editing?: boolean;
 };
 
 // Helper function to convert TravelPlan to FormData
@@ -63,8 +65,6 @@ export function travelPlanToFormData(plan: TravelPlan): Partial<FormData> {
     end_date: plan.end_date ?? "",
     notes: plan.notes ?? "",
     visibility: (plan.visibility as "PRIVATE" | "PUBLIC") || "PRIVATE",
-    participant_ids: plan.participant_ids ?? [],
-    itinerary: (plan.itinerary as TravelItineraryItem[]) || [],
   };
 }
 
@@ -76,6 +76,7 @@ export function TravelPlanForm({
   cancelLabel,
   loading = false,
   error,
+  editing = false,
 }: TravelPlanFormProps) {
   const { t } = useTranslation();
   const [dateError, setDateError] = useState<string | null>(null);
@@ -129,8 +130,10 @@ export function TravelPlanForm({
         end_date: value.end_date || null,
         notes: value.notes || null,
         visibility: value.visibility,
-        participant_ids: value.participant_ids,
-        itinerary: value.itinerary,
+        ...(!editing && {
+          participant_ids: value.participant_ids,
+          itinerary: value.itinerary,
+        }),
       } as
         | Omit<
             CreateTravelPlanData,
@@ -340,156 +343,163 @@ export function TravelPlanForm({
       </Card>
 
       {/* Itinerary */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Route className="h-5 w-5 text-primary" />
-            <CardTitle>{t("travel.create.itinerary", "Itinerary")}</CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <div className="grid grid-cols-1 gap-2 md:grid-cols-4">
-              <Input
-                onChange={(e) =>
-                  setItineraryItem({ ...itineraryItem, date: e.target.value })
-                }
-                placeholder={t("travel.itinerary.date", "Date")}
-                type="date"
-                value={itineraryItem.date}
-              />
-              <Input
-                onChange={(e) =>
-                  setItineraryItem({ ...itineraryItem, title: e.target.value })
-                }
-                placeholder={t(
-                  "travel.itinerary.titlePlaceholder",
-                  "Activity title"
-                )}
-                value={itineraryItem.title}
-              />
-              <Input
-                onChange={(e) =>
-                  setItineraryItem({
-                    ...itineraryItem,
-                    location: e.target.value,
-                  })
-                }
-                placeholder={t("travel.itinerary.location", "Location")}
-                value={itineraryItem.location}
-              />
-              <Button
-                className="flex items-center gap-2"
-                onClick={() => {
-                  if (itineraryItem.title.trim()) {
-                    const current = values.itinerary || [];
-                    const newItem: TravelItineraryItem = {
-                      id: Math.random().toString(36).slice(2),
-                      date: itineraryItem.date || undefined,
-                      title: itineraryItem.title,
-                      note: itineraryItem.note || undefined,
-                      location: itineraryItem.location || undefined,
-                    };
-                    form.setFieldValue("itinerary", [...current, newItem]);
-                    setItineraryItem({
-                      date: "",
-                      title: "",
-                      note: "",
-                      location: "",
-                    });
-                  }
-                }}
-                type="button"
-                variant="outline"
-              >
-                <Plus className="h-4 w-4" />
-                {t("common.add", "Add")}
-              </Button>
+      {!editing && (
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <Route className="h-5 w-5 text-primary" />
+              <CardTitle>{t("travel.create.itinerary", "Itinerary")}</CardTitle>
             </div>
-            {itineraryItem.title && (
-              <Input
-                onChange={(e) =>
-                  setItineraryItem({ ...itineraryItem, note: e.target.value })
-                }
-                placeholder={t("travel.itinerary.note", "Note (optional)")}
-                value={itineraryItem.note}
-              />
-            )}
-          </div>
-
-          {/* Itinerary List */}
-          {values.itinerary && values.itinerary.length > 0 && (
+          </CardHeader>
+          <CardContent className="space-y-4">
             <div className="space-y-2">
-              {values.itinerary.map((item, index) => (
-                <div
-                  className="flex items-center justify-between rounded-md border bg-muted/50 p-3"
-                  key={item.id || index}
+              <div className="grid grid-cols-1 gap-2 md:grid-cols-4">
+                <Input
+                  onChange={(e) =>
+                    setItineraryItem({ ...itineraryItem, date: e.target.value })
+                  }
+                  placeholder={t("travel.itinerary.date", "Date")}
+                  type="date"
+                  value={itineraryItem.date}
+                />
+                <Input
+                  onChange={(e) =>
+                    setItineraryItem({
+                      ...itineraryItem,
+                      title: e.target.value,
+                    })
+                  }
+                  placeholder={t(
+                    "travel.itinerary.titlePlaceholder",
+                    "Activity title"
+                  )}
+                  value={itineraryItem.title}
+                />
+                <Input
+                  onChange={(e) =>
+                    setItineraryItem({
+                      ...itineraryItem,
+                      location: e.target.value,
+                    })
+                  }
+                  placeholder={t("travel.itinerary.location", "Location")}
+                  value={itineraryItem.location}
+                />
+                <Button
+                  className="flex items-center gap-2"
+                  onClick={() => {
+                    if (itineraryItem.title.trim()) {
+                      const current = values.itinerary || [];
+                      const newItem: TravelItineraryItem = {
+                        id: Math.random().toString(36).slice(2),
+                        date: itineraryItem.date || undefined,
+                        title: itineraryItem.title,
+                        note: itineraryItem.note || undefined,
+                        location: itineraryItem.location || undefined,
+                      };
+                      form.setFieldValue("itinerary", [...current, newItem]);
+                      setItineraryItem({
+                        date: "",
+                        title: "",
+                        note: "",
+                        location: "",
+                      });
+                    }
+                  }}
+                  type="button"
+                  variant="outline"
                 >
-                  <div className="flex-1">
-                    <div className="font-medium">{item.title}</div>
-                    <div className="flex items-center gap-2 text-muted-foreground text-sm">
-                      {item.date && (
-                        <>
-                          <Calendar className="h-3 w-3" />
-                          <span>{item.date}</span>
-                        </>
-                      )}
-                      {item.location && (
-                        <>
-                          <MapPin className="h-3 w-3" />
-                          <span>{item.location}</span>
-                        </>
+                  <Plus className="h-4 w-4" />
+                  {t("common.add", "Add")}
+                </Button>
+              </div>
+              {itineraryItem.title && (
+                <Input
+                  onChange={(e) =>
+                    setItineraryItem({ ...itineraryItem, note: e.target.value })
+                  }
+                  placeholder={t("travel.itinerary.note", "Note (optional)")}
+                  value={itineraryItem.note}
+                />
+              )}
+            </div>
+
+            {/* Itinerary List */}
+            {values.itinerary && values.itinerary.length > 0 && (
+              <div className="space-y-2">
+                {values.itinerary.map((item, index) => (
+                  <div
+                    className="flex items-center justify-between rounded-md border bg-muted/50 p-3"
+                    key={item.id || index}
+                  >
+                    <div className="flex-1">
+                      <div className="font-medium">{item.title}</div>
+                      <div className="flex items-center gap-2 text-muted-foreground text-sm">
+                        {item.date && (
+                          <>
+                            <Calendar className="h-3 w-3" />
+                            <span>{item.date}</span>
+                          </>
+                        )}
+                        {item.location && (
+                          <>
+                            <MapPin className="h-3 w-3" />
+                            <span>{item.location}</span>
+                          </>
+                        )}
+                      </div>
+                      {item.note && (
+                        <p className="mt-1 text-muted-foreground text-sm">
+                          {item.note}
+                        </p>
                       )}
                     </div>
-                    {item.note && (
-                      <p className="mt-1 text-muted-foreground text-sm">
-                        {item.note}
-                      </p>
-                    )}
+                    <Button
+                      className="h-8 w-8 p-0 text-destructive hover:text-destructive"
+                      onClick={() => {
+                        const current = values.itinerary || [];
+                        form.setFieldValue(
+                          "itinerary",
+                          current.filter((_, i) => i !== index)
+                        );
+                      }}
+                      size="sm"
+                      type="button"
+                      variant="ghost"
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
                   </div>
-                  <Button
-                    className="h-8 w-8 p-0 text-destructive hover:text-destructive"
-                    onClick={() => {
-                      const current = values.itinerary || [];
-                      form.setFieldValue(
-                        "itinerary",
-                        current.filter((_, i) => i !== index)
-                      );
-                    }}
-                    size="sm"
-                    type="button"
-                    variant="ghost"
-                  >
-                    <X className="h-4 w-4" />
-                  </Button>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {/* Participants */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-primary" />
-            <CardTitle>
-              {t("travel.create.participants", "Participants")}
-            </CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <form.AppField name="participant_ids">
-            {(field) => (
-              <PlanParticipants
-                ids={field.state.value}
-                onChange={(ids) => field.handleChange(ids)}
-              />
-            )}
-          </form.AppField>
-        </CardContent>
-      </Card>
+      {!editing && (
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <Users className="h-5 w-5 text-primary" />
+              <CardTitle>
+                {t("travel.create.participants", "Participants")}
+              </CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <form.AppField name="participant_ids">
+              {(field) => (
+                <PlanParticipants
+                  ids={field.state.value}
+                  onChange={(ids) => field.handleChange(ids)}
+                />
+              )}
+            </form.AppField>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Notes */}
       <Card>

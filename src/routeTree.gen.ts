@@ -15,6 +15,7 @@ import { Route as SplatRouteImport } from './routes/$splat'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as NearbyRouteImport } from './routes/nearby'
+import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as AdminEmployerChecksRouteImport } from './routes/admin/employer-checks'
 import { Route as AdminEmployerReviewsRouteImport } from './routes/admin/employer-reviews'
@@ -48,6 +49,8 @@ import { Route as ToolsChecklistRouteImport } from './routes/tools/checklist'
 import { Route as TravelLogsLogIdRouteImport } from './routes/travel-logs/$logId'
 import { Route as TravelIndexRouteImport } from './routes/travel/index'
 import { Route as TravelPlanIdRouteImport } from './routes/travel/$planId'
+import { Route as TripIndexRouteImport } from './routes/trip/index'
+import { Route as TripJoinRouteImport } from './routes/trip/join'
 import { Route as UserLayoutRouteImport } from './routes/user/_layout'
 import { Route as UsersUidRouteImport } from './routes/users.$uid'
 import { Route as MarketplaceJobsJobIdRouteImport } from './routes/marketplace/jobs/$jobId'
@@ -129,6 +132,11 @@ const RoadLazyRoute = RoadLazyRouteImport.update({
   path: '/road',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/road.lazy').then((d) => d.Route))
+const SafetyRoute = SafetyRouteImport.update({
+  id: '/safety',
+  path: '/safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
@@ -351,6 +359,16 @@ const TravelPlanIdRoute = TravelPlanIdRouteImport.update({
   path: '/travel/$planId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TripIndexRoute = TripIndexRouteImport.update({
+  id: '/trip/',
+  path: '/trip/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TripJoinRoute = TripJoinRouteImport.update({
+  id: '/trip/join',
+  path: '/trip/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UserLayoutRoute = UserLayoutRouteImport.update({
   id: '/user/_layout',
   path: '/user',
@@ -470,6 +488,7 @@ export interface FileRoutesByFullPath {
   '/feedback': typeof FeedbackRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/nearby': typeof NearbyRoute
+  '/safety': typeof SafetyRoute
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
@@ -503,6 +522,7 @@ export interface FileRoutesByFullPath {
   '/tools/checklist': typeof ToolsChecklistRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
+  '/trip/join': typeof TripJoinRoute
   '/user': typeof UserLayoutRoute
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
@@ -517,6 +537,7 @@ export interface FileRoutesByFullPath {
   '/employers/': typeof EmployersIndexRoute
   '/rides/': typeof RidesIndexRoute
   '/travel/': typeof TravelIndexRoute
+  '/trip/': typeof TripIndexRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/travel-logs/': typeof TravelLogsIndexLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
@@ -540,6 +561,7 @@ export interface FileRoutesByTo {
   '/$splat': typeof SplatRoute
   '/feedback': typeof FeedbackRoute
   '/nearby': typeof NearbyRoute
+  '/safety': typeof SafetyRoute
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
@@ -569,6 +591,7 @@ export interface FileRoutesByTo {
   '/tools/checklist': typeof ToolsChecklistRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
+  '/trip/join': typeof TripJoinRoute
   '/user': typeof UserLayoutRoute
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
@@ -583,6 +606,7 @@ export interface FileRoutesByTo {
   '/employers': typeof EmployersIndexRoute
   '/rides': typeof RidesIndexRoute
   '/travel': typeof TravelIndexRoute
+  '/trip': typeof TripIndexRoute
   '/marketplace': typeof MarketplaceIndexLazyRoute
   '/travel-logs': typeof TravelLogsIndexLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
@@ -608,6 +632,7 @@ export interface FileRoutesById {
   '/feedback': typeof FeedbackRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/nearby': typeof NearbyRoute
+  '/safety': typeof SafetyRoute
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
@@ -641,6 +666,7 @@ export interface FileRoutesById {
   '/tools/checklist': typeof ToolsChecklistRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
   '/travel/$planId': typeof TravelPlanIdRoute
+  '/trip/join': typeof TripJoinRoute
   '/user/_layout': typeof UserLayoutRoute
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
@@ -655,6 +681,7 @@ export interface FileRoutesById {
   '/employers/': typeof EmployersIndexRoute
   '/rides/': typeof RidesIndexRoute
   '/travel/': typeof TravelIndexRoute
+  '/trip/': typeof TripIndexRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/travel-logs/': typeof TravelLogsIndexLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
@@ -681,6 +708,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/marketplace'
     | '/nearby'
+    | '/safety'
     | '/saved'
     | '/community'
     | '/faq'
@@ -714,6 +742,7 @@ export interface FileRouteTypes {
     | '/tools/checklist'
     | '/travel-logs/$logId'
     | '/travel/$planId'
+    | '/trip/join'
     | '/user'
     | '/users/$uid'
     | '/info/about'
@@ -728,6 +757,7 @@ export interface FileRouteTypes {
     | '/employers/'
     | '/rides/'
     | '/travel/'
+    | '/trip/'
     | '/marketplace/'
     | '/travel-logs/'
     | '/marketplace/jobs/$jobId'
@@ -751,6 +781,7 @@ export interface FileRouteTypes {
     | '/$splat'
     | '/feedback'
     | '/nearby'
+    | '/safety'
     | '/saved'
     | '/community'
     | '/faq'
@@ -780,6 +811,7 @@ export interface FileRouteTypes {
     | '/tools/checklist'
     | '/travel-logs/$logId'
     | '/travel/$planId'
+    | '/trip/join'
     | '/user'
     | '/users/$uid'
     | '/info/about'
@@ -794,6 +826,7 @@ export interface FileRouteTypes {
     | '/employers'
     | '/rides'
     | '/travel'
+    | '/trip'
     | '/marketplace'
     | '/travel-logs'
     | '/marketplace/jobs/$jobId'
@@ -818,6 +851,7 @@ export interface FileRouteTypes {
     | '/feedback'
     | '/marketplace'
     | '/nearby'
+    | '/safety'
     | '/saved'
     | '/community'
     | '/faq'
@@ -851,6 +885,7 @@ export interface FileRouteTypes {
     | '/tools/checklist'
     | '/travel-logs/$logId'
     | '/travel/$planId'
+    | '/trip/join'
     | '/user/_layout'
     | '/users/$uid'
     | '/info/about'
@@ -865,6 +900,7 @@ export interface FileRouteTypes {
     | '/employers/'
     | '/rides/'
     | '/travel/'
+    | '/trip/'
     | '/marketplace/'
     | '/travel-logs/'
     | '/marketplace/jobs/$jobId'
@@ -890,6 +926,7 @@ export interface RootRouteChildren {
   FeedbackRoute: typeof FeedbackRoute
   MarketplaceRoute: typeof MarketplaceRouteWithChildren
   NearbyRoute: typeof NearbyRoute
+  SafetyRoute: typeof SafetyRoute
   SavedRoute: typeof SavedRoute
   CommunityLazyRoute: typeof CommunityLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
@@ -920,6 +957,7 @@ export interface RootRouteChildren {
   ToolsChecklistRoute: typeof ToolsChecklistRoute
   TravelLogsLogIdRoute: typeof TravelLogsLogIdRoute
   TravelPlanIdRoute: typeof TravelPlanIdRoute
+  TripJoinRoute: typeof TripJoinRoute
   UserLayoutRoute: typeof UserLayoutRoute
   UsersUidRoute: typeof UsersUidRoute
   InfoAboutLazyRoute: typeof InfoAboutLazyRoute
@@ -934,6 +972,7 @@ export interface RootRouteChildren {
   EmployersIndexRoute: typeof EmployersIndexRoute
   RidesIndexRoute: typeof RidesIndexRoute
   TravelIndexRoute: typeof TravelIndexRoute
+  TripIndexRoute: typeof TripIndexRoute
   TravelLogsIndexLazyRoute: typeof TravelLogsIndexLazyRoute
   MeRentalsRentalIdRoute: typeof MeRentalsRentalIdRoute
   MeTravelIdRoute: typeof MeTravelIdRoute
@@ -998,6 +1037,13 @@ declare module '@tanstack/react-router' {
       path: '/road'
       fullPath: '/road'
       preLoaderRoute: typeof RoadLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safety': {
+      id: '/safety'
+      path: '/safety'
+      fullPath: '/safety'
+      preLoaderRoute: typeof SafetyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/saved': {
@@ -1294,6 +1340,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TravelPlanIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trip/': {
+      id: '/trip/'
+      path: '/trip'
+      fullPath: '/trip/'
+      preLoaderRoute: typeof TripIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trip/join': {
+      id: '/trip/join'
+      path: '/trip/join'
+      fullPath: '/trip/join'
+      preLoaderRoute: typeof TripJoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/user/_layout': {
       id: '/user/_layout'
       path: '/user'
@@ -1512,6 +1572,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeedbackRoute: FeedbackRoute,
   MarketplaceRoute: MarketplaceRouteWithChildren,
   NearbyRoute: NearbyRoute,
+  SafetyRoute: SafetyRoute,
   SavedRoute: SavedRoute,
   CommunityLazyRoute: CommunityLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
@@ -1542,6 +1603,7 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsChecklistRoute: ToolsChecklistRoute,
   TravelLogsLogIdRoute: TravelLogsLogIdRoute,
   TravelPlanIdRoute: TravelPlanIdRoute,
+  TripJoinRoute: TripJoinRoute,
   UserLayoutRoute: UserLayoutRoute,
   UsersUidRoute: UsersUidRoute,
   InfoAboutLazyRoute: InfoAboutLazyRoute,
@@ -1556,6 +1618,7 @@ const rootRouteChildren: RootRouteChildren = {
   EmployersIndexRoute: EmployersIndexRoute,
   RidesIndexRoute: RidesIndexRoute,
   TravelIndexRoute: TravelIndexRoute,
+  TripIndexRoute: TripIndexRoute,
   TravelLogsIndexLazyRoute: TravelLogsIndexLazyRoute,
   MeRentalsRentalIdRoute: MeRentalsRentalIdRoute,
   MeTravelIdRoute: MeTravelIdRoute,

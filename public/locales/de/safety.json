@@ -1,0 +1,35 @@
+{
+  "title": "Sicher unterwegs",
+  "intro": "Notrufnummern, offizielle Seiten und was du vor dem Aufbruch vorbereitest.",
+  "noWatch": "Diese Website verfolgt nicht, wo du bist, und ruft nie Hilfe. Ruf bei Gefahr selbst den Notruf an.",
+  "country": "Land",
+  "emergency": "Im Notfall",
+  "lines": {
+    "all": "Polizei, Feuerwehr und Rettungsdienst",
+    "police": "Polizei",
+    "fireAmbulance": "Feuerwehr und Rettungsdienst",
+    "mobile": "Vom Handy auch",
+    "text": "Per SMS, wenn du nicht anrufen kannst",
+    "tty": "Vom Schreibtelefon (TTY)",
+    "notUrgent": "Polizei, wenn es nicht dringend ist",
+    "health": "Gesundheitsrat, wenn es nicht dringend ist",
+    "visitors": "Hilfe für Reisende"
+  },
+  "source": "Quelle:",
+  "checked": "geprüft am {{date}}",
+  "stale": "Diese Nummern hat seit über einem Jahr niemand geprüft. Öffne die offizielle Seite, bevor du dich darauf verlässt.",
+  "local": "Offizielle Seiten",
+  "elsewhere": "Fährst du woanders hin? Such die Nummern vor der Abreise in den Reisehinweisen deiner Regierung.",
+  "before": "Bevor du losgehst",
+  "prepare": {
+    "tell": "Sag jemandem, wohin du gehst und wann du zurück bist.",
+    "weather": "Prüfe am selben Tag Wetter und Warnungen.",
+    "documents": "Bewahre Kopien von Pass, Visum und Versicherung getrennt von den Originalen auf.",
+    "insurance": "Wisse, was deine Versicherung abdeckt, und ihre Telefonnummer.",
+    "signal": "Rechne mit Orten ohne Empfang. Nimm Wasser, warme Kleidung und eine geladene Powerbank mit.",
+    "swim": "Schwimm dort, wo Rettungsschwimmer sind, und frag Einheimische nach Strömungen."
+  },
+  "plan": "Reiseplan vorbereiten",
+  "planHint": "Trag Daten, Orte und einen Notfallkontakt ein und gib jemandem, dem du vertraust, einen Link nur zum Lesen, den du beenden kannst.",
+  "checklist": "Checkliste vor der Abreise"
+}

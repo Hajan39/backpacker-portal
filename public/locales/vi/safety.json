@@ -1,0 +1,35 @@
+{
+  "title": "An toàn trên đường",
+  "intro": "Số khẩn cấp, trang chính thức và những gì cần chuẩn bị trước khi đi.",
+  "noWatch": "Trang này không theo dõi bạn ở đâu và không bao giờ gọi trợ giúp. Khi gặp nguy hiểm, hãy tự gọi số khẩn cấp.",
+  "country": "Quốc gia",
+  "emergency": "Khi khẩn cấp",
+  "lines": {
+    "all": "Cảnh sát, cứu hỏa và cấp cứu",
+    "police": "Cảnh sát",
+    "fireAmbulance": "Cứu hỏa và cấp cứu",
+    "mobile": "Từ điện thoại di động còn có",
+    "text": "Bằng tin nhắn, nếu bạn không gọi được",
+    "tty": "Từ điện thoại văn bản (TTY)",
+    "notUrgent": "Cảnh sát, khi không khẩn cấp",
+    "health": "Tư vấn sức khỏe, khi không khẩn cấp",
+    "visitors": "Đường dây hỗ trợ du khách"
+  },
+  "source": "Nguồn:",
+  "checked": "kiểm tra ngày {{date}}",
+  "stale": "Đã hơn một năm không ai kiểm tra các số này. Hãy mở trang chính thức trước khi tin dùng.",
+  "local": "Trang chính thức",
+  "elsewhere": "Bạn đi nơi khác? Hãy tìm số trong khuyến cáo du lịch của chính phủ nước bạn trước khi đi.",
+  "before": "Trước khi lên đường",
+  "prepare": {
+    "tell": "Nói cho ai đó biết bạn đi đâu và khi nào về.",
+    "weather": "Xem thời tiết và cảnh báo ngay trong ngày.",
+    "documents": "Giữ bản sao hộ chiếu, thị thực và bảo hiểm tách khỏi bản gốc.",
+    "insurance": "Biết bảo hiểm của bạn chi trả gì và số điện thoại của họ.",
+    "signal": "Lường trước nơi không có sóng. Mang nước, quần áo ấm và pin dự phòng đã sạc.",
+    "swim": "Bơi ở nơi có cứu hộ và hỏi người địa phương về dòng chảy."
+  },
+  "plan": "Chuẩn bị kế hoạch chuyến đi",
+  "planHint": "Thêm ngày, địa điểm và liên hệ khẩn cấp, rồi đưa cho người bạn tin tưởng một liên kết chỉ để đọc mà bạn có thể kết thúc.",
+  "checklist": "Danh sách trước khi đi"
+}

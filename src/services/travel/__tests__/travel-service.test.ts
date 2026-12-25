@@ -13,7 +13,6 @@ function makeChain(): any {
   return {
     eq: vi.fn(() => makeChain()),
     is: vi.fn(() => makeChain()),
-    contains: vi.fn(() => makeChain()),
     not: vi.fn(() => makeChain()),
     or: vi.fn(() => makeChain()),
     order: mockOrder,
@@ -39,7 +38,7 @@ vi.mock("@/settings/supabase", () => ({
   },
 }));
 
-import { TravelService } from "../travel-service";
+import { PlanConflictError, TravelService } from "../travel-service";
 
 const mockUser = {
   id: "user-1",
@@ -136,7 +135,7 @@ describe("TravelService.getSharedWithMe", () => {
 
   it("returns plans shared with the user", async () => {
     mockOrder.mockResolvedValueOnce({
-      data: [{ ...mockPlan, participant_ids: ["user-1"] }],
+      data: [mockPlan],
       error: null,
     });
 
@@ -278,6 +277,21 @@ describe("TravelService.updatePlan", () => {
     );
 
     expect(result).toEqual(updated);
+  });
+
+  it("does not write over a version nobody has seen", async () => {
+    mockSingle.mockResolvedValueOnce({
+      data: { owner_id: "user-1" },
+      error: null,
+    });
+    mockSingle.mockResolvedValueOnce({
+      data: null,
+      error: { code: "PGRST116", message: "No rows" },
+    });
+
+    await expect(
+      TravelService.updatePlan("plan-1", { title: "New" }, mockUser, "earlier")
+    ).rejects.toBeInstanceOf(PlanConflictError);
   });
 });
 

@@ -12,7 +12,6 @@ import {
   Map as MapIcon,
   MapPin,
   Trash2,
-  Users,
 } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
@@ -184,16 +183,6 @@ const MyTravelPlansPage: React.FC = () => {
                   {formatDate(plan.end_date) || "—"}
                 </span>
               </div>
-
-              {plan.participant_ids && plan.participant_ids.length > 0 && (
-                <div className="mb-2 flex items-center gap-2 text-gray-600 text-sm">
-                  <Users className="h-4 w-4 text-gray-500" />
-                  <span>
-                    {plan.participant_ids.length}{" "}
-                    {t("travel.participants", "participants")}
-                  </span>
-                </div>
-              )}
 
               <div className="mt-4">
                 <button

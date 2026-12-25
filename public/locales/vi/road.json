@@ -32,5 +32,9 @@
   "rentals": {
     "title": "Đồ cho mượn",
     "text": "Mượn lều một tuần, hoặc cho mượn lều của bạn."
+  },
+  "safety": {
+    "title": "An toàn trên đường",
+    "text": "Số khẩn cấp, trang chính thức và kế hoạch chuyến đi để chia sẻ."
   }
 }

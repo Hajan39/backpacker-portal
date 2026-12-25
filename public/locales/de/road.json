@@ -32,5 +32,9 @@
   "rentals": {
     "title": "Ausrüstung zum Ausleihen",
     "text": "Leih dir ein Zelt für eine Woche oder verleih deins."
+  },
+  "safety": {
+    "title": "Sicher unterwegs",
+    "text": "Notrufnummern, offizielle Seiten und ein Reiseplan zum Teilen."
   }
 }

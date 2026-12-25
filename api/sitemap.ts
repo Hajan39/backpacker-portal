@@ -37,6 +37,7 @@ const STATIC_PAGES: Record<string, string> = {
   "/feedback": "2026-12-22",
   "/tools/budget": "2026-12-23",
   "/tools/checklist": "2026-12-23",
+  "/safety": "2026-12-25",
   "/info/about": "2026-12-23",
   "/info/contact": "2026-12-23",
   "/info/help": "2026-12-23",

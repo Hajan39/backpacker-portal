@@ -120,6 +120,7 @@ export const PUBLIC_PAGES = [
   "/employers",
   "/tools/budget",
   "/tools/checklist",
+  "/safety",
   "/tools/car-sale",
   "/community",
   "/travel",

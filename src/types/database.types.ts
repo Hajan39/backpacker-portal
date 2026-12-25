@@ -1819,6 +1819,82 @@ export type Database = {
           },
         ];
       };
+      travel_plan_members: {
+        Row: {
+          plan_id: string;
+          user_id: string;
+          role: string;
+          joined_at: string;
+        };
+        // Through set_plan_member(), accept_plan_invite() and leave_travel_plan().
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      travel_plan_stops: {
+        Row: {
+          id: string;
+          plan_id: string;
+          position: number;
+          day: string | null;
+          title: string;
+          place: string | null;
+          note: string | null;
+          link: string | null;
+          cost: number | null;
+          currency: string | null;
+          version: number;
+          updated_at: string;
+        };
+        // Through save_, move_ and delete_plan_stop().
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      travel_plan_changes: {
+        Row: {
+          id: number;
+          plan_id: string;
+          actor_id: string | null;
+          action: string;
+          subject: string | null;
+          fields: string[];
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      travel_plan_links: {
+        Row: {
+          id: string;
+          plan_id: string;
+          kind: string;
+          role: string | null;
+          token_hash: string;
+          expires_at: string;
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      trip_contacts: {
+        Row: {
+          plan_id: string;
+          name: string;
+          phone: string;
+          note: string | null;
+        };
+        Insert: {
+          plan_id: string;
+          name: string;
+          phone: string;
+          note?: string | null;
+        };
+        Update: { name?: string; phone?: string; note?: string | null };
+        Relationships: [];
+      };
       newsletter_subscribers: {
         Row: {
           id: string;
@@ -2303,6 +2379,54 @@ export type Database = {
         Args: { p_currency?: string; p_offer_id: string; p_price: number };
         Returns: string;
       };
+      save_plan_stop: {
+        Args: {
+          p_plan: string;
+          p_id: string;
+          p_version: number | null;
+          p_title: string;
+          p_day?: string | null;
+          p_place?: string | null;
+          p_note?: string | null;
+          p_link?: string | null;
+          p_cost?: number | null;
+          p_currency?: string | null;
+        };
+        Returns: undefined;
+      };
+      delete_plan_stop: {
+        Args: { p_id: string; p_version: number };
+        Returns: undefined;
+      };
+      move_plan_stop: {
+        Args: { p_id: string; p_up: boolean };
+        Returns: undefined;
+      };
+      set_plan_member: {
+        Args: { p_plan: string; p_user: string; p_role: string | null };
+        Returns: undefined;
+      };
+      create_plan_link: {
+        Args: {
+          p_plan: string;
+          p_kind: string;
+          p_days: number;
+          p_role?: string | null;
+        };
+        Returns: string;
+      };
+      revoke_plan_link: { Args: { p_id: string }; Returns: undefined };
+      plan_invite: {
+        Args: { p_secret: string };
+        Returns: {
+          plan_id: string;
+          title: string;
+          invited_by: string;
+          role: string;
+        }[];
+      };
+      accept_plan_invite: { Args: { p_secret: string }; Returns: string };
+      shared_trip: { Args: { p_secret: string }; Returns: Json };
       leave_travel_plan: { Args: { p_plan_id: string }; Returns: undefined };
       my_blocked_members: {
         Args: never;
