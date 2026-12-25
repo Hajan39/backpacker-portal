@@ -18,6 +18,7 @@ import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as NearbyRouteImport } from './routes/nearby'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as SavedRouteImport } from './routes/saved'
+import { Route as AdminBoostsRouteImport } from './routes/admin/boosts'
 import { Route as AdminEmployerChecksRouteImport } from './routes/admin/employer-checks'
 import { Route as AdminEmployerReviewsRouteImport } from './routes/admin/employer-reviews'
 import { Route as AdminImportsRouteImport } from './routes/admin/imports'
@@ -60,6 +61,7 @@ import { Route as UserLayoutRouteImport } from './routes/user/_layout'
 import { Route as UsersUidRouteImport } from './routes/users.$uid'
 import { Route as MarketplaceJobsJobIdRouteImport } from './routes/marketplace/jobs/$jobId'
 import { Route as MarketplaceListingsListingIdRouteImport } from './routes/marketplace/listings/$listingId'
+import { Route as MeBoostIdRouteImport } from './routes/me/boost/$id'
 import { Route as MeJobsIndexRouteImport } from './routes/me/jobs/index'
 import { Route as MeJobsIdRouteImport } from './routes/me/jobs/$id'
 import { Route as MeJobsCreateRouteImport } from './routes/me/jobs/create'
@@ -150,6 +152,11 @@ const SafetyRoute = SafetyRouteImport.update({
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminBoostsRoute = AdminBoostsRouteImport.update({
+  id: '/admin/boosts',
+  path: '/admin/boosts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminEmployerChecksRoute = AdminEmployerChecksRouteImport.update({
@@ -448,6 +455,11 @@ const MarketplaceListingsListingIdRoute =
     path: '/$listingId',
     getParentRoute: () => MarketplaceListingsRoute,
   } as any)
+const MeBoostIdRoute = MeBoostIdRouteImport.update({
+  id: '/me/boost/$id',
+  path: '/me/boost/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MeJobsIndexRoute = MeJobsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -524,6 +536,7 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/road': typeof RoadLazyRoute
+  '/admin/boosts': typeof AdminBoostsRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
@@ -577,6 +590,7 @@ export interface FileRoutesByFullPath {
   '/travel-logs/': typeof TravelLogsIndexLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
+  '/me/boost/$id': typeof MeBoostIdRoute
   '/me/jobs/$id': typeof MeJobsIdRoute
   '/me/jobs/create': typeof MeJobsCreateRoute
   '/me/listings/$id': typeof MeListingsIdRoute
@@ -602,6 +616,7 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/road': typeof RoadLazyRoute
+  '/admin/boosts': typeof AdminBoostsRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
@@ -651,6 +666,7 @@ export interface FileRoutesByTo {
   '/travel-logs': typeof TravelLogsIndexLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
+  '/me/boost/$id': typeof MeBoostIdRoute
   '/me/jobs/$id': typeof MeJobsIdRoute
   '/me/jobs/create': typeof MeJobsCreateRoute
   '/me/listings/$id': typeof MeListingsIdRoute
@@ -678,6 +694,7 @@ export interface FileRoutesById {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/road': typeof RoadLazyRoute
+  '/admin/boosts': typeof AdminBoostsRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
@@ -731,6 +748,7 @@ export interface FileRoutesById {
   '/travel-logs/': typeof TravelLogsIndexLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
+  '/me/boost/$id': typeof MeBoostIdRoute
   '/me/jobs/$id': typeof MeJobsIdRoute
   '/me/jobs/create': typeof MeJobsCreateRoute
   '/me/listings/$id': typeof MeListingsIdRoute
@@ -759,6 +777,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/road'
+    | '/admin/boosts'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
     | '/admin/imports'
@@ -812,6 +831,7 @@ export interface FileRouteTypes {
     | '/travel-logs/'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
+    | '/me/boost/$id'
     | '/me/jobs/$id'
     | '/me/jobs/create'
     | '/me/listings/$id'
@@ -837,6 +857,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/road'
+    | '/admin/boosts'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
     | '/admin/imports'
@@ -886,6 +907,7 @@ export interface FileRouteTypes {
     | '/travel-logs'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
+    | '/me/boost/$id'
     | '/me/jobs/$id'
     | '/me/jobs/create'
     | '/me/listings/$id'
@@ -912,6 +934,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/road'
+    | '/admin/boosts'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
     | '/admin/imports'
@@ -965,6 +988,7 @@ export interface FileRouteTypes {
     | '/travel-logs/'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
+    | '/me/boost/$id'
     | '/me/jobs/$id'
     | '/me/jobs/create'
     | '/me/listings/$id'
@@ -992,6 +1016,7 @@ export interface RootRouteChildren {
   CommunityLazyRoute: typeof CommunityLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
   RoadLazyRoute: typeof RoadLazyRoute
+  AdminBoostsRoute: typeof AdminBoostsRoute
   AdminEmployerChecksRoute: typeof AdminEmployerChecksRoute
   AdminEmployerReviewsRoute: typeof AdminEmployerReviewsRoute
   AdminImportsRoute: typeof AdminImportsRoute
@@ -1039,6 +1064,7 @@ export interface RootRouteChildren {
   TravelIndexRoute: typeof TravelIndexRoute
   TripIndexRoute: typeof TripIndexRoute
   TravelLogsIndexLazyRoute: typeof TravelLogsIndexLazyRoute
+  MeBoostIdRoute: typeof MeBoostIdRoute
   MeRentalsRentalIdRoute: typeof MeRentalsRentalIdRoute
   MeTravelIdRoute: typeof MeTravelIdRoute
   MeTravelCreateRoute: typeof MeTravelCreateRoute
@@ -1123,6 +1149,13 @@ declare module '@tanstack/react-router' {
       path: '/saved'
       fullPath: '/saved'
       preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/boosts': {
+      id: '/admin/boosts'
+      path: '/admin/boosts'
+      fullPath: '/admin/boosts'
+      preLoaderRoute: typeof AdminBoostsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/employer-checks': {
@@ -1510,6 +1543,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketplaceListingsListingIdRouteImport
       parentRoute: typeof MarketplaceListingsRoute
     }
+    '/me/boost/$id': {
+      id: '/me/boost/$id'
+      path: '/me/boost/$id'
+      fullPath: '/me/boost/$id'
+      preLoaderRoute: typeof MeBoostIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/me/jobs/': {
       id: '/me/jobs/'
       path: '/'
@@ -1678,6 +1718,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityLazyRoute: CommunityLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
   RoadLazyRoute: RoadLazyRoute,
+  AdminBoostsRoute: AdminBoostsRoute,
   AdminEmployerChecksRoute: AdminEmployerChecksRoute,
   AdminEmployerReviewsRoute: AdminEmployerReviewsRoute,
   AdminImportsRoute: AdminImportsRoute,
@@ -1725,6 +1766,7 @@ const rootRouteChildren: RootRouteChildren = {
   TravelIndexRoute: TravelIndexRoute,
   TripIndexRoute: TripIndexRoute,
   TravelLogsIndexLazyRoute: TravelLogsIndexLazyRoute,
+  MeBoostIdRoute: MeBoostIdRoute,
   MeRentalsRentalIdRoute: MeRentalsRentalIdRoute,
   MeTravelIdRoute: MeTravelIdRoute,
   MeTravelCreateRoute: MeTravelCreateRoute,

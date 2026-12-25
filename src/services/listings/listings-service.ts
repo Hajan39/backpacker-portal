@@ -5,6 +5,7 @@ import { supabase } from "../../settings/supabase";
 import type {
   CreateListingData,
   Listing,
+  ListingFilters,
   ListingLocation,
   ListingLocationInsert,
   ListingOffer,
@@ -69,7 +70,11 @@ function assertParticipant(
 
 // Related rows are embedded in the list query (one request, not 3 per listing).
 const LISTING_SELECT =
-  "*, listing_vehicle_details(*), listing_sales(*), listing_locations(*)";
+  "*, listing_vehicle_details(*), listing_sales(*), listing_locations(*), listing_promotions(starts_at, ends_at)";
+
+const PROMOTED_SELECT =
+  "*, listing_vehicle_details(*), listing_sales(*), listing_locations(*), listing_promotions!inner(starts_at, ends_at)";
+const PROMOTED_PLACES = 3;
 
 const RENT_SELECT = `${LISTING_SELECT}, listing_rentals!inner(*)` as const;
 
@@ -84,6 +89,7 @@ type ListingRow = Listing & {
   listing_sales?: ListingSale[] | null;
   listing_locations?: ListingLocation[] | null;
   listing_rentals?: ListingRental | null;
+  listing_promotions?: { starts_at: string; ends_at: string }[] | null;
 };
 
 /**
@@ -99,12 +105,20 @@ function toListingWithDetails(
     listing_sales: sales,
     listing_locations: rawLocations,
     listing_rentals: rental,
+    listing_promotions: promotions,
     ...listing
   } = row;
   const result: ListingWithDetails = { ...listing };
   if (rental) {
     result.rental = rental;
   }
+  // The owner also gets promotions that are over.
+  const now = Date.now();
+  result.promoted_until =
+    promotions?.find(
+      ({ starts_at, ends_at }) =>
+        Date.parse(starts_at) <= now && Date.parse(ends_at) > now
+    )?.ends_at ?? null;
 
   if (listing.category === "vehicle") {
     result.vehicle_details =
@@ -404,13 +418,20 @@ async function fetchActiveListings(
   // Only the lending catalogue asks for the terms of lending, so the
   // marketplace does not depend on that table.
   const source = supabase.from("listings");
+  const onSale = () =>
+    options?.promoted
+      ? source
+          .select(PROMOTED_SELECT)
+          .eq("status", "for_sale")
+          .gt("listing_promotions.ends_at", new Date().toISOString())
+      : source.select(LISTING_SELECT).eq("status", "for_sale");
   let query = options?.forRent
     ? source
         .select(RENT_SELECT)
         .eq("listing_rentals.active", true)
         .in("status", ["owned", "for_sale"])
         .neq("category", "vehicle")
-    : source.select(LISTING_SELECT).eq("status", "for_sale");
+    : onSale();
 
   const { category, condition, search } = options?.filters ?? {};
   if (category) {
@@ -455,7 +476,7 @@ export async function getActiveListings(
       checks.every((check) => check(listing));
     const { limit = 20, offset = 0 } = options?.pagination ?? {};
 
-    let results: ListingWithDetails[];
+    // Paid promotion does not change the order: it has its own place.
     if (options?.pagination && checks.length > 0) {
       // Here offset/limit count *matching* listings: scan batches until the
       // page is full or the source is exhausted, so a short page really does
@@ -473,22 +494,29 @@ export async function getActiveListings(
         exhausted = batch.length < FILTER_SCAN_BATCH;
         from += FILTER_SCAN_BATCH;
       }
-      results = matched.slice(offset, wanted);
-    } else {
-      const range = options?.pagination
-        ? { from: offset, to: offset + limit - 1 }
-        : null;
-      results = (await fetchActiveListings(options, range)).filter(matches);
+      return matched.slice(offset, wanted);
     }
-
-    // Sort by is_top if sale exists
-    return results.sort(
-      (a, b) =>
-        Number(Boolean(b.sale?.is_top)) - Number(Boolean(a.sale?.is_top))
-    );
+    const range = options?.pagination
+      ? { from: offset, to: offset + limit - 1 }
+      : null;
+    return (await fetchActiveListings(options, range)).filter(matches);
   } catch (error) {
     handleNetworkError("Failed to fetch listings", error);
   }
+}
+
+/** A few of the adverts whose sellers paid; which ones changes each time. */
+export async function getPromotedListings(
+  filters: ListingFilters
+): Promise<ListingWithDetails[]> {
+  const all = (await getActiveListings({ filters, promoted: true })).filter(
+    ({ promoted_until }) => promoted_until
+  );
+  return all
+    .map((listing) => ({ listing, turn: Math.random() }))
+    .sort((a, b) => a.turn - b.turn)
+    .slice(0, PROMOTED_PLACES)
+    .map(({ listing }) => listing);
 }
 
 export async function getMyListings(
@@ -605,12 +633,11 @@ export async function updateListing(
 
 export async function publishListing(
   listingId: string,
-  saleData: { price: number; currency?: string; is_top?: boolean }
+  saleData: { price: number; currency?: string }
 ): Promise<void> {
   const sale = {
     price: saleData.price,
     currency: saleData.currency || "CZK",
-    is_top: saleData.is_top,
     status: "active",
   };
 

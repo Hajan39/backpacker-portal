@@ -1079,7 +1079,7 @@
     "card": {
       "delete": "Excluir",
       "edit": "Editar",
-      "featured": "Destaque",
+      "featured": "Pago",
       "inInventory": "No inventário",
       "noImage": "Sem imagem",
       "pendingTransfer": "Transferência pendente",
@@ -1203,7 +1203,6 @@
       "descriptionPlaceholder": "Descreva seu item em detalhes...",
       "equipment": "Equipamentos",
       "equipmentPlaceholder": "ex.: GPS, Bagageiro de teto etc. (Pressione Enter para adicionar)",
-      "featureAsTop": "Destacar como anúncio top (posição premium)",
       "inspectionNotes": "Notas da inspeção",
       "inspectionValidUntil": "Inspeção válida até",
       "listForSale": "Colocar este item à venda no mercado",

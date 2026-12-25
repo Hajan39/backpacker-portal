@@ -1079,7 +1079,7 @@
     "card": {
       "delete": "Supprimer",
       "edit": "Modifier",
-      "featured": "À la une",
+      "featured": "Payé",
       "inInventory": "En stock",
       "noImage": "Pas d'image",
       "pendingTransfer": "Transfert en attente",
@@ -1203,7 +1203,6 @@
       "descriptionPlaceholder": "Décris ton article en détail...",
       "equipment": "Équipement",
       "equipmentPlaceholder": "ex. GPS, galerie de toit, etc. (Entrée pour ajouter)",
-      "featureAsTop": "Mettre à la une (emplacement premium)",
       "inspectionNotes": "Notes sur le contrôle technique",
       "inspectionValidUntil": "Contrôle technique valable jusqu'au",
       "listForSale": "Mettre cet article en vente sur le marché",

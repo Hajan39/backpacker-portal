@@ -1,0 +1,73 @@
+import { expect, type Page, test } from "@playwright/test";
+import { problems } from "./accessibility";
+import { mockSite } from "./smoke-helpers";
+
+const listing = (id: string, title: string, promoted: boolean) => ({
+  id: `00000000-0000-4000-8000-0000000000${id}`,
+  owner_id: "00000000-0000-4000-8000-0000000000aa",
+  title,
+  description: "Used for one summer.",
+  category: "camping_gear",
+  condition: "good",
+  photos: [],
+  status: "for_sale",
+  created_at: "2026-12-01T00:00:00Z",
+  updated_at: "2026-12-01T00:00:00Z",
+  listing_vehicle_details: null,
+  listing_sales: [{ price: 80, currency: "NZD", status: "active" }],
+  listing_locations: [],
+  listing_promotions: promoted
+    ? [{ starts_at: "2020-01-01T00:00:00Z", ends_at: "2999-01-01T00:00:00Z" }]
+    : [],
+});
+const PLAIN = listing("b1", "Plain tent", false);
+const PAID = listing("b2", "Paid stove", true);
+
+async function open(page: Page, promoted: object[]): Promise<string[]> {
+  const asked: string[] = [];
+  await mockSite(page);
+  await page.addInitScript(() =>
+    localStorage.setItem("cookie-consent", "essential")
+  );
+  await page.route("**/rest/v1/listings?*", (route) => {
+    const { search } = new URL(route.request().url());
+    const paid = decodeURIComponent(search).includes("listing_promotions!inner");
+    if (paid) {
+      asked.push(decodeURIComponent(search));
+    }
+    return route.fulfill({ json: paid ? promoted : [PLAIN, PAID] });
+  });
+  await page.goto("/marketplace/listings");
+  await expect(page.getByText("Plain tent")).toBeVisible();
+  return asked;
+}
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`paid adverts have their own labelled place, ${colorScheme}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme });
+    await open(page, [PAID]);
+    const box = page.getByRole("region", { name: "Promoted adverts" });
+    await expect(box).toContainText("Sellers pay for this place.");
+    await expect(box.getByTestId("vehicle-card")).toHaveCount(1);
+    // The results keep their order, and the paid advert its label.
+    const cards = page.getByTestId("vehicle-card");
+    await expect(cards).toHaveCount(3);
+    await expect(cards.nth(1)).toContainText("Plain tent");
+    await expect(cards.nth(2)).toContainText("Promoted");
+    await expect(cards.nth(1)).not.toContainText("Promoted");
+    expect(await problems(page)).toEqual([]);
+  });
+}
+
+test("without paid adverts there is no box, and filters reach it", async ({
+  page,
+}) => {
+  const asked = await open(page, []);
+  await expect(page.getByText("Promoted adverts")).toHaveCount(0);
+  await page.getByPlaceholder("Search listings...").first().fill("kayak");
+  await expect
+    .poll(() => asked.some((search) => search.includes("title.ilike.%kayak%")))
+    .toBe(true);
+});

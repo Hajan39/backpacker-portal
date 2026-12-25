@@ -35,6 +35,7 @@ type ListingRow = {
   created_at: string | null;
   updated_at: string | null;
   listing_locations: Place[] | null;
+  listing_promotions?: { ends_at: string }[] | null;
   listing_sales?: (Money & { price: number })[] | null;
   listing_rentals?: Money & {
     price_per_day: number;
@@ -64,7 +65,7 @@ export function buildListingParams(query: ListingQuery): URLSearchParams {
       `listing_locations${place ? "!inner" : ""}(${PLACE})`,
       rental
         ? "listing_rentals!inner(price_per_day,deposit,currency,min_days,max_days)"
-        : "listing_sales!inner(price,currency)",
+        : "listing_sales!inner(price,currency),listing_promotions(ends_at)",
     ].join(","),
     order: "created_at.desc,id",
     limit: String(query.limit),
@@ -103,6 +104,7 @@ export function publicListing(row: ListingRow, kind: ListingKind) {
   const [place] = row.listing_locations ?? [];
   const [sale] = row.listing_sales ?? [];
   const rent = row.listing_rentals;
+  const [promotion] = row.listing_promotions ?? [];
   return {
     id: row.id,
     kind,
@@ -120,6 +122,10 @@ export function publicListing(row: ListingRow, kind: ListingKind) {
           maxDays: rent.max_days,
         }
       : {}),
+    // Paid promotion is said openly and does not change the order of results.
+    isSponsored: Boolean(promotion),
+    promotionType: promotion ? "boost" : null,
+    promotionExpiresAt: promotion?.ends_at ?? null,
     published: day(row.created_at),
     updated: day(row.updated_at),
     description: plainText(row.description, 300),
@@ -152,6 +158,7 @@ export function listingMarkdown(listing: PublicListing): string {
     price,
     listing.place,
     listing.category,
+    listing.isSponsored ? "promoted (paid)" : null,
     listing.published ? `published ${listing.published}` : null,
   ]
     .filter((v): v is string => Boolean(v))

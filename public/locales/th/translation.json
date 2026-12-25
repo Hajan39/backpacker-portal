@@ -1077,7 +1077,7 @@
     "card": {
       "delete": "ลบ",
       "edit": "แก้ไข",
-      "featured": "แนะนำ",
+      "featured": "เสียเงิน",
       "inInventory": "อยู่ในคลัง",
       "noImage": "ไม่มีรูป",
       "pendingTransfer": "รอโอนกรรมสิทธิ์",
@@ -1201,7 +1201,6 @@
       "descriptionPlaceholder": "อธิบายของของคุณอย่างละเอียด...",
       "equipment": "อุปกรณ์",
       "equipmentPlaceholder": "เช่น GPS, แร็คหลังคา ฯลฯ (กด Enter เพื่อเพิ่ม)",
-      "featureAsTop": "แสดงเป็นประกาศเด่น (ตำแหน่งพรีเมียม)",
       "inspectionNotes": "บันทึกการตรวจสภาพ",
       "inspectionValidUntil": "ผลตรวจสภาพใช้ได้ถึง",
       "listForSale": "ประกาศขายของชิ้นนี้ในตลาด",

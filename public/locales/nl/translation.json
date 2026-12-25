@@ -1077,7 +1077,7 @@
     "card": {
       "delete": "Verwijderen",
       "edit": "Bewerken",
-      "featured": "Uitgelicht",
+      "featured": "Betaald",
       "inInventory": "In voorraad",
       "noImage": "Geen afbeelding",
       "pendingTransfer": "Overdracht loopt",
@@ -1201,7 +1201,6 @@
       "descriptionPlaceholder": "Beschrijf je item in detail...",
       "equipment": "Uitrusting",
       "equipmentPlaceholder": "bijv. GPS, dakdrager, enz. (druk op Enter om toe te voegen)",
-      "featureAsTop": "Uitlichten als topadvertentie (premium plaatsing)",
       "inspectionNotes": "Opmerkingen bij de keuring",
       "inspectionValidUntil": "Keuring geldig tot",
       "listForSale": "Zet dit item te koop op de marktplaats",

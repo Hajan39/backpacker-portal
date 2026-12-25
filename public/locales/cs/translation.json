@@ -1080,7 +1080,7 @@
     "card": {
       "delete": "Smazat",
       "edit": "Upravit",
-      "featured": "Zvýrazněno",
+      "featured": "Placený inzerát",
       "inInventory": "V inventáři",
       "noImage": "Bez obrázku",
       "pendingTransfer": "Čeká na převod",
@@ -1204,7 +1204,6 @@
       "descriptionPlaceholder": "Popište svou položku podrobně...",
       "equipment": "Výbava",
       "equipmentPlaceholder": "např. GPS, Střešní nosiče, atd. (Stiskněte Enter pro přidání)",
-      "featureAsTop": "Zvýraznit jako top inzerát (prémiové umístění)",
       "inspectionNotes": "Poznámky k STK",
       "inspectionValidUntil": "Platnost STK do",
       "listForSale": "Nabídnout tuto položku k prodeji na tržišti",

@@ -1081,7 +1081,7 @@
     "card": {
       "delete": "Удалить",
       "edit": "Изменить",
-      "featured": "Рекомендуем",
+      "featured": "Платное",
       "inInventory": "В наличии",
       "noImage": "Нет фото",
       "pendingTransfer": "Идёт передача",
@@ -1205,7 +1205,6 @@
       "descriptionPlaceholder": "Подробно опиши товар...",
       "equipment": "Комплектация",
       "equipmentPlaceholder": "напр. GPS, багажник на крышу и т. п. (Enter — добавить)",
-      "featureAsTop": "Поднять в топ (премиум-размещение)",
       "inspectionNotes": "Заметки по техосмотру",
       "inspectionValidUntil": "Техосмотр действует до",
       "listForSale": "Выставить на продажу в маркетплейсе",

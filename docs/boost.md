@@ -1,0 +1,76 @@
+# Paid promotion of adverts
+
+A seller pays once and their advert for sale is shown for seven days in a
+labelled box above the results of the marketplace. The order of the results
+does not change. Assistants get `isSponsored`, `promotionType` and
+`promotionExpiresAt` with each advert.
+
+Nothing is on sale until every variable below is set. Without them the site
+shows no button, no price and no box.
+
+## Variables (server only, in Vercel)
+
+| Name | Value |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | Secret key. A test key starts a trial, a live key takes money. |
+| `STRIPE_WEBHOOK_SECRET` | Signing secret of the webhook below. |
+| `BOOST_PRICE` | For example `99.00 CZK`: two decimals, then CZK, EUR, GBP, USD, AUD, NZD or CAD. |
+| `BOOST_VAT` | `included` when the price contains VAT, `none` when the operator is not a VAT payer. |
+| `BOOST_LIVE` | `1` once everything under "Before taking money" is done. Only needed with a live key. |
+
+None of them may start with `VITE_`, that would put them into the browser.
+
+Webhook in Stripe: `https://www.backpackerportal.com/api/boost` with the events
+`checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+`checkout.session.async_payment_failed`, `checkout.session.expired`,
+`charge.refunded`, `charge.dispute.created` and `charge.dispute.closed`.
+Test mode and live mode each have their own webhook and secret.
+
+## Trial
+
+With a test key only moderators can buy, because anybody can pay with the test
+card 4242 4242 4242 4242. The promotion is then visible only to the owner of
+the advert.
+
+1. Open your own advert that is for sale and choose Promote.
+2. Pay with the test card. The page has to say "Promoted until" by itself.
+3. Return the money in Stripe. The promotion has to end within a minute.
+4. Look at `/admin/boosts`: the order lists the messages from Stripe.
+
+## Before taking money
+
+To be decided by the operator, with an accountant and a lawyer. The code does
+not replace any of it.
+
+- Price, and whether the operator is a VAT payer.
+- Conditions: the page before payment says that an advert sold earlier gets no
+  money back and that promotion starts right after payment. Check both against
+  the right of consumers to withdraw from a contract, and add paid promotion to
+  the terms of service and Stripe to the privacy policy.
+- Invoices or receipts. Stripe can send receipts by e-mail, which is a setting
+  in Stripe. The site issues no invoices.
+- Who returns money and how fast. Stripe is where it is done.
+- The whole trial above.
+
+## How it works
+
+- `boost_orders` is the payment, `listing_promotions` the promotion. Only the
+  server writes them. The amount, currency and length are saved in the order.
+- The promotion starts when Stripe, asked by our server, says that the money is
+  there. The return of the seller to the site proves nothing, and a webhook is
+  only a reason to ask. Repeated, late or swapped messages do no harm.
+- An advert that is sold, withdrawn or taken down is not shown as promoted.
+- A full refund and a dispute end the promotion. A partial refund does not.
+- Paid but not promoted (another amount, or the advert was no longer on sale):
+  `/admin/boosts` lists it under "Needs attention" and the money goes back.
+- "Compare with Stripe" on the same page repairs an order whose message never
+  came.
+
+`/api/boost` is answered by the function in `api/newsletter.ts`, because the
+hosting plan allows twelve functions. The code is in `api/_boost.ts`.
+
+## Switching off
+
+Remove `BOOST_LIVE` to stop selling. Running promotions go on to their end, and
+refunds still end them. Keep the two Stripe variables until the last promotion
+is over; without them the site no longer hears about refunds.

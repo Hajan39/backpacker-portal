@@ -45,6 +45,8 @@ export type ListingTransferNotificationUpdate =
 export type ListingWithDetails = Listing & {
   vehicle_details?: ListingVehicleDetails | null;
   sale?: ListingSale | null;
+  /** End of a paid promotion that runs now. */
+  promoted_until?: string | null;
   /** The terms of lending, where the query asked for them. */
   rental?: ListingRental | null;
   locations?: ListingLocation[];
@@ -224,6 +226,8 @@ export type MapBounds = {
 export type ListingQueryOptions = {
   /** What members lend instead of what they sell. */
   forRent?: boolean;
+  /** Only adverts whose sellers paid for promotion. */
+  promoted?: boolean;
   filters?: ListingFilters;
   sort?: {
     by: ListingSortBy;

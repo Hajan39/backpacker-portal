@@ -1077,7 +1077,7 @@
     "card": {
       "delete": "Delete",
       "edit": "Edit",
-      "featured": "Featured",
+      "featured": "Promoted",
       "inInventory": "In Inventory",
       "noImage": "No image",
       "pendingTransfer": "Pending Transfer",
@@ -1201,7 +1201,6 @@
       "descriptionPlaceholder": "Describe your item in detail...",
       "equipment": "Equipment",
       "equipmentPlaceholder": "e.g. GPS, Roof Rack, etc. (Press Enter to add)",
-      "featureAsTop": "Feature as top listing (premium placement)",
       "inspectionNotes": "Inspection Notes",
       "inspectionValidUntil": "Inspection Valid Until",
       "listForSale": "List this item for sale in the marketplace",

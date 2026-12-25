@@ -1077,7 +1077,7 @@
     "card": {
       "delete": "Löschen",
       "edit": "Bearbeiten",
-      "featured": "Hervorgehoben",
+      "featured": "Bezahlt",
       "inInventory": "Im Bestand",
       "noImage": "Kein Bild",
       "pendingTransfer": "Übergabe offen",
@@ -1201,7 +1201,6 @@
       "descriptionPlaceholder": "Beschreibe deinen Artikel genau...",
       "equipment": "Ausstattung",
       "equipmentPlaceholder": "z. B. GPS, Dachträger usw. (Enter zum Hinzufügen)",
-      "featureAsTop": "Als Top-Anzeige hervorheben (Premium-Platzierung)",
       "inspectionNotes": "Hinweise zur Prüfung",
       "inspectionValidUntil": "Prüfung gültig bis",
       "listForSale": "Diesen Artikel auf dem Marktplatz zum Verkauf anbieten",

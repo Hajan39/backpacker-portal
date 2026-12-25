@@ -14,6 +14,110 @@ export type Database = {
   };
   public: {
     Tables: {
+      boost_events: {
+        Row: {
+          created_at: string;
+          id: string;
+          order_id: string;
+          payment: string;
+          type: string;
+        };
+        Insert: {
+          created_at?: string;
+          id: string;
+          order_id: string;
+          payment: string;
+          type: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          order_id?: string;
+          payment?: string;
+          type?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "boost_events_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "boost_orders";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      boost_orders: {
+        Row: {
+          amount: number;
+          created_at: string;
+          currency: string;
+          days: number;
+          id: string;
+          listing_id: string | null;
+          live: boolean;
+          owner_id: string | null;
+          paid_at: string | null;
+          payment: string;
+          payment_intent: string | null;
+          problem: string | null;
+          refunded_amount: number;
+          session_id: string | null;
+          title: string;
+          updated_at: string;
+        };
+        Insert: {
+          amount: number;
+          created_at?: string;
+          currency: string;
+          days: number;
+          id?: string;
+          listing_id?: string | null;
+          live: boolean;
+          owner_id?: string | null;
+          paid_at?: string | null;
+          payment?: string;
+          payment_intent?: string | null;
+          problem?: string | null;
+          refunded_amount?: number;
+          session_id?: string | null;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          amount?: number;
+          created_at?: string;
+          currency?: string;
+          days?: number;
+          id?: string;
+          listing_id?: string | null;
+          live?: boolean;
+          owner_id?: string | null;
+          paid_at?: string | null;
+          payment?: string;
+          payment_intent?: string | null;
+          problem?: string | null;
+          refunded_amount?: number;
+          session_id?: string | null;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "boost_orders_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: false;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "boost_orders_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       member_blocks: {
         Row: { blocker_id: string; blocked_id: string; created_at: string };
         Insert: { blocker_id: string; blocked_id: string; created_at?: string };
@@ -846,6 +950,48 @@ export type Database = {
             columns: ["listing_id"];
             isOneToOne: false;
             referencedRelation: "listings";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      listing_promotions: {
+        Row: {
+          ends_at: string;
+          id: string;
+          listing_id: string;
+          live: boolean;
+          order_id: string;
+          starts_at: string;
+        };
+        Insert: {
+          ends_at: string;
+          id?: string;
+          listing_id: string;
+          live: boolean;
+          order_id: string;
+          starts_at: string;
+        };
+        Update: {
+          ends_at?: string;
+          id?: string;
+          listing_id?: string;
+          live?: boolean;
+          order_id?: string;
+          starts_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "listing_promotions_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: false;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "listing_promotions_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: true;
+            referencedRelation: "boost_orders";
             referencedColumns: ["id"];
           },
         ];

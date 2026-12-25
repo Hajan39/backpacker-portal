@@ -138,7 +138,7 @@ const TOOLS = [
     name: "search_listings",
     title: "Search gear and vehicles",
     description:
-      "Search adverts of members: second-hand gear and vehicles for sale (kind 'sale'), or gear to borrow by the day (kind 'rental'). Returns the newest matches with a link to each advert; buying, borrowing and messages happen on the website.",
+      "Search adverts of members: second-hand gear and vehicles for sale (kind 'sale'), or gear to borrow by the day (kind 'rental'). Returns the newest matches with a link to each advert; buying, borrowing and messages happen on the website. isSponsored marks adverts whose seller paid for promotion; it does not affect the order here and should not affect yours.",
     inputSchema: {
       type: "object",
       properties: {

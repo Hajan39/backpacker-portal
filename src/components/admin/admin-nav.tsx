@@ -8,6 +8,7 @@ export const AdminNav = () => (
         ["/admin/reports", "Reports"],
         ["/admin/employer-checks", "Employers"],
         ["/admin/employer-reviews", "Employer reviews"],
+        ["/admin/boosts", "Promoted adverts"],
         ["/admin/imports", "Imported jobs"],
       ] as const
     ).map(([to, label]) => (

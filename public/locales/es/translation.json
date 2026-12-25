@@ -1079,7 +1079,7 @@
     "card": {
       "delete": "Eliminar",
       "edit": "Editar",
-      "featured": "Destacado",
+      "featured": "Pagado",
       "inInventory": "En inventario",
       "noImage": "Sin imagen",
       "pendingTransfer": "Transferencia pendiente",
@@ -1203,7 +1203,6 @@
       "descriptionPlaceholder": "Describe tu artículo en detalle...",
       "equipment": "Equipamiento",
       "equipmentPlaceholder": "ej. GPS, Portaequipajes, etc. (Presiona Enter para agregar)",
-      "featureAsTop": "Destacar como anuncio premium (ubicación destacada)",
       "inspectionNotes": "Notas de inspección",
       "inspectionValidUntil": "Inspección válida hasta",
       "listForSale": "Listar este artículo para venta en el mercado",

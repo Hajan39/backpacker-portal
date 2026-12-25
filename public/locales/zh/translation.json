@@ -1077,7 +1077,7 @@
     "card": {
       "delete": "删除",
       "edit": "编辑",
-      "featured": "精选",
+      "featured": "付费",
       "inInventory": "库存中",
       "noImage": "暂无图片",
       "pendingTransfer": "待过户",
@@ -1201,7 +1201,6 @@
       "descriptionPlaceholder": "详细描述你的物品...",
       "equipment": "配备",
       "equipmentPlaceholder": "例如：GPS、车顶行李架等（按回车添加）",
-      "featureAsTop": "设为置顶信息（优选展示位）",
       "inspectionNotes": "年检备注",
       "inspectionValidUntil": "年检有效期至",
       "listForSale": "在市场中出售此物品",

@@ -1077,7 +1077,7 @@
     "card": {
       "delete": "削除",
       "edit": "編集",
-      "featured": "注目",
+      "featured": "有料",
       "inInventory": "保管中",
       "noImage": "画像なし",
       "pendingTransfer": "譲渡手続き中",
@@ -1201,7 +1201,6 @@
       "descriptionPlaceholder": "品物について詳しく説明してください...",
       "equipment": "装備",
       "equipmentPlaceholder": "例：GPS、ルーフラックなど（Enterで追加）",
-      "featureAsTop": "注目の出品として掲載（優先表示）",
       "inspectionNotes": "車検メモ",
       "inspectionValidUntil": "車検の有効期限",
       "listForSale": "この品物をマーケットで販売する",

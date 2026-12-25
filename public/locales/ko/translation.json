@@ -1077,7 +1077,7 @@
     "card": {
       "delete": "삭제",
       "edit": "편집",
-      "featured": "추천",
+      "featured": "유료",
       "inInventory": "보유 중",
       "noImage": "이미지 없음",
       "pendingTransfer": "양도 대기 중",
@@ -1201,7 +1201,6 @@
       "descriptionPlaceholder": "물품을 자세히 설명해 주세요...",
       "equipment": "장착 장비",
       "equipmentPlaceholder": "예: GPS, 루프랙 등(Enter로 추가)",
-      "featureAsTop": "상단 추천 상품으로 노출(프리미엄 배치)",
       "inspectionNotes": "차량 검사 메모",
       "inspectionValidUntil": "차량 검사 만료일",
       "listForSale": "이 물품을 마켓에서 판매하기",

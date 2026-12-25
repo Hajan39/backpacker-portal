@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { BoostLink } from "@/components/boost/boost-link";
 import { CarSaleLink } from "@/components/car-sale/car-sale-link";
 import { readPrefill } from "@/components/car-sale/contract";
 import { PageLayout } from "@/components/common/page-layout";
@@ -253,9 +254,9 @@ const ListingDetailPage: React.FC = () => {
                 <Package className="h-16 w-16 text-muted-foreground" />
               </div>
             )}
-            {listing.sale?.is_top && (
-              <Badge className="absolute top-4 right-4 bg-warning">
-                {t("listings.card.featured", "Featured")}
+            {listing.promoted_until && (
+              <Badge className="absolute top-4 right-4 bg-accent text-accent-foreground">
+                {t("listings.card.featured", "Promoted")}
               </Badge>
             )}
           </div>
@@ -289,6 +290,7 @@ const ListingDetailPage: React.FC = () => {
                   id={listing.id}
                   title={listing.title}
                 />
+                {isOwner && <BoostLink listing={listing} />}
                 {isOwner && (
                   <Button
                     onClick={() =>

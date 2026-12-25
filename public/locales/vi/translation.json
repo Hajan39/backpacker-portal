@@ -1077,7 +1077,7 @@
     "card": {
       "delete": "Xóa",
       "edit": "Chỉnh sửa",
-      "featured": "Nổi bật",
+      "featured": "Trả phí",
       "inInventory": "Trong kho",
       "noImage": "Không có ảnh",
       "pendingTransfer": "Chờ chuyển giao",
@@ -1201,7 +1201,6 @@
       "descriptionPlaceholder": "Mô tả chi tiết món đồ của bạn...",
       "equipment": "Trang bị",
       "equipmentPlaceholder": "vd: GPS, giá nóc, v.v. (nhấn Enter để thêm)",
-      "featureAsTop": "Đưa lên tin nổi bật hàng đầu (vị trí cao cấp)",
       "inspectionNotes": "Ghi chú đăng kiểm",
       "inspectionValidUntil": "Đăng kiểm có hiệu lực đến",
       "listForSale": "Rao bán món này trên chợ",

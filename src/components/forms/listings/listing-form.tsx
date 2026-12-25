@@ -103,7 +103,6 @@ type FormData = {
   forSale: boolean;
   price: number;
   currency: string;
-  isTop: boolean;
   vehicleDetails: {
     make: string;
     model: string;
@@ -146,7 +145,6 @@ export function listingToFormData(
     forSale: listing.status === "for_sale",
     price: listing.sale?.price || 0,
     currency: listing.sale?.currency || "CZK",
-    isTop: listing.sale?.is_top ?? false,
     vehicleDetails: listing.vehicle_details
       ? {
           make: listing.vehicle_details.make,
@@ -222,7 +220,6 @@ export function ListingForm({
     forSale: false,
     price: 0,
     currency: "CZK",
-    isTop: false,
     vehicleDetails: {
       make: "",
       model: "",
@@ -340,7 +337,6 @@ export function ListingForm({
         price: value.price,
         currency: value.currency,
         status: "active",
-        is_top: value.isTop || undefined,
       };
     }
 
@@ -909,29 +905,6 @@ export function ListingForm({
                       )}
                     </form.AppField>
                   </div>
-
-                  <form.AppField name="isTop">
-                    {(field) => (
-                      <div className="flex items-center space-x-2">
-                        <Checkbox
-                          checked={field.state.value}
-                          id="isTop"
-                          onCheckedChange={(checked) =>
-                            field.handleChange(checked as boolean)
-                          }
-                        />
-                        <Label
-                          className="cursor-pointer font-normal"
-                          htmlFor="isTop"
-                        >
-                          {t(
-                            "listings.form.featureAsTop",
-                            "Feature as top listing (premium placement)"
-                          )}
-                        </Label>
-                      </div>
-                    )}
-                  </form.AppField>
                 </div>
               )
             }

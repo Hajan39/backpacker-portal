@@ -1081,7 +1081,7 @@
     "card": {
       "delete": "Usuń",
       "edit": "Edytuj",
-      "featured": "Wyróżnione",
+      "featured": "Płatne",
       "inInventory": "W magazynie",
       "noImage": "Brak zdjęcia",
       "pendingTransfer": "Przekazanie w toku",
@@ -1205,7 +1205,6 @@
       "descriptionPlaceholder": "Opisz szczegółowo przedmiot...",
       "equipment": "Wyposażenie",
       "equipmentPlaceholder": "np. GPS, bagażnik dachowy itp. (Enter, aby dodać)",
-      "featureAsTop": "Wyróżnij na górze listy (miejsce premium)",
       "inspectionNotes": "Uwagi z przeglądu",
       "inspectionValidUntil": "Przegląd ważny do",
       "listForSale": "Wystaw ten przedmiot na sprzedaż na rynku",

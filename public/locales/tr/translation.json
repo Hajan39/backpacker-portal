@@ -1077,7 +1077,7 @@
     "card": {
       "delete": "Sil",
       "edit": "Düzenle",
-      "featured": "Öne çıkan",
+      "featured": "Ücretli",
       "inInventory": "Envanterde",
       "noImage": "Görsel yok",
       "pendingTransfer": "Devir bekliyor",
@@ -1201,7 +1201,6 @@
       "descriptionPlaceholder": "Ürününü ayrıntılı anlat...",
       "equipment": "Donanım",
       "equipmentPlaceholder": "örn. GPS, tavan bagajı vb. (eklemek için Enter'a bas)",
-      "featureAsTop": "Üst sırada öne çıkar (premium yerleşim)",
       "inspectionNotes": "Muayene notları",
       "inspectionValidUntil": "Muayene geçerlilik tarihi",
       "listForSale": "Bu ürünü pazar yerinde satışa çıkar",

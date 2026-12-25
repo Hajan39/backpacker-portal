@@ -176,6 +176,18 @@
       "destination": "/app.html"
     },
     {
+      "source": "/api/boost",
+      "destination": "/api/newsletter?do=boost"
+    },
+    {
+      "source": "/me/boost/:id",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/boosts",
+      "destination": "/app.html"
+    },
+    {
       "source": "/ai",
       "destination": "/app.html"
     },
