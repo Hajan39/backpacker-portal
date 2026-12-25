@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type Block,
   GUIDES,
@@ -159,11 +159,33 @@ describe("escaping", () => {
   });
 });
 
+const SHELL =
+  '<html><head><title>x</title></head><body><div id="root"></div><script src="/app.js"></script></body></html>';
+
 describe("handler", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(SHELL)));
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("puts the guide into the app, and stands alone without it", async () => {
+    const path = "/api/guides?slug=working-holiday-canada";
+    const inApp = await (await get(path)).text();
+    expect(inApp).toContain('<script src="/app.js">');
+    expect(inApp).toMatch(/<div id="root">[\s\S]*CAN\$17\.95/);
+    expect(inApp).toContain('type="text/markdown"');
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
+    const alone = await (await get(path)).text();
+    expect(alone).not.toContain("/app.js");
+    expect(alone).toContain("CAN$17.95");
+  });
+
   it.each(GUIDES.map((g) => [g.slug, g] as const))(
     "renders %s",
     async (slug, guide) => {
-      const res = get(`/api/guides?slug=${slug}`);
+      const res = (await get(`/api/guides?slug=${slug}`));
       expect(res.status).toBe(200);
       expect(res.headers.get("content-type")).toContain("text/html");
       const html = await res.text();
@@ -188,26 +210,26 @@ describe("handler", () => {
 
   it("renders the index, from a rewritten or original path", async () => {
     for (const path of ["/api/guides", "/guides"]) {
-      const html = await get(path).text();
+      const html = await (await get(path)).text();
       for (const g of GUIDES) {
         expect(html).toContain(`href="/guides/${g.slug}"`);
       }
     }
-    expect(await get("/guides/ski-season-jobs").text()).toContain(
+    expect(await (await get("/guides/ski-season-jobs")).text()).toContain(
       "staff housing"
     );
   });
 
   it("returns a real 404 for an unknown slug", async () => {
-    const res = get("/api/guides?slug=nope");
+    const res = (await get("/api/guides?slug=nope"));
     expect(res.status).toBe(404);
     expect(await res.text()).toContain("noindex");
-    expect(get("/guides/nope.md").status).toBe(404);
+    expect((await get("/guides/nope.md")).status).toBe(404);
   });
 
   it("serves Markdown by suffix and by Accept header", async () => {
-    const bySuffix = get("/api/guides?slug=working-holiday-canada.md");
-    const byHeader = get(
+    const bySuffix = (await get("/api/guides?slug=working-holiday-canada.md"));
+    const byHeader = await get(
       "/api/guides?slug=working-holiday-canada",
       "text/markdown, text/html;q=0.8"
     );
@@ -222,12 +244,12 @@ describe("handler", () => {
     expect(md).toContain(SOURCES.caWage.url);
     expect(md).not.toMatch(/\]\(\//);
     expect(
-      get("/guides", "text/markdown").headers.get("content-type")
+      (await get("/guides", "text/markdown")).headers.get("content-type")
     ).toContain("text/markdown");
   });
 
-  it("serves HTML to browsers", () => {
-    const res = get(
+  it("serves HTML to browsers", async () => {
+    const res = await get(
       "/guides/avoid-job-scams",
       "text/html,application/xhtml+xml,*/*;q=0.8"
     );

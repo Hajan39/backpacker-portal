@@ -3,9 +3,11 @@ import {
   findGuide,
   GUIDES,
   type Guide,
+  guideSources,
   SOURCES,
   type SourceId,
 } from "./_guides";
+import { injectMeta } from "./_seo.js";
 import {
   OPERATOR,
   prefersMarkdown,
@@ -34,7 +36,8 @@ export const config = {
  *   /guides/:slug  -> /api/guides?slug=:slug
  *
  * HTML by default; Markdown for `Accept: text/markdown` or a `.md` suffix.
- * No client JavaScript and no external assets.
+ * The HTML is put into the app (src/pages/guides), which shows the same guide
+ * in the language of the reader. Search engines read the English text here.
  */
 
 const OG_IMAGE = `${SITE}/images/og-card.png`;
@@ -80,16 +83,6 @@ const absolute = (href: string): string =>
 
 const markdownText = (text: string): string =>
   text.replace(/\]\((\/[^)\s]*)\)/g, `](${SITE}$1)`);
-
-/** Sources used by a guide, numbered in order of first use. */
-function guideSources(guide: Guide): SourceId[] {
-  const ids = [
-    ...guide.answer,
-    ...guide.sections.flatMap((s) => s.blocks),
-    ...guide.faq,
-  ].flatMap((b) => b.src ?? []);
-  return [...new Set(ids)];
-}
 
 function refsHtml(src: SourceId[] | undefined, order: SourceId[]): string {
   if (!src?.length) {
@@ -201,7 +194,7 @@ function breadcrumbs(trail: { name: string; url: string }[]): object {
   };
 }
 
-function htmlDocument(opts: {
+type Page = {
   title: string;
   description: string;
   canonical?: string;
@@ -209,7 +202,10 @@ function htmlDocument(opts: {
   ogType?: string;
   head?: string;
   body: string;
-}): string {
+};
+
+/** A page of its own, for when the app cannot be loaded. */
+function htmlDocument(opts: Page): string {
   const { title, description, canonical, markdown, body } = opts;
   const t = escapeHtml(title);
   const d = escapeHtml(description);
@@ -245,7 +241,46 @@ ${opts.head ?? ""}
 </body></html>`;
 }
 
-export function renderGuideHtml(guide: Guide): string {
+/** The page inside the app, which then shows it with its menu and language. */
+function inShell(shell: string, page: Page): string {
+  const extra = [
+    page.markdown
+      ? `<link rel="alternate" type="text/markdown" href="${escapeHtml(page.markdown)}">`
+      : "",
+    page.head ?? "",
+  ].join("\n");
+  return injectMeta(shell, {
+    title: page.title,
+    description: page.description,
+    image: OG_IMAGE,
+    canonical: page.canonical ?? `${SITE}/guides`,
+    ogType: page.ogType ?? "website",
+    noindex: !page.canonical,
+    // React clears #root, and this style with it, when the app starts.
+    bodyHtml: `<style>${STYLE}</style><main>${page.body}</main>`,
+  }).replace("</head>", () => `${extra}\n</head>`);
+}
+
+async function html(req: Request, page: Page): Promise<string> {
+  try {
+    const res = await fetch(new URL("/app.html", req.url), {
+      headers: { "x-prerender-shell": "1" },
+      signal: AbortSignal.timeout(5000),
+    });
+    const shell = res.ok ? await res.text() : "";
+    if (shell.includes('<div id="root"></div>')) {
+      return inShell(shell, page);
+    }
+  } catch {
+    // The text is what people came for.
+  }
+  return htmlDocument(page);
+}
+
+export const renderGuideHtml = (guide: Guide): string =>
+  htmlDocument(guidePage(guide));
+
+function guidePage(guide: Guide): Page {
   const url = `${SITE}/guides/${guide.slug}`;
   const order = guideSources(guide);
   const toc = [
@@ -336,7 +371,7 @@ ${sections}
 <p class="note">${DISCLAIMER}</p>
 </article>`;
 
-  return htmlDocument({
+  return {
     title: guide.title,
     description: guide.description,
     canonical: url,
@@ -344,16 +379,16 @@ ${sections}
     ogType: "article",
     head,
     body,
-  });
+  };
 }
 
-function renderIndexHtml(): string {
+function indexPage(): Page {
   const url = `${SITE}/guides`;
   const cards = GUIDES.map(
     (g) =>
       `<li><a href="/guides/${g.slug}"><strong>${escapeHtml(g.title)}</strong><span>${escapeHtml(g.description)}</span></a></li>`
   ).join("");
-  return htmlDocument({
+  return {
     title: INDEX_TITLE,
     description: INDEX_DESCRIPTION,
     canonical: url,
@@ -367,7 +402,7 @@ function renderIndexHtml(): string {
 <p>${INDEX_DESCRIPTION}</p>
 <ul class="cards">${cards}</ul>
 <p class="note">${DISCLAIMER}</p>`,
-  });
+  };
 }
 
 function blockMarkdown(block: Block, order: SourceId[]): string {
@@ -454,13 +489,13 @@ function respond(
   return new Response(body, { status, headers });
 }
 
-function notFound(markdown: boolean): Response {
+async function notFound(req: Request, markdown: boolean): Promise<Response> {
   const title = "Guide not found";
   if (markdown) {
     return respond(`# ${title}\n\nSee all guides: ${SITE}/guides\n`, true, 404);
   }
   return respond(
-    htmlDocument({
+    await html(req, {
       title,
       description: "This guide does not exist.",
       body: `<h1>${title}</h1><p>There is no guide at this address. <a href="/guides">See all guides</a> or <a href="/marketplace/jobs">browse jobs</a>.</p>`,
@@ -470,7 +505,7 @@ function notFound(markdown: boolean): Response {
   );
 }
 
-export default function handler(req: Request): Response {
+export default async function handler(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const requested =
     url.searchParams.get("slug") ?? url.pathname.match(GUIDE_PATH)?.[1] ?? "";
@@ -480,7 +515,7 @@ export default function handler(req: Request): Response {
 
   if (!slug) {
     return respond(
-      markdown ? renderIndexMarkdown() : renderIndexHtml(),
+      markdown ? renderIndexMarkdown() : await html(req, indexPage()),
       markdown,
       200,
       `${SITE}/guides`
@@ -488,10 +523,10 @@ export default function handler(req: Request): Response {
   }
   const guide = findGuide(slug);
   if (!guide) {
-    return notFound(markdown);
+    return notFound(req, markdown);
   }
   return respond(
-    markdown ? renderGuideMarkdown(guide) : renderGuideHtml(guide),
+    markdown ? renderGuideMarkdown(guide) : await html(req, guidePage(guide)),
     markdown,
     200,
     `${SITE}/guides/${guide.slug}`

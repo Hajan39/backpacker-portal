@@ -132,13 +132,13 @@ const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <a
+                <Link
                   className="flex items-center gap-2 text-night-muted transition-colors hover:text-white"
-                  href="/guides"
+                  to="/guides"
                 >
                   <BookOpen className="h-4 w-4" />
                   {t("navigation.guides", "Guides")}
-                </a>
+                </Link>
               </li>
               <li>
                 <Link

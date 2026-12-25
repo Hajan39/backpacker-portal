@@ -30,6 +30,7 @@ import { Route as CommunityUidRouteImport } from './routes/community_.$uid'
 import { Route as EmployersIndexRouteImport } from './routes/employers/index'
 import { Route as EmployersSlugRouteImport } from './routes/employers/$slug'
 import { Route as EmployersReviewRouteImport } from './routes/employers/review'
+import { Route as GuidesSlugRouteImport } from './routes/guides/$slug'
 import { Route as MarketplaceJobsRouteImport } from './routes/marketplace/jobs'
 import { Route as MarketplaceListingsRouteImport } from './routes/marketplace/listings'
 import { Route as MarketplaceRentalsRouteImport } from './routes/marketplace/rentals'
@@ -79,6 +80,7 @@ const IndexLazyRouteImport = createFileRoute('/')()
 const CommunityLazyRouteImport = createFileRoute('/community')()
 const FaqLazyRouteImport = createFileRoute('/faq')()
 const RoadLazyRouteImport = createFileRoute('/road')()
+const GuidesIndexLazyRouteImport = createFileRoute('/guides/')()
 const InfoAboutLazyRouteImport = createFileRoute('/info/about')()
 const InfoContactLazyRouteImport = createFileRoute('/info/contact')()
 const InfoHelpLazyRouteImport = createFileRoute('/info/help')()
@@ -213,6 +215,16 @@ const EmployersSlugRoute = EmployersSlugRouteImport.update({
 const EmployersReviewRoute = EmployersReviewRouteImport.update({
   id: '/employers/review',
   path: '/employers/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesIndexLazyRoute = GuidesIndexLazyRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/guides/index.lazy').then((d) => d.Route))
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InfoAboutLazyRoute = InfoAboutLazyRouteImport.update({
@@ -553,6 +565,7 @@ export interface FileRoutesByFullPath {
   '/community/$uid': typeof CommunityUidRoute
   '/employers/$slug': typeof EmployersSlugRoute
   '/employers/review': typeof EmployersReviewRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
   '/marketplace/rentals': typeof MarketplaceRentalsRoute
@@ -593,6 +606,7 @@ export interface FileRoutesByFullPath {
   '/rides/': typeof RidesIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/trip/': typeof TripIndexRoute
+  '/guides/': typeof GuidesIndexLazyRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/travel-logs/': typeof TravelLogsIndexLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
@@ -634,6 +648,7 @@ export interface FileRoutesByTo {
   '/community/$uid': typeof CommunityUidRoute
   '/employers/$slug': typeof EmployersSlugRoute
   '/employers/review': typeof EmployersReviewRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/marketplace/rentals': typeof MarketplaceRentalsRoute
   '/me/applications': typeof MeApplicationsRoute
   '/me/employer': typeof MeEmployerRoute
@@ -670,6 +685,7 @@ export interface FileRoutesByTo {
   '/rides': typeof RidesIndexRoute
   '/travel': typeof TravelIndexRoute
   '/trip': typeof TripIndexRoute
+  '/guides': typeof GuidesIndexLazyRoute
   '/marketplace': typeof MarketplaceIndexLazyRoute
   '/travel-logs': typeof TravelLogsIndexLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
@@ -713,6 +729,7 @@ export interface FileRoutesById {
   '/community_/$uid': typeof CommunityUidRoute
   '/employers/$slug': typeof EmployersSlugRoute
   '/employers/review': typeof EmployersReviewRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/marketplace/jobs': typeof MarketplaceJobsRouteWithChildren
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
   '/marketplace/rentals': typeof MarketplaceRentalsRoute
@@ -753,6 +770,7 @@ export interface FileRoutesById {
   '/rides/': typeof RidesIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/trip/': typeof TripIndexRoute
+  '/guides/': typeof GuidesIndexLazyRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/travel-logs/': typeof TravelLogsIndexLazyRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
@@ -797,6 +815,7 @@ export interface FileRouteTypes {
     | '/community/$uid'
     | '/employers/$slug'
     | '/employers/review'
+    | '/guides/$slug'
     | '/marketplace/jobs'
     | '/marketplace/listings'
     | '/marketplace/rentals'
@@ -837,6 +856,7 @@ export interface FileRouteTypes {
     | '/rides/'
     | '/travel/'
     | '/trip/'
+    | '/guides/'
     | '/marketplace/'
     | '/travel-logs/'
     | '/marketplace/jobs/$jobId'
@@ -878,6 +898,7 @@ export interface FileRouteTypes {
     | '/community/$uid'
     | '/employers/$slug'
     | '/employers/review'
+    | '/guides/$slug'
     | '/marketplace/rentals'
     | '/me/applications'
     | '/me/employer'
@@ -914,6 +935,7 @@ export interface FileRouteTypes {
     | '/rides'
     | '/travel'
     | '/trip'
+    | '/guides'
     | '/marketplace'
     | '/travel-logs'
     | '/marketplace/jobs/$jobId'
@@ -956,6 +978,7 @@ export interface FileRouteTypes {
     | '/community_/$uid'
     | '/employers/$slug'
     | '/employers/review'
+    | '/guides/$slug'
     | '/marketplace/jobs'
     | '/marketplace/listings'
     | '/marketplace/rentals'
@@ -996,6 +1019,7 @@ export interface FileRouteTypes {
     | '/rides/'
     | '/travel/'
     | '/trip/'
+    | '/guides/'
     | '/marketplace/'
     | '/travel-logs/'
     | '/marketplace/jobs/$jobId'
@@ -1039,6 +1063,7 @@ export interface RootRouteChildren {
   CommunityUidRoute: typeof CommunityUidRoute
   EmployersSlugRoute: typeof EmployersSlugRoute
   EmployersReviewRoute: typeof EmployersReviewRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
   MeApplicationsRoute: typeof MeApplicationsRoute
   MeEmployerRoute: typeof MeEmployerRoute
   MeExperienceRoute: typeof MeExperienceRoute
@@ -1076,6 +1101,7 @@ export interface RootRouteChildren {
   RidesIndexRoute: typeof RidesIndexRoute
   TravelIndexRoute: typeof TravelIndexRoute
   TripIndexRoute: typeof TripIndexRoute
+  GuidesIndexLazyRoute: typeof GuidesIndexLazyRoute
   TravelLogsIndexLazyRoute: typeof TravelLogsIndexLazyRoute
   MeBoostIdRoute: typeof MeBoostIdRoute
   MeRentalsRentalIdRoute: typeof MeRentalsRentalIdRoute
@@ -1246,6 +1272,20 @@ declare module '@tanstack/react-router' {
       path: '/employers/review'
       fullPath: '/employers/review'
       preLoaderRoute: typeof EmployersReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/info/about': {
@@ -1749,6 +1789,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityUidRoute: CommunityUidRoute,
   EmployersSlugRoute: EmployersSlugRoute,
   EmployersReviewRoute: EmployersReviewRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
   MeApplicationsRoute: MeApplicationsRoute,
   MeEmployerRoute: MeEmployerRoute,
   MeExperienceRoute: MeExperienceRoute,
@@ -1786,6 +1827,7 @@ const rootRouteChildren: RootRouteChildren = {
   RidesIndexRoute: RidesIndexRoute,
   TravelIndexRoute: TravelIndexRoute,
   TripIndexRoute: TripIndexRoute,
+  GuidesIndexLazyRoute: GuidesIndexLazyRoute,
   TravelLogsIndexLazyRoute: TravelLogsIndexLazyRoute,
   MeBoostIdRoute: MeBoostIdRoute,
   MeRentalsRentalIdRoute: MeRentalsRentalIdRoute,

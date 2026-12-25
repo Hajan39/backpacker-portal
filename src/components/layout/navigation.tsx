@@ -57,10 +57,14 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
       >
         {t("navigation.jobsShort", "Jobs")}
       </Link>
-      {/* Server-rendered page, outside the app router. */}
-      <a className={`${LINK_CLASS} ${INACTIVE_CLASS}`} href="/guides">
+      <Link
+        activeProps={ACTIVE_PROPS}
+        className={LINK_CLASS}
+        inactiveProps={INACTIVE_PROPS}
+        to="/guides"
+      >
         {t("navigation.guides", "Guides")}
-      </a>
+      </Link>
       <Link
         activeProps={ACTIVE_PROPS}
         className={LINK_CLASS}

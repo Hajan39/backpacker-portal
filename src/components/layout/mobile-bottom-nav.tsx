@@ -51,7 +51,7 @@ const itemClass = (active: boolean) =>
 export const MobileBottomNav: React.FC = () => {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  // The three things people come for. What they saved is under More.
+  // What people come for. What they saved is under More.
   const tabs = [
     {
       to: "/marketplace/jobs",
@@ -71,6 +71,12 @@ export const MobileBottomNav: React.FC = () => {
       label: t("nav.mobile.trips", "Trips"),
       active: TRIPS.test(pathname),
     },
+    {
+      to: "/guides",
+      Icon: BookOpen,
+      label: t("nav.mobile.guides", "Guides"),
+      active: pathname.startsWith("/guides"),
+    },
   ] as const;
 
   return (
@@ -89,9 +95,6 @@ export const MobileBottomNav: React.FC = () => {
             <ItemBody active={active} Icon={Icon} label={label} />
           </Link>
         ))}
-        <a className={itemClass(false)} href="/guides">
-          <ItemBody Icon={BookOpen} label={t("nav.mobile.guides", "Guides")} />
-        </a>
         <button
           aria-haspopup="dialog"
           className={itemClass(false)}
