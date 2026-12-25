@@ -65,9 +65,9 @@ jobs:
       NEEDS_BROWSER: ${{ matrix.source != 'adzuna' && matrix.source != 'remoteok' }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
@@ -81,7 +81,7 @@ jobs:
       - name: Cache Playwright browsers
         if: env.NEEDS_BROWSER == 'true'
         id: playwright-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ env.DIR }}-${{ hashFiles(format('scripts/{0}/package-lock.json', env.DIR)) }}
@@ -123,9 +123,9 @@ jobs:
         working-directory: scripts/job-scrapers
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
@@ -149,9 +149,9 @@ jobs:
         working-directory: scripts/job-scrapers
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
