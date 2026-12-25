@@ -366,13 +366,17 @@
         "language": "Die gewählte Sprache",
         "appearance": "Helles oder dunkles Design",
         "lists": "Jobs, die du ohne Konto gespeichert oder angesehen hast",
-        "analytics": "Zählt Besuche. Nur mit deiner Zustimmung"
+        "analytics": "Zählt Besuche. Nur mit deiner Zustimmung",
+        "small": "Gelesene Nachrichten, deine Checkliste, wer dich eingeladen hat und dass du das Installationsangebot geschlossen hast",
+        "page": "Wohin es nach der Anmeldung zurückgeht und die Wiederherstellung nach einem Update der Website"
       },
       "duration": {
         "untilSignOut": "Bis zur Abmeldung",
         "untilCleared": "Bis du die Websitedaten im Browser löschst",
-        "twoYears": "2 Jahre"
-      }
+        "twoYears": "2 Jahre",
+        "untilTabClosed": "Bis du den Tab schließt"
+      },
+      "note": "Nur Google Analytics verwendet Cookies. Alles andere liegt im Speicher deines Browsers. Unser Hoster Vercel kann ein technisches Cookie setzen, wenn er auf Bots prüft."
     }
   },
   "error": {

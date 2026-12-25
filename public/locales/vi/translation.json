@@ -366,13 +366,17 @@
         "language": "Ngôn ngữ đã chọn",
         "appearance": "Giao diện sáng hoặc tối",
         "lists": "Việc làm bạn đã lưu hoặc xem khi không có tài khoản",
-        "analytics": "Đếm lượt truy cập. Chỉ khi bạn đồng ý"
+        "analytics": "Đếm lượt truy cập. Chỉ khi bạn đồng ý",
+        "small": "Tin nhắn đã đọc, danh sách chuẩn bị của bạn, ai đã mời bạn và việc bạn đã đóng đề nghị cài đặt",
+        "page": "Trang quay lại sau khi đăng nhập và khôi phục sau khi trang web cập nhật"
       },
       "duration": {
         "untilSignOut": "Cho đến khi bạn đăng xuất",
         "untilCleared": "Cho đến khi bạn xóa dữ liệu trang web trong trình duyệt",
-        "twoYears": "2 năm"
-      }
+        "twoYears": "2 năm",
+        "untilTabClosed": "Cho đến khi bạn đóng thẻ"
+      },
+      "note": "Chỉ Google Analytics dùng cookie. Phần còn lại nằm trong bộ nhớ của trình duyệt. Nhà cung cấp máy chủ Vercel có thể đặt một cookie kỹ thuật khi kiểm tra robot."
     }
   },
   "error": {

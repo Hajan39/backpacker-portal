@@ -366,13 +366,17 @@
         "language": "De gekozen taal",
         "appearance": "Lichte of donkere weergave",
         "lists": "Vacatures die je zonder account bewaarde of bekeek",
-        "analytics": "Telt bezoeken. Alleen als je akkoord gaat"
+        "analytics": "Telt bezoeken. Alleen als je akkoord gaat",
+        "small": "Gelezen berichten, je checklist, wie je uitnodigde en dat je het installatievoorstel sloot",
+        "page": "Waar je na het inloggen naartoe terugkeert en herstel na een update van de site"
       },
       "duration": {
         "untilSignOut": "Tot je uitlogt",
         "untilCleared": "Tot je de sitegegevens in je browser wist",
-        "twoYears": "2 jaar"
-      }
+        "twoYears": "2 jaar",
+        "untilTabClosed": "Tot je het tabblad sluit"
+      },
+      "note": "Alleen Google Analytics gebruikt cookies. De rest staat in de opslag van je browser. Onze host, Vercel, kan een technische cookie plaatsen als die op bots controleert."
     }
   },
   "error": {

@@ -63,8 +63,10 @@ export async function openPage(browser: Browser): Promise<Page> {
   return page;
 }
 
-export async function signIn(browser: Browser, member: Member): Promise<Page> {
-  const page = await openPage(browser);
+export const signIn = async (browser: Browser, member: Member) =>
+  signInOn(await openPage(browser), member);
+
+export async function signInOn(page: Page, member: Member): Promise<Page> {
   await page.goto("/");
   await page.locator('header [data-auth="login"]').click();
   await page.getByLabel(EMAIL_LABEL).first().fill(member.email);

@@ -310,13 +310,17 @@
         "language": "Zvolený jazyk",
         "appearance": "Světlý nebo tmavý vzhled",
         "lists": "Nabídky, které jste si uložili nebo prohlédli bez účtu",
-        "analytics": "Počítá návštěvy. Jen s vaším souhlasem"
+        "analytics": "Počítá návštěvy. Jen s vaším souhlasem",
+        "small": "Přečtené zprávy, váš seznam věcí, kdo vás pozval a že jste zavřeli nabídku instalace",
+        "page": "Kam se vrátit po přihlášení a obnovení po aktualizaci webu"
       },
       "duration": {
         "untilSignOut": "Do odhlášení",
         "untilCleared": "Dokud v prohlížeči nesmažete data webu",
-        "twoYears": "2 roky"
-      }
+        "twoYears": "2 roky",
+        "untilTabClosed": "Do zavření karty"
+      },
+      "note": "Cookies používá jen Google Analytics. Zbytek je v místním úložišti vašeho prohlížeče. Náš hosting Vercel může nastavit technickou cookie, když ověřuje, že nejste robot."
     },
     "hero": {
       "badge": "Cookies",

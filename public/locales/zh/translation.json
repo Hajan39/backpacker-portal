@@ -366,13 +366,17 @@
         "language": "所选语言",
         "appearance": "浅色或深色外观",
         "lists": "未登录时保存或浏览的职位",
-        "analytics": "统计访问量，仅在你同意后"
+        "analytics": "统计访问量，仅在你同意后",
+        "small": "已读消息、你的清单、谁邀请了你，以及你关闭了安装提示",
+        "page": "登录后返回的页面，以及网站更新后的恢复"
       },
       "duration": {
         "untilSignOut": "直到退出登录",
         "untilCleared": "直到你在浏览器中清除网站数据",
-        "twoYears": "2 年"
-      }
+        "twoYears": "2 年",
+        "untilTabClosed": "直到关闭标签页"
+      },
+      "note": "只有 Google Analytics 使用 Cookie，其余内容保存在浏览器自身的存储中。我们的托管商 Vercel 在检查机器人时可能会设置技术性 Cookie。"
     }
   },
   "error": {

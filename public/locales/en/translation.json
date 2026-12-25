@@ -310,13 +310,17 @@
         "language": "The language you chose",
         "appearance": "Light or dark appearance",
         "lists": "Jobs you saved or viewed without an account",
-        "analytics": "Counts visits. Only after you agree"
+        "analytics": "Counts visits. Only after you agree",
+        "small": "Read messages, your checklist, who invited you, that you closed the install offer",
+        "page": "Where to return after signing in, and recovery after an update of the site"
       },
       "duration": {
         "untilSignOut": "Until you sign out",
         "untilCleared": "Until you clear the site's data in your browser",
-        "twoYears": "2 years"
-      }
+        "twoYears": "2 years",
+        "untilTabClosed": "Until you close the tab"
+      },
+      "note": "Only Google Analytics uses cookies. The rest is kept in your browser's own storage. Our host, Vercel, may set a technical cookie when it checks for robots."
     },
     "hero": {
       "badge": "Cookies",

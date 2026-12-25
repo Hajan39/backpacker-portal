@@ -366,13 +366,17 @@
         "language": "選択した言語",
         "appearance": "ライトまたはダークの外観",
         "lists": "アカウントなしで保存・閲覧した求人",
-        "analytics": "訪問数を数えます。同意した場合のみ"
+        "analytics": "訪問数を数えます。同意した場合のみ",
+        "small": "既読メッセージ、チェックリスト、招待した人、インストール案内を閉じたこと",
+        "page": "ログイン後に戻るページと、サイト更新後の復旧"
       },
       "duration": {
         "untilSignOut": "ログアウトするまで",
         "untilCleared": "ブラウザでサイトのデータを消去するまで",
-        "twoYears": "2年"
-      }
+        "twoYears": "2年",
+        "untilTabClosed": "タブを閉じるまで"
+      },
+      "note": "Cookieを使用するのはGoogle Analyticsだけです。それ以外はブラウザのストレージに保存されます。ホスティング会社のVercelは、ボットを確認する際に技術的なCookieを設定することがあります。"
     }
   },
   "error": {

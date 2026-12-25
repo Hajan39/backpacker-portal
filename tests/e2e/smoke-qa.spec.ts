@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { noteStorage, unlisted } from "./browser-storage";
 import { mockSite, PUBLIC_PAGES } from "./smoke-helpers";
 
 /* The owner's checklist: console, network, texts, cookies, a small phone. */
@@ -159,6 +160,44 @@ test("legal texts are in one language and say which", async ({ page }) => {
   await page.goto("/legal/cookies");
   await expect(page.getByRole("cell", { name: "_ga, _ga_*" })).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Facebook Pixel");
+});
+
+test("the cookie page names everything a guest's browser keeps", async ({
+  page,
+}) => {
+  const seen = await noteStorage(page);
+  await page.goto("/?ref=00000000-0000-4000-8000-0000000000aa");
+  await page.getByRole("button", { name: "Accept All" }).click();
+  await page.locator("footer").getByText("Dark", { exact: true }).click();
+  await page.goto("/marketplace/jobs");
+  await page
+    .getByTestId("job-card")
+    .first()
+    .locator("button[aria-pressed]")
+    .click();
+  await page.getByTestId("job-card").first().getByRole("link").click();
+  await expect.poll(() => [...seen]).toContain("localStorage bp.recentJobs.v1");
+  await page.goto("/tools/checklist?country=NZ");
+  await page.getByRole("checkbox").first().check();
+  await page.goto("/me/profile");
+  await expect(page.getByTestId("login-form")).toBeVisible();
+
+  await expect
+    .poll(() => [...seen].sort())
+    .toEqual(
+      expect.arrayContaining([
+        "localStorage bp.recentJobs.v1",
+        "localStorage bp.savedJobs.v1",
+        "localStorage bp_ref",
+        "localStorage checklist:NZ",
+        "localStorage cookie_consents",
+        "localStorage i18nextLng",
+        "localStorage theme",
+        "sessionStorage auth-next-path",
+      ])
+    );
+  expect(unlisted(seen)).toEqual([]);
+  expect(await page.context().cookies()).toEqual([]);
 });
 
 test("the home page counts jobs by the same rule as the list", async ({

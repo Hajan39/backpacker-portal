@@ -366,13 +366,17 @@
         "language": "Wybrany język",
         "appearance": "Jasny lub ciemny wygląd",
         "lists": "Oferty zapisane lub oglądane bez konta",
-        "analytics": "Liczy wizyty. Tylko za twoją zgodą"
+        "analytics": "Liczy wizyty. Tylko za twoją zgodą",
+        "small": "Przeczytane wiadomości, twoja lista przygotowań, kto cię zaprosił i zamknięcie propozycji instalacji",
+        "page": "Dokąd wrócić po zalogowaniu i przywrócenie po aktualizacji strony"
       },
       "duration": {
         "untilSignOut": "Do wylogowania",
         "untilCleared": "Do usunięcia danych strony w przeglądarce",
-        "twoYears": "2 lata"
-      }
+        "twoYears": "2 lata",
+        "untilTabClosed": "Do zamknięcia karty"
+      },
+      "note": "Plików cookie używa tylko Google Analytics. Reszta jest w pamięci twojej przeglądarki. Nasz hosting, Vercel, może ustawić techniczny plik cookie, gdy sprawdza, czy ruch nie pochodzi od robota."
     }
   },
   "error": {

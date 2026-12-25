@@ -366,13 +366,17 @@
         "language": "La langue choisie",
         "appearance": "Apparence claire ou sombre",
         "lists": "Offres enregistrées ou consultées sans compte",
-        "analytics": "Compte les visites. Seulement avec ton accord"
+        "analytics": "Compte les visites. Seulement avec ton accord",
+        "small": "Messages lus, ta liste de préparatifs, qui t'a invité et le fait d'avoir fermé la proposition d'installation",
+        "page": "Où revenir après la connexion, et la reprise après une mise à jour du site"
       },
       "duration": {
         "untilSignOut": "Jusqu'à la déconnexion",
         "untilCleared": "Jusqu'à ce que tu effaces les données du site dans le navigateur",
-        "twoYears": "2 ans"
-      }
+        "twoYears": "2 ans",
+        "untilTabClosed": "Jusqu'à la fermeture de l'onglet"
+      },
+      "note": "Seul Google Analytics utilise des cookies. Le reste est conservé dans le stockage de ton navigateur. Notre hébergeur, Vercel, peut déposer un cookie technique lorsqu'il vérifie la présence de robots."
     }
   },
   "error": {

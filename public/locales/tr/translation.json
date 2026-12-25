@@ -366,13 +366,17 @@
         "language": "Seçtiğin dil",
         "appearance": "Açık veya koyu görünüm",
         "lists": "Hesapsız kaydettiğin veya baktığın ilanlar",
-        "analytics": "Ziyaretleri sayar. Yalnızca onay verirsen"
+        "analytics": "Ziyaretleri sayar. Yalnızca onay verirsen",
+        "small": "Okunan mesajlar, kontrol listen, seni kimin davet ettiği ve yükleme önerisini kapattığın",
+        "page": "Giriş yaptıktan sonra dönülecek sayfa ve site güncellemesinden sonra kurtarma"
       },
       "duration": {
         "untilSignOut": "Çıkış yapana kadar",
         "untilCleared": "Tarayıcıda site verilerini silene kadar",
-        "twoYears": "2 yıl"
-      }
+        "twoYears": "2 yıl",
+        "untilTabClosed": "Sekmeyi kapatana kadar"
+      },
+      "note": "Yalnızca Google Analytics çerez kullanır. Geri kalanı tarayıcının kendi deposunda tutulur. Barındırma hizmetimiz Vercel, botları denetlerken teknik bir çerez yerleştirebilir."
     }
   },
   "error": {

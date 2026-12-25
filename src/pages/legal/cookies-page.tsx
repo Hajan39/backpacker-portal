@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { ContentCard } from "@/components/common/content-card";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
+import { BROWSER_STORAGE } from "@/settings/browser-storage";
 import { generateId } from "@/utils/utils";
 import { CookiesPageSEO } from "../../components/seo/seo-wrapper";
 
@@ -49,52 +50,6 @@ const CookiesPage: React.FC = () => {
       duration: t("cookies.types.analytics.duration"),
       color: "bg-slate-50 border-slate-200",
       required: false,
-    },
-  ];
-
-  // Keep in step with what the code stores; there is nothing for advertising.
-  const cookieDetails = [
-    {
-      name: "backpacker-portal-auth",
-      purpose: t("cookies.details.purpose.signIn"),
-      provider: "BackpackerPortal",
-      duration: t("cookies.details.duration.untilSignOut"),
-      type: "essential",
-    },
-    {
-      name: "cookie_consents",
-      purpose: t("cookies.details.purpose.consent"),
-      provider: "BackpackerPortal",
-      duration: t("cookies.details.duration.untilCleared"),
-      type: "essential",
-    },
-    {
-      name: "i18nextLng",
-      purpose: t("cookies.details.purpose.language"),
-      provider: "BackpackerPortal",
-      duration: t("cookies.details.duration.untilCleared"),
-      type: "essential",
-    },
-    {
-      name: "theme",
-      purpose: t("cookies.details.purpose.appearance"),
-      provider: "BackpackerPortal",
-      duration: t("cookies.details.duration.untilCleared"),
-      type: "essential",
-    },
-    {
-      name: "bp.savedJobs.v1, bp.recentJobs.v1",
-      purpose: t("cookies.details.purpose.lists"),
-      provider: "BackpackerPortal",
-      duration: t("cookies.details.duration.untilCleared"),
-      type: "essential",
-    },
-    {
-      name: "_ga, _ga_*",
-      purpose: t("cookies.details.purpose.analytics"),
-      provider: "Google",
-      duration: t("cookies.details.duration.twoYears"),
-      type: "analytics",
     },
   ];
 
@@ -254,6 +209,9 @@ const CookiesPage: React.FC = () => {
             <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
               {t("cookies.details.title")}
             </h2>
+            <p className="mx-auto mb-8 max-w-3xl text-center text-gray-700">
+              {t("cookies.details.note")}
+            </p>
             <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
               <div className="p-6">
                 <section
@@ -284,33 +242,26 @@ const CookiesPage: React.FC = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {cookieDetails.map((cookie) => (
+                      {BROWSER_STORAGE.map((item) => (
                         <tr
                           className="border-gray-100 border-b"
-                          key={`cookie-${generateId()}`}
+                          key={item.purpose}
                         >
                           <td className="px-4 py-3 font-mono text-gray-900 text-sm">
-                            {cookie.name}
+                            {item.names.join(", ")}
                           </td>
                           <td className="px-4 py-3 text-gray-700 text-sm">
-                            {cookie.purpose}
+                            {t(`cookies.details.purpose.${item.purpose}`)}
                           </td>
                           <td className="px-4 py-3 text-gray-700 text-sm">
-                            {cookie.provider}
+                            {item.provider}
                           </td>
                           <td className="px-4 py-3 text-gray-700 text-sm">
-                            {cookie.duration}
+                            {t(`cookies.details.duration.${item.duration}`)}
                           </td>
                           <td className="px-4 py-3">
-                            <Badge
-                              className="text-xs"
-                              variant={
-                                cookie.type === "essential"
-                                  ? "default"
-                                  : "secondary"
-                              }
-                            >
-                              {t(`cookies.types.${cookie.type}.title`)}
+                            <Badge className="text-xs" variant="secondary">
+                              {item.where}
                             </Badge>
                           </td>
                         </tr>

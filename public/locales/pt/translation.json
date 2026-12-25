@@ -366,13 +366,17 @@
         "language": "O idioma escolhido",
         "appearance": "Aparência clara ou escura",
         "lists": "Vagas que você salvou ou viu sem conta",
-        "analytics": "Conta as visitas. Só com a sua autorização"
+        "analytics": "Conta as visitas. Só com a sua autorização",
+        "small": "Mensagens lidas, sua lista de preparativos, quem convidou você e que você fechou a oferta de instalação",
+        "page": "Para onde voltar após o login e a recuperação depois de uma atualização do site"
       },
       "duration": {
         "untilSignOut": "Até você sair da conta",
         "untilCleared": "Até você limpar os dados do site no navegador",
-        "twoYears": "2 anos"
-      }
+        "twoYears": "2 anos",
+        "untilTabClosed": "Até você fechar a aba"
+      },
+      "note": "Só o Google Analytics usa cookies. O restante fica no armazenamento do seu navegador. Nossa hospedagem, a Vercel, pode definir um cookie técnico quando verifica se há robôs."
     }
   },
   "error": {

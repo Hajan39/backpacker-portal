@@ -366,13 +366,17 @@
         "language": "El idioma elegido",
         "appearance": "Aspecto claro u oscuro",
         "lists": "Empleos que guardaste o viste sin cuenta",
-        "analytics": "Cuenta las visitas. Solo si lo aceptas"
+        "analytics": "Cuenta las visitas. Solo si lo aceptas",
+        "small": "Mensajes leídos, tu lista de preparativos, quién te invitó y que cerraste la oferta de instalación",
+        "page": "Adónde volver tras iniciar sesión y la recuperación tras una actualización del sitio"
       },
       "duration": {
         "untilSignOut": "Hasta que cierres sesión",
         "untilCleared": "Hasta que borres los datos del sitio en el navegador",
-        "twoYears": "2 años"
-      }
+        "twoYears": "2 años",
+        "untilTabClosed": "Hasta que cierres la pestaña"
+      },
+      "note": "Solo Google Analytics usa cookies. El resto se guarda en el almacenamiento de tu navegador. Nuestro alojamiento, Vercel, puede instalar una cookie técnica cuando comprueba si hay robots."
     }
   },
   "error": {
