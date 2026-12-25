@@ -362,7 +362,9 @@ test("shares a travel plan with another member", async ({ browser }) => {
     .click();
   await expect(friendPage.getByText("Iceland in June").first()).toBeVisible();
   await expect(friendPage.getByText("Akureyri")).toBeVisible();
-  await expect(friendPage.getByText("Hot springs")).toBeVisible();
+  await expect(friendPage.getByTestId("plan-stop")).toContainText(
+    "Hot springs"
+  );
 
   // Somebody else neither reads the private plan nor changes it, and the
   // friend reads it only.

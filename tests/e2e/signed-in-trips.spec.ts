@@ -3,11 +3,12 @@ import { expect, type Page, test } from "@playwright/test";
 import { problems } from "./accessibility";
 import {
   anonymous,
+  done,
   expectClean,
+  expectOnlyErrors,
   type Member,
   member,
   must,
-  newMember,
   openPage,
   signIn,
 } from "./signed-in-helpers";
@@ -54,8 +55,8 @@ test("two people edit a trip at once and nobody loses work", async ({
   browser,
 }) => {
   const [owner, friend] = await Promise.all([
-    newMember("Owner"),
-    newMember("Friend"),
+    member("Owner"),
+    member("Friend"),
   ]);
   const id = await plan(owner, {
     participant_ids: [friend.id],
@@ -104,7 +105,7 @@ test("two people edit a trip at once and nobody loses work", async ({
   );
 
   // Two versions of the plan itself: the older one does not win.
-  await must(
+  await done(
     owner.db.from("travel_plans").update({ notes: "New" }).eq("id", id)
   );
   await ownerPage.locator('input[name="title"]').fill("Old tab");
@@ -116,7 +117,7 @@ test("two people edit a trip at once and nobody loses work", async ({
   await expect(ownerPage.getByText("nothing was saved")).toBeVisible();
 
   // Off the plan is off the plan.
-  await must(
+  await done(
     owner.db.rpc("set_plan_member", {
       p_plan: id,
       p_user: friend.id,
@@ -127,7 +128,9 @@ test("two people edit a trip at once and nobody loses work", async ({
   await expect(friendPage.getByText("Plan not found.")).toBeVisible();
   expect(await stopsOf(friend, id)).toEqual([]);
   expect((await addStop(friend, id, "Late")).error?.code).toBe("42501");
-  expectClean(ownerPage, friendPage);
+  // The stop somebody else had changed in the meantime.
+  expectOnlyErrors(ownerPage, ["409 POST /rest/v1/rpc/save_plan_stop"]);
+  expectClean(friendPage);
 });
 
 test("roles are kept by the database", async () => {
@@ -139,14 +142,14 @@ test("roles are kept by the database", async () => {
     [editor, "editor"],
     [viewer, "viewer"],
   ] as const) {
-    await must(
+    await done(
       owner.db.rpc("set_plan_member", { p_plan: id, p_user: who.id, p_role })
     );
   }
-  await must(addStop(editor, id, "Hike"));
+  await done(addStop(editor, id, "Hike"));
   const [stop] = await stopsOf(viewer, id);
   expect(stop.title).toBe("Hike");
-  await must(
+  await done(
     owner.db
       .from("trip_contacts")
       .insert({ plan_id: id, name: "Mum", phone: "+420 123 456" })
@@ -197,7 +200,7 @@ test("roles are kept by the database", async () => {
   }
 
   // Public shows the stops; people, history and the contact stay inside.
-  await must(
+  await done(
     owner.db.from("travel_plans").update({ visibility: "PUBLIC" }).eq("id", id)
   );
   const guest = anonymous();
@@ -218,18 +221,18 @@ test("roles are kept by the database", async () => {
     );
   }
 
-  await must(owner.db.from("travel_plans").delete().eq("id", id));
+  await done(owner.db.from("travel_plans").delete().eq("id", id));
   expect(await must(owner.db.from("trip_contacts").select("name"))).toEqual([]);
   expect(await stopsOf(owner, id)).toEqual([]);
 });
 
 test("links let people read or join until they end", async ({ browser }) => {
   const [owner, friend] = await Promise.all([
-    newMember("Owner"),
-    newMember("Friend"),
+    member("Owner"),
+    member("Friend"),
   ]);
   const id = await plan(owner, { notes: "Back on Friday" });
-  await must(
+  await done(
     addStop(owner, id, "Hut", { p_cost: 77, p_currency: "NZD", p_note: "Bed" })
   );
   const [page, friendPage, guest] = await Promise.all([
