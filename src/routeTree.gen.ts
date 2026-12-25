@@ -16,6 +16,7 @@ import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as NearbyRouteImport } from './routes/nearby'
 import { Route as SavedRouteImport } from './routes/saved'
+import { Route as AdminEmployerChecksRouteImport } from './routes/admin/employer-checks'
 import { Route as AdminEmployerReviewsRouteImport } from './routes/admin/employer-reviews'
 import { Route as AdminImportsRouteImport } from './routes/admin/imports'
 import { Route as AdminReportsRouteImport } from './routes/admin/reports'
@@ -29,6 +30,7 @@ import { Route as MarketplaceJobsRouteImport } from './routes/marketplace/jobs'
 import { Route as MarketplaceListingsRouteImport } from './routes/marketplace/listings'
 import { Route as MarketplaceRentalsRouteImport } from './routes/marketplace/rentals'
 import { Route as MeApplicationsRouteImport } from './routes/me/applications'
+import { Route as MeEmployerRouteImport } from './routes/me/employer'
 import { Route as MeFavoritesRouteImport } from './routes/me/favorites'
 import { Route as MeJobsRouteImport } from './routes/me/jobs'
 import { Route as MeListingsRouteImport } from './routes/me/listings'
@@ -130,6 +132,11 @@ const RoadLazyRoute = RoadLazyRouteImport.update({
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminEmployerChecksRoute = AdminEmployerChecksRouteImport.update({
+  id: '/admin/employer-checks',
+  path: '/admin/employer-checks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminEmployerReviewsRoute = AdminEmployerReviewsRouteImport.update({
@@ -236,6 +243,11 @@ const MarketplaceRentalsRoute = MarketplaceRentalsRouteImport.update({
 const MeApplicationsRoute = MeApplicationsRouteImport.update({
   id: '/me/applications',
   path: '/me/applications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeEmployerRoute = MeEmployerRouteImport.update({
+  id: '/me/employer',
+  path: '/me/employer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MeFavoritesRoute = MeFavoritesRouteImport.update({
@@ -462,6 +474,7 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/road': typeof RoadLazyRoute
+  '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
   '/admin/reports': typeof AdminReportsRoute
@@ -474,6 +487,7 @@ export interface FileRoutesByFullPath {
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
   '/marketplace/rentals': typeof MarketplaceRentalsRoute
   '/me/applications': typeof MeApplicationsRoute
+  '/me/employer': typeof MeEmployerRoute
   '/me/favorites': typeof MeFavoritesRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
@@ -530,6 +544,7 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/road': typeof RoadLazyRoute
+  '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
   '/admin/reports': typeof AdminReportsRoute
@@ -540,6 +555,7 @@ export interface FileRoutesByTo {
   '/employers/review': typeof EmployersReviewRoute
   '/marketplace/rentals': typeof MarketplaceRentalsRoute
   '/me/applications': typeof MeApplicationsRoute
+  '/me/employer': typeof MeEmployerRoute
   '/me/favorites': typeof MeFavoritesRoute
   '/me/messages': typeof MeMessagesRoute
   '/me/notifications': typeof MeNotificationsRoute
@@ -596,6 +612,7 @@ export interface FileRoutesById {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/road': typeof RoadLazyRoute
+  '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
   '/admin/reports': typeof AdminReportsRoute
@@ -608,6 +625,7 @@ export interface FileRoutesById {
   '/marketplace/listings': typeof MarketplaceListingsRouteWithChildren
   '/marketplace/rentals': typeof MarketplaceRentalsRoute
   '/me/applications': typeof MeApplicationsRoute
+  '/me/employer': typeof MeEmployerRoute
   '/me/favorites': typeof MeFavoritesRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
@@ -667,6 +685,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/road'
+    | '/admin/employer-checks'
     | '/admin/employer-reviews'
     | '/admin/imports'
     | '/admin/reports'
@@ -679,6 +698,7 @@ export interface FileRouteTypes {
     | '/marketplace/listings'
     | '/marketplace/rentals'
     | '/me/applications'
+    | '/me/employer'
     | '/me/favorites'
     | '/me/jobs'
     | '/me/listings'
@@ -735,6 +755,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/road'
+    | '/admin/employer-checks'
     | '/admin/employer-reviews'
     | '/admin/imports'
     | '/admin/reports'
@@ -745,6 +766,7 @@ export interface FileRouteTypes {
     | '/employers/review'
     | '/marketplace/rentals'
     | '/me/applications'
+    | '/me/employer'
     | '/me/favorites'
     | '/me/messages'
     | '/me/notifications'
@@ -800,6 +822,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/road'
+    | '/admin/employer-checks'
     | '/admin/employer-reviews'
     | '/admin/imports'
     | '/admin/reports'
@@ -812,6 +835,7 @@ export interface FileRouteTypes {
     | '/marketplace/listings'
     | '/marketplace/rentals'
     | '/me/applications'
+    | '/me/employer'
     | '/me/favorites'
     | '/me/jobs'
     | '/me/listings'
@@ -870,6 +894,7 @@ export interface RootRouteChildren {
   CommunityLazyRoute: typeof CommunityLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
   RoadLazyRoute: typeof RoadLazyRoute
+  AdminEmployerChecksRoute: typeof AdminEmployerChecksRoute
   AdminEmployerReviewsRoute: typeof AdminEmployerReviewsRoute
   AdminImportsRoute: typeof AdminImportsRoute
   AdminReportsRoute: typeof AdminReportsRoute
@@ -879,6 +904,7 @@ export interface RootRouteChildren {
   EmployersSlugRoute: typeof EmployersSlugRoute
   EmployersReviewRoute: typeof EmployersReviewRoute
   MeApplicationsRoute: typeof MeApplicationsRoute
+  MeEmployerRoute: typeof MeEmployerRoute
   MeFavoritesRoute: typeof MeFavoritesRoute
   MeJobsRoute: typeof MeJobsRouteWithChildren
   MeListingsRoute: typeof MeListingsRouteWithChildren
@@ -979,6 +1005,13 @@ declare module '@tanstack/react-router' {
       path: '/saved'
       fullPath: '/saved'
       preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/employer-checks': {
+      id: '/admin/employer-checks'
+      path: '/admin/employer-checks'
+      fullPath: '/admin/employer-checks'
+      preLoaderRoute: typeof AdminEmployerChecksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/employer-reviews': {
@@ -1119,6 +1152,13 @@ declare module '@tanstack/react-router' {
       path: '/me/applications'
       fullPath: '/me/applications'
       preLoaderRoute: typeof MeApplicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me/employer': {
+      id: '/me/employer'
+      path: '/me/employer'
+      fullPath: '/me/employer'
+      preLoaderRoute: typeof MeEmployerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/me/favorites': {
@@ -1476,6 +1516,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityLazyRoute: CommunityLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
   RoadLazyRoute: RoadLazyRoute,
+  AdminEmployerChecksRoute: AdminEmployerChecksRoute,
   AdminEmployerReviewsRoute: AdminEmployerReviewsRoute,
   AdminImportsRoute: AdminImportsRoute,
   AdminReportsRoute: AdminReportsRoute,
@@ -1485,6 +1526,7 @@ const rootRouteChildren: RootRouteChildren = {
   EmployersSlugRoute: EmployersSlugRoute,
   EmployersReviewRoute: EmployersReviewRoute,
   MeApplicationsRoute: MeApplicationsRoute,
+  MeEmployerRoute: MeEmployerRoute,
   MeFavoritesRoute: MeFavoritesRoute,
   MeJobsRoute: MeJobsRouteWithChildren,
   MeListingsRoute: MeListingsRouteWithChildren,

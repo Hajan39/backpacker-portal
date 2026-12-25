@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
+import { CheckedEmployerMark } from "@/components/employers/checked-mark";
 import {
   formatMonth,
   ScoreList,
@@ -118,6 +119,8 @@ const EmployerPage: React.FC = () => {
         {employer.town}, {country} · {t(`kinds.${employer.kind}`)}
       </p>
 
+      <CheckedEmployerMark slug={slug} />
+
       <Card className="mt-4 gap-3 p-5">
         <p className="flex flex-wrap items-center gap-x-3">
           <span className="text-2xl">
@@ -198,6 +201,13 @@ const EmployerPage: React.FC = () => {
           to="/info/contact"
         >
           {t("detail.contact")}
+        </Link>
+        <br />
+        <Link
+          className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+          to="/me/employer"
+        >
+          {t("check.title")}
         </Link>
       </section>
     </PageLayout>

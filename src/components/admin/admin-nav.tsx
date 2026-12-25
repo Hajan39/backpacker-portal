@@ -6,6 +6,7 @@ export const AdminNav = () => (
     {(
       [
         ["/admin/reports", "Reports"],
+        ["/admin/employer-checks", "Employers"],
         ["/admin/employer-reviews", "Employer reviews"],
         ["/admin/imports", "Imported jobs"],
       ] as const

@@ -920,7 +920,8 @@
       "validUntil": "แสดงถึงวันที่ {{date}}",
       "expired": "หมดอายุเมื่อ {{date}} และไม่แสดงแล้ว",
       "extend": "ขยายเวลา {{days}} วัน",
-      "extended": "ขยายเวลาประกาศแล้ว"
+      "extended": "ขยายเวลาประกาศแล้ว",
+      "actForBusiness": "แสดงว่าคุณดำเนินการแทนธุรกิจ"
     },
     "noJobsDescription": "ลองปรับคำค้นหาหรือตัวกรอง",
     "noJobsFound": "ไม่พบงาน",
@@ -1916,7 +1917,9 @@
     "report_new": "มีรายงานรอผู้ดูแล",
     "rental_match": "ของใหม่ให้ยืม: {{title}} {{price}} ต่อวัน",
     "job_match": "งานใหม่สำหรับ “{{title}}”: {{total}}",
-    "ride_match": "รถร่วมทางใหม่: {{title}}"
+    "ride_match": "รถร่วมทางใหม่: {{title}}",
+    "verification_new": "มีนายจ้างรอการตรวจสอบ",
+    "verification_done": "การตรวจสอบ {{title}} เสร็จแล้ว"
   },
   "reviews": {
     "rate": "การซื้อขายกับ {{name}} เป็นอย่างไรบ้าง",

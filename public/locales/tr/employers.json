@@ -103,5 +103,30 @@
   },
   "job": {
     "link": "Bu işverenin değerlendirmeleri ({{rating}} ★, {{number}})"
+  },
+  "check": {
+    "badge": "Doğrulanmış işveren",
+    "badgeText": "{{date}} tarihinde doğrulandı: bir üye bize bu işletme adına hareket ettiğini gösterdi. Bu, işin güvenli veya iyi olduğuna söz vermez.",
+    "title": "Bir işletme adına hareket ettiğini göster",
+    "intro": "Moderatör gönderdiklerini resmî sicille karşılaştırır ve işletmeye sorar. Uyuşursa ilanların “Doğrulanmış işveren” işaretini taşır. Ücretsizdir ve ilanları yukarı taşımaz.",
+    "register": "İşletmenin resmî sicildeki bağlantısı",
+    "website": "İşletmenin web sitesi (isteğe bağlı)",
+    "position": "Oradaki görevin",
+    "note": "İşletmeye nasıl sorabiliriz? (isteğe bağlı)",
+    "noteHint": "Örneğin web sitesindeki bir e-posta adresi. Belge veya kimlik kopyası gönderme.",
+    "private": "Gönderdiklerini yalnızca sen ve moderatörler görür.",
+    "submit": "Doğrulama iste",
+    "sent": "Teşekkürler. Sonucu sana bildireceğiz.",
+    "pending": "Moderatör bekleniyor",
+    "approved": "Doğrulandı",
+    "rejected": "Onaylanmadı",
+    "revoked": "Artık geçerli değil",
+    "withdraw": "Geri çek: {{name}}",
+    "withdrawTitle": "İstek geri çekilsin mi?",
+    "withdrawText": "İşaret kaybolur ve gönderdiklerin silinir.",
+    "change": "Değiştir: {{name}}",
+    "duplicate": "Bu işletme için zaten istekte bulundun.",
+    "limit": "Şu anda daha fazla istek gönderemezsin. Lütfen yarın yeniden dene.",
+    "failed": "Gönderilemedi. Lütfen yeniden dene."
   }
 }

@@ -43,6 +43,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "Nově k půjčení: {{title}}, {{price}} za den",
     job_match: "Nové nabídky práce pro „{{title}}“: {{total}}",
     ride_match: "Nová spolujízda: {{title}}",
+    verification_new: "Zaměstnavatel čeká na ověření",
+    verification_done: "Ověření firmy {{title}} je hotové",
     open: "Otevřít",
     reason:
       "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
@@ -100,6 +102,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "Neu zum Ausleihen: {{title}}, {{price}} pro Tag",
     job_match: "Neue Jobs für „{{title}}“: {{total}}",
     ride_match: "Eine neue Mitfahrt: {{title}}",
+    verification_new: "Ein Arbeitgeber wartet auf die Prüfung",
+    verification_done: "Die Prüfung von {{title}} ist fertig",
     open: "Öffnen",
     reason:
       "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
@@ -152,6 +156,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "New to borrow: {{title}}, {{price}} a day",
     job_match: "New jobs for “{{title}}”: {{total}}",
     ride_match: "A new ride: {{title}}",
+    verification_new: "An employer is waiting for a check",
+    verification_done: "The check of {{title}} is finished",
     open: "Open",
     reason: "You get this because someone reacted to you on Backpacker Portal.",
     stop: "Stop these emails",
@@ -204,6 +210,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "Nuevo para pedir prestado: {{title}}, {{price}} al día",
     job_match: "Trabajos nuevos para «{{title}}»: {{total}}",
     ride_match: "Un viaje nuevo: {{title}}",
+    verification_new: "Un empleador espera la comprobación",
+    verification_done: "La comprobación de {{title}} ha terminado",
     open: "Abrir",
     reason:
       "Recibes este correo porque alguien te ha respondido en Backpacker Portal.",
@@ -260,6 +268,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "Nouveau à emprunter : {{title}}, {{price}} par jour",
     job_match: "Nouveaux jobs pour « {{title}} » : {{total}}",
     ride_match: "Un nouveau covoiturage : {{title}}",
+    verification_new: "Un employeur attend une vérification",
+    verification_done: "La vérification de {{title}} est terminée",
     open: "Ouvrir",
     reason:
       "Tu reçois cet e-mail parce que quelqu'un t'a répondu sur Backpacker Portal.",
@@ -319,6 +329,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "Nuovo in prestito: {{title}}, {{price}} al giorno",
     job_match: "Nuovi lavori per «{{title}}»: {{total}}",
     ride_match: "Un nuovo passaggio: {{title}}",
+    verification_new: "Un datore di lavoro aspetta la verifica",
+    verification_done: "La verifica di {{title}} è conclusa",
     open: "Apri",
     reason:
       "Ricevi questa e-mail perché qualcuno ti ha risposto su Backpacker Portal.",
@@ -373,6 +385,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "新しく借りられるもの：{{title}}、1日{{price}}",
     job_match: "「{{title}}」の新しい仕事：{{total}}件",
     ride_match: "新しい相乗り：{{title}}",
+    verification_new: "確認を待つ雇用主がいます",
+    verification_done: "{{title}}の確認が終わりました",
     open: "開く",
     reason:
       "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
@@ -425,6 +439,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "새로 빌릴 수 있는 물건: {{title}}, 하루 {{price}}",
     job_match: "“{{title}}” 새 일자리: {{total}}건",
     ride_match: "새 카풀: {{title}}",
+    verification_new: "확인을 기다리는 고용주가 있어요",
+    verification_done: "{{title}} 확인이 끝났어요",
     open: "열기",
     reason:
       "Backpacker Portal에서 누군가 회원님에게 반응해서 보내드리는 메일이에요.",
@@ -479,6 +495,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "Nieuw te leen: {{title}}, {{price}} per dag",
     job_match: "Nieuw werk voor ‘{{title}}’: {{total}}",
     ride_match: "Een nieuwe lift: {{title}}",
+    verification_new: "Een werkgever wacht op controle",
+    verification_done: "De controle van {{title}} is klaar",
     open: "Openen",
     reason:
       "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
@@ -535,6 +553,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "Nowe do wypożyczenia: {{title}}, {{price}} za dzień",
     job_match: "Nowe oferty pracy dla „{{title}}”: {{total}}",
     ride_match: "Nowy przejazd: {{title}}",
+    verification_new: "Pracodawca czeka na sprawdzenie",
+    verification_done: "Sprawdzanie firmy {{title}} zakończone",
     open: "Otwórz",
     reason:
       "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
@@ -588,6 +608,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "Novo para emprestar: {{title}}, {{price}} por dia",
     job_match: "Novos trabalhos para “{{title}}”: {{total}}",
     ride_match: "Uma nova carona: {{title}}",
+    verification_new: "Um empregador espera a verificação",
+    verification_done: "A verificação de {{title}} terminou",
     open: "Abrir",
     reason:
       "Você recebeu este e-mail porque alguém interagiu com você no Backpacker Portal.",
@@ -641,6 +663,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "Можно взять на время: {{title}}, {{price}} в день",
     job_match: "Новые вакансии по запросу «{{title}}»: {{total}}",
     ride_match: "Новая поездка: {{title}}",
+    verification_new: "Работодатель ждёт проверки",
+    verification_done: "Проверка компании {{title}} завершена",
     open: "Открыть",
     reason:
       "Ты получаешь это письмо, потому что кто-то откликнулся тебе на Backpacker Portal.",
@@ -691,6 +715,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "ของใหม่ให้ยืม: {{title}} {{price}} ต่อวัน",
     job_match: "งานใหม่สำหรับ “{{title}}”: {{total}}",
     ride_match: "รถร่วมทางใหม่: {{title}}",
+    verification_new: "มีนายจ้างรอการตรวจสอบ",
+    verification_done: "การตรวจสอบ {{title}} เสร็จแล้ว",
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะมีคนตอบสนองต่อคุณบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
@@ -742,6 +768,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "Ödünç alınabilecek yeni eşya: {{title}}, günlük {{price}}",
     job_match: "“{{title}}” için yeni işler: {{total}}",
     ride_match: "Yeni bir yolculuk: {{title}}",
+    verification_new: "Bir işveren doğrulama bekliyor",
+    verification_done: "{{title}} doğrulaması tamamlandı",
     open: "Aç",
     reason:
       "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
@@ -795,6 +823,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "Mới cho mượn: {{title}}, {{price}} mỗi ngày",
     job_match: "Việc làm mới cho “{{title}}”: {{total}}",
     ride_match: "Chuyến đi mới: {{title}}",
+    verification_new: "Có nhà tuyển dụng đang chờ kiểm tra",
+    verification_done: "Đã kiểm tra xong {{title}}",
     open: "Mở",
     reason:
       "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
@@ -845,6 +875,8 @@ export const notificationTexts: Record<string, Texts> = {
     rental_match: "新的可借物品：{{title}}，每天 {{price}}",
     job_match: "“{{title}}”的新工作：{{total}} 个",
     ride_match: "新的拼车：{{title}}",
+    verification_new: "有雇主等待核实",
+    verification_done: "{{title}} 的核实已完成",
     open: "打开",
     reason: "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
     stop: "不再接收此类邮件",

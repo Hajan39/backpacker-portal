@@ -104,5 +104,30 @@
   },
   "job": {
     "link": "Recensioni su questo datore di lavoro ({{rating}} ★, {{number}})"
+  },
+  "check": {
+    "badge": "Datore di lavoro verificato",
+    "badgeText": "Verificato il {{date}}: un membro ci ha mostrato di agire per questa azienda. Non garantisce che il lavoro sia sicuro o buono.",
+    "title": "Mostra che agisci per un'azienda",
+    "intro": "Un moderatore confronta i dati con il registro ufficiale e chiede all'azienda. Se tutto torna, i tuoi annunci portano il segno «Datore di lavoro verificato». È gratis e non fa salire gli annunci.",
+    "register": "Link all'azienda in un registro ufficiale",
+    "website": "Sito dell'azienda (facoltativo)",
+    "position": "Il tuo ruolo in azienda",
+    "note": "Come possiamo chiedere all'azienda? (facoltativo)",
+    "noteHint": "Per esempio un indirizzo e-mail dal suo sito. Non inviare documenti o copie di un documento d'identità.",
+    "private": "Solo tu e i moderatori vedete ciò che invii.",
+    "submit": "Chiedi la verifica",
+    "sent": "Grazie. Ti faremo sapere com'è andata.",
+    "pending": "In attesa di un moderatore",
+    "approved": "Verificato",
+    "rejected": "Non confermato",
+    "revoked": "Non più valido",
+    "withdraw": "Ritira: {{name}}",
+    "withdrawTitle": "Ritirare la richiesta?",
+    "withdrawText": "Il segno scompare e ciò che hai inviato viene eliminato.",
+    "change": "Modifica: {{name}}",
+    "duplicate": "Hai già fatto richiesta per questa azienda.",
+    "limit": "Ora non puoi inviare altre richieste. Riprova domani.",
+    "failed": "Invio non riuscito. Riprova."
   }
 }

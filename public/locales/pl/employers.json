@@ -105,5 +105,30 @@
   },
   "job": {
     "link": "Opinie o tym pracodawcy ({{rating}} ★, {{number}})"
+  },
+  "check": {
+    "badge": "Sprawdzony pracodawca",
+    "badgeText": "Sprawdzono {{date}}: ktoś z portalu wykazał, że działa w imieniu tej firmy. To nie obietnica, że praca jest bezpieczna lub dobra.",
+    "title": "Pokaż, że działasz w imieniu firmy",
+    "intro": "Moderator porównuje dane z oficjalnym rejestrem i pyta firmę. Jeśli się zgadza, twoje ogłoszenia mają znak „Sprawdzony pracodawca”. To bezpłatne i nie podnosi ogłoszeń na liście.",
+    "register": "Link do firmy w oficjalnym rejestrze",
+    "website": "Strona firmy (opcjonalnie)",
+    "position": "Twoje stanowisko",
+    "note": "Jak możemy zapytać firmę? (opcjonalnie)",
+    "noteHint": "Na przykład adres e-mail z jej strony. Nie wysyłaj dokumentów ani kopii dowodu.",
+    "private": "To, co wyślesz, widzisz tylko ty i moderatorzy.",
+    "submit": "Poproś o sprawdzenie",
+    "sent": "Dziękujemy. Damy znać, jaki jest wynik.",
+    "pending": "Czeka na moderatora",
+    "approved": "Sprawdzono",
+    "rejected": "Niepotwierdzone",
+    "revoked": "Już nieważne",
+    "withdraw": "Wycofaj: {{name}}",
+    "withdrawTitle": "Wycofać prośbę?",
+    "withdrawText": "Znak zniknie, a to, co zostało wysłane, zostanie usunięte.",
+    "change": "Zmień: {{name}}",
+    "duplicate": "Ta firma została już przez ciebie zgłoszona.",
+    "limit": "Teraz nie można wysłać kolejnych próśb. Spróbuj jutro.",
+    "failed": "Nie udało się wysłać. Spróbuj ponownie."
   }
 }

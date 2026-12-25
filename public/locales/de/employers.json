@@ -103,5 +103,30 @@
   },
   "job": {
     "link": "Bewertungen dieses Arbeitgebers ({{rating}} ★, {{number}})"
+  },
+  "check": {
+    "badge": "Geprüfter Arbeitgeber",
+    "badgeText": "Geprüft am {{date}}: Ein Mitglied hat uns gezeigt, dass es für diesen Betrieb handelt. Das ist kein Versprechen, dass der Job sicher oder gut ist.",
+    "title": "Zeig, dass du für einen Betrieb handelst",
+    "intro": "Die Moderation vergleicht deine Angaben mit dem amtlichen Register und fragt beim Betrieb nach. Wenn es passt, tragen deine Anzeigen dafür das Zeichen „Geprüfter Arbeitgeber“. Das ist kostenlos und schiebt Anzeigen nicht nach oben.",
+    "register": "Link zum Betrieb in einem amtlichen Register",
+    "website": "Website des Betriebs (freiwillig)",
+    "position": "Deine Position dort",
+    "note": "Wie können wir beim Betrieb nachfragen? (freiwillig)",
+    "noteHint": "Zum Beispiel eine E-Mail-Adresse von seiner Website. Schick keine Dokumente oder Ausweiskopien.",
+    "private": "Nur du und die Moderation sehen, was du schickst.",
+    "submit": "Prüfung anfragen",
+    "sent": "Danke. Wir sagen dir Bescheid, wie es ausgegangen ist.",
+    "pending": "Wartet auf die Moderation",
+    "approved": "Geprüft",
+    "rejected": "Nicht bestätigt",
+    "revoked": "Nicht mehr gültig",
+    "withdraw": "Zurückziehen: {{name}}",
+    "withdrawTitle": "Anfrage zurückziehen?",
+    "withdrawText": "Das Zeichen verschwindet und deine Angaben werden gelöscht.",
+    "change": "Ändern: {{name}}",
+    "duplicate": "Für diesen Betrieb hast du schon angefragt.",
+    "limit": "Du kannst gerade keine weiteren Anfragen senden. Bitte versuche es morgen wieder.",
+    "failed": "Das konnte nicht gesendet werden. Bitte versuche es noch einmal."
   }
 }

@@ -15,6 +15,7 @@ import { ErrorMessage } from "@/components/common/error-message";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { ShareButton } from "@/components/common/share-button";
+import { CheckedJobMark } from "@/components/employers/checked-mark";
 import { EmployerJobLink } from "@/components/employers/employer-job-link";
 import { ApplyJobForm } from "@/components/forms/jobs/apply-job-form";
 import { JobCard } from "@/components/jobs/job-card";
@@ -465,6 +466,9 @@ const JobDetailPage: React.FC = () => {
                 <p className="mt-2 break-words font-medium text-lg text-slate-700">
                   {job.company}
                 </p>
+              )}
+              {isFeatureEnabled("employers") && !job.source && (
+                <CheckedJobMark jobId={job.id} />
               )}
               {job.company && isFeatureEnabled("employers") && (
                 <EmployerJobLink

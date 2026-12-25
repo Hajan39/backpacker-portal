@@ -103,5 +103,30 @@
   },
   "job": {
     "link": "Reviews of this employer ({{rating}} ★, {{number}})"
+  },
+  "check": {
+    "badge": "Checked employer",
+    "badgeText": "Checked on {{date}}: a member of this site showed us that they act for this business. That is no promise that the job is safe or good.",
+    "title": "Show that you act for a business",
+    "intro": "A moderator compares what you send with the official register and asks the business. When it fits, your adverts for it carry the mark “Checked employer”. It is free and does not move adverts up.",
+    "register": "Link to the business in an official register",
+    "website": "Website of the business (optional)",
+    "position": "Your position there",
+    "note": "How can we ask the business? (optional)",
+    "noteHint": "For example an e-mail address from its website. Do not send documents or copies of an ID.",
+    "private": "Only you and the moderators see what you send.",
+    "submit": "Ask for a check",
+    "sent": "Thank you. We will let you know how it went.",
+    "pending": "Waiting for a moderator",
+    "approved": "Checked",
+    "rejected": "Not confirmed",
+    "revoked": "No longer valid",
+    "withdraw": "Withdraw: {{name}}",
+    "withdrawTitle": "Withdraw this?",
+    "withdrawText": "The mark disappears and what you sent is deleted.",
+    "change": "Change: {{name}}",
+    "duplicate": "You have already asked about this business.",
+    "limit": "You cannot send more requests now. Please try again tomorrow.",
+    "failed": "This could not be sent. Please try again."
   }
 }

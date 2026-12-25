@@ -920,7 +920,8 @@
       "validUntil": "Visible hasta el {{date}}",
       "expired": "Caducó el {{date}} y ya no se muestra",
       "extend": "Prolongar {{days}} días",
-      "extended": "Tu anuncio se ha prolongado"
+      "extended": "Tu anuncio se ha prolongado",
+      "actForBusiness": "Muestra que actúas en nombre de una empresa"
     },
     "noJobsDescription": "Prueba a ajustar la búsqueda o los filtros",
     "noJobsFound": "No se encontraron trabajos",
@@ -1501,7 +1502,8 @@
           "alerts": "Tus búsquedas guardadas de cosas, trabajos y viajes. Solo las ves tú.",
           "loans": "El material que prestas o pides prestado: los días, el precio, tu solicitud, la nota de entrega y las fotos del estado. Solo lo ven las dos personas; los demás solo ven qué días están ocupados. Cuando eliminas tu cuenta, la otra persona conserva el registro del préstamo sin tu perfil, y tus fotos se borran.",
           "reports": "Lo que denuncias: el motivo, tus palabras y una copia de cómo estaba. Solo lo ve la moderación. Se borra un año después de la decisión; si eliminas tu cuenta, queda sin tu nombre.",
-          "trust": "Las valoraciones después de una venta o un préstamo terminados. Todos las ven, pero no quién las escribió. El número de tratos terminados solo se muestra si lo activas."
+          "trust": "Las valoraciones después de una venta o un préstamo terminados. Todos las ven, pero no quién las escribió. El número de tratos terminados solo se muestra si lo activas.",
+          "employerChecks": "Lo que nos envías para mostrar que actúas en nombre de una empresa. Solo lo veis tú y la moderación; el público ve solo la fecha. Se borra cuando lo retiras o eliminas tu cuenta. De cada decisión guardamos el nombre de la empresa."
         },
         "purpose": "Para mostrarlo a los miembros indicados arriba. Puedes borrar tú estancias, opiniones y alertas; salvo el registro de los préstamos, todo desaparece con tu cuenta."
       }
@@ -2092,7 +2094,9 @@
     "report_new": "Una denuncia espera a la moderación",
     "rental_match": "Nuevo para pedir prestado: {{title}}, {{price}} al día",
     "job_match": "Trabajos nuevos para «{{title}}»: {{total}}",
-    "ride_match": "Un viaje nuevo: {{title}}"
+    "ride_match": "Un viaje nuevo: {{title}}",
+    "verification_new": "Un empleador espera la comprobación",
+    "verification_done": "La comprobación de {{title}} ha terminado"
   },
   "reviews": {
     "rate": "¿Qué tal con {{name}}?",

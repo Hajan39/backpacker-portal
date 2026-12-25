@@ -104,5 +104,30 @@
   },
   "job": {
     "link": "Avis sur cet employeur ({{rating}} ★, {{number}})"
+  },
+  "check": {
+    "badge": "Employeur vérifié",
+    "badgeText": "Vérifié le {{date}} : un membre nous a montré qu'il agit pour cette entreprise. Cela ne promet pas que le job est sûr ou bon.",
+    "title": "Montre que tu agis pour une entreprise",
+    "intro": "La modération compare tes informations avec le registre officiel et interroge l'entreprise. Si tout concorde, tes annonces portent la mention « Employeur vérifié ». C'est gratuit et cela ne fait pas monter les annonces.",
+    "register": "Lien vers l'entreprise dans un registre officiel",
+    "website": "Site de l'entreprise (facultatif)",
+    "position": "Ton poste dans l'entreprise",
+    "note": "Comment pouvons-nous interroger l'entreprise ? (facultatif)",
+    "noteHint": "Par exemple une adresse e-mail de son site. N'envoie ni documents ni copies de pièce d'identité.",
+    "private": "Seuls toi et la modération voyez ce que tu envoies.",
+    "submit": "Demander la vérification",
+    "sent": "Merci. Nous te dirons le résultat.",
+    "pending": "En attente de la modération",
+    "approved": "Vérifié",
+    "rejected": "Non confirmé",
+    "revoked": "Plus valable",
+    "withdraw": "Retirer : {{name}}",
+    "withdrawTitle": "Retirer la demande ?",
+    "withdrawText": "La mention disparaît et ce que tu as envoyé est supprimé.",
+    "change": "Modifier : {{name}}",
+    "duplicate": "Tu as déjà fait une demande pour cette entreprise.",
+    "limit": "Tu ne peux plus envoyer de demande pour le moment. Réessaie demain.",
+    "failed": "L'envoi a échoué. Réessaie."
   }
 }

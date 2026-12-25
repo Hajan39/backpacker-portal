@@ -16,6 +16,7 @@ import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { isFeatureEnabled } from "@/settings/features";
 import type { Job } from "@/types/jobs";
 import { formatDate } from "@/utils/format-date";
 import { isJobExpired } from "@/utils/job-expiry";
@@ -120,6 +121,14 @@ const MyJobsPage: React.FC = () => {
         title={t("jobs.my.title", "My Job Offers")}
       >
         {deleteError && <ErrorMessage className="mb-4" message={deleteError} />}
+        {isFeatureEnabled("employers") && (
+          <Link
+            className="mb-4 inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+            to="/me/employer"
+          >
+            {t("jobs.my.actForBusiness")}
+          </Link>
+        )}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {jobs.map((job) => (
             <div

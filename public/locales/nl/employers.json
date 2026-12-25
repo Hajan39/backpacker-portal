@@ -103,5 +103,30 @@
   },
   "job": {
     "link": "Beoordelingen van deze werkgever ({{rating}} ★, {{number}})"
+  },
+  "check": {
+    "badge": "Gecontroleerde werkgever",
+    "badgeText": "Gecontroleerd op {{date}}: een lid liet ons zien dat die namens dit bedrijf handelt. Dat belooft niet dat het werk veilig of goed is.",
+    "title": "Laat zien dat je namens een bedrijf handelt",
+    "intro": "Een moderator vergelijkt wat je stuurt met het officiële register en vraagt het bedrijf. Klopt het, dan krijgen je advertenties het teken ‘Gecontroleerde werkgever’. Het is gratis en zet advertenties niet hoger.",
+    "register": "Link naar het bedrijf in een officieel register",
+    "website": "Website van het bedrijf (optioneel)",
+    "position": "Je functie daar",
+    "note": "Hoe kunnen we het bedrijf vragen? (optioneel)",
+    "noteHint": "Bijvoorbeeld een e-mailadres van de website. Stuur geen documenten of kopieën van een ID.",
+    "private": "Alleen jij en de moderators zien wat je stuurt.",
+    "submit": "Controle aanvragen",
+    "sent": "Bedankt. We laten je de uitkomst weten.",
+    "pending": "Wacht op een moderator",
+    "approved": "Gecontroleerd",
+    "rejected": "Niet bevestigd",
+    "revoked": "Niet meer geldig",
+    "withdraw": "Intrekken: {{name}}",
+    "withdrawTitle": "Aanvraag intrekken?",
+    "withdrawText": "Het teken verdwijnt en wat je stuurde wordt verwijderd.",
+    "change": "Wijzigen: {{name}}",
+    "duplicate": "Je hebt dit bedrijf al aangevraagd.",
+    "limit": "Je kunt nu geen aanvragen meer sturen. Probeer het morgen weer.",
+    "failed": "Versturen is niet gelukt. Probeer het opnieuw."
   }
 }

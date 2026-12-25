@@ -12,6 +12,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/admin/employer-checks",
+      "destination": "/app.html"
+    },
+    {
       "source": "/admin/imports",
       "destination": "/app.html"
     },
@@ -81,6 +85,10 @@
     },
     {
       "source": "/me/applications",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/me/employer",
       "destination": "/app.html"
     },
     {

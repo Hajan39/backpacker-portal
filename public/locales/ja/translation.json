@@ -920,7 +920,8 @@
       "validUntil": "{{date}}まで表示",
       "expired": "{{date}}に期限切れとなり、表示されていません",
       "extend": "{{days}}日間延長",
-      "extended": "求人を延長しました"
+      "extended": "求人を延長しました",
+      "actForBusiness": "事業者の担当者であることを示す"
     },
     "noJobsDescription": "検索語や絞り込み条件を変えてみてください",
     "noJobsFound": "求人が見つかりません",
@@ -1916,7 +1917,9 @@
     "report_new": "モデレーターの確認を待つ報告があります",
     "rental_match": "新しく借りられるもの：{{title}}、1日{{price}}",
     "job_match": "「{{title}}」の新しい仕事：{{total}}件",
-    "ride_match": "新しい相乗り：{{title}}"
+    "ride_match": "新しい相乗り：{{title}}",
+    "verification_new": "確認を待つ雇用主がいます",
+    "verification_done": "{{title}}の確認が終わりました"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",

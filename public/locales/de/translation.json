@@ -920,7 +920,8 @@
       "validUntil": "Sichtbar bis {{date}}",
       "expired": "Am {{date}} abgelaufen und nicht mehr sichtbar",
       "extend": "Um {{days}} Tage verlängern",
-      "extended": "Deine Anzeige wurde verlängert"
+      "extended": "Deine Anzeige wurde verlängert",
+      "actForBusiness": "Zeig, dass du für einen Betrieb handelst"
     },
     "noJobsDescription": "Passe deine Suche oder Filter an",
     "noJobsFound": "Keine Jobs gefunden",
@@ -1916,7 +1917,9 @@
     "report_new": "Eine Meldung wartet auf die Moderation",
     "rental_match": "Neu zum Ausleihen: {{title}}, {{price}} pro Tag",
     "job_match": "Neue Jobs für „{{title}}“: {{total}}",
-    "ride_match": "Eine neue Mitfahrt: {{title}}"
+    "ride_match": "Eine neue Mitfahrt: {{title}}",
+    "verification_new": "Ein Arbeitgeber wartet auf die Prüfung",
+    "verification_done": "Die Prüfung von {{title}} ist fertig"
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",

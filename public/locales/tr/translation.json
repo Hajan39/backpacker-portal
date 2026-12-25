@@ -920,7 +920,8 @@
       "validUntil": "{{date}} tarihine kadar gösterilir",
       "expired": "{{date}} tarihinde sona erdi, artık gösterilmiyor",
       "extend": "{{days}} gün uzat",
-      "extended": "İlanın uzatıldı"
+      "extended": "İlanın uzatıldı",
+      "actForBusiness": "Bir işletme adına hareket ettiğini göster"
     },
     "noJobsDescription": "Aramayı veya filtreleri değiştirmeyi dene",
     "noJobsFound": "İş bulunamadı",
@@ -1916,7 +1917,9 @@
     "report_new": "Bir bildirim moderatör bekliyor",
     "rental_match": "Ödünç alınabilecek yeni eşya: {{title}}, günlük {{price}}",
     "job_match": "“{{title}}” için yeni işler: {{total}}",
-    "ride_match": "Yeni bir yolculuk: {{title}}"
+    "ride_match": "Yeni bir yolculuk: {{title}}",
+    "verification_new": "Bir işveren doğrulama bekliyor",
+    "verification_done": "{{title}} doğrulaması tamamlandı"
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",

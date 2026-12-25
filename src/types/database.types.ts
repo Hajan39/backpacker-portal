@@ -1354,6 +1354,44 @@ export type Database = {
         };
         Relationships: [];
       };
+      employer_verifications: {
+        Row: {
+          id: string;
+          member_id: string;
+          name: string;
+          town: string;
+          country_code: string;
+          name_key: string;
+          town_key: string;
+          register_url: string;
+          website: string | null;
+          position: string;
+          note: string | null;
+          status: string;
+          reason: string | null;
+          decided_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        // Only through request_, withdraw_ and decide_employer_check().
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      employer_verification_events: {
+        Row: {
+          id: number;
+          verification_id: string;
+          business: string;
+          actor_id: string | null;
+          action: string;
+          reason: string | null;
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       profile_visibility: {
         Row: { user_id: string; show_deals: boolean };
         Insert: { user_id: string; show_deals?: boolean };
@@ -2034,6 +2072,46 @@ export type Database = {
       };
     };
     Functions: {
+      request_employer_check: {
+        Args: {
+          p_name: string;
+          p_town: string;
+          p_country: string;
+          p_register_url: string;
+          p_position: string;
+          p_website?: string;
+          p_note?: string;
+          p_id?: string;
+        };
+        Returns: string;
+      };
+      withdraw_employer_check: { Args: { p_id: string }; Returns: undefined };
+      decide_employer_check: {
+        Args: {
+          p_id: string;
+          p_seen: string;
+          p_status: string;
+          p_reason?: string;
+        };
+        Returns: undefined;
+      };
+      job_checked_since: { Args: { p_job: string }; Returns: string | null };
+      checked_employers: {
+        Args: never;
+        Returns: { slug: string; checked_since: string }[];
+      };
+      job_signals: {
+        Args: never;
+        Returns: {
+          job_id: string;
+          title: string;
+          company: string;
+          author_id: string;
+          created_at: string;
+          signal: string;
+          detail: string;
+        }[];
+      };
       member_trust: {
         Args: { p_member: string };
         Returns: {
