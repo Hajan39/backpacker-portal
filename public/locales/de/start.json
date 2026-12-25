@@ -1,0 +1,22 @@
+{
+  "sale": {
+    "title": "Hast du etwas zu verkaufen?",
+    "text": "Stell eine der ersten Anzeigen ein oder speichere eine Suche. Wir melden uns, wenn etwas Neues dazukommt."
+  },
+  "rent": {
+    "title": "Liegt bei dir Ausrüstung ungenutzt herum?",
+    "text": "Verleih sie an andere Reisende, kostenlos oder zu einem Tagespreis. Die Bedingungen legst du fest."
+  },
+  "trips": {
+    "title": "Plane deine eigene Reise",
+    "text": "Route, Termine und Ausgaben an einem Ort, und du kannst andere einladen. Budget und Packliste gehen auch ohne Konto."
+  },
+  "sell": "Etwas verkaufen",
+  "watch": "Suche speichern",
+  "lend": "Etwas verleihen",
+  "plan": "Plan erstellen",
+  "budget": "Budget berechnen",
+  "packing": "Packliste",
+  "rideHint": "Gib an, wohin du willst, und speichere die Suche. Wir sagen dir Bescheid, wenn es neue Fahrten gibt.",
+  "guides": "Ratgeber lesen"
+}

@@ -4,10 +4,12 @@ import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { readAuthNext, storeAuthNext } from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
+import { trackStep } from "@/services/analytics/steps";
 import { supabase } from "@/settings/supabase";
 import { getSafeNextPath } from "@/utils/auth-guards";
 
 const REDIRECT_AFTER_MS = 3000;
+const NEW_ACCOUNT_MS = 5 * 60 * 1000;
 
 const AuthCallbackPage: React.FC = () => {
   const navigate = useNavigate();
@@ -55,6 +57,13 @@ const AuthCallbackPage: React.FC = () => {
         }
 
         if (sessionData.session) {
+          const { user } = sessionData.session;
+          // The link in the verification e-mail leads here too.
+          if (user.app_metadata.provider === "google") {
+            const isNew =
+              Date.now() - Date.parse(user.created_at) < NEW_ACCOUNT_MS;
+            trackStep(isNew ? "sign_up" : "login", { method: "google" });
+          }
           finishSignIn();
         } else {
           console.warn("No session found after OAuth callback");

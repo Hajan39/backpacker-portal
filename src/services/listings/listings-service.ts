@@ -1,3 +1,4 @@
+import { trackStep } from "@/services/analytics/steps";
 import { deliverNotifications } from "@/services/notifications/notifications-service";
 import type { TablesUpdate } from "@/types/database.types";
 import { isFeatureEnabled } from "../../settings/features";
@@ -272,6 +273,11 @@ export async function createListing(
       throw new Error(`Failed to add locations: ${locationsError.message}`);
     }
   }
+
+  trackStep("listing_created", {
+    category: data.category,
+    for_sale: data.status === "for_sale",
+  });
 
   // Members watching for something like this are told soon.
   if (data.status === "for_sale" && isFeatureEnabled("watches")) {
@@ -749,6 +755,7 @@ export async function createOffer(
   if (error) {
     throw new Error(`Failed to create offer: ${error.message}`);
   }
+  trackStep("offer_made");
 
   deliverNotifications();
   return offer;

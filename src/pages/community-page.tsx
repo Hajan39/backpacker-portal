@@ -246,7 +246,7 @@ const CommunityPage: React.FC = () => {
         onSearchChange={setSearchQuery}
         onToggleFilters={() => setShowFilters(!showFilters)}
         resultsCount={filteredProfiles.length}
-        resultsLabel={t("community.results", "Showing {{count}} travelers", {
+        resultsLabel={t("community.results", "Travelers: {{count}}", {
           count: filteredProfiles.length,
         })}
         searchPlaceholder={t(

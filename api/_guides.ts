@@ -6,7 +6,7 @@
  *   list the official page(s) it was read on in `src`.
  * - If a number cannot be confirmed on an official page, do not write it.
  *   Describe the rule in words and link the page.
- * - After re-checking, update CHECKED_ON (shown to readers, used as
+ * - After re-checking, update CHECKED_ON or the date of the guide (shown to readers, used as
  *   dateModified).
  *
  * Inline links use Markdown syntax: [label](https://... or /path).
@@ -16,7 +16,6 @@
 const SITE = "https://www.backpackerportal.com";
 
 export const CHECKED_ON = "2026-12-22";
-export const CHECKED_ON_LABEL = "22 December 2026";
 
 const AU_462 =
   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462";
@@ -245,6 +244,71 @@ export const SOURCES = {
   jpPolice: {
     title: "Tokyo Metropolitan Police: information for visitors",
     url: "https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/victim_of_crime/ninpo.html",
+  },
+  nswBuy: {
+    title: "NSW Government: Transferring registration when buying a vehicle",
+    url: "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/vehicle-registration/transferring-or-cancelling-registration/transferring-registration-when-buying-a-vehicle",
+  },
+  nswSell: {
+    title: "NSW Government: Selling a used car",
+    url: "https://www.nsw.gov.au/driving-boating-and-transport/buying-and-selling-vehicles/selling-a-used-car",
+  },
+  nswDuty: {
+    title: "NSW Government: Stamp duty when buying a vehicle",
+    url: "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/vehicle-registration/fees-concessions-and-forms/stamp-duty-when-buying-a-vehicle",
+  },
+  nswInterstate: {
+    title: "NSW Government: Interstate or overseas vehicles",
+    url: "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/vehicle-registration/how-to-register/registering-a-used-or-secondhand-vehicle/interstate-or-overseas-vehicles",
+  },
+  nswLicence: {
+    title: "NSW Government: Visiting from overseas or interstate",
+    url: "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/driver-and-rider-licences/visiting-or-moving-to-nsw/visiting-from-overseas-or-interstate",
+  },
+  qldUsed: {
+    title: "Queensland Government: Buying a used vehicle",
+    url: "https://www.qld.gov.au/transport/buying/rules/used",
+  },
+  qldBuy: {
+    title: "Queensland Government: Transfer registration as a buyer",
+    url: "https://www.qld.gov.au/transport/registration/transfer/buyer-transfer",
+  },
+  qldSell: {
+    title: "Queensland Government: Transfer registration as a seller",
+    url: "https://www.qld.gov.au/transport/registration/transfer/seller-transfer",
+  },
+  qldSafety: {
+    title: "Queensland Government: Safety certificates",
+    url: "https://www.qld.gov.au/transport/registration/roadworthy",
+  },
+  qldDuty: {
+    title: "Queensland Government: Vehicle registration duty rates",
+    url: "https://www.qld.gov.au/transport/registration/fees/duty/rates",
+  },
+  qldInterstate: {
+    title: "Queensland Government: Changing your registration",
+    url: "https://www.qld.gov.au/transport/registration/transfer/interstate",
+  },
+  qldLicence: {
+    title:
+      "Queensland Government: Driving on an interstate or overseas licence",
+    url: "https://www.qld.gov.au/transport/licensing/driver-licensing/overseas/driving",
+  },
+  waBuy: {
+    title: "Transport WA: Buy a vehicle and transfer a vehicle licence",
+    url: "https://www.transport.wa.gov.au/licensing/vehicle/buy-sell-transfer/buy",
+  },
+  waFee: {
+    title: "Transport WA: Vehicle licence duty calculator",
+    url: "https://www.transport.wa.gov.au/licensing/vehicle/duty-calculator",
+  },
+  waLicense: {
+    title: "Transport WA: License a vehicle in Western Australia",
+    url: "https://www.transport.wa.gov.au/licensing/vehicle/license-vehicle/western-australia",
+  },
+  waLicence: {
+    title: "Transport WA: Overseas and interstate visitors",
+    url: "https://www.transport.wa.gov.au/licensing/drivers-licence/visit-move-wa/visiting-overseas-interstate",
   },
 } as const;
 
@@ -1793,6 +1857,182 @@ const ski: Guide = {
   ],
 };
 
+/** The day the pages about vehicles were read. */
+const VEHICLES_CHECKED_ON = "2026-12-25";
+
+const buyingCar: Guide = {
+  slug: "buying-a-car-in-australia",
+  title: "Buying a used car or campervan in Australia as a traveller",
+  description:
+    "How to buy and sell a used car or campervan in New South Wales, Queensland and Western Australia: checks, registration transfer, duty and licences.",
+  summary:
+    "Rules for buying a used car or campervan in Australia as a traveller. Every state has its own; the guide covers New South Wales, Queensland and Western Australia: the PPSR check, who transfers the registration and by when, safety certificates, duty, cars registered in another state and driving on an overseas licence.",
+  published: VEHICLES_CHECKED_ON,
+  updated: VEHICLES_CHECKED_ON,
+  answer: [
+    p(
+      "**Search the PPSR before you pay, then transfer the registration into your name within 14 days.** The 14 days apply to buyers in New South Wales, Queensland and Western Australia. What the seller must give you differs by state, so start with the state where the car is registered.",
+      "qldUsed",
+      "nswBuy",
+      "qldBuy",
+      "waBuy"
+    ),
+  ],
+  sections: [
+    section(
+      "check",
+      "Before you pay",
+      p(
+        "A search of the Personal Property Securities Register (PPSR) costs AUD 2 per vehicle. It may show whether the car was written off or stolen, or whether money is still owed on it. Search the vehicle yourself on [the official register](https://www.ppsr.gov.au); do not rely on a screenshot from the seller.",
+        "qldUsed"
+      ),
+      ul([
+        "Compare the vehicle identification number on the car with the one in the papers and in the search.",
+        "Check that the name on the registration matches the seller's identity document.",
+        "Drive it from a cold start. Try all gears, the brakes and the air conditioning.",
+        "Pay a mechanic to look at an older car or van. Sleep one night in a campervan if the seller lets you.",
+        "Never send a deposit for a vehicle you have not seen.",
+      ])
+    ),
+    section(
+      "transfer",
+      "Transferring the registration",
+      table(
+        ["State", "Buyer", "Seller"],
+        [
+          [
+            "New South Wales",
+            "Transfer within 14 days of purchase, or pay a late fee. Bring proof of identity to a service centre.",
+            "Lodge a notice of disposal within 14 days of the sale.",
+          ],
+          [
+            "Queensland",
+            "Transfer within 14 days. You need a Queensland licence or a customer reference number (CRN).",
+            "Give the buyer a current safety certificate. The buyer pays the fees and the duty.",
+          ],
+          [
+            "Western Australia",
+            "Notify the department within 14 days. Without a WA licence, add certified copies of your identification.",
+            "Send the seller's copy of the form within 7 days and give the buyer's copy to the buyer.",
+          ],
+        ],
+        "nswBuy",
+        "nswSell",
+        "qldBuy",
+        "qldSell",
+        "waBuy"
+      ),
+      p(
+        "Do your part as a seller even if the buyer promises to handle it. In New South Wales the notice of disposal takes your name off the registration, so that you are not responsible for the new driver's tolls and fines.",
+        "nswSell"
+      )
+    ),
+    section(
+      "safety",
+      "Safety certificate in Queensland",
+      p(
+        "The seller must hand over a current safety certificate, and may be fined over AUD 700 for not having one. From a private seller it is valid for 2 months or 2,000 km from the date of issue, whichever comes first. It can be used for one transfer only.",
+        "qldSafety",
+        "qldSell"
+      )
+    ),
+    section(
+      "costs",
+      "Duty and fees",
+      ul(
+        [
+          "New South Wales: stamp duty is worked out from the market value or the price you paid, whichever is higher.",
+          "Queensland: for a vehicle up to AUD 100,000, duty is AUD 3 per AUD 100 for 1 to 4 cylinders, AUD 3.50 for 5 or 6 and AUD 4 for 7 or more.",
+          "Western Australia: a transfer fee of AUD 20.50, plus vehicle licence duty.",
+        ],
+        "nswDuty",
+        "qldDuty",
+        "waFee"
+      )
+    ),
+    section(
+      "interstate",
+      "A car registered in another state",
+      p(
+        "Travellers often sell a car far from the state where it is registered. Ask about this first, because it can cost you an inspection and a new registration."
+      ),
+      ul(
+        [
+          "New South Wales: a car kept or garaged there needs NSW registration. A visitor's car that is in the state temporarily can keep its interstate registration.",
+          "Queensland: a car kept there must be registered within 14 days. Duty is not charged again if it was paid when the car was registered in the other state.",
+          "Western Australia: a car licensed in another state must be inspected at an Authorised Inspection Station before it can be licensed.",
+        ],
+        "nswInterstate",
+        "qldInterstate",
+        "waLicense"
+      )
+    ),
+    section(
+      "insurance",
+      "Insurance",
+      p(
+        "In New South Wales the compulsory third party (CTP) insurance moves to you with the registration. In Western Australia owners pay Motor Injury Insurance with the vehicle licence. Damage to cars and other property is a separate policy; ask an insurer what it covers and whether it accepts drivers on a temporary visa.",
+        "nswBuy",
+        "waLicense"
+      )
+    ),
+    section(
+      "licence",
+      "Driving on your own licence",
+      ul(
+        [
+          "New South Wales: an overseas licence is accepted for the first 3 or 6 months, depending on your situation. Carry an English translation or an International Driving Permit if it is not in English.",
+          "Queensland: the 3 month limit is for citizens and holders of a resident visa, which does not include temporary visas. Carry a recognised English translation.",
+          "Western Australia: somebody studying or working there temporarily counts as a visitor. A licence that is not in English needs a certified translation.",
+        ],
+        "nswLicence",
+        "qldLicence",
+        "waLicence"
+      )
+    ),
+    section(
+      "selling",
+      "Selling before you fly home",
+      ul([
+        "Put the advert up several weeks before you leave. A buyer who knows your flight date will bargain harder.",
+        "Say in the advert which state the car is registered in and how long the registration runs.",
+        "Take photos of the papers, the tyres and any damage, but cover your address and document numbers.",
+        "Keep a signed receipt with the date, the price, the mileage and both names.",
+      ]),
+      p(
+        "[Browse vehicles from other travellers](/marketplace/listings) or [write an advert](/me/listings/create). There is also [a checklist and a sale contract to print](/tools/car-sale)."
+      )
+    ),
+    section(
+      "other-states",
+      "Other states and territories",
+      p(
+        "Victoria, South Australia, Tasmania, the Northern Territory and the ACT have rules of their own. We have not checked them, so read the website of the state's transport authority before you buy."
+      )
+    ),
+  ],
+  faq: [
+    faq(
+      "Can I buy a car in Australia on a working holiday visa?",
+      "The state pages we read ask for proof of identity and set no visa condition for the transfer. Take your passport and proof of your address, and ask the service centre what else it accepts.",
+      "nswBuy",
+      "waBuy"
+    ),
+    faq(
+      "Who pays for the transfer?",
+      "In Queensland the buyer pays the fees and the duty, and the seller pays nothing for the transfer. Elsewhere agree on it before you hand over money.",
+      "qldSell"
+    ),
+  ],
+  jobs: [
+    { href: "/jobs/in/australia", label: "All travel jobs in Australia" },
+    {
+      href: "/jobs/category/agriculture/in/australia",
+      label: "Farm jobs in Australia",
+    },
+  ],
+};
+
 export const GUIDES: Guide[] = [
   australia,
   newZealand,
@@ -1803,6 +2043,7 @@ export const GUIDES: Guide[] = [
   firstJob,
   scams,
   ski,
+  buyingCar,
 ];
 
 export function findGuide(slug: string): Guide | undefined {
@@ -1811,7 +2052,13 @@ export function findGuide(slug: string): Guide | undefined {
 
 /** Paths and dates for the sitemap generator. */
 export const guideUrls: { path: string; lastmod: string }[] = [
-  { path: "/guides", lastmod: CHECKED_ON },
+  {
+    path: "/guides",
+    lastmod:
+      GUIDES.map((g) => g.updated)
+        .sort()
+        .at(-1) ?? CHECKED_ON,
+  },
   ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, lastmod: g.updated })),
 ];
 

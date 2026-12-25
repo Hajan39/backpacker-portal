@@ -1227,7 +1227,10 @@
       "invalidYear": "{{min}} ile {{max}} arasında bir yıl gir.",
       "priceRequired": "Ürünü satışa çıkarmak için 0'dan büyük bir fiyat gir.",
       "saveError": "İlan kaydedilemedi.",
-      "loadingGallery": "Galeri yükleniyor…"
+      "loadingGallery": "Galeri yükleniyor…",
+      "onlySave": "Sadece kaydet. Ödünç vermeyi sonra ayarlayabilirsin.",
+      "whatNext": "Bununla ne yapmak istiyorsun?",
+      "moreVehicle": "Araç hakkında daha fazla bilgi (isteğe bağlı)"
     },
     "my": {
       "badge": "Pazar Yerin",

@@ -1231,7 +1231,10 @@
       "invalidYear": "Wpisz rok od {{min}} do {{max}}.",
       "priceRequired": "Aby wystawić przedmiot na sprzedaż, wpisz cenę większą niż 0.",
       "saveError": "Nie udało się zapisać ogłoszenia.",
-      "loadingGallery": "Ładowanie galerii…"
+      "loadingGallery": "Ładowanie galerii…",
+      "onlySave": "Tylko zapisz. Wypożyczanie możesz ustawić później.",
+      "whatNext": "Co chcesz z tym zrobić?",
+      "moreVehicle": "Więcej o pojeździe (opcjonalnie)"
     },
     "my": {
       "badge": "Twój rynek",

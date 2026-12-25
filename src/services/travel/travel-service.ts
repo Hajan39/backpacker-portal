@@ -1,4 +1,5 @@
 import type { User } from "@supabase/supabase-js";
+import { trackStep } from "@/services/analytics/steps";
 import { deliverNotifications } from "@/services/notifications/notifications-service";
 import { supabase } from "@/settings/supabase";
 import type { TablesUpdate } from "@/types/database.types";
@@ -115,6 +116,7 @@ export const TravelService = {
       throw new Error(`Failed to create travel plan: ${error.message}`);
     }
 
+    trackStep("trip_created");
     void deliverNotifications();
     return travelPlan as TravelPlan;
   },

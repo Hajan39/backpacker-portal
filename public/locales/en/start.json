@@ -1,0 +1,22 @@
+{
+  "sale": {
+    "title": "Got something to sell?",
+    "text": "Add one of the first adverts, or save a search. We will tell you when something new turns up."
+  },
+  "rent": {
+    "title": "Is your gear lying around unused?",
+    "text": "Lend it to another traveller, for free or for a daily price. You set the terms."
+  },
+  "trips": {
+    "title": "Plan your own trip",
+    "text": "Keep the route, dates and costs in one place and invite others. The budget and the packing list work without an account."
+  },
+  "sell": "Sell something",
+  "watch": "Save a search",
+  "lend": "Lend something",
+  "plan": "Create a plan",
+  "budget": "Work out a budget",
+  "packing": "Packing list",
+  "rideHint": "Say where you want to go and save the search. We will tell you about new rides.",
+  "guides": "Read the guides"
+}

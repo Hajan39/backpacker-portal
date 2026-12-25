@@ -1,0 +1,22 @@
+{
+  "sale": {
+    "title": "Heb je iets te verkopen?",
+    "text": "Plaats een van de eerste advertenties of bewaar een zoekopdracht. We laten het weten als er iets nieuws is."
+  },
+  "rent": {
+    "title": "Liggen er spullen ongebruikt bij je thuis?",
+    "text": "Leen ze uit aan een andere reiziger, gratis of voor een dagprijs. Jij bepaalt de voorwaarden."
+  },
+  "trips": {
+    "title": "Plan je eigen reis",
+    "text": "Route, data en kosten op één plek, en je kunt anderen uitnodigen. Het budget en de paklijst werken zonder account."
+  },
+  "sell": "Iets verkopen",
+  "watch": "Zoekopdracht bewaren",
+  "lend": "Iets uitlenen",
+  "plan": "Plan maken",
+  "budget": "Budget berekenen",
+  "packing": "Paklijst",
+  "rideHint": "Vul in waar je heen wilt en bewaar de zoekopdracht. We laten het weten als er nieuwe ritten zijn.",
+  "guides": "Gidsen lezen"
+}

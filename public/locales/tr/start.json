@@ -1,0 +1,22 @@
+{
+  "sale": {
+    "title": "Satacak bir şeyin var mı?",
+    "text": "İlk ilanlardan birini ver ya da bir arama kaydet. Yeni bir şey çıkınca haber veririz."
+  },
+  "rent": {
+    "title": "Kullanmadığın ekipman var mı?",
+    "text": "Başka bir gezgine ücretsiz ya da günlük ücretle ödünç ver. Koşulları sen belirlersin."
+  },
+  "trips": {
+    "title": "Kendi seyahatini planla",
+    "text": "Rota, tarihler ve masraflar tek yerde, başkalarını da davet edebilirsin. Bütçe ve bavul listesi hesap olmadan çalışır."
+  },
+  "sell": "Bir şey sat",
+  "watch": "Aramayı kaydet",
+  "lend": "Bir şey ödünç ver",
+  "plan": "Plan oluştur",
+  "budget": "Bütçe hesapla",
+  "packing": "Bavul listesi",
+  "rideHint": "Nereye gitmek istediğini yaz ve aramayı kaydet. Yeni yolculukları sana haber veririz.",
+  "guides": "Rehberleri oku"
+}

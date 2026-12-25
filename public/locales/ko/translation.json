@@ -1227,7 +1227,10 @@
       "invalidYear": "{{min}}~{{max}} 사이의 연도를 입력하세요.",
       "priceRequired": "판매하려면 0보다 큰 가격을 입력하세요.",
       "saveError": "상품을 저장하지 못했어요.",
-      "loadingGallery": "갤러리 불러오는 중…"
+      "loadingGallery": "갤러리 불러오는 중…",
+      "onlySave": "저장만 하기. 대여는 나중에 설정할 수 있어요.",
+      "whatNext": "이 물건을 어떻게 할까요?",
+      "moreVehicle": "차량 추가 정보 (선택)"
     },
     "my": {
       "badge": "내 마켓",

@@ -200,7 +200,7 @@
       "message": "Du musst angemeldet sein, um auf die Community zuzugreifen",
       "title": "Zugang eingeschränkt"
     },
-    "results": "{{count}} Reisende angezeigt",
+    "results": "Reisende: {{count}}",
     "search": {
       "placeholder": "Reisende suchen..."
     },
@@ -1227,7 +1227,10 @@
       "invalidYear": "Gib ein Jahr zwischen {{min}} und {{max}} ein.",
       "priceRequired": "Gib einen Preis über 0 ein, um den Artikel zum Verkauf anzubieten.",
       "saveError": "Anzeige konnte nicht gespeichert werden.",
-      "loadingGallery": "Galerie wird geladen…"
+      "loadingGallery": "Galerie wird geladen…",
+      "onlySave": "Nur speichern. Verleihen kannst du danach einrichten.",
+      "whatNext": "Was möchtest du damit machen?",
+      "moreVehicle": "Weitere Angaben zum Fahrzeug (freiwillig)"
     },
     "my": {
       "badge": "Dein Marktplatz",
@@ -1275,7 +1278,7 @@
       "myListings": "Meine Anzeigen",
       "myOffers": "Meine Angebote"
     },
-    "results": "{{count}} Anzeigen angezeigt",
+    "results": "Anzeigen: {{count}}",
     "search": {
       "placeholder": "Angebote suchen..."
     },
@@ -1637,7 +1640,7 @@
     "participants": "Teilnehmende",
     "private": "Privat",
     "public": "Öffentlich",
-    "results": "{{count}} Reisepläne angezeigt",
+    "results": "Reisepläne: {{count}}",
     "search": {
       "placeholder": "Reisepläne suchen..."
     },

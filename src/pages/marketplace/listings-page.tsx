@@ -20,6 +20,7 @@ import {
   InfiniteScrollGrid,
 } from "@/components/common/infinite-scroll-container";
 import { ResultsGrid } from "@/components/common/results-grid";
+import { requestAuth } from "@/components/layout/auth-events";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { ListingCard } from "@/components/listings/listing-card";
 import {
@@ -28,10 +29,12 @@ import {
 } from "@/components/marketplace/view-toggle";
 import { SEOHead } from "@/components/seo/seo-head";
 import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
+import { NextSteps } from "@/components/start/next-steps";
 import { WatchButton } from "@/components/watches/watch-button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useActiveFilters } from "@/hooks/use-active-filters";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
+import { useTrackSearch } from "@/hooks/use-track-search";
 import { getActiveListings } from "@/services/listings/listings-service";
 import { watchFromFilters } from "@/services/watches/watch-criteria";
 import { isFeatureEnabled } from "@/settings/features";
@@ -58,6 +61,9 @@ const ListingsMap = lazy(() =>
     default: m.ListingsMap,
   }))
 );
+
+/** With so few adverts the page also says how to add one. */
+const FEW = 6;
 
 // What travellers sell and buy in.
 const FILTER_CURRENCIES = [
@@ -276,12 +282,30 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
     return allListingsForMap;
   }, [listings, allListingsForMap, viewMode, mapBounds]);
 
-  const createButton = currentUser
-    ? {
-        label: t("listings.createNew", "Create Listing"),
-        onClick: () => navigate({ to: "/me/listings/create" }),
+  useTrackSearch(
+    forRent ? "rent" : "sale",
+    hasActiveFilters ? JSON.stringify(filtersWithSearch) : null,
+    viewMode === "list" && !isLoading ? listings.length : undefined
+  );
+
+  const createButton = {
+    label: t("listings.createNew", "Create Listing"),
+    onClick: () => {
+      if (currentUser) {
+        void navigate({
+          to: "/me/listings/create",
+          search: forRent ? { for: "rent" } : {},
+        });
+      } else {
+        requestAuth({
+          mode: "register",
+          next: `/me/listings/create${forRent ? "?for=rent" : ""}`,
+        });
       }
-    : undefined;
+    },
+  };
+  const isNearlyEmpty =
+    !(hasActiveFilters || isError || hasNextPage) && listings.length < FEW;
 
   const filtersContent = (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -468,7 +492,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
           <ViewToggle onViewModeChange={setViewMode} viewMode={viewMode} />
         }
         resultsCount={visibleListings.length}
-        resultsLabel={t("listings.results", "Showing {{count}} listings", {
+        resultsLabel={t("listings.results", "Listings: {{count}}", {
           count: visibleListings.length,
         })}
         searchPlaceholder={t(
@@ -509,15 +533,18 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
                 ))}
               </InfiniteScrollGrid>
             ) : (
-              <EmptyState
-                description={t(
-                  "listings.noResults.description",
-                  "Try adjusting your filters or search term"
-                )}
-                icon={Package}
-                title={t("listings.noResults.title", "No listings found")}
-              />
+              hasActiveFilters && (
+                <EmptyState
+                  description={t(
+                    "listings.noResults.description",
+                    "Try adjusting your filters or search term"
+                  )}
+                  icon={Package}
+                  title={t("listings.noResults.title", "No listings found")}
+                />
+              )
             )}
+            {isNearlyEmpty && <NextSteps area={mode} />}
           </InfiniteScrollContainer>
         )}
 
