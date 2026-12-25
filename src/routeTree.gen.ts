@@ -30,6 +30,7 @@ import { Route as CommunityUidRouteImport } from './routes/community_.$uid'
 import { Route as EmployersIndexRouteImport } from './routes/employers/index'
 import { Route as EmployersSlugRouteImport } from './routes/employers/$slug'
 import { Route as EmployersReviewRouteImport } from './routes/employers/review'
+import { Route as GuidesIndexRouteImport } from './routes/guides/index'
 import { Route as GuidesSlugRouteImport } from './routes/guides/$slug'
 import { Route as MarketplaceJobsRouteImport } from './routes/marketplace/jobs'
 import { Route as MarketplaceListingsRouteImport } from './routes/marketplace/listings'
@@ -61,6 +62,8 @@ import { Route as TripIndexRouteImport } from './routes/trip/index'
 import { Route as TripJoinRouteImport } from './routes/trip/join'
 import { Route as UserLayoutRouteImport } from './routes/user/_layout'
 import { Route as UsersUidRouteImport } from './routes/users.$uid'
+import { Route as LangGuidesIndexRouteImport } from './routes/$lang/guides/index'
+import { Route as LangGuidesSlugRouteImport } from './routes/$lang/guides/$slug'
 import { Route as MarketplaceJobsJobIdRouteImport } from './routes/marketplace/jobs/$jobId'
 import { Route as MarketplaceListingsListingIdRouteImport } from './routes/marketplace/listings/$listingId'
 import { Route as MeBoostIdRouteImport } from './routes/me/boost/$id'
@@ -80,7 +83,6 @@ const IndexLazyRouteImport = createFileRoute('/')()
 const CommunityLazyRouteImport = createFileRoute('/community')()
 const FaqLazyRouteImport = createFileRoute('/faq')()
 const RoadLazyRouteImport = createFileRoute('/road')()
-const GuidesIndexLazyRouteImport = createFileRoute('/guides/')()
 const InfoAboutLazyRouteImport = createFileRoute('/info/about')()
 const InfoContactLazyRouteImport = createFileRoute('/info/contact')()
 const InfoHelpLazyRouteImport = createFileRoute('/info/help')()
@@ -217,11 +219,11 @@ const EmployersReviewRoute = EmployersReviewRouteImport.update({
   path: '/employers/review',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuidesIndexLazyRoute = GuidesIndexLazyRouteImport.update({
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
   id: '/guides/',
   path: '/guides/',
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/guides/index.lazy').then((d) => d.Route))
+} as any)
 const GuidesSlugRoute = GuidesSlugRouteImport.update({
   id: '/guides/$slug',
   path: '/guides/$slug',
@@ -446,6 +448,16 @@ const UsersUidRoute = UsersUidRouteImport.update({
   path: '/users/$uid',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangGuidesIndexRoute = LangGuidesIndexRouteImport.update({
+  id: '/$lang/guides/',
+  path: '/$lang/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangGuidesSlugRoute = LangGuidesSlugRouteImport.update({
+  id: '/$lang/guides/$slug',
+  path: '/$lang/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketplaceJobsIndexLazyRoute =
   MarketplaceJobsIndexLazyRouteImport.update({
     id: '/',
@@ -602,13 +614,14 @@ export interface FileRoutesByFullPath {
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
   '/employers/': typeof EmployersIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/questions/': typeof QuestionsIndexRoute
   '/rides/': typeof RidesIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/trip/': typeof TripIndexRoute
-  '/guides/': typeof GuidesIndexLazyRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/travel-logs/': typeof TravelLogsIndexLazyRoute
+  '/$lang/guides/$slug': typeof LangGuidesSlugRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
   '/me/boost/$id': typeof MeBoostIdRoute
@@ -620,6 +633,7 @@ export interface FileRoutesByFullPath {
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
   '/travel-logs/$logId/edit': typeof TravelLogsLogIdEditRoute
+  '/$lang/guides/': typeof LangGuidesIndexRoute
   '/me/jobs/': typeof MeJobsIndexRoute
   '/me/listings/': typeof MeListingsIndexRoute
   '/me/travel/': typeof MeTravelIndexRoute
@@ -681,13 +695,14 @@ export interface FileRoutesByTo {
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
   '/employers': typeof EmployersIndexRoute
+  '/guides': typeof GuidesIndexRoute
   '/questions': typeof QuestionsIndexRoute
   '/rides': typeof RidesIndexRoute
   '/travel': typeof TravelIndexRoute
   '/trip': typeof TripIndexRoute
-  '/guides': typeof GuidesIndexLazyRoute
   '/marketplace': typeof MarketplaceIndexLazyRoute
   '/travel-logs': typeof TravelLogsIndexLazyRoute
+  '/$lang/guides/$slug': typeof LangGuidesSlugRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
   '/me/boost/$id': typeof MeBoostIdRoute
@@ -699,6 +714,7 @@ export interface FileRoutesByTo {
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
   '/travel-logs/$logId/edit': typeof TravelLogsLogIdEditRoute
+  '/$lang/guides': typeof LangGuidesIndexRoute
   '/me/jobs': typeof MeJobsIndexRoute
   '/me/listings': typeof MeListingsIndexRoute
   '/me/travel': typeof MeTravelIndexRoute
@@ -766,13 +782,14 @@ export interface FileRoutesById {
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
   '/employers/': typeof EmployersIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/questions/': typeof QuestionsIndexRoute
   '/rides/': typeof RidesIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/trip/': typeof TripIndexRoute
-  '/guides/': typeof GuidesIndexLazyRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/travel-logs/': typeof TravelLogsIndexLazyRoute
+  '/$lang/guides/$slug': typeof LangGuidesSlugRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
   '/me/boost/$id': typeof MeBoostIdRoute
@@ -784,6 +801,7 @@ export interface FileRoutesById {
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
   '/travel-logs/$logId_/edit': typeof TravelLogsLogIdEditRoute
+  '/$lang/guides/': typeof LangGuidesIndexRoute
   '/me/jobs/': typeof MeJobsIndexRoute
   '/me/listings/': typeof MeListingsIndexRoute
   '/me/travel/': typeof MeTravelIndexRoute
@@ -852,13 +870,14 @@ export interface FileRouteTypes {
     | '/user/profile'
     | '/user/travel-logs'
     | '/employers/'
+    | '/guides/'
     | '/questions/'
     | '/rides/'
     | '/travel/'
     | '/trip/'
-    | '/guides/'
     | '/marketplace/'
     | '/travel-logs/'
+    | '/$lang/guides/$slug'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
     | '/me/boost/$id'
@@ -870,6 +889,7 @@ export interface FileRouteTypes {
     | '/me/travel/$id'
     | '/me/travel/create'
     | '/travel-logs/$logId/edit'
+    | '/$lang/guides/'
     | '/me/jobs/'
     | '/me/listings/'
     | '/me/travel/'
@@ -931,13 +951,14 @@ export interface FileRouteTypes {
     | '/user/profile'
     | '/user/travel-logs'
     | '/employers'
+    | '/guides'
     | '/questions'
     | '/rides'
     | '/travel'
     | '/trip'
-    | '/guides'
     | '/marketplace'
     | '/travel-logs'
+    | '/$lang/guides/$slug'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
     | '/me/boost/$id'
@@ -949,6 +970,7 @@ export interface FileRouteTypes {
     | '/me/travel/$id'
     | '/me/travel/create'
     | '/travel-logs/$logId/edit'
+    | '/$lang/guides'
     | '/me/jobs'
     | '/me/listings'
     | '/me/travel'
@@ -1015,13 +1037,14 @@ export interface FileRouteTypes {
     | '/user/profile'
     | '/user/travel-logs'
     | '/employers/'
+    | '/guides/'
     | '/questions/'
     | '/rides/'
     | '/travel/'
     | '/trip/'
-    | '/guides/'
     | '/marketplace/'
     | '/travel-logs/'
+    | '/$lang/guides/$slug'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
     | '/me/boost/$id'
@@ -1033,6 +1056,7 @@ export interface FileRouteTypes {
     | '/me/travel/$id'
     | '/me/travel/create'
     | '/travel-logs/$logId_/edit'
+    | '/$lang/guides/'
     | '/me/jobs/'
     | '/me/listings/'
     | '/me/travel/'
@@ -1097,17 +1121,19 @@ export interface RootRouteChildren {
   UserProfileLazyRoute: typeof UserProfileLazyRoute
   UserTravelLogsLazyRoute: typeof UserTravelLogsLazyRoute
   EmployersIndexRoute: typeof EmployersIndexRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   QuestionsIndexRoute: typeof QuestionsIndexRoute
   RidesIndexRoute: typeof RidesIndexRoute
   TravelIndexRoute: typeof TravelIndexRoute
   TripIndexRoute: typeof TripIndexRoute
-  GuidesIndexLazyRoute: typeof GuidesIndexLazyRoute
   TravelLogsIndexLazyRoute: typeof TravelLogsIndexLazyRoute
+  LangGuidesSlugRoute: typeof LangGuidesSlugRoute
   MeBoostIdRoute: typeof MeBoostIdRoute
   MeRentalsRentalIdRoute: typeof MeRentalsRentalIdRoute
   MeTravelIdRoute: typeof MeTravelIdRoute
   MeTravelCreateRoute: typeof MeTravelCreateRoute
   TravelLogsLogIdEditRoute: typeof TravelLogsLogIdEditRoute
+  LangGuidesIndexRoute: typeof LangGuidesIndexRoute
   MeTravelIndexRoute: typeof MeTravelIndexRoute
 }
 
@@ -1278,7 +1304,7 @@ declare module '@tanstack/react-router' {
       id: '/guides/'
       path: '/guides'
       fullPath: '/guides/'
-      preLoaderRoute: typeof GuidesIndexLazyRouteImport
+      preLoaderRoute: typeof GuidesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides/$slug': {
@@ -1575,6 +1601,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsersUidRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/guides/': {
+      id: '/$lang/guides/'
+      path: '/$lang/guides'
+      fullPath: '/$lang/guides/'
+      preLoaderRoute: typeof LangGuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/guides/$slug': {
+      id: '/$lang/guides/$slug'
+      path: '/$lang/guides/$slug'
+      fullPath: '/$lang/guides/$slug'
+      preLoaderRoute: typeof LangGuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marketplace/jobs/': {
       id: '/marketplace/jobs/'
       path: '/'
@@ -1823,17 +1863,19 @@ const rootRouteChildren: RootRouteChildren = {
   UserProfileLazyRoute: UserProfileLazyRoute,
   UserTravelLogsLazyRoute: UserTravelLogsLazyRoute,
   EmployersIndexRoute: EmployersIndexRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   QuestionsIndexRoute: QuestionsIndexRoute,
   RidesIndexRoute: RidesIndexRoute,
   TravelIndexRoute: TravelIndexRoute,
   TripIndexRoute: TripIndexRoute,
-  GuidesIndexLazyRoute: GuidesIndexLazyRoute,
   TravelLogsIndexLazyRoute: TravelLogsIndexLazyRoute,
+  LangGuidesSlugRoute: LangGuidesSlugRoute,
   MeBoostIdRoute: MeBoostIdRoute,
   MeRentalsRentalIdRoute: MeRentalsRentalIdRoute,
   MeTravelIdRoute: MeTravelIdRoute,
   MeTravelCreateRoute: MeTravelCreateRoute,
   TravelLogsLogIdEditRoute: TravelLogsLogIdEditRoute,
+  LangGuidesIndexRoute: LangGuidesIndexRoute,
   MeTravelIndexRoute: MeTravelIndexRoute,
 }
 export const routeTree = rootRouteImport

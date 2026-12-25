@@ -34,11 +34,16 @@ describe("addresses", () => {
     const paths = [...(routes ?? "").matchAll(/^ {2}'([^']+)'/gm)]
       .map(([, path]) => path)
       .filter((path) => path !== "/" && path !== "/$splat")
-      .map((path) => path.replace(/\/$/, "").replace(/\$\w+/g, "some-id"));
+      .map((path) =>
+        path
+          .replace(/\/$/, "")
+          .replace("$lang", "cs")
+          .replace(/\$\w+/g, "some-id")
+      );
     expect(paths.length).toBeGreaterThan(50);
     expect(paths.filter((path) => !destination(path))).toEqual([]);
 
-    for (const path of ["/nonexistent", "/me/nonexistent", "/index.php"]) {
+    for (const path of ["/nonexistent", "/me/nonexistent", "/xx/guides", "/index.php"]) {
       expect(destination(path)).toBeUndefined();
     }
   });

@@ -9,7 +9,7 @@ test("guides have the menu, the footer and the language of the site", async ({
   await mockSite(page);
   await page.goto("/info/contact");
   await page.locator("nav.fixed").getByText("Průvodce").click();
-  await expect(page).toHaveURL(/\/guides$/);
+  await expect(page).toHaveURL(/\/cs\/guides$/);
   await expect(page.locator("h1")).toHaveText(
     "Průvodce: working holiday a sezónní práce"
   );
@@ -17,7 +17,7 @@ test("guides have the menu, the footer and the language of the site", async ({
     .getByRole("link", { name: /Working holiday v Austrálii/ })
     .first()
     .click();
-  await expect(page).toHaveURL(/\/guides\/working-holiday-australia$/);
+  await expect(page).toHaveURL(/\/cs\/guides\/working-holiday-australia$/);
   await expect(page.locator("h1")).toContainText("Working holiday v Austrálii");
   await expect(page.locator("main")).toContainText("AUD 26,44");
   await expect(page.locator("header")).toHaveCount(1);
@@ -32,6 +32,35 @@ test("guides have the menu, the footer and the language of the site", async ({
   // The references lead to the list of sources.
   await page.locator('main sup a[href="#src-1"]').first().click();
   await expect(page.locator("#src-1")).toBeInViewport();
+});
+
+test("the address of a guide sets the language, and follows it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.addInitScript(() => {
+    localStorage.getItem("i18nextLng") ??
+      localStorage.setItem("i18nextLng", "en");
+  });
+  await mockSite(page);
+  await page.goto("/de/guides/working-holiday-canada");
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await expect(page.locator("h1")).toContainText("Kanada");
+  await expect(page.locator("header nav").first()).toContainText("Ratgeber");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /\/de\/guides\/working-holiday-canada$/
+  );
+  await expect(page.locator('link[hreflang="cs"]')).toHaveAttribute(
+    "href",
+    /\/cs\/guides\/working-holiday-canada$/
+  );
+  await page.getByRole("button", { name: /: DE$/ }).first().click();
+  await page.getByRole("button", { name: "English English" }).click();
+  await expect(page).toHaveURL(/[^e]\/guides\/working-holiday-canada$/);
+  await expect(page.locator("h1")).toContainText("Working holiday in Canada");
+  await page.goto("/xx/guides");
+  await expect(page.locator("main")).toContainText(/404|not found/i);
 });
 
 test("an unknown guide is not found", async ({ page }) => {

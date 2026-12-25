@@ -3,7 +3,14 @@ import {
   findGuide,
   GUIDES,
   type Guide,
+  type GuideTexts,
+  guideAlternates,
+  guideDay,
+  guidePath,
   guideSources,
+  guideText,
+  isGuideLanguage,
+  LABELS,
   SOURCES,
   type SourceId,
 } from "./_guides";
@@ -17,15 +24,6 @@ import {
   THEME_STYLE,
 } from "./_site.js";
 
-/** "22 December 2026" */
-const dayLabel = (day: string) =>
-  new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-
 export const config = {
   runtime: "edge",
 };
@@ -34,19 +32,53 @@ export const config = {
  * Server-rendered guides. Wired via vercel.json rewrites:
  *   /guides        -> /api/guides
  *   /guides/:slug  -> /api/guides?slug=:slug
+ *   /cs/guides/... -> the same with lang=cs, for every GUIDE_LANGUAGES
  *
  * HTML by default; Markdown for `Accept: text/markdown` or a `.md` suffix.
- * The HTML is put into the app (src/pages/guides), which shows the same guide
- * in the language of the reader. Search engines read the English text here.
+ * The HTML is put into the app (src/pages/guides), which then shows the same
+ * guide with its menu. Search engines read the text here.
  */
 
 const OG_IMAGE = `${SITE}/images/og-card.png`;
-const INDEX_TITLE = "Working holiday and seasonal job guides";
-const INDEX_DESCRIPTION =
-  "Plain guides to working holiday visas, pay, tax and seasonal jobs, with links to the official sources and the date they were checked.";
-const GUIDE_PATH = /^\/guides\/([^/]+)\/?$/;
-const DISCLAIMER =
-  "This is general information, not migration, tax or legal advice. Rules change; the official page decides.";
+const HTML_LANG = /<html lang="[^"]*"/;
+const GUIDE_PATH = /^(?:\/([a-z]{2}))?\/guides(?:\/([^/]+))?\/?$/;
+/** The language of a page and its texts. */
+type Locale = {
+  language: string;
+  t: (english: string, values?: Record<string, string>) => string;
+};
+
+const locale = (language: string, texts?: GuideTexts): Locale => ({
+  language,
+  t: (english, values) => guideText(texts, language, english, values),
+});
+const ENGLISH = locale("en");
+
+/** The guide with every text in the language of the page. */
+function translate(guide: Guide, { t }: Locale): Guide {
+  const all = (texts: string[]) => texts.map((text) => t(text));
+  const block = (b: Block): Block => {
+    if (b.type === "p") {
+      return { ...b, text: t(b.text) };
+    }
+    return b.type === "table"
+      ? { ...b, head: all(b.head), rows: b.rows.map(all) }
+      : { ...b, items: all(b.items) };
+  };
+  return {
+    ...guide,
+    title: t(guide.title),
+    description: t(guide.description),
+    answer: guide.answer.map(block),
+    sections: guide.sections.map((s) => ({
+      ...s,
+      heading: t(s.heading),
+      blocks: s.blocks.map(block),
+    })),
+    faq: guide.faq.map((f) => ({ ...f, q: t(f.q), a: t(f.a) })),
+    jobs: guide.jobs.map((j) => ({ ...j, label: t(j.label) })),
+  };
+}
 
 export function escapeHtml(value: string): string {
   return value
@@ -84,25 +116,29 @@ const absolute = (href: string): string =>
 const markdownText = (text: string): string =>
   text.replace(/\]\((\/[^)\s]*)\)/g, `](${SITE}$1)`);
 
-function refsHtml(src: SourceId[] | undefined, order: SourceId[]): string {
+function refsHtml(
+  src: SourceId[] | undefined,
+  order: SourceId[],
+  source: string
+): string {
   if (!src?.length) {
     return "";
   }
   const links = src
     .map((id) => {
       const n = order.indexOf(id) + 1;
-      return `<a href="#src-${n}" aria-label="Source ${n}">${n}</a>`;
+      return `<a href="#src-${n}" aria-label="${escapeHtml(source)} ${n}">${n}</a>`;
     })
     .join(" ");
   return `<sup class="ref">${links}</sup>`;
 }
 
-function blockHtml(block: Block, order: SourceId[]): string {
-  const refs = refsHtml(block.src, order);
+function blockHtml(block: Block, order: SourceId[], source: string): string {
+  const refs = refsHtml(block.src, order, source);
   if (block.type === "p") {
     return `<p>${inlineHtml(block.text)}${refs}</p>`;
   }
-  const note = refs ? `<p class="src">Source ${refs}</p>` : "";
+  const note = refs ? `<p class="src">${escapeHtml(source)} ${refs}</p>` : "";
   if (block.type === "table") {
     const head = block.head
       .map((h) => `<th scope="col">${inlineHtml(h)}</th>`)
@@ -195,6 +231,8 @@ function breadcrumbs(trail: { name: string; url: string }[]): object {
 }
 
 type Page = {
+  language?: string;
+  alternates?: Record<string, string>;
   title: string;
   description: string;
   canonical?: string;
@@ -203,6 +241,14 @@ type Page = {
   head?: string;
   body: string;
 };
+
+const alternateLinks = (alternates: Record<string, string> = {}): string =>
+  Object.entries(alternates)
+    .map(
+      ([language, href]) =>
+        `<link rel="alternate" hreflang="${language}" href="${escapeHtml(href)}">`
+    )
+    .join("\n");
 
 /** A page of its own, for when the app cannot be loaded. */
 function htmlDocument(opts: Page): string {
@@ -217,7 +263,7 @@ function htmlDocument(opts: Page): string {
   const alternate = markdown
     ? `<link rel="alternate" type="text/markdown" href="${escapeHtml(markdown)}">`
     : "";
-  return `<!doctype html><html lang="en"><head>
+  return `<!doctype html><html lang="${opts.language ?? "en"}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t} | ${SITE_NAME}</title>
 <meta name="description" content="${d}">
@@ -229,6 +275,7 @@ ${alternate}
 <meta property="og:type" content="${opts.ogType ?? "website"}">
 <meta property="og:image" content="${OG_IMAGE}">
 <meta name="twitter:card" content="summary_large_image">
+${alternateLinks(opts.alternates)}
 ${opts.head ?? ""}
 <style>${STYLE}</style><script>${THEME_SCRIPT}</script>
 </head><body>
@@ -247,6 +294,7 @@ function inShell(shell: string, page: Page): string {
     page.markdown
       ? `<link rel="alternate" type="text/markdown" href="${escapeHtml(page.markdown)}">`
       : "",
+    alternateLinks(page.alternates),
     page.head ?? "",
   ].join("\n");
   return injectMeta(shell, {
@@ -258,7 +306,24 @@ function inShell(shell: string, page: Page): string {
     noindex: !page.canonical,
     // React clears #root, and this style with it, when the app starts.
     bodyHtml: `<style>${STYLE}</style><main>${page.body}</main>`,
-  }).replace("</head>", () => `${extra}\n</head>`);
+  })
+    .replace(HTML_LANG, `<html lang="${page.language ?? "en"}"`)
+    .replace("</head>", () => `${extra}\n</head>`);
+}
+
+/** The translation is a file of the site. Null when it cannot be read now. */
+async function readTexts(
+  req: Request,
+  language: string
+): Promise<GuideTexts | null> {
+  try {
+    const res = await fetch(new URL(`/guide-texts/${language}.json`, req.url), {
+      signal: AbortSignal.timeout(5000),
+    });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
 }
 
 async function html(req: Request, page: Page): Promise<string> {
@@ -280,14 +345,20 @@ async function html(req: Request, page: Page): Promise<string> {
 export const renderGuideHtml = (guide: Guide): string =>
   htmlDocument(guidePage(guide));
 
-function guidePage(guide: Guide): Page {
-  const url = `${SITE}/guides/${guide.slug}`;
+function guidePage(original: Guide, words: Locale = ENGLISH): Page {
+  const { language, t } = words;
+  const guide = translate(original, words);
+  const label = (english: string) => escapeHtml(t(english));
+  const source = t(LABELS.source);
+  const date = guideDay(guide.updated, language);
+  const index = guidePath(language);
+  const url = SITE + guidePath(language, guide.slug);
   const order = guideSources(guide);
   const toc = [
     ...guide.sections.map((s) => [s.id, s.heading]),
-    ["faq", "Common questions"],
-    ["job-lists", "Find jobs"],
-    ["sources", "Sources"],
+    ["faq", t(LABELS.questions)],
+    ["job-lists", t(LABELS.jobs)],
+    ["sources", t(LABELS.sources)],
   ]
     .map(([id, label]) => `<li><a href="#${id}">${escapeHtml(label)}</a></li>`)
     .join("");
@@ -295,14 +366,14 @@ function guidePage(guide: Guide): Page {
     .map(
       (s) =>
         `<section id="${s.id}"><h2>${escapeHtml(s.heading)}</h2>${s.blocks
-          .map((b) => blockHtml(b, order))
+          .map((b) => blockHtml(b, order, source))
           .join("")}</section>`
     )
     .join("");
   const faqs = guide.faq
     .map(
       (f) =>
-        `<h3>${escapeHtml(f.q)}</h3><p>${inlineHtml(f.a)}${refsHtml(f.src, order)}</p>`
+        `<h3>${escapeHtml(f.q)}</h3><p>${inlineHtml(f.a)}${refsHtml(f.src, order, source)}</p>`
     )
     .join("");
   const jobs = guide.jobs
@@ -318,8 +389,8 @@ function guidePage(guide: Guide): Page {
     )
     .join("");
   const sourcesHtml = order.length
-    ? `<p>Figures were collected from these official sources on ${dayLabel(guide.updated)}. Rules and fees change, so confirm them on the linked page before you apply or pay.</p><ol>${sources}</ol>`
-    : "<p>This guide is practical advice and quotes no official figures.</p>";
+    ? `<p>${escapeHtml(t(LABELS.sourcesIntro, { date }))}</p><ol lang="en">${sources}</ol>`
+    : `<p>${label(LABELS.noSources)}</p>`;
 
   const organization = {
     "@type": "Organization",
@@ -335,7 +406,7 @@ function guidePage(guide: Guide): Page {
       image: OG_IMAGE,
       datePublished: guide.published,
       dateModified: guide.updated,
-      inLanguage: "en",
+      inLanguage: language,
       mainEntityOfPage: url,
       author: organization,
       publisher: organization,
@@ -343,7 +414,7 @@ function guidePage(guide: Guide): Page {
     jsonLdTag(
       breadcrumbs([
         { name: "Home", url: `${SITE}/` },
-        { name: "Guides", url: `${SITE}/guides` },
+        { name: t(LABELS.all), url: SITE + index },
         { name: guide.title, url },
       ])
     ),
@@ -359,19 +430,21 @@ function guidePage(guide: Guide): Page {
   ].join("\n");
 
   const body = `<article>
-<p class="crumbs"><a href="/guides">Guides</a> / ${escapeHtml(guide.title)}</p>
+<p class="crumbs"><a href="${index}">${label(LABELS.all)}</a> / ${escapeHtml(guide.title)}</p>
 <h1>${escapeHtml(guide.title)}</h1>
-<p class="meta">Updated ${dayLabel(guide.updated)} · <a href="#sources">Sources</a></p>
-<div class="answer">${guide.answer.map((b) => blockHtml(b, order)).join("")}</div>
-<nav class="toc" aria-label="Contents"><strong>On this page</strong><ul>${toc}</ul></nav>
+<p class="meta">${escapeHtml(t(LABELS.updated, { date }))} · <a href="#sources">${label(LABELS.sources)}</a></p>
+<div class="answer">${guide.answer.map((b) => blockHtml(b, order, source)).join("")}</div>
+<nav class="toc" aria-label="${label(LABELS.onThisPage)}"><strong>${label(LABELS.onThisPage)}</strong><ul>${toc}</ul></nav>
 ${sections}
-<section id="faq"><h2>Common questions</h2>${faqs}</section>
-<section id="job-lists"><h2>Find jobs</h2><ul class="jobs">${jobs}</ul></section>
-<section id="sources" class="sources"><h2>Sources</h2>${sourcesHtml}</section>
-<p class="note">${DISCLAIMER}</p>
+<section id="faq"><h2>${label(LABELS.questions)}</h2>${faqs}</section>
+<section id="job-lists"><h2>${label(LABELS.jobs)}</h2><ul class="jobs">${jobs}</ul></section>
+<section id="sources" class="sources"><h2>${label(LABELS.sources)}</h2>${sourcesHtml}</section>
+<p class="note">${label(LABELS.disclaimer)}</p>
 </article>`;
 
   return {
+    language,
+    alternates: guideAlternates(guide.slug),
     title: guide.title,
     description: guide.description,
     canonical: url,
@@ -382,30 +455,38 @@ ${sections}
   };
 }
 
-function indexPage(): Page {
-  const url = `${SITE}/guides`;
+function indexPage({ language, t }: Locale): Page {
+  const url = SITE + guidePath(language);
+  const title = t(LABELS.index);
+  const description = t(LABELS.intro);
   const cards = GUIDES.map(
     (g) =>
-      `<li><a href="/guides/${g.slug}"><strong>${escapeHtml(g.title)}</strong><span>${escapeHtml(g.description)}</span></a></li>`
+      `<li><a href="${guidePath(language, g.slug)}"><strong>${escapeHtml(t(g.title))}</strong><span>${escapeHtml(t(g.description))}</span></a></li>`
   ).join("");
   return {
-    title: INDEX_TITLE,
-    description: INDEX_DESCRIPTION,
+    language,
+    alternates: guideAlternates(),
+    title,
+    description,
     canonical: url,
     head: jsonLdTag(
       breadcrumbs([
         { name: "Home", url: `${SITE}/` },
-        { name: "Guides", url },
+        { name: t(LABELS.all), url },
       ])
     ),
-    body: `<h1>${INDEX_TITLE}</h1>
-<p>${INDEX_DESCRIPTION}</p>
+    body: `<h1>${escapeHtml(title)}</h1>
+<p>${escapeHtml(description)}</p>
 <ul class="cards">${cards}</ul>
-<p class="note">${DISCLAIMER}</p>`,
+<p class="note">${escapeHtml(t(LABELS.disclaimer))}</p>`,
   };
 }
 
-function blockMarkdown(block: Block, order: SourceId[]): string {
+function blockMarkdown(
+  block: Block,
+  order: SourceId[],
+  source: string
+): string {
   const refs = (block.src ?? [])
     .map((id) => `[${order.indexOf(id) + 1}]`)
     .join("");
@@ -429,58 +510,67 @@ function blockMarkdown(block: Block, order: SourceId[]): string {
       )
       .join("\n");
   }
-  return refs ? `${out}\n\nSource ${refs}` : out;
+  return refs ? `${out}\n\n${source} ${refs}` : out;
 }
 
-export function renderGuideMarkdown(guide: Guide): string {
+export function renderGuideMarkdown(
+  original: Guide,
+  words: Locale = ENGLISH
+): string {
+  const { language, t } = words;
+  const guide = translate(original, words);
+  const source = t(LABELS.source);
+  const date = guideDay(guide.updated, language);
   const order = guideSources(guide);
   const parts = [
     `# ${guide.title}`,
-    `Updated ${dayLabel(guide.updated)}. Canonical: ${SITE}/guides/${guide.slug}`,
-    ...guide.answer.map((b) => blockMarkdown(b, order)),
+    `${t(LABELS.updated, { date })}. Canonical: ${SITE}${guidePath(language, guide.slug)}`,
+    ...guide.answer.map((b) => blockMarkdown(b, order, source)),
     ...guide.sections.flatMap((s) => [
       `## ${s.heading}`,
-      ...s.blocks.map((b) => blockMarkdown(b, order)),
+      ...s.blocks.map((b) => blockMarkdown(b, order, source)),
     ]),
-    "## Common questions",
+    `## ${t(LABELS.questions)}`,
     ...guide.faq.flatMap((f) => [
       `### ${f.q}`,
-      blockMarkdown({ type: "p", text: f.a, src: f.src }, order),
+      blockMarkdown({ type: "p", text: f.a, src: f.src }, order, source),
     ]),
-    "## Find jobs",
+    `## ${t(LABELS.jobs)}`,
     guide.jobs.map((j) => `- [${j.label}](${absolute(j.href)})`).join("\n"),
-    "## Sources",
+    `## ${t(LABELS.sources)}`,
     order.length
       ? order
           .map(
             (id, i) => `${i + 1}. [${SOURCES[id].title}](${SOURCES[id].url})`
           )
           .join("\n")
-      : "This guide is practical advice and quotes no official figures.",
-    DISCLAIMER,
+      : t(LABELS.noSources),
+    t(LABELS.disclaimer),
   ];
   return `${parts.join("\n\n")}\n`;
 }
 
-function renderIndexMarkdown(): string {
+function renderIndexMarkdown({ language, t }: Locale): string {
   const list = GUIDES.map(
-    (g) => `- [${g.title}](${SITE}/guides/${g.slug}.md): ${g.description}`
+    (g) =>
+      `- [${t(g.title)}](${SITE}${guidePath(language, g.slug)}.md): ${t(g.description)}`
   ).join("\n");
-  return `# ${INDEX_TITLE}\n\n${INDEX_DESCRIPTION}\n\n${list}\n\n${DISCLAIMER}\n`;
+  return `# ${t(LABELS.index)}\n\n${t(LABELS.intro)}\n\n${list}\n\n${t(LABELS.disclaimer)}\n`;
 }
 
 function respond(
   body: string,
   markdown: boolean,
   status: number,
-  canonical?: string
+  canonical?: string,
+  maxAge = status === 200 ? 3600 : 60
 ): Response {
   const headers: Record<string, string> = {
     "Content-Type": `${markdown ? "text/markdown" : "text/html"}; charset=utf-8`,
     "Cache-Control":
-      status === 200
-        ? "public, s-maxage=3600, stale-while-revalidate=86400"
-        : "public, s-maxage=60",
+      maxAge > 60
+        ? `public, s-maxage=${maxAge}, stale-while-revalidate=86400`
+        : `public, s-maxage=${maxAge}`,
     Vary: "Accept",
   };
   if (markdown && canonical) {
@@ -507,28 +597,28 @@ async function notFound(req: Request, markdown: boolean): Promise<Response> {
 
 export default async function handler(req: Request): Promise<Response> {
   const url = new URL(req.url);
-  const requested =
-    url.searchParams.get("slug") ?? url.pathname.match(GUIDE_PATH)?.[1] ?? "";
+  const [, pathLanguage, pathSlug] = url.pathname.match(GUIDE_PATH) ?? [];
+  const requested = url.searchParams.get("slug") ?? pathSlug ?? "";
+  const language = url.searchParams.get("lang") ?? pathLanguage ?? "en";
   const suffixed = requested.endsWith(".md");
   const slug = suffixed ? requested.slice(0, -3) : requested;
   const markdown = suffixed || prefersMarkdown(req);
-
-  if (!slug) {
-    return respond(
-      markdown ? renderIndexMarkdown() : await html(req, indexPage()),
-      markdown,
-      200,
-      `${SITE}/guides`
-    );
-  }
   const guide = findGuide(slug);
-  if (!guide) {
+
+  if ((slug && !guide) || (language !== "en" && !isGuideLanguage(language))) {
     return notFound(req, markdown);
   }
-  return respond(
-    markdown ? renderGuideMarkdown(guide) : await html(req, guidePage(guide)),
-    markdown,
-    200,
-    `${SITE}/guides/${guide.slug}`
-  );
+  const texts = language === "en" ? null : await readTexts(req, language);
+  // Without the translation: the English page, and another try in a minute.
+  const words = texts ? locale(language, texts) : ENGLISH;
+  const maxAge = words.language === language ? 3600 : 60;
+  const canonical = SITE + guidePath(words.language, guide?.slug);
+  if (markdown) {
+    const body = guide
+      ? renderGuideMarkdown(guide, words)
+      : renderIndexMarkdown(words);
+    return respond(body, true, 200, canonical, maxAge);
+  }
+  const page = guide ? guidePage(guide, words) : indexPage(words);
+  return respond(await html(req, page), false, 200, canonical, maxAge);
 }

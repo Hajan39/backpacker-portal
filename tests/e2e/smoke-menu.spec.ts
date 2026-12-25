@@ -56,3 +56,24 @@ test("the tabs at the bottom lead to the main parts", async ({ page }) => {
       .evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).length)
   ).toBe(0);
 });
+
+test("the top menu fits its row in the longest language", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 700 });
+  await page.addInitScript(() => localStorage.setItem("i18nextLng", "ru"));
+  await mockSite(page);
+  await page.goto("/info/contact");
+  // Phones and computers without our font fall back to a wider one.
+  await page.addStyleTag({
+    content: "header * { font-family: DejaVu Sans, Verdana, sans-serif !important }",
+  });
+  const links = page.locator("header nav a");
+  await expect(links).toHaveText(["Работа", "Рынок", "Поездки", "Гиды"]);
+  const brand = await page.getByTestId("brand").boundingBox();
+  const first = await links.first().boundingBox();
+  expect((brand?.x ?? 0) + (brand?.width ?? 0)).toBeLessThan(first?.x ?? 0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    )
+  ).toBeLessThanOrEqual(0);
+});

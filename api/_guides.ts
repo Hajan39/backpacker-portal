@@ -8,7 +8,7 @@
  *   Describe the rule in words and link the page.
  * - After re-checking, update CHECKED_ON or the date of the guide (shown to readers, used as
  *   dateModified).
- * - After changing a text, change it in src/pages/guides/translations too: the
+ * - After changing a text, change it in public/guide-texts too: the
  *   English text is the key there, and a test compares the figures. Until then
  *   readers get that text in English.
  *
@@ -2063,17 +2063,102 @@ export function guideSources(guide: Guide): SourceId[] {
   return [...new Set(ids)];
 }
 
-/** Paths and dates for the sitemap generator. */
-export const guideUrls: { path: string; lastmod: string }[] = [
+/** What the guide pages say themselves; translated together with the guides. */
+export const LABELS = {
+  index: "Working holiday and seasonal job guides",
+  intro:
+    "Plain guides to working holiday visas, pay, tax and seasonal jobs, with links to the official sources and the date they were checked.",
+  all: "All guides",
+  updated: "Updated {{date}}",
+  onThisPage: "On this page",
+  questions: "Common questions",
+  jobs: "Find jobs",
+  sources: "Sources",
+  source: "Source",
+  sourcesIntro:
+    "Figures were collected from these official sources on {{date}}. Rules and fees change, so confirm them on the linked page before you apply or pay.",
+  noSources: "This guide is practical advice and quotes no official figures.",
+  disclaimer:
+    "This is general information, not migration, tax or legal advice. Rules change; the official page decides.",
+} as const;
+
+/** English is at /guides, every other language at /<language>/guides. */
+export const GUIDE_LANGUAGES = [
+  "cs",
+  "de",
+  "es",
+  "fr",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pl",
+  "pt",
+  "ru",
+  "th",
+  "tr",
+  "vi",
+  "zh",
+];
+
+export const isGuideLanguage = (language?: string): language is string =>
+  GUIDE_LANGUAGES.includes(language ?? "");
+
+export const guidePath = (language: string, slug?: string): string =>
+  `${isGuideLanguage(language) ? `/${language}` : ""}/guides${slug ? `/${slug}` : ""}`;
+
+/** Where the same page is in every language, for search engines. */
+export const guideAlternates = (slug?: string): Record<string, string> =>
+  Object.fromEntries(
+    ["en", ...GUIDE_LANGUAGES, "x-default"].map((language) => [
+      language,
+      SITE + guidePath(language, slug),
+    ])
+  );
+
+/** From the English text to the same text in another language. */
+export type GuideTexts = Record<string, string>;
+
+/** A text that is not translated yet stays in English. */
+export function guideText(
+  texts: GuideTexts | undefined,
+  language: string,
+  english: string,
+  values: Record<string, string> = {}
+): string {
+  return (texts?.[english] ?? english)
+    .replace(/\{\{(\w+)\}\}/g, (whole, name: string) => values[name] ?? whole)
+    .replaceAll("](/guides/", `](${guidePath(language)}/`);
+}
+
+/** The day in words, with the years the official pages use. */
+export const guideDay = (day: string, language: string): string =>
+  new Date(`${day}T00:00:00Z`).toLocaleDateString(
+    language === "en" ? "en-GB" : `${language}-u-ca-gregory`,
+    { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }
+  );
+
+const GUIDE_PAGES = [
   {
-    path: "/guides",
+    slug: undefined,
     lastmod:
       GUIDES.map((g) => g.updated)
         .sort()
         .at(-1) ?? CHECKED_ON,
   },
-  ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, lastmod: g.updated })),
+  ...GUIDES.map((g) => ({ slug: g.slug, lastmod: g.updated })),
 ];
+
+/** Paths and dates for the sitemap. */
+export const guideUrls: { path: string; lastmod: string }[] = [
+  "en",
+  ...GUIDE_LANGUAGES,
+].flatMap((language) =>
+  GUIDE_PAGES.map(({ slug, lastmod }) => ({
+    path: guidePath(language, slug),
+    lastmod,
+  }))
+);
 
 /** Compact machine-readable list (MCP server, llms.txt). */
 export const guideSummaries: {
