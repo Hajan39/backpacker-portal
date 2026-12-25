@@ -36,5 +36,9 @@
   "safety": {
     "title": "Veilig onderweg",
     "text": "Alarmnummers, officiële pagina's en een reisplan om te delen."
+  },
+  "questions": {
+    "title": "Vragen en antwoorden",
+    "text": "Wat mensen die er waren over een plek zeggen."
   }
 }

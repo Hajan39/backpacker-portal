@@ -1895,6 +1895,20 @@ export type Database = {
         Update: { name?: string; phone?: string; note?: string | null };
         Relationships: [];
       };
+      question_revisions: {
+        Row: {
+          id: number;
+          question_id: string;
+          post_id: string;
+          author_id: string | null;
+          title: string | null;
+          body: string | null;
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       newsletter_subscribers: {
         Row: {
           id: string;
@@ -2125,6 +2139,60 @@ export type Database = {
           employer_reply: string | null;
           approved_at: string;
           author_name: string | null;
+        };
+        Relationships: [];
+      };
+      public_questions: {
+        Row: {
+          id: string;
+          title: string;
+          body: string | null;
+          country_code: string;
+          place: string | null;
+          context: string | null;
+          tags: string[];
+          language: string;
+          accepted_answer_id: string | null;
+          answer_count: number;
+          search: string;
+          created_at: string;
+          updated_at: string;
+          edited_at: string | null;
+          author_id: string | null;
+          author_name: string | null;
+          mine: boolean;
+          top_answers: Json;
+        };
+        Relationships: [];
+      };
+      public_answers: {
+        Row: {
+          id: string;
+          question_id: string;
+          body: string;
+          created_at: string;
+          edited_at: string | null;
+          author_id: string | null;
+          author_name: string | null;
+          mine: boolean;
+          helpful: number;
+          voted: boolean;
+          log_id: string | null;
+          log_title: string | null;
+        };
+        Relationships: [];
+      };
+      public_question_comments: {
+        Row: {
+          id: string;
+          question_id: string;
+          body: string;
+          created_at: string;
+          edited_at: string | null;
+          author_id: string | null;
+          author_name: string | null;
+          mine: boolean;
+          answer_id: string | null;
         };
         Relationships: [];
       };
@@ -2378,6 +2446,49 @@ export type Database = {
       accept_offer: {
         Args: { p_currency?: string; p_offer_id: string; p_price: number };
         Returns: string;
+      };
+      save_question: {
+        Args: {
+          p_id: string | null;
+          p_title: string;
+          p_country: string;
+          p_body?: string | null;
+          p_place?: string | null;
+          p_context?: string | null;
+          p_tags?: string[];
+          p_language?: string;
+        };
+        Returns: string;
+      };
+      save_answer: {
+        Args: {
+          p_id: string | null;
+          p_question: string;
+          p_body: string;
+          p_log?: string | null;
+        };
+        Returns: undefined;
+      };
+      save_question_comment: {
+        Args: {
+          p_id: string | null;
+          p_question: string;
+          p_answer: string | null;
+          p_body: string;
+        };
+        Returns: undefined;
+      };
+      delete_question_post: {
+        Args: { p_kind: string; p_id: string };
+        Returns: undefined;
+      };
+      vote_answer: {
+        Args: { p_answer: string; p_helpful: boolean };
+        Returns: undefined;
+      };
+      accept_answer: {
+        Args: { p_question: string; p_answer: string | null };
+        Returns: undefined;
       };
       save_plan_stop: {
         Args: {

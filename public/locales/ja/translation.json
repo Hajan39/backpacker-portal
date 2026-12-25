@@ -1919,7 +1919,9 @@
     "job_match": "「{{title}}」の新しい仕事：{{total}}件",
     "ride_match": "新しい相乗り：{{title}}",
     "verification_new": "確認を待つ雇用主がいます",
-    "verification_done": "{{title}}の確認が終わりました"
+    "verification_done": "{{title}}の確認が終わりました",
+    "answer_new": "質問「{{title}}」に回答がありました",
+    "answer_accepted": "「{{title}}」へのあなたの回答が解決策に選ばれました"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",

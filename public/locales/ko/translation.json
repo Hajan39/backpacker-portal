@@ -1919,7 +1919,9 @@
     "job_match": "“{{title}}” 새 일자리: {{total}}건",
     "ride_match": "새 카풀: {{title}}",
     "verification_new": "확인을 기다리는 고용주가 있어요",
-    "verification_done": "{{title}} 확인이 끝났어요"
+    "verification_done": "{{title}} 확인이 끝났어요",
+    "answer_new": "{{title}} 질문에 답변이 달렸어요",
+    "answer_accepted": "{{title}}에 쓴 답변이 해결책으로 뽑혔어요"
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",

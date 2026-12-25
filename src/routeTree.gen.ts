@@ -40,6 +40,9 @@ import { Route as MeNotificationsRouteImport } from './routes/me/notifications'
 import { Route as MeProfileRouteImport } from './routes/me/profile'
 import { Route as MeSettingsRouteImport } from './routes/me/settings'
 import { Route as MeWatchesRouteImport } from './routes/me/watches'
+import { Route as QuestionsIndexRouteImport } from './routes/questions/index'
+import { Route as QuestionsIdRouteImport } from './routes/questions/$id'
+import { Route as QuestionsAskRouteImport } from './routes/questions/ask'
 import { Route as RidesIndexRouteImport } from './routes/rides/index'
 import { Route as RidesRideIdRouteImport } from './routes/rides/$rideId'
 import { Route as RidesNewRouteImport } from './routes/rides/new'
@@ -298,6 +301,21 @@ const MeWatchesRoute = MeWatchesRouteImport.update({
   path: '/me/watches',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuestionsIndexRoute = QuestionsIndexRouteImport.update({
+  id: '/questions/',
+  path: '/questions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestionsIdRoute = QuestionsIdRouteImport.update({
+  id: '/questions/$id',
+  path: '/questions/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestionsAskRoute = QuestionsAskRouteImport.update({
+  id: '/questions/ask',
+  path: '/questions/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RidesIndexRoute = RidesIndexRouteImport.update({
   id: '/rides/',
   path: '/rides/',
@@ -515,6 +533,8 @@ export interface FileRoutesByFullPath {
   '/me/profile': typeof MeProfileRoute
   '/me/settings': typeof MeSettingsRoute
   '/me/watches': typeof MeWatchesRoute
+  '/questions/$id': typeof QuestionsIdRoute
+  '/questions/ask': typeof QuestionsAskRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rides/new': typeof RidesNewRoute
   '/tools/budget': typeof ToolsBudgetRoute
@@ -535,6 +555,7 @@ export interface FileRoutesByFullPath {
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
   '/employers/': typeof EmployersIndexRoute
+  '/questions/': typeof QuestionsIndexRoute
   '/rides/': typeof RidesIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/trip/': typeof TripIndexRoute
@@ -584,6 +605,8 @@ export interface FileRoutesByTo {
   '/me/profile': typeof MeProfileRoute
   '/me/settings': typeof MeSettingsRoute
   '/me/watches': typeof MeWatchesRoute
+  '/questions/$id': typeof QuestionsIdRoute
+  '/questions/ask': typeof QuestionsAskRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rides/new': typeof RidesNewRoute
   '/tools/budget': typeof ToolsBudgetRoute
@@ -604,6 +627,7 @@ export interface FileRoutesByTo {
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
   '/employers': typeof EmployersIndexRoute
+  '/questions': typeof QuestionsIndexRoute
   '/rides': typeof RidesIndexRoute
   '/travel': typeof TravelIndexRoute
   '/trip': typeof TripIndexRoute
@@ -659,6 +683,8 @@ export interface FileRoutesById {
   '/me/profile': typeof MeProfileRoute
   '/me/settings': typeof MeSettingsRoute
   '/me/watches': typeof MeWatchesRoute
+  '/questions/$id': typeof QuestionsIdRoute
+  '/questions/ask': typeof QuestionsAskRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rides/new': typeof RidesNewRoute
   '/tools/budget': typeof ToolsBudgetRoute
@@ -679,6 +705,7 @@ export interface FileRoutesById {
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
   '/employers/': typeof EmployersIndexRoute
+  '/questions/': typeof QuestionsIndexRoute
   '/rides/': typeof RidesIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/trip/': typeof TripIndexRoute
@@ -735,6 +762,8 @@ export interface FileRouteTypes {
     | '/me/profile'
     | '/me/settings'
     | '/me/watches'
+    | '/questions/$id'
+    | '/questions/ask'
     | '/rides/$rideId'
     | '/rides/new'
     | '/tools/budget'
@@ -755,6 +784,7 @@ export interface FileRouteTypes {
     | '/user/profile'
     | '/user/travel-logs'
     | '/employers/'
+    | '/questions/'
     | '/rides/'
     | '/travel/'
     | '/trip/'
@@ -804,6 +834,8 @@ export interface FileRouteTypes {
     | '/me/profile'
     | '/me/settings'
     | '/me/watches'
+    | '/questions/$id'
+    | '/questions/ask'
     | '/rides/$rideId'
     | '/rides/new'
     | '/tools/budget'
@@ -824,6 +856,7 @@ export interface FileRouteTypes {
     | '/user/profile'
     | '/user/travel-logs'
     | '/employers'
+    | '/questions'
     | '/rides'
     | '/travel'
     | '/trip'
@@ -878,6 +911,8 @@ export interface FileRouteTypes {
     | '/me/profile'
     | '/me/settings'
     | '/me/watches'
+    | '/questions/$id'
+    | '/questions/ask'
     | '/rides/$rideId'
     | '/rides/new'
     | '/tools/budget'
@@ -898,6 +933,7 @@ export interface FileRouteTypes {
     | '/user/profile'
     | '/user/travel-logs'
     | '/employers/'
+    | '/questions/'
     | '/rides/'
     | '/travel/'
     | '/trip/'
@@ -950,6 +986,8 @@ export interface RootRouteChildren {
   MeProfileRoute: typeof MeProfileRoute
   MeSettingsRoute: typeof MeSettingsRoute
   MeWatchesRoute: typeof MeWatchesRoute
+  QuestionsIdRoute: typeof QuestionsIdRoute
+  QuestionsAskRoute: typeof QuestionsAskRoute
   RidesRideIdRoute: typeof RidesRideIdRoute
   RidesNewRoute: typeof RidesNewRoute
   ToolsBudgetRoute: typeof ToolsBudgetRoute
@@ -970,6 +1008,7 @@ export interface RootRouteChildren {
   UserProfileLazyRoute: typeof UserProfileLazyRoute
   UserTravelLogsLazyRoute: typeof UserTravelLogsLazyRoute
   EmployersIndexRoute: typeof EmployersIndexRoute
+  QuestionsIndexRoute: typeof QuestionsIndexRoute
   RidesIndexRoute: typeof RidesIndexRoute
   TravelIndexRoute: typeof TravelIndexRoute
   TripIndexRoute: typeof TripIndexRoute
@@ -1261,6 +1300,27 @@ declare module '@tanstack/react-router' {
       path: '/me/watches'
       fullPath: '/me/watches'
       preLoaderRoute: typeof MeWatchesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions/': {
+      id: '/questions/'
+      path: '/questions'
+      fullPath: '/questions/'
+      preLoaderRoute: typeof QuestionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions/$id': {
+      id: '/questions/$id'
+      path: '/questions/$id'
+      fullPath: '/questions/$id'
+      preLoaderRoute: typeof QuestionsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions/ask': {
+      id: '/questions/ask'
+      path: '/questions/ask'
+      fullPath: '/questions/ask'
+      preLoaderRoute: typeof QuestionsAskRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rides/': {
@@ -1596,6 +1656,8 @@ const rootRouteChildren: RootRouteChildren = {
   MeProfileRoute: MeProfileRoute,
   MeSettingsRoute: MeSettingsRoute,
   MeWatchesRoute: MeWatchesRoute,
+  QuestionsIdRoute: QuestionsIdRoute,
+  QuestionsAskRoute: QuestionsAskRoute,
   RidesRideIdRoute: RidesRideIdRoute,
   RidesNewRoute: RidesNewRoute,
   ToolsBudgetRoute: ToolsBudgetRoute,
@@ -1616,6 +1678,7 @@ const rootRouteChildren: RootRouteChildren = {
   UserProfileLazyRoute: UserProfileLazyRoute,
   UserTravelLogsLazyRoute: UserTravelLogsLazyRoute,
   EmployersIndexRoute: EmployersIndexRoute,
+  QuestionsIndexRoute: QuestionsIndexRoute,
   RidesIndexRoute: RidesIndexRoute,
   TravelIndexRoute: TravelIndexRoute,
   TripIndexRoute: TripIndexRoute,

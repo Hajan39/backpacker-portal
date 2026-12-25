@@ -1919,7 +1919,9 @@
     "job_match": "Việc làm mới cho “{{title}}”: {{total}}",
     "ride_match": "Chuyến đi mới: {{title}}",
     "verification_new": "Có nhà tuyển dụng đang chờ kiểm tra",
-    "verification_done": "Đã kiểm tra xong {{title}}"
+    "verification_done": "Đã kiểm tra xong {{title}}",
+    "answer_new": "Có người đã trả lời câu hỏi {{title}} của bạn",
+    "answer_accepted": "Câu trả lời của bạn cho {{title}} được chọn làm lời giải"
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",

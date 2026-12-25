@@ -36,5 +36,9 @@
   "safety": {
     "title": "Sicurezza in viaggio",
     "text": "Numeri di emergenza, pagine ufficiali e un piano di viaggio da condividere."
+  },
+  "questions": {
+    "title": "Domande e risposte",
+    "text": "Cosa dice di un luogo chi c'è stato."
   }
 }

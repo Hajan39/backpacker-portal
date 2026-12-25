@@ -1919,7 +1919,9 @@
     "job_match": "“{{title}}”的新工作：{{total}} 个",
     "ride_match": "新的拼车：{{title}}",
     "verification_new": "有雇主等待核实",
-    "verification_done": "{{title}} 的核实已完成"
+    "verification_done": "{{title}} 的核实已完成",
+    "answer_new": "有人回答了您的问题 {{title}}",
+    "answer_accepted": "您对 {{title}} 的回答被选为解决方案"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",

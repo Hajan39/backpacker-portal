@@ -11,7 +11,7 @@ import {
   restRequest,
   SITE,
 } from "./_jobs.js";
-import { employersEnabled } from "./_seo.js";
+import { employersEnabled, featureOn } from "./_seo.js";
 
 export const config = { runtime: "edge" };
 
@@ -38,6 +38,7 @@ const STATIC_PAGES: Record<string, string> = {
   "/tools/budget": "2026-12-23",
   "/tools/checklist": "2026-12-23",
   "/safety": "2026-12-25",
+  "/questions": "2026-12-25",
   "/info/about": "2026-12-23",
   "/info/contact": "2026-12-23",
   "/info/help": "2026-12-23",
@@ -124,6 +125,19 @@ async function employers(limit?: number): Promise<Entry[]> {
     : [];
 }
 
+/** One without an answer is not offered to search engines. */
+const questions = async (limit?: number): Promise<Entry[]> =>
+  featureOn("questions")
+    ? details(
+        "/questions",
+        await read(
+          "public_questions",
+          "select=id,updated_at&answer_count=gt.0",
+          limit
+        )
+      )
+    : [];
+
 function details(prefix: string, rows: Row[]): Entry[] {
   return rows.map((r) => ({
     path: `${prefix}/${r.id}`,
@@ -191,6 +205,7 @@ const PARTS: Record<string, () => Promise<Entry[]>> = {
   listings: async () => details("/marketplace/listings", await listings()),
   travel: () => travel(),
   employers: () => employers(),
+  questions: () => questions(),
 };
 
 const lastmodTag = (date?: string | null) =>

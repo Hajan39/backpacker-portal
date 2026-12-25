@@ -37,9 +37,15 @@ const TARGETS: Record<ReportTarget, string> = {
   ride: "Ride",
   member_review: "Rating of a member",
   employer_review: "Employer review",
+  question: "Question",
+  answer: "Answer",
+  question_comment: "Comment",
 };
 /** What taking it down does. The rest is decided elsewhere. */
 const TAKE_DOWN: Partial<Record<ReportTarget, string>> = {
+  question: "The question and everything under it disappear for everybody.",
+  answer: "The answer and its comments disappear for everybody.",
+  question_comment: "The comment disappears for everybody.",
   listing:
     "The listing leaves the marketplace and lending. Its owner keeps it.",
   job: "The job is closed for good.",

@@ -36,5 +36,9 @@
   "safety": {
     "title": "An toàn trên đường",
     "text": "Số khẩn cấp, trang chính thức và kế hoạch chuyến đi để chia sẻ."
+  },
+  "questions": {
+    "title": "Hỏi và đáp",
+    "text": "Những gì người đã đến kể về một nơi."
   }
 }

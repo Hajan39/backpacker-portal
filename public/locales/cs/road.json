@@ -36,5 +36,9 @@
   "safety": {
     "title": "Bezpečně na cestě",
     "text": "Tísňová čísla, oficiální stránky a plán cesty ke sdílení."
+  },
+  "questions": {
+    "title": "Otázky a odpovědi",
+    "text": "Co o místě říkají lidé, kteří tam byli."
   }
 }

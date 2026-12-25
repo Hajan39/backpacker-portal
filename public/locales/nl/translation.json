@@ -1919,7 +1919,9 @@
     "job_match": "Nieuw werk voor ‘{{title}}’: {{total}}",
     "ride_match": "Een nieuwe lift: {{title}}",
     "verification_new": "Een werkgever wacht op controle",
-    "verification_done": "De controle van {{title}} is klaar"
+    "verification_done": "De controle van {{title}} is klaar",
+    "answer_new": "Iemand beantwoordde je vraag {{title}}",
+    "answer_accepted": "Je antwoord op {{title}} is als oplossing gekozen"
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",

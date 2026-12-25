@@ -36,5 +36,9 @@
   "safety": {
     "title": "Yolda güvenlik",
     "text": "Acil numaralar, resmî sayfalar ve paylaşılacak bir gezi planı."
+  },
+  "questions": {
+    "title": "Sorular ve cevaplar",
+    "text": "Orada bulunanların bir yer hakkında söyledikleri."
   }
 }

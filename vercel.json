@@ -176,6 +176,18 @@
       "destination": "/app.html"
     },
     {
+      "source": "/questions",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/questions/ask",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/questions/:id",
+      "destination": "/api/render?type=question&id=:id"
+    },
+    {
       "source": "/trip",
       "destination": "/app.html"
     },

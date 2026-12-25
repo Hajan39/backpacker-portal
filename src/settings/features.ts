@@ -6,6 +6,7 @@ import {
   ListChecks,
   type LucideIcon,
   MapPin,
+  MessageCircleQuestion,
   ShieldCheck,
   Star,
   Tent,
@@ -26,6 +27,7 @@ export type FeatureId =
   | "budget"
   | "checklist"
   | "safety"
+  | "questions"
   | "carsale";
 
 type Feature = {
@@ -37,6 +39,12 @@ type Feature = {
 };
 
 export const FEATURES: Feature[] = [
+  {
+    id: "questions",
+    path: "/questions",
+    icon: MessageCircleQuestion,
+    ready: true,
+  },
   { id: "nearby", path: "/nearby", icon: MapPin, ready: true },
   { id: "rides", path: "/rides", icon: Users, ready: true },
   { id: "rentals", path: "/marketplace/rentals", icon: Tent, ready: true },

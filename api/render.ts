@@ -13,6 +13,7 @@ import {
   buildMeta,
   type DetailType,
   employersEnabled,
+  featureOn,
   injectMeta,
   TYPE_CONFIG,
 } from "./_seo.js";
@@ -30,6 +31,7 @@ const MEMBER_TYPES = new Set<string>([
   "travel_plan",
   "listing",
   "employer",
+  "question",
 ]);
 
 async function getShell(req: Request): Promise<string> {
@@ -85,7 +87,8 @@ export default async function handler(req: Request): Promise<Response> {
 
   if (
     !(type && id && TYPE_CONFIG[type]) ||
-    (type === "employer" && !employersEnabled())
+    (type === "employer" && !employersEnabled()) ||
+    (type === "question" && !featureOn("questions"))
   ) {
     return htmlResponse(shell);
   }

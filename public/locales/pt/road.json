@@ -36,5 +36,9 @@
   "safety": {
     "title": "Segurança na estrada",
     "text": "Números de emergência, páginas oficiais e um plano de viagem para compartilhar."
+  },
+  "questions": {
+    "title": "Perguntas e respostas",
+    "text": "O que diz de um lugar quem já esteve lá."
   }
 }
