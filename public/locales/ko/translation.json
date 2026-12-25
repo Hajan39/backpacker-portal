@@ -320,7 +320,7 @@
       "title": "쿠키 관리"
     },
     "thirdParty": {
-      "description": "웹사이트의 일부 쿠키는 Google Analytics, Facebook Pixel 등 제3자 서비스가 설정해요.",
+      "description": "여기서 쿠키를 설정하는 외부 서비스는 Google Analytics뿐이고, 분석에 동의한 경우에만 설정해요. 광고 쿠키는 사용하지 않아요.",
       "important": "중요 안내",
       "title": "제3자 쿠키",
       "warning": "이러한 서비스에는 자체 개인정보 처리방침과 쿠키 정책이 있어요. 읽어 보시길 권해요."
@@ -339,7 +339,6 @@
       "duration": "보관 기간",
       "essential": {
         "description": "웹사이트의 기본 기능에 꼭 필요한 쿠키로, 끌 수 없어요.",
-        "duration": "브라우저를 닫을 때까지",
         "examples": {
           "preferences": "기본 환경설정",
           "security": "보안 쿠키",
@@ -349,18 +348,35 @@
         "title": "필수 쿠키"
       },
       "examples": "예:",
-      "marketing": {
-        "description": "광고를 맞춤 설정하고 효과를 측정하는 데 사용해요.",
-        "duration": "1년",
-        "examples": {
-          "ads": "맞춤 광고",
-          "social": "소셜 네트워크",
-          "tracking": "전환 추적"
-        },
-        "title": "마케팅 쿠키"
-      },
       "required": "필수",
       "title": "사용하는 쿠키 종류"
+    },
+    "details": {
+      "title": "브라우저에 저장하는 정보",
+      "table": {
+        "name": "이름",
+        "purpose": "목적",
+        "provider": "제공자",
+        "duration": "기간",
+        "type": "종류"
+      },
+      "purpose": {
+        "signIn": "로그인 상태를 유지해요",
+        "consent": "쿠키에 대한 답변",
+        "language": "선택한 언어",
+        "appearance": "밝은 화면 또는 어두운 화면",
+        "lists": "계정 없이 저장하거나 본 일자리",
+        "analytics": "방문 수를 세요. 동의한 경우에만",
+        "small": "읽은 메시지, 체크리스트, 초대한 사람, 설치 안내를 닫은 사실",
+        "page": "로그인 후 돌아갈 페이지와 사이트 업데이트 후 복구"
+      },
+      "duration": {
+        "untilSignOut": "로그아웃할 때까지",
+        "untilCleared": "브라우저에서 사이트 데이터를 지울 때까지",
+        "twoYears": "2년",
+        "untilTabClosed": "탭을 닫을 때까지"
+      },
+      "note": "쿠키는 Google Analytics만 사용해요. 나머지는 브라우저 저장소에 보관돼요. 호스팅 업체 Vercel은 봇을 확인할 때 기술 쿠키를 설정할 수 있어요."
     }
   },
   "error": {
@@ -527,7 +543,8 @@
       "cookies": "쿠키",
       "privacy": "개인정보 처리방침",
       "terms": "이용약관",
-      "title": "법적 고지"
+      "title": "법적 고지",
+      "inEnglish": "이 문서는 한국어로 제공되지 않아요. 영어 버전을 표시하고 있어요."
     },
     "madeWith": "정성을 담아",
     "quickLinks": {

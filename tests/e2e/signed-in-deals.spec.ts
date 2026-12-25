@@ -151,6 +151,70 @@ test("confirming together completes the deal, cancelling leaves no half", async 
   }
 });
 
+test("two confirmations at once finish the deal exactly once", async () => {
+  const [seller, buyer, stranger] = await Promise.all([
+    newTrader("Seller"),
+    newTrader("Buyer"),
+    newTrader("Stranger"),
+  ]);
+  const read = (transfer: string) =>
+    must(
+      buyer.db
+        .from("listing_transfers")
+        .select("status, buyer_confirmed, seller_confirmed, completed_at")
+        .eq("id", transfer)
+        .single()
+    );
+  const news = async (transfer: string) => {
+    const [forSeller, forBuyer] = await Promise.all(
+      [seller, buyer].map(({ db }) =>
+        must(
+          db
+            .from("member_notifications")
+            .select("kind")
+            .eq("subject", `transfer:${transfer}`)
+        )
+      )
+    );
+    return [...forSeller, ...forBuyer].map(({ kind }) => kind).sort();
+  };
+
+  for (let round = 0; round < ROUNDS; round++) {
+    const listing = await forSale(seller);
+    const transfer = (await accept(seller, await offerOn(listing, buyer)))
+      .data as string;
+    const confirm = () =>
+      Promise.all([
+        change(buyer, transfer, { buyer_confirmed: true }),
+        change(seller, transfer, { seller_confirmed: true }),
+        // Both press twice, and somebody else tries as well.
+        change(buyer, transfer, { buyer_confirmed: true }),
+        change(seller, transfer, { seller_confirmed: true }),
+        change(stranger, transfer, { buyer_confirmed: true }),
+      ]);
+
+    const answers = await confirm();
+    expect(answers.map(({ error }) => error)).toEqual(Array(5).fill(null));
+    expect(answers[4].data).toEqual([]);
+    const finished = await read(transfer);
+    expect(finished).toMatchObject({
+      status: "completed",
+      buyer_confirmed: true,
+      seller_confirmed: true,
+    });
+    expect(finished.completed_at).not.toBeNull();
+    expect(await stateOf(seller, buyer, listing)).toEqual(COMPLETED);
+    // Whoever was first is told of the end, the other of the first step.
+    const told = ["transfer_completed", "transfer_confirmed"];
+    expect(await news(transfer)).toEqual(told);
+
+    // Confirming a finished deal changes nothing and tells nobody.
+    await confirm();
+    expect(await read(transfer)).toEqual(finished);
+    expect(await news(transfer)).toEqual(told);
+  }
+});
+
 test("a deal cannot be finished around the rules", async () => {
   const [seller, buyer, stranger] = await Promise.all([
     newTrader("Seller"),

@@ -320,7 +320,7 @@
       "title": "Quản lý cookie"
     },
     "thirdParty": {
-      "description": "Một số cookie trên trang web của chúng tôi do bên thứ ba đặt, chẳng hạn Google Analytics, Facebook Pixel và các dịch vụ khác.",
+      "description": "Google Analytics là dịch vụ bên ngoài duy nhất đặt cookie tại đây, và chỉ khi bạn đồng ý với phân tích. Chúng tôi không dùng cookie quảng cáo.",
       "important": "Lưu ý quan trọng",
       "title": "Cookie của bên thứ ba",
       "warning": "Các dịch vụ này có chính sách quyền riêng tư và chính sách cookie riêng. Bạn nên đọc các chính sách đó."
@@ -339,7 +339,6 @@
       "duration": "Thời gian lưu giữ",
       "essential": {
         "description": "Những cookie này cần thiết cho chức năng cơ bản của trang web và không thể tắt.",
-        "duration": "Đến khi đóng trình duyệt",
         "examples": {
           "preferences": "Tùy chọn cơ bản",
           "security": "Cookie bảo mật",
@@ -349,18 +348,35 @@
         "title": "Cookie thiết yếu"
       },
       "examples": "Ví dụ:",
-      "marketing": {
-        "description": "Chúng tôi dùng chúng để cá nhân hóa quảng cáo và đo lường hiệu quả.",
-        "duration": "1 năm",
-        "examples": {
-          "ads": "Quảng cáo cá nhân hóa",
-          "social": "Mạng xã hội",
-          "tracking": "Theo dõi chuyển đổi"
-        },
-        "title": "Cookie tiếp thị"
-      },
       "required": "Bắt buộc",
       "title": "Các loại cookie chúng tôi sử dụng"
+    },
+    "details": {
+      "title": "Những gì chúng tôi lưu trong trình duyệt của bạn",
+      "table": {
+        "name": "Tên",
+        "purpose": "Mục đích",
+        "provider": "Nhà cung cấp",
+        "duration": "Bao lâu",
+        "type": "Loại"
+      },
+      "purpose": {
+        "signIn": "Giữ bạn đăng nhập",
+        "consent": "Câu trả lời của bạn về cookie",
+        "language": "Ngôn ngữ đã chọn",
+        "appearance": "Giao diện sáng hoặc tối",
+        "lists": "Việc làm bạn đã lưu hoặc xem khi không có tài khoản",
+        "analytics": "Đếm lượt truy cập. Chỉ khi bạn đồng ý",
+        "small": "Tin nhắn đã đọc, danh sách chuẩn bị của bạn, ai đã mời bạn và việc bạn đã đóng đề nghị cài đặt",
+        "page": "Trang quay lại sau khi đăng nhập và khôi phục sau khi trang web cập nhật"
+      },
+      "duration": {
+        "untilSignOut": "Cho đến khi bạn đăng xuất",
+        "untilCleared": "Cho đến khi bạn xóa dữ liệu trang web trong trình duyệt",
+        "twoYears": "2 năm",
+        "untilTabClosed": "Cho đến khi bạn đóng thẻ"
+      },
+      "note": "Chỉ Google Analytics dùng cookie. Phần còn lại nằm trong bộ nhớ của trình duyệt. Nhà cung cấp máy chủ Vercel có thể đặt một cookie kỹ thuật khi kiểm tra robot."
     }
   },
   "error": {
@@ -527,7 +543,8 @@
       "cookies": "Cookie",
       "privacy": "Chính sách quyền riêng tư",
       "terms": "Điều khoản dịch vụ",
-      "title": "Thông tin pháp lý"
+      "title": "Thông tin pháp lý",
+      "inEnglish": "Tài liệu này không có bản tiếng Việt. Bạn đang xem bản tiếng Anh."
     },
     "madeWith": "Được tạo bằng",
     "quickLinks": {

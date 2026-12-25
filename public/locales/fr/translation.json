@@ -320,7 +320,7 @@
       "title": "Gestion des cookies"
     },
     "thirdParty": {
-      "description": "Certains cookies de notre site sont déposés par des tiers, comme Google Analytics, Facebook Pixel et d'autres services.",
+      "description": "Google Analytics est le seul service externe qui dépose des cookies ici, et seulement si tu acceptes l'analyse. Nous n'utilisons pas de cookies publicitaires.",
       "important": "Avis important",
       "title": "Cookies tiers",
       "warning": "Ces services ont leurs propres politiques de confidentialité et de cookies. Nous te conseillons de les lire."
@@ -339,7 +339,6 @@
       "duration": "Durée de conservation",
       "essential": {
         "description": "Ces cookies sont nécessaires au fonctionnement de base du site et ne peuvent pas être désactivés.",
-        "duration": "Jusqu'à la fermeture du navigateur",
         "examples": {
           "preferences": "Préférences de base",
           "security": "Cookies de sécurité",
@@ -349,18 +348,35 @@
         "title": "Cookies essentiels"
       },
       "examples": "Exemples :",
-      "marketing": {
-        "description": "Nous les utilisons pour personnaliser les publicités et mesurer leur efficacité.",
-        "duration": "1 an",
-        "examples": {
-          "ads": "Publicités personnalisées",
-          "social": "Réseaux sociaux",
-          "tracking": "Suivi des conversions"
-        },
-        "title": "Cookies marketing"
-      },
       "required": "Obligatoires",
       "title": "Les types de cookies que nous utilisons"
+    },
+    "details": {
+      "title": "Ce que nous enregistrons dans ton navigateur",
+      "table": {
+        "name": "Nom",
+        "purpose": "Finalité",
+        "provider": "Fournisseur",
+        "duration": "Combien de temps",
+        "type": "Type"
+      },
+      "purpose": {
+        "signIn": "Te garde connecté·e",
+        "consent": "Ta réponse au sujet des cookies",
+        "language": "La langue choisie",
+        "appearance": "Apparence claire ou sombre",
+        "lists": "Offres enregistrées ou consultées sans compte",
+        "analytics": "Compte les visites. Seulement avec ton accord",
+        "small": "Messages lus, ta liste de préparatifs, qui t'a invité et le fait d'avoir fermé la proposition d'installation",
+        "page": "Où revenir après la connexion, et la reprise après une mise à jour du site"
+      },
+      "duration": {
+        "untilSignOut": "Jusqu'à la déconnexion",
+        "untilCleared": "Jusqu'à ce que tu effaces les données du site dans le navigateur",
+        "twoYears": "2 ans",
+        "untilTabClosed": "Jusqu'à la fermeture de l'onglet"
+      },
+      "note": "Seul Google Analytics utilise des cookies. Le reste est conservé dans le stockage de ton navigateur. Notre hébergeur, Vercel, peut déposer un cookie technique lorsqu'il vérifie la présence de robots."
     }
   },
   "error": {
@@ -527,7 +543,8 @@
       "cookies": "Cookies",
       "privacy": "Politique de confidentialité",
       "terms": "Conditions d'utilisation",
-      "title": "Mentions légales"
+      "title": "Mentions légales",
+      "inEnglish": "Ce document n'existe pas en français. Tu vois la version anglaise."
     },
     "madeWith": "Fait avec",
     "quickLinks": {

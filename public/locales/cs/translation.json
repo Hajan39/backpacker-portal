@@ -296,34 +296,31 @@
       "title": "Máte otázky ohledně cookies?"
     },
     "details": {
-      "_fbp": {
-        "duration": "3 měsíce",
-        "provider": "Facebook",
-        "purpose": "Facebook Pixel - sledování reklam"
-      },
-      "_ga": {
-        "duration": "2 roky",
-        "provider": "Google",
-        "purpose": "Google Analytics - sledování návštěv"
-      },
-      "session_id": {
-        "duration": "Do zavření prohlížeče",
-        "provider": "BackpackerPortal",
-        "purpose": "Identifikace uživatelské session"
-      },
+      "title": "Co ukládáme ve vašem prohlížeči",
       "table": {
-        "duration": "Doba uchovávání",
-        "name": "Jméno",
-        "provider": "Poskytovatel",
+        "name": "Název",
         "purpose": "Účel",
+        "provider": "Poskytovatel",
+        "duration": "Jak dlouho",
         "type": "Typ"
       },
-      "title": "Detailní seznam cookies",
-      "user_preferences": {
-        "duration": "1 rok",
-        "provider": "BackpackerPortal",
-        "purpose": "Uložení uživatelských preferencí"
-      }
+      "purpose": {
+        "signIn": "Udržuje vás přihlášené",
+        "consent": "Vaše odpověď ohledně cookies",
+        "language": "Zvolený jazyk",
+        "appearance": "Světlý nebo tmavý vzhled",
+        "lists": "Nabídky, které jste si uložili nebo prohlédli bez účtu",
+        "analytics": "Počítá návštěvy. Jen s vaším souhlasem",
+        "small": "Přečtené zprávy, váš seznam věcí, kdo vás pozval a že jste zavřeli nabídku instalace",
+        "page": "Kam se vrátit po přihlášení a obnovení po aktualizaci webu"
+      },
+      "duration": {
+        "untilSignOut": "Do odhlášení",
+        "untilCleared": "Dokud v prohlížeči nesmažete data webu",
+        "twoYears": "2 roky",
+        "untilTabClosed": "Do zavření karty"
+      },
+      "note": "Cookies používá jen Google Analytics. Zbytek je v místním úložišti vašeho prohlížeče. Náš hosting Vercel může nastavit technickou cookie, když ověřuje, že nejste robot."
     },
     "hero": {
       "badge": "Cookies",
@@ -350,7 +347,7 @@
       "title": "Správa cookies"
     },
     "thirdParty": {
-      "description": "Některé cookies na našem webu jsou nastaveny třetími stranami, jako je Google Analytics, Facebook Pixel a další služby.",
+      "description": "Jediná cizí služba, která tu nastavuje cookies, je Google Analytics, a to jen s vaším souhlasem s analytikou. Reklamní cookies nepoužíváme.",
       "important": "Důležité upozornění",
       "title": "Cookies třetích stran",
       "warning": "Tyto služby mají vlastní zásady ochrany soukromí a cookies. Doporučujeme si je přečíst."
@@ -369,7 +366,6 @@
       "duration": "Doba uchovávání",
       "essential": {
         "description": "Tyto cookies jsou nezbytné pro základní funkce webu a nelze je vypnout.",
-        "duration": "Do zavření prohlížeče",
         "examples": {
           "preferences": "Základní preference",
           "security": "Bezpečnostní cookies",
@@ -379,16 +375,6 @@
         "title": "Nezbytné cookies"
       },
       "examples": "Příklady:",
-      "marketing": {
-        "description": "Používáme je pro personalizaci reklam a měření jejich účinnosti.",
-        "duration": "1 rok",
-        "examples": {
-          "ads": "Personalizované reklamy",
-          "social": "Sociální sítě",
-          "tracking": "Sledování konverzí"
-        },
-        "title": "Marketingové cookies"
-      },
       "required": "Povinné",
       "title": "Typy cookies, které používáme"
     }
@@ -557,7 +543,8 @@
       "cookies": "Cookies",
       "privacy": "Ochrana osobních údajů",
       "terms": "Podmínky použití",
-      "title": "Právní informace"
+      "title": "Právní informace",
+      "inEnglish": "Tento dokument je zobrazen v angličtině."
     },
     "madeWith": "Vytvořeno s",
     "quickLinks": {

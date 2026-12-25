@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { noteStorage, unlisted } from "./browser-storage";
 import { mockSite, PUBLIC_PAGES } from "./smoke-helpers";
 
 /* The owner's checklist: console, network, texts, cookies, a small phone. */
@@ -67,32 +68,45 @@ test("public pages load without an error, in Czech", async ({ page }) => {
   }
 });
 
-test("every language has its texts and fits a phone", async ({ browser }) => {
-  test.slow();
-  for (const language of LANGUAGES) {
-    const page = await browser.newPage({
-      viewport: { width: 375, height: 740 },
-    });
-    await mockSite(page);
-    await speak(page, language);
-    for (const path of ["/", "/marketplace/jobs", "/info/contact"]) {
-      const where = `${language} ${path}`;
-      await page.goto(path, { waitUntil: "networkidle" });
-      await expect(page.locator("html"), where).toHaveAttribute(
+for (const path of [
+  "/",
+  "/marketplace/jobs",
+  "/info/contact",
+  "/legal/privacy-policy",
+  "/legal/terms-of-service",
+]) {
+  test(`${path} works in every language and fits a phone`, async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width: 375, height: 740 });
+    const seen = watch(page);
+    await page.goto(path);
+    for (const language of LANGUAGES) {
+      await page.evaluate(
+        (lng) => localStorage.setItem("i18nextLng", lng),
+        language
+      );
+      await page.reload({ waitUntil: "networkidle" });
+      await expect(page.locator("html"), language).toHaveAttribute(
         "lang",
         language
       );
-      expect(await rawKeys(page), where).toEqual([]);
+      // The error page has a heading too, but no way to the rest of the site.
+      await expect(page.locator("header a").first(), language).toBeVisible();
+      await expect(
+        page.getByRole("heading", { level: 1 }).first(),
+        language
+      ).toHaveText(/\S/);
+      expect(await rawKeys(page), language).toEqual([]);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth - window.innerWidth
         ),
-        `${where} scrolls sideways`
+        `${language} scrolls sideways`
       ).toBeLessThanOrEqual(0);
     }
-    await page.close();
-  }
-});
+    expect(seen).toEqual([]);
+  });
+}
 
 test("marketplace filters are translated and reach the database", async ({
   page,
@@ -134,6 +148,56 @@ test("page titles and the path above the page are translated", async ({
       page.locator('[data-breadcrumbs] [aria-current="page"]')
     ).toHaveText(name);
   }
+});
+
+test("legal texts are in one language and say which", async ({ page }) => {
+  await speak(page, "de");
+  await page.goto("/legal/terms-of-service");
+  await expect(page.getByText("Du siehst die englische Fassung")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Terms of Service"
+  );
+  await page.goto("/legal/cookies");
+  await expect(page.getByRole("cell", { name: "_ga, _ga_*" })).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("Facebook Pixel");
+});
+
+test("the cookie page names everything a guest's browser keeps", async ({
+  page,
+}) => {
+  const seen = await noteStorage(page);
+  await page.goto("/?ref=00000000-0000-4000-8000-0000000000aa");
+  await page.getByRole("button", { name: "Accept All" }).click();
+  await page.locator("footer").getByText("Dark", { exact: true }).click();
+  await page.goto("/marketplace/jobs");
+  await page
+    .getByTestId("job-card")
+    .first()
+    .locator("button[aria-pressed]")
+    .click();
+  await page.getByTestId("job-card").first().getByRole("link").click();
+  await expect.poll(() => [...seen]).toContain("localStorage bp.recentJobs.v1");
+  await page.goto("/tools/checklist?country=NZ");
+  await page.getByRole("checkbox").first().check();
+  await page.goto("/me/profile");
+  await expect(page.getByTestId("login-form")).toBeVisible();
+
+  await expect
+    .poll(() => [...seen].sort())
+    .toEqual(
+      expect.arrayContaining([
+        "localStorage bp.recentJobs.v1",
+        "localStorage bp.savedJobs.v1",
+        "localStorage bp_ref",
+        "localStorage checklist:NZ",
+        "localStorage cookie_consents",
+        "localStorage i18nextLng",
+        "localStorage theme",
+        "sessionStorage auth-next-path",
+      ])
+    );
+  expect(unlisted(seen)).toEqual([]);
+  expect(await page.context().cookies()).toEqual([]);
 });
 
 test("the home page counts jobs by the same rule as the list", async ({

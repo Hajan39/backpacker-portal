@@ -3,9 +3,10 @@ import { CONTACT_CONFIG, getContactEmail } from "@/settings/contact-config";
 /**
  * Helper to get localized contact information for use in translations and components
  */
-export const getLocalizedContactInfo = (locale: "en" | "cs" | "es" = "en") => {
-  const address =
-    locale === "en" ? CONTACT_CONFIG.address : CONTACT_CONFIG.address[locale];
+export const getLocalizedContactInfo = (locale = "en") => {
+  // Any language may come; those without an address of their own get English.
+  const { cs, es, ...english } = CONTACT_CONFIG.address;
+  const address = { cs, es }[locale] ?? english;
 
   return {
     email: {

@@ -1,6 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { anonymous, type Member, member, must } from "./signed-in-helpers";
+import { noteStorage, unlisted } from "./browser-storage";
+import {
+  anonymous,
+  type Member,
+  member,
+  must,
+  newMember,
+  openPage,
+  signInOn,
+} from "./signed-in-helpers";
 
 /* What members can learn about each other, asked straight from the API. */
 
@@ -211,4 +220,18 @@ test("a member cannot use another member's id or job", async () => {
     expect(error?.code).toBe("42501");
   }
   expect(await rpc(stranger.db, "is_admin", { user_id: author.id }) as unknown).toBe(false);
+});
+
+test("the cookie page names everything a member's browser keeps", async ({
+  browser,
+}) => {
+  const page = await openPage(browser);
+  const seen = await noteStorage(page);
+  await signInOn(page, await newMember("Keeper"));
+  await page.goto("/me/messages");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect
+    .poll(() => [...seen])
+    .toContain("localStorage backpacker-portal-auth");
+  expect(unlisted(seen)).toEqual([]);
 });

@@ -296,34 +296,31 @@
       "title": "Have questions about cookies?"
     },
     "details": {
-      "_fbp": {
-        "duration": "3 months",
-        "provider": "Facebook",
-        "purpose": "Facebook Pixel - ad tracking"
-      },
-      "_ga": {
-        "duration": "2 years",
-        "provider": "Google",
-        "purpose": "Google Analytics - visit tracking"
-      },
-      "session_id": {
-        "duration": "Until browser closes",
-        "provider": "BackpackerPortal",
-        "purpose": "User session identification"
-      },
+      "title": "What we store in your browser",
       "table": {
-        "duration": "Retention period",
         "name": "Name",
-        "provider": "Provider",
         "purpose": "Purpose",
+        "provider": "Provider",
+        "duration": "How long",
         "type": "Type"
       },
-      "title": "Detailed cookie list",
-      "user_preferences": {
-        "duration": "1 year",
-        "provider": "BackpackerPortal",
-        "purpose": "Storing user preferences"
-      }
+      "purpose": {
+        "signIn": "Keeps you signed in",
+        "consent": "Your answer about cookies",
+        "language": "The language you chose",
+        "appearance": "Light or dark appearance",
+        "lists": "Jobs you saved or viewed without an account",
+        "analytics": "Counts visits. Only after you agree",
+        "small": "Read messages, your checklist, who invited you, that you closed the install offer",
+        "page": "Where to return after signing in, and recovery after an update of the site"
+      },
+      "duration": {
+        "untilSignOut": "Until you sign out",
+        "untilCleared": "Until you clear the site's data in your browser",
+        "twoYears": "2 years",
+        "untilTabClosed": "Until you close the tab"
+      },
+      "note": "Only Google Analytics uses cookies. The rest is kept in your browser's own storage. Our host, Vercel, may set a technical cookie when it checks for robots."
     },
     "hero": {
       "badge": "Cookies",
@@ -350,7 +347,7 @@
       "title": "Cookie management"
     },
     "thirdParty": {
-      "description": "Some cookies on our website are set by third parties, such as Google Analytics, Facebook Pixel and other services.",
+      "description": "Google Analytics is the only outside service that sets cookies here, and only after you agree to analytics. We use no advertising cookies.",
       "important": "Important notice",
       "title": "Third-party cookies",
       "warning": "These services have their own privacy policies and cookie policies. We recommend reading them."
@@ -369,7 +366,6 @@
       "duration": "Retention period",
       "essential": {
         "description": "These cookies are necessary for basic website functionality and cannot be turned off.",
-        "duration": "Until browser closes",
         "examples": {
           "preferences": "Basic preferences",
           "security": "Security cookies",
@@ -379,16 +375,6 @@
         "title": "Essential cookies"
       },
       "examples": "Examples:",
-      "marketing": {
-        "description": "We use them for ad personalization and measuring their effectiveness.",
-        "duration": "1 year",
-        "examples": {
-          "ads": "Personalized ads",
-          "social": "Social networks",
-          "tracking": "Conversion tracking"
-        },
-        "title": "Marketing cookies"
-      },
       "required": "Required",
       "title": "Types of cookies we use"
     }
@@ -557,7 +543,8 @@
       "cookies": "Cookies",
       "privacy": "Privacy Policy",
       "terms": "Terms of Service",
-      "title": "Legal Information"
+      "title": "Legal Information",
+      "inEnglish": "This document is shown in English."
     },
     "madeWith": "Made with",
     "quickLinks": {

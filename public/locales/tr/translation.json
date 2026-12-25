@@ -320,7 +320,7 @@
       "title": "Çerez yönetimi"
     },
     "thirdParty": {
-      "description": "Web sitemizdeki bazı çerezler Google Analytics, Facebook Pixel ve diğer hizmetler gibi üçüncü taraflarca yerleştirilir.",
+      "description": "Burada çerez yerleştiren tek dış hizmet Google Analytics'tir, o da yalnızca analize onay verirsen. Reklam çerezi kullanmıyoruz.",
       "important": "Önemli uyarı",
       "title": "Üçüncü taraf çerezleri",
       "warning": "Bu hizmetlerin kendi gizlilik ve çerez politikaları vardır. Okumanı öneririz."
@@ -339,7 +339,6 @@
       "duration": "Saklama süresi",
       "essential": {
         "description": "Bu çerezler sitenin temel işlevleri için gereklidir ve kapatılamaz.",
-        "duration": "Tarayıcı kapanana kadar",
         "examples": {
           "preferences": "Temel tercihler",
           "security": "Güvenlik çerezleri",
@@ -349,18 +348,35 @@
         "title": "Zorunlu çerezler"
       },
       "examples": "Örnekler:",
-      "marketing": {
-        "description": "Reklamları kişiselleştirmek ve etkinliklerini ölçmek için kullanırız.",
-        "duration": "1 yıl",
-        "examples": {
-          "ads": "Kişiselleştirilmiş reklamlar",
-          "social": "Sosyal ağlar",
-          "tracking": "Dönüşüm takibi"
-        },
-        "title": "Pazarlama çerezleri"
-      },
       "required": "Gerekli",
       "title": "Kullandığımız çerez türleri"
+    },
+    "details": {
+      "title": "Tarayıcında sakladıklarımız",
+      "table": {
+        "name": "Ad",
+        "purpose": "Amaç",
+        "provider": "Sağlayıcı",
+        "duration": "Ne kadar süre",
+        "type": "Tür"
+      },
+      "purpose": {
+        "signIn": "Oturumunu açık tutar",
+        "consent": "Çerezlerle ilgili yanıtın",
+        "language": "Seçtiğin dil",
+        "appearance": "Açık veya koyu görünüm",
+        "lists": "Hesapsız kaydettiğin veya baktığın ilanlar",
+        "analytics": "Ziyaretleri sayar. Yalnızca onay verirsen",
+        "small": "Okunan mesajlar, kontrol listen, seni kimin davet ettiği ve yükleme önerisini kapattığın",
+        "page": "Giriş yaptıktan sonra dönülecek sayfa ve site güncellemesinden sonra kurtarma"
+      },
+      "duration": {
+        "untilSignOut": "Çıkış yapana kadar",
+        "untilCleared": "Tarayıcıda site verilerini silene kadar",
+        "twoYears": "2 yıl",
+        "untilTabClosed": "Sekmeyi kapatana kadar"
+      },
+      "note": "Yalnızca Google Analytics çerez kullanır. Geri kalanı tarayıcının kendi deposunda tutulur. Barındırma hizmetimiz Vercel, botları denetlerken teknik bir çerez yerleştirebilir."
     }
   },
   "error": {
@@ -527,7 +543,8 @@
       "cookies": "Çerezler",
       "privacy": "Gizlilik Politikası",
       "terms": "Kullanım Koşulları",
-      "title": "Yasal Bilgiler"
+      "title": "Yasal Bilgiler",
+      "inEnglish": "Bu belgenin Türkçesi yok. İngilizce sürümünü görüyorsun."
     },
     "madeWith": "Sevgiyle yapıldı:",
     "quickLinks": {

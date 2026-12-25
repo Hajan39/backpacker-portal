@@ -9,12 +9,12 @@ import {
   Globe,
   Info,
   Settings,
-  Target,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ContentCard } from "@/components/common/content-card";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
+import { BROWSER_STORAGE } from "@/settings/browser-storage";
 import { generateId } from "@/utils/utils";
 import { CookiesPageSEO } from "../../components/seo/seo-wrapper";
 
@@ -22,7 +22,7 @@ const CookiesPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const lastUpdated = "2024-01-15";
+  const lastUpdated = "2026-12-25";
 
   const cookieTypes = [
     {
@@ -34,7 +34,7 @@ const CookiesPage: React.FC = () => {
         t("cookies.types.essential.examples.security"),
         t("cookies.types.essential.examples.preferences"),
       ],
-      duration: t("cookies.types.essential.duration"),
+      duration: t("cookies.details.duration.untilCleared"),
       color: "bg-amber-50 border-amber-200",
       required: true,
     },
@@ -50,50 +50,6 @@ const CookiesPage: React.FC = () => {
       duration: t("cookies.types.analytics.duration"),
       color: "bg-slate-50 border-slate-200",
       required: false,
-    },
-    {
-      icon: <Target className="h-6 w-6 text-slate-600" />,
-      title: t("cookies.types.marketing.title"),
-      description: t("cookies.types.marketing.description"),
-      examples: [
-        t("cookies.types.marketing.examples.ads"),
-        t("cookies.types.marketing.examples.social"),
-        t("cookies.types.marketing.examples.tracking"),
-      ],
-      duration: t("cookies.types.marketing.duration"),
-      color: "bg-slate-50 border-slate-200",
-      required: false,
-    },
-  ];
-
-  const cookieDetails = [
-    {
-      name: "session_id",
-      purpose: t("cookies.details.session_id.purpose"),
-      provider: t("cookies.details.session_id.provider"),
-      duration: t("cookies.details.session_id.duration"),
-      type: "essential",
-    },
-    {
-      name: "user_preferences",
-      purpose: t("cookies.details.user_preferences.purpose"),
-      provider: t("cookies.details.user_preferences.provider"),
-      duration: t("cookies.details.user_preferences.duration"),
-      type: "essential",
-    },
-    {
-      name: "_ga",
-      purpose: t("cookies.details._ga.purpose"),
-      provider: t("cookies.details._ga.provider"),
-      duration: t("cookies.details._ga.duration"),
-      type: "analytics",
-    },
-    {
-      name: "_fbp",
-      purpose: t("cookies.details._fbp.purpose"),
-      provider: t("cookies.details._fbp.provider"),
-      duration: t("cookies.details._fbp.duration"),
-      type: "marketing",
     },
   ];
 
@@ -165,7 +121,7 @@ const CookiesPage: React.FC = () => {
             <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
               {t("cookies.types.title")}
             </h2>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid gap-6 md:grid-cols-2">
               {cookieTypes.map((type) => (
                 <div
                   className={`border-2 ${type.color}`}
@@ -190,7 +146,7 @@ const CookiesPage: React.FC = () => {
                     </p>
                     <div className="mb-4">
                       <h4 className="mb-2 font-semibold text-gray-900 text-sm">
-                        {t("cookies.types.examples")}:
+                        {t("cookies.types.examples")}
                       </h4>
                       <ul className="space-y-1 text-gray-600 text-sm">
                         {type.examples.map((example) => (
@@ -253,6 +209,9 @@ const CookiesPage: React.FC = () => {
             <h2 className="mb-8 text-center font-bold text-3xl text-gray-900">
               {t("cookies.details.title")}
             </h2>
+            <p className="mx-auto mb-8 max-w-3xl text-center text-gray-700">
+              {t("cookies.details.note")}
+            </p>
             <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
               <div className="p-6">
                 <section
@@ -283,33 +242,26 @@ const CookiesPage: React.FC = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {cookieDetails.map((cookie) => (
+                      {BROWSER_STORAGE.map((item) => (
                         <tr
                           className="border-gray-100 border-b"
-                          key={`cookie-${generateId()}`}
+                          key={item.purpose}
                         >
                           <td className="px-4 py-3 font-mono text-gray-900 text-sm">
-                            {cookie.name}
+                            {item.names.join(", ")}
                           </td>
                           <td className="px-4 py-3 text-gray-700 text-sm">
-                            {cookie.purpose}
+                            {t(`cookies.details.purpose.${item.purpose}`)}
                           </td>
                           <td className="px-4 py-3 text-gray-700 text-sm">
-                            {cookie.provider}
+                            {item.provider}
                           </td>
                           <td className="px-4 py-3 text-gray-700 text-sm">
-                            {cookie.duration}
+                            {t(`cookies.details.duration.${item.duration}`)}
                           </td>
                           <td className="px-4 py-3">
-                            <Badge
-                              className="text-xs"
-                              variant={
-                                cookie.type === "essential"
-                                  ? "default"
-                                  : "secondary"
-                              }
-                            >
-                              {t(`cookies.types.${cookie.type}.title`)}
+                            <Badge className="text-xs" variant="secondary">
+                              {item.where}
                             </Badge>
                           </td>
                         </tr>

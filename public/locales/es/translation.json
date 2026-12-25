@@ -320,7 +320,7 @@
       "title": "Gestión de cookies"
     },
     "thirdParty": {
-      "description": "Algunas cookies de nuestro sitio web las instalan terceros, como Google Analytics, Facebook Pixel y otros servicios.",
+      "description": "Google Analytics es el único servicio externo que instala cookies aquí, y solo si aceptas la analítica. No usamos cookies publicitarias.",
       "important": "Aviso importante",
       "title": "Cookies de terceros",
       "warning": "Estos servicios tienen sus propias políticas de privacidad y de cookies. Te recomendamos leerlas."
@@ -339,7 +339,6 @@
       "duration": "Plazo de conservación",
       "essential": {
         "description": "Estas cookies son necesarias para el funcionamiento básico del sitio y no se pueden desactivar.",
-        "duration": "Hasta cerrar el navegador",
         "examples": {
           "preferences": "Preferencias básicas",
           "security": "Cookies de seguridad",
@@ -349,18 +348,35 @@
         "title": "Cookies esenciales"
       },
       "examples": "Ejemplos:",
-      "marketing": {
-        "description": "Las usamos para personalizar anuncios y medir su eficacia.",
-        "duration": "1 año",
-        "examples": {
-          "ads": "Anuncios personalizados",
-          "social": "Redes sociales",
-          "tracking": "Seguimiento de conversiones"
-        },
-        "title": "Cookies de marketing"
-      },
       "required": "Obligatorias",
       "title": "Tipos de cookies que usamos"
+    },
+    "details": {
+      "title": "Qué guardamos en tu navegador",
+      "table": {
+        "name": "Nombre",
+        "purpose": "Finalidad",
+        "provider": "Proveedor",
+        "duration": "Cuánto tiempo",
+        "type": "Tipo"
+      },
+      "purpose": {
+        "signIn": "Mantiene tu sesión iniciada",
+        "consent": "Tu respuesta sobre las cookies",
+        "language": "El idioma elegido",
+        "appearance": "Aspecto claro u oscuro",
+        "lists": "Empleos que guardaste o viste sin cuenta",
+        "analytics": "Cuenta las visitas. Solo si lo aceptas",
+        "small": "Mensajes leídos, tu lista de preparativos, quién te invitó y que cerraste la oferta de instalación",
+        "page": "Adónde volver tras iniciar sesión y la recuperación tras una actualización del sitio"
+      },
+      "duration": {
+        "untilSignOut": "Hasta que cierres sesión",
+        "untilCleared": "Hasta que borres los datos del sitio en el navegador",
+        "twoYears": "2 años",
+        "untilTabClosed": "Hasta que cierres la pestaña"
+      },
+      "note": "Solo Google Analytics usa cookies. El resto se guarda en el almacenamiento de tu navegador. Nuestro alojamiento, Vercel, puede instalar una cookie técnica cuando comprueba si hay robots."
     }
   },
   "error": {
@@ -527,7 +543,8 @@
       "cookies": "Cookies",
       "privacy": "Política de privacidad",
       "terms": "Términos de servicio",
-      "title": "Información legal"
+      "title": "Información legal",
+      "inEnglish": "Este documento no está disponible en español. Ves la versión en inglés."
     },
     "madeWith": "Hecho con",
     "quickLinks": {
@@ -1486,17 +1503,20 @@
           "stays": "La ciudad y las fechas de una estancia, con tu nota. Las ven quienes tienen allí una estancia que coincide, nunca tu posición exacta.",
           "rides": "Los viajes que ofreces y los asientos que pides. Los próximos viajes los ven los miembros con sesión iniciada; las solicitudes, solo quien conduce.",
           "reviews": "Opiniones sobre empleadores. Se publican tras aprobarse y sin tu nombre, salvo que elijas mostrarlo.",
-          "alerts": "Lo que sigues en el mercado. Solo lo ves tú."
+          "alerts": "Lo que sigues en el mercado. Solo lo ves tú.",
+          "loans": "El material que prestas o pides prestado: los días, el precio, tu solicitud, la nota de entrega y las fotos del estado. Solo lo ven las dos personas; los demás solo ven qué días están ocupados. Cuando eliminas tu cuenta, la otra persona conserva el registro del préstamo sin tu perfil, y tus fotos se borran."
         },
-        "purpose": "Para mostrarlo a los miembros indicados. Puedes borrar tú estancias, opiniones y alertas; todo desaparece con tu cuenta."
+        "purpose": "Para mostrarlo a los miembros indicados arriba. Puedes borrar tú estancias, opiniones y alertas; salvo el registro de los préstamos, todo desaparece con tu cuenta."
       }
     },
     "introduction": {
-      "commitment": "BackpackerPortal (en adelante 'nosotros', 'nos', 'nuestro') se compromete a proteger su privacidad y datos personales. Esta política de privacidad explica cómo recopilamos, usamos, protegemos y compartimos su información al usar nuestra plataforma."
+      "commitment": "BackpackerPortal (en adelante 'nosotros', 'nos', 'nuestro') se compromete a proteger su privacidad y datos personales. Esta política de privacidad explica cómo recopilamos, usamos, protegemos y compartimos su información al usar nuestra plataforma.",
+      "title": "Introducción",
+      "description": "BackpackerPortal (en adelante, «nosotros») se compromete a proteger tu privacidad y tus datos personales. Esta política de privacidad explica cómo recopilamos, usamos, protegemos y compartimos tu información cuando usas nuestra plataforma."
     },
     "principles": {
       "dataRetention": {
-        "description": "Retenemos tus datos solo durante el tiempo necesario para los propósitos descritos en esta política.",
+        "description": "Conservamos tus datos solo durante el tiempo necesario para los fines descritos en esta política. Lo que borras desaparece del sitio de inmediato. En las copias de seguridad cifradas permanece unos tres días, o más si dejan de crearse copias nuevas, porque siempre conservamos las tres últimas.",
         "title": "Retención de datos"
       },
       "globalCompliance": {
@@ -1579,7 +1599,18 @@
         "purpose": "Para distinguir a las personas de los robots al iniciar sesión, registrarse o restablecer la contraseña",
         "data": "Dirección IP, datos técnicos del navegador y del dispositivo",
         "safeguards": "Se carga solo al enviar uno de estos formularios"
+      },
+      "backups": {
+        "title": "Copias de seguridad (Vercel)",
+        "purpose": "Para poder restaurar el sitio si los datos se pierden o se dañan",
+        "data": "Una copia cifrada diaria de la base de datos, las cuentas y las fotos subidas",
+        "safeguards": "Se cifra antes de enviarla y se guarda en un almacenamiento privado. Vercel guarda la copia, pero no tiene la clave para leerla. Solo la usamos para restaurar."
       }
+    },
+    "hero": {
+      "badge": "Política de privacidad",
+      "subtitle": "Cómo protegemos tus datos personales",
+      "title": "Política de privacidad"
     }
   },
   "profile": {

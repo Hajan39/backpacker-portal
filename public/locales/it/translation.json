@@ -320,7 +320,7 @@
       "title": "Gestione dei cookie"
     },
     "thirdParty": {
-      "description": "Alcuni cookie del nostro sito sono impostati da terze parti, come Google Analytics, Facebook Pixel e altri servizi.",
+      "description": "Google Analytics è l'unico servizio esterno che imposta cookie qui, e solo se accetti l'analisi. Non usiamo cookie pubblicitari.",
       "important": "Avviso importante",
       "title": "Cookie di terze parti",
       "warning": "Questi servizi hanno le proprie informative sulla privacy e sui cookie. Ti consigliamo di leggerle."
@@ -339,7 +339,6 @@
       "duration": "Periodo di conservazione",
       "essential": {
         "description": "Questi cookie sono necessari per le funzioni di base del sito e non possono essere disattivati.",
-        "duration": "Fino alla chiusura del browser",
         "examples": {
           "preferences": "Preferenze di base",
           "security": "Cookie di sicurezza",
@@ -349,18 +348,35 @@
         "title": "Cookie essenziali"
       },
       "examples": "Esempi:",
-      "marketing": {
-        "description": "Li usiamo per personalizzare la pubblicità e misurarne l'efficacia.",
-        "duration": "1 anno",
-        "examples": {
-          "ads": "Annunci personalizzati",
-          "social": "Social network",
-          "tracking": "Monitoraggio delle conversioni"
-        },
-        "title": "Cookie di marketing"
-      },
       "required": "Obbligatori",
       "title": "Tipi di cookie che usiamo"
+    },
+    "details": {
+      "title": "Cosa salviamo nel tuo browser",
+      "table": {
+        "name": "Nome",
+        "purpose": "Scopo",
+        "provider": "Fornitore",
+        "duration": "Per quanto tempo",
+        "type": "Tipo"
+      },
+      "purpose": {
+        "signIn": "Mantiene l'accesso",
+        "consent": "La tua risposta sui cookie",
+        "language": "La lingua scelta",
+        "appearance": "Aspetto chiaro o scuro",
+        "lists": "Lavori salvati o visti senza account",
+        "analytics": "Conta le visite. Solo con il tuo consenso",
+        "small": "Messaggi letti, la tua lista dei preparativi, chi ti ha invitato e la chiusura della proposta di installazione",
+        "page": "Dove tornare dopo l'accesso e il ripristino dopo un aggiornamento del sito"
+      },
+      "duration": {
+        "untilSignOut": "Fino all'uscita dall'account",
+        "untilCleared": "Finché non cancelli i dati del sito nel browser",
+        "twoYears": "2 anni",
+        "untilTabClosed": "Finché non chiudi la scheda"
+      },
+      "note": "Solo Google Analytics usa i cookie. Il resto è conservato nella memoria del browser. Il nostro hosting, Vercel, può impostare un cookie tecnico quando verifica la presenza di bot."
     }
   },
   "error": {
@@ -527,7 +543,8 @@
       "cookies": "Cookie",
       "privacy": "Informativa sulla privacy",
       "terms": "Termini di servizio",
-      "title": "Note legali"
+      "title": "Note legali",
+      "inEnglish": "Questo documento non è disponibile in italiano. Stai vedendo la versione inglese."
     },
     "madeWith": "Fatto con",
     "quickLinks": {

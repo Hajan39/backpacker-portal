@@ -1,6 +1,7 @@
 import { Database, Eye, Globe, Lock, Shield, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { useLegalLanguage } from "@/components/common/legal-language-note";
 import { isCaptchaOn } from "@/services/auth/captcha";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
@@ -8,9 +9,8 @@ import { PrivacyPolicyPageSEO } from "../../components/seo/seo-wrapper";
 
 const PrivacyPolicyPage: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const contactInfo = getLocalizedContactInfo(
-    i18n.language as "en" | "cs" | "es"
-  );
+  const legal = useLegalLanguage("privacy");
+  const contactInfo = getLocalizedContactInfo(i18n.language);
 
   const privacyPrinciples = [
     {
@@ -170,7 +170,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
   return (
     <PrivacyPolicyPageSEO>
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-white" lang={legal.lang}>
         {/* Hero Section */}
         <DarkHeroSection
           animatedIcons={[
@@ -187,6 +187,7 @@ const PrivacyPolicyPage: React.FC = () => {
         />
 
         <div className="container mx-auto px-4 py-16">
+          {legal.note}
           {/* Introduction */}
           <div className="mx-auto mb-16 max-w-4xl">
             <h2 className="mb-6 font-bold text-3xl text-slate-800">

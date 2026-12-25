@@ -320,7 +320,7 @@
       "title": "Cookieの管理"
     },
     "thirdParty": {
-      "description": "当サイトのCookieの一部は、Google Analytics、Facebook Pixelなどの第三者サービスによって設定されます。",
+      "description": "ここでCookieを設定する外部サービスはGoogle Analyticsだけで、分析に同意した場合に限ります。広告Cookieは使用していません。",
       "important": "重要なお知らせ",
       "title": "サードパーティCookie",
       "warning": "これらのサービスには独自のプライバシーポリシーとCookieポリシーがあります。ご一読をおすすめします。"
@@ -339,7 +339,6 @@
       "duration": "保存期間",
       "essential": {
         "description": "サイトの基本機能に必要なCookieのため、無効にできません。",
-        "duration": "ブラウザを閉じるまで",
         "examples": {
           "preferences": "基本設定",
           "security": "セキュリティCookie",
@@ -349,18 +348,35 @@
         "title": "必須Cookie"
       },
       "examples": "例：",
-      "marketing": {
-        "description": "広告のパーソナライズと効果測定に使用します。",
-        "duration": "1年",
-        "examples": {
-          "ads": "パーソナライズ広告",
-          "social": "ソーシャルネットワーク",
-          "tracking": "コンバージョン測定"
-        },
-        "title": "マーケティングCookie"
-      },
       "required": "必須",
       "title": "使用しているCookieの種類"
+    },
+    "details": {
+      "title": "ブラウザに保存する情報",
+      "table": {
+        "name": "名前",
+        "purpose": "目的",
+        "provider": "提供元",
+        "duration": "保存期間",
+        "type": "種類"
+      },
+      "purpose": {
+        "signIn": "ログイン状態を保ちます",
+        "consent": "Cookieに関する回答",
+        "language": "選択した言語",
+        "appearance": "ライトまたはダークの外観",
+        "lists": "アカウントなしで保存・閲覧した求人",
+        "analytics": "訪問数を数えます。同意した場合のみ",
+        "small": "既読メッセージ、チェックリスト、招待した人、インストール案内を閉じたこと",
+        "page": "ログイン後に戻るページと、サイト更新後の復旧"
+      },
+      "duration": {
+        "untilSignOut": "ログアウトするまで",
+        "untilCleared": "ブラウザでサイトのデータを消去するまで",
+        "twoYears": "2年",
+        "untilTabClosed": "タブを閉じるまで"
+      },
+      "note": "Cookieを使用するのはGoogle Analyticsだけです。それ以外はブラウザのストレージに保存されます。ホスティング会社のVercelは、ボットを確認する際に技術的なCookieを設定することがあります。"
     }
   },
   "error": {
@@ -527,7 +543,8 @@
       "cookies": "Cookie",
       "privacy": "プライバシーポリシー",
       "terms": "利用規約",
-      "title": "法的情報"
+      "title": "法的情報",
+      "inEnglish": "この文書の日本語版はありません。英語版を表示しています。"
     },
     "madeWith": "心を込めて",
     "quickLinks": {
