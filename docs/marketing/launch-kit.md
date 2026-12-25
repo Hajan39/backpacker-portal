@@ -9,6 +9,23 @@ smíte dát odkaz.
 Začněte v jedné skupině a u jedné země. Deset lidí, kteří hledají totéž na
 stejném místě, pomůže víc než sto lidí z celého světa.
 
+## Obrázky
+
+Leží ve složce `docs/marketing/images`. Příspěvky mají 1080 × 1350 bodů, což se
+hodí na Facebook i Instagram.
+
+| Soubor | K čemu |
+| --- | --- |
+| `intro-cs.png`, `intro-en.png` | Představení portálu ve skupině |
+| `sell-cs.png`, `sell-en.png` | Výzva k prodeji auta a vybavení |
+| `car-guide-en.png` | Pravidla prodeje auta v Austrálii |
+| `cover-cs.png`, `cover-en.png` | Úvodní fotka stránky na Facebooku |
+| `public/icons/icon-512.png` | Profilový obrázek |
+
+Obrázek nahrajte k příspěvku a odkaz dejte do textu. Úřední lhůty na
+`car-guide-en.png` jsou z 25. prosince 2026, za pár měsíců je znovu ověřte.
+Když se web nebo texty změní, spusťte `node scripts/marketing/render-images.mjs`.
+
 ## Česká skupina o working holiday
 
 > Ahoj, dělám web pro lidi, kteří cestují a přivydělávají si. Jsou tam
