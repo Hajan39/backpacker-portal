@@ -920,7 +920,8 @@
       "validUntil": "Widoczne do {{date}}",
       "expired": "Wygasło {{date}} i nie jest już widoczne",
       "extend": "Przedłuż o {{days}} dni",
-      "extended": "Ogłoszenie zostało przedłużone"
+      "extended": "Ogłoszenie zostało przedłużone",
+      "actForBusiness": "Pokaż, że działasz w imieniu firmy"
     },
     "noJobsDescription": "Zmień wyszukiwanie lub filtry",
     "noJobsFound": "Nie znaleziono ofert",
@@ -1920,7 +1921,9 @@
     "report_new": "Zgłoszenie czeka na moderatora",
     "rental_match": "Nowe do wypożyczenia: {{title}}, {{price}} za dzień",
     "job_match": "Nowe oferty pracy dla „{{title}}”: {{total}}",
-    "ride_match": "Nowy przejazd: {{title}}"
+    "ride_match": "Nowy przejazd: {{title}}",
+    "verification_new": "Pracodawca czeka na sprawdzenie",
+    "verification_done": "Sprawdzanie firmy {{title}} zakończone"
   },
   "reviews": {
     "rate": "Jak poszło z {{name}}?",

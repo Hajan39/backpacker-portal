@@ -920,7 +920,8 @@
       "validUntil": "Visível até {{date}}",
       "expired": "Expirou em {{date}} e já não aparece",
       "extend": "Prolongar por {{days}} dias",
-      "extended": "O teu anúncio foi prolongado"
+      "extended": "O teu anúncio foi prolongado",
+      "actForBusiness": "Mostre que você age em nome de uma empresa"
     },
     "noJobsDescription": "Tente ajustar a pesquisa ou os filtros",
     "noJobsFound": "Nenhuma vaga encontrada",
@@ -1918,7 +1919,9 @@
     "report_new": "Uma denúncia espera a moderação",
     "rental_match": "Novo para emprestar: {{title}}, {{price}} por dia",
     "job_match": "Novos trabalhos para “{{title}}”: {{total}}",
-    "ride_match": "Uma nova carona: {{title}}"
+    "ride_match": "Uma nova carona: {{title}}",
+    "verification_new": "Um empregador espera a verificação",
+    "verification_done": "A verificação de {{title}} terminou"
   },
   "reviews": {
     "rate": "Como foi com {{name}}?",

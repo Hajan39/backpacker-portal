@@ -920,7 +920,8 @@
       "validUntil": "{{date}}까지 표시",
       "expired": "{{date}}에 만료되어 더 이상 표시되지 않음",
       "extend": "{{days}}일 연장",
-      "extended": "공고가 연장되었습니다"
+      "extended": "공고가 연장되었습니다",
+      "actForBusiness": "업체를 대표한다는 것을 보여 주세요"
     },
     "noJobsDescription": "검색어나 필터를 바꿔 보세요",
     "noJobsFound": "일자리가 없어요",
@@ -1916,7 +1917,9 @@
     "report_new": "운영자를 기다리는 신고가 있어요",
     "rental_match": "새로 빌릴 수 있는 물건: {{title}}, 하루 {{price}}",
     "job_match": "“{{title}}” 새 일자리: {{total}}건",
-    "ride_match": "새 카풀: {{title}}"
+    "ride_match": "새 카풀: {{title}}",
+    "verification_new": "확인을 기다리는 고용주가 있어요",
+    "verification_done": "{{title}} 확인이 끝났어요"
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",

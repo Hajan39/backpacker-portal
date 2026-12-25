@@ -920,7 +920,8 @@
       "validUntil": "Hiển thị đến {{date}}",
       "expired": "Đã hết hạn ngày {{date}} và không còn hiển thị",
       "extend": "Gia hạn {{days}} ngày",
-      "extended": "Tin của bạn đã được gia hạn"
+      "extended": "Tin của bạn đã được gia hạn",
+      "actForBusiness": "Chứng tỏ bạn đại diện cho một doanh nghiệp"
     },
     "noJobsDescription": "Thử điều chỉnh từ khóa hoặc bộ lọc",
     "noJobsFound": "Không tìm thấy việc làm",
@@ -1916,7 +1917,9 @@
     "report_new": "Có báo cáo đang chờ người kiểm duyệt",
     "rental_match": "Mới cho mượn: {{title}}, {{price}} mỗi ngày",
     "job_match": "Việc làm mới cho “{{title}}”: {{total}}",
-    "ride_match": "Chuyến đi mới: {{title}}"
+    "ride_match": "Chuyến đi mới: {{title}}",
+    "verification_new": "Có nhà tuyển dụng đang chờ kiểm tra",
+    "verification_done": "Đã kiểm tra xong {{title}}"
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",

@@ -106,6 +106,11 @@ test("functions for members refuse everybody else", async () => {
       p_seen: "2026-01-01",
       p_status: "resolved",
     },
+    decide_employer_check: {
+      p_id: NOBODY,
+      p_seen: "2026-01-01",
+      p_status: "approved",
+    },
     delete_my_account: {},
     delete_push_subscription: { p_endpoint: "x" },
     drives_ride: { p_ride: NOBODY },
@@ -114,6 +119,7 @@ test("functions for members refuse everybody else", async () => {
     get_my_profile: {},
     get_public_profiles: {},
     is_admin: { user_id: NOBODY },
+    job_signals: {},
     leave_travel_plan: { p_plan_id: NOBODY },
     mark_offer_read_by_buyer: { p_offer_id: NOBODY, p_buyer_id: NOBODY },
     mark_offer_read_by_seller: { p_offer_id: NOBODY, p_seller_id: NOBODY },
@@ -131,10 +137,18 @@ test("functions for members refuse everybody else", async () => {
       p_to: "2026-01-02",
     },
     remove_job: { p_job_id: NOBODY },
+    request_employer_check: {
+      p_name: "xx",
+      p_town: "x",
+      p_country: "NZ",
+      p_register_url: "https://x.test",
+      p_position: "xx",
+    },
     reserve_rental_photo: { p_rental: NOBODY, p_stage: "handover" },
     ride_people: { p_ride_ids: [NOBODY] },
     save_push_subscription: { p_endpoint: "x" },
     search_users: { search_term: "an" },
+    withdraw_employer_check: { p_id: NOBODY },
     withdraw_ride_request: { p_request_id: NOBODY },
   };
   const nobody = anonymous();

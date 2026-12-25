@@ -920,7 +920,8 @@
       "validUntil": "Zichtbaar tot {{date}}",
       "expired": "Verlopen op {{date}} en niet meer zichtbaar",
       "extend": "Verleng met {{days}} dagen",
-      "extended": "Je advertentie is verlengd"
+      "extended": "Je advertentie is verlengd",
+      "actForBusiness": "Laat zien dat je namens een bedrijf handelt"
     },
     "noJobsDescription": "Pas je zoekopdracht of filters aan",
     "noJobsFound": "Geen banen gevonden",
@@ -1916,7 +1917,9 @@
     "report_new": "Een melding wacht op een moderator",
     "rental_match": "Nieuw te leen: {{title}}, {{price}} per dag",
     "job_match": "Nieuw werk voor ‘{{title}}’: {{total}}",
-    "ride_match": "Een nieuwe lift: {{title}}"
+    "ride_match": "Een nieuwe lift: {{title}}",
+    "verification_new": "Een werkgever wacht op controle",
+    "verification_done": "De controle van {{title}} is klaar"
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",

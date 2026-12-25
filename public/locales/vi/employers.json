@@ -102,5 +102,30 @@
   },
   "job": {
     "link": "Đánh giá về nhà tuyển dụng này ({{rating}} ★, {{number}})"
+  },
+  "check": {
+    "badge": "Nhà tuyển dụng đã kiểm tra",
+    "badgeText": "Kiểm tra ngày {{date}}: một thành viên đã cho chúng tôi thấy họ đại diện cho doanh nghiệp này. Điều đó không hứa rằng công việc an toàn hay tốt.",
+    "title": "Chứng tỏ bạn đại diện cho một doanh nghiệp",
+    "intro": "Người kiểm duyệt so sánh thông tin với sổ đăng ký chính thức và hỏi doanh nghiệp. Nếu khớp, tin của bạn có dấu “Nhà tuyển dụng đã kiểm tra”. Miễn phí và không đẩy tin lên cao hơn.",
+    "register": "Liên kết tới doanh nghiệp trong sổ đăng ký chính thức",
+    "website": "Trang web của doanh nghiệp (không bắt buộc)",
+    "position": "Chức vụ của bạn",
+    "note": "Chúng tôi có thể hỏi doanh nghiệp bằng cách nào? (không bắt buộc)",
+    "noteHint": "Ví dụ địa chỉ email trên trang web của họ. Đừng gửi giấy tờ hay bản sao giấy tùy thân.",
+    "private": "Chỉ bạn và người kiểm duyệt thấy những gì bạn gửi.",
+    "submit": "Yêu cầu kiểm tra",
+    "sent": "Cảm ơn bạn. Chúng tôi sẽ báo kết quả.",
+    "pending": "Đang chờ người kiểm duyệt",
+    "approved": "Đã kiểm tra",
+    "rejected": "Chưa được xác nhận",
+    "revoked": "Không còn hiệu lực",
+    "withdraw": "Rút lại: {{name}}",
+    "withdrawTitle": "Rút lại yêu cầu?",
+    "withdrawText": "Dấu sẽ biến mất và những gì bạn gửi sẽ bị xóa.",
+    "change": "Sửa: {{name}}",
+    "duplicate": "Bạn đã gửi yêu cầu cho doanh nghiệp này.",
+    "limit": "Hiện bạn không thể gửi thêm yêu cầu. Vui lòng thử lại vào ngày mai.",
+    "failed": "Không gửi được. Vui lòng thử lại."
   }
 }

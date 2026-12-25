@@ -920,7 +920,8 @@
       "validUntil": "Zobrazuje se do {{date}}",
       "expired": "Od {{date}} se už nezobrazuje",
       "extend": "Prodloužit o {{days}} dní",
-      "extended": "Inzerát je prodloužený"
+      "extended": "Inzerát je prodloužený",
+      "actForBusiness": "Doložte, že jednáte za firmu"
     },
     "noJobsDescription": "Zkuste upravit vyhledávání nebo filtry",
     "noJobsFound": "Nebyly nalezeny žádné práce",
@@ -1502,7 +1503,8 @@
           "alerts": "Vaše uložená hledání věcí, práce a spolujízd. Vidíte je jen vy.",
           "loans": "Vybavení, které půjčujete nebo si půjčujete: termín, cena, vaše žádost, poznámka k předání a fotky stavu. Vidí je jen oba účastníci, ostatní vidí pouze obsazené dny. Když smažete účet, druhému zůstane záznam o zápůjčce bez vašeho profilu a vaše fotky se smažou.",
           "reports": "Co nahlásíte: důvod, vaše slova a kopie věci v té podobě. Vidí to jen moderátoři. Rok po rozhodnutí se to smaže; když si smažete účet, zůstane to bez vašeho jména.",
-          "trust": "Hodnocení po dokončeném prodeji nebo zapůjčení. Vidí je všichni, ale ne kdo je napsal. Počet vašich dokončených obchodů se ukáže, jen když to zapnete."
+          "trust": "Hodnocení po dokončeném prodeji nebo zapůjčení. Vidí je všichni, ale ne kdo je napsal. Počet vašich dokončených obchodů se ukáže, jen když to zapnete.",
+          "employerChecks": "Čím nám doložíte, že jednáte za firmu. Vidíte to jen vy a moderátoři, veřejnost vidí jen datum ověření. Smaže se, když žádost stáhnete nebo zrušíte účet. O každém rozhodnutí si necháme název firmy."
         },
         "purpose": "Abychom je ukázali výše uvedeným členům. Pobyty, recenze a hlídání můžete smazat sami, s účtem se kromě záznamu o zápůjčkách smaže vše."
       }
@@ -2218,7 +2220,9 @@
     "report_new": "Nahlášení čeká na moderátora",
     "rental_match": "Nově k půjčení: {{title}}, {{price}} za den",
     "job_match": "Nové nabídky práce pro „{{title}}“: {{total}}",
-    "ride_match": "Nová spolujízda: {{title}}"
+    "ride_match": "Nová spolujízda: {{title}}",
+    "verification_new": "Zaměstnavatel čeká na ověření",
+    "verification_done": "Ověření firmy {{title}} je hotové"
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",

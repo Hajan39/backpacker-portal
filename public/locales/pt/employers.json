@@ -104,5 +104,30 @@
   },
   "job": {
     "link": "Avaliações deste empregador ({{rating}} ★, {{number}})"
+  },
+  "check": {
+    "badge": "Empregador verificado",
+    "badgeText": "Verificado em {{date}}: um membro nos mostrou que age em nome desta empresa. Isso não garante que o trabalho seja seguro ou bom.",
+    "title": "Mostre que você age em nome de uma empresa",
+    "intro": "A moderação compara o que você envia com o registro oficial e pergunta à empresa. Se estiver certo, seus anúncios levam a marca “Empregador verificado”. É grátis e não coloca anúncios mais acima.",
+    "register": "Link da empresa em um registro oficial",
+    "website": "Site da empresa (opcional)",
+    "position": "Seu cargo na empresa",
+    "note": "Como podemos perguntar à empresa? (opcional)",
+    "noteHint": "Por exemplo, um e-mail do site dela. Não envie documentos nem cópias de identidade.",
+    "private": "Só você e a moderação veem o que você envia.",
+    "submit": "Pedir verificação",
+    "sent": "Obrigado. Avisaremos o resultado.",
+    "pending": "Esperando a moderação",
+    "approved": "Verificado",
+    "rejected": "Não confirmado",
+    "revoked": "Não é mais válido",
+    "withdraw": "Retirar: {{name}}",
+    "withdrawTitle": "Retirar o pedido?",
+    "withdrawText": "A marca some e o que você enviou é apagado.",
+    "change": "Alterar: {{name}}",
+    "duplicate": "Você já fez um pedido para esta empresa.",
+    "limit": "Agora não é possível enviar mais pedidos. Tente amanhã.",
+    "failed": "Não foi possível enviar. Tente novamente."
   }
 }

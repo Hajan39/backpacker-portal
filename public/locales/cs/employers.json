@@ -105,5 +105,30 @@
   },
   "job": {
     "link": "Recenze tohoto zaměstnavatele ({{rating}} ★, {{number}})"
+  },
+  "check": {
+    "badge": "Ověřený zaměstnavatel",
+    "badgeText": "Ověřeno {{date}}: člen tohoto webu nám doložil, že jedná za tuto firmu. Neslibuje to, že je práce bezpečná nebo dobrá.",
+    "title": "Doložte, že jednáte za firmu",
+    "intro": "Moderátor porovná, co pošlete, s oficiálním rejstříkem a zeptá se firmy. Když to sedí, vaše inzeráty za ni ponesou značku „Ověřený zaměstnavatel“. Je to zdarma a neposouvá to inzeráty výš.",
+    "register": "Odkaz na firmu v oficiálním rejstříku",
+    "website": "Web firmy (nepovinný)",
+    "position": "Vaše pozice ve firmě",
+    "note": "Jak se můžeme firmy zeptat? (nepovinné)",
+    "noteHint": "Například e-mail z jejího webu. Neposílejte dokumenty ani kopie dokladů.",
+    "private": "Co pošlete, vidíte jen vy a moderátoři.",
+    "submit": "Požádat o ověření",
+    "sent": "Děkujeme. Dáme vám vědět, jak to dopadlo.",
+    "pending": "Čeká na moderátora",
+    "approved": "Ověřeno",
+    "rejected": "Nepotvrzeno",
+    "revoked": "Už neplatí",
+    "withdraw": "Stáhnout: {{name}}",
+    "withdrawTitle": "Stáhnout žádost?",
+    "withdrawText": "Značka zmizí a co jste poslali, se smaže.",
+    "change": "Upravit: {{name}}",
+    "duplicate": "O tuto firmu už jste žádali.",
+    "limit": "Teď už další žádost poslat nejde. Zkuste to prosím zítra.",
+    "failed": "Nepodařilo se to odeslat. Zkuste to prosím znovu."
   }
 }

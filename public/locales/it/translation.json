@@ -920,7 +920,8 @@
       "validUntil": "Visibile fino al {{date}}",
       "expired": "Scaduto il {{date}}, non è più visibile",
       "extend": "Prolunga di {{days}} giorni",
-      "extended": "Il tuo annuncio è stato prolungato"
+      "extended": "Il tuo annuncio è stato prolungato",
+      "actForBusiness": "Mostra che agisci per un'azienda"
     },
     "noJobsDescription": "Prova a modificare la ricerca o i filtri",
     "noJobsFound": "Nessun lavoro trovato",
@@ -1918,7 +1919,9 @@
     "report_new": "Una segnalazione aspetta un moderatore",
     "rental_match": "Nuovo in prestito: {{title}}, {{price}} al giorno",
     "job_match": "Nuovi lavori per «{{title}}»: {{total}}",
-    "ride_match": "Un nuovo passaggio: {{title}}"
+    "ride_match": "Un nuovo passaggio: {{title}}",
+    "verification_new": "Un datore di lavoro aspetta la verifica",
+    "verification_done": "La verifica di {{title}} è conclusa"
   },
   "reviews": {
     "rate": "Com’è andata con {{name}}?",

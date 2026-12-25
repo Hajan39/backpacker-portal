@@ -46,6 +46,11 @@ table and in the list in the first of them.
 | `change_rental_days` | members | Rental, days, terms | Changes a waiting request | Caller is the borrower | OK |
 | `create_report` | members | Kind and id of a thing, reason, words | Writes a report with a copy of the thing; true, or false when it was reported already | Caller has a profile, does not own the thing; 10 an hour, 20 a day; the reporter gets nothing of the copy | OK |
 | `decide_report` | members | Report, the version read, status, note, take down | Moves a report and can take the thing down | `is_admin(auth.uid())`; refused when somebody decided meanwhile | OK |
+| `checked_employers`, `job_checked_since` | everybody | –, a job id | The day a moderator checked the employer | Only adverts by the checked member for that business and country; no evidence, no member | OK |
+| `decide_employer_check` | members | Request, the version read, status, reason | Approves, rejects or revokes | `is_admin(auth.uid())`; not one's own request; refused when it changed meanwhile | OK |
+| `job_signals` | members | – | Adverts matching simple rules, with the rule | `is_admin(auth.uid())` | OK |
+| `request_employer_check` | members | Business, register link, position, note | Writes or changes own request, which then waits | `auth.uid()`; five an hour, five businesses | OK |
+| `withdraw_employer_check` | members | Request | Deletes own request with its evidence | `auth.uid()` | OK |
 | `delete_my_account` | members | – | Deletes the caller | `auth.uid()`; no open rental | OK |
 | `delete_push_subscription` | members | Browser address | Removes it | Belongs to the caller | OK |
 | `drives_ride` | members | Ride | Yes/no about the caller | `auth.uid()` | OK |

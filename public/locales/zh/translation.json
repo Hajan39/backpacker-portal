@@ -920,7 +920,8 @@
       "validUntil": "展示至 {{date}}",
       "expired": "已于 {{date}} 过期，不再展示",
       "extend": "延长 {{days}} 天",
-      "extended": "你的招聘信息已延长"
+      "extended": "你的招聘信息已延长",
+      "actForBusiness": "证明您代表某家企业"
     },
     "noJobsDescription": "试试调整搜索或筛选条件",
     "noJobsFound": "未找到工作",
@@ -1916,7 +1917,9 @@
     "report_new": "有举报等待管理员处理",
     "rental_match": "新的可借物品：{{title}}，每天 {{price}}",
     "job_match": "“{{title}}”的新工作：{{total}} 个",
-    "ride_match": "新的拼车：{{title}}"
+    "ride_match": "新的拼车：{{title}}",
+    "verification_new": "有雇主等待核实",
+    "verification_done": "{{title}} 的核实已完成"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",
