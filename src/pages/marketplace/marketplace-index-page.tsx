@@ -40,7 +40,7 @@ const MarketplaceIndexPage: React.FC = () => {
       <MainPageLayout
         description={t(
           "marketplace.subtitle",
-          "Find everything you need for your backpacking adventures"
+          "Gear and vehicles sold by travellers"
         )}
         heroAnimatedIcons={[
           {

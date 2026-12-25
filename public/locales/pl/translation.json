@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "Poznawaj innych podróżników i dziel się doświadczeniami.",
+        "description": "Pytania o miejsca, plany podróży i relacje członków.",
         "title": "Społeczność podróżników"
       },
       "jobs": {
-        "description": "Znajdź pracę za granicą, dzięki której możesz podróżować i zarabiać.",
+        "description": "Praca sezonowa i working holiday według kraju, branży i warunków.",
         "title": "Praca na całym świecie"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "Pojazdy dla podróżników",
-        "buySellDescription": "Kup lub sprzedaj pojazd na swoją przygodę."
+        "buySellDescription": "Samochody, vany i sprzęt sprzedawane przez członków."
       }
     },
     "hero": {
-      "description": "Łączymy podróżników z możliwościami, które zmieniają życie i otwierają nowe horyzonty.",
-      "subtitle": "Twoja brama do pracy, pojazdów i społeczności podróżników z całego świata",
+      "description": "Przeglądać możesz bez konta. Większość ofert pracy pochodzi z innych serwisów i odsyłamy do oryginału.",
+      "subtitle": "Praca, sprzęt i samochody dla ludzi na working holiday",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "Chcemy, aby każdy podróżnik mógł znaleźć pracę, transport i społeczność w dowolnym miejscu na świecie. Wierzymy, że podróżowanie powinno być dostępne, bezpieczne i wzbogacające dla każdego.",
-      "title": "Nasza misja"
+      "description": "Największą część stanowią oferty pracy. Członkowie dodają ogłoszenia, przejazdy i odpowiedzi na pytania innych.",
+      "title": "Co tu znajdziesz"
     },
     "story": {
-      "description": "BackpackerPortal powstał z chęci, by podróżowanie było łatwiejsze i bardziej dostępne. Sami byliśmy w drodze i znamy problemy ze znalezieniem pracy i transportu oraz z nawiązywaniem kontaktów z lokalnymi społecznościami.",
-      "title": "Nasza historia",
-      "vision": "Dziś budujemy platformę, która rozwiązuje te problemy i pozwala każdemu podróżnikowi spełniać marzenia o przygodzie i odkrywaniu."
-    },
-    "values": {
-      "innovation": {
-        "description": "Stale ulepszamy platformę zgodnie z potrzebami użytkowników.",
-        "title": "Innowacyjność"
-      },
-      "passion": {
-        "description": "Rozumiemy pragnienie przygód i nowych doświadczeń.",
-        "title": "Pasja do podróży"
-      },
-      "quality": {
-        "title": "Jakość usług",
-        "sourcesDescription": "Ogłoszenia pochodzą z publicznych kanałów ofert i od naszych użytkowników. Nie weryfikujemy każdego z nich, więc sprawdź szczegóły, zanim się zdecydujesz."
-      },
-      "title": "Nasze wartości",
-      "transparency": {
-        "description": "Wszystkie informacje są jasne i zrozumiałe.",
-        "title": "Przejrzystość"
-      }
+      "title": "Kto prowadzi stronę"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Kontynuuj z Google",
     "signOut": "Wyloguj się",
     "signUp": "Zarejestruj się",
-    "signUpDescription": "Załóż konto i rozpocznij swoją przygodę z plecakiem",
+    "signUpDescription": "Z kontem możesz zapisywać oferty, pisać do członków i dodawać własne ogłoszenia.",
     "tooManyAttempts": "Zbyt wiele prób logowania. Spróbuj ponownie później.",
     "tryAgainIn": "Spróbuj ponownie za {{time}}",
     "updatePassword": "Zmień hasło",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "Wygląda na to, że ten szlak nie istnieje. Spokojnie - każda wielka przygoda ma swoje objazdy! Wróćmy na właściwą drogę.",
-    "404Title": "Ups! To już poza utartym szlakiem",
+    "404Message": "W adresie może być literówka albo strona została usunięta.",
+    "404Title": "Ta strona nie istnieje",
     "boundary": {
       "detailsTitle": "Szczegóły błędu (tryb deweloperski)",
       "errorLabel": "Błąd",
@@ -395,7 +374,7 @@
     "goHome": "Strona główna",
     "needHelp": "Potrzebujesz pomocy?",
     "pageNotFound": "Strona nie znaleziona",
-    "popularPages": "Kontynuuj podróż",
+    "popularPages": "Strony, których ludzie szukają",
     "somethingWentWrong": "Coś poszło nie tak",
     "route": {
       "message": "Przepraszamy, na tej stronie wystąpił nieoczekiwany błąd."
@@ -709,7 +688,7 @@
       "headlineAccent": "Wszystko w jednym miejscu.",
       "searchButton": "Szukaj pracy",
       "searchLabel": "Szukaj pracy",
-      "subline": "Znajdź pracę, zdobądź sprzęt, podziel się przejazdem, zaplanuj wyjazd i zapytaj ludzi, którzy już tam byli.",
+      "subline": "Praca sezonowa, używany sprzęt i przejazdy dla ludzi na working holiday. A gdy czegoś nie wiesz, pytasz kogoś, kto zna to miejsce.",
       "keywordPlaceholder": "Stanowisko, firma lub miejsce",
       "shortcuts": "Szybkie wyszukiwania",
       "explore": "Poznaj portal",
@@ -723,7 +702,7 @@
     },
     "seo": {
       "description": "Praca sezonowa i working holiday, używany sprzęt i pojazdy, wypożyczanie sprzętu, wspólne przejazdy, plany podróży i rady podróżników. Przeglądanie za darmo.",
-      "title": "Praca, podróże i życie za granicą w jednym miejscu"
+      "title": "Working holiday: praca, sprzęt i przejazdy"
     },
     "stats": {
       "daily": {
@@ -773,7 +752,7 @@
       },
       "rentals": {
         "title": "Wypożyczanie sprzętu",
-        "text": "Pożycz namiot lub deskę na kilka dni zamiast kupować."
+        "text": "Namioty, deski i narzędzia na dni."
       },
       "rides": {
         "title": "Wspólne przejazdy",
@@ -789,24 +768,24 @@
       }
     },
     "value": {
-      "title": "Z tobą",
-      "titleAccent": "przez całą drogę",
+      "title": "Kiedy się",
+      "titleAccent": "przydaje",
       "before": {
-        "title": "Zanim wyjedziesz",
-        "text": "Porównaj oferty pracy, poczytaj o wizach, policz budżet i odhacz listę."
+        "title": "Przed wylotem",
+        "text": "Sprawdź, kto może dostać wizę i ile ona kosztuje. Kalkulator budżetu pokaże potem, ile zostałoby ci po kilku miesiącach pracy."
       },
       "on": {
-        "title": "W drodze",
-        "text": "Znajdź przejazd, pożycz lub kup sprzęt i zapytaj ludzi, którzy znają to miejsce."
+        "title": "Gdy już tam jesteś",
+        "text": "Może w weekend ktoś jedzie w twoją stronę, a namiot da się pożyczyć."
       },
       "back": {
-        "title": "Gdy ruszasz dalej",
-        "text": "Sprzedaj to, czego już nie potrzebujesz, opowiedz swoją historię i pomóż tym, którzy przyjadą po tobie."
+        "title": "Przed powrotem do domu",
+        "text": "Sprzedaj samochód i sprzęt ludziom, którzy właśnie przyjechali. W poradniku o samochodach znajdziesz, jakich papierów potrzebuje kupujący."
       }
     },
     "ai": {
       "title": "Działa z twoim asystentem AI",
-      "text": "Korzystasz już z asystenta AI? Połącz go z Backpacker Portal i pozwól mu przejrzeć aktualne oferty pracy i sprzęt. Za darmo i bez konta.",
+      "text": "Jeśli korzystasz już z asystenta AI, możesz połączyć go z Backpacker Portal. Będzie wtedy szukać za ciebie w aktualnych ofertach pracy i sprzętu. To nic nie kosztuje i nie wymaga konta.",
       "example": "„Znajdź pracę sezonową w Australii z zakwaterowaniem, którą mogę zacząć w marcu”.",
       "note": "To, których asystentów można połączyć i czy potrafią regularnie powtarzać wyszukiwanie, zależy od nich. Sami nie wysyłamy takich powiadomień.",
       "link": "Jak go połączyć"
@@ -1383,7 +1362,7 @@
       "noListingsWithLocation": "Brak ogłoszeń z danymi o lokalizacji",
       "viewDetails": "Zobacz szczegóły"
     },
-    "subtitle": "Znajdź wszystko, czego potrzebujesz na wyprawę z plecakiem",
+    "subtitle": "Sprzęt i pojazdy sprzedawane przez podróżników",
     "title": "Rynek backpackerów",
     "viewToggle": {
       "combined": "Łączony",
@@ -1500,7 +1479,7 @@
     "bio": "O mnie",
     "bioPlaceholder": "Opowiedz o sobie i swoich podróżniczych marzeniach...",
     "createProfile": "Utwórz profil",
-    "createProfilePrompt": "Utwórz profil i rozpocznij swoją przygodę z plecakiem.",
+    "createProfilePrompt": "Utwórz profil, żeby inni wiedzieli, kto do nich pisze.",
     "createSuccess": "Profil utworzony",
     "dateOfBirth": "Data urodzenia",
     "displayName": "Nazwa wyświetlana",
@@ -1632,7 +1611,7 @@
       "error": "Nie udało się usunąć planu podróży. Spróbuj ponownie.",
       "confirm": "Na pewno usunąć ten plan podróży?"
     },
-    "description": "Planuj wyprawy z plecakiem i poznawaj innych podróżników",
+    "description": "Plany podróży udostępnione publicznie przez członków",
     "duration": "Czas trwania",
     "endOfList": "To już wszystkie plany podróży",
     "filters": {
@@ -1721,7 +1700,7 @@
       "success": "Dziennik podróży usunięty",
       "title": "Usunąć dziennik podróży?"
     },
-    "description": "Odkryj przygody i doświadczenia podróżników z całego świata",
+    "description": "Podróże opisane przez tych, którzy je odbyli",
     "detail": {
       "author": "Autor",
       "photos": "Zdjęcia",

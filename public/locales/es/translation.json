@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "Conecta con otros viajeros y comparte experiencias.",
+        "description": "Preguntas sobre lugares, planes de viaje e historias de los miembros.",
         "title": "Comunidad viajera"
       },
       "jobs": {
-        "description": "Encuentra trabajo en el extranjero para viajar y ganar dinero.",
+        "description": "Trabajos de temporada y working holiday por país, sector y lo que ofrecen.",
         "title": "Trabajos en todo el mundo"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "Vehículos para viajeros",
-        "buySellDescription": "Compra o vende un vehículo para tu aventura."
+        "buySellDescription": "Coches, furgonetas y equipo que venden los miembros."
       }
     },
     "hero": {
-      "description": "Conectamos a los viajeros con oportunidades que cambian vidas y abren nuevos horizontes.",
-      "subtitle": "Tu puerta de entrada a trabajos, vehículos y una comunidad de viajeros de todo el mundo",
+      "description": "Puedes mirar sin cuenta. La mayoría de los trabajos vienen de otras webs y enlazamos al original.",
+      "subtitle": "Trabajo, equipo y coches para quienes hacen una working holiday",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "Queremos que cada viajero pueda encontrar trabajo, transporte y comunidad en cualquier parte del mundo. Creemos que viajar debe ser accesible, seguro y enriquecedor para todos.",
-      "title": "Nuestra misión"
+      "description": "La bolsa de trabajo es la parte más grande. Los miembros añaden anuncios, viajes y respuestas a las preguntas de otros.",
+      "title": "Qué hay aquí"
     },
     "story": {
-      "description": "BackpackerPortal nació del deseo de hacer que viajar sea más accesible y sencillo. Como antiguos viajeros, tuvimos problemas para encontrar trabajo y transporte y para conectar con las comunidades locales.",
-      "title": "Nuestra historia",
-      "vision": "Hoy estamos creando una plataforma que resuelve estos problemas y permite a cada viajero vivir su sueño de aventura y descubrimiento."
-    },
-    "values": {
-      "innovation": {
-        "description": "Mejoramos continuamente nuestra plataforma según las necesidades de los usuarios.",
-        "title": "Innovación"
-      },
-      "passion": {
-        "description": "Entendemos las ganas de aventura y de vivir cosas nuevas.",
-        "title": "Pasión por viajar"
-      },
-      "quality": {
-        "title": "Calidad del servicio",
-        "sourcesDescription": "Los anuncios provienen de fuentes públicas de empleo y de nuestros miembros. No verificamos cada uno, así que revisa los detalles antes de comprometerte."
-      },
-      "title": "Nuestros valores",
-      "transparency": {
-        "description": "Toda la información es clara y comprensible.",
-        "title": "Transparencia"
-      }
+      "title": "Quién lleva la web"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Continuar con Google",
     "signOut": "Cerrar sesión",
     "signUp": "Registrarse",
-    "signUpDescription": "Crea una cuenta para comenzar tu viaje de mochilero",
+    "signUpDescription": "Con una cuenta puedes guardar trabajos, escribir a miembros y publicar tus anuncios.",
     "tooManyAttempts": "Demasiados intentos de inicio de sesión. Por favor intenta más tarde.",
     "tryAgainIn": "Intenta de nuevo en {{time}}",
     "updatePassword": "Actualizar contraseña",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "Parece que este sendero no existe. Tranquilo: ¡toda gran aventura tiene algún desvío! Volvamos al camino.",
-    "404Title": "¡Ups! Te has salido del camino",
+    "404Message": "Puede que la dirección esté mal escrita o que la página se haya eliminado.",
+    "404Title": "Esta página no existe",
     "boundary": {
       "detailsTitle": "Detalles del error (desarrollo)",
       "errorLabel": "Error",
@@ -395,7 +374,7 @@
     "goHome": "Ir al inicio",
     "needHelp": "¿Necesitas ayuda?",
     "pageNotFound": "Página no encontrada",
-    "popularPages": "Continúa tu viaje",
+    "popularPages": "Páginas que la gente busca",
     "somethingWentWrong": "Algo salió mal",
     "route": {
       "message": "Lo sentimos, se ha producido un error inesperado en esta página."
@@ -709,7 +688,7 @@
       "headlineAccent": "Todo en un solo lugar.",
       "searchButton": "Buscar trabajos",
       "searchLabel": "Buscar trabajos",
-      "subline": "Encuentra trabajo, consigue tu equipo, comparte coche, planea el viaje y pregunta a quien ya estuvo allí.",
+      "subline": "Trabajos de temporada, equipo de segunda mano y viajes compartidos para quienes hacen una working holiday. Y si tienes dudas, preguntas a alguien que conoce el lugar.",
       "keywordPlaceholder": "Puesto, empresa o lugar",
       "shortcuts": "Búsquedas rápidas",
       "explore": "Explorar el portal",
@@ -723,7 +702,7 @@
     },
     "seo": {
       "description": "Trabajos de temporada y working holiday, equipo y vehículos de segunda mano, equipo prestado, viajes compartidos, rutas y consejos de viajeros. Consulta gratis.",
-      "title": "Trabajo, viajes y vida en el extranjero en un solo lugar"
+      "title": "Working holiday: trabajo, equipo y viajes compartidos"
     },
     "stats": {
       "daily": {
@@ -773,7 +752,7 @@
       },
       "rentals": {
         "title": "Equipo prestado",
-        "text": "Pide prestada una tienda o una tabla unos días en vez de comprarla."
+        "text": "Tiendas, tablas y herramientas por días."
       },
       "rides": {
         "title": "Viajes compartidos",
@@ -789,24 +768,24 @@
       }
     },
     "value": {
-      "title": "Contigo",
-      "titleAccent": "todo el camino",
+      "title": "Cuándo",
+      "titleAccent": "te sirve",
       "before": {
-        "title": "Antes de salir",
-        "text": "Compara trabajos, infórmate sobre visados, calcula tu presupuesto y completa una lista."
+        "title": "Antes de volar",
+        "text": "Mira quién puede pedir el visado y cuánto cuesta. La calculadora muestra después cuánto te quedaría tras unos meses de trabajo."
       },
       "on": {
-        "title": "En ruta",
-        "text": "Encuentra coche compartido, pide prestado o compra equipo y pregunta a quien conoce el lugar."
+        "title": "Cuando ya estás allí",
+        "text": "Quizá alguien va en tu dirección el fin de semana, y la tienda te la pueden prestar."
       },
       "back": {
-        "title": "Cuando sigues adelante",
-        "text": "Vende lo que ya no necesitas, cuenta tu historia y ayuda a quienes vienen después."
+        "title": "Antes de volver a casa",
+        "text": "Vende el coche y el equipo a quienes acaban de llegar. La guía del coche dice qué papeles necesita el comprador."
       }
     },
     "ai": {
       "title": "Funciona con tu asistente de IA",
-      "text": "¿Ya usas un asistente de IA? Conéctalo a Backpacker Portal y deja que busque por ti entre los trabajos y el equipo actuales. Gratis y sin cuenta.",
+      "text": "Si ya usas un asistente de IA, puedes conectarlo a Backpacker Portal. Así buscará por ti entre los trabajos y el equipo actuales. No cuesta nada y no hace falta cuenta.",
       "example": "«Busca trabajos de temporada en Australia con alojamiento para empezar en marzo.»",
       "note": "Qué asistentes se pueden conectar y si pueden repetir una búsqueda de forma programada depende de cada asistente. Nosotros no enviamos esos avisos.",
       "link": "Cómo conectarlo"
@@ -1381,7 +1360,7 @@
       "noListingsWithLocation": "No hay anuncios con datos de ubicación",
       "viewDetails": "Ver detalles"
     },
-    "subtitle": "Encuentra todo lo que necesitas para tus aventuras de mochilero",
+    "subtitle": "Equipo y vehículos que venden viajeros",
     "title": "Mercado de mochileros",
     "viewToggle": {
       "combined": "Combinada",
@@ -1676,7 +1655,7 @@
     "bio": "Sobre mí",
     "bioPlaceholder": "Cuéntanos sobre ti y tus sueños de viaje...",
     "createProfile": "Crear perfil",
-    "createProfilePrompt": "Crea un perfil y empieza tu aventura de mochilero.",
+    "createProfilePrompt": "Crea un perfil para que los demás sepan quién les escribe.",
     "createSuccess": "Perfil creado correctamente",
     "dateOfBirth": "Fecha de nacimiento",
     "displayName": "Nombre visible",
@@ -1808,7 +1787,7 @@
       "error": "No se pudo eliminar el plan de viaje. Inténtalo de nuevo.",
       "confirm": "¿Seguro que quieres eliminar este plan de viaje?"
     },
-    "description": "Planifica tus aventuras de mochilero y conéctate con otros viajeros",
+    "description": "Planes de viaje que los miembros han hecho públicos",
     "duration": "Duración",
     "endOfList": "Ya has visto todos los planes de viaje",
     "filters": {
@@ -1897,7 +1876,7 @@
       "success": "Diario de viaje eliminado correctamente",
       "title": "¿Eliminar diario de viaje?"
     },
-    "description": "Explora aventuras y experiencias de viajeros de todo el mundo",
+    "description": "Viajes contados por quienes los hicieron",
     "detail": {
       "author": "Autor",
       "photos": "Fotos",

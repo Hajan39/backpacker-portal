@@ -335,7 +335,7 @@ const TravelPage: React.FC = () => {
         createButton={createButton}
         description={t(
           "travel.description",
-          "Plan your backpacking adventures and connect with fellow travelers"
+          "Trip plans that members made public"
         )}
         error={
           isError || isMyPlansError

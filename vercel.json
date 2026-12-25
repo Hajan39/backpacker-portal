@@ -176,6 +176,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/ai",
+      "destination": "/app.html"
+    },
+    {
       "source": "/safety",
       "destination": "/app.html"
     },

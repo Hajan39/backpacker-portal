@@ -1,10 +1,12 @@
 # Backpacker Portal
 
-> Free job board for people who work while travelling: working-holiday,
-> seasonal, hospitality, farm, ski and tourism jobs, mostly in New Zealand,
-> Australia, Canada, the United Kingdom and the United States. Refreshed daily;
-> jobs that are not traveller work are filtered out. No account is needed to
-> browse; people apply on the original posting.
+> Jobs, gear and shared rides for people who work and live abroad for a while.
+> The job board has working-holiday, seasonal, hospitality, farm, ski and
+> tourism jobs, mostly in New Zealand, Australia, Canada, the United Kingdom and
+> the United States. It is refreshed daily and jobs that are not traveller work
+> are filtered out. Members also sell and lend gear, plan trips and answer
+> questions. No account is needed to browse; people apply on the original
+> posting.
 
 ## For AI assistants
 

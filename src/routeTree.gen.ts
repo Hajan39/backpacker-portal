@@ -12,6 +12,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SplatRouteImport } from './routes/$splat'
+import { Route as AiRouteImport } from './routes/ai'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as NearbyRouteImport } from './routes/nearby'
@@ -104,6 +105,11 @@ const IndexLazyRoute = IndexLazyRouteImport.update({
 const SplatRoute = SplatRouteImport.update({
   id: '/$splat',
   path: '/$splat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiRoute = AiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityLazyRoute = CommunityLazyRouteImport.update({
@@ -509,6 +515,7 @@ const TravelLogsLogIdEditRoute = TravelLogsLogIdEditRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
   '/$splat': typeof SplatRoute
+  '/ai': typeof AiRoute
   '/feedback': typeof FeedbackRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/nearby': typeof NearbyRoute
@@ -587,6 +594,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
   '/$splat': typeof SplatRoute
+  '/ai': typeof AiRoute
   '/feedback': typeof FeedbackRoute
   '/nearby': typeof NearbyRoute
   '/safety': typeof SafetyRoute
@@ -661,6 +669,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexLazyRoute
   '/$splat': typeof SplatRoute
+  '/ai': typeof AiRoute
   '/feedback': typeof FeedbackRoute
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/nearby': typeof NearbyRoute
@@ -741,6 +750,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$splat'
+    | '/ai'
     | '/feedback'
     | '/marketplace'
     | '/nearby'
@@ -819,6 +829,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$splat'
+    | '/ai'
     | '/feedback'
     | '/nearby'
     | '/safety'
@@ -892,6 +903,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$splat'
+    | '/ai'
     | '/feedback'
     | '/marketplace'
     | '/nearby'
@@ -971,6 +983,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexLazyRoute: typeof IndexLazyRoute
   SplatRoute: typeof SplatRoute
+  AiRoute: typeof AiRoute
   FeedbackRoute: typeof FeedbackRoute
   MarketplaceRoute: typeof MarketplaceRouteWithChildren
   NearbyRoute: typeof NearbyRoute
@@ -1047,6 +1060,13 @@ declare module '@tanstack/react-router' {
       path: '/$splat'
       fullPath: '/$splat'
       preLoaderRoute: typeof SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai': {
+      id: '/ai'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof AiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -1649,6 +1669,7 @@ const MeListingsRouteWithChildren = MeListingsRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
   SplatRoute: SplatRoute,
+  AiRoute: AiRoute,
   FeedbackRoute: FeedbackRoute,
   MarketplaceRoute: MarketplaceRouteWithChildren,
   NearbyRoute: NearbyRoute,

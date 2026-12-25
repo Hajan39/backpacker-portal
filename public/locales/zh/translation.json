@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "结识其他旅行者，分享经历。",
+        "description": "关于各地的提问、行程计划和会员写的游记。",
         "title": "旅行者社区"
       },
       "jobs": {
-        "description": "在国外找工作，边旅行边赚钱。",
+        "description": "按国家、行业和待遇查找季节性和打工度假工作。",
         "title": "世界各地的工作"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "旅行者的车辆",
-        "buySellDescription": "为你的冒险之旅买车或卖车。"
+        "buySellDescription": "会员出售的汽车、面包车和装备。"
       }
     },
     "hero": {
-      "description": "我们为旅行者牵线搭桥，带来改变人生、开拓视野的机会。",
-      "subtitle": "通向工作、车辆和全球旅行者社区的大门",
+      "description": "无需账号即可浏览。大部分职位来自其他招聘网站，我们会链接到原始页面。",
+      "subtitle": "为打工度假的人提供工作、装备和车辆",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "我们希望让每位旅行者无论身在何处，都能找到工作、交通工具和社区。我们相信，旅行应该让每个人都能参与、安全又充实。",
-      "title": "我们的使命"
+      "description": "网站最大的部分是职位信息。会员发布广告和拼车，也回答其他人的问题。",
+      "title": "这里有什么"
     },
     "story": {
-      "description": "BackpackerPortal 源于让旅行更容易、更触手可及的愿望。我们自己也曾是旅行者，在找工作、解决交通和融入当地社区时都遇到过难题。",
-      "title": "我们的故事",
-      "vision": "如今，我们正在打造一个解决这些问题的平台，让每位旅行者都能实现冒险与探索的梦想。"
-    },
-    "values": {
-      "innovation": {
-        "description": "我们根据用户需求不断改进平台。",
-        "title": "创新"
-      },
-      "passion": {
-        "description": "我们理解人们对冒险和新体验的向往。",
-        "title": "热爱旅行"
-      },
-      "quality": {
-        "title": "服务质量",
-        "sourcesDescription": "信息来自公开招聘源和我们的会员。我们不会逐条核实，做决定前请仔细确认详情。"
-      },
-      "title": "我们的价值观",
-      "transparency": {
-        "description": "所有信息清晰易懂。",
-        "title": "透明"
-      }
+      "title": "网站由谁运营"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "使用 Google 登录",
     "signOut": "退出",
     "signUp": "注册",
-    "signUpDescription": "创建账号，开启你的背包旅程",
+    "signUpDescription": "有了账号，您可以收藏职位、给会员写信并发布自己的广告。",
     "tooManyAttempts": "登录尝试次数过多，请稍后再试。",
     "tryAgainIn": "请在 {{time}} 后重试",
     "updatePassword": "更新密码",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "这条小路似乎并不存在。别担心，精彩的冒险总免不了绕点弯路！我们带你回到正轨。",
-    "404Title": "哎呀！你走偏了",
+    "404Message": "地址可能输入有误，或者页面已被删除。",
+    "404Title": "没有这个页面",
     "boundary": {
       "detailsTitle": "错误详情（开发环境）",
       "errorLabel": "错误",
@@ -395,7 +374,7 @@
     "goHome": "回到首页",
     "needHelp": "需要帮助？",
     "pageNotFound": "页面未找到",
-    "popularPages": "继续你的旅程",
+    "popularPages": "大家常找的页面",
     "somethingWentWrong": "出错了",
     "route": {
       "message": "抱歉，此页面发生了意外错误。"
@@ -709,7 +688,7 @@
       "headlineAccent": "一站全搞定。",
       "searchButton": "搜索工作",
       "searchLabel": "搜索工作",
-      "subline": "找工作、备装备、拼车、规划行程，还能向去过的人请教。",
+      "subline": "为打工度假的人提供季节性工作、二手装备和拼车信息。有不清楚的地方，可以问问熟悉当地的人。",
       "keywordPlaceholder": "职位、公司或地点",
       "shortcuts": "快捷搜索",
       "explore": "浏览网站",
@@ -723,7 +702,7 @@
     },
     "seo": {
       "description": "打工度假和季节性工作、二手装备和车辆、装备借用、拼车、行程规划以及旅行者的建议。免费浏览。",
-      "title": "海外工作、旅行和生活，一站全搞定"
+      "title": "打工度假：工作、装备和拼车"
     },
     "stats": {
       "daily": {
@@ -773,7 +752,7 @@
       },
       "rentals": {
         "title": "借用装备",
-        "text": "帐篷或滑板不必买，借几天就好。"
+        "text": "帐篷、滑板和工具，按天借用。"
       },
       "rides": {
         "title": "拼车",
@@ -789,24 +768,24 @@
       }
     },
     "value": {
-      "title": "一路",
-      "titleAccent": "陪伴您",
+      "title": "什么时候",
+      "titleAccent": "用得上",
       "before": {
-        "title": "出发之前",
-        "text": "比较职位，了解签证，计算预算，逐项核对清单。"
+        "title": "登机之前",
+        "text": "了解谁可以申请签证、费用是多少。预算计算器会算出工作几个月后能剩下多少钱。"
       },
       "on": {
-        "title": "在路上",
-        "text": "寻找拼车，借用或购买装备，向熟悉当地的人请教。"
+        "title": "到了当地",
+        "text": "周末也许有人和您同路，帐篷也可以借。"
       },
       "back": {
-        "title": "继续前行时",
-        "text": "卖掉不再需要的东西，分享您的故事，为后来的人解答。"
+        "title": "回国之前",
+        "text": "把车和装备卖给刚到的人。买家需要哪些文件，车辆指南里都有说明。"
       }
     },
     "ai": {
       "title": "可与您的 AI 助手配合使用",
-      "text": "已经在用 AI 助手了吗？把它连接到 Backpacker Portal，让它替您查看最新的职位和装备。免费，无需账号。",
+      "text": "如果您已经在用 AI 助手，可以把它连接到 Backpacker Portal，让它替您搜索当前的职位和装备。不收费，也不需要账号。",
       "example": "“帮我找澳大利亚提供住宿、三月可以上岗的季节性工作。”",
       "note": "哪些助手可以连接，以及能否定期重复搜索，取决于助手本身。我们不会发送这类提醒。",
       "link": "查看连接方法"
@@ -1379,7 +1358,7 @@
       "noListingsWithLocation": "暂无带位置数据的信息",
       "viewDetails": "查看详情"
     },
-    "subtitle": "背包冒险所需的一切，都能在这里找到",
+    "subtitle": "旅行者出售的装备和车辆",
     "title": "背包客市场",
     "viewToggle": {
       "combined": "组合",
@@ -1496,7 +1475,7 @@
     "bio": "关于我",
     "bioPlaceholder": "介绍一下你自己和你的旅行梦想...",
     "createProfile": "创建个人资料",
-    "createProfilePrompt": "创建个人资料，开启你的背包旅程。",
+    "createProfilePrompt": "请创建个人资料，让别人知道是谁在联系他们。",
     "createSuccess": "个人资料创建成功",
     "dateOfBirth": "出生日期",
     "displayName": "显示名称",
@@ -1628,7 +1607,7 @@
       "error": "旅行计划删除失败，请重试。",
       "confirm": "确定要删除这个旅行计划吗？"
     },
-    "description": "规划你的背包冒险，结识同路的旅行者",
+    "description": "会员公开的行程计划",
     "duration": "时长",
     "endOfList": "所有旅行计划你都看完了",
     "filters": {
@@ -1717,7 +1696,7 @@
       "success": "旅行日志已删除",
       "title": "删除旅行日志？"
     },
-    "description": "探索来自世界各地旅行者的冒险和经历",
+    "description": "由亲历者写下的旅程",
     "detail": {
       "author": "作者",
       "photos": "照片",

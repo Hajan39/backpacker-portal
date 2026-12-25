@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "Spojte se s ostatními cestovateli a sdílejte zkušenosti.",
+        "description": "Otázky k místům, plány cest a zážitky, které píšou členové.",
         "title": "Komunita cestovatelů"
       },
       "jobs": {
-        "description": "Najděte práci v zahraničí, která vám umožní cestovat a vydělat si peníze.",
+        "description": "Sezónní a working holiday práce podle země, oboru a toho, co nabízí.",
         "title": "Práce po celém světě"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "Vozidla pro cestovatele",
-        "buySellDescription": "Kupte nebo prodejte vozidlo pro své dobrodružství."
+        "buySellDescription": "Auta, dodávky a vybavení, které prodávají členové."
       }
     },
     "hero": {
-      "description": "Spojujeme cestovatele s příležitostmi, které mění životy a otevírají nové obzory.",
-      "subtitle": "Vaše brána k práci, vozidlům a komunitě cestovatelů po celém světě",
+      "description": "Prohlížet můžete bez účtu. Většina nabídek práce pochází z jiných webů a vždy odkazujeme na originál.",
+      "subtitle": "Práce, vybavení a auta pro lidi na working holiday",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "Chceme umožnit každému cestovateli najít práci, dopravu a komunitu kdekoli na světě. Věříme, že cestování by mělo být dostupné, bezpečné a obohacující pro všechny.",
-      "title": "Naše mise"
+      "description": "Největší část webu tvoří nabídky práce. Členové přidávají inzeráty, jízdy a odpovědi na otázky ostatních.",
+      "title": "Co tu najdete"
     },
     "story": {
-      "description": "BackpackerPortal vznikl z touhy po tom, aby cestování bylo dostupnější a jednodušší. Jako bývalí cestovatelé jsme zažili problémy s hledáním práce, dopravy a spojení s místní komunitou.",
-      "title": "Náš příběh",
-      "vision": "Dnes budujeme platformu, která tyto problémy řeší a umožňuje každému cestovateli žít svůj sen o dobrodružství a objevování."
-    },
-    "values": {
-      "innovation": {
-        "description": "Neustále vylepšujeme naši platformu podle potřeb uživatelů.",
-        "title": "Inovace"
-      },
-      "passion": {
-        "description": "Rozumíme touze po dobrodružství a nových zkušenostech.",
-        "title": "Vášeň pro cestování"
-      },
-      "quality": {
-        "title": "Kvalita služeb",
-        "sourcesDescription": "Nabídky pocházejí z veřejných zdrojů a od našich členů. Neověřujeme každou z nich, proto si údaje před závazkem zkontrolujte."
-      },
-      "title": "Naše hodnoty",
-      "transparency": {
-        "description": "Všechny informace jsou jasné a srozumitelné.",
-        "title": "Transparentnost"
-      }
+      "title": "Kdo web provozuje"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Pokračovat s Google",
     "signOut": "Odhlášení",
     "signUp": "Registrace",
-    "signUpDescription": "Vytvořte si účet a začněte svou backpackerskou cestu",
+    "signUpDescription": "S účtem si můžete ukládat nabídky, psát členům a přidávat vlastní inzeráty.",
     "tooManyAttempts": "Příliš mnoho pokusů o přihlášení. Zkuste to prosím později.",
     "tryAgainIn": "Zkuste to znovu za {{time}}",
     "updatePassword": "Změnit heslo",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "Tahle stránka neexistuje. Nevadí, každé dobrodružství má pár zajížděk. Vrátíme vás na správnou cestu.",
-    "404Title": "Ups! Tudy cesta nevede",
+    "404Message": "V adrese může být překlep, nebo jsme stránku odstranili.",
+    "404Title": "Tato stránka neexistuje",
     "boundary": {
       "detailsTitle": "Detaily chyby (vývoj)",
       "errorLabel": "Chyba",
@@ -395,7 +374,7 @@
     "goHome": "Domů",
     "needHelp": "Potřebujete pomoc?",
     "pageNotFound": "Stránka nenalezena",
-    "popularPages": "Pokračuj v cestě",
+    "popularPages": "Stránky, které lidé hledají",
     "somethingWentWrong": "Něco se pokazilo",
     "route": {
       "message": "Omlouváme se, ale na této stránce nastala neočekávaná chyba."
@@ -709,7 +688,7 @@
       "headlineAccent": "Na jednom místě.",
       "searchButton": "Hledat práci",
       "searchLabel": "Hledat práci",
-      "subline": "Najděte si práci, pořiďte vybavení, sdílejte jízdu, naplánujte cestu a zeptejte se lidí, kteří tam byli.",
+      "subline": "Sezónní práce, vybavení z druhé ruky a spolujízdy pro lidi na working holiday. A když si nevíte rady, zeptáte se někoho, kdo to tam zná.",
       "keywordPlaceholder": "Pozice, firma nebo místo",
       "shortcuts": "Rychlá hledání",
       "explore": "Prozkoumat portál",
@@ -723,7 +702,7 @@
     },
     "seo": {
       "description": "Working holiday a sezónní práce, vybavení a auta z druhé ruky, půjčování vybavení, spolujízdy, plánování cest a rady cestovatelů. Prohlížení zdarma.",
-      "title": "Práce, cestování a život v zahraničí na jednom místě"
+      "title": "Working holiday: práce, vybavení a spolujízdy"
     },
     "stats": {
       "daily": {
@@ -773,7 +752,7 @@
       },
       "rentals": {
         "title": "Půjčovna vybavení",
-        "text": "Stan nebo prkno si na pár dní půjčte, místo abyste je kupovali."
+        "text": "Stany, prkna a nářadí na den i na týden."
       },
       "rides": {
         "title": "Spolujízdy",
@@ -789,24 +768,24 @@
       }
     },
     "value": {
-      "title": "S vámi",
-      "titleAccent": "po celou cestu",
+      "title": "Kdy se vám",
+      "titleAccent": "to hodí",
       "before": {
-        "title": "Než vyrazíte",
-        "text": "Porovnejte nabídky práce, přečtěte si o vízech, spočítejte rozpočet a odškrtejte si seznam."
+        "title": "Než odletíte",
+        "text": "Přečtěte si, kdo dostane vízum a kolik stojí. Kalkulačka rozpočtu pak ukáže, kolik by vám zbylo po pár měsících práce."
       },
       "on": {
-        "title": "Na cestě",
-        "text": "Najděte spolujízdu, půjčte si nebo kupte vybavení a zeptejte se těch, kdo to tam znají."
+        "title": "Když už tam jste",
+        "text": "O víkendu možná někdo jede stejným směrem a stan si můžete půjčit."
       },
       "back": {
-        "title": "Když jedete dál",
-        "text": "Prodejte, co už nepotřebujete, podělte se o zážitky a poraďte těm, kdo přijedou po vás."
+        "title": "Než se vrátíte domů",
+        "text": "Auto a vybavení prodáte lidem, kteří právě přijeli. V průvodci prodejem auta najdete, jaké papíry kupující potřebuje."
       }
     },
     "ai": {
       "title": "Funguje s vaším AI asistentem",
-      "text": "Používáte už AI asistenta? Propojte ho s Backpacker Portalem a nechte ho projít aktuální práci a vybavení za vás. Zdarma a bez účtu.",
+      "text": "Pokud už používáte AI asistenta, můžete ho propojit s Backpacker Portalem. Bude pak za vás hledat v aktuálních nabídkách práce a vybavení. Nic to nestojí a účet nepotřebujete.",
       "example": "„Najdi sezónní práci v Austrálii s ubytováním, kam můžu nastoupit v březnu.“",
       "note": "Které asistenty lze propojit a jestli umějí hledání pravidelně opakovat, záleží na nich. Sami tato upozornění neposíláme.",
       "link": "Jak ho propojit"
@@ -1382,7 +1361,7 @@
       "noListingsWithLocation": "Žádné inzeráty s lokací k zobrazení",
       "viewDetails": "Zobrazit detail"
     },
-    "subtitle": "Najděte vše, co potřebujete pro své backpackerské dobrodružství",
+    "subtitle": "Vybavení a auta, která prodávají cestovatelé",
     "title": "Tržiště backpackerů",
     "viewToggle": {
       "combined": "Kombinovaný",
@@ -1677,7 +1656,7 @@
     "bio": "O mně",
     "bioPlaceholder": "Řekněte nám o sobě a svých cestovatelských snech...",
     "createProfile": "Vytvořit profil",
-    "createProfilePrompt": "Vytvořte si profil a začněte svou backpackerskou cestu.",
+    "createProfilePrompt": "Vytvořte si profil, ať ostatní vědí, kdo jim píše.",
     "createSuccess": "Profil byl úspěšně vytvořen",
     "dateOfBirth": "Datum narození",
     "displayName": "Zobrazované jméno",
@@ -1934,7 +1913,7 @@
       "error": "Nepodařilo se smazat cestovní plán. Zkuste to prosím znovu.",
       "confirm": "Opravdu chcete tento cestovní plán smazat?"
     },
-    "description": "Plánujte své backpackerské dobrodružství a spojte se s dalšími cestovateli",
+    "description": "Plány cest, které členové zveřejnili",
     "duration": "Doba trvání",
     "endOfList": "To jsou všechny cestovní plány",
     "filters": {
@@ -2023,7 +2002,7 @@
       "success": "Cestovatelský příběh byl úspěšně smazán",
       "title": "Smazat cestovatelský příběh?"
     },
-    "description": "Prozkoumejte dobrodružství a zážitky cestovatelů z celého světa",
+    "description": "Cesty popsané lidmi, kteří je projeli",
     "detail": {
       "author": "Autor",
       "photos": "Fotografie",

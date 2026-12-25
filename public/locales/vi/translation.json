@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "Kết nối với những lữ khách khác và chia sẻ trải nghiệm.",
+        "description": "Câu hỏi về địa điểm, kế hoạch chuyến đi và chuyện kể của thành viên.",
         "title": "Cộng đồng lữ khách"
       },
       "jobs": {
-        "description": "Tìm việc ở nước ngoài để vừa đi du lịch vừa kiếm tiền.",
+        "description": "Việc thời vụ và working holiday theo quốc gia, ngành và quyền lợi.",
         "title": "Việc làm khắp thế giới"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "Xe cho lữ khách",
-        "buySellDescription": "Mua hoặc bán xe cho chuyến phiêu lưu của bạn."
+        "buySellDescription": "Ô tô, xe van và đồ dùng do thành viên bán."
       }
     },
     "hero": {
-      "description": "Chúng tôi kết nối lữ khách với những cơ hội thay đổi cuộc đời và mở ra chân trời mới.",
-      "subtitle": "Cánh cửa đến với việc làm, xe cộ và cộng đồng lữ khách khắp thế giới",
+      "description": "Bạn có thể xem mà không cần tài khoản. Phần lớn việc làm lấy từ các trang khác và chúng tôi dẫn về tin gốc.",
+      "subtitle": "Việc làm, đồ dùng và xe cho người đi working holiday",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "Chúng tôi muốn mọi lữ khách đều có thể tìm được việc làm, phương tiện đi lại và cộng đồng ở bất cứ đâu trên thế giới. Chúng tôi tin rằng du lịch nên dễ tiếp cận, an toàn và đáng giá với tất cả mọi người.",
-      "title": "Sứ mệnh của chúng tôi"
+      "description": "Phần lớn nhất là tin tuyển dụng. Thành viên đăng tin, đăng chuyến đi chung và trả lời câu hỏi của nhau.",
+      "title": "Ở đây có gì"
     },
     "story": {
-      "description": "BackpackerPortal ra đời từ mong muốn giúp việc du lịch dễ tiếp cận và thuận tiện hơn. Từng là những người đi du lịch, chúng tôi đã gặp khó khăn khi tìm việc, tìm phương tiện và kết nối với cộng đồng địa phương.",
-      "title": "Câu chuyện của chúng tôi",
-      "vision": "Ngày nay, chúng tôi đang xây dựng một nền tảng giải quyết những vấn đề đó, để mọi lữ khách được sống trọn giấc mơ phiêu lưu và khám phá."
-    },
-    "values": {
-      "innovation": {
-        "description": "Chúng tôi liên tục cải tiến nền tảng dựa trên nhu cầu của người dùng.",
-        "title": "Đổi mới"
-      },
-      "passion": {
-        "description": "Chúng tôi hiểu niềm khao khát phiêu lưu và những trải nghiệm mới.",
-        "title": "Đam mê du lịch"
-      },
-      "quality": {
-        "title": "Chất lượng dịch vụ",
-        "sourcesDescription": "Tin đăng đến từ các nguồn tuyển dụng công khai và thành viên của chúng tôi. Chúng tôi không xác minh từng tin, vì vậy hãy kiểm tra kỹ thông tin trước khi quyết định."
-      },
-      "title": "Giá trị của chúng tôi",
-      "transparency": {
-        "description": "Mọi thông tin đều rõ ràng và dễ hiểu.",
-        "title": "Minh bạch"
-      }
+      "title": "Ai điều hành trang web"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Tiếp tục với Google",
     "signOut": "Đăng xuất",
     "signUp": "Đăng ký",
-    "signUpDescription": "Tạo tài khoản để bắt đầu hành trình du lịch bụi",
+    "signUpDescription": "Có tài khoản, bạn lưu được việc làm, nhắn cho thành viên và đăng tin của mình.",
     "tooManyAttempts": "Bạn đã thử đăng nhập quá nhiều lần. Vui lòng thử lại sau.",
     "tryAgainIn": "Thử lại sau {{time}}",
     "updatePassword": "Cập nhật mật khẩu",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "Có vẻ lối đi này không tồn tại. Đừng lo, chuyến phiêu lưu hay nào cũng có vài lần đi vòng! Để chúng tôi đưa bạn trở lại đúng đường.",
-    "404Title": "Ối! Bạn đi lạc đường mất rồi",
+    "404Message": "Có thể địa chỉ bị gõ sai hoặc trang đã bị xóa.",
+    "404Title": "Trang này không tồn tại",
     "boundary": {
       "detailsTitle": "Chi tiết lỗi (môi trường phát triển)",
       "errorLabel": "Lỗi",
@@ -395,7 +374,7 @@
     "goHome": "Trang chủ",
     "needHelp": "Cần giúp đỡ?",
     "pageNotFound": "Không tìm thấy trang",
-    "popularPages": "Tiếp tục hành trình",
+    "popularPages": "Các trang hay được tìm",
     "somethingWentWrong": "Đã xảy ra lỗi",
     "route": {
       "message": "Rất tiếc, đã xảy ra lỗi không mong muốn trên trang này."
@@ -709,7 +688,7 @@
       "headlineAccent": "Tất cả ở một nơi.",
       "searchButton": "Tìm việc",
       "searchLabel": "Tìm việc",
-      "subline": "Tìm việc, sắm đồ, đi chung xe, lên kế hoạch chuyến đi và hỏi những người đã từng đến đó.",
+      "subline": "Việc thời vụ, đồ cũ và xe đi chung cho người đi working holiday. Nếu chưa rõ điều gì, bạn có thể hỏi người đã quen nơi đó.",
       "keywordPlaceholder": "Công việc, công ty hoặc địa điểm",
       "shortcuts": "Tìm nhanh",
       "explore": "Khám phá trang web",
@@ -723,7 +702,7 @@
     },
     "seo": {
       "description": "Việc working holiday và thời vụ, đồ dùng và xe cũ, mượn đồ, đi chung xe, kế hoạch chuyến đi và lời khuyên từ người du lịch. Xem miễn phí.",
-      "title": "Việc làm, du lịch và cuộc sống ở nước ngoài tại một nơi"
+      "title": "Working holiday: việc làm, đồ dùng và xe đi chung"
     },
     "stats": {
       "daily": {
@@ -773,7 +752,7 @@
       },
       "rentals": {
         "title": "Mượn đồ",
-        "text": "Mượn lều hoặc ván vài ngày thay vì mua."
+        "text": "Lều, ván và dụng cụ, mượn theo ngày."
       },
       "rides": {
         "title": "Đi chung xe",
@@ -789,24 +768,24 @@
       }
     },
     "value": {
-      "title": "Cùng bạn",
-      "titleAccent": "suốt hành trình",
+      "title": "Khi nào",
+      "titleAccent": "bạn cần đến",
       "before": {
-        "title": "Trước khi đi",
-        "text": "So sánh việc làm, đọc về thị thực, tính ngân sách và hoàn thành danh sách chuẩn bị."
+        "title": "Trước khi bay",
+        "text": "Xem ai xin được thị thực và hết bao nhiêu tiền. Sau đó công cụ tính ngân sách cho biết bạn còn lại bao nhiêu sau vài tháng làm việc."
       },
       "on": {
-        "title": "Trên đường",
-        "text": "Tìm xe đi chung, mượn hoặc mua đồ và hỏi người hiểu nơi đó."
+        "title": "Khi đã đến nơi",
+        "text": "Cuối tuần có thể có người đi cùng hướng với bạn, còn lều thì mượn được."
       },
       "back": {
-        "title": "Khi bạn đi tiếp",
-        "text": "Bán những gì không còn cần, chia sẻ câu chuyện và giúp những người đến sau."
+        "title": "Trước khi về nước",
+        "text": "Bán xe và đồ cho người vừa đến. Hướng dẫn mua bán xe cho biết người mua cần giấy tờ gì."
       }
     },
     "ai": {
       "title": "Dùng được với trợ lý AI của bạn",
-      "text": "Bạn đã dùng trợ lý AI? Hãy kết nối với Backpacker Portal để trợ lý xem giúp bạn việc làm và đồ dùng mới nhất. Miễn phí và không cần tài khoản.",
+      "text": "Nếu bạn đã dùng trợ lý AI, bạn có thể kết nối với Backpacker Portal. Trợ lý sẽ tìm giúp bạn việc làm và đồ dùng hiện có. Không mất phí và không cần tài khoản.",
       "example": "“Tìm việc thời vụ ở Úc có chỗ ở, bắt đầu vào tháng 3.”",
       "note": "Trợ lý nào kết nối được và có thể lặp lại tìm kiếm theo lịch hay không tùy vào từng trợ lý. Chúng tôi không tự gửi các thông báo này.",
       "link": "Cách kết nối"
@@ -1379,7 +1358,7 @@
       "noListingsWithLocation": "Không có tin đăng nào kèm dữ liệu vị trí",
       "viewDetails": "Xem chi tiết"
     },
-    "subtitle": "Tìm mọi thứ bạn cần cho chuyến du lịch bụi",
+    "subtitle": "Đồ dùng và xe do người du lịch bán",
     "title": "Chợ của dân du lịch bụi",
     "viewToggle": {
       "combined": "Kết hợp",
@@ -1496,7 +1475,7 @@
     "bio": "Giới thiệu bản thân",
     "bioPlaceholder": "Kể về bản thân và những ước mơ du lịch của bạn...",
     "createProfile": "Tạo hồ sơ",
-    "createProfilePrompt": "Tạo hồ sơ và bắt đầu hành trình du lịch bụi.",
+    "createProfilePrompt": "Tạo hồ sơ để người khác biết ai đang nhắn cho họ.",
     "createSuccess": "Đã tạo hồ sơ",
     "dateOfBirth": "Ngày sinh",
     "displayName": "Tên hiển thị",
@@ -1628,7 +1607,7 @@
       "error": "Không xóa được kế hoạch du lịch. Vui lòng thử lại.",
       "confirm": "Bạn có chắc muốn xóa kế hoạch du lịch này?"
     },
-    "description": "Lên kế hoạch cho chuyến du lịch bụi và kết nối với những lữ khách khác",
+    "description": "Kế hoạch chuyến đi mà thành viên đã công khai",
     "duration": "Thời gian",
     "endOfList": "Bạn đã xem hết kế hoạch du lịch",
     "filters": {
@@ -1717,7 +1696,7 @@
       "success": "Đã xóa nhật ký du lịch",
       "title": "Xóa nhật ký du lịch?"
     },
-    "description": "Khám phá những chuyến phiêu lưu và trải nghiệm của lữ khách khắp thế giới",
+    "description": "Chuyến đi do chính người đi kể lại",
     "detail": {
       "author": "Tác giả",
       "photos": "Ảnh",

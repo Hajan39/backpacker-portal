@@ -2,11 +2,11 @@
   "about": {
     "features": {
       "community": {
-        "description": "Vernetze dich mit anderen Reisenden und teile Erfahrungen.",
+        "description": "Fragen zu Orten, Reisepläne und Berichte von Mitgliedern.",
         "title": "Reisecommunity"
       },
       "jobs": {
-        "description": "Finde Arbeit im Ausland, die dir ermöglicht zu reisen und Geld zu verdienen.",
+        "description": "Saison- und Working-Holiday-Jobs nach Land, Bereich und Angebot.",
         "title": "Jobs weltweit"
       },
       "safety": {
@@ -15,41 +15,20 @@
       },
       "vehicles": {
         "title": "Fahrzeuge für Reisende",
-        "buySellDescription": "Kauf oder verkauf ein Fahrzeug für dein Abenteuer."
+        "buySellDescription": "Autos, Vans und Ausrüstung, die Mitglieder verkaufen."
       }
     },
     "hero": {
-      "description": "Wir verbinden Reisende mit Möglichkeiten, die Leben verändern und neue Horizonte eröffnen.",
-      "subtitle": "Dein Tor zu Jobs, Fahrzeugen und der Reisecommunity weltweit",
+      "description": "Stöbern kannst du ohne Konto. Die meisten Jobs stammen von anderen Jobseiten, und wir verlinken das Original.",
+      "subtitle": "Jobs, Ausrüstung und Autos für Leute im Working Holiday",
       "title": "BackpackerPortal"
     },
     "mission": {
-      "description": "Wir möchten jedem Reisenden ermöglichen, Arbeit, Transport und Gemeinschaft überall auf der Welt zu finden. Wir glauben, dass Reisen für jeden zugänglich, sicher und bereichernd sein sollte.",
-      "title": "Unsere Mission"
+      "description": "Den größten Teil machen die Jobs aus. Mitglieder stellen Anzeigen und Fahrten ein und beantworten Fragen.",
+      "title": "Was du hier findest"
     },
     "story": {
-      "description": "BackpackerPortal entstand aus dem Wunsch, das Reisen zugänglicher und einfacher zu machen. Als ehemalige Reisende haben wir Probleme erlebt, Arbeit, Transport zu finden und lokale Gemeinschaften kennenzulernen.",
-      "title": "Unsere Geschichte",
-      "vision": "Heute bauen wir eine Plattform, die diese Probleme löst und jedem Reisenden ermöglicht, seinen Traum von Abenteuer und Entdeckung zu leben."
-    },
-    "values": {
-      "innovation": {
-        "description": "Wir verbessern unsere Plattform ständig basierend auf Nutzerbedürfnissen.",
-        "title": "Innovation"
-      },
-      "passion": {
-        "description": "Wir verstehen das Verlangen nach Abenteuer und neuen Erfahrungen.",
-        "title": "Leidenschaft für Reisen"
-      },
-      "quality": {
-        "title": "Servicequalität",
-        "sourcesDescription": "Die Anzeigen stammen aus öffentlichen Job-Feeds und von unseren Mitgliedern. Wir prüfen nicht jede einzelne, also prüf die Details, bevor du zusagst."
-      },
-      "title": "Unsere Werte",
-      "transparency": {
-        "description": "Alle Informationen sind klar und verständlich.",
-        "title": "Transparenz"
-      }
+      "title": "Wer die Website betreibt"
     }
   },
   "applications": {
@@ -113,7 +92,7 @@
     "signInWithGoogle": "Mit Google fortfahren",
     "signOut": "Abmelden",
     "signUp": "Registrieren",
-    "signUpDescription": "Erstelle ein Konto, um deine Backpacking-Reise zu beginnen",
+    "signUpDescription": "Mit einem Konto kannst du Jobs merken, Mitgliedern schreiben und eigene Anzeigen aufgeben.",
     "tooManyAttempts": "Zu viele Anmeldeversuche. Bitte versuche es später erneut.",
     "tryAgainIn": "Neuer Versuch in {{time}}",
     "updatePassword": "Passwort ändern",
@@ -379,8 +358,8 @@
     }
   },
   "error": {
-    "404Message": "Dieser Weg existiert nicht. Keine Sorge – jedes große Abenteuer hat ein paar Umwege!",
-    "404Title": "Ups! Du hast dich verlaufen",
+    "404Message": "Vielleicht ist die Adresse falsch geschrieben, oder die Seite wurde entfernt.",
+    "404Title": "Diese Seite gibt es nicht",
     "boundary": {
       "detailsTitle": "Fehlerdetails (Entwicklung)",
       "errorLabel": "Fehler",
@@ -395,7 +374,7 @@
     "goHome": "Zur Startseite",
     "needHelp": "Brauchst du Hilfe?",
     "pageNotFound": "Seite nicht gefunden",
-    "popularPages": "Setz deine Reise fort",
+    "popularPages": "Oft gesuchte Seiten",
     "somethingWentWrong": "Etwas ist schiefgelaufen",
     "route": {
       "message": "Entschuldige, auf dieser Seite ist ein unerwarteter Fehler aufgetreten."
@@ -709,7 +688,7 @@
       "headlineAccent": "Alles an einem Ort.",
       "searchButton": "Jobs suchen",
       "searchLabel": "Jobs suchen",
-      "subline": "Finde Arbeit, besorg dir Ausrüstung, teile eine Fahrt, plane die Reise und frag Leute, die schon dort waren.",
+      "subline": "Saisonjobs, gebrauchte Ausrüstung und Mitfahrten für Leute im Working Holiday. Und wenn du nicht weiterweißt, fragst du jemanden, der den Ort kennt.",
       "keywordPlaceholder": "Job, Firma oder Ort",
       "shortcuts": "Schnellsuche",
       "explore": "Portal entdecken",
@@ -723,7 +702,7 @@
     },
     "seo": {
       "description": "Working-Holiday- und Saisonjobs, gebrauchte Ausrüstung und Fahrzeuge, Leihausrüstung, Mitfahrten, Reiseplanung und Tipps von Reisenden. Stöbern ist kostenlos.",
-      "title": "Arbeit, Reisen und Leben im Ausland an einem Ort"
+      "title": "Working-Holiday-Jobs, Ausrüstung und Mitfahrten"
     },
     "stats": {
       "daily": {
@@ -773,7 +752,7 @@
       },
       "rentals": {
         "title": "Ausrüstung leihen",
-        "text": "Leih dir Zelt oder Brett für ein paar Tage, statt es zu kaufen."
+        "text": "Zelte, Boards und Werkzeug tageweise."
       },
       "rides": {
         "title": "Mitfahrten",
@@ -789,24 +768,24 @@
       }
     },
     "value": {
-      "title": "Bei dir,",
-      "titleAccent": "den ganzen Weg",
+      "title": "Wann es",
+      "titleAccent": "nützlich ist",
       "before": {
-        "title": "Bevor du losfährst",
-        "text": "Vergleiche Jobs, lies über Visa, rechne dein Budget aus und hake eine Checkliste ab."
+        "title": "Vor dem Flug",
+        "text": "Lies nach, wer das Visum bekommt und was es kostet. Der Budgetrechner zeigt dann, was nach ein paar Monaten Arbeit übrig bliebe."
       },
       "on": {
-        "title": "Unterwegs",
-        "text": "Finde eine Mitfahrt, leihe oder kaufe Ausrüstung und frag Leute, die den Ort kennen."
+        "title": "Wenn du dort bist",
+        "text": "Vielleicht fährt am Wochenende jemand in deine Richtung, und das Zelt kannst du leihen."
       },
       "back": {
-        "title": "Wenn du weiterziehst",
-        "text": "Verkaufe, was du nicht mehr brauchst, erzähl deine Geschichte und hilf denen, die nach dir kommen."
+        "title": "Vor der Heimreise",
+        "text": "Verkaufe Auto und Ausrüstung an Leute, die gerade ankommen. Im Autoratgeber steht, welche Papiere der Käufer braucht."
       }
     },
     "ai": {
       "title": "Funktioniert mit deinem KI-Assistenten",
-      "text": "Du nutzt schon einen KI-Assistenten? Verbinde ihn mit Backpacker Portal und lass ihn aktuelle Jobs und Ausrüstung für dich durchsehen. Kostenlos und ohne Konto.",
+      "text": "Wenn du schon einen KI-Assistenten nutzt, kannst du ihn mit Backpacker Portal verbinden. Dann sucht er für dich in aktuellen Jobs und Ausrüstung. Das kostet nichts und braucht kein Konto.",
       "example": "„Finde Saisonjobs in Australien mit Unterkunft, die ich im März anfangen kann.“",
       "note": "Welche Assistenten sich verbinden lassen und ob sie eine Suche regelmäßig wiederholen können, hängt vom Assistenten ab. Wir selbst verschicken diese Hinweise nicht.",
       "link": "So verbindest du ihn"
@@ -1379,7 +1358,7 @@
       "noListingsWithLocation": "Keine Anzeigen mit Standortdaten vorhanden",
       "viewDetails": "Details ansehen"
     },
-    "subtitle": "Alles, was du für deine Backpacking-Abenteuer brauchst",
+    "subtitle": "Ausrüstung und Fahrzeuge von Reisenden",
     "title": "Backpacker-Marktplatz",
     "viewToggle": {
       "combined": "Kombiniert",
@@ -1496,7 +1475,7 @@
     "bio": "Über mich",
     "bioPlaceholder": "Erzähl uns von dir und deinen Reiseträumen...",
     "createProfile": "Profil erstellen",
-    "createProfilePrompt": "Erstelle ein Profil und starte deine Backpacking-Reise.",
+    "createProfilePrompt": "Leg ein Profil an, damit andere wissen, wer ihnen schreibt.",
     "createSuccess": "Profil erfolgreich erstellt",
     "dateOfBirth": "Geburtsdatum",
     "displayName": "Anzeigename",
@@ -1628,7 +1607,7 @@
       "error": "Reiseplan konnte nicht gelöscht werden. Bitte versuche es erneut.",
       "confirm": "Möchtest du diesen Reiseplan wirklich löschen?"
     },
-    "description": "Plane deine Backpacking-Abenteuer und vernetze dich mit anderen Reisenden",
+    "description": "Reisepläne, die Mitglieder öffentlich gemacht haben",
     "duration": "Dauer",
     "endOfList": "Du hast alle Reisepläne gesehen",
     "filters": {
@@ -1717,7 +1696,7 @@
       "success": "Reisetagebuch erfolgreich gelöscht",
       "title": "Reisetagebuch löschen?"
     },
-    "description": "Entdecke Abenteuer und Erfahrungen von Reisenden aus aller Welt",
+    "description": "Reisen, aufgeschrieben von denen, die sie gemacht haben",
     "detail": {
       "author": "Autor",
       "photos": "Fotos",

@@ -17,6 +17,7 @@ const MODES = [
 
 const PAGES = [
   ["home", "/"],
+  ["ai", "/ai"],
   ["jobs", "/marketplace/jobs"],
   ["job", `/marketplace/jobs/${JOBS[0].id}`],
   ["listings", "/marketplace/listings"],

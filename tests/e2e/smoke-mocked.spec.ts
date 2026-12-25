@@ -21,7 +21,7 @@ const searchInput = (page: Page) =>
 test("home renders the headline and search", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "while you travel"
+    "All in one place"
   );
   await expect(searchInput(page)).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -102,9 +102,7 @@ test("the filter sheet returns focus to its button", async ({ page }) => {
 
 test("unknown route shows the not-found page", async ({ page }) => {
   await page.goto("/this-page-does-not-exist");
-  await expect(
-    page.getByText("Oops! You've wandered off the beaten path")
-  ).toBeVisible();
+  await expect(page.getByText("This page does not exist")).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",
     /noindex/
