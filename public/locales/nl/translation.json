@@ -320,7 +320,7 @@
       "title": "Cookiebeheer"
     },
     "thirdParty": {
-      "description": "Sommige cookies op onze website worden geplaatst door derden, zoals Google Analytics, Facebook Pixel en andere diensten.",
+      "description": "Google Analytics is de enige externe dienst die hier cookies plaatst, en alleen als je akkoord gaat met analyse. We gebruiken geen advertentiecookies.",
       "important": "Belangrijke mededeling",
       "title": "Cookies van derden",
       "warning": "Deze diensten hebben hun eigen privacy- en cookiebeleid. We raden je aan dat te lezen."
@@ -339,7 +339,6 @@
       "duration": "Bewaartermijn",
       "essential": {
         "description": "Deze cookies zijn nodig voor de basisfuncties van de website en kunnen niet worden uitgeschakeld.",
-        "duration": "Tot de browser wordt gesloten",
         "examples": {
           "preferences": "Basisvoorkeuren",
           "security": "Beveiligingscookies",
@@ -349,18 +348,31 @@
         "title": "Essentiële cookies"
       },
       "examples": "Voorbeelden:",
-      "marketing": {
-        "description": "We gebruiken ze om advertenties te personaliseren en hun effect te meten.",
-        "duration": "1 jaar",
-        "examples": {
-          "ads": "Gepersonaliseerde advertenties",
-          "social": "Sociale netwerken",
-          "tracking": "Conversietracking"
-        },
-        "title": "Marketingcookies"
-      },
       "required": "Vereist",
       "title": "Soorten cookies die we gebruiken"
+    },
+    "details": {
+      "title": "Wat we in je browser bewaren",
+      "table": {
+        "name": "Naam",
+        "purpose": "Doel",
+        "provider": "Aanbieder",
+        "duration": "Hoe lang",
+        "type": "Soort"
+      },
+      "purpose": {
+        "signIn": "Houdt je ingelogd",
+        "consent": "Je antwoord over cookies",
+        "language": "De gekozen taal",
+        "appearance": "Lichte of donkere weergave",
+        "lists": "Vacatures die je zonder account bewaarde of bekeek",
+        "analytics": "Telt bezoeken. Alleen als je akkoord gaat"
+      },
+      "duration": {
+        "untilSignOut": "Tot je uitlogt",
+        "untilCleared": "Tot je de sitegegevens in je browser wist",
+        "twoYears": "2 jaar"
+      }
     }
   },
   "error": {
@@ -527,7 +539,8 @@
       "cookies": "Cookies",
       "privacy": "Privacybeleid",
       "terms": "Gebruiksvoorwaarden",
-      "title": "Juridische informatie"
+      "title": "Juridische informatie",
+      "inEnglish": "Dit document is er niet in het Nederlands. Je ziet de Engelse versie."
     },
     "madeWith": "Gemaakt met",
     "quickLinks": {

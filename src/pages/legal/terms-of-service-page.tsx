@@ -12,6 +12,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { ContentCard } from "@/components/common/content-card";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { useLegalLanguage } from "@/components/common/legal-language-note";
 import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
@@ -20,7 +21,8 @@ import { TermsOfServicePageSEO } from "../../components/seo/seo-wrapper";
 
 const TermsOfServicePage: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const contact = getLocalizedContactInfo(i18n.language as "en" | "cs" | "es");
+  const legal = useLegalLanguage("terms");
+  const contact = getLocalizedContactInfo(i18n.language);
 
   const lastUpdated = "2025-08-20";
 
@@ -253,7 +255,7 @@ const TermsOfServicePage: React.FC = () => {
 
   return (
     <TermsOfServicePageSEO>
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50" lang={legal.lang}>
         {/* Hero Section */}
         <DarkHeroSection
           animatedIcons={[
@@ -282,6 +284,7 @@ const TermsOfServicePage: React.FC = () => {
         />
 
         <div className="container mx-auto px-4 py-16">
+          {legal.note}
           {/* Introduction */}
           <ContentCard
             className="mb-16"

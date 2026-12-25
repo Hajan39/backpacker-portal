@@ -320,7 +320,7 @@
       "title": "Cookie 管理"
     },
     "thirdParty": {
-      "description": "本网站的部分 Cookie 由第三方设置，例如 Google Analytics、Facebook Pixel 等服务。",
+      "description": "Google Analytics 是这里唯一设置 Cookie 的外部服务，且仅在你同意分析后才会设置。我们不使用广告 Cookie。",
       "important": "重要提示",
       "title": "第三方 Cookie",
       "warning": "这些服务有各自的隐私政策和 Cookie 政策，建议你阅读。"
@@ -339,7 +339,6 @@
       "duration": "保留期限",
       "essential": {
         "description": "这些 Cookie 是网站基本功能所必需的，无法关闭。",
-        "duration": "浏览器关闭前",
         "examples": {
           "preferences": "基本偏好设置",
           "security": "安全类 Cookie",
@@ -349,18 +348,31 @@
         "title": "必要 Cookie"
       },
       "examples": "示例：",
-      "marketing": {
-        "description": "用于个性化广告并衡量广告效果。",
-        "duration": "1 年",
-        "examples": {
-          "ads": "个性化广告",
-          "social": "社交网络",
-          "tracking": "转化跟踪"
-        },
-        "title": "营销类 Cookie"
-      },
       "required": "必需",
       "title": "我们使用的 Cookie 类型"
+    },
+    "details": {
+      "title": "我们在你的浏览器中保存的内容",
+      "table": {
+        "name": "名称",
+        "purpose": "用途",
+        "provider": "提供方",
+        "duration": "保存多久",
+        "type": "类型"
+      },
+      "purpose": {
+        "signIn": "保持登录状态",
+        "consent": "你对 Cookie 的选择",
+        "language": "所选语言",
+        "appearance": "浅色或深色外观",
+        "lists": "未登录时保存或浏览的职位",
+        "analytics": "统计访问量，仅在你同意后"
+      },
+      "duration": {
+        "untilSignOut": "直到退出登录",
+        "untilCleared": "直到你在浏览器中清除网站数据",
+        "twoYears": "2 年"
+      }
     }
   },
   "error": {
@@ -527,7 +539,8 @@
       "cookies": "Cookie",
       "privacy": "隐私政策",
       "terms": "服务条款",
-      "title": "法律信息"
+      "title": "法律信息",
+      "inEnglish": "本文件没有中文版本，当前显示英文版本。"
     },
     "madeWith": "用心打造",
     "quickLinks": {

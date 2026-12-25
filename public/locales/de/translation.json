@@ -320,7 +320,7 @@
       "title": "Cookie-Verwaltung"
     },
     "thirdParty": {
-      "description": "Einige Cookies auf unserer Website werden von Dritten gesetzt, z. B. Google Analytics, Facebook Pixel und anderen Diensten.",
+      "description": "Google Analytics ist der einzige externe Dienst, der hier Cookies setzt, und nur, wenn du der Analyse zustimmst. Wir verwenden keine Werbe-Cookies.",
       "important": "Wichtiger Hinweis",
       "title": "Cookies von Drittanbietern",
       "warning": "Diese Dienste haben eigene Datenschutz- und Cookie-Richtlinien. Wir empfehlen dir, sie zu lesen."
@@ -339,7 +339,6 @@
       "duration": "Speicherdauer",
       "essential": {
         "description": "Diese Cookies sind für die Grundfunktionen der Website notwendig und können nicht deaktiviert werden.",
-        "duration": "Bis zum Schließen des Browsers",
         "examples": {
           "preferences": "Grundeinstellungen",
           "security": "Sicherheits-Cookies",
@@ -349,18 +348,31 @@
         "title": "Essenzielle Cookies"
       },
       "examples": "Beispiele:",
-      "marketing": {
-        "description": "Wir nutzen sie, um Werbung zu personalisieren und ihre Wirkung zu messen.",
-        "duration": "1 Jahr",
-        "examples": {
-          "ads": "Personalisierte Werbung",
-          "social": "Soziale Netzwerke",
-          "tracking": "Conversion-Tracking"
-        },
-        "title": "Marketing-Cookies"
-      },
       "required": "Erforderlich",
       "title": "Welche Cookies wir verwenden"
+    },
+    "details": {
+      "title": "Was wir in deinem Browser speichern",
+      "table": {
+        "name": "Name",
+        "purpose": "Zweck",
+        "provider": "Anbieter",
+        "duration": "Wie lange",
+        "type": "Art"
+      },
+      "purpose": {
+        "signIn": "Hält dich angemeldet",
+        "consent": "Deine Antwort zu Cookies",
+        "language": "Die gewählte Sprache",
+        "appearance": "Helles oder dunkles Design",
+        "lists": "Jobs, die du ohne Konto gespeichert oder angesehen hast",
+        "analytics": "Zählt Besuche. Nur mit deiner Zustimmung"
+      },
+      "duration": {
+        "untilSignOut": "Bis zur Abmeldung",
+        "untilCleared": "Bis du die Websitedaten im Browser löschst",
+        "twoYears": "2 Jahre"
+      }
     }
   },
   "error": {
@@ -527,7 +539,8 @@
       "cookies": "Cookies",
       "privacy": "Datenschutz",
       "terms": "Nutzungsbedingungen",
-      "title": "Rechtliches"
+      "title": "Rechtliches",
+      "inEnglish": "Dieses Dokument gibt es nicht auf Deutsch. Du siehst die englische Fassung."
     },
     "madeWith": "Gemacht mit",
     "quickLinks": {
@@ -1422,12 +1435,6 @@
       "title": "Optimierungsvorschläge"
     }
   },
-  "privacy": {
-    "hero": {
-      "subtitle": "Wie wir deine persönlichen Daten schützen",
-      "title": "Datenschutzrichtlinie"
-    }
-  },
   "profile": {
     "addInterest": "Interesse hinzufügen",
     "addLanguage": "Sprache hinzufügen",
@@ -1519,12 +1526,6 @@
       "confirm": "Dein Profil, deine Anzeigen, Jobangebote, Nachrichten, Reisepläne und Fotos werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
       "failed": "Das Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
       "rentalOpen": "Du hast etwas verliehen oder ausgeliehen. Schließ zuerst die Ausleihe ab, dann kannst du das Konto löschen."
-    }
-  },
-  "terms": {
-    "hero": {
-      "subtitle": "Regeln und Bedingungen für die Nutzung von BackpackerPortal",
-      "title": "Nutzungsbedingungen"
     }
   },
   "travel": {

@@ -320,7 +320,7 @@
       "title": "Zarządzanie plikami cookie"
     },
     "thirdParty": {
-      "description": "Niektóre pliki cookie w naszym serwisie pochodzą od podmiotów trzecich, takich jak Google Analytics, Facebook Pixel i inne usługi.",
+      "description": "Google Analytics to jedyna zewnętrzna usługa, która ustawia tu pliki cookie, i tylko za twoją zgodą na analitykę. Nie używamy reklamowych plików cookie.",
       "important": "Ważna informacja",
       "title": "Pliki cookie podmiotów trzecich",
       "warning": "Te usługi mają własne polityki prywatności i plików cookie. Zalecamy się z nimi zapoznać."
@@ -339,7 +339,6 @@
       "duration": "Okres przechowywania",
       "essential": {
         "description": "Te pliki cookie są niezbędne do podstawowego działania strony i nie można ich wyłączyć.",
-        "duration": "Do zamknięcia przeglądarki",
         "examples": {
           "preferences": "Podstawowe preferencje",
           "security": "Cookies bezpieczeństwa",
@@ -349,18 +348,31 @@
         "title": "Niezbędne pliki cookie"
       },
       "examples": "Przykłady:",
-      "marketing": {
-        "description": "Używamy ich do personalizacji reklam i mierzenia ich skuteczności.",
-        "duration": "1 rok",
-        "examples": {
-          "ads": "Spersonalizowane reklamy",
-          "social": "Sieci społecznościowe",
-          "tracking": "Śledzenie konwersji"
-        },
-        "title": "Marketingowe pliki cookie"
-      },
       "required": "Wymagane",
       "title": "Rodzaje używanych plików cookie"
+    },
+    "details": {
+      "title": "Co zapisujemy w twojej przeglądarce",
+      "table": {
+        "name": "Nazwa",
+        "purpose": "Cel",
+        "provider": "Dostawca",
+        "duration": "Jak długo",
+        "type": "Rodzaj"
+      },
+      "purpose": {
+        "signIn": "Utrzymuje zalogowanie",
+        "consent": "Twoja odpowiedź w sprawie plików cookie",
+        "language": "Wybrany język",
+        "appearance": "Jasny lub ciemny wygląd",
+        "lists": "Oferty zapisane lub oglądane bez konta",
+        "analytics": "Liczy wizyty. Tylko za twoją zgodą"
+      },
+      "duration": {
+        "untilSignOut": "Do wylogowania",
+        "untilCleared": "Do usunięcia danych strony w przeglądarce",
+        "twoYears": "2 lata"
+      }
     }
   },
   "error": {
@@ -527,7 +539,8 @@
       "cookies": "Cookies",
       "privacy": "Polityka prywatności",
       "terms": "Regulamin",
-      "title": "Informacje prawne"
+      "title": "Informacje prawne",
+      "inEnglish": "Tego dokumentu nie ma po polsku. Widzisz wersję angielską."
     },
     "madeWith": "Stworzone z",
     "quickLinks": {

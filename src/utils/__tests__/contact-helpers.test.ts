@@ -7,6 +7,14 @@ import {
 } from "../contact-helpers";
 
 describe("getLocalizedContactInfo", () => {
+  it("has an address for every language of the site", () => {
+    for (const language of ["de", "ja", "zh"]) {
+      expect(getLocalizedContactInfo(language).address.full).toBe(
+        getLocalizedContactInfo("en").address.full
+      );
+    }
+  });
+
   it("returns English contact info by default", () => {
     const info = getLocalizedContactInfo();
     expect(info.email.general).toContain("@");

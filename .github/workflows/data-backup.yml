@@ -34,8 +34,20 @@ jobs:
           done
           if [ "$missing" = 2 ]; then
             echo "::warning::Data is NOT backed up: the destination is not set up yet."
+            {
+              echo "## Encrypted data backup"
+              echo
+              echo "**Not set up: no backup was created.**"
+              echo
+              echo 'Set the variable `BACKUP_AGE_RECIPIENT` and the secret `BACKUP_BLOB_TOKEN` (see README, "Setting it up").'
+            } >>"$GITHUB_STEP_SUMMARY"
           elif [ "$missing" != 0 ]; then
             echo "::error::One of the two backup settings is missing."
+            {
+              echo "## Encrypted data backup"
+              echo
+              echo "**Failed: one of the two settings is missing. No backup was created.**"
+            } >>"$GITHUB_STEP_SUMMARY"
             exit 1
           else
             echo "ready=true" >>"$GITHUB_OUTPUT"
