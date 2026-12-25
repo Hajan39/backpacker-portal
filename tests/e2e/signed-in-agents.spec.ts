@@ -69,7 +69,7 @@ test("an assistant finds adverts on offer and nothing hidden", async () => {
     seller.db.rpc("set_rental_offer", {
       p_listing: hidden,
       p_active: true,
-      p_price: 5,
+      p_price_per_day: 5,
       p_deposit: 0,
       p_currency: "EUR",
       p_min_days: 1,
