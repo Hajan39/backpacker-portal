@@ -85,7 +85,9 @@ describe("home page", () => {
     const html = homeHtml();
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html).toContain(`mailto:${OPERATOR.email}`);
-    expect(html).toContain("tel:+420734839007");
+    // The address and the phone are on the contact page only.
+    expect(html).not.toContain("tel:");
+    expect(html).not.toContain(OPERATOR.street);
     const links = [...html.matchAll(/href="(\/[^"]*)"/g)].map(([, l]) => l);
     expect(links).toContain("/info/about");
     expect(links).toContain("/legal/terms-of-service");

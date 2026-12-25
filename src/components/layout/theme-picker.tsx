@@ -17,11 +17,11 @@ export function ThemePicker({ className = "" }: { className?: string }) {
   };
 
   return (
-    <fieldset className={className}>
+    <fieldset className={`min-w-0 ${className}`}>
       <legend className="mb-2 font-medium text-sm">
         {t("theme.label", "Appearance")}
       </legend>
-      <div className="flex w-full max-w-sm gap-1 rounded-xl border border-input bg-card p-1">
+      <div className="flex w-full max-w-sm flex-wrap gap-1 rounded-xl border border-input bg-card p-1">
         {THEMES.map((option) => {
           const Icon = ICONS[option];
           return (

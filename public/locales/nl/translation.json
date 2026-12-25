@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "Hoofdkantoor",
+        "description": "Beheerd door {{name}}, bedrijfsnummer {{id}}, {{address}}.",
         "title": "Adres"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "BackpackerPortal op Facebook",
       "linkedin": "BackpackerPortal op LinkedIn"
     },
-    "operator": "Beheerd door {{name}}, bedrijfsnummer {{id}}, {{address}}.",
     "popular": "Populaire zoekopdrachten",
     "jobsWith": "Banen: {{what}}"
   },
@@ -1413,9 +1412,10 @@
     "vehiclesDesc": "Voertuigen kopen en verkopen",
     "mobile": {
       "jobs": "Banen",
-      "saved": "Bewaard",
       "guides": "Gidsen",
-      "more": "Meer"
+      "more": "Meer",
+      "market": "Markt",
+      "trips": "Reizen"
     }
   },
   "navigation": {

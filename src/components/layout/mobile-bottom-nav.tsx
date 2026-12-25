@@ -1,5 +1,11 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { BookOpen, Briefcase, Ellipsis, Heart } from "lucide-react";
+import {
+  BookOpen,
+  Briefcase,
+  Ellipsis,
+  Map as MapIcon,
+  ShoppingBag,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { OPEN_MOBILE_MENU_EVENT } from "./menu-events";
 
@@ -36,14 +42,36 @@ function ItemBody({
   );
 }
 
+const MARKET = /^\/marketplace\/(listings|rentals)/;
+const TRIPS = /^\/travel(\/|$)/;
+
 const itemClass = (active: boolean) =>
   `${ITEM_CLASS} ${active ? "text-primary" : "text-muted-foreground hover:text-primary"}`;
 
 export const MobileBottomNav: React.FC = () => {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const onJobs = pathname.startsWith("/marketplace/jobs");
-  const onSaved = pathname.startsWith("/saved");
+  // The three things people come for. What they saved is under More.
+  const tabs = [
+    {
+      to: "/marketplace/jobs",
+      Icon: Briefcase,
+      label: t("nav.mobile.jobs", "Jobs"),
+      active: pathname.startsWith("/marketplace/jobs"),
+    },
+    {
+      to: "/marketplace/listings",
+      Icon: ShoppingBag,
+      label: t("nav.mobile.market", "Market"),
+      active: MARKET.test(pathname),
+    },
+    {
+      to: "/travel",
+      Icon: MapIcon,
+      label: t("nav.mobile.trips", "Trips"),
+      active: TRIPS.test(pathname),
+    },
+  ] as const;
 
   return (
     <nav
@@ -51,20 +79,16 @@ export const MobileBottomNav: React.FC = () => {
       className="fixed inset-x-0 bottom-0 z-50 border-border border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden"
     >
       <div className="mx-auto flex h-(--bottom-nav-height) max-w-xl items-stretch">
-        <Link className={itemClass(onJobs)} to="/marketplace/jobs">
-          <ItemBody
-            active={onJobs}
-            Icon={Briefcase}
-            label={t("nav.mobile.jobs", "Jobs")}
-          />
-        </Link>
-        <Link className={itemClass(onSaved)} to="/saved">
-          <ItemBody
-            active={onSaved}
-            Icon={Heart}
-            label={t("nav.mobile.saved", "Saved")}
-          />
-        </Link>
+        {tabs.map(({ to, Icon, label, active }) => (
+          <Link
+            aria-current={active ? "page" : undefined}
+            className={itemClass(active)}
+            key={to}
+            to={to}
+          >
+            <ItemBody active={active} Icon={Icon} label={label} />
+          </Link>
+        ))}
         <a className={itemClass(false)} href="/guides">
           <ItemBody Icon={BookOpen} label={t("nav.mobile.guides", "Guides")} />
         </a>

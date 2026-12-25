@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "Hauptsitz",
+        "description": "Betrieben von {{name}}, Unternehmens-ID {{id}}, {{address}}.",
         "title": "Adresse"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "BackpackerPortal auf Facebook",
       "linkedin": "BackpackerPortal auf LinkedIn"
     },
-    "operator": "Betrieben von {{name}}, Unternehmens-ID {{id}}, {{address}}.",
     "popular": "Beliebte Jobsuchen",
     "jobsWith": "Jobs: {{what}}"
   },
@@ -1413,9 +1412,10 @@
     "vehiclesDesc": "Fahrzeuge kaufen und verkaufen",
     "mobile": {
       "jobs": "Jobs",
-      "saved": "Gemerkt",
       "guides": "Ratgeber",
-      "more": "Mehr"
+      "more": "Mehr",
+      "market": "Markt",
+      "trips": "Reisen"
     }
   },
   "navigation": {

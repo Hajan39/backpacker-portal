@@ -309,15 +309,12 @@ const Footer: React.FC = () => {
             <p>
               © {new Date().getFullYear()} BackpackerPortal.{" "}
               {t("footer.copyright")}{" "}
-              {t(
-                "footer.operator",
-                "Operated by {{name}}, company ID {{id}}, {{address}}.",
-                {
-                  name: CONTACT_CONFIG.company.legalName,
-                  id: CONTACT_CONFIG.company.registrationNumber,
-                  address: `${CONTACT_CONFIG.address.street}, ${CONTACT_CONFIG.address.postalCode} ${CONTACT_CONFIG.address.city}`,
-                }
-              )}
+              <a
+                className="underline hover:text-white"
+                href={`mailto:${CONTACT_CONFIG.email.general}`}
+              >
+                {CONTACT_CONFIG.email.general}
+              </a>
             </p>
             <p className="hidden md:block">
               {t("footer.madeWith")} ❤️ {t("footer.forTravelers")}

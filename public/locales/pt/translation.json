@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "Escritório principal",
+        "description": "Operado por {{name}}, registro da empresa {{id}}, {{address}}.",
         "title": "Endereço"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "BackpackerPortal no Facebook",
       "linkedin": "BackpackerPortal no LinkedIn"
     },
-    "operator": "Operado por {{name}}, registro da empresa {{id}}, {{address}}.",
     "popular": "Buscas de emprego populares",
     "jobsWith": "Empregos: {{what}}"
   },
@@ -1415,9 +1414,10 @@
     "vehiclesDesc": "Compre e venda veículos",
     "mobile": {
       "jobs": "Vagas",
-      "saved": "Salvos",
       "guides": "Guias",
-      "more": "Mais"
+      "more": "Mais",
+      "market": "Mercado",
+      "trips": "Viagens"
     }
   },
   "navigation": {

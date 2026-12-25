@@ -176,7 +176,6 @@ const SECTIONS: { title: string; links: [label: string, path: string][] }[] = [
   },
 ];
 
-const dial = OPERATOR.phone.replaceAll(" ", "");
 const IMPRINT = `${SITE_NAME} is run by ${OPERATOR.legalName}, registration number ${OPERATOR.registrationNumber}, ${OPERATOR_ADDRESS}.`;
 
 /**
@@ -197,7 +196,7 @@ export function homeHtml(heading: "h1" | "p" = "h1"): string {
 <${heading} class="font-bold text-3xl">${HEADING}</${heading}>
 <p class="mt-3">${INTRO}</p>
 ${sections}
-<p class="mt-6">${IMPRINT} <a class="underline" href="mailto:${OPERATOR.email}">${OPERATOR.email}</a>, <a class="underline" href="tel:${dial}">${OPERATOR.phone}</a></p>
+<p class="mt-6"><a class="underline" href="mailto:${OPERATOR.email}">${OPERATOR.email}</a></p>
 </div>`;
 }
 

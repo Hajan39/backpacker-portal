@@ -249,7 +249,7 @@
     },
     "info": {
       "address": {
-        "description": "Siedziba główna",
+        "description": "Operator: {{name}}, numer identyfikacyjny firmy {{id}}, {{address}}.",
         "title": "Adres"
       },
       "email": {
@@ -533,7 +533,6 @@
       "facebook": "BackpackerPortal na Facebooku",
       "linkedin": "BackpackerPortal na LinkedIn"
     },
-    "operator": "Operator: {{name}}, numer identyfikacyjny firmy {{id}}, {{address}}.",
     "popular": "Popularne wyszukiwania pracy",
     "jobsWith": "Praca: {{what}}"
   },
@@ -1417,9 +1416,10 @@
     "vehiclesDesc": "Kupuj i sprzedawaj pojazdy",
     "mobile": {
       "jobs": "Praca",
-      "saved": "Zapisane",
       "guides": "Poradniki",
-      "more": "Więcej"
+      "more": "Więcej",
+      "market": "Rynek",
+      "trips": "Podróże"
     }
   },
   "navigation": {
