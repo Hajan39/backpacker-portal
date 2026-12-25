@@ -38,47 +38,47 @@ const SharedTripPage: React.FC = () => {
       {isPending && <p>{tr("common.loading")}</p>}
       {isError && (
         <div role="alert">
-          <p className="mb-3 text-red-700">{t("failed")}</p>
+          <p className="mb-3 text-danger">{t("failed")}</p>
           <Button onClick={() => void refetch()} variant="outline">
             {tr("common.retry")}
           </Button>
         </div>
       )}
-      {trip === null && <p className="text-slate-700">{t("ended")}</p>}
+      {trip === null && <p className="text-foreground">{t("ended")}</p>}
       {trip && (
         <div className="space-y-6">
-          <p className="text-slate-700">
+          <p className="text-foreground">
             {t("sharedBy", { name: trip.by })}{" "}
             {t("changedOn", { date: day(trip.changed_at) })}{" "}
             {t("worksUntil", { date: day(trip.expires_at) })}
           </p>
           <SafetyNote>{t("noWatch")}</SafetyNote>
-          <p className="wrap-anywhere font-medium text-slate-900">
+          <p className="wrap-anywhere font-medium text-foreground">
             {[(trip.destinations ?? []).join(" → "), dates.join(" – ")]
               .filter(Boolean)
               .join(" · ")}
           </p>
           {trip.notes && (
-            <p className="wrap-anywhere whitespace-pre-line text-slate-700">
+            <p className="wrap-anywhere whitespace-pre-line text-foreground">
               {trip.notes}
             </p>
           )}
           <ol className="space-y-3">
             {trip.stops.map((stop, index) => (
               <li
-                className="wrap-anywhere rounded-xl border border-slate-200 bg-white p-4"
+                className="wrap-anywhere rounded-xl border border-border bg-card p-4"
                 data-testid="shared-stop"
                 // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list without ids.
                 key={index}
               >
-                <h2 className="font-medium text-slate-900">{stop.title}</h2>
-                <p className="text-slate-600 text-sm">
+                <h2 className="font-medium text-foreground">{stop.title}</h2>
+                <p className="text-muted-foreground text-sm">
                   {[stop.day && day(stop.day), stop.place]
                     .filter(Boolean)
                     .join(" · ")}
                 </p>
                 {stop.note && (
-                  <p className="whitespace-pre-line text-slate-700 text-sm">
+                  <p className="whitespace-pre-line text-foreground text-sm">
                     {stop.note}
                   </p>
                 )}
@@ -86,7 +86,7 @@ const SharedTripPage: React.FC = () => {
             ))}
           </ol>
           <Link
-            className="inline-flex min-h-11 items-center font-medium text-primary-800 underline"
+            className="inline-flex min-h-11 items-center font-medium text-primary underline"
             to="/safety"
           >
             {t("safety")}

@@ -25,27 +25,27 @@ export type MarkedPeriod = Period & {
 
 // A sign besides the colour, for whoever cannot tell the colours apart.
 const LOOKS: Record<DayState, { sign: string; className: string }> = {
-  free: { sign: "", className: "border-slate-200 bg-white text-slate-900" },
-  past: { sign: "", className: "border-transparent text-slate-500" },
+  free: { sign: "", className: "border-border bg-card text-foreground" },
+  past: { sign: "", className: "border-transparent text-muted-foreground" },
   taken: {
     sign: "×",
-    className: "border-slate-300 bg-slate-200 text-slate-700",
+    className: "border-input bg-muted-strong text-foreground",
   },
   own: {
     sign: "–",
-    className: "border-slate-300 bg-slate-200 text-slate-700",
+    className: "border-input bg-muted-strong text-foreground",
   },
   pending: {
     sign: "?",
-    className: "border-amber-300 bg-amber-50 text-amber-950",
+    className: "border-warning-line bg-warning-soft text-warning",
   },
   approved: {
     sign: "✓",
-    className: "border-green-300 bg-green-100 text-green-900",
+    className: "border-success-line bg-success-soft text-success",
   },
-  active: { sign: "→", className: "border-blue-300 bg-blue-100 text-blue-900" },
+  active: { sign: "→", className: "border-info-line bg-info-soft text-info" },
 };
-const CHOSEN = "border-primary-700 bg-primary-700 text-white";
+const CHOSEN = "border-primary bg-primary text-white";
 // The strongest one names the day: a request never hides a rental.
 const ORDER: DayState[] = ["active", "approved", "own", "taken", "pending"];
 const STEPS: Record<string, number> = {
@@ -145,19 +145,19 @@ export function AvailabilityCalendar({
       <div className="mb-2 flex items-center justify-between">
         <button
           aria-label={t("calendar.previous")}
-          className="flex size-11 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-800 disabled:opacity-40"
+          className="flex size-11 items-center justify-center rounded-md border border-input bg-card text-foreground disabled:opacity-40"
           disabled={month <= monthOf(min)}
           onClick={() => turn(-1)}
           type="button"
         >
           <ChevronLeft aria-hidden className="size-5" />
         </button>
-        <p aria-live="polite" className="font-semibold text-slate-900">
+        <p aria-live="polite" className="font-semibold text-foreground">
           {title}
         </p>
         <button
           aria-label={t("calendar.next")}
-          className="flex size-11 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-800 disabled:opacity-40"
+          className="flex size-11 items-center justify-center rounded-md border border-input bg-card text-foreground disabled:opacity-40"
           disabled={max !== null && month >= monthOf(max)}
           onClick={() => turn(1)}
           type="button"
@@ -176,7 +176,7 @@ export function AvailabilityCalendar({
           <tr>
             {weekdays.map((name) => (
               <th
-                className="pb-1 font-medium text-slate-600 text-xs"
+                className="pb-1 font-medium text-muted-foreground text-xs"
                 key={name}
                 scope="col"
               >
@@ -222,7 +222,7 @@ export function AvailabilityCalendar({
                         aria-disabled={state !== "free" && state !== "pending"}
                         aria-label={label}
                         aria-pressed={picked}
-                        className={`${look} focus-visible:outline-2 focus-visible:outline-primary-700 focus-visible:outline-offset-1`}
+                        className={`${look} focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-1`}
                         data-day={day}
                         onClick={() => {
                           setCurrent(day);
@@ -249,7 +249,7 @@ export function AvailabilityCalendar({
           ))}
         </tbody>
       </table>
-      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-slate-700 text-sm">
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-foreground text-sm">
         {legend.map((state) => (
           <li className="flex items-center gap-1.5" key={state}>
             <span

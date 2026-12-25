@@ -104,9 +104,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
     return (
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-success-100">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-success-soft">
             <svg
-              className="h-6 w-6 text-success-600"
+              className="h-6 w-6 text-success"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -120,23 +120,21 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
               />
             </svg>
           </div>
-          <AuthTitle className="font-bold text-2xl text-gray-900">
+          <AuthTitle className="font-bold text-2xl text-foreground">
             {t("auth.verifyEmailTitle")}
           </AuthTitle>
-          <AuthDescription className="mt-2 text-gray-600 text-sm">
+          <AuthDescription className="mt-2 text-muted-foreground text-sm">
             {t("auth.verifyEmailDescription")}
           </AuthDescription>
         </div>
 
-        <div className="rounded-md border border-info-200 bg-info-50 p-4">
-          <p className="text-info-800 text-sm">
-            {t("auth.verificationEmailSent")}
-          </p>
+        <div className="rounded-md border border-info-line bg-info-soft p-4">
+          <p className="text-info text-sm">{t("auth.verificationEmailSent")}</p>
         </div>
 
         <div className="text-center">
           <button
-            className="text-primary-600 text-sm hover:text-primary-700"
+            className="text-primary text-sm hover:text-primary"
             onClick={onToggleMode}
             type="button"
           >
@@ -150,20 +148,20 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
   return (
     <div className="w-full max-w-md space-y-6">
       <div className="text-center">
-        <AuthTitle className="font-bold text-2xl text-gray-900">
+        <AuthTitle className="font-bold text-2xl text-foreground">
           {t("auth.signUp")}
         </AuthTitle>
-        <AuthDescription className="mt-2 text-gray-600 text-sm">
+        <AuthDescription className="mt-2 text-muted-foreground text-sm">
           {t("auth.signUpDescription")}
         </AuthDescription>
       </div>
 
       {error && (
         <div
-          className="rounded-md border border-danger-200 bg-danger-50 p-3"
+          className="rounded-md border border-danger-line bg-danger-soft p-3"
           role="alert"
         >
-          <p className="text-danger-800 text-sm">{error}</p>
+          <p className="text-danger text-sm">{error}</p>
         </div>
       )}
 
@@ -234,10 +232,10 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-gray-300 border-t" />
+          <div className="w-full border-input border-t" />
         </div>
         <div className="relative flex justify-center text-sm">
-          <span className="bg-white px-2 text-gray-500">
+          <span className="bg-card px-2 text-muted-foreground">
             {t("auth.orContinueWith")}
           </span>
         </div>
@@ -250,7 +248,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 
       <div className="text-center">
         <form.Button
-          className="text-primary-600 text-sm hover:text-primary-700"
+          className="text-primary text-sm hover:text-primary"
           onClick={onToggleMode}
           type="button"
         >

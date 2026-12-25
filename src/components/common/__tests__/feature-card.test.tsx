@@ -56,14 +56,14 @@ describe("FeatureCard", () => {
       <FeatureCard
         description="desc"
         icon={<span>🌟</span>}
-        iconBgColor="bg-blue-50"
-        iconColor="text-blue-600"
+        iconBgColor="bg-info-soft"
+        iconColor="text-primary"
         title="Title"
       />
     );
-    const iconWrapper = container.querySelector(".bg-blue-50");
+    const iconWrapper = container.querySelector(".bg-info-soft");
     expect(iconWrapper).toBeTruthy();
-    expect(iconWrapper?.className).toContain("text-blue-600");
+    expect(iconWrapper?.className).toContain("text-primary");
   });
 });
 

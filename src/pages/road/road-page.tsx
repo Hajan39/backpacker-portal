@@ -14,19 +14,16 @@ const RoadPage: React.FC = () => {
         {enabledFeatures().map(({ id, path, icon: Icon }) => (
           <li key={id}>
             <Link
-              className="flex h-full gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-shadow hover:shadow-md"
+              className="flex h-full gap-4 rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-md"
               // The registry lists only pages that exist.
               to={path as "/"}
             >
-              <Icon
-                aria-hidden
-                className="mt-1 size-6 shrink-0 text-primary-700"
-              />
+              <Icon aria-hidden className="mt-1 size-6 shrink-0 text-primary" />
               <span className="min-w-0">
-                <span className="block font-semibold text-lg text-slate-900">
+                <span className="block font-semibold text-foreground text-lg">
                   {t(`${id}.title`)}
                 </span>
-                <span className="mt-1 block text-slate-600 text-sm">
+                <span className="mt-1 block text-muted-foreground text-sm">
                   {t(`${id}.text`)}
                 </span>
               </span>

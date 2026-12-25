@@ -111,13 +111,13 @@ const ResetPasswordPage: React.FC = () => {
     return (
       <div className="flex min-h-[60vh] items-center justify-center px-4">
         <div className="w-full max-w-md text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-            <CheckCircle className="h-8 w-8 text-green-600" />
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-success-soft">
+            <CheckCircle className="h-8 w-8 text-success" />
           </div>
-          <h1 className="mb-2 font-bold text-2xl text-gray-900">
+          <h1 className="mb-2 font-bold text-2xl text-foreground">
             {t("auth.passwordResetSuccess", "Password Updated")}
           </h1>
-          <p className="text-gray-600 text-sm">
+          <p className="text-muted-foreground text-sm">
             {t(
               "auth.passwordResetSuccessDescription",
               "Your password has been updated. Redirecting..."
@@ -132,10 +132,10 @@ const ResetPasswordPage: React.FC = () => {
     return (
       <div className="flex min-h-[60vh] items-center justify-center px-4">
         <div className="w-full max-w-md space-y-4 text-center">
-          <h1 className="font-bold text-2xl text-gray-900">
+          <h1 className="font-bold text-2xl text-foreground">
             {t("auth.resetLinkInvalidTitle", "Link expired or invalid")}
           </h1>
-          <p className="text-gray-600 text-sm">
+          <p className="text-muted-foreground text-sm">
             {t(
               "auth.resetLinkInvalidDescription",
               "This password reset link no longer works. Request a new one."
@@ -156,11 +156,11 @@ const ResetPasswordPage: React.FC = () => {
     return (
       <div className="flex min-h-[60vh] items-center justify-center px-4">
         <div className="text-center">
-          <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-amber-700" />
-          <h1 className="font-bold text-2xl text-gray-900">
+          <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-accent" />
+          <h1 className="font-bold text-2xl text-foreground">
             {t("auth.resetPasswordTitle", "Reset password")}
           </h1>
-          <output className="mt-2 block text-gray-600 text-sm">
+          <output className="mt-2 block text-muted-foreground text-sm">
             {t("auth.verifyingResetLink", "Verifying reset link...")}
           </output>
         </div>
@@ -177,33 +177,33 @@ const ResetPasswordPage: React.FC = () => {
       />
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100">
-            <KeyRound className="h-6 w-6 text-amber-700" />
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft">
+            <KeyRound className="h-6 w-6 text-accent" />
           </div>
-          <h1 className="font-bold text-2xl text-gray-900">
+          <h1 className="font-bold text-2xl text-foreground">
             {t("auth.setNewPassword", "Set New Password")}
           </h1>
-          <p className="mt-2 text-gray-600 text-sm">
+          <p className="mt-2 text-muted-foreground text-sm">
             {t(
               "auth.setNewPasswordDescription",
               "Enter your new password below."
             )}
           </p>
-          <p className="wrap-anywhere mt-2 font-medium text-gray-900">
+          <p className="wrap-anywhere mt-2 font-medium text-foreground">
             {account}
           </p>
         </div>
 
         {error && (
-          <div className="rounded-md border border-red-200 bg-red-50 p-3">
-            <p className="text-red-800 text-sm">{error}</p>
+          <div className="rounded-md border border-danger-line bg-danger-soft p-3">
+            <p className="text-danger text-sm">{error}</p>
           </div>
         )}
 
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
             <label
-              className="mb-1 block font-medium text-gray-700 text-sm"
+              className="mb-1 block font-medium text-foreground text-sm"
               htmlFor="password"
             >
               {t("auth.newPassword", "New Password")}
@@ -212,7 +212,7 @@ const ResetPasswordPage: React.FC = () => {
               <input
                 aria-describedby="password-rules"
                 autoComplete="new-password"
-                className="w-full rounded-md border border-gray-300 px-3 py-2 pr-10 text-base focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 md:text-sm"
+                className="w-full rounded-md border border-input px-3 py-2 pr-10 text-base focus:border-accent focus:outline-none focus:ring-1 focus:ring-ring md:text-sm"
                 id="password"
                 minLength={MIN_PASSWORD_LENGTH}
                 onChange={(e) => setPassword(e.target.value)}
@@ -223,7 +223,7 @@ const ResetPasswordPage: React.FC = () => {
               <button
                 aria-label={t("auth.togglePasswordVisibility", "Show password")}
                 aria-pressed={showPassword}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600"
+                className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-muted-foreground"
                 onClick={() => setShowPassword(!showPassword)}
                 type="button"
               >
@@ -234,7 +234,10 @@ const ResetPasswordPage: React.FC = () => {
                 )}
               </button>
             </div>
-            <p className="mt-1 text-gray-500 text-sm" id="password-rules">
+            <p
+              className="mt-1 text-muted-foreground text-sm"
+              id="password-rules"
+            >
               {t(
                 "auth.passwordRules",
                 "At least 8 characters, including a lowercase letter (a–z), an uppercase letter (A–Z) and a number."
@@ -244,14 +247,14 @@ const ResetPasswordPage: React.FC = () => {
 
           <div>
             <label
-              className="mb-1 block font-medium text-gray-700 text-sm"
+              className="mb-1 block font-medium text-foreground text-sm"
               htmlFor="confirmPassword"
             >
               {t("auth.confirmPassword", "Confirm Password")}
             </label>
             <input
               autoComplete="new-password"
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-base focus:border-amber-600 focus:outline-none focus:ring-1 focus:ring-amber-500 md:text-sm"
+              className="w-full rounded-md border border-input px-3 py-2 text-base focus:border-accent focus:outline-none focus:ring-1 focus:ring-ring md:text-sm"
               id="confirmPassword"
               minLength={MIN_PASSWORD_LENGTH}
               onChange={(e) => setConfirmPassword(e.target.value)}

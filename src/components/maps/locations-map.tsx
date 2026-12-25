@@ -152,7 +152,9 @@ export function LocationsMap({
 
           // Create custom icon for all locations with numbers
           // Primary location gets blue color, others get gray
-          const backgroundColor = location.isPrimary ? "#3b82f6" : "#6b7280";
+          const backgroundColor = location.isPrimary
+            ? "var(--primary)"
+            : "#52645c";
           const customIcon = L.divIcon({
             className: "custom-numbered-marker",
             html: `

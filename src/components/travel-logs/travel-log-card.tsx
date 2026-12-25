@@ -27,7 +27,7 @@ export function TravelLogCard({
       data-testid="travel-log-card"
     >
       {/* Image */}
-      <div className="relative aspect-video bg-gray-200">
+      <div className="relative aspect-video bg-muted-strong">
         {firstPhoto ? (
           // biome-ignore lint/correctness/useImageSize: dynamic user photo
           <img
@@ -37,7 +37,7 @@ export function TravelLogCard({
             src={firstPhoto}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-gray-500">
+          <div className="flex h-full w-full items-center justify-center text-muted-foreground">
             {t("travelLogs.card.noPhoto", "📝 No photo")}
           </div>
         )}
@@ -47,8 +47,8 @@ export function TravelLogCard({
           <Badge
             className={
               log.visibility === "PUBLIC"
-                ? "bg-green-100 text-green-800"
-                : "bg-gray-100 text-gray-800"
+                ? "bg-success-soft text-success"
+                : "bg-muted text-foreground"
             }
           >
             {log.visibility === "PUBLIC"
@@ -65,18 +65,20 @@ export function TravelLogCard({
 
         {/* Location */}
         {log.location && (
-          <p className="mb-2 text-gray-500 text-sm">📍 {log.location}</p>
+          <p className="mb-2 text-muted-foreground text-sm">
+            📍 {log.location}
+          </p>
         )}
 
         {/* Content Preview */}
         {log.content && (
-          <p className="mb-3 line-clamp-3 text-gray-600 text-sm">
+          <p className="mb-3 line-clamp-3 text-muted-foreground text-sm">
             {log.content}
           </p>
         )}
 
         {/* Date */}
-        <p className="mb-3 text-gray-500 text-xs">
+        <p className="mb-3 text-muted-foreground text-xs">
           📅 {formatDate(log.created_at)}
         </p>
 
@@ -85,7 +87,7 @@ export function TravelLogCard({
           <div className="flex gap-2">
             {onEdit && (
               <button
-                className="flex-1 rounded bg-blue-600 px-3 py-2 text-sm text-white hover:bg-blue-700"
+                className="flex-1 rounded bg-primary px-3 py-2 text-sm text-white hover:bg-primary-hover"
                 onClick={() => onEdit(log)}
                 type="button"
               >
@@ -94,7 +96,7 @@ export function TravelLogCard({
             )}
             {onDelete && (
               <button
-                className="rounded bg-red-600 px-3 py-2 text-sm text-white hover:bg-red-700"
+                className="rounded bg-danger px-3 py-2 text-sm text-white hover:bg-danger-hover"
                 onClick={() => onDelete(log)}
                 type="button"
               >
@@ -104,7 +106,7 @@ export function TravelLogCard({
           </div>
         ) : (
           <Link
-            className="block rounded bg-blue-600 px-4 py-2 text-center text-white hover:bg-blue-700"
+            className="block rounded bg-primary px-4 py-2 text-center text-white hover:bg-primary-hover"
             params={{ logId: log.id }}
             to="/travel-logs/$logId"
           >

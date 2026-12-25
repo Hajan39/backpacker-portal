@@ -35,7 +35,7 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({
       {/* Breadcrumbs navigation + structured data */}
       {breadcrumbs && breadcrumbs.length > 0 && (
         <div
-          className={`hidden border-slate-200/70 border-b bg-white sm:block ${className}`}
+          className={`hidden border-border border-b bg-card sm:block ${className}`}
           data-page-breadcrumbs={true}
         >
           <BreadcrumbStructuredData

@@ -42,7 +42,7 @@ export function ListingCard({
 
   return (
     <div
-      className="overflow-hidden rounded-lg bg-white shadow transition-shadow hover:shadow-lg"
+      className="overflow-hidden rounded-lg bg-card shadow transition-shadow hover:shadow-lg"
       data-testid="vehicle-card"
     >
       {/* Image */}
@@ -51,7 +51,7 @@ export function ListingCard({
         params={{ listingId: listing.id }}
         to="/marketplace/listings/$listingId"
       >
-        <div className="relative aspect-video bg-gray-200">
+        <div className="relative aspect-video bg-muted-strong">
           {hasImages ? (
             // biome-ignore lint/correctness/useImageSize: dynamic user listing photo
             <img
@@ -61,15 +61,15 @@ export function ListingCard({
               src={primaryImage}
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-gray-500">
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-muted-foreground">
               <ImageOff aria-hidden="true" className="h-10 w-10" />
-              <span className="text-gray-600 text-xs">
+              <span className="text-muted-foreground text-xs">
                 {t("listings.card.noImage")}
               </span>
             </div>
           )}
           {sale?.is_top && (
-            <Badge className="absolute top-2 right-2 bg-yellow-500">
+            <Badge className="absolute top-2 right-2 bg-warning">
               {t("listings.card.featured")}
             </Badge>
           )}
@@ -89,7 +89,7 @@ export function ListingCard({
           params={{ listingId: listing.id }}
           to="/marketplace/listings/$listingId"
         >
-          <h3 className="line-clamp-1 font-semibold text-gray-900 text-lg hover:text-primary-600">
+          <h3 className="line-clamp-1 font-semibold text-foreground text-lg hover:text-primary">
             {listing.title}
           </h3>
         </Link>
@@ -106,7 +106,7 @@ export function ListingCard({
 
         {/* Vehicle Details */}
         {listing.category === "vehicle" && listing.vehicle_details && (
-          <div className="mb-2 text-gray-600 text-sm">
+          <div className="mb-2 text-muted-foreground text-sm">
             {listing.vehicle_details.make} {listing.vehicle_details.model} •{" "}
             {listing.vehicle_details.year}
             {listing.vehicle_details.mileage_km && (
@@ -116,7 +116,7 @@ export function ListingCard({
         )}
 
         {/* Description */}
-        <p className="mb-3 line-clamp-2 text-gray-600 text-sm">
+        <p className="mb-3 line-clamp-2 text-muted-foreground text-sm">
           {listing.description}
         </p>
 
@@ -126,13 +126,13 @@ export function ListingCard({
             {sale && listing.status === "for_sale" && (
               <PriceDisplay
                 amount={sale.price}
-                className="text-primary-600 text-xl"
+                className="text-primary text-xl"
                 currency={sale.currency as CurrencyCode}
                 variant="native"
               />
             )}
             {rental && (
-              <p className="font-semibold text-primary-700">
+              <p className="font-semibold text-primary">
                 {rental.price_per_day > 0
                   ? t("listings.rental.perDay", {
                       price: formatPrice(
@@ -160,7 +160,7 @@ export function ListingCard({
           </div>
 
           {location && (
-            <div className="flex items-center gap-1 text-gray-500 text-sm">
+            <div className="flex items-center gap-1 text-muted-foreground text-sm">
               <MapPin className="h-4 w-4" />
               <span>
                 {location.city}
@@ -171,7 +171,7 @@ export function ListingCard({
         </div>
 
         {/* Created date */}
-        <div className="mt-2 flex items-center gap-1 text-gray-500 text-xs">
+        <div className="mt-2 flex items-center gap-1 text-muted-foreground text-xs">
           <Calendar className="h-3 w-3" />
           <span>
             {new Date(listing.created_at || "").toLocaleDateString(
@@ -181,8 +181,8 @@ export function ListingCard({
         </div>
 
         {owner && (
-          <div className="mt-2 flex items-center gap-1.5 text-gray-500 text-xs">
-            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 text-xs">
+          <div className="mt-2 flex items-center gap-1.5 text-muted-foreground text-xs">
+            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-soft font-semibold text-primary text-xs">
               {(owner.display_name || owner.name)?.charAt(0)?.toUpperCase() ||
                 "?"}
             </div>
@@ -194,14 +194,14 @@ export function ListingCard({
         {showActions && (
           <div className="mt-3 flex gap-2 border-t pt-3">
             <button
-              className="flex-1 rounded bg-primary-50 px-3 py-1.5 font-medium text-primary-600 text-sm transition-colors hover:bg-primary-100"
+              className="flex-1 rounded bg-primary-soft px-3 py-1.5 font-medium text-primary text-sm transition-colors hover:bg-primary-soft"
               onClick={() => onEdit?.(listing)}
               type="button"
             >
               {t("listings.card.edit")}
             </button>
             <Link
-              className="flex-1 rounded bg-gray-100 px-3 py-1.5 text-center font-medium text-gray-700 text-sm transition-colors hover:bg-gray-200"
+              className="flex-1 rounded bg-muted px-3 py-1.5 text-center font-medium text-foreground text-sm transition-colors hover:bg-muted-strong"
               params={{ listingId: listing.id }}
               to="/marketplace/listings/$listingId"
             >
@@ -209,7 +209,7 @@ export function ListingCard({
               {t("listings.card.view")}
             </Link>
             <button
-              className="rounded bg-red-50 px-3 py-1.5 font-medium text-red-600 text-sm transition-colors hover:bg-red-100"
+              className="rounded bg-danger-soft px-3 py-1.5 font-medium text-danger text-sm transition-colors hover:bg-danger-soft"
               onClick={() => onDelete?.(listing)}
               type="button"
             >

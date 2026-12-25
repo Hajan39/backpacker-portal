@@ -72,7 +72,7 @@ export const Route = createRootRoute({
                 <SkipLink />
                 <ScrollToTop />
                 <ConnectionStatusBanner />
-                <div className="min-h-screen bg-linear-to-br from-gray-50 via-primary-50 to-teal-50">
+                <div className="min-h-screen bg-background">
                   <Header />
                   <main
                     className="outline-none"
@@ -95,7 +95,9 @@ export const Route = createRootRoute({
                   position="top-right"
                   richColors
                   // The green of the library is too pale to read.
-                  style={{ "--success-text": "#166534" } as CSSProperties}
+                  style={
+                    { "--success-text": "var(--success-text)" } as CSSProperties
+                  }
                 />
               </AnalyticsProvider>
             </MessagesProvider>

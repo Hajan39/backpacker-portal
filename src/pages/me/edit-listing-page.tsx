@@ -132,7 +132,7 @@ const EditListingPage: React.FC = () => {
       <PageLayout title={t("listings.edit.title", "Edit Listing")}>
         <Card>
           <CardContent className="pt-6">
-            <div className="rounded-lg bg-red-50 p-4 text-red-800">
+            <div className="rounded-lg bg-danger-soft p-4 text-danger">
               {loadError.message}
             </div>
           </CardContent>
@@ -193,7 +193,7 @@ const EditListingPage: React.FC = () => {
       {/* Header with Delete Button */}
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-bold text-2xl text-gray-900">
+          <h1 className="font-bold text-2xl text-foreground">
             {t("listings.edit.title", "Edit Listing")}
           </h1>
           <Badge className="mt-2" variant="secondary">
@@ -212,7 +212,7 @@ const EditListingPage: React.FC = () => {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 p-4 text-red-800">
+        <div className="mb-4 rounded-lg bg-danger-soft p-4 text-danger">
           {error}
         </div>
       )}

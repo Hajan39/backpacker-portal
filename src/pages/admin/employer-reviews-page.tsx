@@ -18,7 +18,7 @@ import {
 import { formatDate } from "@/utils/format-date";
 
 const inputClass =
-  "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm";
+  "w-full rounded-md border border-input bg-card px-3 py-2 text-base sm:text-sm";
 
 function ReviewItem({ review }: { review: OwnReview }) {
   const queryClient = useQueryClient();
@@ -51,7 +51,7 @@ function ReviewItem({ review }: { review: OwnReview }) {
         {employer?.name}, {employer?.town} ({employer?.country_code},{" "}
         {employer?.kind})
       </h2>
-      <p className="break-words text-slate-600 text-sm">
+      <p className="break-words text-muted-foreground text-sm">
         {review.role}, {review.worked_from.slice(0, 7)} to{" "}
         {review.worked_to.slice(0, 7)}. Sent {formatDate(review.updated_at)}.{" "}
         {review.show_name ? "Name shown." : "Anonymous."}{" "}
@@ -88,7 +88,7 @@ function ReviewItem({ review }: { review: OwnReview }) {
         />
       </label>
       {problem && (
-        <p className="text-red-700 text-sm" role="alert">
+        <p className="text-danger text-sm" role="alert">
           {problem}
         </p>
       )}
@@ -143,7 +143,7 @@ const EmployerReviewsPage: React.FC = () => {
       </div>
       {isPending && <p>Loading...</p>}
       {isError && (
-        <p className="text-red-700" role="alert">
+        <p className="text-danger" role="alert">
           The reviews could not be loaded.
         </p>
       )}

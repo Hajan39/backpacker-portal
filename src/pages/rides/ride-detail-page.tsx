@@ -65,7 +65,7 @@ function Person({ id, person }: { id: string; person?: RidePerson }) {
     <div className="flex min-w-0 items-center gap-3">
       <Avatar picture={person?.picture ?? null} />
       <Link
-        className="inline-flex min-h-11 min-w-0 items-center break-all font-semibold text-primary-800 underline underline-offset-2"
+        className="inline-flex min-h-11 min-w-0 items-center break-all font-semibold text-primary underline underline-offset-2"
         params={{ uid: id }}
         to="/users/$uid"
       >
@@ -90,26 +90,26 @@ function DriverSide({ ride, requests, people }: Props) {
 
   return (
     <section className="space-y-3">
-      <h2 className="font-semibold text-slate-900 text-xl">{t("requests")}</h2>
+      <h2 className="font-semibold text-foreground text-xl">{t("requests")}</h2>
       {requests.length === 0 && (
-        <p className="text-slate-600">{t("noRequestsYet")}</p>
+        <p className="text-muted-foreground">{t("noRequestsYet")}</p>
       )}
       <ul className="space-y-3">
         {requests.map((request) => (
           <li
-            className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4"
+            className="space-y-2 rounded-2xl border border-border bg-card p-4"
             data-testid="ride-request"
             key={request.id}
           >
             <Person id={request.member_id} person={people[request.member_id]} />
-            <p className="text-slate-700">
+            <p className="text-foreground">
               {t("seatCount", { count: request.seats })} ·{" "}
               <span className="font-medium">
                 {t(`status.${request.status}`)}
               </span>
             </p>
             {request.message && (
-              <p className="whitespace-pre-line break-words text-slate-800 text-sm">
+              <p className="whitespace-pre-line break-words text-foreground text-sm">
                 {request.message}
               </p>
             )}
@@ -175,11 +175,11 @@ function PassengerSide({ ride, requests, userId }: Props) {
 
   if (request) {
     return (
-      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
-        <h2 className="font-semibold text-slate-900 text-xl">
+      <section className="space-y-3 rounded-2xl border border-border bg-card p-4">
+        <h2 className="font-semibold text-foreground text-xl">
           {t("yourRequest")}
         </h2>
-        <p className="text-slate-700">
+        <p className="text-foreground">
           {t("seatCount", { count: request.seats })} ·{" "}
           <span className="font-medium" data-testid="request-status">
             {t(`status.${request.status}`)}
@@ -214,7 +214,7 @@ function PassengerSide({ ride, requests, userId }: Props) {
     return null;
   }
   if (free <= 0) {
-    return <p className="font-medium text-slate-700">{t("full")}</p>;
+    return <p className="font-medium text-foreground">{t("full")}</p>;
   }
 
   const ask = (event: FormEvent<HTMLFormElement>) => {
@@ -232,10 +232,10 @@ function PassengerSide({ ride, requests, userId }: Props) {
 
   return (
     <form
-      className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4"
+      className="space-y-4 rounded-2xl border border-border bg-card p-4"
       onSubmit={ask}
     >
-      <h2 className="font-semibold text-slate-900 text-xl">{t("askTitle")}</h2>
+      <h2 className="font-semibold text-foreground text-xl">{t("askTitle")}</h2>
       <Field label={t("seats")}>
         <input
           className={fieldClass}
@@ -289,7 +289,7 @@ function Detail({ rideId, userId }: { rideId: string; userId: string }) {
   if (query.isError && query.data === undefined) {
     return (
       <div className="text-center">
-        <p className="mb-3 text-red-700" role="alert">
+        <p className="mb-3 text-danger" role="alert">
           {t("loadError")}
         </p>
         <Button onClick={() => void query.refetch()} variant="outline">
@@ -299,7 +299,7 @@ function Detail({ rideId, userId }: { rideId: string; userId: string }) {
     );
   }
   if (!query.data) {
-    return <p className="text-center text-slate-700">{t("notFound")}</p>;
+    return <p className="text-center text-foreground">{t("notFound")}</p>;
   }
 
   const { ride } = query.data;
@@ -307,19 +307,19 @@ function Detail({ rideId, userId }: { rideId: string; userId: string }) {
   const props = { ...query.data, userId };
   return (
     <>
-      <section className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
-        <h2 className="break-words font-semibold text-2xl text-slate-900">
+      <section className="space-y-2 rounded-2xl border border-border bg-card p-4 sm:p-6">
+        <h2 className="break-words font-semibold text-2xl text-foreground">
           {ride.from_town} → {ride.to_town}
         </h2>
         <RideFacts ride={ride} />
         {ride.note && (
-          <p className="whitespace-pre-line break-words text-slate-800">
+          <p className="whitespace-pre-line break-words text-foreground">
             {ride.note}
           </p>
         )}
         {!driving && (
           <>
-            <p className="pt-2 font-medium text-slate-600 text-sm">
+            <p className="pt-2 font-medium text-muted-foreground text-sm">
               {t("driver")}
             </p>
             <Person
@@ -365,7 +365,7 @@ const RideDetailPage: React.FC = () => {
       <SEOHead description={t("subtitle")} noIndex title={t("title")} />
       <div className="mx-auto max-w-2xl space-y-6">
         <Link
-          className="inline-flex min-h-11 items-center text-primary-800 underline underline-offset-2"
+          className="inline-flex min-h-11 items-center text-primary underline underline-offset-2"
           to="/rides"
         >
           {t("allRides")}

@@ -28,7 +28,7 @@ const TermsOfServicePage: React.FC = () => {
 
   const sections = [
     {
-      icon: <Info className="h-6 w-6 text-primary-600" />,
+      icon: <Info className="h-6 w-6 text-primary" />,
       title: t("terms.sections.acceptance.title", "Acceptance of terms"),
       content: [
         t(
@@ -50,7 +50,7 @@ const TermsOfServicePage: React.FC = () => {
       ],
     },
     {
-      icon: <UserCheck className="h-6 w-6 text-primary-600" />,
+      icon: <UserCheck className="h-6 w-6 text-primary" />,
       title: t("terms.sections.userObligations.title", "User obligations"),
       content: [
         t(
@@ -76,7 +76,7 @@ const TermsOfServicePage: React.FC = () => {
       ],
     },
     {
-      icon: <Shield className="h-6 w-6 text-primary-600" />,
+      icon: <Shield className="h-6 w-6 text-primary" />,
       title: t("terms.sections.prohibited.title", "Prohibited activities"),
       content: [
         t(
@@ -102,7 +102,7 @@ const TermsOfServicePage: React.FC = () => {
       ],
     },
     {
-      icon: <CheckCircle className="h-6 w-6 text-primary-600" />,
+      icon: <CheckCircle className="h-6 w-6 text-primary" />,
       title: t("terms.sections.allowed.title", "Allowed activities"),
       content: [
         t("terms.sections.allowed.jobs", "Finding and offering jobs"),
@@ -123,7 +123,7 @@ const TermsOfServicePage: React.FC = () => {
       ],
     },
     {
-      icon: <AlertTriangle className="h-6 w-6 text-primary-600" />,
+      icon: <AlertTriangle className="h-6 w-6 text-primary" />,
       title: t("terms.sections.disclaimer.title", "Disclaimer"),
       content: [
         t(
@@ -145,7 +145,7 @@ const TermsOfServicePage: React.FC = () => {
       ],
     },
     {
-      icon: <XCircle className="h-6 w-6 text-primary-600" />,
+      icon: <XCircle className="h-6 w-6 text-primary" />,
       title: t("terms.sections.termination.title", "Account termination"),
       content: [
         t(
@@ -168,7 +168,7 @@ const TermsOfServicePage: React.FC = () => {
       ],
     },
     {
-      icon: <Shield className="h-6 w-6 text-primary-600" />,
+      icon: <Shield className="h-6 w-6 text-primary" />,
       title: t("terms.sections.ugc.title", "User-generated content & license"),
       content: [
         t(
@@ -186,7 +186,7 @@ const TermsOfServicePage: React.FC = () => {
       ],
     },
     {
-      icon: <FileText className="h-6 w-6 text-primary-600" />,
+      icon: <FileText className="h-6 w-6 text-primary" />,
       title: t("terms.sections.payments.title", "Payments & fees"),
       content: [
         t(
@@ -204,7 +204,7 @@ const TermsOfServicePage: React.FC = () => {
       ],
     },
     {
-      icon: <Info className="h-6 w-6 text-primary-600" />,
+      icon: <Info className="h-6 w-6 text-primary" />,
       title: t(
         "terms.sections.governingLaw.title",
         "Governing law & jurisdiction"
@@ -221,7 +221,7 @@ const TermsOfServicePage: React.FC = () => {
       ],
     },
     {
-      icon: <CheckCircle className="h-6 w-6 text-primary-600" />,
+      icon: <CheckCircle className="h-6 w-6 text-primary" />,
       title: t("terms.sections.misc.title", "Miscellaneous"),
       content: [
         t(
@@ -242,12 +242,12 @@ const TermsOfServicePage: React.FC = () => {
 
   const contactInfo = [
     {
-      icon: <Mail className="h-5 w-5 text-primary-600" />,
+      icon: <Mail className="h-5 w-5 text-primary" />,
       title: t("terms.contact.email.title", "Email"),
       value: contact.email.legal,
     },
     {
-      icon: <Phone className="h-5 w-5 text-primary-600" />,
+      icon: <Phone className="h-5 w-5 text-primary" />,
       title: t("terms.contact.phone.title", "Phone"),
       value: contact.phone.main,
     },
@@ -255,7 +255,7 @@ const TermsOfServicePage: React.FC = () => {
 
   return (
     <TermsOfServicePageSEO>
-      <div className="min-h-screen bg-gray-50" lang={legal.lang}>
+      <div className="min-h-screen bg-muted" lang={legal.lang}>
         {/* Hero Section */}
         <DarkHeroSection
           animatedIcons={[
@@ -269,13 +269,13 @@ const TermsOfServicePage: React.FC = () => {
           badge={t("terms.hero.badge", "Terms of use")}
           description={
             <>
-              <p className="text-primary-100 text-xl md:text-2xl">
+              <p className="text-primary-foreground text-xl md:text-2xl">
                 {t(
                   "terms.hero.subtitle",
                   "Read the rules and terms of use for BackpackerPortal"
                 )}
               </p>
-              <div className="mt-6 text-primary-200">
+              <div className="mt-6 text-primary-foreground">
                 {t("terms.hero.lastUpdated", "Last update")}: {lastUpdated}
               </div>
             </>
@@ -292,13 +292,13 @@ const TermsOfServicePage: React.FC = () => {
             maxWidth="4xl"
             title={t("terms.introduction.title", "Introduction")}
           >
-            <p className="mb-4 text-gray-600">
+            <p className="mb-4 text-muted-foreground">
               {t(
                 "terms.introduction.description",
                 "These terms of use (hereinafter referred to as 'Terms') regulate your use of the BackpackerPortal platform and all related services. By using our services, you agree to these terms."
               )}
             </p>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               {t(
                 "terms.introduction.important",
                 "Important: These Terms constitute a legally binding agreement between you and BackpackerPortal. Please read them carefully before using our services."
@@ -310,8 +310,8 @@ const TermsOfServicePage: React.FC = () => {
           <div className="mx-auto max-w-6xl space-y-8">
             {sections.map((section) => (
               <div key={`terms-section-${generateId()}`}>
-                <div className="border-slate-200 border-b p-6">
-                  <h3 className="font-bold text-slate-800 text-xl">
+                <div className="border-border border-b p-6">
+                  <h3 className="font-bold text-foreground text-xl">
                     {section.icon}
                     {section.title}
                   </h3>
@@ -323,8 +323,8 @@ const TermsOfServicePage: React.FC = () => {
                         className="flex items-start gap-3"
                         key={`terms-item-${generateId()}`}
                       >
-                        <div className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary-600" />
-                        <span className="text-gray-700">{item}</span>
+                        <div className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                        <span className="text-foreground">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -345,7 +345,7 @@ const TermsOfServicePage: React.FC = () => {
             )}
           >
             <div className="space-y-4">
-              <p className="text-gray-700">
+              <p className="text-foreground">
                 {t(
                   "terms.intellectualProperty.description",
                   "All texts, images, logos, design and software on BackpackerPortal are protected by copyright and other intellectual property rights."
@@ -431,13 +431,13 @@ const TermsOfServicePage: React.FC = () => {
             title={t("terms.liability.title", "Limitation of Liability")}
           >
             <div className="space-y-4">
-              <p className="text-gray-700">
+              <p className="text-foreground">
                 {t(
                   "terms.liability.description",
                   "BackpackerPortal is not liable for damages resulting from the use of our services, including but not limited to:"
                 )}
               </p>
-              <ul className="space-y-2 text-gray-700">
+              <ul className="space-y-2 text-foreground">
                 <li>
                   •{" "}
                   {t(
@@ -484,7 +484,7 @@ const TermsOfServicePage: React.FC = () => {
             separateHeader
             title={t("terms.contact.title", "Contact for legal questions")}
           >
-            <p className="mb-6 text-gray-700">
+            <p className="mb-6 text-foreground">
               {t(
                 "terms.contact.description",
                 "If you have any questions regarding these terms of use or need legal advice, please do not hesitate to contact us:"
@@ -498,10 +498,10 @@ const TermsOfServicePage: React.FC = () => {
                 >
                   {info.icon}
                   <div>
-                    <h4 className="font-semibold text-gray-900">
+                    <h4 className="font-semibold text-foreground">
                       {info.title}
                     </h4>
-                    <p className="text-primary-600">{info.value}</p>
+                    <p className="text-primary">{info.value}</p>
                   </div>
                 </div>
               ))}
@@ -511,10 +511,10 @@ const TermsOfServicePage: React.FC = () => {
           {/* Updates Notice */}
           <ContentCard className="mt-16" maxWidth="4xl">
             <div className="text-center">
-              <h3 className="mb-3 font-semibold text-gray-900 text-lg">
+              <h3 className="mb-3 font-semibold text-foreground text-lg">
                 {t("terms.updates.title", "Terms updates")}
               </h3>
-              <p className="text-gray-600">
+              <p className="text-muted-foreground">
                 {t(
                   "terms.updates.description",
                   "We may update these terms from time to time. We will inform you about significant changes by email or on the platform. By continuing to use the services, you agree to the updated terms."

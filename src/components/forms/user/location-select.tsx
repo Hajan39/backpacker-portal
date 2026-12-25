@@ -212,7 +212,7 @@ export function LocationSelect({
             className={cn(
               "h-9 w-full justify-between text-sm",
               !value && "text-muted-foreground",
-              error && "border-destructive"
+              error && "border-danger"
             )}
             id={id}
             role="combobox"
@@ -353,7 +353,7 @@ export function LocationSelect({
           </Command>
         </PopoverContent>
       </Popover>
-      {error && <p className="mt-1 text-destructive text-sm">{error}</p>}
+      {error && <p className="mt-1 text-danger text-sm">{error}</p>}
     </div>
   );
 }

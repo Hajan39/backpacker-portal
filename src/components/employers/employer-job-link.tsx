@@ -27,7 +27,7 @@ export function EmployerJobLink({ company, country, location }: Props) {
   }
   return (
     <Link
-      className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+      className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
       params={{ slug: data.slug }}
       to="/employers/$slug"
     >

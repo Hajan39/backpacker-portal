@@ -21,23 +21,23 @@ export const ConversationListItem: React.FC<ConversationListItemProps> = ({
   <button
     className={`w-full touch-manipulation rounded-lg border p-3 text-left transition-colors ${
       isActive
-        ? "border-primary-300 bg-primary-50"
-        : "border-gray-200 hover:bg-gray-50"
+        ? "border-primary-line bg-primary-soft"
+        : "border-border hover:bg-muted"
     }`}
     data-testid="conversation"
     onClick={onClick}
     type="button"
   >
     <div className="flex items-center justify-between">
-      <div className="truncate font-medium text-gray-900 text-sm">
+      <div className="truncate font-medium text-foreground text-sm">
         {participantName}
       </div>
       {isUnread && (
-        <span className="inline-flex h-2 w-2 rounded-full bg-primary-600" />
+        <span className="inline-flex h-2 w-2 rounded-full bg-primary" />
       )}
     </div>
     {topicTitle && (
-      <div className="mt-0.5 flex items-center gap-1 truncate text-gray-600 text-xs">
+      <div className="mt-0.5 flex items-center gap-1 truncate text-muted-foreground text-xs">
         <span>
           {conversation.topic_ref_type === "LISTING" && "📦"}
           {conversation.topic_ref_type === "JOB" && "💼"}
@@ -45,7 +45,7 @@ export const ConversationListItem: React.FC<ConversationListItemProps> = ({
         <span className="truncate">{topicTitle}</span>
       </div>
     )}
-    <div className="mt-0.5 truncate text-gray-500 text-xs">
+    <div className="mt-0.5 truncate text-muted-foreground text-xs">
       {conversation.last_message || ""}
     </div>
   </button>

@@ -35,7 +35,10 @@ function TextField({
   return (
     <div className="space-y-2">
       {label && (
-        <Label className="font-medium text-gray-700 text-sm" htmlFor={finalId}>
+        <Label
+          className="font-medium text-foreground text-sm"
+          htmlFor={finalId}
+        >
           {label}
         </Label>
       )}
@@ -49,7 +52,7 @@ function TextField({
         className={cn(
           "flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs outline-none transition-[color,box-shadow] selection:bg-primary selection:text-primary-foreground file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30",
           displayError &&
-            "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50",
+            "border-danger focus-visible:border-danger focus-visible:ring-danger/50",
           className
         )}
         id={finalId}
@@ -60,16 +63,15 @@ function TextField({
         {...props}
       />
       {displayError && (
-        <p
-          className="text-red-600 text-sm"
-          id={`${finalId}-error`}
-          role="alert"
-        >
+        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
           {displayError}
         </p>
       )}
       {helperText && !displayError && (
-        <p className="text-gray-500 text-sm" id={`${finalId}-description`}>
+        <p
+          className="text-muted-foreground text-sm"
+          id={`${finalId}-description`}
+        >
           {helperText}
         </p>
       )}
@@ -102,7 +104,10 @@ function Textarea({
   return (
     <div className="space-y-2">
       {label && (
-        <Label className="font-medium text-gray-700 text-sm" htmlFor={finalId}>
+        <Label
+          className="font-medium text-foreground text-sm"
+          htmlFor={finalId}
+        >
           {label}
         </Label>
       )}
@@ -114,9 +119,9 @@ function Textarea({
         }
         aria-invalid={displayError ? "true" : "false"}
         className={cn(
-          "w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500",
+          "w-full rounded-lg border border-input px-3 py-2 focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring",
           displayError &&
-            "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50",
+            "border-danger focus-visible:border-danger focus-visible:ring-danger/50",
           className
         )}
         id={finalId}
@@ -127,16 +132,15 @@ function Textarea({
         {...props}
       />
       {displayError && (
-        <p
-          className="text-red-600 text-sm"
-          id={`${finalId}-error`}
-          role="alert"
-        >
+        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
           {displayError}
         </p>
       )}
       {helperText && !displayError && (
-        <p className="text-gray-500 text-sm" id={`${finalId}-description`}>
+        <p
+          className="text-muted-foreground text-sm"
+          id={`${finalId}-description`}
+        >
           {helperText}
         </p>
       )}
@@ -171,7 +175,10 @@ function Select({
   return (
     <div className="space-y-2">
       {label && (
-        <Label className="font-medium text-gray-700 text-sm" htmlFor={finalId}>
+        <Label
+          className="font-medium text-foreground text-sm"
+          htmlFor={finalId}
+        >
           {label}
         </Label>
       )}
@@ -183,9 +190,9 @@ function Select({
         }
         aria-invalid={displayError ? "true" : "false"}
         className={cn(
-          "w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500",
+          "w-full rounded-lg border border-input px-3 py-2 focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring",
           displayError &&
-            "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50",
+            "border-danger focus-visible:border-danger focus-visible:ring-danger/50",
           className
         )}
         id={finalId}
@@ -201,16 +208,15 @@ function Select({
         ))}
       </select>
       {displayError && (
-        <p
-          className="text-red-600 text-sm"
-          id={`${finalId}-error`}
-          role="alert"
-        >
+        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
           {displayError}
         </p>
       )}
       {helperText && !displayError && (
-        <p className="text-gray-500 text-sm" id={`${finalId}-description`}>
+        <p
+          className="text-muted-foreground text-sm"
+          id={`${finalId}-description`}
+        >
           {helperText}
         </p>
       )}
@@ -252,8 +258,8 @@ function Checkbox({
           aria-invalid={displayError ? "true" : "false"}
           checked={field.state.value}
           className={cn(
-            "h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500",
-            displayError && "border-red-500 focus:ring-red-500",
+            "h-4 w-4 rounded border-input text-primary focus:ring-ring",
+            displayError && "border-danger focus:ring-danger",
             className
           )}
           id={finalId}
@@ -264,7 +270,7 @@ function Checkbox({
         />
         {label && (
           <Label
-            className="font-medium text-gray-700 text-sm"
+            className="font-medium text-foreground text-sm"
             htmlFor={finalId}
           >
             {label}
@@ -272,16 +278,15 @@ function Checkbox({
         )}
       </div>
       {displayError && (
-        <p
-          className="text-red-600 text-sm"
-          id={`${finalId}-error`}
-          role="alert"
-        >
+        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
           {displayError}
         </p>
       )}
       {helperText && !displayError && (
-        <p className="text-gray-500 text-sm" id={`${finalId}-description`}>
+        <p
+          className="text-muted-foreground text-sm"
+          id={`${finalId}-description`}
+        >
           {helperText}
         </p>
       )}
@@ -319,7 +324,10 @@ function ImagesUpload({
   return (
     <div className="space-y-2">
       {label && (
-        <Label className="font-medium text-gray-700 text-sm" htmlFor={finalId}>
+        <Label
+          className="font-medium text-foreground text-sm"
+          htmlFor={finalId}
+        >
           {label}
         </Label>
       )}
@@ -332,9 +340,9 @@ function ImagesUpload({
         }
         aria-invalid={displayError ? "true" : "false"}
         className={cn(
-          "block w-full text-gray-600 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-primary-600 file:px-3 file:py-2 file:text-white hover:file:bg-primary-700",
+          "block w-full text-muted-foreground text-sm file:mr-4 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-white hover:file:bg-primary",
           displayError &&
-            "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50",
+            "border-danger focus-visible:border-danger focus-visible:ring-danger/50",
           className
         )}
         id={finalId}
@@ -347,16 +355,15 @@ function ImagesUpload({
         {...props}
       />
       {displayError && (
-        <p
-          className="text-red-600 text-sm"
-          id={`${finalId}-error`}
-          role="alert"
-        >
+        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
           {displayError}
         </p>
       )}
       {helperText && !displayError && (
-        <p className="text-gray-500 text-sm" id={`${finalId}-description`}>
+        <p
+          className="text-muted-foreground text-sm"
+          id={`${finalId}-description`}
+        >
           {helperText}
         </p>
       )}
@@ -415,7 +422,10 @@ function TagsInput({
   return (
     <div className="space-y-2">
       {label && (
-        <Label className="font-medium text-gray-700 text-sm" htmlFor={finalId}>
+        <Label
+          className="font-medium text-foreground text-sm"
+          htmlFor={finalId}
+        >
           {label}
         </Label>
       )}
@@ -427,9 +437,9 @@ function TagsInput({
         }
         aria-invalid={displayError ? "true" : "false"}
         className={cn(
-          "w-full rounded-md border border-primary-300 px-3 py-2 shadow-sm hover:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-500",
+          "w-full rounded-md border border-primary-line px-3 py-2 shadow-sm hover:border-primary focus:outline-none focus:ring-2 focus:ring-ring",
           displayError &&
-            "border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/50",
+            "border-danger focus-visible:border-danger focus-visible:ring-danger/50",
           className
         )}
         id={finalId}
@@ -442,12 +452,12 @@ function TagsInput({
         <div className="mt-2 flex flex-wrap gap-2">
           {field.state.value.map((tag) => (
             <span
-              className="inline-flex items-center gap-1 rounded-full bg-primary-100 px-2 py-1 text-primary-800 text-xs"
+              className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2 py-1 text-primary text-xs"
               key={tag}
             >
               {tag}
               <button
-                className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-primary-200 text-primary-800 hover:bg-primary-300"
+                className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-primary-line text-primary hover:bg-primary-line"
                 onClick={() => handleRemoveTag(tag)}
                 type="button"
               >
@@ -458,16 +468,15 @@ function TagsInput({
         </div>
       )}
       {displayError && (
-        <p
-          className="text-red-600 text-sm"
-          id={`${finalId}-error`}
-          role="alert"
-        >
+        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
           {displayError}
         </p>
       )}
       {helperText && !displayError && (
-        <p className="text-gray-500 text-sm" id={`${finalId}-description`}>
+        <p
+          className="text-muted-foreground text-sm"
+          id={`${finalId}-description`}
+        >
           {helperText}
         </p>
       )}
@@ -491,7 +500,7 @@ function Button({
   return (
     <button
       className={cn(
-        "inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border bg-background px-4 py-2 font-medium text-sm shadow-xs outline-none transition-all hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border bg-background px-4 py-2 font-medium text-sm shadow-xs outline-none transition-all hover:bg-muted-strong hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
         className
       )}
       onClick={onClick}
@@ -517,7 +526,7 @@ function SubmitButton({
   return (
     <button
       className={cn(
-        "inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm shadow-xs outline-none transition-all hover:bg-primary/90 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm shadow-xs outline-none transition-all hover:bg-primary-hover focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
         className
       )}
       disabled={loading}
@@ -542,7 +551,7 @@ function CancelButton({
   return (
     <button
       className={cn(
-        "inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border bg-background px-4 py-2 font-medium text-sm shadow-xs outline-none transition-all hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+        "inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border bg-background px-4 py-2 font-medium text-sm shadow-xs outline-none transition-all hover:bg-muted-strong hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         className
       )}
       onClick={onClick}

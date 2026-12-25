@@ -55,7 +55,7 @@ function Offer({ criteria, leftOut }: WatchButtonProps) {
   const done = current && (create.isSuccess || reason === "duplicate");
 
   return (
-    <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-4">
+    <div className="mb-4 rounded-2xl border border-border bg-card p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <Button
           className="h-auto whitespace-normal py-2"
@@ -67,17 +67,17 @@ function Offer({ criteria, leftOut }: WatchButtonProps) {
           <Bell aria-hidden className="mr-2 size-4 shrink-0" />
           {t("button.create")}
         </Button>
-        <p className="min-w-0 break-words text-slate-600 text-sm">
+        <p className="min-w-0 break-words text-muted-foreground text-sm">
           {describe(criteria)}
           {leftOut && <span className="block">{t("button.leftOut")}</span>}
         </p>
       </div>
       <p aria-live="polite" className="text-sm">
         {done && (
-          <span className="mt-2 flex flex-wrap items-center gap-x-3 text-green-800">
+          <span className="mt-2 flex flex-wrap items-center gap-x-3 text-success">
             {reason ? t("error.duplicate") : t("button.created")}
             <Link
-              className="inline-flex min-h-11 items-center text-primary-700 underline"
+              className="inline-flex min-h-11 items-center text-primary underline"
               to="/me/watches"
             >
               {t("button.manage")}
@@ -85,11 +85,11 @@ function Offer({ criteria, leftOut }: WatchButtonProps) {
           </span>
         )}
         {reason && reason !== "duplicate" && (
-          <span className="mt-2 flex flex-wrap items-center gap-x-3 text-red-700">
+          <span className="mt-2 flex flex-wrap items-center gap-x-3 text-danger">
             {t(`error.${reason}`)}
             {reason === "limit" && (
               <Link
-                className="inline-flex min-h-11 items-center text-primary-700 underline"
+                className="inline-flex min-h-11 items-center text-primary underline"
                 to="/me/watches"
               >
                 {t("button.manage")}

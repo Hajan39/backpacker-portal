@@ -71,7 +71,7 @@ const FILTER_CURRENCIES = [
 ];
 
 const MODE_CLASS =
-  "inline-flex min-h-11 flex-1 items-center justify-center rounded-md px-6 font-medium text-slate-800 aria-[current=page]:bg-primary-700 aria-[current=page]:text-white";
+  "inline-flex min-h-11 flex-1 items-center justify-center rounded-md px-6 font-medium text-foreground aria-[current=page]:bg-primary aria-[current=page]:text-white";
 
 type ListingsPageProps = {
   /** What members sell, or what they lend. */
@@ -397,7 +397,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
             {isFeatureEnabled("rentals") && (
               <nav
                 aria-label={title}
-                className="mb-4 flex max-w-sm gap-1 rounded-lg border border-slate-200 bg-white p-1"
+                className="mb-4 flex max-w-sm gap-1 rounded-lg border border-border bg-card p-1"
               >
                 <Link
                   aria-current={forRent ? undefined : "page"}
@@ -483,7 +483,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
         {viewMode === "list" && (
           <InfiniteScrollContainer
             endMessage={
-              <div className="text-center text-gray-500 text-sm">
+              <div className="text-center text-muted-foreground text-sm">
                 {t("listings.endOfList", "You've seen all available listings")}
               </div>
             }

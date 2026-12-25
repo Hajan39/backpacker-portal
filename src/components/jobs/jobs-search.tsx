@@ -21,7 +21,7 @@ export const JobsSearch: React.FC<JobsSearchProps> = ({
     <div className="flex gap-4">
       <div className="flex-1">
         <input
-          className="w-full rounded-lg border border-primary-300 px-4 py-3 hover:border-primary-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
+          className="w-full rounded-lg border border-primary-line px-4 py-3 hover:border-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring"
           onChange={(e) => onSearchQueryChange(e.target.value)}
           onKeyPress={(e) => e.key === "Enter" && onSearch()}
           placeholder={t("jobs.searchPlaceholder", "Search in offers...")}

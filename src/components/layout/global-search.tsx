@@ -91,10 +91,10 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
   return (
     <div className={`relative ${className}`} ref={containerRef}>
       <div className="relative flex items-center">
-        <Search className="pointer-events-none absolute left-3 h-4 w-4 text-gray-400" />
+        <Search className="pointer-events-none absolute left-3 h-4 w-4 text-muted-foreground" />
         <input
           aria-label={placeholder}
-          className="h-9 w-full rounded-md border border-gray-200 bg-white py-1 pr-8 pl-9 text-sm placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="h-9 w-full rounded-md border border-border bg-card py-1 pr-8 pl-9 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setOpen(true)}
           onKeyDown={(e) => {
@@ -110,7 +110,7 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
         {query && (
           <button
             aria-label={t("search.clear", "Clear search")}
-            className="absolute right-2 p-0.5 text-gray-400 hover:text-gray-600"
+            className="absolute right-2 p-0.5 text-muted-foreground hover:text-muted-foreground"
             onClick={handleClear}
             type="button"
           >
@@ -120,14 +120,14 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
       </div>
 
       {open && (
-        <div className="absolute top-full left-0 z-50 mt-1 w-full min-w-[320px] rounded-md border border-gray-200 bg-white shadow-lg">
+        <div className="absolute top-full left-0 z-50 mt-1 w-full min-w-[320px] rounded-md border border-border bg-card shadow-lg">
           {loading && (
-            <div className="px-4 py-3 text-center text-gray-500 text-sm">
+            <div className="px-4 py-3 text-center text-muted-foreground text-sm">
               {t("search.searching", "Searching...")}
             </div>
           )}
           {!loading && results.length === 0 && query.length >= 2 && (
-            <div className="px-4 py-3 text-center text-gray-500 text-sm">
+            <div className="px-4 py-3 text-center text-muted-foreground text-sm">
               {t("search.noResults", "No results")}
             </div>
           )}
@@ -138,22 +138,22 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
                 return (
                   <li key={`${result.type}-${result.id}`}>
                     <button
-                      className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-gray-50"
+                      className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-muted"
                       onClick={() => goTo(result.url)}
                       type="button"
                     >
-                      <Icon className="h-4 w-4 shrink-0 text-gray-400" />
+                      <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium text-gray-900 text-sm">
+                        <p className="truncate font-medium text-foreground text-sm">
                           {result.title}
                         </p>
                         {result.subtitle && (
-                          <p className="truncate text-gray-500 text-xs">
+                          <p className="truncate text-muted-foreground text-xs">
                             {result.subtitle}
                           </p>
                         )}
                       </div>
-                      <span className="shrink-0 rounded bg-gray-100 px-1.5 py-0.5 text-gray-500 text-xs">
+                      <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-muted-foreground text-xs">
                         {typeLabels[result.type]}
                       </span>
                     </button>
@@ -164,7 +164,7 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
           )}
           {!loading && (
             <button
-              className="w-full border-gray-100 border-t px-4 py-3 text-left font-medium text-primary-800 text-sm hover:bg-gray-50"
+              className="w-full border-border border-t px-4 py-3 text-left font-medium text-primary text-sm hover:bg-muted"
               onClick={searchAllJobs}
               type="button"
             >

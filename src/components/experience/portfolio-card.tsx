@@ -37,22 +37,22 @@ export function PortfolioCard({
   return (
     <Card data-testid="portfolio">
       <CardContent className="space-y-5 pt-6">
-        <h2 className="font-semibold text-gray-900 text-lg">{t("title")}</h2>
-        {empty && <p className="text-gray-700">{t("nothingShown")}</p>}
+        <h2 className="font-semibold text-foreground text-lg">{t("title")}</h2>
+        {empty && <p className="text-foreground">{t("nothingShown")}</p>}
         {checked.length > 0 && (
           <section>
-            <h3 className="mb-2 font-medium text-gray-900">
+            <h3 className="mb-2 font-medium text-foreground">
               {t("switches.show_checked")}
             </h3>
             <ul className="space-y-2">
               {checked.map((business) => (
                 <li
-                  className="flex gap-2 text-gray-800"
+                  className="flex gap-2 text-foreground"
                   key={`${business.name}-${business.town}`}
                 >
                   <BadgeCheck
                     aria-hidden
-                    className="mt-0.5 size-5 shrink-0 text-primary-700"
+                    className="mt-0.5 size-5 shrink-0 text-primary"
                   />
                   <span className="wrap-anywhere">
                     {business.position}, {business.name}, {business.town},{" "}
@@ -61,7 +61,9 @@ export function PortfolioCard({
                 </li>
               ))}
             </ul>
-            <p className="mt-1 text-gray-600 text-sm">{t("checkedNote")}</p>
+            <p className="mt-1 text-muted-foreground text-sm">
+              {t("checkedNote")}
+            </p>
           </section>
         )}
         {SECTIONS.map((section) => {
@@ -71,17 +73,17 @@ export function PortfolioCard({
           return (
             own_entries.length > 0 && (
               <section key={section}>
-                <h3 className="font-medium text-gray-900">
+                <h3 className="font-medium text-foreground">
                   {t(`sections.${section}`)}
                 </h3>
-                <p className="mb-2 text-gray-600 text-sm">
+                <p className="mb-2 text-muted-foreground text-sm">
                   {t("selfReported")}
                 </p>
                 <ul className="space-y-3">
                   {own_entries.map((entry) => (
                     <li className="wrap-anywhere" key={entry.id}>
-                      <p className="text-gray-900">{entry.title}</p>
-                      <p className="text-gray-600 text-sm">
+                      <p className="text-foreground">{entry.title}</p>
+                      <p className="text-muted-foreground text-sm">
                         {[
                           entry.country_code &&
                             countryName(entry.country_code, language),
@@ -91,7 +93,7 @@ export function PortfolioCard({
                           .join(" · ")}
                       </p>
                       {entry.details && (
-                        <p className="whitespace-pre-line text-gray-800 text-sm">
+                        <p className="whitespace-pre-line text-foreground text-sm">
                           {entry.details}
                         </p>
                       )}
@@ -105,14 +107,14 @@ export function PortfolioCard({
         })}
         {logs.length > 0 && (
           <section>
-            <h3 className="mb-2 font-medium text-gray-900">
+            <h3 className="mb-2 font-medium text-foreground">
               {t("switches.show_logs")}
             </h3>
             <ul className="space-y-1">
               {logs.map((log) => (
                 <li key={log.id}>
                   <Link
-                    className="wrap-anywhere inline-flex min-h-11 items-center text-primary-800 underline underline-offset-2"
+                    className="wrap-anywhere inline-flex min-h-11 items-center text-primary underline underline-offset-2"
                     params={{ logId: log.id }}
                     to="/travel-logs/$logId"
                   >
@@ -125,7 +127,7 @@ export function PortfolioCard({
         )}
         {own && (
           <Link
-            className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+            className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
             to="/me/experience"
           >
             {t("edit")}

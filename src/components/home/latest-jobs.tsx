@@ -43,7 +43,7 @@ export function LatestJobs() {
       <SourceCredits jobs={data ?? []} />
       <div className="mt-6 text-center">
         <JobsLink
-          className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary-900 px-6 font-semibold text-white transition-colors hover:bg-primary-800"
+          className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-6 font-semibold text-white transition-colors hover:bg-primary-hover"
           search={{}}
         >
           {t("homepage.latest.seeAll", "See all jobs")}

@@ -28,13 +28,13 @@ export const FilterSelect: React.FC<FilterSelectProps> = ({
   return (
     <div className={className}>
       <label
-        className="mb-2 block font-medium text-gray-700 text-sm"
+        className="mb-2 block font-medium text-foreground text-sm"
         htmlFor={id}
       >
         {label}
       </label>
       <select
-        className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-base focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 sm:text-sm"
+        className="h-11 w-full rounded-xl border border-border bg-card px-3 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring sm:text-sm"
         id={id}
         onChange={(e) => onChange(e.target.value)}
         value={value}

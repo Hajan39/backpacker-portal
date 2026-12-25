@@ -47,15 +47,15 @@ const GuestRestrictionBanner: React.FC<GuestRestrictionBannerProps> = ({
 
   return (
     <div
-      className={`rounded-lg border border-amber-200 bg-amber-50 p-6 text-center ${className}`}
+      className={`rounded-lg border border-warning-line bg-warning-soft p-6 text-center ${className}`}
     >
-      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-amber-100">
-        <Lock className="h-8 w-8 text-amber-700" />
+      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-warning-soft">
+        <Lock className="h-8 w-8 text-warning" />
       </div>
 
-      <h3 className="mb-2 font-semibold text-amber-800 text-lg">{title}</h3>
+      <h3 className="mb-2 font-semibold text-lg text-warning">{title}</h3>
 
-      <p className="mb-6 text-amber-700">{message}</p>
+      <p className="mb-6 text-warning">{message}</p>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
         {actionType === "login" || actionType === "both" ? (
@@ -82,7 +82,7 @@ const GuestRestrictionBanner: React.FC<GuestRestrictionBannerProps> = ({
         ) : null}
       </div>
 
-      <p className="mt-4 text-amber-700 text-sm">
+      <p className="mt-4 text-sm text-warning">
         {t(
           "auth.registrationInfo",
           "Registration is free and takes just a few minutes"

@@ -6,7 +6,7 @@ import { formatDay } from "./format";
 export const Sources: React.FC<{ ids: SourceId[] }> = ({ ids }) => {
   const { t, i18n } = useTranslation("budget");
   return (
-    <span className="block text-slate-600 text-xs">
+    <span className="block text-muted-foreground text-xs">
       {t("source")}{" "}
       {ids.map((id) => (
         <a

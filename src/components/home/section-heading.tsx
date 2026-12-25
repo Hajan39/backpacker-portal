@@ -8,10 +8,10 @@ type SectionHeadingProps = {
 export function SectionHeading({ title, accent, id }: SectionHeadingProps) {
   return (
     <h2
-      className="mb-6 text-center font-bold text-2xl text-slate-900 tracking-tight sm:mb-8 sm:text-3xl"
+      className="mb-6 text-center font-bold text-2xl text-foreground tracking-tight sm:mb-8 sm:text-3xl"
       id={id}
     >
-      {title} <span className="font-accent text-primary-700">{accent}</span>
+      {title} <span className="font-accent text-primary">{accent}</span>
     </h2>
   );
 }

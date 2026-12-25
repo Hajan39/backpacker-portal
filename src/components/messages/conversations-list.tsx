@@ -37,8 +37,8 @@ export const ConversationsList: React.FC<ConversationsListProps> = ({
       : conversations.filter((c) => c.type === typeFilter);
 
   return (
-    <aside className="rounded-lg border bg-white p-4 md:col-span-1">
-      <div className="mb-3 font-semibold text-gray-900">
+    <aside className="rounded-lg border bg-card p-4 md:col-span-1">
+      <div className="mb-3 font-semibold text-foreground">
         {t("messages.conversations", "Conversations")}
       </div>
 
@@ -48,7 +48,7 @@ export const ConversationsList: React.FC<ConversationsListProps> = ({
       />
 
       {filteredConversations.length === 0 ? (
-        <div className="text-gray-600 text-sm">
+        <div className="text-muted-foreground text-sm">
           {typeFilter === "ALL"
             ? t("messages.noConversations", "No conversations yet.")
             : t(

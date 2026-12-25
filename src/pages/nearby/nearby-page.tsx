@@ -79,7 +79,7 @@ function StayForm({
   const today = earliestToday();
   return (
     <form
-      className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-6"
+      className="grid gap-4 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2 sm:p-6"
       onSubmit={(event) => void submit(event)}
     >
       <Field label={t("town")}>
@@ -143,7 +143,7 @@ function StayForm({
         </Field>
       </div>
       {error && (
-        <p className="text-red-700 text-sm sm:col-span-2" role="alert">
+        <p className="text-danger text-sm sm:col-span-2" role="alert">
           {error}
         </p>
       )}
@@ -181,33 +181,33 @@ function People({ stay }: { stay: Stay }) {
   }
   if (people.isError && !people.data) {
     return (
-      <p className="text-red-700 text-sm" role="alert">
+      <p className="text-danger text-sm" role="alert">
         {t("loadError")}
       </p>
     );
   }
   if (people.data.length === 0) {
-    return <p className="text-slate-600 text-sm">{t("nobody")}</p>;
+    return <p className="text-muted-foreground text-sm">{t("nobody")}</p>;
   }
   return (
-    <ul className="divide-y divide-slate-200">
+    <ul className="divide-y divide-border">
       {people.data.map((person) => (
         <li className="flex gap-3 py-4" key={person.stay_id}>
           <Avatar picture={person.picture} />
           <div className="min-w-0 flex-1">
             <Link
-              className="inline-flex min-h-11 max-w-full items-center break-all font-semibold text-primary-800 underline underline-offset-2"
+              className="inline-flex min-h-11 max-w-full items-center break-all font-semibold text-primary underline underline-offset-2"
               params={{ uid: person.member_id }}
               to="/users/$uid"
             >
               {person.name}
             </Link>
-            <p className="text-slate-600 text-sm">
+            <p className="text-muted-foreground text-sm">
               {formatDay(person.from_date, i18n.resolvedLanguage)} –{" "}
               {formatDay(person.to_date, i18n.resolvedLanguage)}
             </p>
             {person.note && (
-              <p className="mt-1 whitespace-pre-line break-words text-slate-800 text-sm">
+              <p className="mt-1 whitespace-pre-line break-words text-foreground text-sm">
                 {person.note}
               </p>
             )}
@@ -249,7 +249,7 @@ function MyStays({ userId }: { userId: string }) {
   if (stays.isError && !stays.data) {
     return (
       <div className="text-center">
-        <p className="mb-3 text-red-700" role="alert">
+        <p className="mb-3 text-danger" role="alert">
           {t("loadError")}
         </p>
         <Button onClick={() => void stays.refetch()} variant="outline">
@@ -275,7 +275,7 @@ function MyStays({ userId }: { userId: string }) {
   return (
     <div className="space-y-6">
       {hidden.data && (
-        <p className="rounded-xl border border-sky-300 bg-sky-50 p-4 text-sky-950 text-sm">
+        <p className="rounded-xl border border-info-line bg-info-soft p-4 text-info text-sm">
           {t("hidden")}{" "}
           <Link
             className="inline-flex min-h-11 items-center font-semibold underline"
@@ -292,7 +292,9 @@ function MyStays({ userId }: { userId: string }) {
         <Button onClick={() => setEditing("new")}>{t("add")}</Button>
       )}
       {current.length >= MAX_CURRENT && (
-        <p className="text-slate-600 text-sm">{t("errors.stay_limit")}</p>
+        <p className="text-muted-foreground text-sm">
+          {t("errors.stay_limit")}
+        </p>
       )}
       {stays.data.length === 0 && editing !== "new" && (
         <EmptyState
@@ -311,19 +313,19 @@ function MyStays({ userId }: { userId: string }) {
           />
         ) : (
           <section
-            className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6"
+            className="rounded-2xl border border-border bg-card p-4 sm:p-6"
             key={stay.id}
           >
-            <h2 className="break-words font-semibold text-slate-900 text-xl">
+            <h2 className="break-words font-semibold text-foreground text-xl">
               {stay.town},{" "}
               {countryName(stay.country_code, i18n.resolvedLanguage)}
             </h2>
-            <p className="text-slate-600">
+            <p className="text-muted-foreground">
               {formatDay(stay.from_date, i18n.resolvedLanguage)} –{" "}
               {formatDay(stay.to_date, i18n.resolvedLanguage)}
             </p>
             {stay.note && (
-              <p className="mt-2 whitespace-pre-line break-words text-slate-800 text-sm">
+              <p className="mt-2 whitespace-pre-line break-words text-foreground text-sm">
                 {stay.note}
               </p>
             )}
@@ -337,13 +339,13 @@ function MyStays({ userId }: { userId: string }) {
             </div>
             {stay.to_date >= today ? (
               <>
-                <h3 className="mt-5 font-semibold text-slate-900">
+                <h3 className="mt-5 font-semibold text-foreground">
                   {t("people")}
                 </h3>
                 <People stay={stay} />
               </>
             ) : (
-              <p className="mt-3 text-slate-600 text-sm">{t("over")}</p>
+              <p className="mt-3 text-muted-foreground text-sm">{t("over")}</p>
             )}
           </section>
         )

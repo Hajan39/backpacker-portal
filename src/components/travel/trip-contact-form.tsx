@@ -45,7 +45,7 @@ export function TripContactForm({ planId }: { planId: string }) {
   }
   return (
     <form className="space-y-3" key={JSON.stringify(contact)} onSubmit={submit}>
-      <p className="text-slate-600 text-sm">{t("contactHint")}</p>
+      <p className="text-muted-foreground text-sm">{t("contactHint")}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label={t("contactName")}>
           <input

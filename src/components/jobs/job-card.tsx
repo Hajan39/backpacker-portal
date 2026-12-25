@@ -32,15 +32,15 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
 
   return (
     <article
-      className="relative rounded-2xl border border-slate-200/70 bg-white p-4 shadow-sm transition hover:border-primary-200 hover:shadow-lg sm:p-5"
+      className="relative rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:border-primary-line hover:shadow-lg sm:p-5"
       data-testid="job-card"
     >
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <h3 className="line-clamp-2 break-words font-semibold text-base text-slate-900 leading-snug sm:text-lg">
+          <h3 className="line-clamp-2 break-words font-semibold text-base text-foreground leading-snug sm:text-lg">
             {/* The link covers the whole card. */}
             <Link
-              className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary-500"
+              className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
               params={{ jobId: job.id }}
               to="/marketplace/jobs/$jobId"
             >
@@ -48,7 +48,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
             </Link>
           </h3>
           {job.company && (
-            <p className="mt-0.5 truncate text-slate-600 text-sm">
+            <p className="mt-0.5 truncate text-muted-foreground text-sm">
               {job.company}
             </p>
           )}
@@ -61,7 +61,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
       </div>
 
       {place && (
-        <p className="mt-2 flex min-w-0 gap-1.5 text-slate-700 text-sm">
+        <p className="mt-2 flex min-w-0 gap-1.5 text-foreground text-sm">
           {flag && (
             <span
               aria-label={countryName(job.country ?? "", locale)}
@@ -75,7 +75,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
       )}
 
       {pay && (
-        <p className="mt-1 font-bold text-base text-slate-900">
+        <p className="mt-1 font-bold text-base text-foreground">
           {payLabel(t, pay)}
         </p>
       )}
@@ -85,7 +85,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
       </div>
 
       {(posted || source) && (
-        <p className="mt-3 text-slate-500 text-xs">
+        <p className="mt-3 text-muted-foreground text-xs">
           {[posted, source && t("jobs.card.via", "via {{source}}", { source })]
             .filter(Boolean)
             .join(" · ")}

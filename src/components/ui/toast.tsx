@@ -50,28 +50,28 @@ const ToastItem: React.FC<ToastProps> = ({ toast, onRemove }) => {
   const getTypeStyles = () => {
     switch (toast.type) {
       case "success":
-        return "bg-success-50 border-success-200 text-success-800";
+        return "bg-success-soft border-success-line text-success";
       case "error":
-        return "bg-danger-50 border-danger-200 text-danger-800";
+        return "bg-danger-soft border-danger-line text-danger";
       case "warning":
-        return "bg-warning-50 border-warning-200 text-warning-800";
+        return "bg-warning-soft border-warning-line text-warning";
       case "info":
-        return "bg-info-50 border-info-200 text-info-800";
+        return "bg-info-soft border-info-line text-info";
       default:
-        return "bg-gray-50 border-gray-200 text-gray-800";
+        return "bg-muted border-border text-foreground";
     }
   };
 
   const getIcon = () => {
     switch (toast.type) {
       case "success":
-        return <CheckCircle className="h-5 w-5 text-success-400" />;
+        return <CheckCircle className="h-5 w-5 text-success" />;
       case "error":
-        return <XCircle className="h-5 w-5 text-danger-400" />;
+        return <XCircle className="h-5 w-5 text-danger" />;
       case "warning":
-        return <AlertTriangle className="h-5 w-5 text-warning-400" />;
+        return <AlertTriangle className="h-5 w-5 text-warning" />;
       case "info":
-        return <Info className="h-5 w-5 text-info-400" />;
+        return <Info className="h-5 w-5 text-info" />;
       default:
         return null;
     }
@@ -93,7 +93,7 @@ const ToastItem: React.FC<ToastProps> = ({ toast, onRemove }) => {
 
         <div className="ml-4 flex-shrink-0">
           <button
-            className="inline-flex text-gray-400 hover:text-gray-600 focus:text-gray-600 focus:outline-none"
+            className="inline-flex text-muted-foreground hover:text-muted-foreground focus:text-muted-foreground focus:outline-none"
             onClick={handleRemove}
             type="button"
           >

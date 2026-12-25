@@ -264,13 +264,13 @@ const TravelPage: React.FC = () => {
 
       <div>
         <label
-          className="mb-2 block font-medium text-gray-700 text-sm"
+          className="mb-2 block font-medium text-foreground text-sm"
           htmlFor="start-date-filter"
         >
           {t("travel.filters.startDate", "Start Date")}
         </label>
         <input
-          className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full rounded-md border border-input px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
           id="start-date-filter"
           onChange={(e) =>
             setFilters((prev) => ({
@@ -285,13 +285,13 @@ const TravelPage: React.FC = () => {
 
       <div>
         <label
-          className="mb-2 block font-medium text-gray-700 text-sm"
+          className="mb-2 block font-medium text-foreground text-sm"
           htmlFor="end-date-filter"
         >
           {t("travel.filters.endDate", "End Date")}
         </label>
         <input
-          className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="w-full rounded-md border border-input px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
           id="end-date-filter"
           onChange={(e) =>
             setFilters((prev) => ({
@@ -386,7 +386,7 @@ const TravelPage: React.FC = () => {
       >
         {myFilteredPlans.length > 0 && (
           <div className="mb-12">
-            <h3 className="mb-6 font-bold text-2xl text-gray-900">
+            <h3 className="mb-6 font-bold text-2xl text-foreground">
               {t("travel.my.title", "My Travel Plans")}
             </h3>
             <ResultsGrid>
@@ -398,13 +398,13 @@ const TravelPage: React.FC = () => {
         )}
 
         {currentUser && publicFilteredPlans.length > 0 && (
-          <h3 className="mb-6 font-bold text-2xl text-gray-900">
+          <h3 className="mb-6 font-bold text-2xl text-foreground">
             {t("travel.publicPlans", "Public travel plans")}
           </h3>
         )}
         <InfiniteScrollContainer
           endMessage={
-            <div className="text-center text-gray-500 text-sm">
+            <div className="text-center text-muted-foreground text-sm">
               {t("travel.endOfList", "You've seen all travel plans")}
             </div>
           }
@@ -436,7 +436,7 @@ const TravelPage: React.FC = () => {
         {/* Shared Plans Section */}
         {currentUser && shared.length > 0 && (
           <div className="mt-12">
-            <h3 className="mb-6 font-bold text-2xl text-gray-900">
+            <h3 className="mb-6 font-bold text-2xl text-foreground">
               {t("travel.shared.title", "Shared with me")}
             </h3>
             <ResultsGrid>

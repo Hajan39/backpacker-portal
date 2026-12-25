@@ -81,7 +81,7 @@ export const ContractBuilder: React.FC<{ prefill: Prefill }> = ({
 
   return (
     <div className="space-y-4">
-      <p className="text-slate-700 text-sm">{t("form.privacy")}</p>
+      <p className="text-foreground text-sm">{t("form.privacy")}</p>
       <Card>
         <CardContent className="pt-6">
           <form
@@ -115,7 +115,7 @@ export const ContractBuilder: React.FC<{ prefill: Prefill }> = ({
                         {field === "odometer" && (
                           <select
                             aria-label={t("form.unit")}
-                            className="h-11 rounded-md border border-input bg-white px-2"
+                            className="h-11 rounded-md border border-input bg-card px-2"
                             onChange={(e) => set("unit", e.target.value)}
                             value={contract.unit}
                           >
@@ -163,7 +163,7 @@ export const ContractBuilder: React.FC<{ prefill: Prefill }> = ({
 
       <h3 className="font-semibold text-lg">{t("form.preview")}</h3>
       <div
-        className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm"
+        className="rounded-lg border border-border bg-card p-4 shadow-sm"
         data-testid="car-sale-preview"
       >
         <ContractSheet bilingual={bilingual} contract={contract} />

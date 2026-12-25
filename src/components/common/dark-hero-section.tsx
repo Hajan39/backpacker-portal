@@ -36,15 +36,15 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
       <section>
         <div className="mx-auto max-w-7xl px-4 pt-6 pb-2 sm:px-6 sm:pt-12 lg:px-8">
           {badge && (
-            <span className="mb-3 inline-block rounded-full bg-primary-100 px-3 py-1 font-semibold text-primary-800 text-xs uppercase tracking-wide">
+            <span className="mb-3 inline-block rounded-full bg-primary px-3 py-1 font-semibold text-primary text-xs uppercase tracking-wide">
               {badge}
             </span>
           )}
-          <h1 className="font-bold text-2xl text-slate-900 tracking-tight sm:text-4xl">
+          <h1 className="font-bold text-2xl text-foreground tracking-tight sm:text-4xl">
             {title}
           </h1>
           {description && (
-            <p className="mt-1 max-w-2xl font-accent text-base text-primary-700 sm:text-xl">
+            <p className="mt-1 max-w-2xl font-accent text-base text-primary sm:text-xl">
               {description}
             </p>
           )}
@@ -58,7 +58,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
   }
 
   return (
-    <section className="relative overflow-hidden bg-slate-800">
+    <section className="relative overflow-hidden bg-night-soft">
       {/* Background image with overlay */}
       <div className="absolute inset-0">
         <img
@@ -68,7 +68,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
           src={backgroundImage}
           width={1920}
         />
-        <div className="absolute inset-0 bg-slate-800/75" />
+        <div className="absolute inset-0 bg-night-soft/75" />
       </div>
 
       {/* Animated background icons */}
@@ -91,8 +91,8 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
       <div className="relative z-20 px-4 py-12 sm:py-16 md:py-24">
         <div className="container mx-auto max-w-4xl text-center">
           {badge && (
-            <div className="mb-4 inline-block rounded-full bg-amber-500/20 px-4 py-1.5 backdrop-blur-sm sm:mb-6 sm:px-6 sm:py-2">
-              <span className="font-semibold text-amber-300 text-xs uppercase tracking-wide sm:text-sm">
+            <div className="mb-4 inline-block rounded-full bg-white/10 px-4 py-1.5 backdrop-blur-sm sm:mb-6 sm:px-6 sm:py-2">
+              <span className="font-semibold text-night-accent text-xs uppercase tracking-wide sm:text-sm">
                 {badge}
               </span>
             </div>
@@ -103,13 +103,13 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
           </h1>
 
           {subtitle && (
-            <p className="mb-3 font-semibold text-amber-300 text-lg sm:mb-4 sm:text-xl md:text-2xl lg:text-3xl">
+            <p className="mb-3 font-semibold text-lg text-night-accent sm:mb-4 sm:text-xl md:text-2xl lg:text-3xl">
               {subtitle}
             </p>
           )}
 
           {description && (
-            <p className="mx-auto mb-6 max-w-2xl text-slate-200 text-sm leading-relaxed sm:mb-8 sm:text-lg md:text-xl">
+            <p className="mx-auto mb-6 max-w-2xl text-night-muted text-sm leading-relaxed sm:mb-8 sm:text-lg md:text-xl">
               {description}
             </p>
           )}

@@ -44,13 +44,13 @@ export function PlanHistory({ planId }: { planId: string }) {
   }
   return (
     <details>
-      <summary className="min-h-11 cursor-pointer py-2 font-semibold text-slate-900">
+      <summary className="min-h-11 cursor-pointer py-2 font-semibold text-foreground">
         {t("history")}
       </summary>
       <ul className="space-y-2 text-sm" data-testid="plan-history">
         {changes.map((change) => (
-          <li className="wrap-anywhere text-slate-700" key={change.id}>
-            <span className="text-slate-600">
+          <li className="wrap-anywhere text-foreground" key={change.id}>
+            <span className="text-muted-foreground">
               {new Date(change.created_at).toLocaleString(i18n.language, {
                 dateStyle: "medium",
                 timeStyle: "short",

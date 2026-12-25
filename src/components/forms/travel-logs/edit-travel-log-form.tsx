@@ -104,7 +104,7 @@ export function EditTravelLogForm({
       {/* Title */}
       <div>
         <label
-          className="mb-1 block font-medium text-gray-700 text-sm"
+          className="mb-1 block font-medium text-foreground text-sm"
           htmlFor="edit-travel-log-title"
         >
           {t("travelLogs.form.title", "Title")} *
@@ -121,7 +121,7 @@ export function EditTravelLogForm({
       {/* Location */}
       <div>
         <label
-          className="mb-1 block font-medium text-gray-700 text-sm"
+          className="mb-1 block font-medium text-foreground text-sm"
           htmlFor="edit-travel-log-location"
         >
           {t("travelLogs.form.location", "Location")}
@@ -139,7 +139,7 @@ export function EditTravelLogForm({
       {/* Content */}
       <div>
         <label
-          className="mb-1 block font-medium text-gray-700 text-sm"
+          className="mb-1 block font-medium text-foreground text-sm"
           htmlFor="edit-travel-log-content"
         >
           {t("travelLogs.form.story", "Story")} *
@@ -157,14 +157,14 @@ export function EditTravelLogForm({
 
       {/* Visibility */}
       <div>
-        <div className="mb-2 block font-medium text-gray-700 text-sm">
+        <div className="mb-2 block font-medium text-foreground text-sm">
           {t("travelLogs.form.visibility", "Visibility")}
         </div>
         <div className="space-y-2">
           <label className="flex cursor-pointer items-center gap-2">
             <input
               checked={formData.visibility === "PRIVATE"}
-              className="text-blue-600"
+              className="text-primary"
               name="visibility"
               onChange={(e) =>
                 setFormData({
@@ -182,7 +182,7 @@ export function EditTravelLogForm({
           <label className="flex cursor-pointer items-center gap-2">
             <input
               checked={formData.visibility === "PUBLIC"}
-              className="text-blue-600"
+              className="text-primary"
               name="visibility"
               onChange={(e) =>
                 setFormData({
@@ -201,7 +201,7 @@ export function EditTravelLogForm({
       </div>
 
       <div>
-        <div className="mb-2 block font-medium text-gray-700 text-sm">
+        <div className="mb-2 block font-medium text-foreground text-sm">
           {t("listings.form.photos", "Photos")}
         </div>
         <Suspense fallback={null}>
@@ -221,7 +221,7 @@ export function EditTravelLogForm({
 
       <div className="flex gap-3">
         <button
-          className="flex-1 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex-1 rounded bg-primary px-4 py-2 text-white hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
           disabled={loading}
           type="submit"
         >
@@ -230,7 +230,7 @@ export function EditTravelLogForm({
             : t("common.saveChanges", "Save Changes")}
         </button>
         <button
-          className="rounded border border-gray-300 px-4 py-2 hover:bg-gray-50"
+          className="rounded border border-input px-4 py-2 hover:bg-muted"
           onClick={handleCancel}
           type="button"
         >

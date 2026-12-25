@@ -45,7 +45,7 @@ function State({
   if (query.isError) {
     return (
       <div>
-        <p className="mb-3 text-red-700" role="alert">
+        <p className="mb-3 text-danger" role="alert">
           {t("loadError")}
         </p>
         <Button onClick={() => void query.refetch()} variant="outline">
@@ -91,11 +91,11 @@ function Lists({ userId }: { userId: string }) {
       </Button>
 
       <section className="space-y-4">
-        <h2 className="font-semibold text-slate-900 text-xl">
+        <h2 className="font-semibold text-foreground text-xl">
           {t("upcoming")}
         </h2>
         <form
-          className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-4 sm:items-end"
+          className="grid gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-4 sm:items-end"
           onSubmit={submit}
         >
           <Field label={t("fromTown")}>
@@ -138,10 +138,10 @@ function Lists({ userId }: { userId: string }) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-semibold text-slate-900 text-xl">{t("mine")}</h2>
+        <h2 className="font-semibold text-foreground text-xl">{t("mine")}</h2>
         <State query={offered}>
           {offered.data?.length === 0 ? (
-            <p className="text-slate-600">{t("noneMine")}</p>
+            <p className="text-muted-foreground">{t("noneMine")}</p>
           ) : (
             <ul className="space-y-3">
               {offered.data?.map((ride) => (
@@ -153,12 +153,12 @@ function Lists({ userId }: { userId: string }) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-semibold text-slate-900 text-xl">
+        <h2 className="font-semibold text-foreground text-xl">
           {t("myRequests")}
         </h2>
         <State query={asked}>
           {asked.data?.every((request) => !request.rides) ? (
-            <p className="text-slate-600">{t("noRequests")}</p>
+            <p className="text-muted-foreground">{t("noRequests")}</p>
           ) : (
             <ul className="space-y-3">
               {asked.data?.map(

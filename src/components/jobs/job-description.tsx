@@ -15,14 +15,14 @@ export function JobDescription({ text, url, onOpenOriginal }: Props) {
 
   if (blocks.length === 0) {
     return (
-      <p className="text-slate-600">
+      <p className="text-muted-foreground">
         {t("jobs.description.empty", "No description was provided.")}
       </p>
     );
   }
 
   return (
-    <div className="space-y-4 break-words text-slate-700 leading-relaxed">
+    <div className="space-y-4 break-words text-foreground leading-relaxed">
       {blocks.map((block, index) =>
         block.type === "list" ? (
           <ul
@@ -45,7 +45,7 @@ export function JobDescription({ text, url, onOpenOriginal }: Props) {
       {url && isTruncated(text) && (
         <p>
           <a
-            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary-800 underline underline-offset-2"
+            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline underline-offset-2"
             href={url}
             onClick={onOpenOriginal}
             rel="noopener nofollow"

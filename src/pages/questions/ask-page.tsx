@@ -105,7 +105,7 @@ function AskForm({ question }: { question?: Question }) {
         {text("context", 200, { hint: t("form.contextHint") })}
         {text("tags", 160, { hint: t("form.tagsHint") })}
         {save.isError && (
-          <p className="text-red-700 text-sm" role="alert">
+          <p className="text-danger text-sm" role="alert">
             {t(`problems.${postProblem(save.error)}`)}
           </p>
         )}

@@ -56,9 +56,9 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
     return (
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-success-100">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-success-soft">
             <svg
-              className="h-8 w-8 text-success-600"
+              className="h-8 w-8 text-success"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -73,11 +73,11 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
             </svg>
           </div>
 
-          <AuthTitle className="font-bold text-2xl text-gray-900">
+          <AuthTitle className="font-bold text-2xl text-foreground">
             {t("auth.checkYourEmail", "Check your email")}
           </AuthTitle>
 
-          <AuthDescription className="mt-2 text-gray-600 text-sm">
+          <AuthDescription className="mt-2 text-muted-foreground text-sm">
             {t(
               "auth.passwordResetNeutral",
               "If an account exists for this address, we sent a reset link."
@@ -102,21 +102,21 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
   return (
     <div className="w-full max-w-md space-y-6">
       <div className="text-center">
-        <AuthTitle className="font-bold text-2xl text-gray-900">
+        <AuthTitle className="font-bold text-2xl text-foreground">
           {t("auth.forgotPassword")}
         </AuthTitle>
 
-        <AuthDescription className="mt-2 text-gray-600 text-sm">
+        <AuthDescription className="mt-2 text-muted-foreground text-sm">
           {t("auth.forgotPasswordDescription")}
         </AuthDescription>
       </div>
 
       {error && (
         <div
-          className="rounded-md border border-danger-200 bg-danger-50 p-3"
+          className="rounded-md border border-danger-line bg-danger-soft p-3"
           role="alert"
         >
-          <p className="text-danger-800 text-sm">{error}</p>
+          <p className="text-danger text-sm">{error}</p>
         </div>
       )}
 
@@ -150,7 +150,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
 
       <div className="text-center">
         <form.Button
-          className="text-primary-600 text-sm hover:text-primary-700"
+          className="text-primary text-sm hover:text-primary"
           onClick={onBackToLogin}
           type="button"
         >

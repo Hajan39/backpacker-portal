@@ -19,7 +19,7 @@ export function MemberRatingLine({ userId }: { userId: string }) {
     return null;
   }
   return (
-    <span className="text-gray-600 text-sm">
+    <span className="text-muted-foreground text-sm">
       {t("reviews.average", {
         defaultValue: "{{rating}} ★ from {{total}} ratings",
         rating: data.rating?.toLocaleString(i18n.resolvedLanguage),
@@ -35,13 +35,13 @@ function Breakdown({ stars }: { stars: number[] }) {
   return (
     <ul className="max-w-sm space-y-1">
       {[5, 4, 3, 2, 1].map((n) => (
-        <li className="flex items-center gap-3 text-gray-700 text-sm" key={n}>
+        <li className="flex items-center gap-3 text-foreground text-sm" key={n}>
           <span className="w-14 shrink-0 tabular-nums">
             {t("ratings.row", { stars: n, total: stars[n - 1] })}
           </span>
-          <span aria-hidden className="h-2 flex-1 rounded-full bg-gray-100">
+          <span aria-hidden className="h-2 flex-1 rounded-full bg-muted">
             <span
-              className="block h-2 rounded-full bg-amber-500"
+              className="block h-2 rounded-full bg-accent"
               style={{ width: `${(100 * stars[n - 1]) / most}%` }}
             />
           </span>
@@ -70,14 +70,14 @@ export function MemberRating({ userId }: { userId: string }) {
   return (
     <Card>
       <CardContent className="space-y-4 pt-6">
-        <h2 className="font-semibold text-gray-900 text-lg">
+        <h2 className="font-semibold text-foreground text-lg">
           {t("translation:reviews.title")}
         </h2>
         {trust && <Breakdown stars={trust.stars} />}
         <ul className="space-y-3">
           {reviews.map((review) => (
             <li
-              className="border-gray-100 border-t pt-3"
+              className="border-border border-t pt-3"
               data-testid="member-review"
               key={review.id}
             >
@@ -85,12 +85,12 @@ export function MemberRating({ userId }: { userId: string }) {
                 aria-label={t("translation:reviews.stars", {
                   rating: review.rating,
                 })}
-                className="text-amber-600"
+                className="text-accent"
                 role="img"
               >
                 {"★".repeat(review.rating)}
               </span>{" "}
-              <span className="text-gray-600 text-xs">
+              <span className="text-muted-foreground text-xs">
                 {t(
                   review.deal === "rental"
                     ? "trust:ratings.rental"
@@ -102,7 +102,9 @@ export function MemberRating({ userId }: { userId: string }) {
                 </time>
               </span>
               {review.comment && (
-                <p className="wrap-anywhere text-gray-700">{review.comment}</p>
+                <p className="wrap-anywhere text-foreground">
+                  {review.comment}
+                </p>
               )}
               {currentUser && (
                 <ReportButton id={review.id} type="member_review" />

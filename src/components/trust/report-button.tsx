@@ -33,7 +33,7 @@ function ReportForm({ type, id }: Target) {
 
   if (send.isSuccess) {
     return (
-      <output className="block text-gray-800">
+      <output className="block text-foreground">
         {t(send.data ? "report.done" : "report.already")}
       </output>
     );
@@ -48,17 +48,17 @@ function ReportForm({ type, id }: Target) {
   return (
     <form className="space-y-4" onSubmit={submit}>
       <fieldset>
-        <legend className="mb-1 font-medium text-gray-900 text-sm">
+        <legend className="mb-1 font-medium text-foreground text-sm">
           {t("report.reason")}
         </legend>
         {REPORT_REASONS.map((value) => (
           <label
-            className="flex min-h-11 cursor-pointer items-center gap-3 text-gray-800"
+            className="flex min-h-11 cursor-pointer items-center gap-3 text-foreground"
             key={value}
           >
             <input
               checked={reason === value}
-              className="size-5 shrink-0 accent-primary-900"
+              className="size-5 shrink-0 accent-primary"
               name="reason"
               onChange={() => setReason(value)}
               type="radio"
@@ -70,7 +70,7 @@ function ReportForm({ type, id }: Target) {
       </fieldset>
       <div>
         <label
-          className="mb-1 block font-medium text-gray-900 text-sm"
+          className="mb-1 block font-medium text-foreground text-sm"
           htmlFor={detailsId}
         >
           {t("report.details")}
@@ -84,7 +84,7 @@ function ReportForm({ type, id }: Target) {
         />
       </div>
       {send.isError && (
-        <p className="text-red-700 text-sm" role="alert">
+        <p className="text-danger text-sm" role="alert">
           {t(limited ? "report.limit" : "report.failed")}
         </p>
       )}
@@ -103,7 +103,7 @@ export function ReportButton({ type, id }: Target) {
   return (
     <>
       <button
-        className="inline-flex min-h-11 items-center gap-1.5 text-gray-600 text-sm underline underline-offset-2"
+        className="inline-flex min-h-11 items-center gap-1.5 text-muted-foreground text-sm underline underline-offset-2"
         onClick={() => setOpen(true)}
         type="button"
       >
@@ -122,7 +122,7 @@ export function ReportButton({ type, id }: Target) {
             <ReportForm id={id} type={type} />
           ) : (
             <Link
-              className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+              className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
               to="/info/contact"
             >
               {t("report.contact")}

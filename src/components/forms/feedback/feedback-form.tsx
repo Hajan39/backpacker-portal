@@ -154,18 +154,18 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 
   const getPriorityColor = (priority: FeedbackPriority) => {
     if (priority === "low") {
-      return "bg-green-100 text-green-800";
+      return "bg-success-soft text-success";
     }
     if (priority === "medium") {
-      return "bg-yellow-100 text-yellow-800";
+      return "bg-warning-soft text-warning";
     }
     if (priority === "high") {
-      return "bg-orange-100 text-orange-800";
+      return "bg-warning-soft text-warning";
     }
     if (priority === "critical") {
-      return "bg-red-100 text-red-800";
+      return "bg-danger-soft text-danger";
     }
-    return "bg-gray-100 text-gray-800";
+    return "bg-muted text-foreground";
   };
 
   return (
@@ -177,7 +177,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
         form.handleSubmit();
       }}
     >
-      <p className="text-slate-600 text-sm">
+      <p className="text-muted-foreground text-sm">
         {t(
           "feedback.visibility",
           "Other members can see and vote on your feedback. Security reports stay private."
@@ -188,7 +188,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
       <form.AppField name="type">
         {(field) => (
           <div>
-            <div className="mb-3 block font-medium text-gray-700 text-sm">
+            <div className="mb-3 block font-medium text-foreground text-sm">
               {t("feedback.type", "Feedback Type")}
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -204,8 +204,8 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                 <button
                   className={`flex items-center gap-2 rounded-lg border p-3 transition-colors ${
                     field.state.value === type
-                      ? "border-primary-500 bg-primary-50 text-primary-700 shadow-sm"
-                      : "border-primary-200 hover:border-primary-300 hover:bg-primary-50"
+                      ? "border-primary bg-primary-soft text-primary shadow-sm"
+                      : "border-primary-line hover:border-primary-line hover:bg-primary-soft"
                   }`}
                   key={type}
                   onClick={() => field.handleChange(type)}
@@ -252,7 +252,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
       <form.AppField name="priority">
         {(field) => (
           <div>
-            <div className="mb-2 block font-medium text-gray-700 text-sm">
+            <div className="mb-2 block font-medium text-foreground text-sm">
               {t("feedback.priority", "Priority")}
             </div>
             <div className="flex flex-wrap gap-2">
@@ -262,8 +262,8 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                 <button
                   className={`rounded-lg border px-4 py-2 transition-colors ${
                     field.state.value === priority
-                      ? "border-primary-500 bg-primary-50 text-primary-700 shadow-sm"
-                      : "border-primary-200 hover:border-primary-300 hover:bg-primary-50"
+                      ? "border-primary bg-primary-soft text-primary shadow-sm"
+                      : "border-primary-line hover:border-primary-line hover:bg-primary-soft"
                   }`}
                   key={priority}
                   onClick={() => field.handleChange(priority)}
@@ -322,7 +322,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
           />
         )}
       </form.AppField>
-      <div className="mt-1 text-gray-500 text-sm">
+      <div className="mt-1 text-muted-foreground text-sm">
         {t(
           "feedback.tagsHelp",
           "Add relevant tags to help categorize your feedback"

@@ -161,7 +161,7 @@ export function JobForm({
     >
       {/* Error Display */}
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
+        <div className="rounded-lg border border-danger-line bg-danger-soft p-4 text-danger">
           {error}
         </div>
       )}

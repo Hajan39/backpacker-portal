@@ -117,9 +117,9 @@ function CheckForm({
             value={draft.note}
           />
         </Field>
-        <p className="text-slate-600 text-sm">{t("check.private")}</p>
+        <p className="text-muted-foreground text-sm">{t("check.private")}</p>
         {problem && (
-          <p className="text-red-700 text-sm" role="alert">
+          <p className="text-danger text-sm" role="alert">
             {t(problem === "invalid" ? "errors.invalid" : `check.${problem}`)}
           </p>
         )}
@@ -170,7 +170,7 @@ const EmployerCheckPage: React.FC = () => {
       />
       {isError && (
         <div className="mb-6" role="alert">
-          <p className="mb-3 text-red-700">{t("errors.load")}</p>
+          <p className="mb-3 text-danger">{t("errors.load")}</p>
           <Button onClick={() => void refetch()} variant="outline">
             {t("translation:common.retry")}
           </Button>
@@ -180,16 +180,16 @@ const EmployerCheckPage: React.FC = () => {
         {checks.map((check) => (
           <li key={check.id}>
             <Card className="gap-2 p-5" data-testid="employer-check">
-              <h2 className="wrap-anywhere font-semibold text-lg text-slate-900">
+              <h2 className="wrap-anywhere font-semibold text-foreground text-lg">
                 {check.name}
               </h2>
-              <p className="text-slate-700 text-sm">
+              <p className="text-foreground text-sm">
                 {check.town}, {countryName(check.country_code, i18n.language)}
                 {" · "}
                 <strong>{t(`check.${check.status as CheckStatus}`)}</strong>
               </p>
               {check.reason && (
-                <p className="wrap-anywhere text-slate-700 text-sm">
+                <p className="wrap-anywhere text-foreground text-sm">
                   {t("mine.reason", { reason: check.reason })}
                 </p>
               )}

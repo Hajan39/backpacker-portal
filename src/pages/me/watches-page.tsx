@@ -70,7 +70,7 @@ const WatchesPage: React.FC = () => {
   if (isError) {
     list = (
       <div className="py-8 text-center" role="alert">
-        <p className="mb-4 text-slate-700">{t("watches:error.load")}</p>
+        <p className="mb-4 text-foreground">{t("watches:error.load")}</p>
         <Button onClick={() => refetch()} variant="outline">
           {t("translation:common.retry")}
         </Button>
@@ -78,7 +78,7 @@ const WatchesPage: React.FC = () => {
     );
   } else if (!watches) {
     list = (
-      <output className="block py-8 text-center text-slate-600">
+      <output className="block py-8 text-center text-muted-foreground">
         {t("translation:common.loading")}
       </output>
     );
@@ -97,19 +97,19 @@ const WatchesPage: React.FC = () => {
           const what = describe(watch);
           return (
             <li
-              className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center"
+              className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center"
               data-testid="watch"
               key={watch.id}
             >
               <div className="min-w-0 flex-1 break-words">
-                <p className="font-medium text-slate-900">
+                <p className="font-medium text-foreground">
                   {watch.name ?? what}
                 </p>
-                <p className="text-slate-600 text-sm">
+                <p className="text-muted-foreground text-sm">
                   {t(`watches:kinds.${watch.kind}`)}
                   {watch.name !== null && watch.name !== what && ` · ${what}`}
                 </p>
-                <p className="text-slate-600 text-sm">{found(watch)}</p>
+                <p className="text-muted-foreground text-sm">{found(watch)}</p>
               </div>
               <div className="flex shrink-0 gap-2">
                 <Button
@@ -169,7 +169,7 @@ const WatchesPage: React.FC = () => {
         {ownerId && (
           <Card>
             <CardContent className="space-y-2 pt-6">
-              <h2 className="font-semibold text-lg text-slate-900">
+              <h2 className="font-semibold text-foreground text-lg">
                 {t("watches:form.title")}
               </h2>
               <WatchForm

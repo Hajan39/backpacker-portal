@@ -174,7 +174,7 @@ const MyListingsPage: React.FC = () => {
             {t("listings.tabs.myListings", "My Listings")}
             {/* Badge for offers received on my listings */}
             {unreadAsSeller > 0 && (
-              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-bold text-white text-xs">
                 {unreadAsSeller > 99 ? "99+" : unreadAsSeller}
               </span>
             )}
@@ -184,7 +184,7 @@ const MyListingsPage: React.FC = () => {
             {t("listings.tabs.myOffers", "My Offers")}
             {/* Badge for my offers that were answered */}
             {unreadAsBuyer > 0 && (
-              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-bold text-white text-xs">
                 {unreadAsBuyer > 99 ? "99+" : unreadAsBuyer}
               </span>
             )}
@@ -194,7 +194,7 @@ const MyListingsPage: React.FC = () => {
               <Tent className="mr-2 h-4 w-4" />
               {t("listings.rental.tab", "Lending")}
               {rentalNews > 0 && (
-                <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+                <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-bold text-white text-xs">
                   {rentalNews > 99 ? "99+" : rentalNews}
                 </span>
               )}
@@ -208,7 +208,7 @@ const MyListingsPage: React.FC = () => {
           {loading && (
             <div className="flex items-center justify-center py-12">
               <LoadingSpinner />
-              <span className="ml-3 text-gray-600">
+              <span className="ml-3 text-muted-foreground">
                 {t("common.loading", "Loading...")}
               </span>
             </div>
@@ -219,33 +219,33 @@ const MyListingsPage: React.FC = () => {
             <>
               {/* Stats */}
               <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-4">
-                <div className="rounded-lg bg-white p-4 shadow">
-                  <div className="text-gray-500 text-sm">
+                <div className="rounded-lg bg-card p-4 shadow">
+                  <div className="text-muted-foreground text-sm">
                     {t("listings.stats.total", "Total")}
                   </div>
                   <div className="font-bold text-2xl">{listings.length}</div>
                 </div>
-                <div className="rounded-lg bg-white p-4 shadow">
-                  <div className="text-gray-500 text-sm">
+                <div className="rounded-lg bg-card p-4 shadow">
+                  <div className="text-muted-foreground text-sm">
                     {t("listings.stats.inInventory", "In Inventory")}
                   </div>
-                  <div className="font-bold text-2xl text-gray-700">
+                  <div className="font-bold text-2xl text-foreground">
                     {listings.filter((l) => l.status === "owned").length}
                   </div>
                 </div>
-                <div className="rounded-lg bg-white p-4 shadow">
-                  <div className="text-gray-500 text-sm">
+                <div className="rounded-lg bg-card p-4 shadow">
+                  <div className="text-muted-foreground text-sm">
                     {t("listings.stats.forSale", "For Sale")}
                   </div>
-                  <div className="font-bold text-2xl text-green-600">
+                  <div className="font-bold text-2xl text-success">
                     {listings.filter((l) => l.status === "for_sale").length}
                   </div>
                 </div>
-                <div className="rounded-lg bg-white p-4 shadow">
-                  <div className="text-gray-500 text-sm">
+                <div className="rounded-lg bg-card p-4 shadow">
+                  <div className="text-muted-foreground text-sm">
                     {t("listings.stats.sold", "Sold")}
                   </div>
-                  <div className="font-bold text-2xl text-amber-600">
+                  <div className="font-bold text-2xl text-accent">
                     {listings.filter((l) => l.status === "sold").length}
                   </div>
                 </div>

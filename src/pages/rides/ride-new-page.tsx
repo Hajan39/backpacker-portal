@@ -64,7 +64,7 @@ function RideForm({ userId }: { userId: string }) {
 
   return (
     <form
-      className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-6"
+      className="grid gap-4 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2 sm:p-6"
       onSubmit={(event) => void submit(event)}
     >
       <Field label={t("fromTown")}>
@@ -153,7 +153,7 @@ function RideForm({ userId }: { userId: string }) {
           ))}
         </select>
       </Field>
-      <p className="text-slate-600 text-sm sm:col-span-2">
+      <p className="text-muted-foreground text-sm sm:col-span-2">
         {t("contributionHint")}
       </p>
       <div className="sm:col-span-2">
@@ -167,7 +167,7 @@ function RideForm({ userId }: { userId: string }) {
         </Field>
       </div>
       {error && (
-        <p className="text-red-700 text-sm sm:col-span-2" role="alert">
+        <p className="text-danger text-sm sm:col-span-2" role="alert">
           {error}
         </p>
       )}

@@ -63,7 +63,7 @@ export function ListContainer<T>({
   // Loading state
   if (loading) {
     const defaultSkeleton = (
-      <div className="h-32 animate-pulse rounded-lg bg-gray-200" />
+      <div className="h-32 animate-pulse rounded-lg bg-muted-strong" />
     );
 
     const skeletonItems = Array.from({ length: skeletonCount }, (_, i) => (
@@ -90,14 +90,14 @@ export function ListContainer<T>({
   if (items.length === 0) {
     const emptyStateClass =
       emptyStateStyle === "card"
-        ? "bg-white rounded-lg shadow p-12 text-center"
+        ? "bg-card rounded-lg shadow p-12 text-center"
         : "text-center py-12";
 
     return (
       <div className={className}>
         {header}
         <div className={emptyStateClass}>
-          <p className="text-gray-500 text-lg">{defaultEmptyMessage}</p>
+          <p className="text-lg text-muted-foreground">{defaultEmptyMessage}</p>
         </div>
         {footer}
       </div>

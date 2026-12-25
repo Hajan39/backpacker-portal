@@ -27,7 +27,7 @@ function makeUserIcon() {
     className: "",
     html: `<div style="
       width:18px;height:18px;
-      background:#16a34a;
+      background:var(--success);
       border:3px solid white;
       border-radius:50%;
       box-shadow:0 0 0 4px rgba(22,163,74,0.35);
@@ -43,7 +43,7 @@ function makeMarkerIcon(highlighted = false) {
     className: "",
     html: `<div style="
       width:32px;height:32px;
-      background:${highlighted ? "#dc2626" : "#2563EB"};
+      background:${highlighted ? "var(--accent)" : "var(--primary)"};
       border:3px solid white;
       border-radius:50% 50% 50% 0;
       transform:rotate(-45deg);
@@ -174,17 +174,17 @@ export const JobsMap: React.FC<JobsMapProps> = ({
       if (job.company) {
         addLine(
           `🏢 ${job.company}`,
-          "color:#6b7280;font-size:13px;margin-bottom:2px"
+          "color:var(--muted-foreground);font-size:13px;margin-bottom:2px"
         );
       }
       addLine(
         `📍 ${job.location}`,
-        "color:#6b7280;font-size:13px;margin-bottom:8px"
+        "color:var(--muted-foreground);font-size:13px;margin-bottom:8px"
       );
       const link = document.createElement("a");
       link.href = `/marketplace/jobs/${encodeURIComponent(job.id)}`;
       link.style.cssText =
-        "display:inline-block;background:#2563EB;color:white;padding:4px 10px;border-radius:6px;font-size:12px;text-decoration:none";
+        "display:inline-block;background:var(--primary);color:white;padding:4px 10px;border-radius:6px;font-size:12px;text-decoration:none";
       link.textContent = t("jobs.map.viewJob", "View job");
       link.addEventListener("click", (e) => {
         e.preventDefault();
@@ -232,36 +232,38 @@ export const JobsMap: React.FC<JobsMapProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-xl border border-gray-200 shadow-sm ${className}`}
+      className={`relative overflow-hidden rounded-xl border border-border shadow-sm ${className}`}
       style={{ minHeight: 480, isolation: "isolate" }}
     >
       <div ref={containerRef} style={{ height: 480, width: "100%" }} />
       {isLoading && (
-        <div className="absolute inset-0 z-[1000] flex items-center justify-center bg-gray-100">
-          <p className="text-gray-500">{t("common.loading", "Loading...")}</p>
+        <div className="absolute inset-0 z-[1000] flex items-center justify-center bg-muted">
+          <p className="text-muted-foreground">
+            {t("common.loading", "Loading...")}
+          </p>
         </div>
       )}
       <button
         aria-label={t("jobs.map.nearMe", "Jobs near me")}
-        className="absolute top-3 right-3 z-[1000] flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 font-medium text-gray-700 text-sm shadow-md transition-colors hover:bg-gray-50 disabled:opacity-60"
+        className="absolute top-3 right-3 z-[1000] flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 font-medium text-foreground text-sm shadow-md transition-colors hover:bg-muted disabled:opacity-60"
         disabled={locating}
         onClick={handleLocate}
         type="button"
       >
-        <LocateFixed className="h-4 w-4 text-primary-600" />
+        <LocateFixed className="h-4 w-4 text-primary" />
         {locating
           ? t("jobs.map.locating", "Locating…")
           : t("jobs.map.nearMe", "Jobs near me")}
       </button>
       {locateError && (
-        <div className="absolute top-14 right-3 z-[1000] max-w-[240px] rounded-lg bg-red-50 px-3 py-2 text-red-700 text-xs shadow-md">
+        <div className="absolute top-14 right-3 z-[1000] max-w-[240px] rounded-lg bg-danger-soft px-3 py-2 text-danger text-xs shadow-md">
           {locateError}
         </div>
       )}
       {!isLoading && jobs.length === 0 && (
-        <div className="absolute inset-0 z-[1000] flex flex-col items-center justify-center gap-3 bg-gray-50/90">
-          <MapPin className="h-12 w-12 text-gray-300" />
-          <p className="text-gray-500">
+        <div className="absolute inset-0 z-[1000] flex flex-col items-center justify-center gap-3 bg-muted/90">
+          <MapPin className="h-12 w-12 text-night-muted" />
+          <p className="text-muted-foreground">
             {t("jobs.map.noJobs", "No jobs match these filters.")}
           </p>
         </div>

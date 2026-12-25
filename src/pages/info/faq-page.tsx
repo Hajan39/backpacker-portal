@@ -14,13 +14,13 @@ const FAQPage: React.FC = () => {
 
   return (
     <FAQPageSEO>
-      <div className="bg-gray-50 py-8">
+      <div className="bg-muted py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
-            <h1 className="mb-4 font-bold text-4xl text-gray-900 md:text-5xl">
+            <h1 className="mb-4 font-bold text-4xl text-foreground md:text-5xl">
               {t("faq.page.heading", "FAQ")}
             </h1>
-            <p className="mx-auto max-w-3xl text-gray-600 text-xl">
+            <p className="mx-auto max-w-3xl text-muted-foreground text-xl">
               {t("faq.page.subtitle")}
             </p>
           </div>
@@ -28,13 +28,15 @@ const FAQPage: React.FC = () => {
           <div className="mb-8 grid gap-6 md:grid-cols-2">
             {items.map(([question, answer]) => (
               <div
-                className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
+                className="rounded-lg border border-border bg-card p-6 shadow-sm"
                 key={question}
               >
-                <h2 className="mb-3 font-semibold text-gray-900 text-lg">
+                <h2 className="mb-3 font-semibold text-foreground text-lg">
                   {question}
                 </h2>
-                <p className="text-gray-600 leading-relaxed">{answer}</p>
+                <p className="text-muted-foreground leading-relaxed">
+                  {answer}
+                </p>
               </div>
             ))}
           </div>

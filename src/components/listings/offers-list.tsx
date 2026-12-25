@@ -74,7 +74,7 @@ export function OffersList({
       }
       case "accepted": {
         return (
-          <Badge className="bg-green-100 text-green-800">
+          <Badge className="bg-success-soft text-success">
             {t("listings.offers.status.accepted", "Accepted")}
           </Badge>
         );
@@ -205,7 +205,7 @@ export function OffersList({
                       (offer.currency || currency) === currency && (
                         <div
                           className={`text-sm ${
-                            diff.amount > 0 ? "text-red-600" : "text-green-600"
+                            diff.amount > 0 ? "text-danger" : "text-success"
                           }`}
                         >
                           {diff.amount > 0 ? "-" : "+"}
@@ -264,7 +264,7 @@ export function OffersList({
 
                 {/* Error Display */}
                 {(acceptOfferMutation.error || rejectOfferMutation.error) && (
-                  <div className="rounded-lg bg-destructive/10 p-3 text-destructive text-sm">
+                  <div className="rounded-lg bg-danger/10 p-3 text-danger text-sm">
                     {t("listings.offers.error", "An error occurred")}
                   </div>
                 )}

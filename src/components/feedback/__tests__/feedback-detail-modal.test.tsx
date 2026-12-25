@@ -113,8 +113,8 @@ describe('FeedbackDetailModal', () => {
     const priorityElement = screen.getByText('High');
     expect(priorityElement).toBeInTheDocument();
     expect(priorityElement.closest('span')).toHaveClass(
-      'bg-orange-100',
-      'text-orange-800'
+      'bg-warning-soft',
+      'text-warning'
     );
   });
 
@@ -128,8 +128,8 @@ describe('FeedbackDetailModal', () => {
     const statusElement = screen.getByText('Submitted');
     expect(statusElement).toBeInTheDocument();
     expect(statusElement.closest('span')).toHaveClass(
-      'bg-blue-100',
-      'text-blue-800'
+      'bg-info-soft',
+      'text-info'
     );
   });
 
@@ -159,8 +159,8 @@ describe('FeedbackDetailModal', () => {
 
     const priorityElement = screen.getByText('Low');
     expect(priorityElement.closest('span')).toHaveClass(
-      'bg-green-100',
-      'text-green-800'
+      'bg-success-soft',
+      'text-success'
     );
   });
 
@@ -178,8 +178,8 @@ describe('FeedbackDetailModal', () => {
 
     const statusElement = screen.getByText('Completed');
     expect(statusElement.closest('span')).toHaveClass(
-      'bg-green-100',
-      'text-green-800'
+      'bg-success-soft',
+      'text-success'
     );
   });
 

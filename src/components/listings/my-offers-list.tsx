@@ -60,7 +60,7 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
       accepted: {
         label: t("listings.offers.status.accepted", "Accepted"),
         variant: "default" as const,
-        className: "bg-green-100 text-green-800",
+        className: "bg-success-soft text-success",
       },
       rejected: {
         label: t("listings.offers.status.rejected", "Rejected"),
@@ -94,8 +94,8 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
-        <span className="ml-3 text-gray-600">
+        <div className="h-8 w-8 animate-spin rounded-full border-primary border-b-2" />
+        <span className="ml-3 text-muted-foreground">
           {t("common.loading", "Loading...")}
         </span>
       </div>

@@ -82,7 +82,7 @@ function LoadingOverlay({
       {children}
       <div
         className={cn(
-          "absolute inset-0 flex items-center justify-center bg-white/80",
+          "absolute inset-0 flex items-center justify-center bg-card/80",
           blur && "backdrop-blur-sm"
         )}
       >
@@ -117,22 +117,22 @@ function EmptyState({
   const defaultTitle = title || t("common.noItemsFound");
   const containerClass =
     variant === "card"
-      ? "bg-white rounded-lg shadow p-12 text-center"
+      ? "bg-card rounded-lg shadow p-12 text-center"
       : "text-center py-12";
 
   return (
     <div className={cn(containerClass, className)} ref={ref} {...props}>
       {icon && (
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gray-100">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-muted">
           {icon}
         </div>
       )}
       {defaultTitle && (
-        <h3 className="mb-2 font-medium text-gray-900 text-lg">
+        <h3 className="mb-2 font-medium text-foreground text-lg">
           {defaultTitle}
         </h3>
       )}
-      {description && <p className="text-gray-500">{description}</p>}
+      {description && <p className="text-muted-foreground">{description}</p>}
       {action && <div className="mt-6">{action}</div>}
       {children}
     </div>
@@ -162,9 +162,9 @@ function ErrorState({
 
   return (
     <div className={cn("py-12 text-center", className)} ref={ref} {...props}>
-      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-danger-soft">
         <svg
-          className="h-6 w-6 text-red-600"
+          className="h-6 w-6 text-danger"
           fill="none"
           stroke="currentColor"
           strokeWidth={1.5}
@@ -178,12 +178,14 @@ function ErrorState({
           />
         </svg>
       </div>
-      <h3 className="mb-2 font-medium text-gray-900 text-lg">{defaultTitle}</h3>
-      {message && <p className="mb-4 text-gray-500">{message}</p>}
+      <h3 className="mb-2 font-medium text-foreground text-lg">
+        {defaultTitle}
+      </h3>
+      {message && <p className="mb-4 text-muted-foreground">{message}</p>}
       <div className="space-x-3">
         {retry && (
           <button
-            className="inline-flex items-center rounded-md border border-transparent bg-primary px-4 py-2 font-medium text-sm text-white hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+            className="inline-flex items-center rounded-md border border-transparent bg-primary px-4 py-2 font-medium text-sm text-white hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
             onClick={retry}
             type="button"
           >

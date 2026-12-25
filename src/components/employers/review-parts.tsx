@@ -21,7 +21,7 @@ export function Stars({ rating }: { rating: number }) {
   return (
     <span
       aria-label={t("rating", { rating: value })}
-      className="whitespace-nowrap font-semibold text-slate-900"
+      className="whitespace-nowrap font-semibold text-foreground"
       role="img"
     >
       {value} <span aria-hidden>★</span>
@@ -47,7 +47,7 @@ export function ScoreList({ scores }: { scores: Scores }) {
       {rows.map(([key, value]) =>
         value === null ? null : (
           <div className="flex gap-2" key={key}>
-            <dt className="text-slate-600">{t(key)}</dt>
+            <dt className="text-muted-foreground">{t(key)}</dt>
             <dd>
               <Stars rating={value} />
             </dd>

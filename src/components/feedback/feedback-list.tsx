@@ -160,46 +160,46 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
   const getPriorityColor = useCallback((priority: FeedbackPriority) => {
     if (priority === "low") {
-      return "text-green-800 bg-green-100";
+      return "text-success bg-success-soft";
     }
     if (priority === "medium") {
-      return "text-yellow-800 bg-yellow-100";
+      return "text-warning bg-warning-soft";
     }
     if (priority === "high") {
-      return "text-orange-800 bg-orange-100";
+      return "text-warning bg-warning-soft";
     }
     if (priority === "critical") {
-      return "text-red-800 bg-red-100";
+      return "text-danger bg-danger-soft";
     }
-    return "text-gray-800 bg-gray-100";
+    return "text-foreground bg-muted";
   }, []);
 
   const getStatusColor = useCallback((status: FeedbackStatus) => {
     if (status === "submitted") {
-      return "text-blue-800 bg-blue-100";
+      return "text-info bg-info-soft";
     }
     if (status === "under-review") {
-      return "text-purple-800 bg-purple-100";
+      return "text-accent bg-accent-soft";
     }
     if (status === "planned") {
-      return "text-indigo-800 bg-indigo-100";
+      return "text-accent bg-accent-soft";
     }
     if (status === "in-progress") {
-      return "text-orange-800 bg-orange-100";
+      return "text-warning bg-warning-soft";
     }
     if (status === "testing") {
-      return "text-yellow-800 bg-yellow-100";
+      return "text-warning bg-warning-soft";
     }
     if (status === "completed") {
-      return "text-green-800 bg-green-100";
+      return "text-success bg-success-soft";
     }
     if (status === "rejected") {
-      return "text-red-800 bg-red-100";
+      return "text-danger bg-danger-soft";
     }
     if (status === "duplicate") {
-      return "text-gray-800 bg-gray-100";
+      return "text-foreground bg-muted";
     }
-    return "text-gray-800 bg-gray-100";
+    return "text-foreground bg-muted";
   }, []);
 
   const getStatusLabel = useCallback(
@@ -248,10 +248,10 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-bold text-2xl text-gray-900">
+          <h2 className="font-bold text-2xl text-foreground">
             {t("feedback.communityFeedback", "Community Feedback")}
           </h2>
-          <p className="text-gray-600">
+          <p className="text-muted-foreground">
             {t(
               "feedback.communityDescription",
               "Help shape the future of BackpackerPortal"
@@ -307,11 +307,11 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
       <div className="space-y-4">
         {feedbacks.length === 0 ? (
           <div className="py-12 text-center">
-            <MessageSquare className="mx-auto h-12 w-12 text-gray-400" />
-            <h3 className="mt-2 font-medium text-gray-900 text-sm">
+            <MessageSquare className="mx-auto h-12 w-12 text-muted-foreground" />
+            <h3 className="mt-2 font-medium text-foreground text-sm">
               {t("feedback.noFeedback", "No feedback found")}
             </h3>
-            <p className="mt-1 text-gray-500 text-sm">
+            <p className="mt-1 text-muted-foreground text-sm">
               {t(
                 "feedback.noFeedbackDescription",
                 "Try adjusting your search or filters"
@@ -321,13 +321,13 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
         ) : (
           feedbacks.map((feedback) => (
             <div
-              className="relative w-full rounded-lg border border-gray-200 bg-white p-6 text-left transition-shadow focus-within:ring-2 focus-within:ring-blue-500 hover:shadow-md"
+              className="relative w-full rounded-lg border border-border bg-card p-6 text-left transition-shadow focus-within:ring-2 focus-within:ring-ring hover:shadow-md"
               key={feedback.id}
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="mb-2 flex items-center gap-3">
-                    <div className="flex items-center gap-2 text-gray-600 text-sm">
+                    <div className="flex items-center gap-2 text-muted-foreground text-sm">
                       {getTypeIcon(feedback.type as FeedbackType)}
                       <span>{getTypeLabel(feedback.type as FeedbackType)}</span>
                     </div>
@@ -343,7 +343,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                     </span>
                   </div>
 
-                  <h3 className="mb-2 font-semibold text-gray-900 text-lg">
+                  <h3 className="mb-2 font-semibold text-foreground text-lg">
                     <button
                       className="cursor-pointer text-left after:absolute after:inset-0 focus:outline-none"
                       onClick={() => onFeedbackClick?.(feedback)}
@@ -353,7 +353,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                     </button>
                   </h3>
 
-                  <p className="mb-3 line-clamp-2 text-gray-600">
+                  <p className="mb-3 line-clamp-2 text-muted-foreground">
                     {feedback.description}
                   </p>
 
@@ -361,7 +361,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                     <div className="mb-3 flex flex-wrap gap-2">
                       {feedback.tags.map((tag: string) => (
                         <span
-                          className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 font-medium text-gray-800 text-xs"
+                          className="inline-flex items-center rounded-full bg-muted px-2 py-1 font-medium text-foreground text-xs"
                           key={tag}
                         >
                           {tag}
@@ -370,7 +370,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between text-gray-500 text-sm">
+                  <div className="flex items-center justify-between text-muted-foreground text-sm">
                     <div className="flex items-center gap-4">
                       <span>
                         {feedback.userName ||
@@ -402,23 +402,23 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                 <div className="relative z-10 ml-4 flex flex-col items-center gap-2">
                   <button
                     aria-label={`${t("feedback.upvote", "Upvote")} (${feedback.upvotes || 0})`}
-                    className="flex flex-col items-center rounded-lg p-2 transition-colors hover:bg-gray-100"
+                    className="flex flex-col items-center rounded-lg p-2 transition-colors hover:bg-muted"
                     onClick={() => handleVote(feedback.id, true)}
                     type="button"
                   >
-                    <ThumbsUp className="h-5 w-5 text-gray-600" />
-                    <span className="font-medium text-gray-900 text-sm">
+                    <ThumbsUp className="h-5 w-5 text-muted-foreground" />
+                    <span className="font-medium text-foreground text-sm">
                       {feedback.upvotes || 0}
                     </span>
                   </button>
                   <button
                     aria-label={`${t("feedback.downvote", "Downvote")} (${feedback.downvotes || 0})`}
-                    className="flex flex-col items-center rounded-lg p-2 transition-colors hover:bg-gray-100"
+                    className="flex flex-col items-center rounded-lg p-2 transition-colors hover:bg-muted"
                     onClick={() => handleVote(feedback.id, false)}
                     type="button"
                   >
-                    <ThumbsDown className="h-5 w-5 text-gray-600" />
-                    <span className="font-medium text-gray-900 text-sm">
+                    <ThumbsDown className="h-5 w-5 text-muted-foreground" />
+                    <span className="font-medium text-foreground text-sm">
                       {feedback.downvotes || 0}
                     </span>
                   </button>

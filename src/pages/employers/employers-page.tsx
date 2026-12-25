@@ -67,7 +67,7 @@ const EmployersPage: React.FC = () => {
     if (isError) {
       return (
         <div className="py-12 text-center" role="alert">
-          <p className="mb-4 text-red-700">{t("errors.load")}</p>
+          <p className="mb-4 text-danger">{t("errors.load")}</p>
           <Button onClick={() => void refetch()} variant="outline">
             {t("translation:common.retry")}
           </Button>
@@ -101,17 +101,17 @@ const EmployersPage: React.FC = () => {
                 to="/employers/$slug"
               >
                 <Card className="h-full gap-2 p-5 transition-shadow hover:shadow-md">
-                  <h2 className="wrap-anywhere font-semibold text-lg text-slate-900">
+                  <h2 className="wrap-anywhere font-semibold text-foreground text-lg">
                     {employer.name}
                   </h2>
-                  <p className="break-words text-slate-600 text-sm">
+                  <p className="break-words text-muted-foreground text-sm">
                     {employer.town},{" "}
                     {countryName(employer.country_code, i18n.language)} ·{" "}
                     {t(`kinds.${employer.kind}`)}
                   </p>
                   <p className="flex flex-wrap items-center gap-x-2">
                     <Stars rating={employer.rating} />
-                    <span className="text-slate-600 text-sm">
+                    <span className="text-muted-foreground text-sm">
                       {t("reviews", { count: employer.review_count })}
                     </span>
                   </p>
@@ -169,13 +169,13 @@ const EmployersPage: React.FC = () => {
         />
         <div>
           <label
-            className="mb-2 block font-medium text-gray-700 text-sm"
+            className="mb-2 block font-medium text-foreground text-sm"
             htmlFor="employer-sort"
           >
             {t("list.sort")}
           </label>
           <select
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-base sm:text-sm"
+            className="h-11 w-full rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
             id="employer-sort"
             onChange={(e) =>
               setSort(e.target.value === "rating" ? "rating" : "newest")

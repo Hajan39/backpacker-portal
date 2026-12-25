@@ -39,14 +39,14 @@ export function NewsletterSignup() {
     status === "subscribed" || status === "confirm" || status === "already";
 
   return (
-    <section className="md:mt-10 md:border-slate-800 md:border-t md:pt-8">
+    <section className="md:mt-10 md:border-night-line md:border-t md:pt-8">
       <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
         <div className="max-w-md">
           <h3 className="flex items-center gap-2 font-sans font-semibold text-base text-white">
-            <Mail className="h-5 w-5 text-primary-400" />
+            <Mail className="h-5 w-5 text-night-primary" />
             {t("newsletter.title", "Get travel job alerts")}
           </h3>
-          <p className="mt-1 text-gray-400 text-sm">
+          <p className="mt-1 text-night-muted text-sm">
             {t(
               "newsletter.subtitle",
               "New seasonal & remote jobs and travel tips, straight to your inbox. No spam."
@@ -55,7 +55,7 @@ export function NewsletterSignup() {
         </div>
 
         {done ? (
-          <p className="flex items-center gap-2 font-medium text-primary-300 text-sm">
+          <p className="flex items-center gap-2 font-medium text-night-primary text-sm">
             <CheckCircle2 className="h-5 w-5" />
             {status === "confirm" && t("newsletter.confirm")}
             {status === "already" &&
@@ -70,7 +70,7 @@ export function NewsletterSignup() {
           <form className="flex w-full max-w-md gap-2" onSubmit={handleSubmit}>
             <input
               aria-label={t("newsletter.placeholder", "you@email.com")}
-              className="h-11 min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-800 px-3 text-base text-white placeholder:text-gray-500 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 md:text-sm"
+              className="h-11 min-w-0 flex-1 rounded-xl border border-night-line bg-night-soft px-3 text-base text-white placeholder:text-night-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring md:text-sm"
               onChange={(e) => {
                 setEmail(e.target.value);
                 if (status === "error") {
@@ -94,7 +94,7 @@ export function NewsletterSignup() {
         )}
       </div>
       {status === "error" && (
-        <p className="mt-2 text-red-400 text-xs">
+        <p className="mt-2 text-night-accent text-xs">
           {t("newsletter.error", "Please enter a valid email and try again.")}
         </p>
       )}

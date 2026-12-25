@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { Job } from "@/types/jobs";
 
-const LINK_CLASS = "underline underline-offset-2 hover:text-primary-800";
+const LINK_CLASS = "underline underline-offset-2 hover:text-primary";
 
 /**
  * Credit lines the job feeds require wherever their adverts are shown. The
@@ -18,7 +18,7 @@ export function SourceCredits({ jobs }: { jobs: Pick<Job, "source">[] }) {
   }
 
   return (
-    <p className="my-2 flex flex-wrap gap-x-4 text-slate-600 text-xs">
+    <p className="my-2 flex flex-wrap gap-x-4 text-muted-foreground text-xs">
       {adzuna && (
         <a
           className={LINK_CLASS}

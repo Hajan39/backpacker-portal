@@ -96,13 +96,13 @@ const QuestionsPage: React.FC = () => {
         />
         <div>
           <label
-            className="mb-2 block font-medium text-gray-700 text-sm"
+            className="mb-2 block font-medium text-foreground text-sm"
             htmlFor="question-sort"
           >
             {t("sort")}
           </label>
           <select
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-base sm:text-sm"
+            className="h-11 w-full rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
             id="question-sort"
             onChange={(event) =>
               change({
@@ -129,7 +129,7 @@ const QuestionsPage: React.FC = () => {
       {isPending && <p>{t("translation:common.loading")}</p>}
       {isError && (
         <div role="alert">
-          <p className="mb-3 text-red-700">{t("problems.failed")}</p>
+          <p className="mb-3 text-danger">{t("problems.failed")}</p>
           <Button onClick={() => void refetch()} variant="outline">
             {t("translation:common.retry")}
           </Button>
@@ -152,7 +152,7 @@ const QuestionsPage: React.FC = () => {
                 lang={question.language}
               >
                 <Link
-                  className="text-slate-900 underline-offset-2 hover:underline"
+                  className="text-foreground underline-offset-2 hover:underline"
                   params={{ id: question.id }}
                   to="/questions/$id"
                 >
@@ -160,7 +160,7 @@ const QuestionsPage: React.FC = () => {
                 </Link>
               </h2>
               <QuestionFacts question={question} />
-              <p className="font-medium text-slate-800 text-sm">
+              <p className="font-medium text-foreground text-sm">
                 {t("answers", { count: question.answer_count })}
                 {question.accepted_answer_id && ` · ${t("solved")}`}
               </p>

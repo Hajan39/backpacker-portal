@@ -44,7 +44,7 @@ function useRefreshOffer({ listing_id: listingId }: ListingOffer) {
 function Failed() {
   const { t } = useTranslation();
   return (
-    <p className="text-red-700 text-sm" role="alert">
+    <p className="text-danger text-sm" role="alert">
       {t("listings.counter.failed", "That did not work. Please try again.")}
     </p>
   );
@@ -71,7 +71,7 @@ export function SuggestPrice({ offer }: { offer: ListingOffer }) {
   return (
     <div className="space-y-2">
       {offer.counter_price !== null && (
-        <p className="rounded-lg bg-primary-50 p-3 text-gray-900 text-sm">
+        <p className="rounded-lg bg-primary-soft p-3 text-foreground text-sm">
           {t("listings.counter.waiting", {
             defaultValue: "You suggested {{price}}. Waiting for the buyer.",
             price: formatPrice(
@@ -192,15 +192,15 @@ export function MyPendingOffer({ offer }: { offer: ListingOffer }) {
   return (
     <div className="mt-4 space-y-3">
       {price && (
-        <div className="rounded-lg border border-primary-300 bg-white p-4">
-          <p className="font-semibold text-gray-900">
+        <div className="rounded-lg border border-primary-line bg-card p-4">
+          <p className="font-semibold text-foreground">
             {t("listings.counter.fromSeller", {
               defaultValue: "The seller suggests {{price}}",
               price,
             })}
           </p>
           {offer.counter_message && (
-            <p className="wrap-anywhere mt-1 text-gray-700 text-sm">
+            <p className="wrap-anywhere mt-1 text-foreground text-sm">
               {offer.counter_message}
             </p>
           )}

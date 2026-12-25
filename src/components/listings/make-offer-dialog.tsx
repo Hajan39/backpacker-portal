@@ -238,7 +238,7 @@ export function MakeOfferDialog({
                   </span>
                   <span
                     className={
-                      priceDifference > 0 ? "text-red-600" : "text-green-600"
+                      priceDifference > 0 ? "text-danger" : "text-success"
                     }
                   >
                     {priceDifference > 0 ? "-" : "+"}
@@ -271,7 +271,7 @@ export function MakeOfferDialog({
 
             {/* Error Display */}
             {createOfferMutation.error && (
-              <div className="rounded-lg bg-destructive/10 p-3 text-destructive text-sm">
+              <div className="rounded-lg bg-danger/10 p-3 text-danger text-sm">
                 {t("listings.offerError", "Failed to create offer")}
               </div>
             )}

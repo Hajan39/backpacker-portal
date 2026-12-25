@@ -77,7 +77,7 @@ const FavoritesPage: React.FC = () => {
   if (!currentUser) {
     return (
       <PageLayout title={t("favorites.title", "Favorites")}>
-        <p className="text-center text-gray-500">
+        <p className="text-center text-muted-foreground">
           {t("common.loginRequired", "Please log in to view your favorites")}
         </p>
       </PageLayout>
@@ -118,7 +118,7 @@ const FavoritesPage: React.FC = () => {
       {loading && (
         <div className="flex items-center justify-center py-12">
           <LoadingSpinner />
-          <span className="ml-3 text-gray-600">
+          <span className="ml-3 text-muted-foreground">
             {t("common.loading", "Loading...")}
           </span>
         </div>
@@ -126,7 +126,7 @@ const FavoritesPage: React.FC = () => {
 
       {/* Error */}
       {!loading && error && (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-red-800">
+        <div className="mb-4 rounded-lg border border-danger-line bg-danger-soft p-4 text-danger">
           {error}
         </div>
       )}
@@ -135,11 +135,11 @@ const FavoritesPage: React.FC = () => {
       {!(loading || error) &&
         (favoriteListings.length === 0 && favoriteJobs.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <Heart className="mb-4 h-12 w-12 text-gray-300" />
-            <p className="text-gray-500 text-lg">
+            <Heart className="mb-4 h-12 w-12 text-night-muted" />
+            <p className="text-lg text-muted-foreground">
               {t("favorites.empty", "No favorites yet")}
             </p>
-            <p className="mt-1 text-gray-500 text-sm">
+            <p className="mt-1 text-muted-foreground text-sm">
               {t(
                 "favorites.emptyHint",
                 "Tap the heart on a listing or job offer to save it here."
@@ -151,7 +151,7 @@ const FavoritesPage: React.FC = () => {
             {/* Listings section */}
             {favoriteListings.length > 0 && (
               <section className="mb-10">
-                <h2 className="mb-4 font-semibold text-gray-800 text-xl">
+                <h2 className="mb-4 font-semibold text-foreground text-xl">
                   {t("favorites.listings", "Favorite listings")} (
                   {favoriteListings.length})
                 </h2>
@@ -166,11 +166,11 @@ const FavoritesPage: React.FC = () => {
             {/* Jobs section */}
             {favoriteJobs.length > 0 && (
               <section>
-                <h2 className="mb-4 font-semibold text-gray-800 text-xl">
+                <h2 className="mb-4 font-semibold text-foreground text-xl">
                   {t("favorites.jobs", "Favorite job offers")} (
                   {favoriteJobs.length})
                 </h2>
-                <div className="rounded-lg bg-white shadow">
+                <div className="rounded-lg bg-card shadow">
                   {favoriteJobs.map((job) => (
                     <JobCard job={job} key={job.id} />
                   ))}

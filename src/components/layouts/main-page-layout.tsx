@@ -124,10 +124,12 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
           {!(usePageLayout || useHeroMode) && (
             <div className="mb-8 flex items-center justify-between">
               <div>
-                <h1 className="mb-2 font-bold text-3xl text-gray-900">
+                <h1 className="mb-2 font-bold text-3xl text-foreground">
                   {title}
                 </h1>
-                {description && <p className="text-gray-600">{description}</p>}
+                {description && (
+                  <p className="text-muted-foreground">{description}</p>
+                )}
               </div>
               <div className="flex items-center gap-3">
                 {headerExtra}
@@ -168,7 +170,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
               {onToggleFilters && (
                 <button
                   aria-expanded={showFilters}
-                  className="flex size-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 text-sm shadow-sm transition hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500 sm:ml-auto sm:w-auto sm:px-4"
+                  className="flex size-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-border bg-card font-medium text-foreground text-sm shadow-sm transition hover:border-input focus:outline-none focus:ring-2 focus:ring-ring sm:ml-auto sm:w-auto sm:px-4"
                   onClick={onToggleFilters}
                   type="button"
                 >
@@ -202,14 +204,14 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
           {/* Filters */}
           {showFilters && filtersContent && (
-            <div className="mb-6 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-sm sm:p-5 max-sm:[&_input:not([type=checkbox],[type=radio])]:min-h-11 max-sm:[&_input:not([type=checkbox],[type=radio])]:w-full max-sm:[&_input]:text-base max-sm:[&_select]:min-h-11 max-sm:[&_select]:w-full max-sm:[&_select]:text-base">
+            <div className="mb-6 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 max-sm:[&_input:not([type=checkbox],[type=radio])]:min-h-11 max-sm:[&_input:not([type=checkbox],[type=radio])]:w-full max-sm:[&_input]:text-base max-sm:[&_select]:min-h-11 max-sm:[&_select]:w-full max-sm:[&_select]:text-base">
               <div className="mb-4 flex items-center justify-between">
-                <h3 className="font-sans font-semibold text-slate-900">
+                <h3 className="font-sans font-semibold text-foreground">
                   {t("common.filters.title", "Filters")}
                 </h3>
                 {hasActiveFilters && onClearFilters && (
                   <button
-                    className="-my-2 min-h-11 px-2 text-primary-700 text-sm hover:text-primary-900"
+                    className="-my-2 min-h-11 px-2 text-primary text-sm hover:text-primary"
                     onClick={onClearFilters}
                     type="button"
                   >
@@ -224,7 +226,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
           {/* Results Count */}
           {resultsCount !== undefined && !loading && (
             <div className="mb-4 flex min-h-11 items-center justify-between gap-3">
-              <p className="text-gray-600 text-sm">
+              <p className="text-muted-foreground text-sm">
                 {resultsLabel ||
                   t("common.results", "Showing {{count}} items", {
                     count: resultsCount,
@@ -239,7 +241,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
           {/* Error State */}
           {error && (
-            <div className="mb-6 rounded-md border border-red-200 bg-red-50 p-3 text-red-800">
+            <div className="mb-6 rounded-md border border-danger-line bg-danger-soft p-3 text-danger">
               {error}
             </div>
           )}
@@ -247,8 +249,8 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
           {/* Loading State */}
           {loading && (
             <div className="flex items-center justify-center py-12">
-              <div className="h-8 w-8 animate-spin rounded-full border-primary-600 border-b-2" />
-              <span className="ml-3 text-gray-600">
+              <div className="h-8 w-8 animate-spin rounded-full border-primary border-b-2" />
+              <span className="ml-3 text-muted-foreground">
                 {t("common.loading", "Loading...")}
               </span>
             </div>

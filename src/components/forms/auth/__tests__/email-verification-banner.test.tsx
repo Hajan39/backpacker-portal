@@ -80,7 +80,7 @@ describe('EmailVerificationBanner', () => {
     const { container } = render(<EmailVerificationBanner />);
 
     const banner = container.firstChild;
-    expect(banner).toHaveClass('rounded-lg', 'border', 'border-warning-200', 'bg-warning-50', 'p-4');
+    expect(banner).toHaveClass('rounded-lg', 'border', 'border-warning-line', 'bg-warning-soft', 'p-4');
   });
 
   it('renders warning icon', () => {

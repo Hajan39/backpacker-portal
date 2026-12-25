@@ -31,8 +31,8 @@ export function TravelPlanCard({
 
   const cardClasses =
     variant === "shared"
-      ? "group cursor-pointer rounded-xl border border-blue-200 bg-blue-50 p-4 shadow-sm transition-all hover:border-blue-300 hover:shadow-md"
-      : "group cursor-pointer rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md";
+      ? "group cursor-pointer rounded-xl border border-info-line bg-info-soft p-4 shadow-sm transition-all hover:border-info-line hover:shadow-md"
+      : "group cursor-pointer rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:border-primary-line hover:shadow-md";
 
   return (
     <Link
@@ -42,8 +42,8 @@ export function TravelPlanCard({
     >
       {variant === "shared" && (
         <div className="mb-2 flex items-center gap-2">
-          <Users className="h-4 w-4 text-blue-600" />
-          <Badge className="bg-blue-100 text-blue-700 text-xs">
+          <Users className="h-4 w-4 text-primary" />
+          <Badge className="bg-info-soft text-primary text-xs">
             {t("travel.shared.badge", "Shared")}
           </Badge>
         </div>
@@ -51,10 +51,10 @@ export function TravelPlanCard({
 
       {/* Header */}
       <div className="mb-3 flex items-start justify-between">
-        <h3 className="line-clamp-2 font-semibold text-gray-900">
+        <h3 className="line-clamp-2 font-semibold text-foreground">
           {plan.title}
         </h3>
-        <div className="flex items-center gap-1 text-gray-500">
+        <div className="flex items-center gap-1 text-muted-foreground">
           {plan.visibility === "PUBLIC" ? (
             <Eye className="h-4 w-4" />
           ) : (
@@ -65,22 +65,22 @@ export function TravelPlanCard({
 
       {/* Destinations */}
       {plan.destinations && plan.destinations.length > 0 && (
-        <div className="mb-3 flex items-center gap-2 text-gray-600 text-sm">
-          <MapPin className="h-4 w-4 text-gray-500" />
+        <div className="mb-3 flex items-center gap-2 text-muted-foreground text-sm">
+          <MapPin className="h-4 w-4 text-muted-foreground" />
           <span className="line-clamp-1">{plan.destinations.join(" • ")}</span>
         </div>
       )}
 
       {/* Dates and Duration */}
-      <div className="mb-3 space-y-1 text-gray-600 text-sm">
+      <div className="mb-3 space-y-1 text-muted-foreground text-sm">
         <div className="flex items-center gap-2">
-          <Calendar className="h-4 w-4 text-gray-500" />
+          <Calendar className="h-4 w-4 text-muted-foreground" />
           <span>
             {formatDate(plan.start_date) || "—"} –{" "}
             {formatDate(plan.end_date) || "—"}
           </span>
         </div>
-        <div className="ml-6 text-gray-500 text-xs">
+        <div className="ml-6 text-muted-foreground text-xs">
           {t("travel.duration", "Duration")}:{" "}
           {getDuration(plan.start_date, plan.end_date)}
         </div>
@@ -88,11 +88,13 @@ export function TravelPlanCard({
 
       {/* Notes Preview */}
       {plan.notes && (
-        <p className="mb-3 line-clamp-2 text-gray-600 text-sm">{plan.notes}</p>
+        <p className="mb-3 line-clamp-2 text-muted-foreground text-sm">
+          {plan.notes}
+        </p>
       )}
 
       {/* Footer */}
-      <div className="mt-auto flex items-center justify-between text-gray-500 text-xs">
+      <div className="mt-auto flex items-center justify-between text-muted-foreground text-xs">
         <div className="flex items-center gap-1">
           <Globe className="h-3 w-3" />
           <span>

@@ -108,7 +108,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
   const getStatusBadge = () => {
     if (isCompleted) {
       return (
-        <Badge className="bg-green-100 text-green-800">
+        <Badge className="bg-success-soft text-success">
           {t("listings.transfer.status.completed", "Completed")}
         </Badge>
       );
@@ -122,7 +122,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
     }
     if (buyerConfirmed && sellerConfirmed) {
       return (
-        <Badge className="bg-amber-100 text-amber-800">
+        <Badge className="bg-warning-soft text-warning">
           {t("listings.transfer.status.processing", "Processing")}
         </Badge>
       );
@@ -210,13 +210,13 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
             <div className="space-y-2">
               <div className="flex items-center gap-3 rounded-lg border border-border p-3">
                 {sellerConfirmed ? (
-                  <Check className="h-5 w-5 text-green-600" />
+                  <Check className="h-5 w-5 text-success" />
                 ) : (
                   <X className="h-5 w-5 text-muted-foreground" />
                 )}
                 <span
                   className={
-                    sellerConfirmed ? "text-green-600" : "text-muted-foreground"
+                    sellerConfirmed ? "text-success" : "text-muted-foreground"
                   }
                 >
                   {isSeller
@@ -233,13 +233,13 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
 
               <div className="flex items-center gap-3 rounded-lg border border-border p-3">
                 {buyerConfirmed ? (
-                  <Check className="h-5 w-5 text-green-600" />
+                  <Check className="h-5 w-5 text-success" />
                 ) : (
                   <X className="h-5 w-5 text-muted-foreground" />
                 )}
                 <span
                   className={
-                    buyerConfirmed ? "text-green-600" : "text-muted-foreground"
+                    buyerConfirmed ? "text-success" : "text-muted-foreground"
                   }
                 >
                   {isBuyer
@@ -338,14 +338,14 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
           {(confirmAsBuyerMutation.error ||
             confirmAsSellerMutation.error ||
             cancelTransferMutation.error) && (
-            <div className="rounded-lg bg-destructive/10 p-3 text-destructive text-sm">
+            <div className="rounded-lg bg-danger/10 p-3 text-danger text-sm">
               {t("common.error", "An error occurred")}
             </div>
           )}
 
           {/* Completion Message */}
           {isCompleted && (
-            <div className="rounded-lg bg-green-50 p-4 text-green-800">
+            <div className="rounded-lg bg-success-soft p-4 text-success">
               <div className="flex items-start gap-3">
                 <Check className="mt-0.5 h-5 w-5" />
                 <div>

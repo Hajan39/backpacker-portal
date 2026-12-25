@@ -261,7 +261,7 @@ const CommunityPage: React.FC = () => {
       >
         <InfiniteScrollContainer
           endMessage={
-            <div className="text-center text-gray-500 text-sm">
+            <div className="text-center text-muted-foreground text-sm">
               {t(
                 "community.endOfList",
                 "You've seen all travelers in the community"
@@ -278,12 +278,12 @@ const CommunityPage: React.FC = () => {
             <InfiniteScrollGrid>
               {filteredProfiles.map((profile) => (
                 <Link
-                  className="block h-full focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="block h-full focus:outline-none focus:ring-2 focus:ring-ring"
                   key={profile.id}
                   params={{ uid: profile.id }}
                   to="/users/$uid"
                 >
-                  <div className="flex h-full cursor-pointer flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-primary-200 hover:shadow-md">
+                  <div className="flex h-full cursor-pointer flex-col rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:border-primary-line hover:shadow-md">
                     <div className="mb-3 flex items-center gap-3">
                       {profile.profile_picture ? (
                         <img
@@ -295,18 +295,18 @@ const CommunityPage: React.FC = () => {
                           width={48}
                         />
                       ) : (
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 ring-1 ring-primary-200">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft font-semibold text-primary ring-1 ring-ring">
                           {(profile.display_name || profile.name || "?")
                             .charAt(0)
                             .toUpperCase()}
                         </div>
                       )}
                       <div>
-                        <div className="font-semibold text-primary-800">
+                        <div className="font-semibold text-primary">
                           {profile.display_name || profile.name}
                         </div>
                         {profile.location && (
-                          <div className="flex items-center gap-1 text-primary-700 text-sm">
+                          <div className="flex items-center gap-1 text-primary text-sm">
                             <MapPin className="h-3 w-3" />
                             <span>{profile.location}</span>
                           </div>
@@ -315,7 +315,7 @@ const CommunityPage: React.FC = () => {
                     </div>
 
                     {profile.bio && (
-                      <p className="mb-3 line-clamp-3 text-primary-700 text-sm">
+                      <p className="mb-3 line-clamp-3 text-primary text-sm">
                         {profile.bio}
                       </p>
                     )}
@@ -323,17 +323,17 @@ const CommunityPage: React.FC = () => {
                     {profile.profile_data?.languages &&
                       profile.profile_data?.languages.length > 0 && (
                         <div className="mt-auto pt-3">
-                          <div className="mb-1 flex items-center gap-1 text-primary-600 text-xs">
+                          <div className="mb-1 flex items-center gap-1 text-primary text-xs">
                             <Languages className="h-3 w-3" />
                             <span>Languages:</span>
                           </div>
-                          <div className="text-primary-600 text-xs">
+                          <div className="text-primary text-xs">
                             {profile.profile_data?.languages
                               .slice(0, MAX_LANGUAGES_TO_DISPLAY)
                               .join(" • ")}
                             {profile.profile_data?.languages.length >
                               MAX_LANGUAGES_TO_DISPLAY && (
-                              <span className="text-primary-400">
+                              <span className="text-primary">
                                 {" "}
                                 +
                                 {profile.profile_data?.languages.length -

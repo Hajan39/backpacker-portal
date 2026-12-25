@@ -42,17 +42,17 @@ export function HowItWorks() {
       <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {steps.map((step, index) => (
           <li
-            className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm"
+            className="rounded-2xl border border-border bg-card p-5 shadow-sm"
             key={step.title}
           >
-            <h3 className="font-semibold text-slate-900">
+            <h3 className="font-semibold text-foreground">
               {index + 1}. {step.title}
             </h3>
-            <p className="mt-1 text-slate-600 text-sm">{step.text}</p>
+            <p className="mt-1 text-muted-foreground text-sm">{step.text}</p>
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-center text-slate-600 text-sm">
+      <p className="mt-4 text-center text-muted-foreground text-sm">
         {t(
           "homepage.how.who",
           "Backpacker Portal is run by {{name}} (company ID {{id}}), Czech Republic.",
@@ -62,7 +62,7 @@ export function HowItWorks() {
           }
         )}{" "}
         <Link
-          className="font-medium text-primary-800 underline underline-offset-2"
+          className="font-medium text-primary underline underline-offset-2"
           to="/info/about"
         >
           {t("footer.about.aboutUs", "About Us")}

@@ -91,12 +91,14 @@ function EmployerFields({
         />
         {matches.length > 0 && (
           <div className="mt-2" data-testid="employer-matches">
-            <p className="text-slate-600 text-sm">{t("form.suggestions")}</p>
+            <p className="text-muted-foreground text-sm">
+              {t("form.suggestions")}
+            </p>
             <ul className="mt-1 space-y-1">
               {matches.map((match) => (
                 <li key={match.slug}>
                   <button
-                    className="min-h-11 w-full break-words rounded-xl border border-slate-300 bg-white px-3 py-2 text-left text-sm hover:bg-slate-50"
+                    className="min-h-11 w-full break-words rounded-xl border border-input bg-card px-3 py-2 text-left text-sm hover:bg-muted"
                     onClick={() =>
                       onChange({
                         slug: match.slug,
@@ -224,13 +226,13 @@ function ReviewForm({
         {employer.slug ? (
           <div>
             <p className={labelClass}>{t("form.employer")}</p>
-            <p className="break-words font-semibold text-slate-900">
+            <p className="break-words font-semibold text-foreground">
               {employer.name}, {employer.town},{" "}
               {countryName(employer.country, i18n.language)}
             </p>
             {!review && (
               <button
-                className="min-h-11 text-primary-800 text-sm underline underline-offset-2"
+                className="min-h-11 text-primary text-sm underline underline-offset-2"
                 onClick={() => setEmployer(NEW_EMPLOYER)}
                 type="button"
               >
@@ -243,7 +245,7 @@ function ReviewForm({
         )}
         {existing ? (
           <output className="block">
-            <p className="text-slate-700">{t("errors.duplicate")}</p>
+            <p className="text-foreground">{t("errors.duplicate")}</p>
             <Button asChild className="mt-2" variant="outline">
               <Link search={{ review: existing.id }} to="/employers/review">
                 {t("detail.edit")}
@@ -278,7 +280,9 @@ function ReviewForm({
                 value={draft.role}
               />
             </div>
-            <p className="text-slate-600 text-sm">{t("form.ratingHint")}</p>
+            <p className="text-muted-foreground text-sm">
+              {t("form.ratingHint")}
+            </p>
             <Choice
               legend={t("ratings.pay")}
               name="pay"
@@ -322,12 +326,15 @@ function ReviewForm({
                 onChange={(e) => set({ text: e.target.value })}
                 value={draft.text}
               />
-              <p className="text-slate-600 text-sm" id="review-text-hint">
+              <p
+                className="text-muted-foreground text-sm"
+                id="review-text-hint"
+              >
                 {t("form.textHint", { min: TEXT_MIN, max: TEXT_MAX })} (
                 {draft.text.trim().length}/{TEXT_MAX})
               </p>
             </div>
-            <label className="flex min-h-11 items-center gap-3 text-slate-800 text-sm">
+            <label className="flex min-h-11 items-center gap-3 text-foreground text-sm">
               <input
                 checked={draft.showName}
                 className="size-5 shrink-0"
@@ -337,10 +344,10 @@ function ReviewForm({
               {t("form.showName")}
             </label>
             {review && (
-              <p className="text-slate-700 text-sm">{t("form.editWarning")}</p>
+              <p className="text-foreground text-sm">{t("form.editWarning")}</p>
             )}
             {problem && (
-              <p className="text-red-700" role="alert">
+              <p className="text-danger" role="alert">
                 {t(`errors.${problem}`)}
               </p>
             )}
@@ -383,7 +390,7 @@ const ReviewPage: React.FC = () => {
   const renderForm = () => {
     if ((own.isError && !own.data) || (picked.isError && !picked.data)) {
       return (
-        <p className="text-red-700" role="alert">
+        <p className="text-danger" role="alert">
           {t("errors.load")}
         </p>
       );
@@ -426,7 +433,7 @@ const ReviewPage: React.FC = () => {
       title={review ? t("form.editTitle") : t("list.write")}
     >
       <SEOHead description={t("form.guide1")} noIndex title={t("list.write")} />
-      <div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-slate-900 text-sm">
+      <div className="mb-4 rounded-2xl border border-warning-line bg-warning-soft p-4 text-foreground text-sm">
         <h2 className="font-semibold">{t("form.guideTitle")}</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>{t("form.guide1")}</li>

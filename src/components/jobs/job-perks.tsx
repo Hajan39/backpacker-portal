@@ -25,7 +25,7 @@ export function JobPerkBadges({
     <ul className="flex flex-wrap gap-1.5">
       {perks.map((perk) => (
         <li
-          className="rounded-full bg-primary-50 px-2.5 py-0.5 font-medium text-primary-900 text-xs"
+          className="rounded-full bg-primary-soft px-2.5 py-0.5 font-medium text-primary text-xs"
           key={perk}
         >
           {perkLabel(t, perk)}

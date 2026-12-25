@@ -176,7 +176,7 @@ function appSearchUrl(query: JobQuery): string {
 
 const STYLE = `${THEME_STYLE}*{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--link)}a:focus-visible{outline:3px solid #3b82f6;outline-offset:2px;border-radius:6px}
+a{color:var(--link)}a:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:6px}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
 header{background:var(--surface);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
@@ -184,7 +184,7 @@ header a{text-decoration:none;font-weight:600;color:var(--link);padding:12px 0}h
 h1{font:700 clamp(28px,5vw,40px)/1.15 Lora,Georgia,serif;letter-spacing:-.01em;margin:36px 0 10px;text-wrap:balance}
 .intro{color:var(--muted);font-size:18px;margin:0 0 18px;max-width:62ch}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;min-height:44px;background:#1e3a8a;color:#fff;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:#0f766e;color:#fff;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:600}
 ul.jobs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 ul.jobs li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 ul.jobs a{font-weight:600;font-size:18px;text-decoration:none;line-height:1.35}ul.jobs a:hover{text-decoration:underline}

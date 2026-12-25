@@ -147,7 +147,7 @@ function EntryForm({
           />
         </Field>
         {save.isError && (
-          <p className="text-red-700 text-sm" role="alert">
+          <p className="text-danger text-sm" role="alert">
             {t("failed")}
           </p>
         )}
@@ -180,8 +180,8 @@ function Switches({ userId }: { userId: string }) {
   return (
     <Card className="gap-4 p-5">
       <div>
-        <h2 className="font-semibold text-gray-900 text-lg">{t("shown")}</h2>
-        <p className="text-gray-700 text-sm">{t("shownNote")}</p>
+        <h2 className="font-semibold text-foreground text-lg">{t("shown")}</h2>
+        <p className="text-foreground text-sm">{t("shownNote")}</p>
       </div>
       {SWITCHES.map((key) => {
         const section = SECTIONS.find((name) => key === `show_${name}`);
@@ -190,7 +190,7 @@ function Switches({ userId }: { userId: string }) {
           : t(`switches.${key as "in_search"}`);
         return (
           <div className="flex items-center justify-between gap-4" key={key}>
-            <span className="text-gray-900">{label}</span>
+            <span className="text-foreground">{label}</span>
             <Toggle
               checked={
                 change.isPending && change.variables.key === key
@@ -219,10 +219,10 @@ function Entry({ entry, onEdit }: { entry: Experience; onEdit: () => void }) {
   });
   return (
     <Card className="gap-2 p-5" data-testid="experience">
-      <h3 className="wrap-anywhere font-semibold text-gray-900">
+      <h3 className="wrap-anywhere font-semibold text-foreground">
         {entry.title}
       </h3>
-      <p className="text-gray-600 text-sm">
+      <p className="text-muted-foreground text-sm">
         {[
           t(`sections.${entry.section as Section}`),
           entry.country_code &&
@@ -233,10 +233,10 @@ function Entry({ entry, onEdit }: { entry: Experience; onEdit: () => void }) {
           .join(" · ")}
       </p>
       {entry.hidden_at && (
-        <p className="text-red-700 text-sm">{t("takenDown")}</p>
+        <p className="text-danger text-sm">{t("takenDown")}</p>
       )}
       {entry.details && (
-        <p className="wrap-anywhere whitespace-pre-line text-gray-800">
+        <p className="wrap-anywhere whitespace-pre-line text-foreground">
           {entry.details}
         </p>
       )}
@@ -281,7 +281,7 @@ function Editor({ userId }: { userId: string }) {
       {isPending && <p>{t("translation:common.loading")}</p>}
       {isError && (
         <div role="alert">
-          <p className="mb-3 text-red-700">{t("failed")}</p>
+          <p className="mb-3 text-danger">{t("failed")}</p>
           <Button onClick={() => void refetch()} variant="outline">
             {t("translation:common.retry")}
           </Button>
@@ -304,7 +304,7 @@ function Editor({ userId }: { userId: string }) {
         )
       )}
       <Link
-        className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+        className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
         params={{ uid: userId }}
         to="/users/$uid"
       >

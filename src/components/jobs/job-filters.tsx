@@ -22,8 +22,8 @@ export const PERK_CHIPS: JobPerk[] = [
 ];
 
 export const FIELD_CLASS =
-  "h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-900 placeholder:text-slate-500 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/40 md:text-sm";
-const LABEL_CLASS = "mb-1 block font-medium text-slate-700 text-sm";
+  "h-11 w-full min-w-0 rounded-xl border border-input bg-card px-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 md:text-sm";
+const LABEL_CLASS = "mb-1 block font-medium text-foreground text-sm";
 
 type TextFieldProps = {
   value: string;
@@ -54,7 +54,7 @@ export function DebouncedField({
         {search && (
           <Search
             aria-hidden="true"
-            className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 size-5 text-slate-500"
+            className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 size-5 text-muted-foreground"
           />
         )}
         <input
@@ -202,7 +202,7 @@ export function MoreFilters({
 
   return (
     <details open={search.duration ? true : undefined}>
-      <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-primary-800 text-sm underline underline-offset-2">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-primary text-sm underline underline-offset-2">
         {t("jobs.browse.moreFilters", "More filters")}
       </summary>
       <div className="max-w-xs pb-2">
@@ -222,7 +222,7 @@ export function MoreFilters({
             </option>
           ))}
         </select>
-        <p className="mt-1 text-slate-600 text-xs">
+        <p className="mt-1 text-muted-foreground text-xs">
           {t(
             "jobs.browse.durationHint",
             "Only adverts that state a length are shown."
@@ -255,7 +255,7 @@ export function PerkChips({
         {SKELETON_WIDTHS.map((width, index) => (
           <div
             className={cn(
-              "h-11 shrink-0 animate-pulse rounded-full bg-slate-200 md:h-9",
+              "h-11 shrink-0 animate-pulse rounded-full bg-muted-strong md:h-9",
               width
             )}
             // biome-ignore lint/suspicious/noArrayIndexKey: static placeholders
@@ -279,10 +279,10 @@ export function PerkChips({
           <button
             aria-pressed={pressed}
             className={cn(
-              "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 md:min-h-9 md:px-3",
+              "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-9 md:px-3",
               pressed
-                ? "border-primary-900 bg-primary-900 text-white"
-                : "border-slate-300 bg-white text-slate-700 hover:border-primary-400"
+                ? "border-primary bg-primary text-white"
+                : "border-input bg-card text-foreground hover:border-primary"
             )}
             key={perk}
             onClick={() =>
@@ -299,7 +299,7 @@ export function PerkChips({
               <span
                 className={cn(
                   "text-xs",
-                  pressed ? "text-primary-100" : "text-slate-500"
+                  pressed ? "text-primary-foreground" : "text-muted-foreground"
                 )}
               >
                 {facets.perk[perk] ?? 0}

@@ -13,7 +13,7 @@ export const AdminNav = () => (
     ).map(([to, label]) => (
       <Link
         activeProps={{ className: "font-semibold no-underline" }}
-        className="inline-flex min-h-11 items-center text-primary-800 underline underline-offset-2"
+        className="inline-flex min-h-11 items-center text-primary underline underline-offset-2"
         key={to}
         to={to}
       >

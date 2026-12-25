@@ -19,7 +19,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
   return (
     <div>
       {showDate && (
-        <div className="my-3 text-center text-gray-500 text-xs">
+        <div className="my-3 text-center text-muted-foreground text-xs">
           {messageDate.toLocaleDateString(undefined, {
             weekday: "short",
             year: "numeric",
@@ -32,7 +32,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
         <div className="max-w-[75%]">
           <div
             className={`rounded px-3 py-2 text-sm ${
-              isMine ? "bg-primary-600 text-white" : "bg-gray-100 text-gray-900"
+              isMine ? "bg-primary text-white" : "bg-muted text-foreground"
             }`}
             data-testid="message"
           >
@@ -42,7 +42,9 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
           </div>
           <div
             className={`mt-1 text-xs ${
-              isMine ? "text-right text-gray-500" : "text-left text-gray-500"
+              isMine
+                ? "text-right text-muted-foreground"
+                : "text-left text-muted-foreground"
             }`}
           >
             {messageDate.toLocaleTimeString(undefined, {

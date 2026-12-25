@@ -20,18 +20,18 @@ function RentalCard({ rental, userId }: { rental: Rental; userId: string }) {
   const other = usePerson(otherId);
   return (
     <li
-      className="space-y-1 rounded-2xl border border-slate-200 bg-white p-4"
+      className="space-y-1 rounded-2xl border border-border bg-card p-4"
       data-testid="rental-card"
     >
       <Link
-        className="inline-flex min-h-11 items-center break-words font-semibold text-lg text-primary-800 underline underline-offset-2"
+        className="inline-flex min-h-11 items-center break-words font-semibold text-lg text-primary underline underline-offset-2"
         params={{ rentalId: rental.id }}
         to="/me/rentals/$rentalId"
       >
         {rental.title}
       </Link>
-      <p className="text-slate-700">{texts.days(rental)}</p>
-      <p className="text-slate-700">
+      <p className="text-foreground">{texts.days(rental)}</p>
+      <p className="text-foreground">
         {t(lending ? "detail.borrower" : "detail.owner")}:{" "}
         {otherId === null
           ? t("detail.gone")
@@ -62,7 +62,7 @@ export function MyRentals({ userId }: { userId: string }) {
   if (query.data === undefined) {
     return (
       <div className="text-center">
-        <p className="mb-3 text-red-700" role="alert">
+        <p className="mb-3 text-danger" role="alert">
           {t("loadError")}
         </p>
         <Button onClick={() => void query.refetch()} variant="outline">
@@ -85,13 +85,13 @@ export function MyRentals({ userId }: { userId: string }) {
   return (
     <div className="space-y-8">
       {query.data.length === 0 && (
-        <p className="text-slate-700">{t("lists.empty")}</p>
+        <p className="text-foreground">{t("lists.empty")}</p>
       )}
       {sections.map(
         ([name, rentals]) =>
           rentals.length > 0 && (
             <section data-testid={`rentals-${name}`} key={name}>
-              <h2 className="mb-3 font-semibold text-slate-900 text-xl">
+              <h2 className="mb-3 font-semibold text-foreground text-xl">
                 {t(`lists.${name}`)}
               </h2>
               <ul className="grid gap-4 md:grid-cols-2">
@@ -103,7 +103,7 @@ export function MyRentals({ userId }: { userId: string }) {
           )
       )}
       <Link
-        className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+        className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
         to="/marketplace/rentals"
       >
         {t("lists.browse")}

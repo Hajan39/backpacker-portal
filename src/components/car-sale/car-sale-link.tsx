@@ -8,7 +8,7 @@ const Inner: React.FC<{ prefill: Prefill }> = ({ prefill }) => {
   const { t } = useTranslation("carsale");
   return (
     <Link
-      className="mt-3 inline-flex min-h-11 items-center gap-2 text-primary-700 text-sm underline"
+      className="mt-3 inline-flex min-h-11 items-center gap-2 text-primary text-sm underline"
       search={prefill}
       to="/tools/car-sale"
     >

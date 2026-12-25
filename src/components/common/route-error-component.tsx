@@ -12,11 +12,11 @@ export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
 
   return (
     <div className="flex min-h-[400px] items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg">
+      <div className="w-full max-w-md rounded-lg bg-card p-6 shadow-lg">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-danger-100">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-danger-soft">
             <svg
-              className="h-8 w-8 text-danger-600"
+              className="h-8 w-8 text-danger"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -31,11 +31,11 @@ export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
             </svg>
           </div>
 
-          <h1 className="mb-2 font-semibold text-gray-900 text-xl">
+          <h1 className="mb-2 font-semibold text-foreground text-xl">
             {t("error.somethingWentWrong", "Something went wrong")}
           </h1>
 
-          <p className="mb-4 text-gray-600">
+          <p className="mb-4 text-muted-foreground">
             {t(
               "error.route.message",
               "Sorry, an unexpected error occurred on this page."
@@ -44,13 +44,13 @@ export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
 
           {import.meta.env.DEV && (
             <details className="mb-4 text-left">
-              <summary className="mb-2 cursor-pointer text-danger-600 text-sm hover:text-danger-800">
+              <summary className="mb-2 cursor-pointer text-danger text-sm hover:text-danger">
                 {t(
                   "error.boundary.detailsTitle",
                   "Error Details (Development)"
                 )}
               </summary>
-              <div className="overflow-auto rounded bg-gray-100 p-3 font-mono text-gray-800 text-xs">
+              <div className="overflow-auto rounded bg-muted p-3 font-mono text-foreground text-xs">
                 {String(error)}
               </div>
             </details>
@@ -58,7 +58,7 @@ export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
 
           <div className="flex justify-center gap-3">
             <button
-              className="rounded-md bg-primary-600 px-4 py-2 text-white transition-colors hover:bg-primary-700"
+              className="rounded-md bg-primary px-4 py-2 text-white transition-colors hover:bg-primary-hover"
               onClick={() => window.location.reload()}
               type="button"
             >
@@ -66,7 +66,7 @@ export function RouteErrorComponent({ error }: RouteErrorComponentProps) {
             </button>
 
             <button
-              className="rounded-md bg-gray-200 px-4 py-2 text-gray-800 transition-colors hover:bg-gray-300"
+              className="rounded-md bg-muted-strong px-4 py-2 text-foreground transition-colors hover:bg-muted-strong"
               onClick={() => router.navigate({ to: "/" })}
               type="button"
             >

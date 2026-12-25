@@ -42,21 +42,19 @@ function Terms({ offer }: { offer: RentalOffer }) {
   }
   return (
     <>
-      <p className="font-bold text-2xl text-primary-700">
-        {texts.perDay(offer)}
-      </p>
+      <p className="font-bold text-2xl text-primary">{texts.perDay(offer)}</p>
       <dl className="grid gap-3 sm:grid-cols-2">
         {rows.map(([name, value]) => (
           <div key={name}>
-            <dt className="text-slate-600 text-sm">{name}</dt>
-            <dd className="text-slate-900">{value}</dd>
+            <dt className="text-muted-foreground text-sm">{name}</dt>
+            <dd className="text-foreground">{value}</dd>
           </div>
         ))}
       </dl>
       {offer.conditions && (
         <div>
-          <h3 className="font-semibold text-slate-900">{t("conditions")}</h3>
-          <p className="whitespace-pre-line break-words text-slate-800">
+          <h3 className="font-semibold text-foreground">{t("conditions")}</h3>
+          <p className="whitespace-pre-line break-words text-foreground">
             {offer.conditions}
           </p>
         </div>
@@ -134,7 +132,7 @@ export function RequestRental({
   if (isOwner) {
     action = (
       <Link
-        className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+        className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
         params={{ id: listingId }}
         to="/me/listings/$id"
       >
@@ -145,7 +143,7 @@ export function RequestRental({
     action = (
       <div className="space-y-4">
         {days}
-        <p className="text-slate-700">{t("signedOut")}</p>
+        <p className="text-foreground">{t("signedOut")}</p>
         <Button
           onClick={() =>
             requestAuth({ next: `/marketplace/listings/${listingId}` })
@@ -157,10 +155,10 @@ export function RequestRental({
     );
   } else if (mine) {
     action = (
-      <p className="text-slate-800">
+      <p className="text-foreground">
         {t("asked")}{" "}
         <Link
-          className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+          className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
           params={{ rentalId: mine.id }}
           to="/me/rentals/$rentalId"
         >
@@ -172,7 +170,7 @@ export function RequestRental({
 
   return (
     <section className={`mb-6 ${cardClass}`} data-testid="rental-offer">
-      <h2 className="font-semibold text-slate-900 text-xl">{t("borrow")}</h2>
+      <h2 className="font-semibold text-foreground text-xl">{t("borrow")}</h2>
       <Terms offer={offer} />
       {!isOwner && <SafetyNote>{t("safety")}</SafetyNote>}
       {action}

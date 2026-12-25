@@ -101,8 +101,8 @@ const Image: React.FC<ImageProps> = ({
 
       {/* Loading Placeholder */}
       {!isInView && (
-        <div className="absolute inset-0 flex animate-pulse items-center justify-center bg-gray-200">
-          <div className="text-gray-500 text-sm">
+        <div className="absolute inset-0 flex animate-pulse items-center justify-center bg-muted-strong">
+          <div className="text-muted-foreground text-sm">
             {t("common.loading", "Loading...")}
           </div>
         </div>
@@ -110,8 +110,8 @@ const Image: React.FC<ImageProps> = ({
 
       {/* Error State */}
       {fallbackSrc && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
-          <div className="text-center text-gray-500 text-sm">
+        <div className="absolute inset-0 flex items-center justify-center bg-muted">
+          <div className="text-center text-muted-foreground text-sm">
             <div>⚠️</div>
             <div>{t("ui.image.loadError", "Image failed to load")}</div>
           </div>

@@ -18,7 +18,7 @@ const NotificationsPage: React.FC = () => {
         title="Notifications"
       />
       <div className="space-y-4">
-        <PushToggle className="rounded-lg bg-white p-4 shadow" />
+        <PushToggle className="rounded-lg bg-card p-4 shadow" />
         {isLoading && (
           <div className="flex items-center justify-center py-12">
             <LoadingSpinner />
@@ -26,7 +26,7 @@ const NotificationsPage: React.FC = () => {
         )}
         {isError && (
           <div
-            className="rounded-md border border-error-200 bg-error-50 p-3 text-error-800"
+            className="rounded-md border border-danger-line bg-danger-soft p-3 text-danger"
             role="alert"
           >
             {t(
@@ -36,7 +36,7 @@ const NotificationsPage: React.FC = () => {
           </div>
         )}
         {!(isLoading || isError) && (
-          <div className="overflow-hidden rounded-lg bg-white shadow">
+          <div className="overflow-hidden rounded-lg bg-card shadow">
             <NotificationsList items={items} onOpen={open} />
           </div>
         )}

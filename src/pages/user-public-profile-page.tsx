@@ -86,13 +86,13 @@ const UserPublicProfilePage: React.FC = () => {
   const getExperienceColor = (experience?: string) => {
     switch (experience) {
       case "beginner":
-        return "bg-green-100 text-green-800 border-green-200";
+        return "bg-success-soft text-success border-success-line";
       case "intermediate":
-        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+        return "bg-warning-soft text-warning border-warning-line";
       case "expert":
-        return "bg-blue-100 text-blue-800 border-blue-200";
+        return "bg-info-soft text-info border-info-line";
       default:
-        return "bg-gray-100 text-gray-800 border-gray-200";
+        return "bg-muted text-foreground border-border";
     }
   };
 
@@ -175,7 +175,7 @@ const UserPublicProfilePage: React.FC = () => {
                 {/* Profile Info */}
                 <div className="flex-1">
                   <div className="mb-4">
-                    <h1 className="mb-2 break-all font-bold text-2xl text-gray-900">
+                    <h1 className="mb-2 break-all font-bold text-2xl text-foreground">
                       {profile.display_name || profile.name}
                     </h1>
                     {profile.location && (
@@ -187,7 +187,7 @@ const UserPublicProfilePage: React.FC = () => {
                       </div>
                     )}
                     {referralTier && (
-                      <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-primary-200 bg-primary-50 px-3 py-1 font-medium text-primary-700 text-xs">
+                      <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-primary-line bg-primary-soft px-3 py-1 font-medium text-primary text-xs">
                         <span>{referralTier.emoji}</span>
                         <span>
                           {t(
@@ -195,7 +195,7 @@ const UserPublicProfilePage: React.FC = () => {
                             REFERRAL_TIER_LABELS[referralTier.key]
                           )}
                         </span>
-                        <span className="text-primary-400">
+                        <span className="text-primary">
                           ·{" "}
                           {t("invite.invited", "{{count}} invited", {
                             count: referralCount,
@@ -206,7 +206,7 @@ const UserPublicProfilePage: React.FC = () => {
                   </div>
 
                   {profile.bio && (
-                    <p className="mb-4 text-gray-700 leading-relaxed">
+                    <p className="mb-4 text-foreground leading-relaxed">
                       {profile.bio}
                     </p>
                   )}
@@ -273,7 +273,7 @@ const UserPublicProfilePage: React.FC = () => {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-900">{profile.nationality}</p>
+                  <p className="text-foreground">{profile.nationality}</p>
                 </CardContent>
               </Card>
             )}
@@ -342,7 +342,7 @@ const UserPublicProfilePage: React.FC = () => {
                     {(profile.profile_data.interests as string[]).map(
                       (interest: string) => (
                         <span
-                          className="inline-flex rounded-full bg-pink-100 px-3 py-1 font-medium text-pink-800 text-sm"
+                          className="inline-flex rounded-full bg-accent-soft px-3 py-1 font-medium text-accent text-sm"
                           key={interest}
                         >
                           {interest}
@@ -370,7 +370,7 @@ const UserPublicProfilePage: React.FC = () => {
                   <div className="flex flex-wrap gap-4">
                     {profile.profile_data.social_media.instagram && (
                       <a
-                        className="flex items-center gap-2 text-pink-600 transition-colors hover:text-pink-700"
+                        className="flex items-center gap-2 text-accent transition-colors hover:text-accent"
                         href={socialLink(
                           "instagram",
                           profile.profile_data.social_media.instagram
@@ -391,7 +391,7 @@ const UserPublicProfilePage: React.FC = () => {
 
                     {profile.profile_data.social_media.facebook && (
                       <a
-                        className="flex items-center gap-2 text-blue-600 transition-colors hover:text-blue-700"
+                        className="flex items-center gap-2 text-primary transition-colors hover:text-primary"
                         href={socialLink(
                           "facebook",
                           profile.profile_data.social_media.facebook
@@ -406,7 +406,7 @@ const UserPublicProfilePage: React.FC = () => {
 
                     {profile.profile_data.social_media.linkedin && (
                       <a
-                        className="flex items-center gap-2 text-blue-700 transition-colors hover:text-blue-800"
+                        className="flex items-center gap-2 text-primary transition-colors hover:text-info"
                         href={socialLink(
                           "linkedin",
                           profile.profile_data.social_media.linkedin

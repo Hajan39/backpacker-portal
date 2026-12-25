@@ -19,7 +19,7 @@ export function RecentJobs() {
       className="mx-auto max-w-5xl px-4 py-4 sm:px-6"
     >
       <h2
-        className="mb-2 font-semibold text-lg text-slate-900"
+        className="mb-2 font-semibold text-foreground text-lg"
         id="recent-jobs"
       >
         {t("jobs.recent.title", "Recently viewed")}
@@ -28,14 +28,14 @@ export function RecentJobs() {
         {jobs.map((job) => (
           <li className="w-60 shrink-0 snap-start" key={job.id}>
             <Link
-              className="block h-full rounded-xl border border-slate-200/70 bg-white p-3 shadow-sm hover:border-primary-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              className="block h-full rounded-xl border border-border bg-card p-3 shadow-sm hover:border-primary-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               params={{ jobId: job.id }}
               to="/marketplace/jobs/$jobId"
             >
-              <span className="line-clamp-2 break-words font-medium text-slate-900 text-sm">
+              <span className="line-clamp-2 break-words font-medium text-foreground text-sm">
                 {job.title}
               </span>
-              <span className="mt-1 block truncate text-slate-600 text-xs">
+              <span className="mt-1 block truncate text-muted-foreground text-xs">
                 {countryFlag(job.country)} {job.location || job.company}
               </span>
             </Link>

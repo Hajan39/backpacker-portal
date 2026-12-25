@@ -85,7 +85,7 @@ function OfferForm({
 
   return (
     <form className="space-y-4" onSubmit={(event) => void submit(event)}>
-      <label className="flex min-h-11 items-center gap-3 font-medium text-slate-900">
+      <label className="flex min-h-11 items-center gap-3 font-medium text-foreground">
         <input
           checked={active}
           className="size-5"
@@ -162,9 +162,9 @@ function OfferForm({
           </div>
         </div>
       )}
-      {active && <p className="text-slate-700 text-sm">{t("offer.public")}</p>}
+      {active && <p className="text-foreground text-sm">{t("offer.public")}</p>}
       {!active && offer?.active && (
-        <p className="text-slate-700 text-sm">{t("offer.off")}</p>
+        <p className="text-foreground text-sm">{t("offer.off")}</p>
       )}
       <ErrorText>{error}</ErrorText>
       <Button loading={busy} type="submit">
@@ -205,7 +205,7 @@ function OwnCalendar({ listingId }: { listingId: string }) {
 
   return (
     <form
-      className="space-y-4 border-slate-200 border-t pt-6"
+      className="space-y-4 border-border border-t pt-6"
       onSubmit={(event) => {
         event.preventDefault();
         void run(() => blockDays(listingId, first, last)).then((done) => {
@@ -217,10 +217,10 @@ function OwnCalendar({ listingId }: { listingId: string }) {
       }}
     >
       <div>
-        <h3 className="font-semibold text-lg text-slate-900">
+        <h3 className="font-semibold text-foreground text-lg">
           {t("blocks.title")}
         </h3>
-        <p className="text-slate-700 text-sm">{t("blocks.text")}</p>
+        <p className="text-foreground text-sm">{t("blocks.text")}</p>
       </div>
       <DaysPicker
         first={first}
@@ -236,7 +236,7 @@ function OwnCalendar({ listingId }: { listingId: string }) {
         {t("blocks.add")}
       </Button>
       {own.length === 0 ? (
-        <p className="text-slate-600 text-sm">{t("blocks.none")}</p>
+        <p className="text-muted-foreground text-sm">{t("blocks.none")}</p>
       ) : (
         <ul className="space-y-2">
           {own.map((period) => (
@@ -267,16 +267,16 @@ export function RentalSettings({ listing }: { listing: ListingWithDetails }) {
   });
 
   let content = (
-    <p className="text-slate-700">{t("translation:common.loading")}</p>
+    <p className="text-foreground">{t("translation:common.loading")}</p>
   );
   if (listing.category === "vehicle") {
-    content = <p className="text-slate-700">{t("offer.vehicle")}</p>;
+    content = <p className="text-foreground">{t("offer.vehicle")}</p>;
   } else if (offer.isError) {
     content = <ErrorText>{t("loadError")}</ErrorText>;
   } else if (offer.data !== undefined) {
     content = (
       <>
-        <p className="text-slate-700">{t("offer.text")}</p>
+        <p className="text-foreground">{t("offer.text")}</p>
         <OfferForm
           key={offer.data?.updated_at}
           listing={listing}
