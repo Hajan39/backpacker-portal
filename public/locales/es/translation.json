@@ -1502,7 +1502,7 @@
           "stays": "La ciudad y las fechas de una estancia, con tu nota. Las ven quienes tienen allí una estancia que coincide, nunca tu posición exacta.",
           "rides": "Los viajes que ofreces y los asientos que pides. Los próximos viajes los ven los miembros con sesión iniciada; las solicitudes, solo quien conduce.",
           "reviews": "Opiniones sobre empleadores. Se publican tras aprobarse y sin tu nombre, salvo que elijas mostrarlo.",
-          "alerts": "Lo que sigues en el mercado. Solo lo ves tú.",
+          "alerts": "Tus búsquedas guardadas de cosas, trabajos y viajes. Solo las ves tú.",
           "loans": "El material que prestas o pides prestado: los días, el precio, tu solicitud, la nota de entrega y las fotos del estado. Solo lo ven las dos personas; los demás solo ven qué días están ocupados. Cuando eliminas tu cuenta, la otra persona conserva el registro del préstamo sin tu perfil, y tus fotos se borran.",
           "reports": "Lo que denuncias: el motivo, tus palabras y una copia de cómo estaba. Solo lo ve la moderación. Se borra un año después de la decisión; si eliminas tu cuenta, queda sin tu nombre.",
           "trust": "Las valoraciones después de una venta o un préstamo terminados. Todos las ven, pero no quién las escribió. El número de tratos terminados solo se muestra si lo activas."
@@ -2097,7 +2097,10 @@
     "rental_starts": "El préstamo de {{title}} empieza pronto",
     "rental_ends": "El préstamo de {{title}} termina pronto",
     "rental_overdue": "La devolución de {{title}} está atrasada",
-    "report_new": "Una denuncia espera a la moderación"
+    "report_new": "Una denuncia espera a la moderación",
+    "rental_match": "Nuevo para pedir prestado: {{title}}, {{price}} al día",
+    "job_match": "Trabajos nuevos para «{{title}}»: {{total}}",
+    "ride_match": "Un viaje nuevo: {{title}}"
   },
   "reviews": {
     "rate": "¿Qué tal con {{name}}?",

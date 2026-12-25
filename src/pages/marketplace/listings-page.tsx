@@ -21,17 +21,18 @@ import {
 import { ResultsGrid } from "@/components/common/results-grid";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { ListingCard } from "@/components/listings/listing-card";
-import { WatchButton } from "@/components/listings/watch-button";
 import {
   type ViewMode,
   ViewToggle,
 } from "@/components/marketplace/view-toggle";
 import { SEOHead } from "@/components/seo/seo-head";
 import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
+import { WatchButton } from "@/components/watches/watch-button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useActiveFilters } from "@/hooks/use-active-filters";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { getActiveListings } from "@/services/listings/listings-service";
+import { watchFromFilters } from "@/services/watches/watch-criteria";
 import { isFeatureEnabled } from "@/settings/features";
 import type { ListingFilters, MapBounds } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
@@ -414,8 +415,15 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
                 </Link>
               </nav>
             )}
-            {!forRent && isFeatureEnabled("watches") && (
-              <WatchButton filters={filters} search={searchQuery} />
+            {isFeatureEnabled("watches") && (
+              <WatchButton
+                criteria={watchFromFilters(
+                  filters,
+                  searchQuery,
+                  forRent ? "rental" : "listing"
+                )}
+                leftOut={Boolean(filters.condition || filters.min_price)}
+              />
             )}
           </>
         }

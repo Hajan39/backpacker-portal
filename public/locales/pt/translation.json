@@ -1923,7 +1923,10 @@
     "rental_starts": "O empréstimo de {{title}} começa em breve",
     "rental_ends": "O empréstimo de {{title}} termina em breve",
     "rental_overdue": "A devolução de {{title}} está atrasada",
-    "report_new": "Uma denúncia espera a moderação"
+    "report_new": "Uma denúncia espera a moderação",
+    "rental_match": "Novo para emprestar: {{title}}, {{price}} por dia",
+    "job_match": "Novos trabalhos para “{{title}}”: {{total}}",
+    "ride_match": "Uma nova carona: {{title}}"
   },
   "reviews": {
     "rate": "Como foi com {{name}}?",

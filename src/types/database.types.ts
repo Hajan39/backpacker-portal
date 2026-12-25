@@ -664,6 +664,7 @@ export type Database = {
           location: string;
           longitude: number | null;
           perks: string[];
+          relevant_at: string;
           salary: number;
           salary_amount: number | null;
           salary_currency: string | null;
@@ -1079,6 +1080,17 @@ export type Database = {
       };
       listing_watches: {
         Row: {
+          armed_at: string;
+          checked_at: string;
+          kind: string;
+          name: string | null;
+          paused_at: string | null;
+          country: string | null;
+          perks: string[];
+          duration: string | null;
+          to_place: string | null;
+          date_from: string | null;
+          date_to: string | null;
           category: string | null;
           created_at: string;
           currency: string | null;
@@ -1090,6 +1102,14 @@ export type Database = {
           search: string | null;
         };
         Insert: {
+          kind?: string;
+          name?: string | null;
+          country?: string | null;
+          perks?: string[];
+          duration?: string | null;
+          to_place?: string | null;
+          date_from?: string | null;
+          date_to?: string | null;
           category?: string | null;
           created_at?: string;
           currency?: string | null;
@@ -1101,6 +1121,14 @@ export type Database = {
           search?: string | null;
         };
         Update: {
+          name?: string | null;
+          paused_at?: string | null;
+          country?: string | null;
+          perks?: string[];
+          duration?: string | null;
+          to_place?: string | null;
+          date_from?: string | null;
+          date_to?: string | null;
           category?: string | null;
           currency?: string | null;
           max_price?: number | null;

@@ -1921,7 +1921,10 @@
     "rental_starts": "{{title}} 대여가 곧 시작돼요",
     "rental_ends": "{{title}} 대여가 곧 끝나요",
     "rental_overdue": "{{title}}의 반납 기한이 지났어요",
-    "report_new": "운영자를 기다리는 신고가 있어요"
+    "report_new": "운영자를 기다리는 신고가 있어요",
+    "rental_match": "새로 빌릴 수 있는 물건: {{title}}, 하루 {{price}}",
+    "job_match": "“{{title}}” 새 일자리: {{total}}건",
+    "ride_match": "새 카풀: {{title}}"
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",

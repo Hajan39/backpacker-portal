@@ -21,11 +21,21 @@ type Call = [string, RequestInit & { body: string }];
 const calls = (part: string) =>
   (fetchMock.mock.calls as Call[]).filter(([url]) => url.includes(part));
 
+/** How many members have new jobs; null when the database fails. */
+let jobSearches: number | null = 2;
+
 /** Answers by address; anything unexpected fails the test. */
 function serve(claimed: unknown[], mailStatus = 200) {
   fetchMock.mockImplementation((url: string) => {
     if (url.includes("claim_notifications")) {
       return Promise.resolve(Response.json(claimed));
+    }
+    if (url.includes("report_jobs_to_watches")) {
+      return Promise.resolve(
+        jobSearches === null
+          ? new Response("{}", { status: 500 })
+          : Response.json(jobSearches)
+      );
     }
     if (new URL(url).hostname === "api.resend.com") {
       return Promise.resolve(new Response("{}", { status: mailStatus }));
@@ -58,6 +68,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  jobSearches = 2;
   fetchMock.mockReset();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
@@ -68,7 +79,13 @@ describe("api/notify", () => {
   it("mails in the member's language, escaped, with a way out", async () => {
     serve([item]);
     const result = await (await cron()).json();
-    expect(result).toEqual({ claimed: 1, mailed: 1, pushed: 0, failed: 0 });
+    expect(result).toEqual({
+      claimed: 1,
+      mailed: 1,
+      pushed: 0,
+      failed: 0,
+      jobAlerts: 2,
+    });
 
     const [mail] = JSON.parse(calls("api.resend.com")[0][1].body);
     expect(mail.to).toEqual([item.email]);
@@ -77,6 +94,23 @@ describe("api/notify", () => {
     expect(mail.html).not.toContain("<b>Van");
     expect(mail.html).toContain(notificationTexts.de.stop);
     expect(mail.headers["List-Unsubscribe"]).toContain(`member=${TOKEN}`);
+  });
+
+  it("says how many jobs a saved search found", async () => {
+    const params = { title: "Farm work", total: 3 };
+    serve([{ ...item, kind: "job_match", language: "en", params }]);
+    await cron();
+    const [mail] = JSON.parse(calls("api.resend.com")[0][1].body);
+    expect(mail.subject).toBe("New jobs for “Farm work”: 3");
+  });
+
+  it("delivers the rest when looking for jobs fails", async () => {
+    jobSearches = null;
+    serve([item]);
+    expect(await (await cron()).json()).toMatchObject({
+      mailed: 1,
+      jobAlerts: null,
+    });
   });
 
   it("sends nothing to somebody who switched e-mails off", async () => {
@@ -184,6 +218,7 @@ describe("api/notify push", () => {
       mailed: 0,
       pushed: 1,
       failed: 0,
+      jobAlerts: 2,
     });
     expect(calls("api.resend.com")).toHaveLength(0);
     const removed = calls("push_subscriptions");

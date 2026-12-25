@@ -1,6 +1,6 @@
 {
-  "title": "Avvisi del mercatino",
-  "subtitle": "Ti avvisiamo quando quello che cerchi viene messo in vendita.",
+  "title": "Ricerche salvate",
+  "subtitle": "Ti avvisiamo quando c'è qualcosa di nuovo che va bene.",
   "form": {
     "title": "Nuovo avviso",
     "hint": "Compila almeno un campo.",
@@ -10,16 +10,27 @@
     "currency": "Valuta",
     "currencyNote": "Con un prezzo massimo, corrispondono solo gli annunci con il prezzo nella stessa valuta.",
     "place": "Città o paese",
-    "submit": "Crea avviso"
+    "submit": "Crea avviso",
+    "kind": "Che cosa cerchi?",
+    "name": "Nome (facoltativo)",
+    "from": "Da",
+    "to": "A",
+    "dateFrom": "Non prima del",
+    "dateTo": "Non dopo il",
+    "jobNote": "I nuovi lavori si controllano una volta al giorno e arrivano in un solo messaggio."
   },
   "empty": {
-    "title": "Ancora nessun avviso",
-    "text": "Scrivi cosa cerchi, per esempio un furgone fino a un certo prezzo in una certa città. Quando viene messo in vendita un annuncio corrispondente, ricevi una notifica."
+    "title": "Ancora nessuna ricerca salvata",
+    "text": "Scrivi che cosa cerchi: un furgone fino a un certo prezzo, una tenda in prestito, un lavoro in Nuova Zelanda o un passaggio per Auckland. Quando c'è qualcosa di nuovo, ricevi una notifica."
   },
   "list": {
     "lastFound": "Ultima corrispondenza: {{date}}",
     "nothingYet": "Ancora nessuna corrispondenza",
-    "delete": "Elimina avviso: {{what}}"
+    "delete": "Elimina avviso: {{what}}",
+    "paused": "In pausa",
+    "pause": "Metti in pausa: {{what}}",
+    "resume": "Riattiva: {{what}}",
+    "edit": "Modifica: {{what}}"
   },
   "confirm": "Eliminare questo avviso?",
   "button": {
@@ -31,14 +42,24 @@
   "summary": {
     "search": "“{{search}}”",
     "price": "fino a {{price}}",
-    "place": "luogo: {{place}}"
+    "place": "luogo: {{place}}",
+    "priceDay": "fino a {{price}} al giorno"
   },
   "error": {
     "empty": "Compila almeno un campo.",
-    "limit": "Puoi avere al massimo 10 avvisi. Eliminane uno per aggiungerne un altro.",
+    "limit": "Puoi avere al massimo 20 avvisi. Eliminane uno per aggiungerne un altro.",
     "duplicate": "Hai già questo avviso.",
     "failed": "Impossibile creare l’avviso. Riprova.",
     "load": "Impossibile caricare i tuoi avvisi.",
-    "delete": "Impossibile eliminare l’avviso. Riprova."
-  }
+    "delete": "Impossibile eliminare l’avviso. Riprova.",
+    "save": "Impossibile salvare la modifica. Riprova."
+  },
+  "kinds": {
+    "listing": "Qualcosa da comprare",
+    "rental": "Qualcosa da prendere in prestito",
+    "job": "Un lavoro",
+    "ride": "Un passaggio"
+  },
+  "editTitle": "Modifica la ricerca",
+  "save": "Salva"
 }

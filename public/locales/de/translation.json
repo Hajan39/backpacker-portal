@@ -1921,7 +1921,10 @@
     "rental_starts": "Die Ausleihe von {{title}} beginnt bald",
     "rental_ends": "Die Ausleihe von {{title}} endet bald",
     "rental_overdue": "{{title}} sollte schon zurück sein",
-    "report_new": "Eine Meldung wartet auf die Moderation"
+    "report_new": "Eine Meldung wartet auf die Moderation",
+    "rental_match": "Neu zum Ausleihen: {{title}}, {{price}} pro Tag",
+    "job_match": "Neue Jobs für „{{title}}“: {{total}}",
+    "ride_match": "Eine neue Mitfahrt: {{title}}"
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",

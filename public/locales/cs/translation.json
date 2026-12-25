@@ -1503,7 +1503,7 @@
           "stays": "Město a termín pobytu s vaší poznámkou. Uvidí je členové, jejichž vlastní pobyt se tam s vaším překrývá, nikdy však vaši přesnou polohu.",
           "rides": "Jízdy, které nabízíte, a místa, o která žádáte. Nadcházející jízdy vidí přihlášení členové, žádosti jen ten, kdo řídí.",
           "reviews": "Recenze zaměstnavatelů. Zveřejní se po schválení a bez vašeho jména, pokud si nezvolíte jinak.",
-          "alerts": "Co hlídáte v bazaru. Vidíte to jen vy.",
+          "alerts": "Vaše uložená hledání věcí, práce a spolujízd. Vidíte je jen vy.",
           "loans": "Vybavení, které půjčujete nebo si půjčujete: termín, cena, vaše žádost, poznámka k předání a fotky stavu. Vidí je jen oba účastníci, ostatní vidí pouze obsazené dny. Když smažete účet, druhému zůstane záznam o zápůjčce bez vašeho profilu a vaše fotky se smažou.",
           "reports": "Co nahlásíte: důvod, vaše slova a kopie věci v té podobě. Vidí to jen moderátoři. Rok po rozhodnutí se to smaže; když si smažete účet, zůstane to bez vašeho jména.",
           "trust": "Hodnocení po dokončeném prodeji nebo zapůjčení. Vidí je všichni, ale ne kdo je napsal. Počet vašich dokončených obchodů se ukáže, jen když to zapnete."
@@ -2223,7 +2223,10 @@
     "rental_starts": "Zapůjčení {{title}} brzy začíná",
     "rental_ends": "Zapůjčení {{title}} brzy končí",
     "rental_overdue": "Věc {{title}} už měla být vrácená",
-    "report_new": "Nahlášení čeká na moderátora"
+    "report_new": "Nahlášení čeká na moderátora",
+    "rental_match": "Nově k půjčení: {{title}}, {{price}} za den",
+    "job_match": "Nové nabídky práce pro „{{title}}“: {{total}}",
+    "ride_match": "Nová spolujízda: {{title}}"
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",

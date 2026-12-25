@@ -1,6 +1,6 @@
 {
-  "title": "Alertas do mercado",
-  "subtitle": "Avisamos quando aquilo que procura for posto à venda.",
+  "title": "Buscas salvas",
+  "subtitle": "Avisamos quando aparecer algo novo.",
   "form": {
     "title": "Novo alerta",
     "hint": "Preencha pelo menos um campo.",
@@ -10,16 +10,27 @@
     "currency": "Moeda",
     "currencyNote": "Com um preço máximo, só correspondem os anúncios com preço na mesma moeda.",
     "place": "Cidade ou país",
-    "submit": "Criar alerta"
+    "submit": "Criar alerta",
+    "kind": "O que você procura?",
+    "name": "Nome (opcional)",
+    "from": "De",
+    "to": "Para",
+    "dateFrom": "Não antes de",
+    "dateTo": "Não depois de",
+    "jobNote": "Os novos trabalhos são verificados uma vez por dia e chegam em uma só mensagem."
   },
   "empty": {
-    "title": "Ainda não há alertas",
-    "text": "Diga o que procura, por exemplo uma carrinha até certo preço numa certa cidade. Quando um anúncio correspondente for posto à venda, recebe uma notificação."
+    "title": "Ainda não há buscas salvas",
+    "text": "Diga o que procura: uma van até certo preço, uma barraca emprestada, um trabalho na Nova Zelândia ou uma carona para Auckland. Quando aparecer algo novo, você recebe uma notificação."
   },
   "list": {
     "lastFound": "Última correspondência: {{date}}",
     "nothingYet": "Ainda nada correspondeu",
-    "delete": "Eliminar alerta: {{what}}"
+    "delete": "Eliminar alerta: {{what}}",
+    "paused": "Em pausa",
+    "pause": "Pausar: {{what}}",
+    "resume": "Ativar de novo: {{what}}",
+    "edit": "Alterar: {{what}}"
   },
   "confirm": "Eliminar este alerta?",
   "button": {
@@ -31,14 +42,24 @@
   "summary": {
     "search": "“{{search}}”",
     "price": "até {{price}}",
-    "place": "local: {{place}}"
+    "place": "local: {{place}}",
+    "priceDay": "até {{price}} por dia"
   },
   "error": {
     "empty": "Preencha pelo menos um campo.",
-    "limit": "Pode ter no máximo 10 alertas. Elimine um para adicionar outro.",
+    "limit": "Pode ter no máximo 20 alertas. Elimine um para adicionar outro.",
     "duplicate": "Já tem este alerta.",
     "failed": "Não foi possível criar o alerta. Tente novamente.",
     "load": "Não foi possível carregar os seus alertas.",
-    "delete": "Não foi possível eliminar o alerta. Tente novamente."
-  }
+    "delete": "Não foi possível eliminar o alerta. Tente novamente.",
+    "save": "Não foi possível salvar a alteração. Tente novamente."
+  },
+  "kinds": {
+    "listing": "Algo para comprar",
+    "rental": "Algo para pegar emprestado",
+    "job": "Um trabalho",
+    "ride": "Uma carona"
+  },
+  "editTitle": "Alterar a busca",
+  "save": "Salvar"
 }

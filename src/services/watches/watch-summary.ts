@@ -1,5 +1,8 @@
 import { useTranslation } from "react-i18next";
+import { categoryLabel, perkLabel } from "@/components/jobs/labels";
 import { formatPrice } from "@/utils/currency";
+import { countryName } from "@/utils/job-format";
+import { isJobPerk } from "@/utils/job-search";
 import type { WatchCriteria } from "./watch-criteria";
 
 const CATEGORY_KEYS: Record<string, string> = { camping_gear: "campingGear" };
@@ -8,19 +11,45 @@ const CATEGORY_KEYS: Record<string, string> = { camping_gear: "campingGear" };
 export const categoryKey = (category: string) =>
   `translation:listings.categories.${CATEGORY_KEYS[category] ?? category}` as "translation:common.all";
 
-/** One line saying what an alert looks for. */
+/** One line saying what a saved search looks for. */
 export function useDescribeWatch(): (watch: WatchCriteria) => string {
   const { t, i18n } = useTranslation(["watches", "translation"]);
-  return ({ search, category, max_price, currency, place }) =>
-    [
+  const { t: shared } = useTranslation();
+  const locale = i18n.language;
+  const day = (value: string) =>
+    new Date(`${value}T12:00:00`).toLocaleDateString(locale);
+
+  return (watch) => {
+    const { search, category, max_price, currency, place } = watch;
+    if (watch.kind === "ride") {
+      const { date_from, date_to } = watch;
+      return [
+        `${place ?? "…"} → ${watch.to_place ?? "…"}`,
+        (date_from || date_to) &&
+          `${date_from ? day(date_from) : "…"} – ${date_to ? day(date_to) : "…"}`,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+    }
+    const isJob = watch.kind === "job";
+    return [
       search && t("watches:summary.search", { search }),
-      category && t(categoryKey(category)),
+      category &&
+        (isJob ? categoryLabel(shared, category) : t(categoryKey(category))),
       max_price !== null &&
-        t("watches:summary.price", {
-          price: formatPrice(max_price, currency, i18n.language),
-        }),
+        t(
+          watch.kind === "rental"
+            ? "watches:summary.priceDay"
+            : "watches:summary.price",
+          { price: formatPrice(max_price, currency, locale) }
+        ),
       place && t("watches:summary.place", { place }),
+      watch.country && countryName(watch.country, locale),
+      watch.duration &&
+        shared(`jobs.durations.${watch.duration}`, watch.duration),
+      ...watch.perks.filter(isJobPerk).map((perk) => perkLabel(shared, perk)),
     ]
       .filter(Boolean)
       .join(" · ");
+  };
 }

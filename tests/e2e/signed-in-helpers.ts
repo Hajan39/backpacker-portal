@@ -109,6 +109,12 @@ export async function must<T>(
   return data as NonNullable<T>;
 }
 
+/** The server itself, with its own key of the throwaway database. */
+export const service = () =>
+  createClient(URL, process.env.SUPABASE_SERVICE_ROLE_KEY ?? "", {
+    auth: { persistSession: false },
+  });
+
 /** Whoever opens the API without an account. */
 export const anonymous = () =>
   createClient(

@@ -1,6 +1,6 @@
 {
-  "title": "Marktplaatsmeldingen",
-  "subtitle": "We laten je weten wanneer wat je zoekt te koop komt.",
+  "title": "Opgeslagen zoekopdrachten",
+  "subtitle": "We laten het je weten als er iets nieuws past.",
   "form": {
     "title": "Nieuwe melding",
     "hint": "Vul minstens één veld in.",
@@ -10,16 +10,27 @@
     "currency": "Valuta",
     "currencyNote": "Met een hoogste prijs komen alleen advertenties met een prijs in dezelfde valuta in aanmerking.",
     "place": "Stad of land",
-    "submit": "Melding maken"
+    "submit": "Melding maken",
+    "kind": "Wat zoek je?",
+    "name": "Naam (optioneel)",
+    "from": "Van",
+    "to": "Naar",
+    "dateFrom": "Niet voor",
+    "dateTo": "Niet na",
+    "jobNote": "Nieuw werk bekijken we één keer per dag en komt in één bericht."
   },
   "empty": {
-    "title": "Nog geen meldingen",
-    "text": "Geef aan wat je zoekt, bijvoorbeeld een busje tot een bepaalde prijs in een bepaalde stad. Komt er een passende advertentie te koop, dan krijg je een melding."
+    "title": "Nog geen opgeslagen zoekopdrachten",
+    "text": "Geef aan wat je zoekt: een busje tot een bepaalde prijs, een tent om te lenen, werk in Nieuw-Zeeland of een lift naar Auckland. Past er iets nieuws, dan krijg je een melding."
   },
   "list": {
     "lastFound": "Laatste match: {{date}}",
     "nothingYet": "Nog niets gevonden",
-    "delete": "Melding verwijderen: {{what}}"
+    "delete": "Melding verwijderen: {{what}}",
+    "paused": "Gepauzeerd",
+    "pause": "Pauzeren: {{what}}",
+    "resume": "Weer aanzetten: {{what}}",
+    "edit": "Wijzigen: {{what}}"
   },
   "confirm": "Deze melding verwijderen?",
   "button": {
@@ -31,14 +42,24 @@
   "summary": {
     "search": "“{{search}}”",
     "price": "tot {{price}}",
-    "place": "plaats: {{place}}"
+    "place": "plaats: {{place}}",
+    "priceDay": "tot {{price}} per dag"
   },
   "error": {
     "empty": "Vul minstens één veld in.",
-    "limit": "Je kunt maximaal 10 meldingen hebben. Verwijder er een om een nieuwe toe te voegen.",
+    "limit": "Je kunt maximaal 20 meldingen hebben. Verwijder er een om een nieuwe toe te voegen.",
     "duplicate": "Deze melding heb je al.",
     "failed": "De melding kon niet worden gemaakt. Probeer het opnieuw.",
     "load": "Je meldingen konden niet worden geladen.",
-    "delete": "De melding kon niet worden verwijderd. Probeer het opnieuw."
-  }
+    "delete": "De melding kon niet worden verwijderd. Probeer het opnieuw.",
+    "save": "De wijziging kon niet worden opgeslagen. Probeer het opnieuw."
+  },
+  "kinds": {
+    "listing": "Iets om te kopen",
+    "rental": "Iets om te lenen",
+    "job": "Werk",
+    "ride": "Een lift"
+  },
+  "editTitle": "Zoekopdracht wijzigen",
+  "save": "Opslaan"
 }

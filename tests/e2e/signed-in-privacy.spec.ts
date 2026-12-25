@@ -151,6 +151,7 @@ test("functions for members refuse everybody else", async () => {
       p_per_hour: 1,
       p_per_day: 1,
     },
+    report_jobs_to_watches: {},
     notify_member: {
       p_user: someone.id,
       p_subject: "x",

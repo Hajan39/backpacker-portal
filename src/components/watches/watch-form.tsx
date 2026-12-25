@@ -1,0 +1,314 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { type FormEvent, useId, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { FilterInput } from "@/components/common/filter-input";
+import { FilterSelect } from "@/components/common/filter-select";
+import { CurrencySelect } from "@/components/forms/currency-select";
+import { CountrySelect, PerkChips } from "@/components/jobs/job-filters";
+import { categoryLabel } from "@/components/jobs/labels";
+import { Field, fieldClass } from "@/components/meet/meet-ui";
+import { Button } from "@/components/ui/button";
+import {
+  MAX_NAME,
+  toWatchCriteria,
+  WATCH_KINDS,
+  type WatchCriteria,
+  type WatchKind,
+} from "@/services/watches/watch-criteria";
+import {
+  categoryKey,
+  useDescribeWatch,
+} from "@/services/watches/watch-summary";
+import {
+  changeWatch,
+  createWatch,
+  type ListingWatch,
+  type WatchError,
+} from "@/services/watches/watches-service";
+import type { JobPerk } from "@/types/jobs";
+import { LISTING_CATEGORIES } from "@/types/listings";
+import { JOB_CATEGORIES } from "@/utils/constants";
+import { earliestToday } from "@/utils/local-date";
+
+const EMPTY = {
+  name: "",
+  search: "",
+  category: "",
+  maxPrice: "",
+  currency: "CZK",
+  place: "",
+  country: "",
+  perks: [] as string[],
+  duration: "",
+  toPlace: "",
+  dateFrom: "",
+  dateTo: "",
+};
+type Values = typeof EMPTY;
+
+const valuesOf = (watch: ListingWatch): Values => ({
+  name: watch.name ?? "",
+  search: watch.search ?? "",
+  category: watch.category ?? "",
+  maxPrice: String(watch.max_price ?? ""),
+  currency: watch.currency ?? "CZK",
+  place: watch.place ?? "",
+  country: watch.country ?? "",
+  perks: watch.perks,
+  duration: watch.duration ?? "",
+  toPlace: watch.to_place ?? "",
+  dateFrom: watch.date_from ?? "",
+  dateTo: watch.date_to ?? "",
+});
+
+type FieldsProps = {
+  values: Values;
+  set: (patch: Partial<Values>) => void;
+};
+
+function ThingFields({
+  values,
+  set,
+  kind,
+}: FieldsProps & { kind: "listing" | "rental" }) {
+  const { t } = useTranslation(["watches", "translation"]);
+  const id = useId();
+  return (
+    <>
+      <FilterInput
+        id={`${id}-search`}
+        label={t("watches:form.search")}
+        onChange={(search) => set({ search })}
+        value={values.search}
+      />
+      <FilterSelect
+        id={`${id}-category`}
+        label={t("watches:form.category")}
+        onChange={(category) => set({ category })}
+        options={Object.values(LISTING_CATEGORIES)
+          // Vehicles are not lent here.
+          .filter((value) => kind === "listing" || value !== "vehicle")
+          .map((value) => ({ value, label: t(categoryKey(value)) }))}
+        value={values.category}
+      />
+      <FilterInput
+        id={`${id}-price`}
+        label={t("watches:form.maxPrice")}
+        onChange={(maxPrice) => set({ maxPrice })}
+        type="number"
+        value={values.maxPrice}
+      />
+      <CurrencySelect
+        className="min-w-0 [&_button]:min-h-11"
+        label={t("watches:form.currency")}
+        onChange={(currency) => set({ currency })}
+        value={values.currency as "CZK"}
+      />
+      <FilterInput
+        className="sm:col-span-2"
+        id={`${id}-place`}
+        label={t("watches:form.place")}
+        onChange={(place) => set({ place })}
+        value={values.place}
+      />
+      <p className="text-slate-600 text-sm sm:col-span-2">
+        {t("watches:form.currencyNote")}
+      </p>
+    </>
+  );
+}
+
+function JobFields({ values, set }: FieldsProps) {
+  const { t } = useTranslation(["translation", "watches"]);
+  const id = useId();
+  return (
+    <>
+      <FilterInput
+        id={`${id}-search`}
+        label={t("watches:form.search")}
+        onChange={(search) => set({ search })}
+        value={values.search}
+      />
+      <Field label={t("jobs.browse.country")}>
+        <CountrySelect
+          onChange={(country) => set({ country })}
+          value={values.country}
+        />
+      </Field>
+      <FilterInput
+        id={`${id}-place`}
+        label={t("jobs.browse.city")}
+        onChange={(place) => set({ place })}
+        value={values.place}
+      />
+      <FilterSelect
+        id={`${id}-category`}
+        label={t("jobs.browse.category")}
+        onChange={(category) => set({ category })}
+        options={JOB_CATEGORIES.map(({ value }) => ({
+          value,
+          label: categoryLabel(t, value),
+        }))}
+        value={values.category}
+      />
+      <div className="min-w-0 sm:col-span-2">
+        <PerkChips
+          loading={false}
+          search={{ perks: values.perks as JobPerk[] }}
+          update={({ perks }) => set({ perks: perks ?? [] })}
+        />
+      </div>
+      <p className="text-slate-600 text-sm sm:col-span-2">
+        {t("watches:form.jobNote")}
+      </p>
+    </>
+  );
+}
+
+function RideFields({ values, set }: FieldsProps) {
+  const { t } = useTranslation("watches");
+  const id = useId();
+  return (
+    <>
+      <FilterInput
+        id={`${id}-place`}
+        label={t("form.from")}
+        onChange={(place) => set({ place })}
+        value={values.place}
+      />
+      <FilterInput
+        id={`${id}-to`}
+        label={t("form.to")}
+        onChange={(toPlace) => set({ toPlace })}
+        value={values.toPlace}
+      />
+      <Field label={t("form.dateFrom")}>
+        <input
+          className={fieldClass}
+          min={earliestToday()}
+          onChange={(event) => set({ dateFrom: event.target.value })}
+          type="date"
+          value={values.dateFrom}
+        />
+      </Field>
+      <Field label={t("form.dateTo")}>
+        <input
+          className={fieldClass}
+          min={values.dateFrom || earliestToday()}
+          onChange={(event) => set({ dateTo: event.target.value })}
+          type="date"
+          value={values.dateTo}
+        />
+      </Field>
+    </>
+  );
+}
+
+type WatchFormProps = {
+  ownerId: string;
+  /** Changes this one; without it a new one is made. */
+  watch?: ListingWatch;
+  /** No more can be added. */
+  full?: boolean;
+  onSaved?: () => void;
+};
+
+export function WatchForm({ ownerId, watch, full, onSaved }: WatchFormProps) {
+  const { t } = useTranslation("watches");
+  const describe = useDescribeWatch();
+  const queryClient = useQueryClient();
+  const [kind, setKind] = useState<WatchKind>(watch?.kind ?? "listing");
+  const [values, setValues] = useState(watch ? valuesOf(watch) : EMPTY);
+  const [nothing, setNothing] = useState(false);
+  const save = useMutation({
+    mutationFn: (criteria: WatchCriteria) => {
+      // Notifications about jobs are called by this name.
+      const name =
+        values.name.trim() || describe(criteria).slice(0, MAX_NAME).trim();
+      return watch
+        ? changeWatch(watch.id, criteria, name)
+        : createWatch(ownerId, criteria, name);
+    },
+    onSuccess: () => {
+      setValues(EMPTY);
+      onSaved?.();
+      return queryClient.invalidateQueries({ queryKey: ["listing-watches"] });
+    },
+  });
+  const set = (patch: Partial<Values>) => {
+    setNothing(false);
+    save.reset();
+    setValues((previous) => ({ ...previous, ...patch }));
+  };
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const criteria = toWatchCriteria({
+      kind,
+      ...values,
+      maxPrice: Number(values.maxPrice),
+    });
+    if (criteria) {
+      save.mutate(criteria);
+    } else {
+      setNothing(true);
+    }
+  };
+  const failure = save.error
+    ? ((save.error as WatchError).reason ?? "failed")
+    : null;
+  const fields = { values, set };
+
+  return (
+    <form className="space-y-4" noValidate onSubmit={submit}>
+      <p className="text-slate-600 text-sm">{t("form.hint")}</p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {!watch && (
+          <Field label={t("form.kind")}>
+            <select
+              className={fieldClass}
+              onChange={(event) => {
+                setKind(event.target.value as WatchKind);
+                // A category or a place means something else elsewhere.
+                set({ ...EMPTY, name: values.name });
+              }}
+              value={kind}
+            >
+              {WATCH_KINDS.map((value) => (
+                <option key={value} value={value}>
+                  {t(`kinds.${value}`)}
+                </option>
+              ))}
+            </select>
+          </Field>
+        )}
+        <Field label={t("form.name")}>
+          <input
+            className={fieldClass}
+            maxLength={MAX_NAME}
+            onChange={(event) => set({ name: event.target.value })}
+            value={values.name}
+          />
+        </Field>
+        {(kind === "listing" || kind === "rental") && (
+          <ThingFields {...fields} kind={kind} />
+        )}
+        {kind === "job" && <JobFields {...fields} />}
+        {kind === "ride" && <RideFields {...fields} />}
+      </div>
+      <div aria-live="polite" className="text-red-700 text-sm">
+        {nothing && <p>{t("error.empty")}</p>}
+        {failure && (
+          <p>
+            {t(
+              watch && failure === "failed" ? "error.save" : `error.${failure}`
+            )}
+          </p>
+        )}
+        {full && !failure && <p>{t("error.limit")}</p>}
+      </div>
+      <Button disabled={full} loading={save.isPending} type="submit">
+        {t(watch ? "save" : "form.submit")}
+      </Button>
+    </form>
+  );
+}

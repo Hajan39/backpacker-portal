@@ -1921,7 +1921,10 @@
     "rental_starts": "{{title}}の貸し借りがまもなく始まります",
     "rental_ends": "{{title}}の貸し借りがまもなく終わります",
     "rental_overdue": "{{title}}の返却期限を過ぎています",
-    "report_new": "モデレーターの確認を待つ報告があります"
+    "report_new": "モデレーターの確認を待つ報告があります",
+    "rental_match": "新しく借りられるもの：{{title}}、1日{{price}}",
+    "job_match": "「{{title}}」の新しい仕事：{{total}}件",
+    "ride_match": "新しい相乗り：{{title}}"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",
