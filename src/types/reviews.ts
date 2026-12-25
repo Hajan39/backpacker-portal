@@ -1,63 +1,16 @@
-import type { Tables, TablesInsert, TablesUpdate } from "./database.types";
+import type { Tables, TablesInsert } from "./database.types";
 
-// Review context type
-export type ReviewContextType = "JOB" | "LISTING" | "OTHER";
+/** The kind of finished deal a rating belongs to. */
+export type ReviewContextType = "LISTING" | "RENTAL";
 
-// Rating values
 export type Rating = 1 | 2 | 3 | 4 | 5;
 
-// Type aliases for easier migration
 export type Review = Tables<"reviews">;
 
-// Application types for creating/updating reviews
-export type CreateReviewData = Omit<
+export type CreateReviewData = Pick<
   TablesInsert<"reviews">,
-  "id" | "created_at" | "updated_at"
+  "reviewer_id" | "reviewed_id" | "comment" | "context_id"
 > & {
   rating: Rating;
-};
-
-export type UpdateReviewData = Omit<
-  TablesUpdate<"reviews">,
-  "id" | "reviewer_id" | "reviewed_id" | "created_at" | "updated_at"
-> & {
-  rating?: Rating;
-};
-
-// Extended type with reviewer and reviewed user details
-export type ReviewWithUsers = Tables<"reviews"> & {
-  reviewer?: {
-    id: string;
-    name: string;
-    profile_picture: string | null;
-  };
-  reviewed?: {
-    id: string;
-    name: string;
-    profile_picture: string | null;
-  };
-};
-
-// User rating summary (computed)
-export type UserRatingSummary = {
-  user_id: string;
-  average_rating: number;
-  review_count: number;
-  rating_distribution: {
-    1: number;
-    2: number;
-    3: number;
-    4: number;
-    5: number;
-  };
-};
-
-// Filters for querying reviews
-export type ReviewFilters = {
-  reviewer_id?: string;
-  reviewed_id?: string;
-  context_type?: ReviewContextType;
-  context_id?: string;
-  min_rating?: Rating;
-  max_rating?: Rating;
+  context_type: ReviewContextType;
 };

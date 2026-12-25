@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
-import { ReportLink } from "@/components/common/report-link";
 import {
   formatMonth,
   ScoreList,
@@ -13,6 +12,7 @@ import {
 } from "@/components/employers/review-parts";
 import { requestAuth } from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
+import { ReportButton } from "@/components/trust/report-button";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -178,7 +178,9 @@ const EmployerPage: React.FC = () => {
                   </p>
                 </div>
               )}
-              <ReportLink path={`/employers/${slug}#review-${review.id}`} />
+              {review.id && (
+                <ReportButton id={review.id} type="employer_review" />
+              )}
             </Card>
           </li>
         ))}

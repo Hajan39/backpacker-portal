@@ -1,0 +1,46 @@
+{
+  "report": {
+    "button": "Nahlásit problém",
+    "title": "Co je špatně?",
+    "reason": "Důvod",
+    "reasons": {
+      "scam": "Podvod nebo vymáhání peněz",
+      "fake": "Není to pravé nebo to patří někomu jinému",
+      "abuse": "Urážky nebo výhrůžky",
+      "illegal": "Porušuje zákon",
+      "spam": "Reklama nebo opakované příspěvky",
+      "other": "Něco jiného"
+    },
+    "details": "Co se stalo? (nepovinné)",
+    "privacy": "Vaše nahlášení čtou jen moderátoři. Koho se týká, ten se nedozví, kdo ho poslal.",
+    "send": "Odeslat nahlášení",
+    "done": "Děkujeme. Moderátor se na to podívá.",
+    "already": "Tohle už jste nahlásili. Moderátor se na to podívá.",
+    "failed": "Nahlášení se nepodařilo odeslat. Zkuste to prosím znovu.",
+    "limit": "Dnes už jste poslali hodně nahlášení. Zkuste to prosím zítra.",
+    "guest": "K nahlášení se přihlaste. Bez účtu nám můžete napsat.",
+    "contact": "Napsat nám"
+  },
+  "trust": {
+    "title": "Co o tomto členovi víme",
+    "since": "Na portálu od {{date}}",
+    "emailOn": "E-mail je ověřený",
+    "emailOff": "E-mail není ověřený",
+    "emailNote": "Ověřený e-mail znamená, že člen má do té schránky přístup. Nedokazuje, kdo to je.",
+    "deals": "Dokončené obchody: {{deals}}, s různými lidmi: {{people}}",
+    "dealsNote": "Prodeje a zapůjčení, které tu potvrdily obě strany.",
+    "noRatings": "Zatím bez hodnocení",
+    "note": "Totožnost ani minulost členů neověřujeme. Sejděte se na veřejném místě a věc si prohlédněte, než zaplatíte."
+  },
+  "ratings": {
+    "basis": "Hodnotit může jen ten, kdo s členem dokončil prodej nebo zapůjčení.",
+    "sale": "Po prodeji",
+    "rental": "Po zapůjčení",
+    "row": "{{stars}} ★: {{total}}"
+  },
+  "settings": {
+    "deals": "Ukazovat v mém profilu, kolik obchodů mám za sebou",
+    "dealsNote": "Ostatní uvidí počet prodejů a zapůjčení a s kolika lidmi byly. Nikdy ne co to bylo a s kým.",
+    "failed": "Nepodařilo se to uložit. Zkuste to prosím znovu."
+  }
+}

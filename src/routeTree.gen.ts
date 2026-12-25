@@ -18,6 +18,7 @@ import { Route as NearbyRouteImport } from './routes/nearby'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as AdminEmployerReviewsRouteImport } from './routes/admin/employer-reviews'
 import { Route as AdminImportsRouteImport } from './routes/admin/imports'
+import { Route as AdminReportsRouteImport } from './routes/admin/reports'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as CommunityUidRouteImport } from './routes/community_.$uid'
@@ -139,6 +140,11 @@ const AdminEmployerReviewsRoute = AdminEmployerReviewsRouteImport.update({
 const AdminImportsRoute = AdminImportsRouteImport.update({
   id: '/admin/imports',
   path: '/admin/imports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/admin/reports',
+  path: '/admin/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
@@ -458,6 +464,7 @@ export interface FileRoutesByFullPath {
   '/road': typeof RoadLazyRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/community/$uid': typeof CommunityUidRoute
@@ -525,6 +532,7 @@ export interface FileRoutesByTo {
   '/road': typeof RoadLazyRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/community/$uid': typeof CommunityUidRoute
@@ -590,6 +598,7 @@ export interface FileRoutesById {
   '/road': typeof RoadLazyRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/imports': typeof AdminImportsRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/community_/$uid': typeof CommunityUidRoute
@@ -660,6 +669,7 @@ export interface FileRouteTypes {
     | '/road'
     | '/admin/employer-reviews'
     | '/admin/imports'
+    | '/admin/reports'
     | '/auth/callback'
     | '/auth/reset-password'
     | '/community/$uid'
@@ -727,6 +737,7 @@ export interface FileRouteTypes {
     | '/road'
     | '/admin/employer-reviews'
     | '/admin/imports'
+    | '/admin/reports'
     | '/auth/callback'
     | '/auth/reset-password'
     | '/community/$uid'
@@ -791,6 +802,7 @@ export interface FileRouteTypes {
     | '/road'
     | '/admin/employer-reviews'
     | '/admin/imports'
+    | '/admin/reports'
     | '/auth/callback'
     | '/auth/reset-password'
     | '/community_/$uid'
@@ -860,6 +872,7 @@ export interface RootRouteChildren {
   RoadLazyRoute: typeof RoadLazyRoute
   AdminEmployerReviewsRoute: typeof AdminEmployerReviewsRoute
   AdminImportsRoute: typeof AdminImportsRoute
+  AdminReportsRoute: typeof AdminReportsRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   CommunityUidRoute: typeof CommunityUidRoute
@@ -980,6 +993,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/imports'
       fullPath: '/admin/imports'
       preLoaderRoute: typeof AdminImportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/admin/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/callback': {
@@ -1458,6 +1478,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadLazyRoute: RoadLazyRoute,
   AdminEmployerReviewsRoute: AdminEmployerReviewsRoute,
   AdminImportsRoute: AdminImportsRoute,
+  AdminReportsRoute: AdminReportsRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   CommunityUidRoute: CommunityUidRoute,

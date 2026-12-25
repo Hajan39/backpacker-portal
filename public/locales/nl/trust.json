@@ -1,0 +1,46 @@
+{
+  "report": {
+    "button": "Probleem melden",
+    "title": "Wat is er mis?",
+    "reason": "Reden",
+    "reasons": {
+      "scam": "Oplichting of vragen om geld",
+      "fake": "Niet echt, of van iemand anders",
+      "abuse": "Beledigingen of bedreigingen",
+      "illegal": "Tegen de wet",
+      "spam": "Reclame of herhaalde berichten",
+      "other": "Iets anders"
+    },
+    "details": "Wat is er gebeurd? (optioneel)",
+    "privacy": "Alleen moderators lezen je melding. De persoon om wie het gaat hoort niet wie die stuurde.",
+    "send": "Melding versturen",
+    "done": "Bedankt. Een moderator bekijkt het.",
+    "already": "Je hebt dit al gemeld. Een moderator bekijkt het.",
+    "failed": "De melding kon niet worden verstuurd. Probeer het opnieuw.",
+    "limit": "Je hebt vandaag veel meldingen verstuurd. Probeer het morgen weer.",
+    "guest": "Log in om te melden. Zonder account kun je ons schrijven.",
+    "contact": "Schrijf ons"
+  },
+  "trust": {
+    "title": "Wat we over dit lid weten",
+    "since": "Op het portaal sinds {{date}}",
+    "emailOn": "E-mailadres bevestigd",
+    "emailOff": "E-mailadres niet bevestigd",
+    "emailNote": "Een bevestigd adres betekent dat iemand die mailbox kan lezen. Het bewijst niet wie het is.",
+    "deals": "Afgeronde deals: {{deals}}, met verschillende mensen: {{people}}",
+    "dealsNote": "Verkopen en leningen die beide kanten hier bevestigden.",
+    "noRatings": "Nog geen beoordelingen",
+    "note": "We controleren niemands identiteit of verleden. Spreek af op een openbare plek en bekijk het voordat je betaalt."
+  },
+  "ratings": {
+    "basis": "Alleen wie een verkoop of lening met dit lid heeft afgerond, kan beoordelen.",
+    "sale": "Na een verkoop",
+    "rental": "Na een lening",
+    "row": "{{stars}} ★: {{total}}"
+  },
+  "settings": {
+    "deals": "Op mijn profiel tonen hoeveel deals ik heb afgerond",
+    "dealsNote": "Anderen zien het aantal verkopen en leningen en met hoeveel mensen. Nooit wat het was of met wie.",
+    "failed": "Opslaan is niet gelukt. Probeer het opnieuw."
+  }
+}

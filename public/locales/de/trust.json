@@ -1,0 +1,46 @@
+{
+  "report": {
+    "button": "Problem melden",
+    "title": "Was stimmt nicht?",
+    "reason": "Grund",
+    "reasons": {
+      "scam": "Betrug oder Geldforderung",
+      "fake": "Nicht echt oder gehört jemand anderem",
+      "abuse": "Beleidigungen oder Drohungen",
+      "illegal": "Gegen das Gesetz",
+      "spam": "Werbung oder wiederholte Beiträge",
+      "other": "Etwas anderes"
+    },
+    "details": "Was ist passiert? (freiwillig)",
+    "privacy": "Nur die Moderation liest deine Meldung. Die betroffene Person erfährt nicht, wer sie geschickt hat.",
+    "send": "Meldung senden",
+    "done": "Danke. Die Moderation sieht es sich an.",
+    "already": "Du hast das schon gemeldet. Die Moderation sieht es sich an.",
+    "failed": "Die Meldung konnte nicht gesendet werden. Bitte versuche es noch einmal.",
+    "limit": "Du hast heute schon viele Meldungen geschickt. Bitte versuche es morgen wieder.",
+    "guest": "Melde dich an, um etwas zu melden. Ohne Konto kannst du uns schreiben.",
+    "contact": "Schreib uns"
+  },
+  "trust": {
+    "title": "Was wir über dieses Mitglied wissen",
+    "since": "Auf dem Portal seit {{date}}",
+    "emailOn": "E-Mail-Adresse bestätigt",
+    "emailOff": "E-Mail-Adresse nicht bestätigt",
+    "emailNote": "Eine bestätigte Adresse heißt, dass die Person dieses Postfach lesen kann. Sie beweist nicht, wer sie ist.",
+    "deals": "Abgeschlossene Geschäfte: {{deals}}, mit verschiedenen Personen: {{people}}",
+    "dealsNote": "Verkäufe und Ausleihen, die beide Seiten hier bestätigt haben.",
+    "noRatings": "Noch keine Bewertungen",
+    "note": "Wir prüfen weder Identität noch Vergangenheit. Trefft euch an einem öffentlichen Ort und sieh dir die Sache an, bevor du zahlst."
+  },
+  "ratings": {
+    "basis": "Bewerten kann nur, wer mit diesem Mitglied einen Verkauf oder eine Ausleihe abgeschlossen hat.",
+    "sale": "Nach einem Verkauf",
+    "rental": "Nach einer Ausleihe",
+    "row": "{{stars}} ★: {{total}}"
+  },
+  "settings": {
+    "deals": "In meinem Profil zeigen, wie viele Geschäfte ich abgeschlossen habe",
+    "dealsNote": "Andere sehen die Zahl der Verkäufe und Ausleihen und mit wie vielen Personen. Nie, was es war oder mit wem.",
+    "failed": "Das konnte nicht gespeichert werden. Bitte versuche es noch einmal."
+  }
+}

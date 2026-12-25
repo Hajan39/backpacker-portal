@@ -8,6 +8,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/admin/reports",
+      "destination": "/app.html"
+    },
+    {
       "source": "/admin/imports",
       "destination": "/app.html"
     },

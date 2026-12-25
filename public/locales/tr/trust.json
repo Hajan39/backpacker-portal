@@ -1,0 +1,46 @@
+{
+  "report": {
+    "button": "Sorun bildir",
+    "title": "Sorun nedir?",
+    "reason": "Neden",
+    "reasons": {
+      "scam": "Dolandırıcılık veya para talebi",
+      "fake": "Gerçek değil veya başkasına ait",
+      "abuse": "Hakaret veya tehdit",
+      "illegal": "Yasalara aykırı",
+      "spam": "Reklam veya tekrarlanan gönderiler",
+      "other": "Başka bir şey"
+    },
+    "details": "Ne oldu? (isteğe bağlı)",
+    "privacy": "Bildirimini yalnızca moderatörler okur. İlgili kişi kimin gönderdiğini öğrenmez.",
+    "send": "Bildirimi gönder",
+    "done": "Teşekkürler. Bir moderatör inceleyecek.",
+    "already": "Bunu zaten bildirdin. Bir moderatör inceleyecek.",
+    "failed": "Bildirim gönderilemedi. Lütfen yeniden dene.",
+    "limit": "Bugün çok bildirim gönderdin. Lütfen yarın yeniden dene.",
+    "guest": "Bildirmek için giriş yap. Hesabın yoksa bize yazabilirsin.",
+    "contact": "Bize yaz"
+  },
+  "trust": {
+    "title": "Bu üye hakkında bildiklerimiz",
+    "since": "{{date}} tarihinden beri portalda",
+    "emailOn": "E-posta adresi doğrulandı",
+    "emailOff": "E-posta adresi doğrulanmadı",
+    "emailNote": "Doğrulanmış adres, kişinin o posta kutusunu okuyabildiğini gösterir. Kim olduğunu kanıtlamaz.",
+    "deals": "Tamamlanan işlemler: {{deals}}, farklı kişiler: {{people}}",
+    "dealsNote": "İki tarafın da burada onayladığı satışlar ve ödünçler.",
+    "noRatings": "Henüz puan yok",
+    "note": "Kimsenin kimliğini veya geçmişini kontrol etmiyoruz. Halka açık bir yerde buluşun ve ödemeden önce eşyaya bak."
+  },
+  "ratings": {
+    "basis": "Yalnızca bu üyeyle bir satışı veya ödüncü tamamlayanlar puan verebilir.",
+    "sale": "Satıştan sonra",
+    "rental": "Ödünçten sonra",
+    "row": "{{stars}} ★: {{total}}"
+  },
+  "settings": {
+    "deals": "Kaç işlem tamamladığımı profilimde göster",
+    "dealsNote": "Diğerleri satış ve ödünç sayısını ve kaç kişiyle olduğunu görür. Ne olduğunu veya kiminle olduğunu asla görmez.",
+    "failed": "Kaydedilemedi. Lütfen yeniden dene."
+  }
+}

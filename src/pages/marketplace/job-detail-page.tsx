@@ -5,7 +5,6 @@ import {
   BookOpen,
   Briefcase,
   ExternalLink,
-  Flag,
   LogIn,
   MessageCircle,
   ShieldAlert,
@@ -25,6 +24,7 @@ import { categoryLabel, payLabel } from "@/components/jobs/labels";
 import { SourceCredits } from "@/components/jobs/source-credits";
 import { requestAuth } from "@/components/layout/auth-events";
 import { JobDetailSEO, JobsPageSEO } from "@/components/seo/seo-wrapper";
+import { ReportButton } from "@/components/trust/report-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -38,7 +38,6 @@ import { useAuth } from "@/contexts/auth/auth-context";
 import { useMessages } from "@/contexts/messages/messages-context";
 import { useAnalytics } from "@/hooks/use-analytics";
 import { JobsService } from "@/services/jobs/jobs-service";
-import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { isFeatureEnabled } from "@/settings/features";
 import type { CreateConversationData } from "@/types/messages";
 import { isJobExpired } from "@/utils/job-expiry";
@@ -260,9 +259,6 @@ const JobDetailPage: React.FC = () => {
   const country = job.country ? countryName(job.country, locale) : "";
   const place = job.location || country;
   const guide = job.country ? GUIDE_SLUGS[job.country] : undefined;
-  const reportHref = `mailto:${CONTACT_CONFIG.email.general}?subject=${encodeURIComponent(
-    `${t("jobs.detail.reportSubject", "Job report")}: ${window.location.origin}/marketplace/jobs/${job.id}`
-  )}`;
   const trackApply = () =>
     trackJobEvent("apply_click", job.id, {
       destination: applyHost ?? "",
@@ -558,13 +554,7 @@ const JobDetailPage: React.FC = () => {
                   "Never pay to get a job, and don't send money or copies of your ID before you know who the employer is."
                 )}
               </p>
-              <a
-                className="mt-1 ml-8 inline-flex min-h-11 items-center gap-1.5 font-medium text-amber-950 text-sm underline underline-offset-2"
-                href={reportHref}
-              >
-                <Flag aria-hidden="true" className="size-4" />
-                {t("jobs.detail.report", "Report this job")}
-              </a>
+              <ReportButton id={job.id} type="job" />
             </section>
 
             {job.latitude != null && job.longitude != null && (

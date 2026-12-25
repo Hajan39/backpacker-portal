@@ -4,6 +4,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { AdminNav } from "@/components/admin/admin-nav";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
@@ -126,6 +127,7 @@ const EmployerReviewsPage: React.FC = () => {
         noIndex
         title="Employer reviews"
       />
+      <AdminNav />
       <div className="mb-4 flex flex-wrap gap-2">
         {(["pending", "approved", "rejected"] as const).map((value) => (
           <Button

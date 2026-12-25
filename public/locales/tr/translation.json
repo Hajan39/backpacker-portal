@@ -204,8 +204,7 @@
       "search": "Para birimi ara...",
       "notFound": "Para birimi bulunamadı",
       "select": "Para birimi seç"
-    },
-    "report": "Sorun bildir"
+    }
   },
   "community": {
     "description": "Diğer sırt çantalılarla tanış",
@@ -1921,7 +1920,8 @@
     "rental_completed": "{{title}} için ödünç işlemi tamamlandı",
     "rental_starts": "{{title}} için ödünç süresi yakında başlıyor",
     "rental_ends": "{{title}} için ödünç süresi yakında bitiyor",
-    "rental_overdue": "{{title}} çoktan iade edilmiş olmalıydı"
+    "rental_overdue": "{{title}} çoktan iade edilmiş olmalıydı",
+    "report_new": "Bir bildirim moderatör bekliyor"
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",

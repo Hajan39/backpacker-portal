@@ -1,0 +1,46 @@
+{
+  "report": {
+    "button": "Denunciar un problema",
+    "title": "¿Qué ocurre?",
+    "reason": "Motivo",
+    "reasons": {
+      "scam": "Fraude o petición de dinero",
+      "fake": "No es real o es de otra persona",
+      "abuse": "Insultos o amenazas",
+      "illegal": "Va contra la ley",
+      "spam": "Publicidad o mensajes repetidos",
+      "other": "Otra cosa"
+    },
+    "details": "¿Qué ha pasado? (opcional)",
+    "privacy": "Solo la moderación lee tu denuncia. La persona afectada no sabrá quién la envió.",
+    "send": "Enviar denuncia",
+    "done": "Gracias. La moderación lo revisará.",
+    "already": "Ya lo has denunciado. La moderación lo revisará.",
+    "failed": "No se pudo enviar la denuncia. Inténtalo de nuevo.",
+    "limit": "Hoy has enviado muchas denuncias. Inténtalo mañana.",
+    "guest": "Inicia sesión para denunciar. Sin cuenta, puedes escribirnos.",
+    "contact": "Escríbenos"
+  },
+  "trust": {
+    "title": "Lo que sabemos de este miembro",
+    "since": "En el portal desde {{date}}",
+    "emailOn": "Correo confirmado",
+    "emailOff": "Correo sin confirmar",
+    "emailNote": "Un correo confirmado significa que la persona puede leer ese buzón. No demuestra quién es.",
+    "deals": "Tratos terminados: {{deals}}, con personas distintas: {{people}}",
+    "dealsNote": "Ventas y préstamos que ambas partes confirmaron aquí.",
+    "noRatings": "Aún sin valoraciones",
+    "note": "No comprobamos la identidad ni el pasado de nadie. Quedad en un lugar público y mira el objeto antes de pagar."
+  },
+  "ratings": {
+    "basis": "Solo puede valorar quien terminó una venta o un préstamo con este miembro.",
+    "sale": "Después de una venta",
+    "rental": "Después de un préstamo",
+    "row": "{{stars}} ★: {{total}}"
+  },
+  "settings": {
+    "deals": "Mostrar en mi perfil cuántos tratos he terminado",
+    "dealsNote": "Los demás ven el número de ventas y préstamos y con cuántas personas. Nunca qué era ni con quién.",
+    "failed": "No se pudo guardar. Inténtalo de nuevo."
+  }
+}

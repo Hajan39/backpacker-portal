@@ -204,8 +204,7 @@
       "search": "Cerca valute...",
       "notFound": "Nessuna valuta trovata",
       "select": "Seleziona valuta"
-    },
-    "report": "Segnala un problema"
+    }
   },
   "community": {
     "description": "Connettiti con altri backpacker",
@@ -1923,7 +1922,8 @@
     "rental_completed": "Il prestito di {{title}} è concluso",
     "rental_starts": "Il prestito di {{title}} inizia presto",
     "rental_ends": "Il prestito di {{title}} finisce presto",
-    "rental_overdue": "La restituzione di {{title}} è in ritardo"
+    "rental_overdue": "La restituzione di {{title}} è in ritardo",
+    "report_new": "Una segnalazione aspetta un moderatore"
   },
   "reviews": {
     "rate": "Com’è andata con {{name}}?",

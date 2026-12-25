@@ -204,8 +204,7 @@
       "search": "搜索货币...",
       "notFound": "未找到货币",
       "select": "选择货币"
-    },
-    "report": "举报问题"
+    }
   },
   "community": {
     "description": "与背包客同行者交流",
@@ -1921,7 +1920,8 @@
     "rental_completed": "{{title}}的借用已完成",
     "rental_starts": "{{title}}的借用即将开始",
     "rental_ends": "{{title}}的借用即将结束",
-    "rental_overdue": "{{title}}已超过归还日期"
+    "rental_overdue": "{{title}}已超过归还日期",
+    "report_new": "有举报等待管理员处理"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",

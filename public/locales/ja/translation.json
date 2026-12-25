@@ -204,8 +204,7 @@
       "search": "通貨を検索...",
       "notFound": "通貨が見つかりません",
       "select": "通貨を選択"
-    },
-    "report": "問題を報告"
+    }
   },
   "community": {
     "description": "バックパッカー仲間とつながろう",
@@ -1921,7 +1920,8 @@
     "rental_completed": "{{title}}の貸し借りが完了しました",
     "rental_starts": "{{title}}の貸し借りがまもなく始まります",
     "rental_ends": "{{title}}の貸し借りがまもなく終わります",
-    "rental_overdue": "{{title}}の返却期限を過ぎています"
+    "rental_overdue": "{{title}}の返却期限を過ぎています",
+    "report_new": "モデレーターの確認を待つ報告があります"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",

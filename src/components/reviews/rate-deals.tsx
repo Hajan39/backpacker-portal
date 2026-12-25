@@ -7,41 +7,23 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getMyTransfers } from "@/services/listings/listings-service";
+import { getMyRentals } from "@/services/rentals/rentals-service";
+import { type Deal, dealsToRate } from "@/services/reviews/deals-to-rate";
 import { ReviewsService } from "@/services/reviews/reviews-service";
 import { UserService } from "@/services/user/user-service";
-import type { ListingTransfer } from "@/types/listings";
 import type { Rating } from "@/types/reviews";
 
 const RATINGS: Rating[] = [1, 2, 3, 4, 5];
 const MAX_COMMENT = 1000;
-const ASK_FOR_MS = 60 * 86_400_000;
 const MAX_REVIEWS = 200;
 
-type Deal = { transfer: ListingTransfer; otherId: string };
-
-async function dealsToRate(userId: string): Promise<Deal[]> {
-  const [transfers, written] = await Promise.all([
+async function loadDeals(userId: string): Promise<Deal[]> {
+  const [transfers, rentals, written] = await Promise.all([
     getMyTransfers(userId),
+    getMyRentals(userId),
     ReviewsService.getReviewsByUser(userId, MAX_REVIEWS),
   ]);
-  const rated = new Set(
-    written.map((review) => `${review.context_id} ${review.reviewed_id}`)
-  );
-  return transfers
-    .filter(
-      ({ status, completed_at: at }) =>
-        status === "completed" &&
-        at !== null &&
-        Date.now() - Date.parse(at) < ASK_FOR_MS
-    )
-    .map((transfer) => ({
-      transfer,
-      otherId:
-        transfer.buyer_id === userId ? transfer.seller_id : transfer.buyer_id,
-    }))
-    .filter(
-      ({ transfer, otherId }) => !rated.has(`${transfer.listing_id} ${otherId}`)
-    );
+  return dealsToRate(userId, transfers, rentals, written);
 }
 
 function RateDeal({ deal, userId }: { deal: Deal; userId: string }) {
@@ -64,8 +46,8 @@ function RateDeal({ deal, userId }: { deal: Deal; userId: string }) {
           reviewed_id: deal.otherId,
           rating: stars,
           comment: comment.trim() || null,
-          context_type: "LISTING",
-          context_id: deal.transfer.listing_id,
+          context_type: deal.type,
+          context_id: deal.contextId,
         },
         currentUser
       ),
@@ -145,17 +127,17 @@ function RateDeal({ deal, userId }: { deal: Deal; userId: string }) {
   );
 }
 
-/** Asks both sides of a finished sale how it went. */
-export function RateDeals({ listingId }: { listingId?: string }) {
+/** Asks both sides of a finished sale or loan how it went. */
+export function RateDeals({ contextId }: { contextId?: string }) {
   const { currentUser, isSessionReady } = useAuth();
   const userId = currentUser?.id;
   const { data: all = [] } = useQuery({
     queryKey: ["deals-to-rate", userId],
-    queryFn: () => dealsToRate(userId as string),
+    queryFn: () => loadDeals(userId as string),
     enabled: isSessionReady && Boolean(userId),
   });
-  const deals = listingId
-    ? all.filter(({ transfer }) => transfer.listing_id === listingId)
+  const deals = contextId
+    ? all.filter((deal) => deal.contextId === contextId)
     : all;
   if (!userId || deals.length === 0) {
     return null;
@@ -163,7 +145,11 @@ export function RateDeals({ listingId }: { listingId?: string }) {
   return (
     <div className="mb-6 space-y-4">
       {deals.map((deal) => (
-        <RateDeal deal={deal} key={deal.transfer.id} userId={userId} />
+        <RateDeal
+          deal={deal}
+          key={`${deal.contextId}-${deal.otherId}`}
+          userId={userId}
+        />
       ))}
     </div>
   );

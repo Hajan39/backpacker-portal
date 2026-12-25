@@ -1,0 +1,46 @@
+{
+  "report": {
+    "button": "Denunciar um problema",
+    "title": "O que está errado?",
+    "reason": "Motivo",
+    "reasons": {
+      "scam": "Fraude ou pedido de dinheiro",
+      "fake": "Não é real ou é de outra pessoa",
+      "abuse": "Insultos ou ameaças",
+      "illegal": "Contra a lei",
+      "spam": "Publicidade ou mensagens repetidas",
+      "other": "Outra coisa"
+    },
+    "details": "O que aconteceu? (opcional)",
+    "privacy": "Só a moderação lê sua denúncia. A pessoa envolvida não fica sabendo quem enviou.",
+    "send": "Enviar denúncia",
+    "done": "Obrigado. A moderação vai verificar.",
+    "already": "Você já denunciou isto. A moderação vai verificar.",
+    "failed": "Não foi possível enviar a denúncia. Tente novamente.",
+    "limit": "Você enviou muitas denúncias hoje. Tente amanhã.",
+    "guest": "Entre para denunciar. Sem uma conta, você pode nos escrever.",
+    "contact": "Fale conosco"
+  },
+  "trust": {
+    "title": "O que sabemos deste membro",
+    "since": "No portal desde {{date}}",
+    "emailOn": "E-mail confirmado",
+    "emailOff": "E-mail não confirmado",
+    "emailNote": "Um e-mail confirmado significa que a pessoa lê essa caixa. Não prova quem ela é.",
+    "deals": "Negócios concluídos: {{deals}}, com pessoas diferentes: {{people}}",
+    "dealsNote": "Vendas e empréstimos que os dois lados confirmaram aqui.",
+    "noRatings": "Ainda sem avaliações",
+    "note": "Não verificamos a identidade nem o passado de ninguém. Encontrem-se em um lugar público e veja o item antes de pagar."
+  },
+  "ratings": {
+    "basis": "Só pode avaliar quem concluiu uma venda ou um empréstimo com este membro.",
+    "sale": "Depois de uma venda",
+    "rental": "Depois de um empréstimo",
+    "row": "{{stars}} ★: {{total}}"
+  },
+  "settings": {
+    "deals": "Mostrar no meu perfil quantos negócios concluí",
+    "dealsNote": "Os outros veem o número de vendas e empréstimos e com quantas pessoas. Nunca o que era nem com quem.",
+    "failed": "Não foi possível salvar. Tente novamente."
+  }
+}

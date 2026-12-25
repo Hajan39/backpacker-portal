@@ -1,0 +1,46 @@
+{
+  "report": {
+    "button": "Zgłoś problem",
+    "title": "Co jest nie tak?",
+    "reason": "Powód",
+    "reasons": {
+      "scam": "Oszustwo lub żądanie pieniędzy",
+      "fake": "Nieprawdziwe albo cudze",
+      "abuse": "Obelgi lub groźby",
+      "illegal": "Niezgodne z prawem",
+      "spam": "Reklama lub powtarzane wpisy",
+      "other": "Coś innego"
+    },
+    "details": "Co się stało? (opcjonalnie)",
+    "privacy": "Twoje zgłoszenie czytają tylko moderatorzy. Osoba, której dotyczy, nie dowie się, kto je wysłał.",
+    "send": "Wyślij zgłoszenie",
+    "done": "Dziękujemy. Moderator to sprawdzi.",
+    "already": "To już zostało przez ciebie zgłoszone. Moderator to sprawdzi.",
+    "failed": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.",
+    "limit": "Dziś wysłano od ciebie wiele zgłoszeń. Spróbuj jutro.",
+    "guest": "Zaloguj się, aby zgłosić. Bez konta możesz do nas napisać.",
+    "contact": "Napisz do nas"
+  },
+  "trust": {
+    "title": "Co wiemy o tej osobie",
+    "since": "Na portalu od {{date}}",
+    "emailOn": "Adres e-mail potwierdzony",
+    "emailOff": "Adres e-mail niepotwierdzony",
+    "emailNote": "Potwierdzony adres oznacza dostęp do tej skrzynki. Nie dowodzi, kim ta osoba jest.",
+    "deals": "Zakończone transakcje: {{deals}}, z różnymi osobami: {{people}}",
+    "dealsNote": "Sprzedaże i wypożyczenia potwierdzone tutaj przez obie strony.",
+    "noRatings": "Brak ocen",
+    "note": "Nie sprawdzamy tożsamości ani przeszłości. Spotkajcie się w miejscu publicznym i obejrzyj rzecz przed zapłatą."
+  },
+  "ratings": {
+    "basis": "Ocenić może tylko ktoś, kto zakończył z tą osobą sprzedaż lub wypożyczenie.",
+    "sale": "Po sprzedaży",
+    "rental": "Po wypożyczeniu",
+    "row": "{{stars}} ★: {{total}}"
+  },
+  "settings": {
+    "deals": "Pokazuj w moim profilu, ile transakcji mam za sobą",
+    "dealsNote": "Inni widzą liczbę sprzedaży i wypożyczeń oraz z iloma osobami. Nigdy co to było ani z kim.",
+    "failed": "Nie udało się zapisać. Spróbuj ponownie."
+  }
+}

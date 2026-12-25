@@ -10,7 +10,6 @@ import { toast } from "sonner";
 import { EmptyState } from "@/components/common/empty-state";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
-import { ReportLink } from "@/components/common/report-link";
 import {
   Avatar,
   Field,
@@ -20,6 +19,7 @@ import {
   SignInNotice,
 } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
+import { ReportButton } from "@/components/trust/report-button";
 import {
   deleteStay,
   isHiddenFromCommunity,
@@ -213,7 +213,7 @@ function People({ stay }: { stay: Stay }) {
             )}
             <div className="mt-2 flex flex-wrap items-center gap-4">
               <MessageButton memberId={person.member_id} />
-              <ReportLink path={`/users/${person.member_id}`} />
+              <ReportButton id={person.member_id} type="member" />
             </div>
           </div>
         </li>

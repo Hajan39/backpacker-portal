@@ -204,8 +204,7 @@
       "search": "Rechercher une devise...",
       "notFound": "Aucune devise trouvée",
       "select": "Choisir une devise"
-    },
-    "report": "Signaler un problème"
+    }
   },
   "community": {
     "description": "Connecte-toi avec d'autres backpackers",
@@ -1923,7 +1922,8 @@
     "rental_completed": "Le prêt de {{title}} est terminé",
     "rental_starts": "Le prêt de {{title}} commence bientôt",
     "rental_ends": "Le prêt de {{title}} se termine bientôt",
-    "rental_overdue": "{{title}} devrait déjà être rendu"
+    "rental_overdue": "{{title}} devrait déjà être rendu",
+    "report_new": "Un signalement attend la modération"
   },
   "reviews": {
     "rate": "Comment ça s’est passé avec {{name}} ?",

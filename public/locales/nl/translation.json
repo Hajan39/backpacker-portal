@@ -204,8 +204,7 @@
       "search": "Valuta zoeken...",
       "notFound": "Geen valuta gevonden",
       "select": "Kies valuta"
-    },
-    "report": "Een probleem melden"
+    }
   },
   "community": {
     "description": "Kom in contact met andere backpackers",
@@ -1921,7 +1920,8 @@
     "rental_completed": "De lening van {{title}} is afgerond",
     "rental_starts": "De lening van {{title}} begint binnenkort",
     "rental_ends": "De lening van {{title}} eindigt binnenkort",
-    "rental_overdue": "{{title}} had al terug moeten zijn"
+    "rental_overdue": "{{title}} had al terug moeten zijn",
+    "report_new": "Een melding wacht op een moderator"
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",
