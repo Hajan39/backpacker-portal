@@ -1800,7 +1800,8 @@
   "user": {
     "myProfile": "내 프로필",
     "profile": "사용자 프로필",
-    "settings": "설정"
+    "settings": "설정",
+    "administration": "관리"
   },
   "commandPalette": {
     "navigate": "이동",

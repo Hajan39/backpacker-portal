@@ -1800,7 +1800,8 @@
   "user": {
     "myProfile": "Hồ sơ của tôi",
     "profile": "Hồ sơ người dùng",
-    "settings": "Cài đặt"
+    "settings": "Cài đặt",
+    "administration": "Quản trị"
   },
   "commandPalette": {
     "navigate": "Điều hướng",

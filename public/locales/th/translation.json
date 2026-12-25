@@ -1800,7 +1800,8 @@
   "user": {
     "myProfile": "โปรไฟล์ของฉัน",
     "profile": "โปรไฟล์ผู้ใช้",
-    "settings": "ตั้งค่า"
+    "settings": "ตั้งค่า",
+    "administration": "การจัดการ"
   },
   "commandPalette": {
     "navigate": "ไปยัง",

@@ -1,5 +1,7 @@
 import { mailService, mailState } from "./_mail.js";
+import { memberOf } from "./_member.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
+import { setupState } from "./_setup.js";
 
 export const config = {
   runtime: "edge",
@@ -89,8 +91,34 @@ async function mailHealth(req: Request): Promise<Response> {
   );
 }
 
+/** /health?setup tells moderators what is still to be set up. */
+async function setupHealth(req: Request): Promise<Response> {
+  const reply = (body: unknown, status: number) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+      },
+    });
+  try {
+    const member = await memberOf(req);
+    if (!member?.admin) {
+      return reply({ error: "Forbidden" }, member ? 403 : 401);
+    }
+    return reply(await setupState(), 200);
+  } catch (error) {
+    console.error("Setup overview failed:", error);
+    return reply({ error: "failed" }, 502);
+  }
+}
+
 export default function handler(req: Request): Promise<Response> {
-  if (new URL(req.url).searchParams.has("mail")) {
+  const { searchParams } = new URL(req.url);
+  if (searchParams.has("setup")) {
+    return setupHealth(req);
+  }
+  if (searchParams.has("mail")) {
     return mailHealth(req);
   }
   return healthResponse();

@@ -1800,7 +1800,8 @@
   "user": {
     "myProfile": "Profilim",
     "profile": "Kullanıcı profili",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "administration": "Yönetim"
   },
   "commandPalette": {
     "navigate": "Gezin",

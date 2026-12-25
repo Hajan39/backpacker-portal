@@ -15,5 +15,9 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["api/**/*.ts", "middleware.ts"]
+  "include": [
+    "api/**/*.ts",
+    "middleware.ts",
+    "src/services/admin/setup-state.ts"
+  ]
 }

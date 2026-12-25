@@ -50,6 +50,9 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
 
+`/admin/setup` shows a signed-in admin what is still missing, with the steps. It
+says only whether a value is set.
+
 Turnstile needs two switches, in this order: deploy with the site key, check
 that signing in works, then enable CAPTCHA with the secret key in the Supabase
 dashboard. The other way round nobody can sign in with a password.
