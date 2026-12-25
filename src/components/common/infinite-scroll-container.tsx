@@ -92,7 +92,7 @@ export function InfiniteScrollContainer({
       {/* Loading indicator for next page */}
       {isFetchingNextPage && (
         <div className="mt-6 flex justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-primary-500" />
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
       )}
 
@@ -116,7 +116,7 @@ export function InfiniteScrollContainer({
 
       {/* End message */}
       {!(hasMore || isLoading || isEmpty) && (
-        <div className="mt-6 text-center text-gray-500">
+        <div className="mt-6 text-center text-muted-foreground">
           {endMessage || <DefaultEndMessage />}
         </div>
       )}
@@ -132,8 +132,8 @@ function DefaultLoadingComponent() {
   return (
     <div className="flex min-h-[400px] items-center justify-center">
       <div className="text-center">
-        <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary-500" />
-        <p className="mt-4 text-gray-600">
+        <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary" />
+        <p className="mt-4 text-muted-foreground">
           {t("common.loading", "Loading...")}
         </p>
       </div>
@@ -147,8 +147,8 @@ function DefaultLoadingComponent() {
 function DefaultEndMessage() {
   const { t } = useTranslation();
   return (
-    <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
-      <p className="text-gray-600 text-sm">
+    <div className="rounded-lg border border-border bg-muted p-4">
+      <p className="text-muted-foreground text-sm">
         {t("common.endOfList", "You've reached the end of the list")}
       </p>
     </div>

@@ -72,7 +72,7 @@ const AuthCallbackPage: React.FC = () => {
   }, [navigate, router]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50">
+    <div className="flex min-h-screen items-center justify-center bg-muted">
       <SEOHead
         description="Authentication in progress."
         noIndex={true}
@@ -81,7 +81,7 @@ const AuthCallbackPage: React.FC = () => {
       <div className="text-center">
         {error ? (
           <>
-            <div className="mb-4 text-red-600">
+            <div className="mb-4 text-danger">
               <svg
                 className="mx-auto h-12 w-12"
                 fill="none"
@@ -97,10 +97,10 @@ const AuthCallbackPage: React.FC = () => {
                 />
               </svg>
             </div>
-            <p className="mb-2 font-medium text-red-600">
+            <p className="mb-2 font-medium text-danger">
               {t("auth.callback.error", "Authentication Error")}
             </p>
-            <p className="mt-4 text-gray-500 text-sm">
+            <p className="mt-4 text-muted-foreground text-sm">
               {t("auth.callback.redirecting", {
                 seconds: REDIRECT_AFTER_MS / 1000,
               })}
@@ -109,7 +109,7 @@ const AuthCallbackPage: React.FC = () => {
         ) : (
           <>
             <LoadingSpinner className="mx-auto mb-4" />
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               {t("auth.callback.completing", "Completing sign in...")}
             </p>
           </>

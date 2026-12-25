@@ -38,13 +38,13 @@ export function AuthDialog({
       open={open}
     >
       <DialogContent
-        className="z-100 max-h-[calc(100dvh-2rem)] grid-cols-[minmax(0,1fr)] overflow-y-auto rounded-2xl bg-white px-6 pt-12 pb-6 sm:max-w-md"
+        className="z-100 max-h-[calc(100dvh-2rem)] grid-cols-[minmax(0,1fr)] overflow-y-auto rounded-2xl bg-card px-6 pt-12 pb-6 sm:max-w-md"
         onCloseAutoFocus={onCloseAutoFocus}
-        overlayClassName="z-100 bg-slate-900/50"
+        overlayClassName="z-100 bg-black/50"
       >
         <AuthDialogContext value={true}>
           {showNotice && (
-            <p className="rounded-md bg-slate-100 px-3 py-2 text-center font-medium text-slate-700 text-sm">
+            <p className="rounded-md bg-muted px-3 py-2 text-center font-medium text-foreground text-sm">
               {t("auth.signInToContinue", "Sign in to continue")}
             </p>
           )}

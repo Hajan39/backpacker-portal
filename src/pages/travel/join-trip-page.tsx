@@ -47,21 +47,21 @@ const JoinTripPage: React.FC = () => {
         />
       )}
       {isError && (
-        <p className="text-red-700" role="alert">
+        <p className="text-danger" role="alert">
           {t("failed")}
         </p>
       )}
-      {invite === null && <p className="text-slate-700">{t("ended")}</p>}
+      {invite === null && <p className="text-foreground">{t("ended")}</p>}
       {invite && (
         <div className="space-y-4">
-          <p className="wrap-anywhere text-lg text-slate-900">
+          <p className="wrap-anywhere text-foreground text-lg">
             {t("joinText", { name: invite.invited_by, title: invite.title })}
           </p>
-          <p className="text-slate-700">
+          <p className="text-foreground">
             {t("role")}: {t(invite.role as MemberRole)}
           </p>
           {accept.isError && (
-            <p className="text-red-700" role="alert">
+            <p className="text-danger" role="alert">
               {t(tripProblem(accept.error))}
             </p>
           )}

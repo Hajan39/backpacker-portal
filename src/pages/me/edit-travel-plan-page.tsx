@@ -196,7 +196,7 @@ const EditTravelPlanPage: React.FC = () => {
 
       {/* Error Display */}
       {formError && (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
+        <div className="mb-4 rounded-lg border border-danger-line bg-danger-soft p-4 text-danger">
           {formError}
         </div>
       )}

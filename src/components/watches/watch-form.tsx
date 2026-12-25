@@ -111,7 +111,7 @@ function ThingFields({
         onChange={(place) => set({ place })}
         value={values.place}
       />
-      <p className="text-slate-600 text-sm sm:col-span-2">
+      <p className="text-muted-foreground text-sm sm:col-span-2">
         {t("watches:form.currencyNote")}
       </p>
     </>
@@ -158,7 +158,7 @@ function JobFields({ values, set }: FieldsProps) {
           update={({ perks }) => set({ perks: perks ?? [] })}
         />
       </div>
-      <p className="text-slate-600 text-sm sm:col-span-2">
+      <p className="text-muted-foreground text-sm sm:col-span-2">
         {t("watches:form.jobNote")}
       </p>
     </>
@@ -260,7 +260,7 @@ export function WatchForm({ ownerId, watch, full, onSaved }: WatchFormProps) {
 
   return (
     <form className="space-y-4" noValidate onSubmit={submit}>
-      <p className="text-slate-600 text-sm">{t("form.hint")}</p>
+      <p className="text-muted-foreground text-sm">{t("form.hint")}</p>
       <div className="grid gap-4 sm:grid-cols-2">
         {!watch && (
           <Field label={t("form.kind")}>
@@ -295,7 +295,7 @@ export function WatchForm({ ownerId, watch, full, onSaved }: WatchFormProps) {
         {kind === "job" && <JobFields {...fields} />}
         {kind === "ride" && <RideFields {...fields} />}
       </div>
-      <div aria-live="polite" className="text-red-700 text-sm">
+      <div aria-live="polite" className="text-danger text-sm">
         {nothing && <p>{t("error.empty")}</p>}
         {failure && (
           <p>

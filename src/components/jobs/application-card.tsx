@@ -28,10 +28,10 @@ export function ApplicationCard({
 }: ApplicationCardProps) {
   const { t, i18n } = useTranslation();
   const statusColors: Record<ApplicationStatus, string> = {
-    PENDING: "bg-yellow-100 text-yellow-800",
-    ACCEPTED: "bg-green-100 text-green-800",
-    REJECTED: "bg-red-100 text-red-800",
-    WITHDRAWN: "bg-gray-100 text-gray-800",
+    PENDING: "bg-warning-soft text-warning",
+    ACCEPTED: "bg-success-soft text-success",
+    REJECTED: "bg-danger-soft text-danger",
+    WITHDRAWN: "bg-muted text-foreground",
   };
 
   return (
@@ -42,13 +42,13 @@ export function ApplicationCard({
           {showJob && application.job && (
             <div className="mb-2">
               <Link
-                className="font-semibold text-lg hover:text-blue-600"
+                className="font-semibold text-lg hover:text-primary"
                 params={{ jobId: application.job_id }}
                 to="/marketplace/jobs/$jobId"
               >
                 {application.job.title}
               </Link>
-              <p className="text-gray-500 text-sm">
+              <p className="text-muted-foreground text-sm">
                 {application.job.company} • {application.job.location}
               </p>
             </div>
@@ -56,7 +56,7 @@ export function ApplicationCard({
 
           {showApplicant && application.applicant && (
             <Link
-              className="flex items-center gap-2 hover:text-blue-600"
+              className="flex items-center gap-2 hover:text-primary"
               params={{ uid: application.applicant_id }}
               to="/users/$uid"
             >
@@ -70,14 +70,14 @@ export function ApplicationCard({
                   width={40}
                 />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-300">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted-strong">
                   👤
                 </div>
               )}
               <div>
                 <p className="font-medium">{application.applicant.name}</p>
                 {application.applicant.email && (
-                  <p className="text-gray-500 text-xs">
+                  <p className="text-muted-foreground text-xs">
                     {application.applicant.email}
                   </p>
                 )}
@@ -99,10 +99,10 @@ export function ApplicationCard({
       {/* Cover Letter */}
       {application.cover_letter && (
         <div className="mb-3">
-          <p className="mb-1 font-medium text-gray-700 text-sm">
+          <p className="mb-1 font-medium text-foreground text-sm">
             {t("jobs.apply.coverLetter", "Cover Letter")}
           </p>
-          <p className="line-clamp-3 text-gray-600 text-sm">
+          <p className="line-clamp-3 text-muted-foreground text-sm">
             {application.cover_letter}
           </p>
         </div>
@@ -112,7 +112,7 @@ export function ApplicationCard({
       {application.resume_url && HTTP_URL.test(application.resume_url) && (
         <div className="mb-3">
           <a
-            className="text-blue-600 text-sm hover:underline"
+            className="text-primary text-sm hover:underline"
             href={application.resume_url}
             rel="noopener noreferrer"
             target="_blank"
@@ -124,7 +124,7 @@ export function ApplicationCard({
 
       {/* Applied Date */}
       {application.created_at && (
-        <p className="mb-3 text-gray-500 text-xs">
+        <p className="mb-3 text-muted-foreground text-xs">
           {t("jobs.application.appliedOn", {
             defaultValue: "Applied on {{date}}",
             date: new Date(application.created_at).toLocaleDateString(
@@ -141,14 +141,14 @@ export function ApplicationCard({
           {application.status === "PENDING" && onUpdateStatus && (
             <>
               <button
-                className="flex-1 rounded bg-green-600 px-3 py-2 text-sm text-white hover:bg-green-700"
+                className="flex-1 rounded bg-success px-3 py-2 text-sm text-white hover:bg-success-hover"
                 onClick={() => onUpdateStatus(application.id, "ACCEPTED")}
                 type="button"
               >
                 {t("jobs.application.accept", "Accept")}
               </button>
               <button
-                className="flex-1 rounded bg-red-600 px-3 py-2 text-sm text-white hover:bg-red-700"
+                className="flex-1 rounded bg-danger px-3 py-2 text-sm text-white hover:bg-danger-hover"
                 onClick={() => onUpdateStatus(application.id, "REJECTED")}
                 type="button"
               >
@@ -159,7 +159,7 @@ export function ApplicationCard({
 
           {application.status === "PENDING" && onWithdraw && (
             <button
-              className="flex-1 rounded bg-gray-600 px-3 py-2 text-sm text-white hover:bg-gray-700"
+              className="flex-1 rounded bg-night px-3 py-2 text-sm text-white hover:bg-night-soft"
               onClick={() => onWithdraw(application.id)}
               type="button"
             >

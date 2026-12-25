@@ -26,8 +26,10 @@ export function ShowDealsToggle({ userId }: { userId: string }) {
   return (
     <div className="flex items-center justify-between gap-4">
       <div>
-        <h3 className="font-medium text-gray-900">{t("settings.deals")}</h3>
-        <p className="text-gray-500 text-sm">{t("settings.dealsNote")}</p>
+        <h3 className="font-medium text-foreground">{t("settings.deals")}</h3>
+        <p className="text-muted-foreground text-sm">
+          {t("settings.dealsNote")}
+        </p>
       </div>
       <Toggle
         checked={change.isPending ? change.variables : data}

@@ -78,20 +78,20 @@ export function SavedJobs() {
         title={t("jobs.saved.title", "Saved jobs")}
       />
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <h1 className="font-bold text-2xl text-slate-900 sm:text-3xl">
+        <h1 className="font-bold text-2xl text-foreground sm:text-3xl">
           {t("jobs.saved.title", "Saved jobs")}
         </h1>
 
         {!(currentUser || authLoading) && (
-          <div className="mt-4 rounded-2xl border border-primary-200 bg-primary-50 p-4">
-            <p className="text-slate-700 text-sm">
+          <div className="mt-4 rounded-2xl border border-primary-line bg-primary-soft p-4">
+            <p className="text-foreground text-sm">
               {t(
                 "jobs.saved.guestNote",
                 "These jobs are saved in this browser only. Sign in to keep them and see them on your other devices."
               )}
             </p>
             <button
-              className="mt-3 min-h-11 rounded-xl bg-primary-900 px-5 font-semibold text-sm text-white hover:bg-primary-800"
+              className="mt-3 min-h-11 rounded-xl bg-primary px-5 font-semibold text-sm text-white hover:bg-primary-hover"
               onClick={() => requestAuth({ next: "/saved" })}
               type="button"
             >
@@ -101,7 +101,7 @@ export function SavedJobs() {
         )}
 
         {gone > 0 && (
-          <output className="mt-4 block rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-900 text-sm">
+          <output className="mt-4 block rounded-xl border border-warning-line bg-warning-soft p-3 text-sm text-warning">
             {t("jobs.saved.gone", "No longer available: {{count}}", {
               count: gone,
             })}
@@ -109,7 +109,7 @@ export function SavedJobs() {
         )}
 
         {(jobs.isError || account.isError) && (
-          <p className="mt-4 text-red-700" role="alert">
+          <p className="mt-4 text-danger" role="alert">
             {t(
               "jobs.saved.loadError",
               "Your saved jobs could not be loaded. Please try again."
@@ -129,16 +129,16 @@ export function SavedJobs() {
             <div className="py-12 text-center">
               <Heart
                 aria-hidden="true"
-                className="mx-auto mb-3 size-10 text-slate-400"
+                className="mx-auto mb-3 size-10 text-muted-foreground"
               />
-              <p className="text-slate-700">
+              <p className="text-foreground">
                 {t(
                   "jobs.saved.empty",
                   "No saved jobs yet. Tap the heart on a job to keep it here."
                 )}
               </p>
               <a
-                className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-primary-900 px-5 font-semibold text-sm text-white"
+                className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-primary px-5 font-semibold text-sm text-white"
                 href={JOBS_PATH}
               >
                 {t("jobs.error.backToList", "Browse all jobs")}
@@ -149,7 +149,7 @@ export function SavedJobs() {
         {currentUser && (
           <p className="mt-6 text-center">
             <Link
-              className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+              className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
               to="/me/favorites"
             >
               {t("jobs.saved.listings", "Saved marketplace listings")}

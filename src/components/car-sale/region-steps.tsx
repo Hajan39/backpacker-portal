@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { QUESTIONS, type Region, type Side } from "./regions";
 
-const LINK = "break-all text-primary-700 underline";
+const LINK = "break-all text-primary underline";
 const SIDES: Side[] = ["seller", "buyer"];
 
 /** Checked facts where we have them, otherwise what to ask the authority. */
@@ -13,7 +13,7 @@ export const RegionSteps: React.FC<{ region: Region }> = ({ region }) => {
   return (
     <div className="space-y-4">
       {region.facts.length === 0 && (
-        <p className="rounded-lg bg-amber-50 p-3 text-amber-900 text-sm">
+        <p className="rounded-lg bg-warning-soft p-3 text-sm text-warning">
           {t("steps.unchecked")}
         </p>
       )}
@@ -25,15 +25,15 @@ export const RegionSteps: React.FC<{ region: Region }> = ({ region }) => {
           );
           return (
             <section className="min-w-0" key={side}>
-              <h3 className="font-semibold text-lg text-slate-900">
+              <h3 className="font-semibold text-foreground text-lg">
                 {t(`steps.${side}Title`)}
               </h3>
               {facts.length > 0 && (
-                <ul className="mt-2 list-disc space-y-2 pl-5 text-slate-700 text-sm">
+                <ul className="mt-2 list-disc space-y-2 pl-5 text-foreground text-sm">
                   {facts.map((fact) => (
                     <li key={fact.key}>
                       {t(`fact.${fact.key}`, { ...fact.params })}
-                      <span className="block text-slate-600 text-xs">
+                      <span className="block text-muted-foreground text-xs">
                         <a
                           className={LINK}
                           href={fact.source}
@@ -49,11 +49,11 @@ export const RegionSteps: React.FC<{ region: Region }> = ({ region }) => {
                 </ul>
               )}
               {facts.length > 0 && open.length > 0 && (
-                <p className="mt-3 font-medium text-slate-900 text-sm">
+                <p className="mt-3 font-medium text-foreground text-sm">
                   {t("steps.open")}
                 </p>
               )}
-              <ul className="mt-2 list-disc space-y-2 pl-5 text-slate-700 text-sm">
+              <ul className="mt-2 list-disc space-y-2 pl-5 text-foreground text-sm">
                 {open.map((question) => (
                   <li key={question}>{t(`steps.${side}.${question}`)}</li>
                 ))}

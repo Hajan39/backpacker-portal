@@ -30,12 +30,12 @@ export function BrowseCategories() {
           categories.map(({ value, count }) => (
             <li key={value}>
               <JobsLink
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 bg-white px-4 font-medium text-slate-800 text-sm hover:border-primary-400"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-input bg-card px-4 font-medium text-foreground text-sm hover:border-primary"
                 search={{ category: value }}
               >
                 {categoryLabel(t, value)}
                 {count !== undefined && (
-                  <span className="text-slate-500 text-xs">{count}</span>
+                  <span className="text-muted-foreground text-xs">{count}</span>
                 )}
               </JobsLink>
             </li>

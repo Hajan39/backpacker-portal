@@ -149,7 +149,7 @@ const ContactPage: React.FC = () => {
 
   return (
     <ContactPageSEO>
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-card">
         {/* Hero Section */}
         <DarkHeroSection
           animatedIcons={[
@@ -178,15 +178,15 @@ const ContactPage: React.FC = () => {
           <div className="grid gap-12 *:min-w-0 lg:grid-cols-2">
             {/* Contact Form */}
             <div>
-              <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 className="mb-6 font-bold text-2xl text-slate-800">
+              <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
+                <h2 className="mb-6 font-bold text-2xl text-foreground">
                   {t("contact.form.title", "Send us a message")}
                 </h2>
                 <form className="space-y-4" onSubmit={handleSubmit}>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
                       <label
-                        className="mb-1 block font-medium text-slate-700 text-sm"
+                        className="mb-1 block font-medium text-foreground text-sm"
                         htmlFor="contact-name"
                       >
                         {t("contact.form.name", "Name")} *
@@ -206,7 +206,7 @@ const ContactPage: React.FC = () => {
                     </div>
                     <div>
                       <label
-                        className="mb-1 block font-medium text-slate-700 text-sm"
+                        className="mb-1 block font-medium text-foreground text-sm"
                         htmlFor="contact-email"
                       >
                         {t("contact.form.email", "Email")} *
@@ -228,7 +228,7 @@ const ContactPage: React.FC = () => {
                   </div>
                   <div>
                     <label
-                      className="mb-1 block font-medium text-slate-700 text-sm"
+                      className="mb-1 block font-medium text-foreground text-sm"
                       htmlFor="contact-subject"
                     >
                       {t("contact.form.subject", "Subject")}
@@ -247,7 +247,7 @@ const ContactPage: React.FC = () => {
                   </div>
                   <div>
                     <label
-                      className="mb-1 block font-medium text-slate-700 text-sm"
+                      className="mb-1 block font-medium text-foreground text-sm"
                       htmlFor="contact-message"
                     >
                       {t("contact.form.message", "Message")} *
@@ -283,28 +283,26 @@ const ContactPage: React.FC = () => {
             <div className="space-y-8">
               {/* General Contact Info */}
               <div>
-                <h3 className="mb-6 font-bold text-2xl text-slate-800">
+                <h3 className="mb-6 font-bold text-2xl text-foreground">
                   {t("contact.info.title", "Contact Information")}
                 </h3>
                 <div className="space-y-4">
                   {contactInfo.map((info) => (
                     <div
-                      className="group relative flex items-start gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-all hover:border-amber-300 hover:shadow-md"
+                      className="group relative flex items-start gap-4 rounded-lg border border-border bg-card p-4 shadow-sm transition-all hover:border-accent-line hover:shadow-md"
                       key={info.id}
                     >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-amber-600 to-amber-700 text-white shadow-sm transition-all group-hover:scale-105">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-accent to-accent-hover text-white shadow-sm transition-all group-hover:scale-105">
                         <div className="h-6 w-6 [&>svg]:h-full [&>svg]:w-full">
                           {info.icon}
                         </div>
                       </div>
                       <div className="wrap-anywhere min-w-0">
-                        <h4 className="font-semibold text-slate-800">
+                        <h4 className="font-semibold text-foreground">
                           {info.title}
                         </h4>
-                        <p className="font-medium text-amber-700">
-                          {info.value}
-                        </p>
-                        <p className="text-slate-600 text-sm">
+                        <p className="font-medium text-accent">{info.value}</p>
+                        <p className="text-muted-foreground text-sm">
                           {info.description}
                         </p>
                       </div>
@@ -315,31 +313,31 @@ const ContactPage: React.FC = () => {
 
               {/* Departments */}
               <div>
-                <h3 className="mb-6 font-bold text-2xl text-slate-800">
+                <h3 className="mb-6 font-bold text-2xl text-foreground">
                   {t("contact.departments.title", "Departments")}
                 </h3>
                 <div className="space-y-4">
                   {departments.map((dept) => (
                     <div
-                      className="group relative flex items-start gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-all hover:border-amber-300 hover:shadow-md"
+                      className="group relative flex items-start gap-4 rounded-lg border border-border bg-card p-4 shadow-sm transition-all hover:border-accent-line hover:shadow-md"
                       key={dept.id}
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-amber-600 to-amber-700 text-white shadow-sm transition-all group-hover:scale-105">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-accent to-accent-hover text-white shadow-sm transition-all group-hover:scale-105">
                         <div className="h-5 w-5 [&>svg]:h-full [&>svg]:w-full">
                           {dept.icon}
                         </div>
                       </div>
                       <div className="wrap-anywhere min-w-0">
-                        <h4 className="font-semibold text-slate-800">
+                        <h4 className="font-semibold text-foreground">
                           {dept.title}
                         </h4>
                         <a
-                          className="font-medium text-amber-700 hover:underline"
+                          className="font-medium text-accent hover:underline"
                           href={`mailto:${dept.email}`}
                         >
                           {dept.email}
                         </a>
-                        <p className="text-slate-600 text-sm">
+                        <p className="text-muted-foreground text-sm">
                           {dept.description}
                         </p>
                       </div>

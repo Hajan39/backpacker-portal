@@ -9,6 +9,7 @@ const MEMBER_PAGES = [
   "/me/notifications",
   "/me/watches",
   "/me/employer",
+  "/me/experience",
   "/questions/ask",
   "/me/favorites",
   "/me/applications",

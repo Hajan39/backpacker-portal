@@ -121,27 +121,27 @@ const LoginForm: React.FC<LoginFormProps> = ({
   return (
     <div className="w-full max-w-md space-y-6">
       <div className="text-center">
-        <AuthTitle className="font-bold text-2xl text-primary-800">
+        <AuthTitle className="font-bold text-2xl text-primary">
           {t("auth.signIn")}
         </AuthTitle>
-        <AuthDescription className="mt-2 text-primary-700 text-sm">
+        <AuthDescription className="mt-2 text-primary text-sm">
           {t("auth.signInDescription")}
         </AuthDescription>
       </div>
 
       {error && (
         <div
-          className="rounded-md border border-danger-200 bg-danger-50 p-3"
+          className="rounded-md border border-danger-line bg-danger-soft p-3"
           role="alert"
         >
-          <p className="text-danger-800 text-sm">{error}</p>
+          <p className="text-danger text-sm">{error}</p>
         </div>
       )}
 
       {/* Throttling Warning */}
       {isBlocked && (
-        <div className="rounded-md border border-warning-200 bg-warning-50 p-3">
-          <p className="text-sm text-warning-800">
+        <div className="rounded-md border border-warning-line bg-warning-soft p-3">
+          <p className="text-sm text-warning">
             {t("auth.tooManyAttempts")}{" "}
             {t("auth.tryAgainIn", { time: formatTimeRemaining() })}
           </p>
@@ -150,8 +150,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
       {/* Remaining Attempts */}
       {!isBlocked && remainingAttempts < WARNING_THRESHOLD && (
-        <div className="rounded-md border border-info-200 bg-info-50 p-3">
-          <p className="text-info-800 text-sm">
+        <div className="rounded-md border border-info-line bg-info-soft p-3">
+          <p className="text-info text-sm">
             {t("auth.remainingAttempts", { count: remainingAttempts })}
           </p>
         </div>
@@ -205,7 +205,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
         {/* Forgot Password Link */}
         <div className="text-center">
           <form.Button
-            className="text-primary-600 text-sm hover:text-primary-700"
+            className="text-primary text-sm hover:text-primary"
             onClick={onForgotPassword}
             type="button"
           >
@@ -216,10 +216,10 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-gray-300 border-t" />
+          <div className="w-full border-input border-t" />
         </div>
         <div className="relative flex justify-center text-sm">
-          <span className="bg-white px-2 text-primary-600">
+          <span className="bg-card px-2 text-primary">
             {t("auth.orContinueWith")}
           </span>
         </div>
@@ -236,7 +236,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
 
       <div className="text-center">
         <form.Button
-          className="text-primary-600 text-sm hover:text-primary-700"
+          className="text-primary text-sm hover:text-primary"
           onClick={onToggleMode}
           type="button"
         >

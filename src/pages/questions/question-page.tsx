@@ -29,9 +29,9 @@ import {
 } from "@/services/questions/questions-service";
 import { Byline, QuestionFacts } from "./question-parts";
 
-const TEXT = "wrap-anywhere whitespace-pre-line text-slate-800";
+const TEXT = "wrap-anywhere whitespace-pre-line text-foreground";
 const SMALL_LINK =
-  "inline-flex min-h-11 items-center text-slate-700 text-sm underline underline-offset-2";
+  "inline-flex min-h-11 items-center text-foreground text-sm underline underline-offset-2";
 
 const useRefresh = () => {
   const queryClient = useQueryClient();
@@ -121,7 +121,7 @@ function CommentForm({
         />
       </Field>
       {save.isError && (
-        <p className="text-red-700 text-sm" role="alert">
+        <p className="text-danger text-sm" role="alert">
           {t(`problems.${postProblem(save.error)}`)}
         </p>
       )}
@@ -152,7 +152,7 @@ function Comments({
   const close = () => setWriting(null);
   const own = comments.filter((comment) => comment.answer_id === answerId);
   return (
-    <div className="space-y-3 border-slate-200 border-l-2 pl-4">
+    <div className="space-y-3 border-border border-l-2 pl-4">
       {own.map((comment) =>
         writing === comment.id ? (
           <CommentForm
@@ -268,7 +268,7 @@ function AnswerForm({
         </Field>
       )}
       {save.isError && (
-        <p className="text-red-700 text-sm" role="alert">
+        <p className="text-danger text-sm" role="alert">
           {t(`problems.${postProblem(save.error)}`)}
         </p>
       )}
@@ -319,7 +319,7 @@ function AnswerCard({
   return (
     <Card className="gap-3 p-5" data-testid="answer">
       {accepted && (
-        <p className="flex items-center gap-1.5 font-medium text-green-800">
+        <p className="flex items-center gap-1.5 font-medium text-success">
           <Check aria-hidden className="size-5" />
           {t("accepted")}
         </p>
@@ -421,7 +421,7 @@ const QuestionPage: React.FC = () => {
         {isPending && <p>{t("translation:common.loading")}</p>}
         {isError && (
           <div role="alert">
-            <p className="mb-3 text-red-700">{t("problems.failed")}</p>
+            <p className="mb-3 text-danger">{t("problems.failed")}</p>
             <Button onClick={() => void refetch()} variant="outline">
               {t("translation:common.retry")}
             </Button>
@@ -474,7 +474,7 @@ const QuestionPage: React.FC = () => {
           </div>
           <Comments answerId={null} comments={comments} questionId={id} />
         </Card>
-        <h2 className="font-semibold text-slate-900 text-xl">
+        <h2 className="font-semibold text-foreground text-xl">
           {t("answers", { count: question.answer_count })}
         </h2>
         {answers.map((answer) => (

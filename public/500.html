@@ -27,12 +27,12 @@
     body {
       font-family:
         -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      background: linear-gradient(135deg, #f6f8f5 0%, #dde6e0 100%);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #334155;
+      color: #17231f;
     }
 
     .error-container {
@@ -47,7 +47,7 @@
     .error-code {
       font-size: 5rem;
       font-weight: bold;
-      color: #dc2626;
+      color: #b91c1c;
       margin-bottom: 1rem;
     }
 
@@ -60,12 +60,12 @@
       font-size: 1.5rem;
       font-weight: 600;
       margin-bottom: 0.5rem;
-      color: #1e293b;
+      color: #17231f;
     }
 
     .error-description {
       font-size: 1rem;
-      color: #64748b;
+      color: #52645c;
       margin-bottom: 2rem;
       line-height: 1.5;
     }
@@ -84,29 +84,29 @@
     }
 
     .retry-button:hover {
-      background: #0d5f5a;
+      background: #115e59;
     }
 
     .home-button {
-      background: #6b7280;
+      background: #52645c;
       color: white;
     }
 
     .home-button:hover {
-      background: #4b5563;
+      background: #3b5048;
     }
 
     .status-info {
       margin-top: 2rem;
       padding: 1rem;
-      background: #f1f5f9;
+      background: #eef3ef;
       border-radius: 0.5rem;
       font-size: 0.875rem;
-      color: #64748b;
+      color: #52645c;
     }
 
     .status-info strong {
-      color: #334155;
+      color: #17231f;
     }
     </style>
   </head>
@@ -172,7 +172,7 @@
 
       const hint = document.createElement("p");
       hint.style.marginTop = "1rem";
-      hint.style.color = "#475569";
+      hint.style.color = "#52645c";
       hint.textContent = "Still having issues? You can try refreshing now.";
 
       const retryNowButton = document.createElement("button");

@@ -46,7 +46,7 @@ export function AccountData({ userId }: { userId: string }) {
             {t("settings.account.export", "Download my data")}
           </Button>
           <Button
-            className="text-red-700"
+            className="text-danger"
             disabled={remove.isPending}
             onClick={() => setAsking(true)}
             type="button"
@@ -57,7 +57,7 @@ export function AccountData({ userId }: { userId: string }) {
           </Button>
         </div>
         {download.isError && (
-          <p className="text-red-700 text-sm" role="alert">
+          <p className="text-danger text-sm" role="alert">
             {t(
               "listings.counter.failed",
               "That did not work. Please try again."
@@ -65,7 +65,7 @@ export function AccountData({ userId }: { userId: string }) {
           </p>
         )}
         {remove.isError && (
-          <p className="text-red-700 text-sm" role="alert">
+          <p className="text-danger text-sm" role="alert">
             {remove.error.message.includes("rental_open")
               ? t(
                   "settings.account.rentalOpen",

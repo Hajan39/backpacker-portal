@@ -35,7 +35,7 @@ const SIGNALS: Record<string, string> = {
   reported: "Open reports from members",
 };
 
-const LINK = "break-all text-primary-800 underline underline-offset-2";
+const LINK = "break-all text-primary underline underline-offset-2";
 
 function CheckItem({
   check,
@@ -71,7 +71,7 @@ function CheckItem({
       <h3 className="wrap-anywhere font-semibold text-lg">
         {check.name}, {check.town}, {countryName(check.country_code, "en")}
       </h3>
-      <p className="text-slate-600 text-sm">
+      <p className="text-muted-foreground text-sm">
         <a className={LINK} href={`/users/${check.member_id}`}>
           The member
         </a>{" "}
@@ -111,7 +111,7 @@ function CheckItem({
           </>
         )}
       </dl>
-      <ul className="text-slate-700 text-sm">
+      <ul className="text-foreground text-sm">
         {history.map((event) => (
           <li className="wrap-anywhere" key={event.id}>
             {formatDate(event.created_at)}: {event.action}
@@ -126,14 +126,14 @@ function CheckItem({
               Reason (the member reads it; needed unless you approve)
             </span>
             <input
-              className="mt-1 h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-base sm:text-sm"
+              className="mt-1 h-11 w-full rounded-md border border-input bg-card px-3 text-base sm:text-sm"
               maxLength={500}
               onChange={(event) => setReason(event.target.value)}
               value={reason}
             />
           </label>
           {decide.isError && (
-            <p className="text-red-700 text-sm" role="alert">
+            <p className="text-danger text-sm" role="alert">
               {(decide.error as { code?: string }).code === "P0002"
                 ? "This changed meanwhile, or it is your own request. Load the page again."
                 : `Saving failed (${checkProblem(decide.error)}).`}
@@ -174,13 +174,13 @@ function Signals() {
   return (
     <section className="mt-10">
       <h2 className="font-semibold text-xl">Adverts worth a look</h2>
-      <p className="mb-4 text-slate-700 text-sm">
+      <p className="mb-4 text-foreground text-sm">
         Found by simple rules in adverts written by members. Nothing happens to
         them on its own; open a case to decide in Reports.
       </p>
       {isPending && <p>Loading...</p>}
       {isError && (
-        <p className="text-red-700" role="alert">
+        <p className="text-danger" role="alert">
           The adverts could not be loaded.
         </p>
       )}
@@ -256,7 +256,7 @@ const EmployerChecksPage: React.FC = () => {
       </div>
       {isPending && <p>Loading...</p>}
       {isError && (
-        <p className="text-red-700" role="alert">
+        <p className="text-danger" role="alert">
           The requests could not be loaded.
         </p>
       )}

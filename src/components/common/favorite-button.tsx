@@ -37,10 +37,10 @@ export function FavoriteButton({
       }
       aria-pressed={saved}
       className={cn(
-        "inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500",
+        "inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         saved
-          ? "bg-red-50 text-red-600 hover:bg-red-100"
-          : "bg-white/90 text-slate-500 hover:bg-slate-100 hover:text-red-600",
+          ? "bg-danger-soft text-danger hover:bg-danger-soft"
+          : "bg-card/90 text-muted-foreground hover:bg-muted hover:text-danger",
         className
       )}
       disabled={pending}

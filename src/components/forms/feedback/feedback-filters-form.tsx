@@ -92,7 +92,7 @@ const FeedbackFiltersForm: React.FC<FeedbackFiltersFormProps> = ({
   ];
 
   return (
-    <div className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
+    <div className="space-y-4 rounded-lg border border-border bg-muted p-4">
       <form
         onSubmit={(e) => {
           e.preventDefault();

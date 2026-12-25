@@ -45,12 +45,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
               {index > 0 && (
                 <ChevronRight
                   aria-hidden="true"
-                  className="mx-1.5 h-3.5 w-3.5 shrink-0 text-slate-300"
+                  className="mx-1.5 h-3.5 w-3.5 shrink-0 text-night-muted"
                 />
               )}
 
               {item.isCurrentPage ? (
-                <span aria-current="page" className="text-slate-500">
+                <span aria-current="page" className="text-muted-foreground">
                   {index === 0 && showHome ? (
                     <Home aria-hidden="true" className="mr-1 inline h-4 w-4" />
                   ) : null}
@@ -58,7 +58,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                 </span>
               ) : (
                 <button
-                  className="flex items-center text-slate-500 transition-colors hover:text-primary-900 hover:underline"
+                  className="flex items-center text-muted-foreground transition-colors hover:text-primary hover:underline"
                   onClick={(e) => {
                     e.preventDefault();
                     navigate({ to: item.url as string });

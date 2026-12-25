@@ -14,7 +14,7 @@ export function useLegalLanguage(document: keyof typeof LANGUAGES) {
     lang: own ? undefined : "en",
     note: own ? null : (
       <p
-        className="mx-auto mb-8 max-w-4xl rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-900"
+        className="mx-auto mb-8 max-w-4xl rounded-lg border border-warning-line bg-warning-soft p-4 text-warning"
         lang={i18n.language}
       >
         {t("footer.legal.inEnglish", "This document is shown in English.")}

@@ -74,8 +74,8 @@ function jobsHtml(jobs: JobRow[]): string {
         .join(" · ");
       return `<tr><td style="padding:12px 0;border-bottom:1px solid #eee">
 <a href="${SITE}/marketplace/jobs/${j.id}?utm_source=email&utm_medium=job_alert&utm_campaign=weekly"
-style="color:#0e7490;font-weight:600;text-decoration:none;font-size:16px">${esc(j.title)}</a>
-${sub ? `<div style="color:#666;font-size:13px;margin-top:2px">${sub}</div>` : ""}</td></tr>`;
+style="color:#0f766e;font-weight:600;text-decoration:none;font-size:16px">${esc(j.title)}</a>
+${sub ? `<div style="color:#52645c;font-size:13px;margin-top:2px">${sub}</div>` : ""}</td></tr>`;
     })
     .join("");
 }
@@ -88,13 +88,13 @@ function digestHtml(
   const more = `${search.params ? `${search.params}&amp;` : ""}utm_source=email&amp;utm_medium=job_alert&amp;utm_campaign=weekly`;
   return `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;color:#111">
 <h2 style="font-size:20px">New jobs this week</h2>
-<p style="color:#555">${search.label ? `Your search: ${esc(search.label)}` : "Seasonal and working-holiday jobs for travelers."}</p>
+<p style="color:#52645c">${search.label ? `Your search: ${esc(search.label)}` : "Seasonal and working-holiday jobs for travelers."}</p>
 <table style="width:100%;border-collapse:collapse">${jobsHtml(jobs)}</table>
 <p style="margin-top:24px"><a href="${SITE}/marketplace/jobs?${more}"
-style="background:#0e7490;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">See all jobs</a></p>
+style="background:#0f766e;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">See all jobs</a></p>
 <hr style="border:none;border-top:1px solid #eee;margin:28px 0">
-<p style="color:#999;font-size:12px">You get this because you subscribed to Backpacker Portal job alerts.
-<a href="${SITE}/api/unsubscribe?token=${token}" style="color:#999">Unsubscribe</a>.</p></div>`;
+<p style="color:#6b6b6b;font-size:12px">You get this because you subscribed to Backpacker Portal job alerts.
+<a href="${SITE}/api/unsubscribe?token=${token}" style="color:#6b6b6b">Unsubscribe</a>.</p></div>`;
 }
 
 async function supabaseRequest(

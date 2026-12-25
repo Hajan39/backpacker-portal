@@ -98,11 +98,11 @@ export function CurrencySelect({
     <div className={className}>
       {label && (
         <Label
-          className="mb-2 block font-medium text-gray-700 text-sm"
+          className="mb-2 block font-medium text-foreground text-sm"
           htmlFor={id}
         >
           {label}
-          {required && <span className="text-red-500"> *</span>}
+          {required && <span className="text-danger"> *</span>}
         </Label>
       )}
       <Select
@@ -201,7 +201,7 @@ export function CurrencySelect({
         </SelectContent>
       </Select>
       {error && (
-        <p className="mt-1 text-red-600 text-sm" role="alert">
+        <p className="mt-1 text-danger text-sm" role="alert">
           {error}
         </p>
       )}

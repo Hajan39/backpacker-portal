@@ -35,8 +35,8 @@ export const ConversationFilters: React.FC<ConversationFiltersProps> = ({
         <button
           className={`rounded-full border px-3 py-1 text-xs transition-colors ${
             activeFilter === filter.type
-              ? "border-primary-600 bg-primary-600 text-white"
-              : "border-gray-300 text-gray-700 hover:border-primary-400 hover:bg-primary-50"
+              ? "border-primary bg-primary text-white"
+              : "border-input text-foreground hover:border-primary hover:bg-primary-soft"
           }`}
           key={filter.type}
           onClick={() => onFilterChange(filter.type)}

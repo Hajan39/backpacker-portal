@@ -81,7 +81,7 @@ const LocationItem: React.FC<{
       {canRemove && (
         <Button
           aria-label={t("common.remove", "Remove")}
-          className="mt-7 h-7 w-7 shrink-0 p-0 text-destructive hover:text-destructive"
+          className="mt-7 h-7 w-7 shrink-0 p-0 text-danger hover:text-danger"
           onClick={onRemove}
           size="sm"
           type="button"

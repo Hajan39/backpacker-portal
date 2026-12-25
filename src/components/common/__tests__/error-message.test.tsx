@@ -81,6 +81,6 @@ describe("ErrorMessage", () => {
 		render(<ErrorMessage message="Error" />);
 		
 		const alert = screen.getByRole("alert");
-		expect(alert).toHaveClass("rounded-md", "border", "border-danger-200", "bg-danger-50", "p-4");
+		expect(alert).toHaveClass("rounded-md", "border", "border-danger-line", "bg-danger-soft", "p-4");
 	});
 });

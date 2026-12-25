@@ -82,7 +82,7 @@ const MyTravelLogsPage: React.FC = () => {
   if (!currentUser) {
     return (
       <PageLayout title={t("travelLogs.myTravelStories", "My Travel Stories")}>
-        <p className="text-center text-gray-500">
+        <p className="text-center text-muted-foreground">
           {t(
             "travelLogs.loginToView",
             "Please log in to view your travel stories"
@@ -113,7 +113,7 @@ const MyTravelLogsPage: React.FC = () => {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 p-4 text-red-800">
+        <div className="mb-4 rounded-lg bg-danger-soft p-4 text-danger">
           {error}
         </div>
       )}

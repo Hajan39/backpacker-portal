@@ -45,11 +45,11 @@ export function Sheet({
   return (
     <Dialog.Root onOpenChange={onOpenChange} open={open}>
       <Dialog.Portal>
-        <Dialog.Overlay className="data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-[100] bg-slate-900/50 data-[state=closed]:animate-out data-[state=open]:animate-in" />
+        <Dialog.Overlay className="data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-[100] bg-black/50 data-[state=closed]:animate-out data-[state=open]:animate-in" />
         <Dialog.Content
           aria-describedby={undefined}
           className={cn(
-            "fixed z-[100] flex flex-col bg-white shadow-xl data-[state=closed]:animate-out data-[state=open]:animate-in motion-reduce:animate-none",
+            "fixed z-[100] flex flex-col bg-card shadow-xl data-[state=closed]:animate-out data-[state=open]:animate-in motion-reduce:animate-none",
             SIDES[side]
           )}
           onCloseAutoFocus={onCloseAutoFocus ?? restoreFocus}
@@ -57,13 +57,13 @@ export function Sheet({
             opener.current = document.activeElement as HTMLElement | null;
           }}
         >
-          <div className="flex items-center justify-between border-slate-200/70 border-b py-2 pr-2 pl-4">
-            <Dialog.Title className="font-semibold text-lg text-slate-900">
+          <div className="flex items-center justify-between border-border border-b py-2 pr-2 pl-4">
+            <Dialog.Title className="font-semibold text-foreground text-lg">
               {title}
             </Dialog.Title>
             <Dialog.Close
               aria-label={t("ui.sheet.close", "Close")}
-              className="inline-flex size-11 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100"
+              className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted"
             >
               <X aria-hidden="true" className="size-5" />
             </Dialog.Close>
@@ -72,7 +72,7 @@ export function Sheet({
             {children}
           </div>
           {footer && (
-            <div className="border-slate-200/70 border-t px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+            <div className="border-border border-t px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
               {footer}
             </div>
           )}

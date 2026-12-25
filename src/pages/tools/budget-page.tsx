@@ -35,7 +35,7 @@ import { countryName, formatDay, formatMoney, formatPercent } from "./format";
 import { Sources } from "./sources";
 
 const SELECT =
-  "h-11 w-full rounded-md border border-input bg-white px-3 text-base";
+  "h-11 w-full rounded-md border border-input bg-card px-3 text-base";
 
 const parse = (text: string, max: number): Amount => {
   const value = Number(text.trim().replace(",", "."));
@@ -72,8 +72,11 @@ const NumberField: React.FC<{
         }}
         value={text}
       />
-      <div className="mt-1 space-y-1 text-slate-600 text-xs" id={`${id}-note`}>
-        {invalid && <p className="text-red-700">{error}</p>}
+      <div
+        className="mt-1 space-y-1 text-muted-foreground text-xs"
+        id={`${id}-note`}
+      >
+        {invalid && <p className="text-danger">{error}</p>}
         {children}
       </div>
     </div>
@@ -199,7 +202,7 @@ const BudgetPage: React.FC = () => {
     <PageLayout description={t("subtitle")} maxWidth="lg" title={t("title")}>
       <SEOHead description={t("subtitle")} title={t("title")} />
       <div className="space-y-6">
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-900 text-sm">
+        <p className="rounded-lg border border-warning-line bg-warning-soft p-4 text-sm text-warning">
           {t("disclaimer")}
         </p>
 
@@ -272,7 +275,7 @@ const BudgetPage: React.FC = () => {
         <Card>
           <CardContent className="space-y-4">
             <h2 className="font-semibold text-lg">{t("weekly")}</h2>
-            <p className="text-slate-600 text-sm">{t("noAverages")}</p>
+            <p className="text-muted-foreground text-sm">{t("noAverages")}</p>
             <div className="grid gap-4 sm:grid-cols-2">
               {COST_FIELDS.map((name) => field(name))}
             </div>
@@ -304,7 +307,7 @@ const BudgetPage: React.FC = () => {
                 true
               )}
             </dl>
-            <div className="mt-3 space-y-1 text-slate-700 text-sm">
+            <div className="mt-3 space-y-1 text-foreground text-sm">
               {tax.kind === "estimate" ? (
                 <p>
                   {t(`tax.${country}`, {
@@ -327,7 +330,7 @@ const BudgetPage: React.FC = () => {
         <nav className="flex flex-col gap-1">
           {isFeatureEnabled("checklist") && (
             <Link
-              className="inline-flex min-h-11 items-center text-primary-700 underline"
+              className="inline-flex min-h-11 items-center text-primary underline"
               search={{ country }}
               to="/tools/checklist"
             >
@@ -335,7 +338,7 @@ const BudgetPage: React.FC = () => {
             </Link>
           )}
           <a
-            className="inline-flex min-h-11 items-center text-primary-700 underline"
+            className="inline-flex min-h-11 items-center text-primary underline"
             href={`/guides/${COUNTRIES[country].guide}`}
           >
             {t("toGuide", { country: countryName(country, locale) })}

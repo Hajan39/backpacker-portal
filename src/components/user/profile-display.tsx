@@ -37,15 +37,13 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
   if (!profile) {
     return (
       <div className="py-12 text-center">
-        <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-primary-100">
-          <User className="h-12 w-12 text-gray-400" />
+        <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-primary-soft">
+          <User className="h-12 w-12 text-muted-foreground" />
         </div>
-        <h3 className="mb-2 font-medium text-lg text-primary-800">
+        <h3 className="mb-2 font-medium text-lg text-primary">
           {t("profile.noProfile")}
         </h3>
-        <p className="mb-4 text-primary-700">
-          {t("profile.createProfilePrompt")}
-        </p>
+        <p className="mb-4 text-primary">{t("profile.createProfilePrompt")}</p>
         {showEditButton && onEdit && (
           <Button onClick={onEdit}>{t("profile.createProfile")}</Button>
         )}
@@ -56,26 +54,26 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
   const getExperienceColor = (experience: string) => {
     switch (experience) {
       case "beginner":
-        return "bg-green-100 text-green-800";
+        return "bg-success-soft text-success";
       case "intermediate":
-        return "bg-yellow-100 text-yellow-800";
+        return "bg-accent-soft text-accent";
       case "expert":
-        return "bg-info-100 text-info-800";
+        return "bg-info-soft text-info";
       default:
-        return "bg-gray-100 text-gray-800";
+        return "bg-muted text-foreground";
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Profile Header Card */}
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
         {/* Banner */}
-        <div className="h-24 bg-gradient-to-r from-primary-600 via-primary-500 to-amber-500" />
+        <div className="h-24 bg-gradient-to-r from-primary to-accent-hover" />
         {/* Avatar + info row */}
         <div className="-mt-12 flex items-end justify-between px-6 pb-5">
           <div className="flex items-end gap-4">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full border-4 border-white bg-primary-600 shadow-md">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full border-4 border-white bg-primary shadow-md">
               <span className="font-bold text-2xl text-white">
                 {profile.display_name?.charAt(0)?.toUpperCase() ||
                   profile.first_name?.charAt(0)?.toUpperCase() ||
@@ -83,13 +81,13 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
               </span>
             </div>
             <div className="mb-1">
-              <h1 className="font-bold text-2xl text-gray-900">
+              <h1 className="font-bold text-2xl text-foreground">
                 {profile.display_name ||
                   `${profile.first_name} ${profile.last_name}`.trim() ||
                   profile.email}
               </h1>
               {profile.location && (
-                <p className="mt-0.5 flex items-center gap-1 text-gray-600 text-sm">
+                <p className="mt-0.5 flex items-center gap-1 text-muted-foreground text-sm">
                   <MapPin className="h-3.5 w-3.5" />
                   {profile.location}
                 </p>
@@ -111,18 +109,18 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
       </div>
 
       {/* Basic Info */}
-      <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h2 className="mb-4 font-semibold text-gray-900 text-lg">
+      <div className="rounded-lg border border-border bg-card p-6">
+        <h2 className="mb-4 font-semibold text-foreground text-lg">
           {t("profile.basicInfo")}
         </h2>
 
         <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {profile.first_name && (
             <div>
-              <dt className="font-medium text-gray-500 text-sm">
+              <dt className="font-medium text-muted-foreground text-sm">
                 {t("profile.firstName")}
               </dt>
-              <dd className="mt-1 text-gray-900 text-sm">
+              <dd className="mt-1 text-foreground text-sm">
                 {profile.first_name}
               </dd>
             </div>
@@ -130,10 +128,10 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
 
           {profile.last_name && (
             <div>
-              <dt className="font-medium text-gray-500 text-sm">
+              <dt className="font-medium text-muted-foreground text-sm">
                 {t("profile.lastName")}
               </dt>
-              <dd className="mt-1 text-gray-900 text-sm">
+              <dd className="mt-1 text-foreground text-sm">
                 {profile.last_name}
               </dd>
             </div>
@@ -141,10 +139,10 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
 
           {profile.nationality && (
             <div>
-              <dt className="font-medium text-gray-500 text-sm">
+              <dt className="font-medium text-muted-foreground text-sm">
                 {t("profile.nationality")}
               </dt>
-              <dd className="mt-1 text-gray-900 text-sm">
+              <dd className="mt-1 text-foreground text-sm">
                 {profile.nationality}
               </dd>
             </div>
@@ -152,10 +150,10 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
 
           {profile.date_of_birth && (
             <div>
-              <dt className="font-medium text-gray-500 text-sm">
+              <dt className="font-medium text-muted-foreground text-sm">
                 {t("profile.dateOfBirth")}
               </dt>
-              <dd className="mt-1 text-gray-900 text-sm">
+              <dd className="mt-1 text-foreground text-sm">
                 {formatDate(profile.date_of_birth)}
               </dd>
             </div>
@@ -163,7 +161,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
 
           {profile.travel_experience && (
             <div>
-              <dt className="font-medium text-gray-500 text-sm">
+              <dt className="font-medium text-muted-foreground text-sm">
                 {t("profile.travelExperience")}
               </dt>
               <dd className="mt-1">
@@ -181,10 +179,10 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
 
         {profile.bio && (
           <div className="col-span-full mt-2">
-            <p className="mb-1 font-medium text-gray-500 text-xs uppercase tracking-wide">
+            <p className="mb-1 font-medium text-muted-foreground text-xs uppercase tracking-wide">
               {t("profile.bio")}
             </p>
-            <p className="whitespace-pre-wrap text-gray-700 text-sm leading-relaxed">
+            <p className="whitespace-pre-wrap text-foreground text-sm leading-relaxed">
               {profile.bio}
             </p>
           </div>
@@ -194,14 +192,14 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
       {/* Languages */}
       {profile.profile_data?.languages &&
         profile.profile_data?.languages.length > 0 && (
-          <div className="rounded-lg border border-gray-200 bg-white p-6">
-            <h2 className="mb-4 font-semibold text-gray-900 text-lg">
+          <div className="rounded-lg border border-border bg-card p-6">
+            <h2 className="mb-4 font-semibold text-foreground text-lg">
               {t("profile.languages")}
             </h2>
             <div className="flex flex-wrap gap-2">
               {profile.profile_data?.languages.map((language: string) => (
                 <span
-                  className="inline-flex rounded-full bg-info-100 px-3 py-1 font-medium text-info-800 text-sm"
+                  className="inline-flex rounded-full bg-info-soft px-3 py-1 font-medium text-info text-sm"
                   key={language}
                 >
                   {language}
@@ -214,14 +212,14 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
       {/* Interests */}
       {profile.profile_data?.interests &&
         profile.profile_data?.interests.length > 0 && (
-          <div className="rounded-lg border border-gray-200 bg-white p-6">
-            <h2 className="mb-4 font-semibold text-gray-900 text-lg">
+          <div className="rounded-lg border border-border bg-card p-6">
+            <h2 className="mb-4 font-semibold text-foreground text-lg">
               {t("profile.interests")}
             </h2>
             <div className="flex flex-wrap gap-2">
               {profile.profile_data?.interests.map((interest: string) => (
                 <span
-                  className="inline-flex rounded-full bg-purple-100 px-3 py-1 font-medium text-purple-800 text-sm"
+                  className="inline-flex rounded-full bg-accent-soft px-3 py-1 font-medium text-accent text-sm"
                   key={interest}
                 >
                   {interest}
@@ -235,14 +233,14 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
       {(profile.profile_data?.social_media?.instagram ||
         profile.profile_data?.social_media?.facebook ||
         profile.profile_data?.social_media?.linkedin) && (
-        <div className="rounded-lg border border-gray-200 bg-white p-6">
-          <h2 className="mb-4 font-semibold text-gray-900 text-lg">
+        <div className="rounded-lg border border-border bg-card p-6">
+          <h2 className="mb-4 font-semibold text-foreground text-lg">
             {t("profile.socialMedia")}
           </h2>
           <div className="space-y-3">
             {profile.profile_data?.social_media?.instagram && (
               <a
-                className="flex items-center text-pink-600 hover:text-pink-700"
+                className="flex items-center text-accent hover:text-accent"
                 href={socialLink(
                   "instagram",
                   profile.profile_data.social_media.instagram
@@ -257,7 +255,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
 
             {profile.profile_data?.social_media?.facebook && (
               <a
-                className="flex items-center text-primary-600 hover:text-primary-700"
+                className="flex items-center text-primary hover:text-primary"
                 href={socialLink(
                   "facebook",
                   profile.profile_data.social_media.facebook
@@ -272,7 +270,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
 
             {profile.profile_data?.social_media?.linkedin && (
               <a
-                className="flex items-center text-primary-700 hover:text-primary-800"
+                className="flex items-center text-primary hover:text-primary"
                 href={socialLink(
                   "linkedin",
                   profile.profile_data.social_media.linkedin
@@ -289,21 +287,21 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
       )}
 
       {/* Profile Stats */}
-      <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h2 className="mb-4 font-semibold text-gray-900 text-lg">
+      <div className="rounded-lg border border-border bg-card p-6">
+        <h2 className="mb-4 font-semibold text-foreground text-lg">
           {t("profile.profileInfo")}
         </h2>
         <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <dt className="font-medium text-gray-500 text-sm">
+            <dt className="font-medium text-muted-foreground text-sm">
               {t("profile.profileVisibility")}
             </dt>
             <dd className="mt-1">
               <span
                 className={`inline-flex rounded-full px-2 py-1 font-semibold text-xs ${
                   profile.is_visible_in_community
-                    ? "bg-green-100 text-green-800"
-                    : "bg-gray-100 text-gray-800"
+                    ? "bg-success-soft text-success"
+                    : "bg-muted text-foreground"
                 }`}
               >
                 {profile.is_visible_in_community
@@ -314,10 +312,10 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
           </div>
 
           <div>
-            <dt className="font-medium text-gray-500 text-sm">
+            <dt className="font-medium text-muted-foreground text-sm">
               {t("profile.memberSince")}
             </dt>
-            <dd className="mt-1 font-medium text-primary-600 text-sm">
+            <dd className="mt-1 font-medium text-primary text-sm">
               {formatDate(profile.created_at)}
             </dd>
           </div>

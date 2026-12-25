@@ -127,9 +127,9 @@ export function notificationText(
 function mailHtml(texts: Texts, text: string, item: Notification): string {
   return `<div lang="${escapeHtml(item.language)}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;color:#111">
 <p style="font-size:18px;line-height:1.5">${escapeHtml(text)}</p>
-<p style="margin:24px 0"><a href="${escapeHtml(SITE + item.link)}" style="background:#1e3a8a;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">${escapeHtml(texts.open)}</a></p>
+<p style="margin:24px 0"><a href="${escapeHtml(SITE + item.link)}" style="background:#0f766e;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">${escapeHtml(texts.open)}</a></p>
 <hr style="border:none;border-top:1px solid #eee;margin:28px 0">
-<p style="color:#767676;font-size:12px">${item.kind === "job_expiring" ? "" : escapeHtml(texts.reason)} <a href="${unsubscribeUrl(item)}" style="color:#767676">${escapeHtml(texts.stop)}</a></p></div>`;
+<p style="color:#6b6b6b;font-size:12px">${item.kind === "job_expiring" ? "" : escapeHtml(texts.reason)} <a href="${unsubscribeUrl(item)}" style="color:#6b6b6b">${escapeHtml(texts.stop)}</a></p></div>`;
 }
 
 const unsubscribeUrl = (item: Notification): string =>

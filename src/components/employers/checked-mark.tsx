@@ -18,11 +18,11 @@ function Mark({ since }: { since: string }) {
   }
   return (
     <details className="mt-2 text-sm" data-testid="checked-employer">
-      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-medium text-green-800">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-medium text-success">
         <BadgeCheck aria-hidden className="size-5 shrink-0" />
         {t("check.badge")}
       </summary>
-      <p className="max-w-prose text-slate-700">
+      <p className="max-w-prose text-foreground">
         {t("check.badgeText", {
           date: new Date(`${since}T12:00:00`).toLocaleDateString(i18n.language),
         })}

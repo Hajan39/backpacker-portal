@@ -100,7 +100,9 @@ const ListingDetailPage: React.FC = () => {
     return (
       <PageLayout title={t("listings.detail.title", "Listing Details")}>
         <div className="flex items-center justify-center py-12">
-          <p className="text-gray-500">{t("listings.detail.loading")}</p>
+          <p className="text-muted-foreground">
+            {t("listings.detail.loading")}
+          </p>
         </div>
       </PageLayout>
     );
@@ -109,7 +111,7 @@ const ListingDetailPage: React.FC = () => {
   if (!listing) {
     return (
       <PageLayout title={t("listings.detail.title", "Listing Details")}>
-        <div className="rounded-lg bg-red-50 p-4 text-red-800">
+        <div className="rounded-lg bg-danger-soft p-4 text-danger">
           <p>{t("listings.detail.notFound")}</p>
           {!currentUser && (
             <Button
@@ -143,7 +145,7 @@ const ListingDetailPage: React.FC = () => {
   if (!(isOwner || isForSale || forRent || hasPendingTransfer)) {
     return (
       <PageLayout title={t("listings.detail.title", "Listing Details")}>
-        <div className="rounded-lg bg-yellow-50 p-4 text-yellow-800">
+        <div className="rounded-lg bg-warning-soft p-4 text-warning">
           {t(
             "listings.detail.notAvailable",
             "This listing is not currently available."
@@ -212,12 +214,12 @@ const ListingDetailPage: React.FC = () => {
         </Button>
 
         {/* Main Content */}
-        <div className="overflow-hidden rounded-lg bg-white shadow">
+        <div className="overflow-hidden rounded-lg bg-card shadow">
           {/* Images Gallery */}
           <div className="relative">
             {listing.photos && listing.photos.length > 0 ? (
               <div className="grid grid-cols-1 gap-1 md:grid-cols-2">
-                <div className="aspect-video bg-gray-200 md:aspect-square">
+                <div className="aspect-video bg-muted-strong md:aspect-square">
                   <img
                     alt={listing.title}
                     className="h-full w-full object-cover"
@@ -229,7 +231,10 @@ const ListingDetailPage: React.FC = () => {
                 {listing.photos.length > 1 && (
                   <div className="hidden grid-cols-2 gap-1 md:grid">
                     {listing.photos.slice(1, 5).map((photo) => (
-                      <div className="aspect-square bg-gray-200" key={photo}>
+                      <div
+                        className="aspect-square bg-muted-strong"
+                        key={photo}
+                      >
                         <img
                           alt={listing.title}
                           className="h-full w-full object-cover"
@@ -244,12 +249,12 @@ const ListingDetailPage: React.FC = () => {
                 )}
               </div>
             ) : (
-              <div className="flex aspect-video items-center justify-center bg-gray-200">
-                <Package className="h-16 w-16 text-gray-500" />
+              <div className="flex aspect-video items-center justify-center bg-muted-strong">
+                <Package className="h-16 w-16 text-muted-foreground" />
               </div>
             )}
             {listing.sale?.is_top && (
-              <Badge className="absolute top-4 right-4 bg-yellow-500">
+              <Badge className="absolute top-4 right-4 bg-warning">
                 {t("listings.card.featured", "Featured")}
               </Badge>
             )}
@@ -259,7 +264,7 @@ const ListingDetailPage: React.FC = () => {
             {/* Header */}
             <div className="mb-6 flex items-start justify-between">
               <div className="min-w-0 flex-1">
-                <h1 className="mb-3 font-bold text-3xl text-gray-900">
+                <h1 className="mb-3 font-bold text-3xl text-foreground">
                   {listing.title}
                 </h1>
                 <div className="flex flex-wrap items-center gap-2">
@@ -301,13 +306,13 @@ const ListingDetailPage: React.FC = () => {
 
             {/* Price */}
             {isForSale && listing.sale && (
-              <div className="mb-6 rounded-lg bg-blue-50 p-4">
-                <div className="mb-1 text-gray-600 text-sm">
+              <div className="mb-6 rounded-lg bg-info-soft p-4">
+                <div className="mb-1 text-muted-foreground text-sm">
                   {t("listings.detail.price", "Price")}
                 </div>
                 <PriceDisplay
                   amount={listing.sale.price}
-                  className="text-4xl text-blue-600"
+                  className="text-4xl text-primary"
                   currency={listing.sale.currency as CurrencyCode}
                   variant="native"
                 />
@@ -319,20 +324,20 @@ const ListingDetailPage: React.FC = () => {
               (listing.locations && listing.locations.length > 0)) && (
               <div className="mb-6">
                 <div className="mb-4 flex items-start gap-2">
-                  <MapPin className="mt-0.5 h-5 w-5 text-gray-500" />
+                  <MapPin className="mt-0.5 h-5 w-5 text-muted-foreground" />
                   <div className="flex-1">
                     <h3 className="mb-1 font-semibold text-lg">
                       {t("listings.detail.location")}
                     </h3>
                     {listing.primary_location && (
-                      <p className="text-gray-700">
+                      <p className="text-foreground">
                         {listing.primary_location.city}
                         {listing.primary_location.country &&
                           `, ${listing.primary_location.country}`}
                       </p>
                     )}
                     {listing.locations && listing.locations.length > 1 && (
-                      <p className="mt-1 text-gray-500 text-sm">
+                      <p className="mt-1 text-muted-foreground text-sm">
                         {t("listings.detail.locationsAvailable", {
                           count: listing.locations.length,
                         })}
@@ -373,13 +378,13 @@ const ListingDetailPage: React.FC = () => {
 
             {/* Vehicle Details */}
             {listing.category === "vehicle" && listing.vehicle_details && (
-              <div className="mb-6 rounded-lg bg-gray-50 p-4">
+              <div className="mb-6 rounded-lg bg-muted p-4">
                 <h3 className="mb-3 font-semibold text-lg">
                   {t("listings.detail.vehicleDetails")}
                 </h3>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
                   <div>
-                    <span className="text-gray-500 text-sm">
+                    <span className="text-muted-foreground text-sm">
                       {t("listings.detail.make")}
                     </span>
                     <p className="font-medium">
@@ -387,7 +392,7 @@ const ListingDetailPage: React.FC = () => {
                     </p>
                   </div>
                   <div>
-                    <span className="text-gray-500 text-sm">
+                    <span className="text-muted-foreground text-sm">
                       {t("listings.detail.model")}
                     </span>
                     <p className="font-medium">
@@ -395,7 +400,7 @@ const ListingDetailPage: React.FC = () => {
                     </p>
                   </div>
                   <div>
-                    <span className="text-gray-500 text-sm">
+                    <span className="text-muted-foreground text-sm">
                       {t("listings.detail.year")}
                     </span>
                     <p className="font-medium">
@@ -404,7 +409,7 @@ const ListingDetailPage: React.FC = () => {
                   </div>
                   {listing.vehicle_details.mileage_km && (
                     <div>
-                      <span className="text-gray-500 text-sm">
+                      <span className="text-muted-foreground text-sm">
                         {t("listings.detail.mileage")}
                       </span>
                       <p className="font-medium">
@@ -417,7 +422,7 @@ const ListingDetailPage: React.FC = () => {
                   )}
                   {isOwner && listing.vehicle_details.vin && (
                     <div>
-                      <span className="text-gray-500 text-sm">
+                      <span className="text-muted-foreground text-sm">
                         {t("listings.detail.vin")}
                       </span>
                       <p className="font-medium text-xs">
@@ -427,7 +432,7 @@ const ListingDetailPage: React.FC = () => {
                   )}
                   {listing.vehicle_details.inspection_valid_until && (
                     <div>
-                      <span className="text-gray-500 text-sm">
+                      <span className="text-muted-foreground text-sm">
                         {t("listings.detail.inspectionValid")}
                       </span>
                       <p className="font-medium">
@@ -441,7 +446,7 @@ const ListingDetailPage: React.FC = () => {
                 {listing.vehicle_details.equipment &&
                   listing.vehicle_details.equipment.length > 0 && (
                     <div className="mt-4">
-                      <span className="text-gray-500 text-sm">
+                      <span className="text-muted-foreground text-sm">
                         {t("listings.detail.equipment")}
                       </span>
                       <div className="mt-2 flex flex-wrap gap-2">
@@ -455,10 +460,10 @@ const ListingDetailPage: React.FC = () => {
                   )}
                 {listing.vehicle_details.inspection_notes && (
                   <div className="mt-4">
-                    <span className="text-gray-500 text-sm">
+                    <span className="text-muted-foreground text-sm">
                       {t("listings.detail.inspectionNotes")}
                     </span>
-                    <p className="mt-1 text-gray-700">
+                    <p className="mt-1 text-foreground">
                       {listing.vehicle_details.inspection_notes}
                     </p>
                   </div>
@@ -488,13 +493,13 @@ const ListingDetailPage: React.FC = () => {
               <h3 className="mb-2 font-semibold text-lg">
                 {t("listings.detail.description")}
               </h3>
-              <p className="whitespace-pre-wrap text-gray-700">
+              <p className="whitespace-pre-wrap text-foreground">
                 {listing.description}
               </p>
             </div>
 
             {/* Created date */}
-            <div className="mb-6 flex items-center gap-1 text-gray-500 text-sm">
+            <div className="mb-6 flex items-center gap-1 text-muted-foreground text-sm">
               <Calendar className="h-4 w-4" />
               <span>
                 {t("listings.detail.listedOn")}{" "}
@@ -528,7 +533,7 @@ const ListingDetailPage: React.FC = () => {
                         {t("listings.detail.seller")}
                       </h3>
                       <Link
-                        className="font-medium text-blue-600 hover:underline"
+                        className="font-medium text-primary hover:underline"
                         params={{ uid: listing.owner_id }}
                         to="/users/$uid"
                       >
@@ -566,8 +571,8 @@ const ListingDetailPage: React.FC = () => {
                         <Card
                           className={
                             myOffer.status === "accepted"
-                              ? "border-green-200 bg-green-50"
-                              : "border-primary-200 bg-primary-50"
+                              ? "border-success-line bg-success-soft"
+                              : "border-primary-line bg-primary-soft"
                           }
                         >
                           <CardContent className="pt-4">
@@ -575,12 +580,12 @@ const ListingDetailPage: React.FC = () => {
                               <div className="flex-1">
                                 <div className="flex items-center gap-2">
                                   {myOffer.status === "pending" && (
-                                    <Clock className="h-5 w-5 text-orange-500" />
+                                    <Clock className="h-5 w-5 text-warning" />
                                   )}
                                   {myOffer.status === "accepted" && (
-                                    <CheckCircle className="h-5 w-5 text-green-500" />
+                                    <CheckCircle className="h-5 w-5 text-success" />
                                   )}
-                                  <span className="font-semibold text-gray-900">
+                                  <span className="font-semibold text-foreground">
                                     {t(
                                       "listings.detail.yourOffer",
                                       "Your Offer"
@@ -593,7 +598,7 @@ const ListingDetailPage: React.FC = () => {
                                       locale
                                     )}
                                   </span>
-                                  <span className="text-gray-600">
+                                  <span className="text-muted-foreground">
                                     {myOffer.currency}
                                   </span>
                                   {myOffer.status === "pending" && (
@@ -605,7 +610,7 @@ const ListingDetailPage: React.FC = () => {
                                     </Badge>
                                   )}
                                   {myOffer.status === "accepted" && (
-                                    <Badge className="ml-2 bg-green-100 text-green-800">
+                                    <Badge className="ml-2 bg-success-soft text-success">
                                       {t(
                                         "listings.offers.status.accepted",
                                         "Accepted"
@@ -614,11 +619,11 @@ const ListingDetailPage: React.FC = () => {
                                   )}
                                 </div>
                                 {myOffer.message && (
-                                  <p className="mt-2 text-gray-600 text-sm">
+                                  <p className="mt-2 text-muted-foreground text-sm">
                                     {myOffer.message}
                                   </p>
                                 )}
-                                <p className="mt-2 text-gray-500 text-xs">
+                                <p className="mt-2 text-muted-foreground text-xs">
                                   {t("listings.detail.offeredOn", "Offered on")}{" "}
                                   {new Date(
                                     myOffer.created_at || ""
@@ -645,18 +650,18 @@ const ListingDetailPage: React.FC = () => {
                     {isForSale && myOffer && myOffer.status === "rejected" && (
                       <>
                         {/* Show rejected offer with option to make new one */}
-                        <Card className="border-red-200 bg-red-50">
+                        <Card className="border-danger-line bg-danger-soft">
                           <CardContent className="pt-4">
                             <div className="flex items-start gap-3">
-                              <XCircle className="h-5 w-5 shrink-0 text-red-500" />
+                              <XCircle className="h-5 w-5 shrink-0 text-danger" />
                               <div className="flex-1">
-                                <div className="font-semibold text-gray-900">
+                                <div className="font-semibold text-foreground">
                                   {t(
                                     "listings.detail.offerRejected",
                                     "Your offer was rejected"
                                   )}
                                 </div>
-                                <p className="mt-1 text-gray-600 text-sm">
+                                <p className="mt-1 text-muted-foreground text-sm">
                                   {t(
                                     "listings.detail.rejectedOffer",
                                     "Offered"
@@ -665,7 +670,7 @@ const ListingDetailPage: React.FC = () => {
                                   {myOffer.offered_price.toLocaleString(locale)}{" "}
                                   {myOffer.currency}
                                 </p>
-                                <p className="mt-1 text-gray-500 text-xs">
+                                <p className="mt-1 text-muted-foreground text-xs">
                                   {new Date(
                                     myOffer.created_at || ""
                                   ).toLocaleDateString(locale)}

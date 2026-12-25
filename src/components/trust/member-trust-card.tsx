@@ -16,10 +16,10 @@ function Signal({
 }) {
   return (
     <li className="flex gap-3">
-      <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary-700" />
+      <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
       <div className="min-w-0">
-        <p className="font-medium text-gray-900">{title}</p>
-        {note && <p className="text-gray-600 text-sm">{note}</p>}
+        <p className="font-medium text-foreground">{title}</p>
+        {note && <p className="text-muted-foreground text-sm">{note}</p>}
       </div>
     </li>
   );
@@ -40,7 +40,7 @@ export function MemberTrustCard({ userId }: { userId: string }) {
   return (
     <Card data-testid="member-trust">
       <CardContent className="space-y-4 pt-6">
-        <h2 className="font-semibold text-gray-900 text-lg">
+        <h2 className="font-semibold text-foreground text-lg">
           {t("trust:trust.title")}
         </h2>
         <ul className="space-y-3">
@@ -85,7 +85,7 @@ export function MemberTrustCard({ userId }: { userId: string }) {
             })}
           />
         </ul>
-        <p className="rounded-xl bg-amber-50 p-3 text-amber-900 text-sm">
+        <p className="rounded-xl bg-warning-soft p-3 text-sm text-warning">
           {t("trust:trust.note")}
         </p>
       </CardContent>

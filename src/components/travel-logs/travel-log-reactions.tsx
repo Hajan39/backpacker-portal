@@ -94,8 +94,8 @@ export function TravelLogReactions({
             aria-label={`${emoji} ${count}`}
             className={`flex items-center gap-1.5 rounded-full border px-3 py-2 text-sm transition-colors ${
               reacted
-                ? "border-primary-300 bg-primary-50 text-primary-700"
-                : "border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:bg-gray-50"
+                ? "border-primary-line bg-primary-soft text-primary"
+                : "border-border bg-card text-muted-foreground hover:border-input hover:bg-muted"
             } ${currentUser ? "cursor-pointer" : "cursor-default"} disabled:opacity-50`}
             disabled={!currentUser || loading === emoji}
             key={emoji}
@@ -108,7 +108,7 @@ export function TravelLogReactions({
         );
       })}
       {!currentUser && (
-        <p className="self-center text-gray-500 text-xs">
+        <p className="self-center text-muted-foreground text-xs">
           {t("reactions.loginToReact", "Sign in to react")}
         </p>
       )}

@@ -22,15 +22,15 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
   const getTypeIcon = (type: string) => {
     switch (type) {
       case "bug":
-        return <Bug className="h-5 w-5 text-red-500" />;
+        return <Bug className="h-5 w-5 text-danger" />;
       case "feature":
-        return <Star className="h-5 w-5 text-yellow-500" />;
+        return <Star className="h-5 w-5 text-warning" />;
       case "improvement":
-        return <Settings className="h-5 w-5 text-blue-500" />;
+        return <Settings className="h-5 w-5 text-primary" />;
       case "question":
-        return <MessageSquare className="h-5 w-5 text-green-500" />;
+        return <MessageSquare className="h-5 w-5 text-success" />;
       default:
-        return <Settings className="h-5 w-5 text-gray-500" />;
+        return <Settings className="h-5 w-5 text-muted-foreground" />;
     }
   };
 
@@ -98,19 +98,19 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
 
   const getPriorityColor = (priority: string | null): string => {
     if (!priority) {
-      return "bg-yellow-100 text-yellow-800";
+      return "bg-warning-soft text-warning";
     }
     switch (priority) {
       case "low":
-        return "bg-green-100 text-green-800";
+        return "bg-success-soft text-success";
       case "medium":
-        return "bg-yellow-100 text-yellow-800";
+        return "bg-warning-soft text-warning";
       case "high":
-        return "bg-orange-100 text-orange-800";
+        return "bg-warning-soft text-warning";
       case "critical":
-        return "bg-red-100 text-red-800";
+        return "bg-danger-soft text-danger";
       default:
-        return "bg-gray-100 text-gray-800";
+        return "bg-muted text-foreground";
     }
   };
 
@@ -136,21 +136,21 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
 
   const getStatusColor = (status: string | null): string => {
     if (!status) {
-      return "bg-blue-100 text-blue-800";
+      return "bg-info-soft text-info";
     }
     switch (status) {
       case "submitted":
-        return "bg-blue-100 text-blue-800";
+        return "bg-info-soft text-info";
       case "under_review":
-        return "bg-yellow-100 text-yellow-800";
+        return "bg-warning-soft text-warning";
       case "in_progress":
-        return "bg-orange-100 text-orange-800";
+        return "bg-warning-soft text-warning";
       case "completed":
-        return "bg-green-100 text-green-800";
+        return "bg-success-soft text-success";
       case "rejected":
-        return "bg-red-100 text-red-800";
+        return "bg-danger-soft text-danger";
       default:
-        return "bg-gray-100 text-gray-800";
+        return "bg-muted text-foreground";
     }
   };
 
@@ -165,14 +165,14 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
         <div className="flex items-start gap-3">
           {getTypeIcon(feedback.type)}
           <div className="flex-1">
-            <h3 className="font-semibold text-lg text-primary-800">
+            <h3 className="font-semibold text-lg text-primary">
               {feedback.title}
             </h3>
             <div className="mt-2 flex flex-wrap gap-2">
-              <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-1 font-medium text-blue-800 text-xs">
+              <span className="inline-flex items-center rounded-full bg-info-soft px-2 py-1 font-medium text-info text-xs">
                 {getTypeLabel(feedback.type)}
               </span>
-              <span className="inline-flex items-center rounded-full bg-purple-100 px-2 py-1 font-medium text-purple-800 text-xs">
+              <span className="inline-flex items-center rounded-full bg-accent-soft px-2 py-1 font-medium text-accent text-xs">
                 {getCategoryLabel(feedback.category)}
               </span>
               <span
@@ -191,10 +191,10 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
 
         {/* Description */}
         <div>
-          <h4 className="mb-2 font-medium text-primary-800">
+          <h4 className="mb-2 font-medium text-primary">
             {t("feedback.description", "Description")}
           </h4>
-          <p className="whitespace-pre-wrap text-primary-700">
+          <p className="whitespace-pre-wrap text-primary">
             {feedback.description}
           </p>
         </div>
@@ -202,13 +202,13 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
         {/* Tags */}
         {feedback.tags && feedback.tags.length > 0 && (
           <div>
-            <h4 className="mb-2 font-medium text-primary-800">
+            <h4 className="mb-2 font-medium text-primary">
               {t("feedback.tags", "Tags")}
             </h4>
             <div className="flex flex-wrap gap-2">
               {feedback.tags.map((tag: string) => (
                 <span
-                  className="inline-flex items-center rounded-full bg-gray-100 px-2 py-1 font-medium text-gray-800 text-xs"
+                  className="inline-flex items-center rounded-full bg-muted px-2 py-1 font-medium text-foreground text-xs"
                   key={tag}
                 >
                   {tag}
@@ -219,7 +219,7 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
         )}
 
         {/* Stats */}
-        <div className="flex items-center gap-6 border-gray-200 border-t pt-4 text-gray-500 text-sm">
+        <div className="flex items-center gap-6 border-border border-t pt-4 text-muted-foreground text-sm">
           <div className="flex items-center gap-1">
             <span>👍 {feedback.upvotes || 0}</span>
           </div>

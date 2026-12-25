@@ -121,21 +121,21 @@ const MyTravelPlansPage: React.FC = () => {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {plans.map((plan: TravelPlan) => (
             <div
-              className="group relative rounded-xl border bg-white p-4 shadow-sm transition-all hover:shadow-md"
+              className="group relative rounded-xl border bg-card p-4 shadow-sm transition-all hover:shadow-md"
               key={plan.id}
             >
               <div className="mb-2 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   {plan.visibility === "PUBLIC" ? (
-                    <Eye className="h-4 w-4 text-green-600" />
+                    <Eye className="h-4 w-4 text-success" />
                   ) : (
-                    <EyeOff className="h-4 w-4 text-gray-600" />
+                    <EyeOff className="h-4 w-4 text-muted-foreground" />
                   )}
                   <span
                     className={`font-medium text-xs ${
                       plan.visibility === "PUBLIC"
-                        ? "text-green-600"
-                        : "text-gray-600"
+                        ? "text-success"
+                        : "text-muted-foreground"
                     }`}
                   >
                     {plan.visibility === "PUBLIC"
@@ -145,7 +145,7 @@ const MyTravelPlansPage: React.FC = () => {
                 </div>
                 <div className="flex gap-2 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
                   <Link
-                    className="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-600"
+                    className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-muted-foreground"
                     params={{ id: plan.id }}
                     title={t("travel.actions.edit", "Edit plan")}
                     to="/me/travel/$id"
@@ -153,7 +153,7 @@ const MyTravelPlansPage: React.FC = () => {
                     <Edit className="h-4 w-4" />
                   </Link>
                   <button
-                    className="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-red-600"
+                    className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-danger"
                     onClick={() => handleDeletePlan(plan.id)}
                     title={t("travel.actions.delete", "Delete plan")}
                     type="button"
@@ -163,21 +163,21 @@ const MyTravelPlansPage: React.FC = () => {
                 </div>
               </div>
 
-              <h3 className="mb-2 line-clamp-2 font-semibold text-gray-900">
+              <h3 className="mb-2 line-clamp-2 font-semibold text-foreground">
                 {plan.title}
               </h3>
 
               {plan.destinations && plan.destinations.length > 0 && (
-                <div className="mb-2 flex items-center gap-2 text-gray-600 text-sm">
-                  <MapPin className="h-4 w-4 text-gray-500" />
+                <div className="mb-2 flex items-center gap-2 text-muted-foreground text-sm">
+                  <MapPin className="h-4 w-4 text-muted-foreground" />
                   <span className="line-clamp-1">
                     {plan.destinations?.join(" • ")}
                   </span>
                 </div>
               )}
 
-              <div className="mb-2 flex items-center gap-2 text-gray-600 text-sm">
-                <Calendar className="h-4 w-4 text-gray-500" />
+              <div className="mb-2 flex items-center gap-2 text-muted-foreground text-sm">
+                <Calendar className="h-4 w-4 text-muted-foreground" />
                 <span>
                   {formatDate(plan.start_date) || "—"} –{" "}
                   {formatDate(plan.end_date) || "—"}
@@ -186,7 +186,7 @@ const MyTravelPlansPage: React.FC = () => {
 
               <div className="mt-4">
                 <button
-                  className="w-full rounded-lg border border-primary-200 bg-primary-50 px-3 py-2 font-medium text-primary-700 text-sm hover:bg-primary-100"
+                  className="w-full rounded-lg border border-primary-line bg-primary-soft px-3 py-2 font-medium text-primary text-sm hover:bg-primary-soft"
                   onClick={() =>
                     navigate({
                       to: "/travel/$planId",

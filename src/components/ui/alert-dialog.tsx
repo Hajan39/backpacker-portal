@@ -32,9 +32,9 @@ export const AlertDialog: React.FC<AlertDialogProps> = ({
 
   const getIcon = () => {
     if (variant === "warning" || variant === "error") {
-      return <AlertTriangle className="h-6 w-6 text-amber-700" />;
+      return <AlertTriangle className="h-6 w-6 text-warning" />;
     }
-    return <Info className="h-6 w-6 text-blue-600" />;
+    return <Info className="h-6 w-6 text-primary" />;
   };
 
   return (
@@ -91,7 +91,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         <DialogHeader>
           <div className="flex items-center gap-3">
             {variant === "destructive" && (
-              <AlertTriangle className="h-6 w-6 text-red-600" />
+              <AlertTriangle className="h-6 w-6 text-danger" />
             )}
             <DialogTitle>{title}</DialogTitle>
           </div>

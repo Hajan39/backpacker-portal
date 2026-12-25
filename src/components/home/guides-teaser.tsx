@@ -18,15 +18,15 @@ export function GuidesTeaser() {
       aria-labelledby="home-guides"
       className="mx-auto max-w-5xl px-4 py-4 sm:px-6"
     >
-      <div className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm sm:p-6">
+      <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <h2
-          className="flex items-center gap-2 font-bold text-slate-900 text-xl"
+          className="flex items-center gap-2 font-bold text-foreground text-xl"
           id="home-guides"
         >
-          <BookOpen aria-hidden="true" className="size-5 text-primary-800" />
+          <BookOpen aria-hidden="true" className="size-5 text-primary" />
           {t("homepage.guides.title", "Working holiday guides")}
         </h2>
-        <p className="mt-1 text-slate-600 text-sm">
+        <p className="mt-1 text-muted-foreground text-sm">
           {t(
             "homepage.guides.text",
             "Read about visas and seasonal work before you go."
@@ -36,7 +36,7 @@ export function GuidesTeaser() {
           {COUNTRIES.map((code) => (
             <li key={code}>
               <a
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 px-4 font-medium text-slate-800 text-sm hover:border-primary-400"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-input px-4 font-medium text-foreground text-sm hover:border-primary"
                 href={guideHref(GUIDE_SLUGS[code])}
               >
                 <span aria-hidden="true">{countryFlag(code)}</span>
@@ -46,7 +46,7 @@ export function GuidesTeaser() {
           ))}
           <li>
             <a
-              className="inline-flex min-h-11 items-center px-2 font-semibold text-primary-800 text-sm underline underline-offset-2"
+              className="inline-flex min-h-11 items-center px-2 font-semibold text-primary text-sm underline underline-offset-2"
               href="/guides"
             >
               {t("homepage.guides.all", "All guides")}

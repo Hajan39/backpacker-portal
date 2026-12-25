@@ -17,22 +17,22 @@ type FeedbackDetailModalProps = {
 const FeedbackDetailSkeleton = () => (
   <div className="animate-pulse space-y-4">
     <div className="flex items-start gap-3">
-      <div className="h-5 w-5 rounded bg-gray-200" />
+      <div className="h-5 w-5 rounded bg-muted-strong" />
       <div className="flex-1">
-        <div className="mb-2 h-6 w-3/4 rounded bg-gray-200" />
+        <div className="mb-2 h-6 w-3/4 rounded bg-muted-strong" />
         <div className="flex gap-2">
-          <div className="h-6 w-16 rounded bg-gray-200" />
-          <div className="h-6 w-20 rounded bg-gray-200" />
-          <div className="h-6 w-14 rounded bg-gray-200" />
+          <div className="h-6 w-16 rounded bg-muted-strong" />
+          <div className="h-6 w-20 rounded bg-muted-strong" />
+          <div className="h-6 w-14 rounded bg-muted-strong" />
         </div>
       </div>
     </div>
     <div className="space-y-4">
-      <div className="mb-2 h-4 w-20 rounded bg-gray-200" />
+      <div className="mb-2 h-4 w-20 rounded bg-muted-strong" />
       <div className="space-y-2">
-        <div className="h-4 w-full rounded bg-gray-200" />
-        <div className="h-4 w-4/5 rounded bg-gray-200" />
-        <div className="h-4 w-3/5 rounded bg-gray-200" />
+        <div className="h-4 w-full rounded bg-muted-strong" />
+        <div className="h-4 w-4/5 rounded bg-muted-strong" />
+        <div className="h-4 w-3/5 rounded bg-muted-strong" />
       </div>
     </div>
   </div>

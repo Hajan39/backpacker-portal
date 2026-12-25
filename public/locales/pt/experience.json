@@ -1,0 +1,37 @@
+{
+  "title": "Experiência na estrada",
+  "intro": "Mostre o que você já fez a quem quer ter como companhia de trabalho ou viagem. Nada é público até você ativar.",
+  "sections": {
+    "travel": "Viagens",
+    "work": "Trabalho",
+    "volunteer": "Voluntariado",
+    "skills": "Habilidades"
+  },
+  "selfReported": "Escrito pelo membro, não verificado por nós.",
+  "switches": {
+    "show_logs": "Relatos de viagem públicos",
+    "show_checked": "Empregador verificado por nós",
+    "in_search": "Permitir meu perfil nos buscadores"
+  },
+  "checkedNote": "Verificamos que o membro age em nome desta empresa. Isso não diz nada sobre a qualidade do trabalho.",
+  "nothingShown": "Os outros ainda não veem sua experiência.",
+  "edit": "Editar minha experiência",
+  "shown": "O que os outros veem",
+  "shownNote": "No início tudo fica desativado. Seu perfil também precisa ser público nas configurações.",
+  "careful": "Não escreva telefones, endereços, números de documentos nem nomes de outras pessoas.",
+  "add": "Adicionar experiência",
+  "preview": "Ver meu perfil como os outros",
+  "form": {
+    "section": "Tipo",
+    "title": "O que foi",
+    "titleHint": "Por exemplo: colheita de kiwi, três meses na Patagônia, barista.",
+    "country": "País (opcional)",
+    "from": "Do ano (opcional)",
+    "to": "Até o ano (opcional)",
+    "details": "Mais (opcional)",
+    "detailsHint": "O que você fez e o que aprendeu."
+  },
+  "takenDown": "A moderação retirou isto. Os outros não veem.",
+  "deleteTitle": "Excluir este item?",
+  "failed": "Não funcionou. Tente novamente."
+}

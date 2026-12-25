@@ -85,7 +85,7 @@ export function ApplyJobForm({
       {/* Cover Letter */}
       <div>
         <label
-          className="mb-1 block font-medium text-gray-700 text-sm"
+          className="mb-1 block font-medium text-foreground text-sm"
           htmlFor="cover-letter"
         >
           {t("jobs.apply.coverLetter")} *
@@ -100,7 +100,7 @@ export function ApplyJobForm({
           rows={8}
           value={formData.cover_letter || ""}
         />
-        <p className="mt-1 text-gray-500 text-xs">
+        <p className="mt-1 text-muted-foreground text-xs">
           {t("jobs.apply.coverLetterHint")}
         </p>
       </div>
@@ -108,7 +108,7 @@ export function ApplyJobForm({
       {/* Resume URL */}
       <div>
         <label
-          className="mb-1 block font-medium text-gray-700 text-sm"
+          className="mb-1 block font-medium text-foreground text-sm"
           htmlFor="resume-url"
         >
           {t("jobs.apply.resumeUrl")}
@@ -122,7 +122,7 @@ export function ApplyJobForm({
           type="url"
           value={formData.resume_url || ""}
         />
-        <p className="mt-1 text-gray-500 text-xs">
+        <p className="mt-1 text-muted-foreground text-xs">
           {t("jobs.apply.resumeUrlHint")}
         </p>
       </div>
@@ -131,14 +131,14 @@ export function ApplyJobForm({
 
       <div className="flex gap-3">
         <button
-          className="flex-1 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex-1 rounded bg-primary px-4 py-2 text-white hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
           disabled={loading}
           type="submit"
         >
           {loading ? t("jobs.apply.submitting") : t("jobs.apply.submit")}
         </button>
         <button
-          className="rounded border border-gray-300 px-4 py-2 hover:bg-gray-50"
+          className="rounded border border-input px-4 py-2 hover:bg-muted"
           onClick={handleCancel}
           type="button"
         >

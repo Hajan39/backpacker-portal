@@ -160,7 +160,7 @@ function ChangeDays({ rental }: { rental: Rental }) {
             ).then((done) => done && setOpen(false));
           }}
         >
-          <p className="text-slate-700 text-sm">{t("detail.changeHint")}</p>
+          <p className="text-foreground text-sm">{t("detail.changeHint")}</p>
           <RentalDays
             first={first}
             last={last}
@@ -187,7 +187,7 @@ function Handover({ rental, isOwner }: { rental: Rental; isOwner: boolean }) {
   const [note, setNote] = useState(rental.handover_note ?? "");
   return (
     <section className={cardClass} data-testid="rental-handover">
-      <h2 className="font-semibold text-slate-900 text-xl">
+      <h2 className="font-semibold text-foreground text-xl">
         {t("detail.handover")}
       </h2>
       {isOwner ? (
@@ -213,7 +213,7 @@ function Handover({ rental, isOwner }: { rental: Rental; isOwner: boolean }) {
           </Button>
         </form>
       ) : (
-        <p className="whitespace-pre-line break-words text-slate-800">
+        <p className="whitespace-pre-line break-words text-foreground">
           {rental.handover_note ?? t("detail.handoverNone")}
         </p>
       )}
@@ -231,14 +231,14 @@ function Timeline({
   const { t, i18n } = useTranslation("rentals");
   return (
     <section className={cardClass}>
-      <h2 className="font-semibold text-slate-900 text-xl">
+      <h2 className="font-semibold text-foreground text-xl">
         {t("events.title")}
       </h2>
       <ol className="space-y-2">
         {events.map((event) => (
-          <li className="text-slate-800" key={event.id}>
+          <li className="text-foreground" key={event.id}>
             <span className="font-medium">{t(`events.${event.action}`)}</span>{" "}
-            <span className="text-slate-600 text-sm">
+            <span className="text-muted-foreground text-sm">
               {event.actor_id === null
                 ? t("events.site")
                 : (names[event.actor_id] ?? t("detail.gone"))}
@@ -260,8 +260,8 @@ function Timeline({
 function Fact({ name, children }: { name: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-slate-600 text-sm">{name}</dt>
-      <dd className="break-words text-slate-900">{children}</dd>
+      <dt className="text-muted-foreground text-sm">{name}</dt>
+      <dd className="break-words text-foreground">{children}</dd>
     </div>
   );
 }
@@ -344,7 +344,7 @@ function Detail({
               <Avatar picture={other?.profile_picture ?? null} />
               {otherId ? (
                 <Link
-                  className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-2"
+                  className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2"
                   params={{ uid: otherId }}
                   to="/users/$uid"
                 >
@@ -356,21 +356,21 @@ function Detail({
             </span>
           </Fact>
         </dl>
-        <p className="text-slate-600 text-sm">{t("detail.unpaid")}</p>
+        <p className="text-muted-foreground text-sm">{t("detail.unpaid")}</p>
         {rental.conditions && (
           <div>
-            <h2 className="font-semibold text-slate-900">{t("conditions")}</h2>
-            <p className="whitespace-pre-line break-words text-slate-800">
+            <h2 className="font-semibold text-foreground">{t("conditions")}</h2>
+            <p className="whitespace-pre-line break-words text-foreground">
               {rental.conditions}
             </p>
           </div>
         )}
         {rental.message && (
           <div>
-            <h2 className="font-semibold text-slate-900">
+            <h2 className="font-semibold text-foreground">
               {t("detail.message")}
             </h2>
-            <p className="whitespace-pre-line break-words text-slate-800">
+            <p className="whitespace-pre-line break-words text-foreground">
               {rental.message}
             </p>
           </div>
@@ -379,7 +379,7 @@ function Detail({
           {otherId && <MessageButton memberId={otherId} />}
           {rental.listing_id && (
             <Link
-              className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+              className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
               params={{ listingId: rental.listing_id }}
               to="/marketplace/listings/$listingId"
             >
@@ -431,7 +431,7 @@ const RentalDetailPage: React.FC = () => {
   } else if (query.isError) {
     content = (
       <div className="text-center">
-        <p className="mb-3 text-red-700" role="alert">
+        <p className="mb-3 text-danger" role="alert">
           {t("loadError")}
         </p>
         <Button onClick={() => void query.refetch()} variant="outline">
@@ -440,7 +440,7 @@ const RentalDetailPage: React.FC = () => {
       </div>
     );
   } else if (query.data === null) {
-    content = <p className="text-center text-slate-700">{t("notFound")}</p>;
+    content = <p className="text-center text-foreground">{t("notFound")}</p>;
   }
   const title = query.data?.rental.title ?? t("borrow");
 
@@ -449,7 +449,7 @@ const RentalDetailPage: React.FC = () => {
       <SEOHead description={t("subtitle")} noIndex title={title} />
       <div className="mx-auto max-w-3xl space-y-6">
         <Link
-          className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+          className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
           search={{ tab: "rentals" } as never}
           to="/me/listings"
         >

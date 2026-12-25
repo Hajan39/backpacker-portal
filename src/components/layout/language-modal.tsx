@@ -149,12 +149,12 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
       open={isOpen}
     >
       <DialogContent
-        className="z-100 flex max-h-[calc(100dvh-2rem)] flex-col gap-0 rounded-2xl bg-white p-0 sm:max-w-2xl"
+        className="z-100 flex max-h-[calc(100dvh-2rem)] flex-col gap-0 rounded-2xl bg-card p-0 sm:max-w-2xl"
         onCloseAutoFocus={onCloseAutoFocus}
-        overlayClassName="z-100 bg-slate-900/50"
+        overlayClassName="z-100 bg-black/50"
       >
         <div className="shrink-0 p-6 pr-14 pb-4">
-          <DialogTitle className="text-gray-900 text-xl">
+          <DialogTitle className="text-foreground text-xl">
             {t("navigation.language", "Language")}
           </DialogTitle>
           <DialogDescription className="mt-2">
@@ -171,10 +171,10 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
             {languages.map((language) => (
               <button
                 aria-pressed={currentLanguage === language.code}
-                className={`group flex items-center space-x-3 rounded-lg border p-4 text-left transition-all hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+                className={`group flex items-center space-x-3 rounded-lg border p-4 text-left transition-all hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring ${
                   currentLanguage === language.code
-                    ? "border-primary-500 bg-primary-50"
-                    : "border-gray-200 bg-white"
+                    ? "border-primary bg-primary-soft"
+                    : "border-border bg-card"
                 }`}
                 key={language.code}
                 onClick={() => handleLanguageSelect(language.code)}
@@ -184,20 +184,20 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
                   {language.flag}
                 </span>
                 <span className="flex-1">
-                  <span className="block font-medium text-gray-900">
+                  <span className="block font-medium text-foreground">
                     {language.nativeName}
                   </span>
-                  <span className="block text-gray-600 text-sm">
+                  <span className="block text-muted-foreground text-sm">
                     {language.name}
                   </span>
                   {!HUMAN_LANGUAGES.has(language.code) && (
-                    <span className="block text-amber-800 text-xs">
+                    <span className="block text-warning text-xs">
                       {t("languages.machineTranslated", "Machine translated")}
                     </span>
                   )}
                 </span>
                 {currentLanguage === language.code && (
-                  <span className="h-2 w-2 rounded-full bg-primary-500" />
+                  <span className="h-2 w-2 rounded-full bg-primary" />
                 )}
               </button>
             ))}

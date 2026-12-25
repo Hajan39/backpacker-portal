@@ -63,7 +63,7 @@ export function PlanParticipants({
           <div className="relative">
             <Search
               aria-hidden
-              className="-translate-y-1/2 absolute top-1/2 left-3 h-4 w-4 text-gray-500"
+              className="-translate-y-1/2 absolute top-1/2 left-3 h-4 w-4 text-muted-foreground"
             />
             <Input
               autoComplete="off"
@@ -87,24 +87,21 @@ export function PlanParticipants({
           {search.length >= MIN_SEARCH && isSuccess && (
             <ul className="mt-2 space-y-1">
               {candidates.length === 0 && (
-                <li className="px-3 py-2 text-gray-600 text-sm">
+                <li className="px-3 py-2 text-muted-foreground text-sm">
                   {t("travel.participantSearch.none", "Nobody found")}
                 </li>
               )}
               {candidates.map((profile) => (
                 <li key={profile.id}>
                   <button
-                    className="flex min-h-11 w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm hover:bg-gray-100"
+                    className="flex min-h-11 w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm hover:bg-muted"
                     onClick={() => {
                       setTerm("");
                       void onChange([...ids, profile.id]);
                     }}
                     type="button"
                   >
-                    <UserPlus
-                      aria-hidden
-                      className="h-4 w-4 text-primary-600"
-                    />
+                    <UserPlus aria-hidden className="h-4 w-4 text-primary" />
                     {nameOf(profile)}
                   </button>
                 </li>
@@ -115,7 +112,7 @@ export function PlanParticipants({
       )}
 
       {ids.length === 0 && !onChange && (
-        <p className="text-gray-600 text-sm">
+        <p className="text-muted-foreground text-sm">
           {t("travel.participantSearch.empty", "No participants yet")}
         </p>
       )}
@@ -124,7 +121,7 @@ export function PlanParticipants({
           const name = nameOf(profiles[index]?.data);
           return (
             <li
-              className="flex items-center justify-between gap-2 rounded-md bg-gray-50 px-3 py-2 text-sm"
+              className="flex items-center justify-between gap-2 rounded-md bg-muted px-3 py-2 text-sm"
               key={id}
             >
               <span className="wrap-anywhere min-w-0">{name}</span>

@@ -88,6 +88,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/me/experience",
+      "destination": "/app.html"
+    },
+    {
       "source": "/me/employer",
       "destination": "/app.html"
     },
@@ -337,7 +341,7 @@
     },
     {
       "source": "/users/:uid",
-      "destination": "/app.html"
+      "destination": "/api/render?type=member&id=:uid"
     }
   ],
   "headers": [

@@ -22,7 +22,8 @@ export type DetailType =
   | "travel_log"
   | "travel_plan"
   | "employer"
-  | "question";
+  | "question"
+  | "member";
 
 export type PageMeta = {
   title: string;
@@ -88,6 +89,12 @@ export const TYPE_CONFIG: Record<
       "title,body,country_code,place,tags,answer_count,created_at,top_answers",
     path: "/questions",
   },
+  // Holds only members who let search engines keep their profile.
+  member: {
+    table: "public_portfolios",
+    select: "title,bio,entries",
+    path: "/users",
+  },
 };
 
 /** The same switch the app reads, see src/settings/features.ts. */
@@ -97,6 +104,52 @@ export const featureOn = (feature: string): boolean =>
     .map((id) => id.trim())
     .includes(feature);
 export const employersEnabled = (): boolean => featureOn("employers");
+
+type ShownEntry = {
+  title: string;
+  country_code: string | null;
+  from_year: number | null;
+  to_year: number | null;
+  details: string | null;
+};
+
+function memberMeta(
+  entity: Record<string, unknown>,
+  name: string,
+  canonical: string
+): PageMeta {
+  const bio = (entity.bio as string | null) ?? "";
+  const entries = ((entity.entries as ShownEntry[] | null) ?? []).map((entry) =>
+    [
+      entry.title,
+      countryName(entry.country_code),
+      [entry.from_year, entry.to_year].filter(Boolean).join("–"),
+      entry.details,
+    ]
+      .filter(Boolean)
+      .join(", ")
+  );
+  const description = truncate(bio || entries.join("; "));
+  return {
+    title: name,
+    description,
+    image: DEFAULT_IMAGE,
+    canonical,
+    ogType: "website",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      url: canonical,
+      mainEntity: { "@type": "Person", name, description },
+    },
+    bodyHtml: contentHtml({
+      heading: name,
+      facts: [["Written by", "the member, not checked"]],
+      text: [bio, ...entries].filter(Boolean).join("\n\n"),
+      links: [[`${SITE}/community`, "Community"]],
+    }),
+  };
+}
 
 type TopAnswer = {
   body: string;
@@ -383,6 +436,10 @@ export function buildMeta(
 
   if (type === "employer") {
     return employerMeta(entity, title, canonical);
+  }
+
+  if (type === "member") {
+    return memberMeta(entity, title, canonical);
   }
 
   if (type === "question") {

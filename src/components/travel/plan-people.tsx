@@ -42,7 +42,7 @@ export function PlanPeople({
 
   return (
     <div className="space-y-3">
-      <p className="text-slate-600 text-sm">{t("roleHint")}</p>
+      <p className="text-muted-foreground text-sm">{t("roleHint")}</p>
       <PlanParticipants
         actions={(id) => (
           <>
@@ -60,7 +60,7 @@ export function PlanPeople({
                 <option value="editor">{t("editor")}</option>
               </select>
             ) : (
-              <span className="text-slate-700">
+              <span className="text-foreground">
                 {t(roleOf(id) ?? "viewer")}
               </span>
             )}

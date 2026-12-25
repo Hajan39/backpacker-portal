@@ -32,6 +32,7 @@ import { Route as MarketplaceListingsRouteImport } from './routes/marketplace/li
 import { Route as MarketplaceRentalsRouteImport } from './routes/marketplace/rentals'
 import { Route as MeApplicationsRouteImport } from './routes/me/applications'
 import { Route as MeEmployerRouteImport } from './routes/me/employer'
+import { Route as MeExperienceRouteImport } from './routes/me/experience'
 import { Route as MeFavoritesRouteImport } from './routes/me/favorites'
 import { Route as MeJobsRouteImport } from './routes/me/jobs'
 import { Route as MeListingsRouteImport } from './routes/me/listings'
@@ -259,6 +260,11 @@ const MeApplicationsRoute = MeApplicationsRouteImport.update({
 const MeEmployerRoute = MeEmployerRouteImport.update({
   id: '/me/employer',
   path: '/me/employer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeExperienceRoute = MeExperienceRouteImport.update({
+  id: '/me/experience',
+  path: '/me/experience',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MeFavoritesRoute = MeFavoritesRouteImport.update({
@@ -525,6 +531,7 @@ export interface FileRoutesByFullPath {
   '/marketplace/rentals': typeof MarketplaceRentalsRoute
   '/me/applications': typeof MeApplicationsRoute
   '/me/employer': typeof MeEmployerRoute
+  '/me/experience': typeof MeExperienceRoute
   '/me/favorites': typeof MeFavoritesRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
@@ -599,6 +606,7 @@ export interface FileRoutesByTo {
   '/marketplace/rentals': typeof MarketplaceRentalsRoute
   '/me/applications': typeof MeApplicationsRoute
   '/me/employer': typeof MeEmployerRoute
+  '/me/experience': typeof MeExperienceRoute
   '/me/favorites': typeof MeFavoritesRoute
   '/me/messages': typeof MeMessagesRoute
   '/me/notifications': typeof MeNotificationsRoute
@@ -675,6 +683,7 @@ export interface FileRoutesById {
   '/marketplace/rentals': typeof MarketplaceRentalsRoute
   '/me/applications': typeof MeApplicationsRoute
   '/me/employer': typeof MeEmployerRoute
+  '/me/experience': typeof MeExperienceRoute
   '/me/favorites': typeof MeFavoritesRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
@@ -754,6 +763,7 @@ export interface FileRouteTypes {
     | '/marketplace/rentals'
     | '/me/applications'
     | '/me/employer'
+    | '/me/experience'
     | '/me/favorites'
     | '/me/jobs'
     | '/me/listings'
@@ -828,6 +838,7 @@ export interface FileRouteTypes {
     | '/marketplace/rentals'
     | '/me/applications'
     | '/me/employer'
+    | '/me/experience'
     | '/me/favorites'
     | '/me/messages'
     | '/me/notifications'
@@ -903,6 +914,7 @@ export interface FileRouteTypes {
     | '/marketplace/rentals'
     | '/me/applications'
     | '/me/employer'
+    | '/me/experience'
     | '/me/favorites'
     | '/me/jobs'
     | '/me/listings'
@@ -978,6 +990,7 @@ export interface RootRouteChildren {
   EmployersReviewRoute: typeof EmployersReviewRoute
   MeApplicationsRoute: typeof MeApplicationsRoute
   MeEmployerRoute: typeof MeEmployerRoute
+  MeExperienceRoute: typeof MeExperienceRoute
   MeFavoritesRoute: typeof MeFavoritesRoute
   MeJobsRoute: typeof MeJobsRouteWithChildren
   MeListingsRoute: typeof MeListingsRouteWithChildren
@@ -1244,6 +1257,13 @@ declare module '@tanstack/react-router' {
       path: '/me/employer'
       fullPath: '/me/employer'
       preLoaderRoute: typeof MeEmployerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me/experience': {
+      id: '/me/experience'
+      path: '/me/experience'
+      fullPath: '/me/experience'
+      preLoaderRoute: typeof MeExperienceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/me/favorites': {
@@ -1648,6 +1668,7 @@ const rootRouteChildren: RootRouteChildren = {
   EmployersReviewRoute: EmployersReviewRoute,
   MeApplicationsRoute: MeApplicationsRoute,
   MeEmployerRoute: MeEmployerRoute,
+  MeExperienceRoute: MeExperienceRoute,
   MeFavoritesRoute: MeFavoritesRoute,
   MeJobsRoute: MeJobsRouteWithChildren,
   MeListingsRoute: MeListingsRouteWithChildren,

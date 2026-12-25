@@ -9,26 +9,26 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
         primary:
-          "bg-primary-600 text-white shadow-md hover:bg-primary-700 hover:shadow-lg",
+          "bg-primary text-white shadow-md hover:bg-primary-hover hover:shadow-lg",
         secondary:
-          "bg-secondary-700 text-white shadow-md hover:bg-secondary-800 hover:shadow-lg",
+          "bg-accent text-white shadow-md hover:bg-accent-hover hover:shadow-lg",
         amber:
-          "bg-amber-700 text-white shadow-md hover:bg-amber-800 hover:shadow-lg",
+          "bg-accent text-white shadow-md hover:bg-accent-hover hover:shadow-lg",
         success:
-          "bg-success-700 text-white shadow-md hover:bg-success-800 hover:shadow-lg",
+          "bg-success text-white shadow-md hover:bg-success-hover hover:shadow-lg",
         error:
-          "bg-error-600 text-white shadow-md hover:bg-error-700 hover:shadow-lg",
+          "bg-danger text-white shadow-md hover:bg-danger-hover hover:shadow-lg",
         warning:
-          "bg-warning-700 text-white shadow-md hover:bg-warning-800 hover:shadow-lg",
+          "bg-warning text-white shadow-md hover:bg-warning-hover hover:shadow-lg",
         destructive:
-          "border-2 border-red-500 bg-white text-red-600 hover:bg-red-50",
+          "border-2 border-danger bg-card text-danger hover:bg-danger-soft",
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "border border-input bg-background hover:bg-muted-strong hover:text-foreground",
         transparent:
           "border border-white/30 bg-transparent text-white backdrop-blur-sm hover:border-white/50 hover:bg-white/10",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+        ghost: "hover:bg-muted-strong hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

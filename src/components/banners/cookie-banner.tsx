@@ -95,24 +95,24 @@ const CookieBanner: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-x-2 bottom-[calc(var(--bottom-nav-height)+var(--apply-bar-height)+env(safe-area-inset-bottom)+0.5rem)] z-50 max-h-[70dvh] overflow-y-auto rounded-2xl border border-slate-200/70 bg-white p-3 shadow-lg sm:right-6 sm:left-auto sm:w-96 sm:p-4 lg:bottom-6"
+      className="fixed inset-x-2 bottom-[calc(var(--bottom-nav-height)+var(--apply-bar-height)+env(safe-area-inset-bottom)+0.5rem)] z-50 max-h-[70dvh] overflow-y-auto rounded-2xl border border-border bg-card p-3 shadow-lg sm:right-6 sm:left-auto sm:w-96 sm:p-4 lg:bottom-6"
       data-cookie-banner
     >
       <button
         aria-label={t("gdpr.cookieBanner.dismiss", "Dismiss cookie banner")}
-        className="absolute top-1 right-1 touch-manipulation rounded-full p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+        className="absolute top-1 right-1 touch-manipulation rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-muted-foreground"
         onClick={handleDismiss}
         type="button"
       >
         <X className="h-4 w-4" />
       </button>
-      <p className="mb-2.5 pr-7 text-slate-600 text-xs leading-5 sm:text-sm">
+      <p className="mb-2.5 pr-7 text-muted-foreground text-xs leading-5 sm:text-sm">
         {t(
           "gdpr.cookieBanner.shortDescription",
           "We use cookies to improve your experience."
         )}{" "}
         <Link
-          className="inline-flex min-h-6 items-center whitespace-nowrap px-1 text-slate-600 underline hover:text-primary-900"
+          className="inline-flex min-h-6 items-center whitespace-nowrap px-1 text-muted-foreground underline hover:text-primary"
           to="/legal/privacy-policy"
         >
           {t("gdpr.cookieBanner.privacyPolicy", "Privacy Policy")}
@@ -120,7 +120,7 @@ const CookieBanner: React.FC = () => {
         {" · "}
         <button
           aria-expanded={showPreferences}
-          className="inline-flex min-h-6 items-center whitespace-nowrap px-1 font-medium text-primary-900 underline hover:text-primary-700"
+          className="inline-flex min-h-6 items-center whitespace-nowrap px-1 font-medium text-primary underline hover:text-primary"
           onClick={() => setShowPreferences((value) => !value)}
           type="button"
         >
@@ -130,7 +130,7 @@ const CookieBanner: React.FC = () => {
       {showPreferences && <CookiePreferences onSave={handleSavePreferences} />}
       <div className="grid grid-cols-2 gap-2">
         <Button
-          className="h-10 rounded-xl bg-primary-900 hover:bg-primary-950"
+          className="h-10 rounded-xl bg-primary hover:bg-primary-hover"
           onClick={handleAcceptAll}
           size="sm"
         >

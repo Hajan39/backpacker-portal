@@ -211,15 +211,17 @@ const LoadedProfileForm: React.FC<
     <div className="mx-auto max-w-5xl space-y-6 p-4 md:p-6">
       {/* Header */}
       <div className="text-center md:text-left">
-        <h1 className="font-bold text-3xl text-gray-900 md:text-4xl">
+        <h1 className="font-bold text-3xl text-foreground md:text-4xl">
           {t("profile.editProfile")}
         </h1>
-        <p className="mt-2 text-gray-600">{t("profile.profileDescription")}</p>
+        <p className="mt-2 text-muted-foreground">
+          {t("profile.profileDescription")}
+        </p>
       </div>
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-4">
-          <p className="text-red-800 text-sm">{error}</p>
+        <div className="rounded-lg border border-danger-line bg-danger-soft p-4">
+          <p className="text-danger text-sm">{error}</p>
         </div>
       )}
 
@@ -235,7 +237,7 @@ const LoadedProfileForm: React.FC<
         <Card className="p-6">
           <div className="flex flex-col items-center space-y-4 md:flex-row md:space-x-6 md:space-y-0">
             <div className="relative">
-              <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-gray-200 bg-gradient-to-br from-primary-400 to-primary-600 shadow-lg">
+              <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-border bg-gradient-to-br from-primary to-primary-hover shadow-lg">
                 {profileImageUrl ? (
                   // biome-ignore lint/correctness/useImageSize: dynamic user profile photo
                   <img
@@ -250,7 +252,7 @@ const LoadedProfileForm: React.FC<
                 )}
               </div>
               <label
-                className="absolute right-0 bottom-0 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-primary-600 shadow-lg transition-all hover:bg-primary-700"
+                className="absolute right-0 bottom-0 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-primary shadow-lg transition-all hover:bg-primary-hover"
                 htmlFor="profile-image"
               >
                 <Upload className="h-5 w-5 text-white" />
@@ -265,10 +267,10 @@ const LoadedProfileForm: React.FC<
               </label>
             </div>
             <div className="flex-1 text-center md:text-left">
-              <h3 className="font-semibold text-gray-900 text-xl">
+              <h3 className="font-semibold text-foreground text-xl">
                 {form.getFieldValue("displayName") || t("profile.displayName")}
               </h3>
-              <p className="mt-1 text-gray-600 text-sm">
+              <p className="mt-1 text-muted-foreground text-sm">
                 {uploadingImage
                   ? t("common.loading")
                   : t("profile.uploadProfilePicture")}
@@ -280,8 +282,8 @@ const LoadedProfileForm: React.FC<
         {/* Basic Information */}
         <Card className="p-6">
           <div className="mb-4 flex items-center space-x-2">
-            <User className="h-5 w-5 text-primary-600" />
-            <h3 className="font-semibold text-gray-900 text-lg">
+            <User className="h-5 w-5 text-primary" />
+            <h3 className="font-semibold text-foreground text-lg">
               {t("profile.basicInfo")}
             </h3>
           </div>
@@ -335,8 +337,8 @@ const LoadedProfileForm: React.FC<
         {/* Location & Travel Info */}
         <Card className="p-6">
           <div className="mb-4 flex items-center space-x-2">
-            <MapPin className="h-5 w-5 text-primary-600" />
-            <h3 className="font-semibold text-gray-900 text-lg">
+            <MapPin className="h-5 w-5 text-primary" />
+            <h3 className="font-semibold text-foreground text-lg">
               {t("profile.locationInfo", "Location & Travel")}
             </h3>
           </div>
@@ -411,8 +413,8 @@ const LoadedProfileForm: React.FC<
         <Card className="p-6">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <Globe className="h-5 w-5 text-primary-600" />
-              <h3 className="font-semibold text-gray-900 text-lg">
+              <Globe className="h-5 w-5 text-primary" />
+              <h3 className="font-semibold text-foreground text-lg">
                 {t("profile.languages")}
               </h3>
             </div>
@@ -430,7 +432,7 @@ const LoadedProfileForm: React.FC<
             {(field) => (
               <div className="space-y-2">
                 {field.state.value.length === 0 ? (
-                  <p className="text-gray-500 text-sm">
+                  <p className="text-muted-foreground text-sm">
                     {t("profile.noLanguages", "No languages added yet")}
                   </p>
                 ) : (
@@ -477,8 +479,8 @@ const LoadedProfileForm: React.FC<
         <Card className="p-6">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <Heart className="h-5 w-5 text-primary-600" />
-              <h3 className="font-semibold text-gray-900 text-lg">
+              <Heart className="h-5 w-5 text-primary" />
+              <h3 className="font-semibold text-foreground text-lg">
                 {t("profile.interests")}
               </h3>
             </div>
@@ -496,7 +498,7 @@ const LoadedProfileForm: React.FC<
             {(field) => (
               <div className="space-y-2">
                 {field.state.value.length === 0 ? (
-                  <p className="text-gray-500 text-sm">
+                  <p className="text-muted-foreground text-sm">
                     {t("profile.noInterests", "No interests added yet")}
                   </p>
                 ) : (
@@ -542,8 +544,8 @@ const LoadedProfileForm: React.FC<
         {/* Social Media */}
         <Card className="p-6">
           <div className="mb-4 flex items-center space-x-2">
-            <Share2 className="h-5 w-5 text-primary-600" />
-            <h3 className="font-semibold text-gray-900 text-lg">
+            <Share2 className="h-5 w-5 text-primary" />
+            <h3 className="font-semibold text-foreground text-lg">
               {t("profile.socialMedia")}
             </h3>
           </div>
@@ -585,11 +587,11 @@ const LoadedProfileForm: React.FC<
         <Card className="p-6">
           <div className="mb-4 flex items-center space-x-2">
             {form.getFieldValue("isPublic") ? (
-              <Eye className="h-5 w-5 text-primary-600" />
+              <Eye className="h-5 w-5 text-primary" />
             ) : (
-              <EyeOff className="h-5 w-5 text-gray-600" />
+              <EyeOff className="h-5 w-5 text-muted-foreground" />
             )}
-            <h3 className="font-semibold text-gray-900 text-lg">
+            <h3 className="font-semibold text-foreground text-lg">
               {t("profile.privacy")}
             </h3>
           </div>
@@ -607,7 +609,7 @@ const LoadedProfileForm: React.FC<
         </Card>
 
         {/* Form Actions */}
-        <div className="sticky bottom-0 z-10 flex justify-end space-x-3 rounded-lg border-t bg-white p-4 shadow-lg md:static md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+        <div className="sticky bottom-0 z-10 flex justify-end space-x-3 rounded-lg border-t bg-card p-4 shadow-lg md:static md:border-0 md:bg-transparent md:p-0 md:shadow-none">
           {onCancel && (
             <Button onClick={onCancel} type="button" variant="outline">
               {t("common.cancel")}

@@ -1,0 +1,178 @@
+/*
+ * All colours of the site: trail green, warm clay and what they mean.
+ * Components use the names (bg-card, text-muted-foreground, border-danger-line)
+ * and never a shade, so light and dark cannot drift apart. docs/design-system.md
+ * lists the pairs with their contrast; tests/unit/theme.test.ts measures them.
+ */
+
+:root {
+  color-scheme: light;
+  /* Surfaces */
+  --background: #f6f8f5;
+  --card: #ffffff;
+  --muted: #eef3ef;
+  --muted-strong: #dde6e0;
+  /* Text */
+  --foreground: #17231f;
+  --muted-foreground: #52645c;
+  /* Lines: decoration, edges of fields (3:1), focus */
+  --border: #d8e2dc;
+  --input: #73877e;
+  --ring: #0f766e;
+  /* Evergreen: links, main buttons */
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-foreground: #ffffff;
+  --primary-text: #115e59;
+  --primary-soft: #e0f2ee;
+  --primary-line: #a3d5cc;
+  /* Clay: a highlight, not a second main colour */
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --accent-foreground: #ffffff;
+  --accent-text: #9a3412;
+  --accent-soft: #fdeee4;
+  --accent-line: #f3bd9d;
+  /* Status */
+  --success: #15803d;
+  --success-hover: #166534;
+  --success-foreground: #ffffff;
+  --success-text: #166534;
+  --success-soft: #dff6e5;
+  --success-line: #a5dcb5;
+  --warning: #a16207;
+  --warning-hover: #854d0e;
+  --warning-foreground: #ffffff;
+  --warning-text: #7a4a06;
+  --warning-soft: #fdf4d3;
+  --warning-line: #ecc94b;
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-foreground: #ffffff;
+  --danger-text: #a51818;
+  --danger-soft: #fdeaea;
+  --danger-line: #f3b4b4;
+  --info: #1d4ed8;
+  --info-hover: #1e40af;
+  --info-foreground: #ffffff;
+  --info-text: #1e40af;
+  --info-soft: #e4edfd;
+  --info-line: #b3cbf7;
+  /* Always dark, in both modes: the footer and heroes with a photo */
+  --night: #17231f;
+  --night-soft: #24352f;
+  --night-line: #3b5048;
+  --night-muted: #b5c6be;
+  --night-primary: #74d8ca;
+  --night-accent: #f7b58f;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0d1715;
+  --card: #14231f;
+  --muted: #1b2d28;
+  --muted-strong: #294039;
+  --foreground: #e8f1ed;
+  --muted-foreground: #a8bbb3;
+  --border: #294039;
+  --input: #6b8479;
+  --ring: #5fd3c4;
+  /* Dark enough for white text; links and focus use the lighter one. */
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-text: #74d8ca;
+  --primary-soft: #173b36;
+  --primary-line: #2a6d64;
+  --accent: #b83c0a;
+  --accent-hover: #9a3412;
+  --accent-text: #f7b58f;
+  --accent-soft: #3a2418;
+  --accent-line: #7c4a2e;
+  --success-text: #8fe3a8;
+  --success-soft: #16351f;
+  --success-line: #2f6b42;
+  --warning-text: #f3d477;
+  --warning-soft: #342b10;
+  --warning-line: #756224;
+  --danger-text: #fbaaaa;
+  --danger-soft: #3b1a1b;
+  --danger-line: #7f3638;
+  --info-text: #a9c6fb;
+  --info-soft: #18294a;
+  --info-line: #365692;
+}
+
+@theme {
+  /* No shades of Tailwind: a class such as text-gray-500 does nothing. */
+  --color-*: initial;
+}
+
+@theme inline {
+  --color-white: #fff;
+  --color-black: #000;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* bg-X is a fill for X-foreground, text-X and border-X are readable. */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-line: var(--primary-line);
+  --text-color-primary: var(--primary-text);
+  --border-color-primary: var(--primary-text);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --text-color-accent: var(--accent-text);
+  --border-color-accent: var(--accent-text);
+  --color-success: var(--success);
+  --color-success-hover: var(--success-hover);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-line: var(--success-line);
+  --text-color-success: var(--success-text);
+  --border-color-success: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-hover: var(--warning-hover);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-line: var(--warning-line);
+  --text-color-warning: var(--warning-text);
+  --border-color-warning: var(--warning-text);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+  --text-color-danger: var(--danger-text);
+  --border-color-danger: var(--danger-text);
+  --ring-color-danger: var(--danger-text);
+  --color-info: var(--info);
+  --color-info-hover: var(--info-hover);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+  --color-info-line: var(--info-line);
+  --text-color-info: var(--info-text);
+  --border-color-info: var(--info-text);
+
+  --color-night: var(--night);
+  --color-night-soft: var(--night-soft);
+  --color-night-line: var(--night-line);
+  --color-night-muted: var(--night-muted);
+  --color-night-primary: var(--night-primary);
+  --color-night-accent: var(--night-accent);
+}

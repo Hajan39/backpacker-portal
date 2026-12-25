@@ -26,8 +26,8 @@ import { isFeatureEnabled } from "@/settings/features";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-lg border bg-white p-4">
-      <h2 className="mb-3 font-semibold text-gray-900">{title}</h2>
+    <section className="rounded-lg border bg-card p-4">
+      <h2 className="mb-3 font-semibold text-foreground">{title}</h2>
       {children}
     </section>
   );
@@ -61,7 +61,7 @@ const TravelPlanDetailPage: React.FC = () => {
   if (isPending || !plan) {
     return (
       <PageLayout title={t("travel.detail.title", "Travel Plan")}>
-        <div className="p-6 text-gray-600">
+        <div className="p-6 text-muted-foreground">
           {isPending
             ? t("common.loading", "Loading...")
             : t("travel.detail.notFound", "Plan not found.")}
@@ -116,7 +116,7 @@ const TravelPlanDetailPage: React.FC = () => {
         <div className="mx-auto max-w-3xl space-y-6 p-4">
           <Section title={t("travel.detail.basics", "Basics")}>
             {(dates || Boolean(plan.destinations?.length)) && (
-              <p className="mb-3 text-gray-700">
+              <p className="mb-3 text-foreground">
                 {[plan.destinations?.join(" → "), dates]
                   .filter(Boolean)
                   .join(" · ")}
@@ -155,7 +155,9 @@ const TravelPlanDetailPage: React.FC = () => {
                     }
                   }}
                 />
-                <p className="text-gray-600 text-sm">{tt("visibilityHint")}</p>
+                <p className="text-muted-foreground text-sm">
+                  {tt("visibilityHint")}
+                </p>
                 <div className="flex flex-wrap gap-2">
                   <Button
                     onClick={() => navigate({ to: "/travel" })}
@@ -195,7 +197,7 @@ const TravelPlanDetailPage: React.FC = () => {
                 />
               </div>
             ) : (
-              <div className="whitespace-pre-wrap text-gray-700">
+              <div className="whitespace-pre-wrap text-foreground">
                 {plan.notes || "—"}
               </div>
             )}
@@ -261,7 +263,7 @@ const TravelPlanDetailPage: React.FC = () => {
                   <TripContactForm planId={plan.id} />
                   {isFeatureEnabled("safety") && (
                     <Link
-                      className="inline-flex min-h-11 items-center font-medium text-primary-800 underline"
+                      className="inline-flex min-h-11 items-center font-medium text-primary underline"
                       to="/safety"
                     >
                       {tt("safety")}

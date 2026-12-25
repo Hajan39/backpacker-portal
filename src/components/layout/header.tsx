@@ -77,7 +77,7 @@ const LANG_NAMES: Record<string, string> = {
 };
 
 const MENU_LINK_CLASS =
-  "flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-slate-700 hover:bg-slate-100";
+  "flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-foreground hover:bg-muted";
 
 const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -161,7 +161,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-slate-200/70 border-b bg-white/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-50 border-border border-b bg-card/95 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             {/* Left: Logo and Brand */}
@@ -176,7 +176,7 @@ const Header: React.FC = () => {
                 />
                 {/* Four buttons for members leave no room on narrow phones. */}
                 <span
-                  className={`whitespace-nowrap font-bold text-base text-primary-900 tracking-tight sm:text-lg md:hidden lg:inline ${currentUser ? "max-[439px]:hidden" : ""}`}
+                  className={`whitespace-nowrap font-bold text-base text-primary tracking-tight sm:text-lg md:hidden lg:inline ${currentUser ? "max-[439px]:hidden" : ""}`}
                 >
                   {t("brand.name")}
                 </span>
@@ -196,13 +196,13 @@ const Header: React.FC = () => {
               {/* Mobile Only: open command palette (search + quick nav) */}
               <button
                 aria-label={t("commandPalette.open", "Search")}
-                className="inline-flex size-11 items-center justify-center rounded-full hover:bg-slate-100 xl:hidden"
+                className="inline-flex size-11 items-center justify-center rounded-full hover:bg-muted xl:hidden"
                 onClick={() =>
                   window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))
                 }
                 type="button"
               >
-                <Search className="h-5 w-5 text-slate-600" />
+                <Search className="h-5 w-5 text-muted-foreground" />
               </button>
 
               {/* One instance for all widths: it holds a realtime channel */}
@@ -212,7 +212,7 @@ const Header: React.FC = () => {
               {currentUser && canAccessMessenger(currentUser) && (
                 <button
                   aria-label={t("navigation.messages", "Messages")}
-                  className="relative inline-flex size-11 items-center justify-center rounded-full hover:bg-slate-100 md:hidden"
+                  className="relative inline-flex size-11 items-center justify-center rounded-full hover:bg-muted md:hidden"
                   onClick={() => {
                     navigate({
                       to: "/me/messages",
@@ -222,9 +222,9 @@ const Header: React.FC = () => {
                   }}
                   type="button"
                 >
-                  <MessageCircle className="h-5 w-5 text-slate-600" />
+                  <MessageCircle className="h-5 w-5 text-muted-foreground" />
                   {unreadCount > 0 && (
-                    <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+                    <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-bold text-white text-xs">
                       {unreadCount > 99 ? "99+" : unreadCount}
                     </span>
                   )}
@@ -246,9 +246,9 @@ const Header: React.FC = () => {
                     }}
                     type="button"
                   >
-                    <MessageCircle className="h-5 w-5 text-slate-600" />
+                    <MessageCircle className="h-5 w-5 text-muted-foreground" />
                     {unreadCount > 0 && (
-                      <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 font-bold text-white text-xs">
+                      <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-bold text-white text-xs">
                         {unreadCount > 99 ? "99+" : unreadCount}
                       </span>
                     )}
@@ -257,7 +257,7 @@ const Header: React.FC = () => {
                 {/* Language Switcher */}
                 <button
                   aria-label={`${t("ui.languageSelector", "Language selector")}: ${LANG_CODES[currentLanguage] ?? currentLanguage.toUpperCase()}`}
-                  className="group relative flex items-center space-x-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="group relative flex items-center space-x-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm transition-colors hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring"
                   onClick={() => {
                     rememberOpener();
                     setShowLanguageModal(true);
@@ -268,11 +268,11 @@ const Header: React.FC = () => {
                     <span className="text-lg transition-transform duration-200 group-hover:scale-110">
                       {LANG_FLAGS[currentLanguage] ?? "🌐"}
                     </span>
-                    <span className="hidden font-medium text-gray-700 sm:inline">
+                    <span className="hidden font-medium text-foreground sm:inline">
                       {LANG_CODES[currentLanguage] ??
                         currentLanguage.toUpperCase()}
                     </span>
-                    <Globe className="h-3 w-3 text-gray-400 transition-colors duration-200 group-hover:text-blue-500" />
+                    <Globe className="h-3 w-3 text-muted-foreground transition-colors duration-200 group-hover:text-primary" />
                   </div>
                 </button>
 
@@ -281,7 +281,7 @@ const Header: React.FC = () => {
                   <div className="relative" ref={userMenuRef}>
                     <button
                       aria-expanded={showUserMenu}
-                      className="flex items-center space-x-2 rounded-full p-2 text-sm hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                      className="flex items-center space-x-2 rounded-full p-2 text-sm hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring"
                       onClick={() => setShowUserMenu(!showUserMenu)}
                       type="button"
                     >
@@ -290,7 +290,7 @@ const Header: React.FC = () => {
                       currentUser.user_metadata?.avatar_url ? (
                         <img
                           alt={t("ui.userAvatar", "User avatar")}
-                          className="h-8 w-8 rounded-full object-cover ring-1 ring-primary-300"
+                          className="h-8 w-8 rounded-full object-cover ring-1 ring-ring"
                           height={32}
                           src={
                             profile?.profile_picture ||
@@ -299,8 +299,8 @@ const Header: React.FC = () => {
                           width={32}
                         />
                       ) : (
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-200 ring-1 ring-primary-300">
-                          <span className="font-medium text-primary-800 text-xs">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-line ring-1 ring-ring">
+                          <span className="font-medium text-primary text-xs">
                             {getUserDisplayName(currentUser)
                               ?.charAt(0)
                               .toUpperCase() ||
@@ -326,19 +326,19 @@ const Header: React.FC = () => {
 
                     {/* User Dropdown Menu */}
                     {showUserMenu && (
-                      <div className="absolute top-full right-0 z-[100] mt-2 w-56 rounded-md border border-gray-200 bg-white py-1 shadow-xl ring-1 ring-black ring-opacity-5">
-                        <div className="border-gray-100 border-b px-4 py-3">
-                          <p className="font-medium text-gray-900 text-sm">
+                      <div className="absolute top-full right-0 z-[100] mt-2 w-56 rounded-md border border-border bg-card py-1 shadow-xl ring-1 ring-black/5">
+                        <div className="border-border border-b px-4 py-3">
+                          <p className="font-medium text-foreground text-sm">
                             {getUserDisplayName(currentUser) ||
                               t("user.profile")}
                           </p>
-                          <p className="truncate text-gray-500 text-sm">
+                          <p className="truncate text-muted-foreground text-sm">
                             {currentUser.email}
                           </p>
                         </div>
 
                         <Link
-                          className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
                           onClick={() => setShowUserMenu(false)}
                           to="/me/profile"
                         >
@@ -361,7 +361,7 @@ const Header: React.FC = () => {
                           </div>
                         </Link>
                         <Link
-                          className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
                           onClick={() => setShowUserMenu(false)}
                           to="/me/jobs"
                         >
@@ -387,7 +387,7 @@ const Header: React.FC = () => {
                         </Link>
 
                         <Link
-                          className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
                           onClick={() => setShowUserMenu(false)}
                           to="/me/listings"
                         >
@@ -415,7 +415,7 @@ const Header: React.FC = () => {
                         </Link>
 
                         <Link
-                          className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
                           onClick={() => setShowUserMenu(false)}
                           to="/me/travel"
                         >
@@ -446,7 +446,7 @@ const Header: React.FC = () => {
                         </Link>
 
                         <Link
-                          className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
                           onClick={() => setShowUserMenu(false)}
                           to="/me/favorites"
                         >
@@ -459,7 +459,7 @@ const Header: React.FC = () => {
                         </Link>
 
                         <Link
-                          className="block px-4 py-2 text-gray-700 text-sm hover:bg-gray-100"
+                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
                           onClick={() => setShowUserMenu(false)}
                           to="/me/settings"
                         >
@@ -489,7 +489,7 @@ const Header: React.FC = () => {
                         </Link>
 
                         <button
-                          className="block w-full px-4 py-2 text-left text-gray-700 text-sm hover:bg-gray-100"
+                          className="block w-full px-4 py-2 text-left text-foreground text-sm hover:bg-muted"
                           data-testid="logout-button"
                           onClick={handleLogout}
                           type="button"
@@ -519,8 +519,8 @@ const Header: React.FC = () => {
                 loading ? (
                   // Loading state - show skeleton instead of login buttons
                   <div className="flex items-center space-x-3">
-                    <div className="h-9 w-20 animate-pulse rounded-md bg-gray-200" />
-                    <div className="h-9 w-24 animate-pulse rounded-md bg-gray-200" />
+                    <div className="h-9 w-20 animate-pulse rounded-md bg-muted-strong" />
+                    <div className="h-9 w-24 animate-pulse rounded-md bg-muted-strong" />
                   </div>
                 ) : (
                   <div className="flex items-center space-x-3">
@@ -553,7 +553,7 @@ const Header: React.FC = () => {
                   aria-expanded={isMobileMenuOpen}
                   aria-haspopup="dialog"
                   aria-label={t("navigation.menu", "Menu")}
-                  className="inline-flex size-11 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="inline-flex size-11 items-center justify-center rounded-full text-foreground hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring"
                   onClick={openMenu}
                   ref={menuButtonRef}
                   type="button"
@@ -579,15 +579,15 @@ const Header: React.FC = () => {
         title={t("navigation.menu", "Menu")}
       >
         {!(isAuthenticated || loading) && (
-          <div className="mb-4 space-y-2 border-slate-200/70 border-b pb-4">
-            <p className="text-slate-600 text-sm">
+          <div className="mb-4 space-y-2 border-border border-b pb-4">
+            <p className="text-muted-foreground text-sm">
               {t(
                 "navigation.guestNote",
                 "No account needed to search or save jobs."
               )}
             </p>
             <Button
-              className="h-11 w-full rounded-xl bg-primary-900 hover:bg-primary-950"
+              className="h-11 w-full rounded-xl bg-primary hover:bg-primary-hover"
               onClick={() => {
                 handOver();
                 auth.openAuth("register");
@@ -620,15 +620,24 @@ const Header: React.FC = () => {
             onClick={closeMenu}
             to="/marketplace/jobs"
           >
-            <Briefcase aria-hidden="true" className="h-5 w-5 text-slate-500" />
+            <Briefcase
+              aria-hidden="true"
+              className="h-5 w-5 text-muted-foreground"
+            />
             {t("navigation.jobsShort", "Jobs")}
           </Link>
           <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/saved">
-            <Heart aria-hidden="true" className="h-5 w-5 text-slate-500" />
+            <Heart
+              aria-hidden="true"
+              className="h-5 w-5 text-muted-foreground"
+            />
             {t("navigation.saved", "Saved")}
           </Link>
           <a className={MENU_LINK_CLASS} href="/guides">
-            <BookOpen aria-hidden="true" className="h-5 w-5 text-slate-500" />
+            <BookOpen
+              aria-hidden="true"
+              className="h-5 w-5 text-muted-foreground"
+            />
             {t("navigation.guides", "Guides")}
           </a>
           <Link
@@ -638,17 +647,23 @@ const Header: React.FC = () => {
           >
             <ShoppingBag
               aria-hidden="true"
-              className="h-5 w-5 text-slate-500"
+              className="h-5 w-5 text-muted-foreground"
             />
             {t("navigation.listings", "Marketplace")}
           </Link>
           <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/travel">
-            <MapIcon aria-hidden="true" className="h-5 w-5 text-slate-500" />
+            <MapIcon
+              aria-hidden="true"
+              className="h-5 w-5 text-muted-foreground"
+            />
             {t("navigation.travelPlans", "Travel plans")}
           </Link>
           {enabledFeatures().length > 0 && (
             <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/road">
-              <Compass aria-hidden="true" className="h-5 w-5 text-slate-500" />
+              <Compass
+                aria-hidden="true"
+                className="h-5 w-5 text-muted-foreground"
+              />
               {t("navigation.road", "On the road")}
             </Link>
           )}
@@ -659,7 +674,10 @@ const Header: React.FC = () => {
                 onClick={closeMenu}
                 to="/community"
               >
-                <Users aria-hidden="true" className="h-5 w-5 text-slate-500" />
+                <Users
+                  aria-hidden="true"
+                  className="h-5 w-5 text-muted-foreground"
+                />
                 {t("navigation.community", "Community")}
               </Link>
               <Link
@@ -669,7 +687,7 @@ const Header: React.FC = () => {
               >
                 <MessageSquare
                   aria-hidden="true"
-                  className="h-5 w-5 text-slate-500"
+                  className="h-5 w-5 text-muted-foreground"
                 />
                 {t("navigation.feedback", "Feedback")}
               </Link>
@@ -680,14 +698,17 @@ const Header: React.FC = () => {
             onClick={closeMenu}
             to="/info/about"
           >
-            <Info aria-hidden="true" className="h-5 w-5 text-slate-500" />
+            <Info
+              aria-hidden="true"
+              className="h-5 w-5 text-muted-foreground"
+            />
             {t("footer.about.aboutUs", "About Us")}
           </Link>
         </nav>
 
         {isAuthenticated && (
-          <div className="mt-4 border-slate-200/70 border-t pt-4">
-            <h3 className="mb-2 px-3 font-sans font-semibold text-slate-500 text-xs uppercase tracking-wide">
+          <div className="mt-4 border-border border-t pt-4">
+            <h3 className="mb-2 px-3 font-sans font-semibold text-muted-foreground text-xs uppercase tracking-wide">
               {t("navigation.mySection", "My")}
             </h3>
             <div className="space-y-1">
@@ -696,7 +717,10 @@ const Header: React.FC = () => {
                 onClick={closeMenu}
                 to="/me/profile"
               >
-                <User aria-hidden="true" className="h-5 w-5 text-slate-500" />
+                <User
+                  aria-hidden="true"
+                  className="h-5 w-5 text-muted-foreground"
+                />
                 {t("navigation.profile", "Profile")}
               </Link>
               <Link
@@ -706,7 +730,7 @@ const Header: React.FC = () => {
               >
                 <Briefcase
                   aria-hidden="true"
-                  className="h-5 w-5 text-slate-500"
+                  className="h-5 w-5 text-muted-foreground"
                 />
                 {t("jobs.my.menu", "My job offers")}
               </Link>
@@ -717,7 +741,7 @@ const Header: React.FC = () => {
               >
                 <ShoppingBag
                   aria-hidden="true"
-                  className="h-5 w-5 text-slate-500"
+                  className="h-5 w-5 text-muted-foreground"
                 />
                 {t("navigation.myListings", "My Listings")}
               </Link>
@@ -726,7 +750,10 @@ const Header: React.FC = () => {
                 onClick={closeMenu}
                 to="/me/favorites"
               >
-                <Heart aria-hidden="true" className="h-5 w-5 text-slate-500" />
+                <Heart
+                  aria-hidden="true"
+                  className="h-5 w-5 text-muted-foreground"
+                />
                 {t("navigation.favorites", "Favorites")}
               </Link>
               <Link
@@ -736,12 +763,12 @@ const Header: React.FC = () => {
               >
                 <Settings
                   aria-hidden="true"
-                  className="h-5 w-5 text-slate-500"
+                  className="h-5 w-5 text-muted-foreground"
                 />
                 {t("navigation.settings", "Settings")}
               </Link>
               <button
-                className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left font-medium text-red-700 hover:bg-red-50"
+                className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left font-medium text-danger hover:bg-danger-soft"
                 data-testid="logout-button-mobile"
                 onClick={() => {
                   closeMenu();
@@ -757,9 +784,9 @@ const Header: React.FC = () => {
         )}
 
         {/* Language Switcher */}
-        <div className="mt-4 border-slate-200/70 border-t pt-4">
+        <div className="mt-4 border-border border-t pt-4">
           <button
-            className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left hover:bg-slate-100"
+            className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left hover:bg-muted"
             onClick={() => {
               handOver();
               rememberOpener();
@@ -770,13 +797,16 @@ const Header: React.FC = () => {
             <span aria-hidden="true" className="text-xl">
               {LANG_FLAGS[currentLanguage] ?? "🌐"}
             </span>
-            <span className="flex-1 font-medium text-slate-700">
+            <span className="flex-1 font-medium text-foreground">
               {t("navigation.language", "Language")}:{" "}
               {LANG_NAMES[currentLanguage] ?? currentLanguage.toUpperCase()}
             </span>
-            <Globe aria-hidden="true" className="h-5 w-5 text-slate-500" />
+            <Globe
+              aria-hidden="true"
+              className="h-5 w-5 text-muted-foreground"
+            />
           </button>
-          <ThemePicker className="mt-3 px-3 text-slate-700" />
+          <ThemePicker className="mt-3 px-3 text-foreground" />
         </div>
       </Sheet>
 

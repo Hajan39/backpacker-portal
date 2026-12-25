@@ -90,16 +90,16 @@ export function EmptyResults({ search, update, onClear }: Props) {
       <div className="py-6 text-center">
         <Briefcase
           aria-hidden="true"
-          className="mx-auto mb-3 size-10 text-slate-400"
+          className="mx-auto mb-3 size-10 text-muted-foreground"
         />
-        <h2 className="font-semibold text-lg text-slate-900">
+        <h2 className="font-semibold text-foreground text-lg">
           {t("jobs.noResults.title", "No job offers found")}
         </h2>
         {options.length > 0 && (
           <div className="mt-3 flex flex-col items-center gap-2">
             {suggestions.map((option) => (
               <button
-                className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2 font-medium text-slate-800 text-sm hover:border-primary-400"
+                className="min-h-11 rounded-xl border border-input bg-card px-4 py-2 font-medium text-foreground text-sm hover:border-primary"
                 key={option.key}
                 onClick={() => update(option.patch)}
                 type="button"
@@ -115,7 +115,7 @@ export function EmptyResults({ search, update, onClear }: Props) {
               </button>
             ))}
             <button
-              className="min-h-11 font-medium text-primary-800 text-sm underline underline-offset-2"
+              className="min-h-11 font-medium text-primary text-sm underline underline-offset-2"
               onClick={onClear}
               type="button"
             >

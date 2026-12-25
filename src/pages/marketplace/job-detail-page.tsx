@@ -90,7 +90,7 @@ const LocationsMap = lazy(() =>
 );
 
 const cardClass =
-  "rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm sm:p-6";
+  "rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6";
 
 const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { t } = useTranslation();
@@ -98,7 +98,7 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <div className="min-h-screen bg-page-wash pt-6 pb-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link
-          className="mb-4 inline-flex min-h-11 items-center gap-1.5 font-medium text-slate-600 text-sm hover:text-primary-800"
+          className="mb-4 inline-flex min-h-11 items-center gap-1.5 font-medium text-muted-foreground text-sm hover:text-primary"
           to="/marketplace/jobs"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -226,13 +226,13 @@ const JobDetailPage: React.FC = () => {
       <JobsPageSEO>
         <Shell>
           <div className={`${cardClass} mx-auto max-w-xl text-center`}>
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
               <Briefcase className="h-6 w-6" />
             </div>
-            <h1 className="mb-2 font-bold text-2xl text-slate-900">
+            <h1 className="mb-2 font-bold text-2xl text-foreground">
               {t("jobs.error.gone", "This job is no longer available")}
             </h1>
-            <p className="mb-6 text-slate-600">
+            <p className="mb-6 text-muted-foreground">
               {t(
                 "jobs.error.goneHint",
                 "It has probably been filled or has expired. There are plenty of other openings."
@@ -280,7 +280,7 @@ const JobDetailPage: React.FC = () => {
   const renderApplyActions = () => {
     if (isExpired) {
       return (
-        <p className="text-slate-600 text-sm">
+        <p className="text-muted-foreground text-sm">
           {t("jobs.detail.expired", "This job is no longer open.")}
         </p>
       );
@@ -299,7 +299,7 @@ const JobDetailPage: React.FC = () => {
               <ExternalLink className="ml-2 h-4 w-4" />
             </a>
           </Button>
-          <p className="mt-2 text-center text-slate-500 text-xs">
+          <p className="mt-2 text-center text-muted-foreground text-xs">
             {t(
               "jobs.actions.applyExternalHint",
               "Opens the original posting on {{host}}",
@@ -317,7 +317,7 @@ const JobDetailPage: React.FC = () => {
 
     if (isOwner) {
       return (
-        <p className="text-slate-600 text-sm">
+        <p className="text-muted-foreground text-sm">
           {t("jobs.actions.ownJob", "This is your job posting.")}
         </p>
       );
@@ -335,13 +335,13 @@ const JobDetailPage: React.FC = () => {
             <LogIn className="mr-2 h-4 w-4" />
             {t("jobs.actions.signInToApply", "Sign in to apply")}
           </Button>
-          <p className="mt-2 text-center text-slate-500 text-xs">
+          <p className="mt-2 text-center text-muted-foreground text-xs">
             {t(
               "jobs.actions.signInToApplyHint",
               "This job was posted by a member. A free account lets you apply and message them."
             )}{" "}
             <button
-              className="min-h-11 font-medium text-primary-800 underline underline-offset-2"
+              className="min-h-11 font-medium text-primary underline underline-offset-2"
               onClick={() => requestAuth({ mode: "register" })}
               type="button"
             >
@@ -355,7 +355,7 @@ const JobDetailPage: React.FC = () => {
     return (
       <div className="flex flex-col gap-2">
         {justApplied && (
-          <output className="block text-center text-green-700 text-sm">
+          <output className="block text-center text-sm text-success">
             {t("jobs.application.sent", "Your application has been sent.")}
           </output>
         )}
@@ -459,11 +459,11 @@ const JobDetailPage: React.FC = () => {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
           <div className="min-w-0 space-y-4 lg:col-span-2">
             <article className={cardClass}>
-              <h1 className="break-words font-bold text-2xl text-slate-900 leading-tight tracking-tight sm:text-3xl">
+              <h1 className="break-words font-bold text-2xl text-foreground leading-tight tracking-tight sm:text-3xl">
                 {job.title}
               </h1>
               {job.company && (
-                <p className="mt-2 break-words font-medium text-lg text-slate-700">
+                <p className="mt-2 break-words font-medium text-foreground text-lg">
                   {job.company}
                 </p>
               )}
@@ -478,7 +478,7 @@ const JobDetailPage: React.FC = () => {
                 />
               )}
               {place && (
-                <p className="mt-1 text-slate-700">
+                <p className="mt-1 text-foreground">
                   {flag && (
                     <span aria-label={country} className="mr-1.5" role="img">
                       {flag}
@@ -489,9 +489,11 @@ const JobDetailPage: React.FC = () => {
               )}
               {pay && (
                 <div className="mt-3">
-                  <p className="font-bold text-2xl text-slate-900">{payText}</p>
+                  <p className="font-bold text-2xl text-foreground">
+                    {payText}
+                  </p>
                   {pay.yearly && (
-                    <p className="text-slate-600 text-sm">
+                    <p className="text-muted-foreground text-sm">
                       {t(
                         "jobs.pay.fromYearly",
                         "Calculated from {{amount}} a year (40 hours a week)",
@@ -504,8 +506,10 @@ const JobDetailPage: React.FC = () => {
               <div className="mt-3 empty:hidden">
                 <JobPerkBadges job={job} />
               </div>
-              <p className="mt-3 text-slate-600 text-sm">{facts.join(" · ")}</p>
-              <p className="mt-1 text-slate-500 text-sm">
+              <p className="mt-3 text-muted-foreground text-sm">
+                {facts.join(" · ")}
+              </p>
+              <p className="mt-1 text-muted-foreground text-sm">
                 {[
                   posted &&
                     t("jobs.details.postedOn", "Posted {{date}}", {
@@ -519,9 +523,9 @@ const JobDetailPage: React.FC = () => {
 
               <SourceCredits jobs={[job]} />
 
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-slate-100 border-t pt-3">
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-border border-t pt-3">
                 <FavoriteButton
-                  className="border border-slate-300"
+                  className="border border-input"
                   itemId={job.id}
                   itemType="job"
                 />
@@ -540,7 +544,7 @@ const JobDetailPage: React.FC = () => {
             </article>
 
             <section className={cardClass}>
-              <h2 className="mb-3 font-bold text-slate-900 text-xl">
+              <h2 className="mb-3 font-bold text-foreground text-xl">
                 {t("jobs.description.title", "About the job")}
               </h2>
               <JobDescription
@@ -550,8 +554,8 @@ const JobDetailPage: React.FC = () => {
               />
             </section>
 
-            <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
-              <p className="flex gap-3 text-amber-950 text-sm">
+            <section className="rounded-2xl border border-warning-line bg-warning-soft p-4">
+              <p className="flex gap-3 text-sm text-warning">
                 <ShieldAlert aria-hidden="true" className="size-5 shrink-0" />
                 {t(
                   "jobs.detail.safety",
@@ -563,12 +567,12 @@ const JobDetailPage: React.FC = () => {
 
             {job.latitude != null && job.longitude != null && (
               <section className={cardClass}>
-                <h2 className="mb-3 font-bold text-slate-900 text-xl">
+                <h2 className="mb-3 font-bold text-foreground text-xl">
                   {t("jobs.details.whereTitle", "Where it is")}
                 </h2>
                 <Suspense
                   fallback={
-                    <div className="h-[320px] animate-pulse rounded-xl bg-slate-100" />
+                    <div className="h-[320px] animate-pulse rounded-xl bg-muted" />
                   }
                 >
                   <LocationsMap
@@ -589,7 +593,7 @@ const JobDetailPage: React.FC = () => {
 
             {guide && (
               <a
-                className={`${cardClass} flex min-h-11 items-center gap-3 font-semibold text-primary-900 hover:border-primary-300`}
+                className={`${cardClass} flex min-h-11 items-center gap-3 font-semibold text-primary hover:border-primary-line`}
                 href={guideHref(guide)}
               >
                 <BookOpen aria-hidden="true" className="size-5 shrink-0" />
@@ -602,7 +606,7 @@ const JobDetailPage: React.FC = () => {
 
           <aside className="hidden lg:block">
             <div className={`${cardClass} sticky top-24`}>
-              <h2 className="mb-3 font-bold text-lg text-slate-900">
+              <h2 className="mb-3 font-bold text-foreground text-lg">
                 {t("jobs.actions.interested", "Interested?")}
               </h2>
               {renderApplyActions()}
@@ -612,7 +616,7 @@ const JobDetailPage: React.FC = () => {
 
         {similarJobs.length > 0 && (
           <section className="mt-8">
-            <h2 className="mb-3 font-bold text-slate-900 text-xl">
+            <h2 className="mb-3 font-bold text-foreground text-xl">
               {t("jobs.detail.more", "More jobs like this")}
             </h2>
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -626,15 +630,15 @@ const JobDetailPage: React.FC = () => {
 
         {barAction && (
           <div
-            className="fixed inset-x-0 bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] z-40 border-slate-200 border-t bg-white px-4 py-2 shadow-[0_-4px_12px_rgb(15_23_42/0.08)] lg:hidden"
+            className="fixed inset-x-0 bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] z-40 border-border border-t bg-card px-4 py-2 shadow-[0_-4px_12px_rgb(15_23_42/0.08)] lg:hidden"
             data-apply-bar=""
           >
             <div className="mx-auto flex max-w-xl items-center gap-3">
               <div className="min-w-0 flex-1">
-                <p className="truncate font-bold text-slate-900 text-sm">
+                <p className="truncate font-bold text-foreground text-sm">
                   {payText ?? job.title}
                 </p>
-                <p className="truncate text-slate-600 text-xs">
+                <p className="truncate text-muted-foreground text-xs">
                   {applyHost
                     ? t(
                         "jobs.actions.applyExternalHint",

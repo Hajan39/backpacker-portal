@@ -53,11 +53,11 @@ document.documentElement.lang=lang;document.body.appendChild(boot);
 setTimeout(function(){boot.remove()},15000)})()`;
 
 const TEMPLATE = `<template id="boot-template"><div id="boot-screen" class="fixed inset-0 z-60 overflow-hidden bg-page-wash">
-<div class="border-slate-200/70 border-b bg-white"><div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8"><img alt="" class="h-8 w-8 rounded-lg dark:invert" height="32" src="/favicon.png" width="32"><span class="whitespace-nowrap font-bold text-base text-primary-900 tracking-tight sm:text-lg">Backpacker Portal</span></div></div>
+<div class="border-border border-b bg-card"><div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8"><img alt="" class="h-8 w-8 rounded-lg" height="32" src="/icons/icon.svg" width="32"><span class="whitespace-nowrap font-bold text-base text-primary tracking-tight sm:text-lg">Backpacker Portal</span></div></div>
 <div class="mx-auto max-w-5xl px-4 pt-8 pb-4 text-center sm:px-6 sm:pt-16">
-<p aria-level="1" role="heading" style="font-family:&quot;Lora Variable&quot;,Georgia,&quot;Times New Roman&quot;,serif" class="text-balance font-bold text-3xl text-slate-900 tracking-tight sm:text-5xl"><span data-t="h"></span> <span class="font-accent text-primary-700" data-t="a"></span></p>
-<p class="mx-auto mt-3 max-w-2xl text-balance text-base text-slate-600 sm:text-lg" data-t="s"></p>
-<form action="/marketplace/jobs" class="mx-auto mt-6 flex max-w-3xl flex-col gap-2 rounded-2xl border border-slate-200/70 bg-white p-2 shadow-lg sm:flex-row sm:items-center"><input class="h-12 min-h-12 min-w-0 flex-1 bg-transparent px-2 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none sm:pl-9" name="q" type="search"><span class="h-12 rounded-xl border border-slate-300 bg-white sm:w-56"></span><button class="min-h-12 shrink-0 rounded-xl bg-primary-900 px-6 font-semibold text-white" type="submit"></button></form>
+<p aria-level="1" role="heading" style="font-family:&quot;Lora Variable&quot;,Georgia,&quot;Times New Roman&quot;,serif" class="text-balance font-bold text-3xl text-foreground tracking-tight sm:text-5xl"><span data-t="h"></span> <span class="font-accent text-primary" data-t="a"></span></p>
+<p class="mx-auto mt-3 max-w-2xl text-balance text-base text-muted-foreground sm:text-lg" data-t="s"></p>
+<form action="/marketplace/jobs" class="mx-auto mt-6 flex max-w-3xl flex-col gap-2 rounded-2xl border border-border bg-card p-2 shadow-lg sm:flex-row sm:items-center"><input class="h-12 min-h-12 min-w-0 flex-1 bg-transparent px-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none sm:pl-9" name="q" type="search"><span class="h-12 rounded-xl border border-input bg-card sm:w-56"></span><button class="min-h-12 shrink-0 rounded-xl bg-primary px-6 font-semibold text-primary-foreground" type="submit"></button></form>
 </div></div></template>`;
 
 const ROOT = '<div id="root"></div>';

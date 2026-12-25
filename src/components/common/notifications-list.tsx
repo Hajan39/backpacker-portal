@@ -13,7 +13,7 @@ export function NotificationsList({ items, onOpen }: NotificationsListProps) {
 
   if (items.length === 0) {
     return (
-      <p className="px-4 py-6 text-center text-gray-600 text-sm">
+      <p className="px-4 py-6 text-center text-muted-foreground text-sm">
         {t("common.notifications.noNotifications", "No notifications")}
       </p>
     );
@@ -24,22 +24,22 @@ export function NotificationsList({ items, onOpen }: NotificationsListProps) {
       {items.map((item) => (
         <li key={item.id}>
           <button
-            className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-gray-50"
+            className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-muted"
             onClick={() => onOpen(item)}
             type="button"
           >
             <span
               aria-hidden
-              className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${item.read_at ? "bg-gray-300" : "bg-primary-600"}`}
+              className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${item.read_at ? "bg-muted-strong" : "bg-primary"}`}
             />
             <span className="min-w-0 flex-1">
               <span
-                className={`wrap-anywhere block text-gray-900 text-sm ${item.read_at ? "" : "font-semibold"}`}
+                className={`wrap-anywhere block text-foreground text-sm ${item.read_at ? "" : "font-semibold"}`}
               >
                 {notificationText(t, item, locale)}
               </span>
               <time
-                className="text-gray-500 text-xs"
+                className="text-muted-foreground text-xs"
                 dateTime={item.created_at}
               >
                 {new Date(item.created_at).toLocaleString(locale, {

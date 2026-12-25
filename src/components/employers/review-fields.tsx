@@ -2,8 +2,8 @@ import { useTranslation } from "react-i18next";
 import { currentMonth, FIRST_YEAR } from "@/services/employers/review-form";
 
 export const fieldClass =
-  "h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600 sm:text-sm";
-export const labelClass = "mb-1 block font-medium text-slate-800 text-sm";
+  "h-11 w-full rounded-xl border border-input bg-card px-3 text-base focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring sm:text-sm";
+export const labelClass = "mb-1 block font-medium text-foreground text-sm";
 
 const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
@@ -88,7 +88,7 @@ export function Choice<T extends number | boolean>({
       <div className="flex flex-wrap gap-2">
         {options.map(([option, text]) => (
           <label
-            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-300 bg-white px-3 text-slate-800 text-sm has-checked:border-primary-800 has-checked:bg-primary-800 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-primary-600 has-focus-visible:ring-offset-2"
+            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-xl border border-input bg-card px-3 text-foreground text-sm has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2"
             key={String(option)}
           >
             <input

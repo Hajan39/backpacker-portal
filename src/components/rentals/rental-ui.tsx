@@ -25,7 +25,7 @@ import {
 } from "./availability-calendar";
 
 export const cardClass =
-  "space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6";
+  "space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-6";
 
 /** Runs one change, says what went wrong and reloads either way. */
 export function useRentalChange() {
@@ -52,7 +52,7 @@ export function useRentalChange() {
 
 export function ErrorText({ children }: { children?: string }) {
   return children ? (
-    <p className="text-red-700 text-sm" role="alert">
+    <p className="text-danger text-sm" role="alert">
       {children}
     </p>
   ) : null;
@@ -79,7 +79,7 @@ export function StatusText({
   const overdue = isOverdue(rental);
   return (
     <span
-      className={`font-semibold ${overdue ? "text-red-700" : "text-slate-900"}`}
+      className={`font-semibold ${overdue ? "text-danger" : "text-foreground"}`}
       data-testid="rental-status"
     >
       {t(`status.${overdue ? "overdue" : rental.status}`)}
@@ -132,7 +132,7 @@ export function DaysPicker({
     first && !last && day >= first ? onChange(first, day) : onChange(day, "");
   return (
     <div className="space-y-4">
-      <p className="text-slate-600 text-sm">{t("calendar.hint")}</p>
+      <p className="text-muted-foreground text-sm">{t("calendar.hint")}</p>
       <AvailabilityCalendar
         chosen={{ first, last }}
         marked={marked}
@@ -166,7 +166,7 @@ export function DaysPicker({
           />
         </Field>
       </div>
-      <p className="text-slate-600 text-sm">{t("bothDays")}</p>
+      <p className="text-muted-foreground text-sm">{t("bothDays")}</p>
     </div>
   );
 }
@@ -204,7 +204,7 @@ export function RentalDays({
       />
       <ErrorText>{problem ? t(`errors.${problem}`) : undefined}</ErrorText>
       {days > 0 && !problem && (
-        <p className="text-slate-900" data-testid="rental-total">
+        <p className="text-foreground" data-testid="rental-total">
           {t("total", { days: t("days", { count: days }) })}:{" "}
           <strong>
             {offer.price_per_day > 0

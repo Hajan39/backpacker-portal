@@ -42,10 +42,10 @@ function StatusBadge({ status }: { status: ImportedJob["status"] }) {
     ImportedJob["status"],
     { color: string; label: string }
   > = {
-    pending: { color: "bg-yellow-100 text-yellow-800", label: "Pending" },
-    imported: { color: "bg-green-100 text-green-800", label: "Imported" },
-    failed: { color: "bg-red-100 text-red-800", label: "Failed" },
-    skipped: { color: "bg-gray-100 text-gray-800", label: "Skipped" },
+    pending: { color: "bg-warning-soft text-warning", label: "Pending" },
+    imported: { color: "bg-success-soft text-success", label: "Imported" },
+    failed: { color: "bg-danger-soft text-danger", label: "Failed" },
+    skipped: { color: "bg-muted text-foreground", label: "Skipped" },
   };
 
   const { color, label } = variants[status];
@@ -66,8 +66,8 @@ function StatsCard({
           // biome-ignore lint/suspicious/noArrayIndexKey: skeleton placeholder items have no stable key
           <Card className="animate-pulse" key={i}>
             <CardContent className="pt-4">
-              <div className="h-8 w-16 rounded bg-gray-200" />
-              <div className="mt-2 h-4 w-12 rounded bg-gray-200" />
+              <div className="h-8 w-16 rounded bg-muted-strong" />
+              <div className="mt-2 h-4 w-12 rounded bg-muted-strong" />
             </CardContent>
           </Card>
         ))}
@@ -85,7 +85,7 @@ function StatsCard({
       </Card>
       <Card>
         <CardContent className="pt-4">
-          <div className="font-bold text-2xl text-yellow-600">
+          <div className="font-bold text-2xl text-warning">
             {stats?.pending || 0}
           </div>
           <div className="text-muted-foreground text-sm">Pending</div>
@@ -93,7 +93,7 @@ function StatsCard({
       </Card>
       <Card>
         <CardContent className="pt-4">
-          <div className="font-bold text-2xl text-green-600">
+          <div className="font-bold text-2xl text-success">
             {stats?.imported || 0}
           </div>
           <div className="text-muted-foreground text-sm">Imported</div>
@@ -101,7 +101,7 @@ function StatsCard({
       </Card>
       <Card>
         <CardContent className="pt-4">
-          <div className="font-bold text-2xl text-red-600">
+          <div className="font-bold text-2xl text-danger">
             {stats?.failed || 0}
           </div>
           <div className="text-muted-foreground text-sm">Failed</div>
@@ -109,7 +109,7 @@ function StatsCard({
       </Card>
       <Card>
         <CardContent className="pt-4">
-          <div className="font-bold text-2xl text-gray-600">
+          <div className="font-bold text-2xl text-muted-foreground">
             {stats?.skipped || 0}
           </div>
           <div className="text-muted-foreground text-sm">Skipped</div>
@@ -146,7 +146,7 @@ function JobRow({
     <div className="border-b">
       {/* biome-ignore lint/a11y/useSemanticElements: interactive expandable row with keyboard support */}
       <div
-        className="flex cursor-pointer items-center gap-4 p-4 hover:bg-gray-50"
+        className="flex cursor-pointer items-center gap-4 p-4 hover:bg-muted"
         onClick={() => setExpanded(!expanded)}
         onKeyDown={(e) => e.key === "Enter" && setExpanded(!expanded)}
         role="button"
@@ -169,7 +169,7 @@ function JobRow({
         )}
       </div>
       {expanded && (
-        <div className="border-t bg-gray-50 p-4">
+        <div className="border-t bg-muted p-4">
           <div className="mb-4 grid gap-4 md:grid-cols-2">
             <div>
               <div className="mb-1 text-muted-foreground text-xs uppercase">
@@ -218,7 +218,7 @@ function JobRow({
               <div className="mb-1 text-muted-foreground text-xs uppercase">
                 Description
               </div>
-              <div className="max-h-32 overflow-y-auto rounded bg-white p-2 text-sm">
+              <div className="max-h-32 overflow-y-auto rounded bg-card p-2 text-sm">
                 {job.description.slice(0, 500)}
                 {job.description.length > 500 && "..."}
               </div>
@@ -241,7 +241,7 @@ function JobRow({
           )}
 
           {job.error_message && (
-            <div className="mb-4 rounded bg-red-50 p-2 text-red-700 text-sm">
+            <div className="mb-4 rounded bg-danger-soft p-2 text-danger text-sm">
               <strong>Error:</strong> {job.error_message}
             </div>
           )}
@@ -432,7 +432,7 @@ export default function ImportedJobsPage() {
         <CardContent className="p-0">
           {jobsLoading && (
             <div className="p-8 text-center">
-              <RefreshCw className="mx-auto h-8 w-8 animate-spin text-gray-400" />
+              <RefreshCw className="mx-auto h-8 w-8 animate-spin text-muted-foreground" />
               <p className="mt-2 text-muted-foreground">Loading imports...</p>
             </div>
           )}
@@ -461,12 +461,12 @@ export default function ImportedJobsPage() {
           )}
           {!jobsLoading && (!jobs || jobs.length === 0) && (
             <div className="p-8 text-center">
-              <Download className="mx-auto h-12 w-12 text-gray-300" />
+              <Download className="mx-auto h-12 w-12 text-night-muted" />
               <h3 className="mt-4 font-medium">No imported jobs</h3>
               <p className="mt-2 text-muted-foreground">
                 Run the import script to fetch jobs from external sources.
               </p>
-              <div className="mt-4 rounded bg-gray-100 p-4">
+              <div className="mt-4 rounded bg-muted p-4">
                 <code className="text-sm">
                   cd scripts/backpackerboard-scraper && npm run import
                 </code>
@@ -485,13 +485,13 @@ export default function ImportedJobsPage() {
           <ol className="list-inside list-decimal space-y-2 text-sm">
             <li>
               Navigate to the scraper directory:{" "}
-              <code className="rounded bg-gray-100 px-2 py-0.5">
+              <code className="rounded bg-muted px-2 py-0.5">
                 cd scripts/backpackerboard-scraper
               </code>
             </li>
             <li>
               Install dependencies:{" "}
-              <code className="rounded bg-gray-100 px-2 py-0.5">
+              <code className="rounded bg-muted px-2 py-0.5">
                 npm install && npx playwright install chromium
               </code>
             </li>
@@ -501,13 +501,13 @@ export default function ImportedJobsPage() {
             </li>
             <li>
               Run a test import:{" "}
-              <code className="rounded bg-gray-100 px-2 py-0.5">
+              <code className="rounded bg-muted px-2 py-0.5">
                 npm run import:test
               </code>
             </li>
             <li>
               Run full import:{" "}
-              <code className="rounded bg-gray-100 px-2 py-0.5">
+              <code className="rounded bg-muted px-2 py-0.5">
                 npm run import
               </code>
             </li>

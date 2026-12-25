@@ -7,7 +7,7 @@ type SkeletonProps = {
 };
 
 const Skeleton: React.FC<SkeletonProps> = ({ className = "", children }) => (
-  <div className={`animate-pulse rounded bg-primary-100 ${className}`}>
+  <div className={`animate-pulse rounded bg-primary-soft ${className}`}>
     {children}
   </div>
 );

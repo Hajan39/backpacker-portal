@@ -21,7 +21,7 @@ import { getAllCurrencies } from "@/utils/currency";
 
 const REFRESH_MS = 30_000;
 const LINK_CLASS =
-  "inline-flex min-h-11 items-center text-primary-800 underline underline-offset-2";
+  "inline-flex min-h-11 items-center text-primary underline underline-offset-2";
 
 const draftOf = (stop: PlanStop | undefined, currency: string): StopDraft => ({
   title: stop?.title ?? "",
@@ -78,7 +78,7 @@ function StopForm({
 
   return (
     <form
-      className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4"
+      className="space-y-3 rounded-xl border border-border bg-muted p-4"
       onSubmit={submit}
     >
       <div className="grid gap-3 sm:grid-cols-2">
@@ -152,7 +152,7 @@ function StopForm({
         />
       </Field>
       {changed ? (
-        <p className="text-amber-900 text-sm" role="alert">
+        <p className="text-sm text-warning" role="alert">
           {current
             ? t("conflict", {
                 now: [
@@ -171,7 +171,7 @@ function StopForm({
       ) : (
         problem &&
         problem !== "conflict" && (
-          <p className="text-red-700 text-sm" role="alert">
+          <p className="text-danger text-sm" role="alert">
             {t(problem)}
           </p>
         )
@@ -236,11 +236,11 @@ export function PlanStops({
   const close = () => setEditing(null);
 
   if (isPending) {
-    return <p className="text-slate-600">{tr("common.loading")}</p>;
+    return <p className="text-muted-foreground">{tr("common.loading")}</p>;
   }
   if (isError) {
     return (
-      <p className="text-red-700" role="alert">
+      <p className="text-danger" role="alert">
         {t("failed")}
       </p>
     );
@@ -248,19 +248,19 @@ export function PlanStops({
   return (
     <div className="space-y-3">
       {stops.length === 0 && (
-        <p className="text-slate-600">{tr("travel.detail.noItems")}</p>
+        <p className="text-muted-foreground">{tr("travel.detail.noItems")}</p>
       )}
       <ol className="space-y-3">
         {stops.map((stop, index) =>
           editing !== "new" && editing?.id === stop.id ? null : (
             <li
-              className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-slate-200 p-3"
+              className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-border p-3"
               data-testid="plan-stop"
               key={stop.id}
             >
               <div className="wrap-anywhere min-w-0 flex-1 basis-60">
-                <h3 className="font-medium text-slate-900">{stop.title}</h3>
-                <p className="text-slate-600 text-sm">
+                <h3 className="font-medium text-foreground">{stop.title}</h3>
+                <p className="text-muted-foreground text-sm">
                   {[
                     stop.day && formatDay(stop.day, locale),
                     stop.place,
@@ -272,7 +272,7 @@ export function PlanStops({
                     .join(" · ")}
                 </p>
                 {stop.note && (
-                  <p className="whitespace-pre-line text-slate-700 text-sm">
+                  <p className="whitespace-pre-line text-foreground text-sm">
                     {stop.note}
                   </p>
                 )}
@@ -344,7 +344,7 @@ export function PlanStops({
         )}
       </ol>
       {totals.length > 0 && (
-        <p className="font-medium text-slate-900" data-testid="plan-total">
+        <p className="font-medium text-foreground" data-testid="plan-total">
           {t("total", {
             sum: totals
               .map(([code, sum]) => formatMoney(sum, code, locale))

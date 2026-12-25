@@ -20,7 +20,7 @@ const SHORTCUT_PERKS: JobPerk[] = [
 ];
 
 const PILL_CLASS =
-  "inline-flex min-h-11 items-center rounded-full border border-slate-300 bg-white px-4 font-medium text-slate-700 text-sm transition-colors hover:border-primary-400 hover:text-primary-900";
+  "inline-flex min-h-11 items-center rounded-full border border-input bg-card px-4 font-medium text-foreground text-sm transition-colors hover:border-primary hover:text-primary";
 
 /** Keyword + country search and one-tap shortcuts into filtered lists. */
 export function HomeHero() {
@@ -49,13 +49,13 @@ export function HomeHero() {
 
   return (
     <section className="mx-auto max-w-5xl px-4 pt-8 pb-4 text-center sm:px-6 sm:pt-16">
-      <h1 className="text-balance font-bold text-3xl text-slate-900 tracking-tight sm:text-5xl">
+      <h1 className="text-balance font-bold text-3xl text-foreground tracking-tight sm:text-5xl">
         {t("homepage.hero.headline", "Find work")}{" "}
-        <span className="font-accent text-primary-700">
+        <span className="font-accent text-primary">
           {t("homepage.hero.headlineAccent", "while you travel")}
         </span>
       </h1>
-      <p className="mx-auto mt-3 max-w-2xl text-balance text-base text-slate-600 sm:text-lg">
+      <p className="mx-auto mt-3 max-w-2xl text-balance text-base text-muted-foreground sm:text-lg">
         {t(
           "homepage.hero.subline",
           "Seasonal and working-holiday jobs in New Zealand, the US, Canada, Australia, the UK and more."
@@ -63,17 +63,17 @@ export function HomeHero() {
       </p>
 
       <form
-        className="mx-auto mt-6 flex max-w-3xl flex-col gap-2 rounded-2xl border border-slate-200/70 bg-white p-2 shadow-lg sm:flex-row sm:items-center"
+        className="mx-auto mt-6 flex max-w-3xl flex-col gap-2 rounded-2xl border border-border bg-card p-2 shadow-lg sm:flex-row sm:items-center"
         onSubmit={handleSearch}
       >
-        <label className="flex min-h-12 min-w-0 flex-1 items-center gap-2 rounded-xl px-2 focus-within:ring-2 focus-within:ring-primary-500">
+        <label className="flex min-h-12 min-w-0 flex-1 items-center gap-2 rounded-xl px-2 focus-within:ring-2 focus-within:ring-ring">
           <Search
             aria-hidden="true"
-            className="size-5 shrink-0 text-slate-500"
+            className="size-5 shrink-0 text-muted-foreground"
           />
           <input
             aria-label={t("homepage.hero.searchLabel", "Search jobs")}
-            className="h-12 min-w-0 flex-1 bg-transparent text-base text-slate-900 placeholder:text-slate-500 focus:outline-none"
+            className="h-12 min-w-0 flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
             defaultValue={typed}
             name="q"
             placeholder={t(
@@ -91,7 +91,7 @@ export function HomeHero() {
           value={country}
         />
         <button
-          className="min-h-12 shrink-0 rounded-xl bg-primary-900 px-6 font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+          className="min-h-12 shrink-0 rounded-xl bg-primary px-6 font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           type="submit"
         >
           {t("homepage.hero.searchButton", "Search jobs")}
@@ -103,7 +103,7 @@ export function HomeHero() {
           {isLoading ? (
             <li
               aria-hidden="true"
-              className="h-11 w-full max-w-md animate-pulse rounded-full bg-slate-200"
+              className="h-11 w-full max-w-md animate-pulse rounded-full bg-muted-strong"
             />
           ) : (
             <>

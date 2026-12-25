@@ -18,8 +18,8 @@ const MarketplaceIndexPage: React.FC = () => {
       icon: Briefcase,
       to: "/marketplace/jobs",
       createTo: "/me/jobs/create",
-      color: "text-blue-600",
-      bgColor: "bg-blue-50",
+      color: "text-primary",
+      bgColor: "bg-info-soft",
     },
     {
       title: t("navigation.vehicles", "Vehicles"),
@@ -30,8 +30,8 @@ const MarketplaceIndexPage: React.FC = () => {
       icon: Car,
       to: "/marketplace/listings",
       createTo: "/me/listings/create",
-      color: "text-green-600",
-      bgColor: "bg-green-50",
+      color: "text-success",
+      bgColor: "bg-success-soft",
     },
   ];
 
@@ -68,7 +68,7 @@ const MarketplaceIndexPage: React.FC = () => {
         useHeroMode={true}
         usePageLayout={false}
       >
-        <div className="bg-gray-50 py-12">
+        <div className="bg-muted py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Breadcrumbs
               items={[

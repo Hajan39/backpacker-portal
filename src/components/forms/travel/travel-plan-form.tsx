@@ -173,7 +173,7 @@ export function TravelPlanForm({
     >
       {/* Error Display */}
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
+        <div className="rounded-lg border border-danger-line bg-danger-soft p-4 text-danger">
           {error}
         </div>
       )}
@@ -239,7 +239,7 @@ export function TravelPlanForm({
           </div>
 
           {dateError && (
-            <p className="text-red-600 text-sm" role="alert">
+            <p className="text-danger text-sm" role="alert">
               {dateError}
             </p>
           )}
@@ -455,7 +455,7 @@ export function TravelPlanForm({
                       )}
                     </div>
                     <Button
-                      className="h-8 w-8 p-0 text-destructive hover:text-destructive"
+                      className="h-8 w-8 p-0 text-danger hover:text-danger"
                       onClick={() => {
                         const current = values.itinerary || [];
                         form.setFieldValue(

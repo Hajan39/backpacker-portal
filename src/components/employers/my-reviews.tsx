@@ -13,9 +13,9 @@ import {
 import { showError, showSuccess } from "@/utils/toast";
 
 const STATUS_STYLE: Record<string, string> = {
-  pending: "bg-amber-100 text-amber-900",
-  approved: "bg-green-100 text-green-900",
-  rejected: "bg-red-100 text-red-900",
+  pending: "bg-warning-soft text-warning",
+  approved: "bg-success-soft text-success",
+  rejected: "bg-danger-soft text-danger",
 };
 
 /** What the signed-in member wrote, and what became of it. */
@@ -49,7 +49,7 @@ export function MyReviews({ userId }: { userId: string }) {
 
   if (isError) {
     return (
-      <p className="mb-6 text-red-700" role="alert">
+      <p className="mb-6 text-danger" role="alert">
         {t("errors.load")}{" "}
         <Button onClick={() => void refetch()} variant="outline">
           {t("translation:common.retry")}
@@ -63,7 +63,7 @@ export function MyReviews({ userId }: { userId: string }) {
   return (
     <section aria-labelledby="my-employer-reviews" className="mb-8">
       <h2
-        className="mb-3 font-semibold text-slate-900 text-xl"
+        className="mb-3 font-semibold text-foreground text-xl"
         id="my-employer-reviews"
       >
         {t("mine.title")}
@@ -83,11 +83,11 @@ export function MyReviews({ userId }: { userId: string }) {
                 </span>
               </div>
               {review.status === "rejected" && review.moderator_reason && (
-                <p className="break-words text-slate-700 text-sm">
+                <p className="break-words text-foreground text-sm">
                   {t("mine.reason", { reason: review.moderator_reason })}
                 </p>
               )}
-              <p className="line-clamp-3 break-words text-slate-600 text-sm">
+              <p className="line-clamp-3 break-words text-muted-foreground text-sm">
                 {review.text}
               </p>
               <div className="flex flex-wrap gap-2">

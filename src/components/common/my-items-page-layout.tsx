@@ -66,7 +66,7 @@ export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
 
       {/* Error State */}
       {error && (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-red-800">
+        <div className="mb-4 rounded-lg border border-danger-line bg-danger-soft p-4 text-danger">
           {error}
           {onRetry && (
             <button className="ml-3 underline" onClick={onRetry} type="button">
@@ -80,7 +80,7 @@ export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
       {isLoading && (
         <div className="flex items-center justify-center py-12">
           <LoadingSpinner />
-          <span className="ml-3 text-gray-600">
+          <span className="ml-3 text-muted-foreground">
             {t("common.loading", "Loading...")}
           </span>
         </div>

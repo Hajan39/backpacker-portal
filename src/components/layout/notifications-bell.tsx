@@ -67,13 +67,13 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
             ? `${t("ui.notifications.ariaLabel", "Notifications")} (${unread.length})`
             : t("ui.notifications.ariaLabel", "Notifications")
         }
-        className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded text-gray-600 hover:bg-gray-100 hover:text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500"
+        className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
         onClick={() => setOpen((value) => !value)}
         type="button"
       >
         <Bell aria-hidden className="h-6 w-6" />
         {unread.length > 0 && (
-          <span className="absolute top-0.5 right-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 font-bold text-white text-xs">
+          <span className="absolute top-0.5 right-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 font-bold text-white text-xs">
             {unread.length > MAX_COUNT ? `${MAX_COUNT}+` : unread.length}
           </span>
         )}
@@ -82,18 +82,18 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
       {open && (
         <section
           aria-label={t("ui.notifications.list", "Notifications list")}
-          className="fixed inset-x-2 top-16 z-50 rounded-md bg-white py-2 shadow-lg ring-1 ring-black/5 sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-96"
+          className="fixed inset-x-2 top-16 z-50 rounded-md bg-card py-2 shadow-lg ring-1 ring-black/5 sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-96"
         >
           <div className="flex items-center justify-between px-4 pb-1">
             <Link
-              className="font-medium text-gray-900 text-sm hover:underline"
+              className="font-medium text-foreground text-sm hover:underline"
               onClick={() => setOpen(false)}
               to="/me/notifications"
             >
               {t("common.notifications.title", "Notifications")}
             </Link>
             <button
-              className="rounded px-3 py-2 text-gray-600 text-xs hover:bg-gray-100 disabled:opacity-50"
+              className="rounded px-3 py-2 text-muted-foreground text-xs hover:bg-muted disabled:opacity-50"
               disabled={unread.length === 0}
               onClick={markAllAsRead}
               type="button"

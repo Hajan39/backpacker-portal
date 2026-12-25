@@ -38,7 +38,9 @@ const TravelLogDetailPage: React.FC = () => {
     return (
       <PageLayout title={t("travelLogs.detail.title", "Travel Story")}>
         <div className="flex items-center justify-center py-12">
-          <p className="text-gray-500">{t("common.loading", "Loading...")}</p>
+          <p className="text-muted-foreground">
+            {t("common.loading", "Loading...")}
+          </p>
         </div>
       </PageLayout>
     );
@@ -47,7 +49,7 @@ const TravelLogDetailPage: React.FC = () => {
   if (error || !log) {
     return (
       <PageLayout title={t("travelLogs.detail.title", "Travel Story")}>
-        <div className="rounded-lg bg-red-50 p-4 text-red-800">
+        <div className="rounded-lg bg-danger-soft p-4 text-danger">
           {error || t("travelLogs.errors.notFound", "Travel log not found")}
         </div>
       </PageLayout>
@@ -73,10 +75,10 @@ const TravelLogDetailPage: React.FC = () => {
         </Button>
 
         {/* Main Content */}
-        <div className="overflow-hidden rounded-lg bg-white shadow">
+        <div className="overflow-hidden rounded-lg bg-card shadow">
           {/* Header Image */}
           {log.photos && log.photos.length > 0 && (
-            <div className="aspect-video bg-gray-200">
+            <div className="aspect-video bg-muted-strong">
               {/* biome-ignore lint/correctness/useImageSize: dynamic user photo */}
               <img
                 alt={log.title}
@@ -90,17 +92,17 @@ const TravelLogDetailPage: React.FC = () => {
             {/* Title & Meta */}
             <div className="mb-4 flex items-start justify-between">
               <div>
-                <h1 className="mb-2 font-bold text-3xl text-gray-900">
+                <h1 className="mb-2 font-bold text-3xl text-foreground">
                   {log.title}
                 </h1>
-                <div className="flex items-center gap-3 text-gray-500 text-sm">
+                <div className="flex items-center gap-3 text-muted-foreground text-sm">
                   {log.location && <span>📍 {log.location}</span>}
                   <span>📅 {formatDate(log.created_at)}</span>
                   <Badge
                     className={
                       log.visibility === "PUBLIC"
-                        ? "bg-green-100 text-green-800"
-                        : "bg-gray-100 text-gray-800"
+                        ? "bg-success-soft text-success"
+                        : "bg-muted text-foreground"
                     }
                   >
                     {log.visibility === "PUBLIC"
@@ -133,7 +135,7 @@ const TravelLogDetailPage: React.FC = () => {
 
             {/* Content */}
             <div className="prose max-w-none">
-              <p className="whitespace-pre-wrap text-gray-700 leading-relaxed">
+              <p className="whitespace-pre-wrap text-foreground leading-relaxed">
                 {log.content}
               </p>
             </div>
@@ -168,7 +170,7 @@ const TravelLogDetailPage: React.FC = () => {
                 {t("travelLogs.detail.author", "Author")}
               </h3>
               <Link
-                className="text-blue-600 hover:underline"
+                className="text-primary hover:underline"
                 params={{ uid: log.user_id }}
                 to="/users/$uid"
               >

@@ -17,7 +17,7 @@ export const ConversationHeader: React.FC<ConversationHeaderProps> = ({
 }) => (
   <header className="border-b px-4 py-3">
     <div className="flex items-center justify-between gap-3">
-      <div className="min-w-0 break-words font-medium text-gray-900">
+      <div className="min-w-0 break-words font-medium text-foreground">
         {participantName}
       </div>
       {participantId && (
@@ -25,7 +25,7 @@ export const ConversationHeader: React.FC<ConversationHeaderProps> = ({
       )}
     </div>
     {topicTitle && (
-      <div className="mt-1 flex items-center gap-1 text-gray-500 text-xs">
+      <div className="mt-1 flex items-center gap-1 text-muted-foreground text-xs">
         <span>
           {conversation.topic_ref_type === "LISTING" && "📦"}
           {conversation.topic_ref_type === "JOB" && "💼"}

@@ -4,6 +4,7 @@ import {
   settingsService,
   type UserNotifications,
 } from "@services/settings/settings-service";
+import { Link } from "@tanstack/react-router";
 import { Bell, Cookie, Settings, Shield } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -150,7 +151,9 @@ const SettingsPage: React.FC = () => {
           usePageLayout={false}
         >
           <div className="flex min-h-[400px] items-center justify-center">
-            <p className="text-gray-500">{t("common.loading", "Loading...")}</p>
+            <p className="text-muted-foreground">
+              {t("common.loading", "Loading...")}
+            </p>
           </div>
         </MainPageLayout>
       </SettingsPageSEO>
@@ -200,10 +203,10 @@ const SettingsPage: React.FC = () => {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="font-medium text-gray-900">
+                    <h3 className="font-medium text-foreground">
                       {t("settings.cookies.essential", "Essential Cookies")}
                     </h3>
-                    <p className="text-gray-500 text-sm">
+                    <p className="text-muted-foreground text-sm">
                       {t(
                         "settings.cookies.essentialDesc",
                         "Required for the site to function"
@@ -220,10 +223,10 @@ const SettingsPage: React.FC = () => {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="font-medium text-gray-900">
+                    <h3 className="font-medium text-foreground">
                       {t("settings.cookies.analytics", "Analytics Cookies")}
                     </h3>
-                    <p className="text-gray-500 text-sm">
+                    <p className="text-muted-foreground text-sm">
                       {t(
                         "settings.cookies.analyticsDesc",
                         "Help us improve the site"
@@ -250,13 +253,13 @@ const SettingsPage: React.FC = () => {
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="font-medium text-gray-900">
+                      <h3 className="font-medium text-foreground">
                         {t(
                           "settings.notifications.email",
                           "Email Notifications"
                         )}
                       </h3>
-                      <p className="text-gray-500 text-sm">
+                      <p className="text-muted-foreground text-sm">
                         {t(
                           "settings.notifications.emailDesc",
                           "Receive updates via email"
@@ -289,7 +292,7 @@ const SettingsPage: React.FC = () => {
                 <CardContent className="space-y-4">
                   <div>
                     <label
-                      className="mb-2 block font-medium text-gray-900 text-sm"
+                      className="mb-2 block font-medium text-foreground text-sm"
                       htmlFor="profileVisibility"
                     >
                       {t(
@@ -298,7 +301,7 @@ const SettingsPage: React.FC = () => {
                       )}
                     </label>
                     <select
-                      className="w-full rounded-md border border-gray-300 px-3 py-2"
+                      className="w-full rounded-md border border-input px-3 py-2"
                       id="profileVisibility"
                       onChange={(e) => setIsPublic(e.target.value === "public")}
                       value={isPublic ? "public" : "private"}
@@ -312,6 +315,12 @@ const SettingsPage: React.FC = () => {
                     </select>
                   </div>
                   <ShowDealsToggle userId={currentUser.id} />
+                  <Link
+                    className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
+                    to="/me/experience"
+                  >
+                    {t("experience:edit")}
+                  </Link>
                 </CardContent>
               </Card>
             )}

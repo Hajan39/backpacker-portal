@@ -74,7 +74,7 @@ const AboutPage: React.FC = () => {
 
   return (
     <AboutPageSEO>
-      <div className="min-h-screen bg-linear-to-b from-slate-50 to-white">
+      <div className="min-h-screen bg-linear-to-b from-background to-card">
         {/* Hero Section */}
         <DarkHeroSection
           animatedIcons={[
@@ -112,17 +112,17 @@ const AboutPage: React.FC = () => {
         />
 
         {/* Story Section */}
-        <section className="bg-white py-20">
+        <section className="bg-card py-20">
           <div className="container mx-auto px-4">
-            <div className="mx-auto max-w-4xl rounded-lg border border-slate-200 bg-linear-to-br from-amber-50 to-amber-100/50 p-8 shadow-sm">
+            <div className="mx-auto max-w-4xl rounded-lg border border-border bg-accent-soft p-8 shadow-sm">
               <div className="text-center">
-                <h3 className="mb-6 font-bold text-3xl text-slate-800">
+                <h3 className="mb-6 font-bold text-3xl text-foreground">
                   {t("about.story.title")}
                 </h3>
-                <p className="mb-6 text-lg text-slate-700 leading-relaxed">
+                <p className="mb-6 text-foreground text-lg leading-relaxed">
                   {t("about.story.description")}
                 </p>
-                <p className="font-medium text-lg text-slate-700">
+                <p className="font-medium text-foreground text-lg">
                   {t("about.story.vision")}
                 </p>
               </div>

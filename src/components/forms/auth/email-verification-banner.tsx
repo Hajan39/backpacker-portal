@@ -94,12 +94,12 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
 
   return (
     <div
-      className={`rounded-lg border border-warning-200 bg-warning-50 p-4 ${className}`}
+      className={`rounded-lg border border-warning-line bg-warning-soft p-4 ${className}`}
     >
       <div className="flex items-start space-x-3">
         <div className="flex-shrink-0">
           <svg
-            className="h-5 w-5 text-warning-600"
+            className="h-5 w-5 text-warning"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -115,17 +115,17 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
         </div>
 
         <div className="min-w-0 flex-1">
-          <h3 className="font-medium text-sm text-warning-800">
+          <h3 className="font-medium text-sm text-warning">
             {t("auth.verifyEmailTitle")}
           </h3>
-          <p className="mt-1 text-sm text-warning-700">
+          <p className="mt-1 text-sm text-warning">
             {t("auth.verifyEmailDescription")}
           </p>
 
           {message && (
             <output
               className={`mt-2 block text-sm ${
-                message.ok ? "text-success-800" : "text-danger-700"
+                message.ok ? "text-success" : "text-danger"
               }`}
             >
               {message.text}

@@ -7,7 +7,7 @@ import { countryFlag, countryName } from "@/utils/job-format";
 const SHOWN = 8;
 const SKELETONS = ["a", "b", "c", "d"];
 const CARD_CLASS =
-  "flex min-h-14 items-center gap-3 rounded-2xl border border-slate-200/70 bg-white px-4 py-3 shadow-sm";
+  "flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-sm";
 
 // A tile that leads to one or two adverts is a dead end.
 const MIN_JOBS = 5;
@@ -40,24 +40,24 @@ export function BrowseCountries() {
           ? SKELETONS.map((key) => (
               <li
                 aria-hidden="true"
-                className="h-20 animate-pulse rounded-2xl bg-slate-200"
+                className="h-20 animate-pulse rounded-2xl bg-muted-strong"
                 key={key}
               />
             ))
           : countries.map(([code, count]) => (
               <li key={code}>
                 <JobsLink
-                  className={`${CARD_CLASS} h-full transition hover:border-primary-300 hover:shadow-lg`}
+                  className={`${CARD_CLASS} h-full transition hover:border-primary-line hover:shadow-lg`}
                   search={{ country: code }}
                 >
                   <span aria-hidden="true" className="text-2xl">
                     {countryFlag(code)}
                   </span>
                   <span className="min-w-0">
-                    <span className="block break-words font-semibold text-slate-900 text-sm">
+                    <span className="block break-words font-semibold text-foreground text-sm">
                       {countryName(code, i18n.language)}
                     </span>
-                    <span className="block text-slate-600 text-xs">
+                    <span className="block text-muted-foreground text-xs">
                       {t("jobs.resultsTotal", "{{formattedCount}} job offers", {
                         count,
                         formattedCount: count.toLocaleString(i18n.language),

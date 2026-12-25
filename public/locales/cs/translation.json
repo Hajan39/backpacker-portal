@@ -1506,7 +1506,8 @@
           "trust": "Hodnocení po dokončeném prodeji nebo zapůjčení. Vidí je všichni, ale ne kdo je napsal. Počet vašich dokončených obchodů se ukáže, jen když to zapnete.",
           "employerChecks": "Čím nám doložíte, že jednáte za firmu. Vidíte to jen vy a moderátoři, veřejnost vidí jen datum ověření. Smaže se, když žádost stáhnete nebo zrušíte účet. O každém rozhodnutí si necháme název firmy.",
           "trips": "Cesty, které plánujete: data, zastávky, poznámky a ceny, které zadáte, kdo v plánu je a s jakou rolí a kdo co změnil. Vidí je jen lidé v plánu, pokud plán nezveřejníte nebo nevytvoříte odkaz; odkaz ukazuje jen část, sám skončí a můžete ho ukončit dřív. Nouzový kontakt vidíte jen vy; než ho zadáte, zeptejte se té osoby. Vše se smaže s plánem nebo účtem.",
-          "questions": "Otázky, odpovědi a komentáře, které si přečte kdokoli. Vaše jméno se ukazuje, jen když máte veřejný profil. Dřívější verze toho, co jste změnili, vidíte vy a moderátoři. Když zrušíte účet, zmizí i vaše odpovědi, komentáře a hlasy; otázka, na kterou odpověděli jiní, zůstane jen s názvem a bez vašeho jména."
+          "questions": "Otázky, odpovědi a komentáře, které si přečte kdokoli. Vaše jméno se ukazuje, jen když máte veřejný profil. Dřívější verze toho, co jste změnili, vidíte vy a moderátoři. Když zrušíte účet, zmizí i vaše odpovědi, komentáře a hlasy; otázka, na kterou odpověděli jiní, zůstane jen s názvem a bez vašeho jména.",
+          "experience": "Vaše zkušenosti (cesty, práce, dobrovolnictví, dovednosti). Ostatní vidí jednotlivou část, až když ji zapnete, a jen dokud máte veřejný profil. Vyhledávače smějí váš profil ukládat, jen když to povolíte."
         },
         "purpose": "Abychom je ukázali výše uvedeným členům. Pobyty, recenze a hlídání můžete smazat sami, s účtem se kromě záznamu o zápůjčkách smaže vše."
       }

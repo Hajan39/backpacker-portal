@@ -56,7 +56,7 @@ const EmployerPage: React.FC = () => {
   if (employerQuery.isError || reviewsQuery.isError) {
     return (
       <PageLayout maxWidth="lg">
-        <p className="py-12 text-center text-red-700" role="alert">
+        <p className="py-12 text-center text-danger" role="alert">
           {t("errors.load")}
         </p>
       </PageLayout>
@@ -107,15 +107,15 @@ const EmployerPage: React.FC = () => {
         title={`${employer.name}, ${employer.town}`}
       />
       <Link
-        className="mb-4 inline-flex min-h-11 items-center text-slate-700 text-sm underline underline-offset-2"
+        className="mb-4 inline-flex min-h-11 items-center text-foreground text-sm underline underline-offset-2"
         to="/employers"
       >
         {t("detail.back")}
       </Link>
-      <h1 className="break-words font-bold text-3xl text-slate-900">
+      <h1 className="break-words font-bold text-3xl text-foreground">
         {employer.name}
       </h1>
-      <p className="mt-1 break-words text-slate-700">
+      <p className="mt-1 break-words text-foreground">
         {employer.town}, {country} · {t(`kinds.${employer.kind}`)}
       </p>
 
@@ -126,12 +126,12 @@ const EmployerPage: React.FC = () => {
           <span className="text-2xl">
             <Stars rating={employer.rating} />
           </span>
-          <span className="text-slate-600">
+          <span className="text-muted-foreground">
             {t("reviews", { count: employer.review_count })}
           </span>
         </p>
         <ScoreList scores={employer} />
-        <p className="text-slate-700 text-sm">
+        <p className="text-foreground text-sm">
           {t("ratings.wouldReturnShare", {
             yes: employer.would_return_count,
             total: employer.review_count,
@@ -144,17 +144,19 @@ const EmployerPage: React.FC = () => {
           {mine ? t("detail.edit") : t("list.write")}
         </Button>
       </div>
-      <p className="mt-4 text-slate-600 text-sm">{t("detail.disclaimer")}</p>
+      <p className="mt-4 text-muted-foreground text-sm">
+        {t("detail.disclaimer")}
+      </p>
 
       <ul className="mt-4 space-y-4">
         {reviewsQuery.data.map((review) => (
           <li id={`review-${review.id}`} key={review.id}>
             <Card className="gap-3 p-5">
               <div>
-                <p className="break-words font-semibold text-slate-900">
+                <p className="break-words font-semibold text-foreground">
                   {review.author_name ?? t("detail.traveller")} · {review.role}
                 </p>
-                <p className="text-slate-600 text-sm">
+                <p className="text-muted-foreground text-sm">
                   {t("detail.worked", {
                     from: formatMonth(review.worked_from, i18n.language),
                     to: formatMonth(review.worked_to, i18n.language),
@@ -162,21 +164,21 @@ const EmployerPage: React.FC = () => {
                 </p>
               </div>
               <ScoreList scores={review} />
-              <p className="text-slate-700 text-sm">
+              <p className="text-foreground text-sm">
                 {t("ratings.wouldReturn")}:{" "}
                 <strong>
                   {t(review.would_return ? "ratings.yes" : "ratings.no")}
                 </strong>
               </p>
-              <p className="whitespace-pre-line break-words text-slate-800">
+              <p className="whitespace-pre-line break-words text-foreground">
                 {review.text}
               </p>
               {review.employer_reply && (
-                <div className="rounded-xl bg-slate-100 p-4">
-                  <p className="font-semibold text-slate-900 text-sm">
+                <div className="rounded-xl bg-muted p-4">
+                  <p className="font-semibold text-foreground text-sm">
                     {t("detail.replyTitle")}
                   </p>
-                  <p className="mt-1 whitespace-pre-line break-words text-slate-800 text-sm">
+                  <p className="mt-1 whitespace-pre-line break-words text-foreground text-sm">
                     {review.employer_reply}
                   </p>
                 </div>
@@ -189,22 +191,22 @@ const EmployerPage: React.FC = () => {
         ))}
       </ul>
 
-      <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="font-semibold text-lg text-slate-900">
+      <section className="mt-8 rounded-2xl border border-border bg-card p-5">
+        <h2 className="font-semibold text-foreground text-lg">
           {t("detail.employerTitle")}
         </h2>
-        <p className="mt-1 text-slate-700 text-sm">
+        <p className="mt-1 text-foreground text-sm">
           {t("detail.employerText")}
         </p>
         <Link
-          className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+          className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
           to="/info/contact"
         >
           {t("detail.contact")}
         </Link>
         <br />
         <Link
-          className="inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+          className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
           to="/me/employer"
         >
           {t("check.title")}

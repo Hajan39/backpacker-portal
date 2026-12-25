@@ -77,8 +77,8 @@ const EditTravelLogPage: React.FC = () => {
         maxWidth="lg"
         title={t("travelLogs.edit.title", "Edit Travel Log")}
       >
-        <div className="rounded-lg border border-red-200 bg-red-50 p-6 text-center">
-          <p className="text-red-800">
+        <div className="rounded-lg border border-danger-line bg-danger-soft p-6 text-center">
+          <p className="text-danger">
             {error || t("travelLogs.errors.notFound", "Travel log not found")}
           </p>
           <Button

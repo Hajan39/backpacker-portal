@@ -70,7 +70,7 @@ async function sendConfirmation(
     subject: texts.confirm_title,
     html: `<div lang="${language}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;color:#111">
 <p style="font-size:18px;line-height:1.5">${escapeHtml(texts.confirm_text)}</p>
-<p style="margin:24px 0"><a href="${SITE}${escapeHtml(confirmUrl(token, language))}" style="background:#1e3a8a;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">${escapeHtml(texts.confirm_action)}</a></p></div>`,
+<p style="margin:24px 0"><a href="${SITE}${escapeHtml(confirmUrl(token, language))}" style="background:#0f766e;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">${escapeHtml(texts.confirm_action)}</a></p></div>`,
   });
   if (!sent) {
     // Let the next attempt try again today.

@@ -1393,9 +1393,39 @@ export type Database = {
         Relationships: [];
       };
       profile_visibility: {
-        Row: { user_id: string; show_deals: boolean };
-        Insert: { user_id: string; show_deals?: boolean };
-        Update: { user_id?: string; show_deals?: boolean };
+        Row: {
+          user_id: string;
+          show_deals: boolean;
+          show_travel: boolean;
+          show_work: boolean;
+          show_volunteer: boolean;
+          show_skills: boolean;
+          show_logs: boolean;
+          show_checked: boolean;
+          in_search: boolean;
+        };
+        Insert: {
+          user_id: string;
+          show_deals?: boolean;
+          show_travel?: boolean;
+          show_work?: boolean;
+          show_volunteer?: boolean;
+          show_skills?: boolean;
+          show_logs?: boolean;
+          show_checked?: boolean;
+          in_search?: boolean;
+        };
+        Update: {
+          user_id?: string;
+          show_deals?: boolean;
+          show_travel?: boolean;
+          show_work?: boolean;
+          show_volunteer?: boolean;
+          show_skills?: boolean;
+          show_logs?: boolean;
+          show_checked?: boolean;
+          in_search?: boolean;
+        };
         Relationships: [];
       };
       reports: {
@@ -1893,6 +1923,38 @@ export type Database = {
           note?: string | null;
         };
         Update: { name?: string; phone?: string; note?: string | null };
+        Relationships: [];
+      };
+      member_experiences: {
+        Row: {
+          id: string;
+          member_id: string;
+          section: string;
+          title: string;
+          country_code: string | null;
+          from_year: number | null;
+          to_year: number | null;
+          details: string | null;
+          created_at: string;
+          updated_at: string;
+          hidden_at: string | null;
+        };
+        Insert: {
+          section: string;
+          title: string;
+          country_code?: string | null;
+          from_year?: number | null;
+          to_year?: number | null;
+          details?: string | null;
+        };
+        Update: {
+          section?: string;
+          title?: string;
+          country_code?: string | null;
+          from_year?: number | null;
+          to_year?: number | null;
+          details?: string | null;
+        };
         Relationships: [];
       };
       question_revisions: {
@@ -2446,6 +2508,28 @@ export type Database = {
       accept_offer: {
         Args: { p_currency?: string; p_offer_id: string; p_price: number };
         Returns: string;
+      };
+      member_portfolio: {
+        Args: { p_member: string };
+        Returns: {
+          entries: {
+            id: string;
+            section: "travel" | "work" | "volunteer" | "skills";
+            title: string;
+            country_code: string | null;
+            from_year: number | null;
+            to_year: number | null;
+            details: string | null;
+          }[];
+          logs: { id: string; title: string }[];
+          checked: {
+            name: string;
+            town: string;
+            country_code: string;
+            position: string;
+          }[];
+          in_search: boolean;
+        }[];
       };
       save_question: {
         Args: {

@@ -53,10 +53,10 @@ export function PushToggle({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center justify-between gap-4 ${className}`}>
       <div>
-        <h3 className="font-medium text-gray-900">
+        <h3 className="font-medium text-foreground">
           {t("activity.push.title", "Notifications on this device")}
         </h3>
-        <p className="text-gray-600 text-sm">
+        <p className="text-muted-foreground text-sm">
           {hint ??
             t(
               "activity.push.description",

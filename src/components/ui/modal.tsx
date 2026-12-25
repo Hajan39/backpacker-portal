@@ -33,16 +33,16 @@ const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-600 bg-opacity-50 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div
-        className={`w-full ${sizeClasses[size]} flex max-h-[90vh] flex-col rounded-lg border border-primary-100 bg-white shadow-xl`}
+        className={`w-full ${sizeClasses[size]} flex max-h-[90vh] flex-col rounded-lg border border-primary-line bg-card shadow-xl`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-gray-200 border-b px-6 py-4">
-          <h2 className="font-semibold text-gray-900 text-lg">{title}</h2>
+        <div className="flex items-center justify-between border-border border-b px-6 py-4">
+          <h2 className="font-semibold text-foreground text-lg">{title}</h2>
           <button
             aria-label={t("ui.modal.close", "Close modal")}
-            className="touch-manipulation rounded-full p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+            className="touch-manipulation rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-muted-foreground"
             onClick={onClose}
             title={t("ui.modal.close", "Close")}
             type="button"
@@ -70,7 +70,7 @@ const Modal: React.FC<ModalProps> = ({
 
         {/* Footer */}
         {footer && (
-          <div className="border-gray-200 border-t px-6 py-4">{footer}</div>
+          <div className="border-border border-t px-6 py-4">{footer}</div>
         )}
       </div>
     </div>

@@ -22,7 +22,7 @@ const CreateTravelLogPage: React.FC = () => {
         noIndex={true}
         title="Create Travel Log"
       />
-      <div className="rounded-lg bg-white p-6 shadow">
+      <div className="rounded-lg bg-card p-6 shadow">
         <CreateTravelLogForm
           onCancel={() => navigate({ to: "/travel-logs" })}
           onSuccess={() => navigate({ to: "/user/travel-logs" })}

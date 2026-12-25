@@ -40,7 +40,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
     return (
       <div className={`min-h-screen ${className}`}>
         {/* Hero Section */}
-        <div className="relative overflow-hidden bg-linear-to-br from-slate-800 via-slate-700 to-slate-900 px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="relative overflow-hidden bg-linear-to-br from-night-soft to-night px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           {/* Animated Icons */}
           {heroAnimatedIcons?.map((item, index) => {
             const Icon = item.icon;
@@ -55,7 +55,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
           {/* Content */}
           <div className={`relative mx-auto ${maxWidthClasses[maxWidth]}`}>
             {heroBadge && (
-              <div className="mb-3 inline-block rounded-full bg-primary-500/20 px-3 py-1 font-medium text-primary-300 text-xs backdrop-blur-sm sm:mb-4 sm:px-4 sm:py-1.5 sm:text-sm">
+              <div className="mb-3 inline-block rounded-full bg-white/10 px-3 py-1 font-medium text-night-primary text-xs backdrop-blur-sm sm:mb-4 sm:px-4 sm:py-1.5 sm:text-sm">
                 {heroBadge}
               </div>
             )}
@@ -65,7 +65,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
               </h1>
             )}
             {description && (
-              <p className="max-w-2xl text-slate-300 text-sm sm:text-base md:text-xl">
+              <p className="max-w-2xl text-night-muted text-sm sm:text-base md:text-xl">
                 {description}
               </p>
             )}
@@ -73,7 +73,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
         </div>
 
         {/* Main Content */}
-        <div className="bg-gray-50">
+        <div className="bg-muted">
           <div
             className={`mx-auto px-4 py-8 sm:px-6 lg:px-8 ${maxWidthClasses[maxWidth]}`}
           >
@@ -85,21 +85,17 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   }
 
   return (
-    <div
-      className={`min-h-screen bg-linear-to-br from-gray-50 via-primary-50 to-teal-50 py-8 ${className}`}
-    >
+    <div className={`min-h-screen bg-page-wash py-8 ${className}`}>
       <div
         className={`mx-auto px-4 sm:px-6 lg:px-8 ${maxWidthClasses[maxWidth]}`}
       >
         {(title || description) && (
           <div className="mb-8">
             {title && (
-              <h1 className="mb-4 font-bold text-3xl text-primary-800">
-                {title}
-              </h1>
+              <h1 className="mb-4 font-bold text-3xl text-primary">{title}</h1>
             )}
             {description && (
-              <p className="text-lg text-primary-700">{description}</p>
+              <p className="text-lg text-primary">{description}</p>
             )}
           </div>
         )}

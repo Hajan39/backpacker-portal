@@ -59,14 +59,14 @@ function RateDeal({ deal, userId }: { deal: Deal; userId: string }) {
     <Card>
       <CardContent className="space-y-3 pt-6">
         <fieldset>
-          <legend className="font-semibold text-gray-900">
+          <legend className="font-semibold text-foreground">
             {t("reviews.rate", {
               defaultValue: "How did it go with {{name}}?",
               name: other?.display_name || other?.name || "…",
               interpolation: { escapeValue: false },
             })}
           </legend>
-          <p className="text-gray-600 text-sm">
+          <p className="text-muted-foreground text-sm">
             {t(
               "reviews.rateHint",
               "Your rating is public and helps others decide."
@@ -87,7 +87,7 @@ function RateDeal({ deal, userId }: { deal: Deal; userId: string }) {
               >
                 <Star
                   aria-hidden
-                  className={`h-7 w-7 ${rating && stars <= rating ? "fill-amber-400 text-amber-500" : "text-gray-400"}`}
+                  className={`h-7 w-7 ${rating && stars <= rating ? "fill-accent text-accent" : "text-muted-foreground"}`}
                 />
               </button>
             ))}
@@ -106,7 +106,7 @@ function RateDeal({ deal, userId }: { deal: Deal; userId: string }) {
               value={comment}
             />
             {send.isError && (
-              <p className="text-red-700 text-sm" role="alert">
+              <p className="text-danger text-sm" role="alert">
                 {t(
                   "listings.counter.failed",
                   "That did not work. Please try again."

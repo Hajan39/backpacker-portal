@@ -16,7 +16,7 @@ export function Byline({ post }: { post: Post }) {
   const day = (value: string) =>
     new Date(value).toLocaleDateString(i18n.resolvedLanguage);
   return (
-    <p className="text-slate-600 text-sm">
+    <p className="text-muted-foreground text-sm">
       {post.author_id && post.author_name ? (
         <Link
           className="underline underline-offset-2"
@@ -43,7 +43,7 @@ export function QuestionFacts({ question }: { question: Question }) {
   );
   return (
     <>
-      <p className="wrap-anywhere text-slate-700 text-sm">
+      <p className="wrap-anywhere text-foreground text-sm">
         {[question.place, country, question.context]
           .filter(Boolean)
           .join(" · ")}
@@ -53,7 +53,7 @@ export function QuestionFacts({ question }: { question: Question }) {
           {question.tags.map((tag) => (
             <li key={tag}>
               <Link
-                className="wrap-anywhere inline-flex min-h-8 items-center rounded-full bg-slate-100 px-3 text-slate-800 hover:bg-slate-200"
+                className="wrap-anywhere inline-flex min-h-8 items-center rounded-full bg-muted px-3 text-foreground hover:bg-muted-strong"
                 search={{ q: tag }}
                 to="/questions"
               >

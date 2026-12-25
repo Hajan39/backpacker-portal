@@ -1,0 +1,37 @@
+{
+  "title": "Doświadczenie z podróży",
+  "intro": "Pokaż ludziom, z którymi chcesz pracować lub podróżować, co masz za sobą. Nic nie jest publiczne, dopóki tego nie włączysz.",
+  "sections": {
+    "travel": "Podróże",
+    "work": "Praca",
+    "volunteer": "Wolontariat",
+    "skills": "Umiejętności"
+  },
+  "selfReported": "Napisane przez członka, niesprawdzone przez nas.",
+  "switches": {
+    "show_logs": "Publiczne relacje z podróży",
+    "show_checked": "Pracodawca sprawdzony przez nas",
+    "in_search": "Pozwól pokazywać mój profil w wyszukiwarkach"
+  },
+  "checkedNote": "Sprawdziliśmy, że członek działa w imieniu tej firmy. Nie mówi to nic o jakości pracy.",
+  "nothingShown": "Inni nie widzą jeszcze twojego doświadczenia.",
+  "edit": "Edytuj moje doświadczenie",
+  "shown": "Co widzą inni",
+  "shownNote": "Na początku wszystko jest wyłączone. Twój profil też musi być publiczny w ustawieniach.",
+  "careful": "Nie podawaj telefonów, adresów, numerów dokumentów ani nazwisk innych osób.",
+  "add": "Dodaj doświadczenie",
+  "preview": "Zobacz mój profil jak inni",
+  "form": {
+    "section": "Rodzaj",
+    "title": "Co to było",
+    "titleHint": "Na przykład: zbiór kiwi, trzy miesiące w Patagonii, barista.",
+    "country": "Kraj (opcjonalnie)",
+    "from": "Od roku (opcjonalnie)",
+    "to": "Do roku (opcjonalnie)",
+    "details": "Więcej (opcjonalnie)",
+    "detailsHint": "Co robiłeś lub robiłaś i czego cię to nauczyło."
+  },
+  "takenDown": "Moderator to usunął. Inni tego nie widzą.",
+  "deleteTitle": "Usunąć ten wpis?",
+  "failed": "Nie udało się. Spróbuj ponownie."
+}

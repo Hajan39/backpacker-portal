@@ -13,9 +13,9 @@ import { enabledFeatures } from "@/settings/features";
 import { canAccessCommunity } from "@/utils/auth-utils";
 
 const LINK_CLASS = "rounded-full px-3 py-2 text-sm transition-colors lg:px-4";
-const ACTIVE_CLASS = "bg-slate-100 font-semibold text-primary-900";
+const ACTIVE_CLASS = "bg-muted font-semibold text-primary";
 const INACTIVE_CLASS =
-  "font-medium text-slate-600 hover:bg-slate-50 hover:text-primary-900";
+  "font-medium text-muted-foreground hover:bg-muted hover:text-primary";
 const ACTIVE_PROPS = { className: ACTIVE_CLASS };
 const INACTIVE_PROPS = { className: INACTIVE_CLASS };
 
@@ -77,12 +77,12 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
           {t("navigation.more", "More")}
           <ChevronDown aria-hidden="true" className="size-4" />
         </PopoverTrigger>
-        <PopoverContent align="start" className="z-[60] w-52 bg-white p-1">
+        <PopoverContent align="start" className="z-[60] w-52 bg-card p-1">
           <ul>
             {more.map(({ to, label }) => (
               <li key={to}>
                 <Link
-                  className="flex min-h-11 items-center rounded-md px-3 font-medium text-slate-700 text-sm hover:bg-slate-100"
+                  className="flex min-h-11 items-center rounded-md px-3 font-medium text-foreground text-sm hover:bg-muted"
                   onClick={() => setOpen(false)}
                   to={to}
                 >

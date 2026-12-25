@@ -89,16 +89,16 @@ export function InstallPrompt() {
   }
 
   return (
-    <div className="fixed inset-x-3 bottom-[calc(var(--bottom-nav-height)+var(--apply-bar-height)+env(safe-area-inset-bottom)+0.5rem)] z-50 mx-auto max-w-md rounded-2xl border border-slate-200/70 bg-white p-4 shadow-lg lg:bottom-4">
+    <div className="fixed inset-x-3 bottom-[calc(var(--bottom-nav-height)+var(--apply-bar-height)+env(safe-area-inset-bottom)+0.5rem)] z-50 mx-auto max-w-md rounded-2xl border border-border bg-card p-4 shadow-lg lg:bottom-4">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-600 text-white">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
           <Download className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="font-semibold text-slate-800 text-sm">
+          <p className="font-semibold text-foreground text-sm">
             {t("install.title", "Install Backpacker Portal")}
           </p>
-          <p className="mt-0.5 text-slate-500 text-xs">
+          <p className="mt-0.5 text-muted-foreground text-xs">
             {t(
               "install.subtitle",
               "Add it to your home screen for quick access on the road."
@@ -115,7 +115,7 @@ export function InstallPrompt() {
         </div>
         <button
           aria-label={t("install.close", "Dismiss")}
-          className="shrink-0 rounded p-1 text-slate-400 hover:bg-slate-100"
+          className="shrink-0 rounded p-1 text-muted-foreground hover:bg-muted"
           onClick={dismiss}
           type="button"
         >

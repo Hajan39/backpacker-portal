@@ -24,7 +24,7 @@ const CarSalePage: React.FC = () => {
       <SEOHead description={t("subtitle")} title={t("title")} />
       <div className="space-y-8">
         <section>
-          <h2 className="mb-3 font-bold text-2xl text-slate-900">
+          <h2 className="mb-3 font-bold text-2xl text-foreground">
             {t("steps.title")}
           </h2>
           <Card>
@@ -37,7 +37,7 @@ const CarSalePage: React.FC = () => {
                   {t("steps.region")}
                 </label>
                 <select
-                  className="h-11 w-full rounded-md border border-input bg-white px-3"
+                  className="h-11 w-full rounded-md border border-input bg-card px-3"
                   id="car-sale-region"
                   onChange={(e) => setRegionId(e.target.value)}
                   value={regionId}
@@ -51,12 +51,14 @@ const CarSalePage: React.FC = () => {
                 </select>
               </div>
               {region && <RegionSteps region={region} />}
-              <p className="text-slate-600 text-sm">{t("steps.outside")}</p>
+              <p className="text-muted-foreground text-sm">
+                {t("steps.outside")}
+              </p>
             </CardContent>
           </Card>
         </section>
         <section>
-          <h2 className="mb-3 font-bold text-2xl text-slate-900">
+          <h2 className="mb-3 font-bold text-2xl text-foreground">
             {t("form.title")}
           </h2>
           <ContractBuilder prefill={prefill} />

@@ -97,7 +97,7 @@ const ChecklistPage: React.FC = () => {
     }
     return (
       <a
-        className="inline-block py-2 text-primary-700 text-sm underline print:py-0"
+        className="inline-block py-2 text-primary text-sm underline print:py-0"
         href={href}
         {...(official && { rel: "noopener noreferrer", target: "_blank" })}
       >
@@ -122,7 +122,7 @@ const ChecklistPage: React.FC = () => {
                 {t("country")}
               </label>
               <select
-                className="h-11 w-full rounded-md border border-input bg-white px-3 text-base"
+                className="h-11 w-full rounded-md border border-input bg-card px-3 text-base"
                 id="checklist-country"
                 onChange={(e) => {
                   const next = e.target.value as CountryCode;
@@ -149,7 +149,7 @@ const ChecklistPage: React.FC = () => {
                 {t("date")}
               </label>
               <Input
-                className="h-11 bg-white"
+                className="h-11 bg-card"
                 id="checklist-date"
                 onChange={(e) => {
                   const next = isDay(e.target.value) ? e.target.value : "";
@@ -166,7 +166,7 @@ const ChecklistPage: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-slate-700 text-sm">
+          <p className="text-foreground text-sm">
             {t("intro", { date: formatDay(CHECKED_ON, locale) })}
           </p>
 
@@ -198,7 +198,7 @@ const ChecklistPage: React.FC = () => {
                   })}
                 </h2>
                 {dates && (
-                  <p className="text-slate-600 text-sm">{when(group)}</p>
+                  <p className="text-muted-foreground text-sm">{when(group)}</p>
                 )}
                 <ul className="mt-2 divide-y">
                   {items
@@ -208,7 +208,7 @@ const ChecklistPage: React.FC = () => {
                         <label className="flex min-h-11 cursor-pointer items-start gap-3 py-2">
                           <input
                             checked={saved.done.includes(item.id)}
-                            className="mt-0.5 size-5 shrink-0 accent-primary-700"
+                            className="mt-0.5 size-5 shrink-0 accent-primary"
                             onChange={(e) =>
                               change({
                                 done: e.target.checked
@@ -236,7 +236,7 @@ const ChecklistPage: React.FC = () => {
           <nav className="flex flex-col gap-1 print:hidden">
             {isFeatureEnabled("budget") && (
               <Link
-                className="inline-flex min-h-11 items-center text-primary-700 underline"
+                className="inline-flex min-h-11 items-center text-primary underline"
                 search={{ country }}
                 to="/tools/budget"
               >
@@ -244,7 +244,7 @@ const ChecklistPage: React.FC = () => {
               </Link>
             )}
             <a
-              className="inline-flex min-h-11 items-center text-primary-700 underline"
+              className="inline-flex min-h-11 items-center text-primary underline"
               href={guide}
             >
               {t("toGuide", { country: countryName(country, locale) })}

@@ -178,9 +178,9 @@ export function ListingsMap({
 
           // Create custom icon - blue for featured, gray for regular
           const isFeatured = listing.sale?.is_top;
-          const backgroundColor = isFeatured ? "#3b82f6" : "#6b7280";
+          const backgroundColor = isFeatured ? "var(--primary)" : "#52645c";
           const isSelected = selectedListingId === listing.id;
-          const borderColor = isSelected ? "#ef4444" : "white";
+          const borderColor = isSelected ? "var(--accent)" : "white";
           const borderWidth = isSelected ? 4 : 3;
 
           const customIcon = L.divIcon({

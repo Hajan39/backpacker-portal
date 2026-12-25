@@ -59,10 +59,10 @@ export function RentalPhotos({
   return (
     <section className={cardClass} data-testid="rental-photos">
       <div>
-        <h2 className="font-semibold text-slate-900 text-xl">
+        <h2 className="font-semibold text-foreground text-xl">
           {t("photos.title")}
         </h2>
-        <p className="text-slate-700 text-sm">{t("photos.text")}</p>
+        <p className="text-foreground text-sm">{t("photos.text")}</p>
       </div>
       {isError && <ErrorText>{t("loadError")}</ErrorText>}
       {(["handover", "return"] as const).map((stage) => {
@@ -73,11 +73,13 @@ export function RentalPhotos({
         }
         return (
           <div className="space-y-3" key={stage}>
-            <h3 className="font-medium text-slate-900">
+            <h3 className="font-medium text-foreground">
               {t(`photos.${stage}`)}
             </h3>
             {shown.length === 0 && (
-              <p className="text-slate-600 text-sm">{t("photos.none")}</p>
+              <p className="text-muted-foreground text-sm">
+                {t("photos.none")}
+              </p>
             )}
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {shown.map((photo, index) => (
@@ -111,7 +113,7 @@ export function RentalPhotos({
               ))}
             </ul>
             {canAdd && (
-              <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-slate-300 bg-white px-4 font-medium text-slate-900 focus-within:outline-2 focus-within:outline-primary-700">
+              <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-input bg-card px-4 font-medium text-foreground focus-within:outline-2 focus-within:outline-ring">
                 <Camera aria-hidden className="size-4" />
                 {t("photos.add")}
                 <span className="sr-only">: {t(`photos.${stage}`)}</span>

@@ -41,8 +41,8 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
 
   if (!conversation) {
     return (
-      <section className="rounded-lg border bg-white md:col-span-2">
-        <div className="p-6 text-gray-600 text-sm">
+      <section className="rounded-lg border bg-card md:col-span-2">
+        <div className="p-6 text-muted-foreground text-sm">
           {t(
             "messages.pickConversation",
             "Select a conversation to start chatting."
@@ -53,7 +53,7 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
   }
 
   return (
-    <section className="rounded-lg border bg-white md:col-span-2">
+    <section className="rounded-lg border bg-card md:col-span-2">
       <div className="flex h-[60vh] flex-col">
         <ConversationHeader
           conversation={conversation}
@@ -67,19 +67,19 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
           ref={scrollContainerRef}
         >
           {hasMoreMessages && messages.length > 0 && (
-            <div className="py-2 text-center text-gray-500 text-xs">
+            <div className="py-2 text-center text-muted-foreground text-xs">
               {t("messages.scrollForMore", "Scroll up for older messages...")}
             </div>
           )}
 
           {loadingMessages && messages.length === 0 && (
-            <div className="text-gray-600 text-sm">
+            <div className="text-muted-foreground text-sm">
               {t("messages.loading", "Loading...")}
             </div>
           )}
 
           {!loadingMessages && messages.length === 0 && (
-            <div className="text-gray-600 text-sm">
+            <div className="text-muted-foreground text-sm">
               {t("messages.noMessages", "No messages yet.")}
             </div>
           )}
@@ -116,7 +116,9 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
 
         <footer className="border-t p-3">
           {isBlocked ? (
-            <p className="text-gray-600 text-sm">{t("blocking.blocked")}</p>
+            <p className="text-muted-foreground text-sm">
+              {t("blocking.blocked")}
+            </p>
           ) : (
             <div className="flex items-center gap-2">
               <Input

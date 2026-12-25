@@ -16,15 +16,15 @@ export const TwoColumnInfoGrid: React.FC<TwoColumnInfoGridProps> = ({
   const getVariantClasses = (variant: "amber" | "slate" = "amber") => {
     if (variant === "amber") {
       return {
-        bg: "bg-amber-50 border border-amber-200",
-        title: "text-amber-900",
-        content: "text-amber-700",
+        bg: "bg-accent-soft border border-accent-line",
+        title: "text-accent",
+        content: "text-accent",
       };
     }
     return {
-      bg: "bg-slate-50 border border-slate-200",
-      title: "text-slate-900",
-      content: "text-slate-700",
+      bg: "bg-muted border border-border",
+      title: "text-foreground",
+      content: "text-foreground",
     };
   };
 

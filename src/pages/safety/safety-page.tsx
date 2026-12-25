@@ -17,7 +17,7 @@ import { CHECKED_ON, isStale, PREPARE, SAFETY } from "./safety";
 export type SafetySearch = { country?: CountryCode };
 
 const LINK =
-  "wrap-anywhere inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2";
+  "wrap-anywhere inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2";
 
 const SafetyPage: React.FC = () => {
   const { t, i18n } = useTranslation("safety");
@@ -53,12 +53,12 @@ const SafetyPage: React.FC = () => {
         </Field>
 
         <Card className="gap-4 p-5">
-          <h2 className="font-semibold text-slate-900 text-xl">
+          <h2 className="font-semibold text-foreground text-xl">
             {t("emergency")}
           </h2>
           {isStale(new Date().toISOString().slice(0, 10)) && (
             <p
-              className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-amber-950 text-sm"
+              className="rounded-xl border border-warning-line bg-warning-soft p-3 text-sm text-warning"
               role="alert"
             >
               {t("stale")}
@@ -67,22 +67,22 @@ const SafetyPage: React.FC = () => {
           <ul className="grid gap-4 sm:grid-cols-2">
             {lines.map(({ kind, number, source }) => (
               <li data-testid="safety-line" key={`${kind}-${number}`}>
-                <span className="block text-slate-700 text-sm">
+                <span className="block text-foreground text-sm">
                   {t(`lines.${kind}`)}
                 </span>
                 {kind === "text" || kind === "tty" ? (
-                  <span className="font-bold text-3xl text-slate-900">
+                  <span className="font-bold text-3xl text-foreground">
                     {number}
                   </span>
                 ) : (
                   <a
-                    className="inline-flex min-h-11 items-center font-bold text-3xl text-slate-900 underline decoration-2 underline-offset-4"
+                    className="inline-flex min-h-11 items-center font-bold text-3xl text-foreground underline decoration-2 underline-offset-4"
                     href={`tel:${number.replace(/[^\d+]/g, "")}`}
                   >
                     {number}
                   </a>
                 )}
-                <span className="block text-slate-600 text-xs">
+                <span className="block text-muted-foreground text-xs">
                   {t("source")}{" "}
                   <a
                     className="inline-block py-1 underline"
@@ -97,7 +97,7 @@ const SafetyPage: React.FC = () => {
               </li>
             ))}
           </ul>
-          <h3 className="font-semibold text-slate-900">{t("local")}</h3>
+          <h3 className="font-semibold text-foreground">{t("local")}</h3>
           <ul>
             {pages.map(({ title, url }) => (
               <li key={url}>
@@ -112,14 +112,14 @@ const SafetyPage: React.FC = () => {
               </li>
             ))}
           </ul>
-          <p className="text-slate-600 text-sm">{t("elsewhere")}</p>
+          <p className="text-muted-foreground text-sm">{t("elsewhere")}</p>
         </Card>
 
         <Card className="gap-3 p-5">
-          <h2 className="font-semibold text-slate-900 text-xl">
+          <h2 className="font-semibold text-foreground text-xl">
             {t("before")}
           </h2>
-          <ul className="list-disc space-y-1 pl-5 text-slate-700">
+          <ul className="list-disc space-y-1 pl-5 text-foreground">
             {PREPARE.map((id) => (
               <li key={id}>{t(`prepare.${id}`)}</li>
             ))}
@@ -127,7 +127,7 @@ const SafetyPage: React.FC = () => {
           <Link className={LINK} to="/me/travel/create">
             {t("plan")}
           </Link>
-          <p className="text-slate-600 text-sm">{t("planHint")}</p>
+          <p className="text-muted-foreground text-sm">{t("planHint")}</p>
           {isFeatureEnabled("checklist") && (
             <Link className={LINK} search={{ country }} to="/tools/checklist">
               {t("checklist")}

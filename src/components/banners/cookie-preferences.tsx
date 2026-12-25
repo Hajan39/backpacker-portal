@@ -25,7 +25,7 @@ export function CookiePreferences({ onSave }: CookiePreferencesProps) {
   ];
 
   return (
-    <fieldset className="mb-2.5 border-slate-200 border-t pt-2 text-slate-700 text-sm">
+    <fieldset className="mb-2.5 border-border border-t pt-2 text-foreground text-sm">
       <legend className="sr-only">
         {t("gdpr.cookieBanner.preferences", "Cookie preferences")}
       </legend>
@@ -41,7 +41,7 @@ export function CookiePreferences({ onSave }: CookiePreferencesProps) {
         >
           <input
             checked={choice[key]}
-            className="size-4 accent-primary-900"
+            className="size-4 accent-primary"
             id={`${id}-${key}`}
             onChange={(event) =>
               setChoice((previous) => ({

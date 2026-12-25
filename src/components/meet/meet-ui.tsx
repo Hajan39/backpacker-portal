@@ -10,7 +10,7 @@ import { requestAuth } from "@/components/layout/auth-events";
 /** Shared by "Who is nearby" and "Shared rides". */
 
 export const fieldClass =
-  "min-h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base text-slate-900";
+  "min-h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 py-2 text-base text-foreground";
 
 export function Field({
   label,
@@ -23,10 +23,12 @@ export function Field({
 }) {
   return (
     // biome-ignore lint/a11y/noLabelWithoutControl: the control is the child.
-    <label className="flex min-w-0 flex-col gap-1 font-medium text-slate-800 text-sm">
+    <label className="flex min-w-0 flex-col gap-1 font-medium text-foreground text-sm">
       {label}
       {children}
-      {hint && <span className="font-normal text-slate-600">{hint}</span>}
+      {hint && (
+        <span className="font-normal text-muted-foreground">{hint}</span>
+      )}
     </label>
   );
 }
@@ -41,8 +43,8 @@ export function SignInNotice({
   next: string;
 }) {
   return (
-    <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-6 text-center">
-      <p className="mb-4 text-slate-700">{text}</p>
+    <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card p-6 text-center">
+      <p className="mb-4 text-foreground">{text}</p>
       <Button onClick={() => requestAuth({ next })}>{button}</Button>
     </div>
   );
@@ -50,7 +52,7 @@ export function SignInNotice({
 
 export function SafetyNote({ children }: { children: ReactNode }) {
   return (
-    <p className="flex gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950 text-sm">
+    <p className="flex gap-3 rounded-xl border border-warning-line bg-warning-soft p-4 text-sm text-warning">
       <ShieldCheck aria-hidden className="size-5 shrink-0" />
       <span className="min-w-0">{children}</span>
     </p>
@@ -67,8 +69,8 @@ export function Avatar({ picture }: { picture: string | null }) {
       width={44}
     />
   ) : (
-    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-slate-100">
-      <User aria-hidden className="size-5 text-slate-500" />
+    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted">
+      <User aria-hidden className="size-5 text-muted-foreground" />
     </span>
   );
 }

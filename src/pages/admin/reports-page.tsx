@@ -40,12 +40,14 @@ const TARGETS: Record<ReportTarget, string> = {
   question: "Question",
   answer: "Answer",
   question_comment: "Comment",
+  experience: "Experience on a profile",
 };
 /** What taking it down does. The rest is decided elsewhere. */
 const TAKE_DOWN: Partial<Record<ReportTarget, string>> = {
   question: "The question and everything under it disappear for everybody.",
   answer: "The answer and its comments disappear for everybody.",
   question_comment: "The comment disappears for everybody.",
+  experience: "Only its author keeps seeing the entry.",
   listing:
     "The listing leaves the marketplace and lending. Its owner keeps it.",
   job: "The job is closed for good.",
@@ -81,7 +83,7 @@ function ReportItem({ report }: { report: Report }) {
       <h2 className="font-semibold text-lg">
         {TARGETS[type]}: {REASONS[report.reason as ReportReason]}
       </h2>
-      <p className="text-slate-600 text-sm">
+      <p className="text-muted-foreground text-sm">
         Sent {formatDate(report.created_at)}.{" "}
         <a className="underline" href={report.link}>
           Open it on the site
@@ -106,14 +108,14 @@ function ReportItem({ report }: { report: Report }) {
       {report.details && (
         <p className="wrap-anywhere whitespace-pre-line">{report.details}</p>
       )}
-      <details className="rounded-md bg-slate-50 p-3 text-sm">
+      <details className="rounded-md bg-muted p-3 text-sm">
         <summary className="cursor-pointer font-medium">
           How it looked when it was reported
         </summary>
         <dl className="mt-2 space-y-2">
           {evidenceOf(report).map(([name, value]) => (
             <div key={name}>
-              <dt className="text-slate-600">{name}</dt>
+              <dt className="text-muted-foreground">{name}</dt>
               <dd className="wrap-anywhere whitespace-pre-line">
                 {Array.isArray(value) ? value.join("\n") : String(value)}
               </dd>
@@ -122,7 +124,7 @@ function ReportItem({ report }: { report: Report }) {
         </dl>
       </details>
       {report.report_events.length > 0 && (
-        <ul className="text-slate-700 text-sm">
+        <ul className="text-foreground text-sm">
           {report.report_events.map((event) => (
             <li className="wrap-anywhere" key={event.id}>
               {formatDate(event.created_at)}: {event.action.replace("_", " ")}
@@ -134,14 +136,14 @@ function ReportItem({ report }: { report: Report }) {
       <label className="block text-sm">
         <span className="font-medium">Why (only moderators read it)</span>
         <input
-          className="mt-1 h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-base sm:text-sm"
+          className="mt-1 h-11 w-full rounded-md border border-input bg-card px-3 text-base sm:text-sm"
           maxLength={1000}
           onChange={(event) => setNote(event.target.value)}
           value={note}
         />
       </label>
       {problem && (
-        <p className="text-red-700 text-sm" role="alert">
+        <p className="text-danger text-sm" role="alert">
           {problem.code === "P0002" &&
             "Somebody has decided this meanwhile. Load the page again."}
           {problem.message === "handover_open" &&
@@ -239,7 +241,7 @@ const ReportsPage: React.FC = () => {
         ))}
         <select
           aria-label="What was reported"
-          className="h-11 rounded-md border border-slate-300 bg-white px-3 text-base sm:text-sm"
+          className="h-11 rounded-md border border-input bg-card px-3 text-base sm:text-sm"
           onChange={(event) => setType(event.target.value as ReportTarget | "")}
           value={type}
         >
@@ -253,7 +255,7 @@ const ReportsPage: React.FC = () => {
       </div>
       {isPending && <p>Loading...</p>}
       {isError && (
-        <p className="text-red-700" role="alert">
+        <p className="text-danger" role="alert">
           The reports could not be loaded.
         </p>
       )}

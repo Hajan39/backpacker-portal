@@ -21,15 +21,15 @@ export function ThemePicker({ className = "" }: { className?: string }) {
       <legend className="mb-2 font-medium text-sm">
         {t("theme.label", "Appearance")}
       </legend>
-      <div className="flex w-full max-w-sm gap-1 rounded-xl border border-slate-300 bg-white p-1">
+      <div className="flex w-full max-w-sm gap-1 rounded-xl border border-input bg-card p-1">
         {THEMES.map((option) => {
           const Icon = ICONS[option];
           return (
             <label
-              className={`flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 text-sm focus-within:ring-2 focus-within:ring-primary-500 ${
+              className={`flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 text-sm focus-within:ring-2 focus-within:ring-ring ${
                 theme === option
-                  ? "bg-primary-900 font-semibold text-white"
-                  : "text-slate-700 hover:bg-slate-100"
+                  ? "bg-primary font-semibold text-white"
+                  : "text-foreground hover:bg-muted"
               }`}
               key={option}
             >

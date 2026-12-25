@@ -128,12 +128,12 @@ const JobsPage: React.FC = () => {
       <div className="min-h-screen bg-page-wash pt-4 pb-10 sm:pt-8">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h1 className="font-bold text-2xl text-slate-900 tracking-tight sm:text-3xl">
+            <h1 className="font-bold text-2xl text-foreground tracking-tight sm:text-3xl">
               {t("jobs.browse.title", "Jobs for travellers")}
             </h1>
             {currentUser && (
               <Link
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 font-medium text-slate-700 text-sm hover:border-primary-400"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-input bg-card px-3 font-medium text-foreground text-sm hover:border-primary"
                 to="/me/jobs/create"
               >
                 <Plus aria-hidden="true" className="size-4" />
@@ -158,14 +158,14 @@ const JobsPage: React.FC = () => {
             </div>
             <button
               aria-haspopup="dialog"
-              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 font-medium text-slate-700 text-sm md:hidden"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-input bg-card px-3 font-medium text-foreground text-sm md:hidden"
               onClick={() => setSheetOpen(true)}
               type="button"
             >
               <SlidersHorizontal aria-hidden="true" className="size-4" />
               {t("common.filters.title", "Filters")}
               {hidden.length > 0 && (
-                <span className="inline-flex size-5 items-center justify-center rounded-full bg-primary-900 text-white text-xs">
+                <span className="inline-flex size-5 items-center justify-center rounded-full bg-primary text-white text-xs">
                   {hidden.length}
                 </span>
               )}
@@ -194,7 +194,7 @@ const JobsPage: React.FC = () => {
                       "Remove {{label}} filter",
                       { label: item.label }
                     )}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-200/70 px-3 font-medium text-slate-800 text-sm"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-muted-strong/70 px-3 font-medium text-foreground text-sm"
                     onClick={item.remove}
                     type="button"
                   >
@@ -207,10 +207,10 @@ const JobsPage: React.FC = () => {
           )}
 
           <div className="mt-2 mb-3 flex min-h-11 items-center justify-between gap-3">
-            <div aria-live="polite" className="text-slate-600 text-sm">
+            <div aria-live="polite" className="text-muted-foreground text-sm">
               {count !== undefined && (
                 <>
-                  <h2 className="inline font-semibold text-slate-900">
+                  <h2 className="inline font-semibold text-foreground">
                     {t("jobs.resultsTotal", "{{formattedCount}} job offers", {
                       count,
                       formattedCount: formattedCount ?? "",
@@ -224,7 +224,7 @@ const JobsPage: React.FC = () => {
               )}
               {hasFilters && (
                 <button
-                  className="ml-2 min-h-11 font-medium text-primary-800 underline underline-offset-2"
+                  className="ml-2 min-h-11 font-medium text-primary underline underline-offset-2"
                   onClick={clearAll}
                   type="button"
                 >
@@ -232,15 +232,15 @@ const JobsPage: React.FC = () => {
                 </button>
               )}
             </div>
-            <div className="inline-flex shrink-0 rounded-xl border border-slate-300 bg-white p-0.5">
+            <div className="inline-flex shrink-0 rounded-xl border border-input bg-card p-0.5">
               {VIEWS.map(({ value, Icon, key, label }) => (
                 <button
                   aria-pressed={view === value}
                   className={cn(
                     "inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 font-medium text-sm",
                     view === value
-                      ? "bg-primary-900 text-white"
-                      : "text-slate-700 hover:bg-slate-100"
+                      ? "bg-primary text-white"
+                      : "text-foreground hover:bg-muted"
                   )}
                   key={value}
                   onClick={() => setView(value)}
@@ -262,7 +262,7 @@ const JobsPage: React.FC = () => {
           {view === "map" && (
             <Suspense
               fallback={
-                <div className="h-[480px] animate-pulse rounded-xl bg-slate-200" />
+                <div className="h-[480px] animate-pulse rounded-xl bg-muted-strong" />
               }
             >
               <JobsMap className="mb-8" filters={filters} />
@@ -271,7 +271,7 @@ const JobsPage: React.FC = () => {
 
           {view === "list" && isError && (
             <div
-              className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-800"
+              className="rounded-xl border border-danger-line bg-danger-soft p-4 text-danger"
               role="alert"
             >
               <p>
@@ -303,7 +303,7 @@ const JobsPage: React.FC = () => {
           {view === "list" && !isError && jobs.length > 0 && (
             <InfiniteScrollContainer
               endMessage={
-                <p className="text-slate-600 text-sm">
+                <p className="text-muted-foreground text-sm">
                   {t("jobs.endOfList", "You've seen all available jobs")}
                 </p>
               }
@@ -331,7 +331,7 @@ const JobsPage: React.FC = () => {
           <div className="flex gap-2">
             {hasFilters && (
               <button
-                className="min-h-12 rounded-xl border border-slate-300 px-4 font-medium text-slate-700 text-sm"
+                className="min-h-12 rounded-xl border border-input px-4 font-medium text-foreground text-sm"
                 onClick={clearAll}
                 type="button"
               >
@@ -339,7 +339,7 @@ const JobsPage: React.FC = () => {
               </button>
             )}
             <button
-              className="min-h-12 flex-1 rounded-xl bg-primary-900 px-4 font-semibold text-white"
+              className="min-h-12 flex-1 rounded-xl bg-primary px-4 font-semibold text-white"
               onClick={() => setSheetOpen(false)}
               type="button"
             >
@@ -355,7 +355,7 @@ const JobsPage: React.FC = () => {
         <div className="space-y-4">
           <LocationFields {...fieldProps} />
           <div>
-            <p className="mb-1 font-medium text-slate-700 text-sm">
+            <p className="mb-1 font-medium text-foreground text-sm">
               {t("jobs.browse.perks", "Perks")}
             </p>
             <PerkChips {...chipProps} />

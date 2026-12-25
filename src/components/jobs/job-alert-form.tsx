@@ -80,17 +80,17 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="rounded-2xl border border-primary-200 bg-primary-50 p-4 sm:p-5"
+      className="rounded-2xl border border-primary-line bg-primary-soft p-4 sm:p-5"
       data-testid="job-alert"
     >
       <h2
-        className="flex items-center gap-2 font-semibold text-base text-slate-900"
+        className="flex items-center gap-2 font-semibold text-base text-foreground"
         id={`${id}-title`}
       >
-        <Mail aria-hidden="true" className="size-5 text-primary-800" />
+        <Mail aria-hidden="true" className="size-5 text-primary" />
         {t("jobs.alert.title", "Email me jobs like these")}
       </h2>
-      <p className="mt-1 break-words text-slate-700 text-sm">
+      <p className="mt-1 break-words text-foreground text-sm">
         {what
           ? t("jobs.alert.summary", "Weekly email: new jobs — {{what}}", {
               what,
@@ -98,7 +98,7 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
           : t("jobs.alert.summaryAll", "Weekly email: all new jobs")}
       </p>
       {search.duration && (
-        <p className="mt-1 text-slate-600 text-xs">
+        <p className="mt-1 text-muted-foreground text-xs">
           {t(
             "jobs.alert.noDuration",
             "The contract length filter does not apply to the email."
@@ -107,7 +107,7 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
       )}
 
       {done ? (
-        <output className="mt-3 flex items-start gap-2 font-medium text-green-800 text-sm">
+        <output className="mt-3 flex items-start gap-2 font-medium text-sm text-success">
           <CheckCircle2 aria-hidden="true" className="size-5 shrink-0" />
           {doneMessage(t, status, Boolean(what))}
         </output>
@@ -134,7 +134,7 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
             value={email}
           />
           <button
-            className="min-h-11 shrink-0 rounded-xl bg-primary-900 px-5 font-semibold text-sm text-white hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:opacity-60"
+            className="min-h-11 shrink-0 rounded-xl bg-primary px-5 font-semibold text-sm text-white hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60"
             disabled={status === "loading"}
             type="submit"
           >
@@ -144,20 +144,20 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
       )}
 
       {(status === "invalid" || status === "error") && (
-        <p className="mt-2 text-red-700 text-sm" role="alert">
+        <p className="mt-2 text-danger text-sm" role="alert">
           {status === "invalid"
             ? t("jobs.alert.invalid", "Enter a valid email address.")
             : t("jobs.alert.error", "That didn't work. Please try again.")}
         </p>
       )}
       {!done && (
-        <p className="mt-2 text-slate-600 text-xs">
+        <p className="mt-2 text-muted-foreground text-xs">
           {t(
             "jobs.alert.consent",
             "By signing up you agree to receive this weekly email. You can unsubscribe at any time."
           )}{" "}
           <Link
-            className="font-medium text-primary-800 underline underline-offset-2"
+            className="font-medium text-primary underline underline-offset-2"
             to="/legal/privacy-policy"
           >
             {t("jobs.alert.privacy", "Privacy policy")}

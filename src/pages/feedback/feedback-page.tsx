@@ -40,7 +40,7 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
   if (!canSubmit) {
     return (
       <FeedbackPageSEO>
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen bg-card">
           {/* Hero Section */}
           <DarkHeroSection
             animatedIcons={[
@@ -73,7 +73,7 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
 
   return (
     <FeedbackPageSEO>
-      <div className={`min-h-screen bg-white ${className}`}>
+      <div className={`min-h-screen bg-card ${className}`}>
         {/* Hero Section */}
         <DarkHeroSection
           animatedIcons={[{ Icon: MessageSquare, position: "top-10 left-10" }]}
@@ -86,20 +86,20 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
 
         <div className="mx-auto max-w-7xl px-4 py-8">
           {/* Submit Form */}
-          <div className="mb-8 rounded-lg border border-slate-200 bg-white shadow-sm">
-            <div className="border-slate-200 border-b p-6 pb-3">
+          <div className="mb-8 rounded-lg border border-border bg-card shadow-sm">
+            <div className="border-border border-b p-6 pb-3">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
                   <div className="mb-2 flex items-center gap-2">
                     <div className="flex h-5 w-5 items-center justify-center">
-                      <MessageSquare className="h-5 w-5 text-amber-700" />
+                      <MessageSquare className="h-5 w-5 text-accent" />
                     </div>
-                    <h2 className="font-bold text-slate-800 text-xl">
+                    <h2 className="font-bold text-foreground text-xl">
                       {t("feedback.submitTitle", "Submit Feedback")}
                     </h2>
                   </div>
                   {showForm && (
-                    <p className="text-slate-600 text-sm">
+                    <p className="text-muted-foreground text-sm">
                       {t(
                         "feedback.submitDescription",
                         "Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions."

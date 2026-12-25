@@ -47,9 +47,9 @@ export const ContractSheet: React.FC<Props> = ({ contract, bilingual }) => {
 
   const row = (field: ContractField, name: string) => (
     <div className="flex items-end gap-2" key={field}>
-      <dt className="max-w-[55%] shrink-0 text-slate-700">{label(name)}:</dt>
+      <dt className="max-w-[55%] shrink-0 text-foreground">{label(name)}:</dt>
       <dd
-        className="flex min-h-6 min-w-0 flex-1 items-end break-all border-slate-500 border-b font-medium"
+        className="flex min-h-6 min-w-0 flex-1 items-end break-all border-input border-b font-medium"
         data-field={field}
       >
         {value(field)}
@@ -68,17 +68,17 @@ export const ContractSheet: React.FC<Props> = ({ contract, bilingual }) => {
         </p>
       ) : (
         <div data-field={field}>
-          <div className="h-6 border-slate-500 border-b" />
-          <div className="h-6 border-slate-500 border-b" />
+          <div className="h-6 border-input border-b" />
+          <div className="h-6 border-input border-b" />
         </div>
       )}
     </section>
   );
 
   return (
-    <article className="space-y-3 bg-white text-[13px] text-slate-900 leading-snug">
+    <article className="space-y-3 bg-card text-[13px] text-foreground leading-snug">
       <h2 className="font-bold text-xl">{label("sheet.title")}</h2>
-      <div className="border-2 border-slate-900 p-2 font-semibold">
+      <div className="border-2 border-foreground p-2 font-semibold">
         {sentence("sheet.notice")}
       </div>
       <div>{sentence("sheet.agreement")}</div>
@@ -112,9 +112,9 @@ export const ContractSheet: React.FC<Props> = ({ contract, bilingual }) => {
         {(["seller", "buyer"] as const).map((party) => (
           <section key={party}>
             <h3 className="font-bold">{label(`form.${party}`)}</h3>
-            <div className="h-10 border-slate-500 border-b" />
+            <div className="h-10 border-input border-b" />
             <p>{label("sheet.signature")}</p>
-            <div className="h-8 border-slate-500 border-b" />
+            <div className="h-8 border-input border-b" />
             <p>{label("sheet.signedAt")}</p>
           </section>
         ))}

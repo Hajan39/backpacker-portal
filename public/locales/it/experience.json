@@ -1,0 +1,37 @@
+{
+  "title": "Esperienza in viaggio",
+  "intro": "Mostra cosa hai fatto alle persone con cui vuoi lavorare o viaggiare. Niente è pubblico finché non lo attivi.",
+  "sections": {
+    "travel": "Viaggi",
+    "work": "Lavoro",
+    "volunteer": "Volontariato",
+    "skills": "Competenze"
+  },
+  "selfReported": "Scritto dal membro, non verificato da noi.",
+  "switches": {
+    "show_logs": "Racconti di viaggio pubblici",
+    "show_checked": "Datore di lavoro verificato da noi",
+    "in_search": "Consenti il mio profilo nei motori di ricerca"
+  },
+  "checkedNote": "Abbiamo verificato che il membro agisce per questa azienda. Non dice nulla sulla qualità del lavoro.",
+  "nothingShown": "Gli altri non vedono ancora la tua esperienza.",
+  "edit": "Modifica la mia esperienza",
+  "shown": "Cosa vedono gli altri",
+  "shownNote": "All'inizio è tutto disattivato. Anche il profilo deve essere pubblico nelle impostazioni.",
+  "careful": "Non scrivere telefoni, indirizzi, numeri di documenti o nomi di altre persone.",
+  "add": "Aggiungi esperienza",
+  "preview": "Vedi il mio profilo come gli altri",
+  "form": {
+    "section": "Tipo",
+    "title": "Che cos'era",
+    "titleHint": "Per esempio: raccolta di kiwi, tre mesi in Patagonia, barista.",
+    "country": "Paese (facoltativo)",
+    "from": "Dall'anno (facoltativo)",
+    "to": "All'anno (facoltativo)",
+    "details": "Altro (facoltativo)",
+    "detailsHint": "Cosa hai fatto e cosa hai imparato."
+  },
+  "takenDown": "La moderazione l'ha rimosso. Gli altri non lo vedono.",
+  "deleteTitle": "Eliminare questa voce?",
+  "failed": "Non ha funzionato. Riprova."
+}

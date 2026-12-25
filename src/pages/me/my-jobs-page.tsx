@@ -123,7 +123,7 @@ const MyJobsPage: React.FC = () => {
         {deleteError && <ErrorMessage className="mb-4" message={deleteError} />}
         {isFeatureEnabled("employers") && (
           <Link
-            className="mb-4 inline-flex min-h-11 items-center font-medium text-primary-800 underline underline-offset-2"
+            className="mb-4 inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
             to="/me/employer"
           >
             {t("jobs.my.actForBusiness")}
@@ -132,16 +132,16 @@ const MyJobsPage: React.FC = () => {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {jobs.map((job) => (
             <div
-              className="rounded-lg border bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+              className="rounded-lg border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
               key={job.id}
             >
               <div className="mb-1 font-medium text-lg">{job.title}</div>
-              <div className="text-gray-600 text-sm">
+              <div className="text-muted-foreground text-sm">
                 {job.company} • {job.location}
               </div>
               {job.valid_until && (
                 <p
-                  className={`mt-2 text-sm ${isJobExpired(job) ? "font-medium text-amber-800" : "text-gray-600"}`}
+                  className={`mt-2 text-sm ${isJobExpired(job) ? "font-medium text-warning" : "text-muted-foreground"}`}
                 >
                   {isJobExpired(job)
                     ? t("jobs.my.expired", {
@@ -165,7 +165,7 @@ const MyJobsPage: React.FC = () => {
                   </Button>
                 )}
                 <Link
-                  className="inline-flex items-center rounded-md bg-primary-600 px-3 py-1.5 text-sm text-white hover:bg-primary-700"
+                  className="inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm text-white hover:bg-primary-hover"
                   params={{ id: job.id }}
                   to="/me/jobs/$id"
                 >

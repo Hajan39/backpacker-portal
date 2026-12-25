@@ -92,14 +92,14 @@ export function PlanLinks({ planId }: { planId: string }) {
           </Field>
         )}
       </div>
-      <p className="text-slate-600 text-sm">
+      <p className="text-muted-foreground text-sm">
         {t(kind === "share" ? "shareHint" : "inviteHint")}
       </p>
       <Button loading={create.isPending} onClick={() => create.mutate()}>
         {t("createLink")}
       </Button>
       {create.data && (
-        <div className="space-y-2 rounded-xl border border-green-300 bg-green-50 p-4">
+        <div className="space-y-2 rounded-xl border border-success-line bg-success-soft p-4">
           <Field label={t("once")}>
             <input
               className={fieldClass}
@@ -117,7 +117,7 @@ export function PlanLinks({ planId }: { planId: string }) {
       <ul className="space-y-2">
         {links.map((link) => (
           <li
-            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-3 text-sm"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border p-3 text-sm"
             data-testid="plan-link"
             key={link.id}
           >
