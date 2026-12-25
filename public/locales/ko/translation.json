@@ -533,8 +533,7 @@
       "facebook": "Facebook의 BackpackerPortal",
       "linkedin": "LinkedIn의 BackpackerPortal"
     },
-    "popular": "인기 일자리 검색",
-    "jobsWith": "일자리: {{what}}"
+    "popular": "인기 일자리 검색"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "농장 일",
-      "title": "원하는",
-      "titleAccent": "카테고리로 찾기"
-    },
-    "countries": {
-      "title": "원하는",
-      "titleAccent": "나라별로 찾기"
+      "agriculture": "농장 일"
     },
     "finalCta": {
       "action": "무료 계정 만들기",
@@ -689,10 +682,7 @@
       "searchLabel": "일자리 검색",
       "subline": "워킹홀리데이 중인 사람을 위한 시즌 일자리, 중고 장비, 차 함께 타기. 모르는 건 그 동네를 아는 사람에게 물어보세요.",
       "keywordPlaceholder": "직무, 회사 또는 지역",
-      "shortcuts": "빠른 검색",
-      "explore": "포털 둘러보기",
-      "findWork": "일자리 찾기",
-      "jobsHint": "일자리를 찾고 있나요? 여기서 검색하세요."
+      "shortcuts": "빠른 검색"
     },
     "latest": {
       "seeAll": "모든 일자리 보기",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "워킹홀리데이와 시즌 일자리, 중고 장비와 차량, 장비 대여, 차 함께 타기, 여행 계획, 여행자의 조언. 무료로 둘러보세요.",
       "title": "워킹홀리데이 일자리, 장비, 차 함께 타기"
-    },
-    "stats": {
-      "daily": {
-        "label": "새 일자리 추가",
-        "value": "매일"
-      },
-      "free": {
-        "label": "둘러보기, 계정 불필요",
-        "value": "무료"
-      },
-      "jobs": {
-        "label": "여행 일자리"
-      }
     },
     "guides": {
       "title": "워킹홀리데이 가이드",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "여기서",
       "titleAccent": "할 수 있는 것",
-      "work": {
-        "title": "해외 일자리",
-        "text": "시즌·워킹홀리데이 일자리가 매일 새로 올라와요."
-      },
-      "market": {
-        "title": "장터",
-        "text": "여행자끼리 장비와 차를 사고팔아요."
-      },
-      "rentals": {
-        "title": "장비 빌리기",
-        "text": "텐트, 보드, 공구를 하루 단위로 빌려요."
-      },
-      "rides": {
-        "title": "차 함께 타기",
-        "text": "빈자리를 내놓거나 찾아보세요. 보려면 무료 계정이 필요해요."
-      },
-      "trips": {
-        "title": "여행과 이야기",
-        "text": "친구와 여행을 계획하고 다른 사람의 경험을 읽어 보세요."
-      },
-      "community": {
-        "title": "커뮤니티",
-        "text": "장소에 대해 물어보면 잘 아는 사람이 답해 줘요."
-      }
-    },
-    "value": {
-      "title": "이럴 때",
-      "titleAccent": "쓸모 있어요",
-      "before": {
-        "title": "비행기 타기 전",
-        "text": "누가 비자를 받을 수 있고 얼마가 드는지 읽어 보세요. 예산 계산기로 몇 달 일한 뒤 얼마가 남을지 볼 수 있어요."
-      },
-      "on": {
-        "title": "도착한 뒤",
-        "text": "주말에 같은 방향으로 가는 사람이 있을 수도 있어요. 텐트는 빌리면 돼요."
-      },
-      "back": {
-        "title": "집에 돌아가기 전",
-        "text": "차와 장비는 막 도착한 사람에게 팔면 돼요. 사는 사람에게 필요한 서류는 자동차 가이드에 있어요."
-      }
+      "jobs": "시즌·워킹홀리데이 일자리가 매일 새로 올라와요.",
+      "market": "여행자끼리 장비와 차를 사고팔아요.",
+      "trips": "친구와 여행을 계획하고 다른 사람의 경험을 읽어 보세요.",
+      "guides": "떠나기 전에 비자와 시즌 일자리에 대해 읽어 보세요."
     },
     "ai": {
-      "title": "쓰고 있는 AI 비서와 함께 써요",
-      "text": "이미 AI 비서를 쓰고 있다면 Backpacker Portal에 연결할 수 있어요. 최신 일자리와 장비를 대신 찾아 줘요. 비용도 계정도 필요 없어요.",
-      "example": "“호주에서 3월에 시작할 수 있는 숙소 제공 시즌 일자리를 찾아 줘.”",
-      "note": "어떤 비서를 연결할 수 있는지, 검색을 정기적으로 반복할 수 있는지는 비서마다 달라요. 이런 알림은 저희가 보내지 않아요.",
-      "link": "연결 방법 보기"
+      "title": "쓰고 있는 AI 비서와 함께 써요"
     }
   },
   "jobs": {
@@ -1287,7 +1224,7 @@
       "sold": "판매 완료",
       "total": "전체"
     },
-    "title": "마켓",
+    "title": "장터",
     "categories": {
       "campingGear": "캠핑 장비",
       "electronics": "전자기기",
@@ -1423,8 +1360,7 @@
     "feedback": "피드백",
     "jobs": "채용",
     "language": "언어",
-    "listings": "마켓",
-    "marketplace": "마켓",
+    "marketplace": "장터",
     "menu": "메뉴",
     "messages": "메시지",
     "myListings": "내 등록 상품",
@@ -1432,15 +1368,11 @@
     "myTravelPlans": "내 여행 계획",
     "profile": "프로필",
     "settings": "설정",
-    "travelPlans": "여행 계획",
     "vehicles": "차량",
     "favorites": "즐겨찾기",
-    "jobsShort": "채용",
-    "guides": "가이드",
     "saved": "저장",
     "more": "더보기",
-    "guestNote": "계정 없이도 일자리를 검색하고 저장할 수 있어요.",
-    "road": "여행 중"
+    "guestNote": "계정 없이도 일자리를 검색하고 저장할 수 있어요."
   },
   "offline": {
     "draftMessages": "메시지 임시 저장(기기에 저장)",
@@ -1996,5 +1928,18 @@
     "light": "라이트",
     "dark": "다크",
     "system": "자동"
+  },
+  "areaLinks": {
+    "nearby": "근처에 있는 사람",
+    "rides": "카풀",
+    "employers": "고용주 후기",
+    "budget": "예산 계산기",
+    "checklist": "출발 전에",
+    "carsale": "자동차 판매",
+    "watches": "저장한 검색",
+    "rentals": "빌릴 수 있는 여행용품",
+    "safety": "안전한 여행",
+    "questions": "질문과 답변",
+    "stories": "여행 이야기"
   }
 }

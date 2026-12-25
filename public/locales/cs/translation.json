@@ -533,8 +533,7 @@
       "facebook": "BackpackerPortal na Facebooku",
       "linkedin": "BackpackerPortal na LinkedInu"
     },
-    "popular": "Oblíbená hledání práce",
-    "jobsWith": "Práce: {{what}}"
+    "popular": "Oblíbená hledání práce"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "Práce na farmě",
-      "title": "Vyberte si",
-      "titleAccent": "podle oboru"
-    },
-    "countries": {
-      "title": "Vyberte si",
-      "titleAccent": "podle země"
+      "agriculture": "Práce na farmě"
     },
     "finalCta": {
       "action": "Vytvořit účet zdarma",
@@ -689,10 +682,7 @@
       "searchLabel": "Hledat práci",
       "subline": "Sezónní práce, vybavení z druhé ruky a spolujízdy pro lidi na working holiday. A když si nevíte rady, zeptáte se někoho, kdo to tam zná.",
       "keywordPlaceholder": "Pozice, firma nebo místo",
-      "shortcuts": "Rychlá hledání",
-      "explore": "Prozkoumat portál",
-      "findWork": "Najít práci",
-      "jobsHint": "Hledáte práci? Začněte tady."
+      "shortcuts": "Rychlá hledání"
     },
     "latest": {
       "seeAll": "Zobrazit všechny nabídky",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "Working holiday a sezónní práce, vybavení a auta z druhé ruky, půjčování vybavení, spolujízdy, plánování cest a rady cestovatelů. Prohlížení zdarma.",
       "title": "Working holiday: práce, vybavení a spolujízdy"
-    },
-    "stats": {
-      "daily": {
-        "label": "přibývají nové nabídky",
-        "value": "Denně"
-      },
-      "free": {
-        "label": "prohlížení bez registrace",
-        "value": "Zdarma"
-      },
-      "jobs": {
-        "label": "pracovních nabídek"
-      }
     },
     "guides": {
       "title": "Průvodci working holiday",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "Co tu",
       "titleAccent": "najdete",
-      "work": {
-        "title": "Práce v zahraničí",
-        "text": "Sezónní a working holiday práce, každý den nové nabídky."
-      },
-      "market": {
-        "title": "Bazar",
-        "text": "Kupujte a prodávejte vybavení a auta mezi cestovateli."
-      },
-      "rentals": {
-        "title": "Půjčovna vybavení",
-        "text": "Stany, prkna a nářadí na den i na týden."
-      },
-      "rides": {
-        "title": "Spolujízdy",
-        "text": "Nabídněte volné místo, nebo si ho najděte. Jízdy uvidíte s bezplatným účtem."
-      },
-      "trips": {
-        "title": "Cesty a zážitky",
-        "text": "Naplánujte cestu s přáteli a čtěte, co zažili ostatní."
-      },
-      "community": {
-        "title": "Komunita",
-        "text": "Zeptejte se na místo a odpoví vám lidé, kteří ho znají."
-      }
-    },
-    "value": {
-      "title": "Kdy se vám",
-      "titleAccent": "to hodí",
-      "before": {
-        "title": "Než odletíte",
-        "text": "Přečtěte si, kdo dostane vízum a kolik stojí. Kalkulačka rozpočtu pak ukáže, kolik by vám zbylo po pár měsících práce."
-      },
-      "on": {
-        "title": "Když už tam jste",
-        "text": "O víkendu možná někdo jede stejným směrem a stan si můžete půjčit."
-      },
-      "back": {
-        "title": "Než se vrátíte domů",
-        "text": "Auto a vybavení prodáte lidem, kteří právě přijeli. V průvodci prodejem auta najdete, jaké papíry kupující potřebuje."
-      }
+      "jobs": "Sezónní a working holiday práce, každý den nové nabídky.",
+      "market": "Kupujte a prodávejte vybavení a auta mezi cestovateli.",
+      "trips": "Naplánujte cestu s přáteli a čtěte, co zažili ostatní.",
+      "guides": "Než vyrazíte, přečtěte si o vízech a sezónní práci."
     },
     "ai": {
-      "title": "Funguje s vaším AI asistentem",
-      "text": "Pokud už používáte AI asistenta, můžete ho propojit s Backpacker Portalem. Bude pak za vás hledat v aktuálních nabídkách práce a vybavení. Nic to nestojí a účet nepotřebujete.",
-      "example": "„Najdi sezónní práci v Austrálii s ubytováním, kam můžu nastoupit v březnu.“",
-      "note": "Které asistenty lze propojit a jestli umějí hledání pravidelně opakovat, záleží na nich. Sami tato upozornění neposíláme.",
-      "link": "Jak ho propojit"
+      "title": "Funguje s vaším AI asistentem"
     }
   },
   "jobs": {
@@ -1426,7 +1363,6 @@
     "feedback": "Zpětná vazba",
     "jobs": "Práce",
     "language": "Jazyk",
-    "listings": "Tržiště",
     "marketplace": "Tržiště",
     "menu": "Menu",
     "messages": "Zprávy",
@@ -1435,15 +1371,11 @@
     "myTravelPlans": "Moje cestovatelské plány",
     "profile": "Profil",
     "settings": "Nastavení",
-    "travelPlans": "Cestovní plány",
     "vehicles": "Vozidla",
     "favorites": "Oblíbené",
-    "jobsShort": "Práce",
-    "guides": "Průvodce",
     "saved": "Uložené",
     "more": "Více",
-    "guestNote": "Hledat a ukládat nabídky můžete i bez účtu.",
-    "road": "Na cestách"
+    "guestNote": "Hledat a ukládat nabídky můžete i bez účtu."
   },
   "offline": {
     "draftMessages": "Rozpracované zprávy",
@@ -2247,7 +2179,7 @@
     "plan_shared": "Máte přístup k cestovnímu plánu {{title}}",
     "job_expiring": "Inzerát {{title}} brzy vyprší. Platí-li dál, prodlužte ho.",
     "job_closed": "Inzerát {{title}}, na který jste reagovali, byl odstraněn",
-    "listing_match": "Nově v bazaru: {{title}} za {{price}}",
+    "listing_match": "Nově na tržišti: {{title}} za {{price}}",
     "ride_request": "Někdo se chce přidat k vaší jízdě {{title}}",
     "ride_accepted": "Máte místo v jízdě {{title}}",
     "ride_declined": "Vaše žádost o jízdu {{title}} byla odmítnuta",
@@ -2302,5 +2234,18 @@
     "light": "Světlý",
     "dark": "Tmavý",
     "system": "Automaticky"
+  },
+  "areaLinks": {
+    "nearby": "Kdo je poblízku",
+    "rides": "Spolujízda",
+    "employers": "Zkušenosti se zaměstnavateli",
+    "budget": "Kalkulačka rozpočtu",
+    "checklist": "Před odjezdem",
+    "carsale": "Prodej auta",
+    "watches": "Uložená hledání",
+    "rentals": "Vybavení k zapůjčení",
+    "safety": "Bezpečně na cestě",
+    "questions": "Otázky a odpovědi",
+    "stories": "Cestovatelské příběhy"
   }
 }

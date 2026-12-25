@@ -4,6 +4,11 @@
       "source": "/images/backpacker.webp",
       "destination": "/images/og-card.png",
       "permanent": true
+    },
+    {
+      "source": "/road",
+      "destination": "/#areas",
+      "permanent": true
     }
   ],
   "buildCommand": "npm run build",
@@ -160,10 +165,6 @@
     },
     {
       "source": "/rides/new",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/road",
       "destination": "/app.html"
     },
     {

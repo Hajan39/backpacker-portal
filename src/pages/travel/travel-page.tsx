@@ -14,6 +14,7 @@ import {
 } from "@/components/common/infinite-scroll-container";
 import { ListFilterInput } from "@/components/common/list-filter-input";
 import { ResultsGrid } from "@/components/common/results-grid";
+import { AreaLinks } from "@/components/layout/area-links";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { TravelPageSEO } from "@/components/seo/seo-wrapper";
 import { NextSteps } from "@/components/start/next-steps";
@@ -345,6 +346,7 @@ const TravelPage: React.FC = () => {
     <TravelPageSEO>
       <MainPageLayout
         activeFilters={activeFilters}
+        beforeSearch={<AreaLinks area="trips" />}
         createButton={createButton}
         description={t(
           "travel.description",
@@ -393,7 +395,7 @@ const TravelPage: React.FC = () => {
         )}
         searchQuery={searchQuery}
         showFilters={showFilters}
-        title={t("travel.title", "Travel Planning")}
+        title={t("nav.mobile.trips", "Trips")}
         useHeroMode={true}
         usePageLayout={false}
       >

@@ -5,15 +5,13 @@ import EmailVerificationBanner from "@forms/auth/email-verification-banner";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import {
-  BookOpen,
   Briefcase,
-  Compass,
+  CircleHelp,
   Globe,
   Heart,
   Info,
   LogIn,
   LogOut,
-  Map as MapIcon,
   Menu,
   MessageCircle,
   MessageSquare,
@@ -33,13 +31,13 @@ import { openPhoneApp } from "@/components/common/phone-app";
 import { Sheet } from "@/components/common/sheet";
 import { useMergeGuestSavedJobs } from "@/hooks/use-favorites";
 import { useInstallState } from "@/services/notifications/app-install";
-import { enabledFeatures } from "@/settings/features";
 import { canAccessMessenger } from "@/utils/auth-utils";
 import { getUserDisplayName } from "@/utils/user-utils";
 import { OPEN_COMMAND_PALETTE_EVENT } from "../common/command-palette";
 import { AuthDialog } from "./auth-dialog";
 import { GlobalSearch } from "./global-search";
 import LanguageModal from "./language-modal";
+import { useMainAreas } from "./main-areas";
 import { OPEN_MOBILE_MENU_EVENT } from "./menu-events";
 import Navigation from "./navigation";
 import NotificationsBell from "./notifications-bell";
@@ -115,6 +113,7 @@ const Header: React.FC = () => {
   });
 
   const [brandFirst, brandSecond] = t("brand.name").split(" ");
+  const mainAreas = useMainAreas();
   const installState = useInstallState();
   const handOver = () => {
     handingOver.current = true;
@@ -633,17 +632,21 @@ const Header: React.FC = () => {
         )}
 
         <nav aria-label={t("navigation.menu", "Menu")} className="space-y-1">
-          <Link
-            className={MENU_LINK_CLASS}
-            onClick={closeMenu}
-            to="/marketplace/jobs"
-          >
-            <Briefcase
-              aria-hidden="true"
-              className="h-5 w-5 text-muted-foreground"
-            />
-            {t("navigation.jobsShort", "Jobs")}
-          </Link>
+          {mainAreas.map(({ id, to, Icon, label }) => (
+            <Link
+              className={MENU_LINK_CLASS}
+              key={id}
+              onClick={closeMenu}
+              to={to}
+            >
+              <Icon
+                aria-hidden="true"
+                className="h-5 w-5 text-muted-foreground"
+              />
+              {label}
+            </Link>
+          ))}
+          <hr className="my-2 border-border" />
           <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/saved">
             <Heart
               aria-hidden="true"
@@ -651,40 +654,6 @@ const Header: React.FC = () => {
             />
             {t("navigation.saved", "Saved")}
           </Link>
-          <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/guides">
-            <BookOpen
-              aria-hidden="true"
-              className="h-5 w-5 text-muted-foreground"
-            />
-            {t("navigation.guides", "Guides")}
-          </Link>
-          <Link
-            className={MENU_LINK_CLASS}
-            onClick={closeMenu}
-            to="/marketplace/listings"
-          >
-            <ShoppingBag
-              aria-hidden="true"
-              className="h-5 w-5 text-muted-foreground"
-            />
-            {t("navigation.listings", "Marketplace")}
-          </Link>
-          <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/travel">
-            <MapIcon
-              aria-hidden="true"
-              className="h-5 w-5 text-muted-foreground"
-            />
-            {t("navigation.travelPlans", "Travel plans")}
-          </Link>
-          {enabledFeatures().length > 0 && (
-            <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/road">
-              <Compass
-                aria-hidden="true"
-                className="h-5 w-5 text-muted-foreground"
-              />
-              {t("navigation.road", "On the road")}
-            </Link>
-          )}
           {isAuthenticated && (
             <>
               <Link
@@ -711,6 +680,13 @@ const Header: React.FC = () => {
               </Link>
             </>
           )}
+          <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/info/help">
+            <CircleHelp
+              aria-hidden="true"
+              className="h-5 w-5 text-muted-foreground"
+            />
+            {t("footer.about.help", "Help")}
+          </Link>
           <Link
             className={MENU_LINK_CLASS}
             onClick={closeMenu}

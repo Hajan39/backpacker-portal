@@ -1,6 +1,7 @@
 import { Link, useParams } from "@tanstack/react-router";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
+import { AreaLinks } from "@/components/layout/area-links";
 import { SEOHead } from "@/components/seo/seo-head";
 import {
   GUIDES,
@@ -33,6 +34,7 @@ const GuidesPage: React.FC = () => {
         description={text(LABELS.intro)}
         title={text(LABELS.index)}
       />
+      <AreaLinks area="guides" />
       <ul className="grid gap-4 sm:grid-cols-2">
         {GUIDES.map(({ slug, title, description }) => (
           <li key={slug}>

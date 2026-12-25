@@ -115,7 +115,6 @@ export const PUBLIC_PAGES = [
   "/marketplace/jobs",
   "/marketplace/listings",
   "/marketplace/rentals",
-  "/road",
   "/rides",
   "/employers",
   "/tools/budget",

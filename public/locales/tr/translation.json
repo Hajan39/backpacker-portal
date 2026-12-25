@@ -533,8 +533,7 @@
       "facebook": "Facebook'ta BackpackerPortal",
       "linkedin": "LinkedIn'de BackpackerPortal"
     },
-    "popular": "Popüler iş aramaları",
-    "jobsWith": "İş ilanları: {{what}}"
+    "popular": "Popüler iş aramaları"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "Çiftlik işi",
-      "title": "Kategoriye göre",
-      "titleAccent": "göz at"
-    },
-    "countries": {
-      "title": "Ülkeye göre",
-      "titleAccent": "göz at"
+      "agriculture": "Çiftlik işi"
     },
     "finalCta": {
       "action": "Ücretsiz hesap oluştur",
@@ -689,10 +682,7 @@
       "searchLabel": "İş ara",
       "subline": "Working holiday yapanlar için sezonluk işler, ikinci el ekipman ve yolculuk paylaşımı. Bilmediğin bir şey olursa orayı bilen birine sorarsın.",
       "keywordPlaceholder": "İş, şirket veya yer",
-      "shortcuts": "Hızlı aramalar",
-      "explore": "Portalı keşfet",
-      "findWork": "İş bul",
-      "jobsHint": "İş mi arıyorsun? Buradan başla."
+      "shortcuts": "Hızlı aramalar"
     },
     "latest": {
       "seeAll": "Tüm ilanları gör",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "Working holiday ve sezonluk işler, ikinci el ekipman ve araçlar, ödünç ekipman, yolculuk paylaşımı, gezi planları ve gezginlerden tavsiyeler. Göz atmak ücretsiz.",
       "title": "Working holiday: iş, ekipman ve yolculuk"
-    },
-    "stats": {
-      "daily": {
-        "label": "yeni ilan ekleniyor",
-        "value": "Her gün"
-      },
-      "free": {
-        "label": "göz atmak, hesap gerekmez",
-        "value": "Ücretsiz"
-      },
-      "jobs": {
-        "label": "Seyahat işleri"
-      }
     },
     "guides": {
       "title": "Working holiday rehberleri",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "Burada",
       "titleAccent": "neler yapabilirsin",
-      "work": {
-        "title": "Yurt dışında iş",
-        "text": "Sezonluk ve working holiday işleri, her gün yenileri."
-      },
-      "market": {
-        "title": "Pazar",
-        "text": "Gezginlerle ekipman ve araç alıp sat."
-      },
-      "rentals": {
-        "title": "Ekipman ödünç al",
-        "text": "Çadır, tahta ve aletler, günlük."
-      },
-      "rides": {
-        "title": "Yolculuk paylaşımı",
-        "text": "Boş koltuk sun veya bul. Yolculukları görmek için ücretsiz hesap gerekir."
-      },
-      "trips": {
-        "title": "Geziler ve hikâyeler",
-        "text": "Arkadaşlarınla gezi planla ve başkalarının yaşadıklarını oku."
-      },
-      "community": {
-        "title": "Topluluk",
-        "text": "Bir yer hakkında sor, orayı bilenler yanıtlasın."
-      }
-    },
-    "value": {
-      "title": "Ne zaman",
-      "titleAccent": "işine yarar",
-      "before": {
-        "title": "Uçmadan önce",
-        "text": "Vizeyi kimin alabildiğini ve ne kadar tuttuğunu oku. Bütçe hesaplayıcı da birkaç ay çalıştıktan sonra ne kalacağını gösterir."
-      },
-      "on": {
-        "title": "Oraya vardığında",
-        "text": "Hafta sonu senin yönüne giden biri olabilir, çadırı da ödünç alabilirsin."
-      },
-      "back": {
-        "title": "Eve dönmeden önce",
-        "text": "Arabayı ve ekipmanı yeni gelenlere sat. Alıcıya hangi belgelerin gerektiği araba rehberinde yazıyor."
-      }
+      "jobs": "Sezonluk ve working holiday işleri, her gün yenileri.",
+      "market": "Gezginlerle ekipman ve araç alıp sat.",
+      "trips": "Arkadaşlarınla gezi planla ve başkalarının yaşadıklarını oku.",
+      "guides": "Yola çıkmadan önce vizeler ve sezonluk işler hakkında bilgi edin."
     },
     "ai": {
-      "title": "Yapay zekâ asistanınla çalışır",
-      "text": "Zaten bir yapay zekâ asistanı kullanıyorsan onu Backpacker Portal'a bağlayabilirsin. Güncel işleri ve ekipmanları senin için arar. Ücretsizdir, hesap gerekmez.",
-      "example": "“Avustralya'da martta başlayabileceğim, konaklamalı sezonluk işler bul.”",
-      "note": "Hangi asistanların bağlanabildiği ve aramayı düzenli tekrarlayıp tekrarlayamadığı asistana bağlıdır. Bu bildirimleri biz göndermiyoruz.",
-      "link": "Nasıl bağlanır"
+      "title": "Yapay zekâ asistanınla çalışır"
     }
   },
   "jobs": {
@@ -1287,7 +1224,7 @@
       "sold": "Satıldı",
       "total": "Toplam"
     },
-    "title": "Pazar Yeri",
+    "title": "Pazar",
     "categories": {
       "campingGear": "Kamp Malzemeleri",
       "electronics": "Elektronik",
@@ -1423,8 +1360,7 @@
     "feedback": "Geri bildirim",
     "jobs": "İş İlanları",
     "language": "Dil",
-    "listings": "Pazar Yeri",
-    "marketplace": "Pazar Yeri",
+    "marketplace": "Pazar",
     "menu": "Menü",
     "messages": "Mesajlar",
     "myListings": "İlanlarım",
@@ -1432,15 +1368,11 @@
     "myTravelPlans": "Seyahat Planlarım",
     "profile": "Profil",
     "settings": "Ayarlar",
-    "travelPlans": "Seyahat Planları",
     "vehicles": "Araçlar",
     "favorites": "Favoriler",
-    "jobsShort": "İşler",
-    "guides": "Rehberler",
     "saved": "Kayıtlı",
     "more": "Daha fazla",
-    "guestNote": "İş aramak ve kaydetmek için hesap gerekmez.",
-    "road": "Yolda"
+    "guestNote": "İş aramak ve kaydetmek için hesap gerekmez."
   },
   "offline": {
     "draftMessages": "Taslak mesajlar (cihazda kayıtlı)",
@@ -1996,5 +1928,18 @@
     "light": "Açık",
     "dark": "Koyu",
     "system": "Otomatik"
+  },
+  "areaLinks": {
+    "nearby": "Yakında kim var",
+    "rides": "Ortak yolculuk",
+    "employers": "İşveren yorumları",
+    "budget": "Bütçe hesaplayıcı",
+    "checklist": "Yola çıkmadan önce",
+    "carsale": "Araba satışı",
+    "watches": "Kayıtlı aramalar",
+    "rentals": "Ödünç alınabilecek ekipman",
+    "safety": "Yolda güvenlik",
+    "questions": "Sorular ve cevaplar",
+    "stories": "Seyahat Hikayeleri"
   }
 }

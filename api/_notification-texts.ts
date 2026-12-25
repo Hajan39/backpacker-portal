@@ -20,7 +20,7 @@ export const notificationTexts: Record<string, Texts> = {
     plan_shared: "Máte přístup k cestovnímu plánu {{title}}",
     job_expiring: "Inzerát {{title}} brzy vyprší. Platí-li dál, prodlužte ho.",
     job_closed: "Inzerát {{title}}, na který jste reagovali, byl odstraněn",
-    listing_match: "Nově v bazaru: {{title}} za {{price}}",
+    listing_match: "Nově na tržišti: {{title}} za {{price}}",
     ride_request: "Někdo se chce přidat k vaší jízdě {{title}}",
     ride_accepted: "Máte místo v jízdě {{title}}",
     ride_declined: "Vaše žádost o jízdu {{title}} byla odmítnuta",

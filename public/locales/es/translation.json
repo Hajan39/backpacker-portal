@@ -533,8 +533,7 @@
       "facebook": "BackpackerPortal en Facebook",
       "linkedin": "BackpackerPortal en LinkedIn"
     },
-    "popular": "Búsquedas de trabajo populares",
-    "jobsWith": "Trabajos: {{what}}"
+    "popular": "Búsquedas de trabajo populares"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "Trabajo en granjas",
-      "title": "Explora por",
-      "titleAccent": "categoría"
-    },
-    "countries": {
-      "title": "Explora por",
-      "titleAccent": "país"
+      "agriculture": "Trabajo en granjas"
     },
     "finalCta": {
       "action": "Crear una cuenta gratis",
@@ -689,10 +682,7 @@
       "searchLabel": "Buscar trabajos",
       "subline": "Trabajos de temporada, equipo de segunda mano y viajes compartidos para quienes hacen una working holiday. Y si tienes dudas, preguntas a alguien que conoce el lugar.",
       "keywordPlaceholder": "Puesto, empresa o lugar",
-      "shortcuts": "Búsquedas rápidas",
-      "explore": "Explorar el portal",
-      "findWork": "Encontrar trabajo",
-      "jobsHint": "¿Buscas trabajo? Empieza aquí."
+      "shortcuts": "Búsquedas rápidas"
     },
     "latest": {
       "seeAll": "Ver todos los trabajos",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "Trabajos de temporada y working holiday, equipo y vehículos de segunda mano, equipo prestado, viajes compartidos, rutas y consejos de viajeros. Consulta gratis.",
       "title": "Working holiday: trabajo, equipo y viajes compartidos"
-    },
-    "stats": {
-      "daily": {
-        "label": "se añaden trabajos nuevos",
-        "value": "A diario"
-      },
-      "free": {
-        "label": "para explorar, sin cuenta",
-        "value": "Gratis"
-      },
-      "jobs": {
-        "label": "Trabajos para viajeros"
-      }
     },
     "guides": {
       "title": "Guías de working holiday",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "Qué puedes",
       "titleAccent": "hacer aquí",
-      "work": {
-        "title": "Trabajo en el extranjero",
-        "text": "Trabajos de temporada y working holiday, nuevos cada día."
-      },
-      "market": {
-        "title": "Mercado",
-        "text": "Compra y vende equipo y vehículos entre viajeros."
-      },
-      "rentals": {
-        "title": "Equipo prestado",
-        "text": "Tiendas, tablas y herramientas por días."
-      },
-      "rides": {
-        "title": "Viajes compartidos",
-        "text": "Ofrece una plaza o encuentra una. Para ver los viajes necesitas una cuenta gratuita."
-      },
-      "trips": {
-        "title": "Rutas e historias",
-        "text": "Planea un viaje con amigos y lee lo que vivieron otros."
-      },
-      "community": {
-        "title": "Comunidad",
-        "text": "Pregunta por un lugar y te responde gente que lo conoce."
-      }
-    },
-    "value": {
-      "title": "Cuándo",
-      "titleAccent": "te sirve",
-      "before": {
-        "title": "Antes de volar",
-        "text": "Mira quién puede pedir el visado y cuánto cuesta. La calculadora muestra después cuánto te quedaría tras unos meses de trabajo."
-      },
-      "on": {
-        "title": "Cuando ya estás allí",
-        "text": "Quizá alguien va en tu dirección el fin de semana, y la tienda te la pueden prestar."
-      },
-      "back": {
-        "title": "Antes de volver a casa",
-        "text": "Vende el coche y el equipo a quienes acaban de llegar. La guía del coche dice qué papeles necesita el comprador."
-      }
+      "jobs": "Trabajos de temporada y working holiday, nuevos cada día.",
+      "market": "Compra y vende equipo y vehículos entre viajeros.",
+      "trips": "Planea un viaje con amigos y lee lo que vivieron otros.",
+      "guides": "Infórmate sobre visas y trabajo de temporada antes de partir."
     },
     "ai": {
-      "title": "Funciona con tu asistente de IA",
-      "text": "Si ya usas un asistente de IA, puedes conectarlo a Backpacker Portal. Así buscará por ti entre los trabajos y el equipo actuales. No cuesta nada y no hace falta cuenta.",
-      "example": "«Busca trabajos de temporada en Australia con alojamiento para empezar en marzo.»",
-      "note": "Qué asistentes se pueden conectar y si pueden repetir una búsqueda de forma programada depende de cada asistente. Nosotros no enviamos esos avisos.",
-      "link": "Cómo conectarlo"
+      "title": "Funciona con tu asistente de IA"
     }
   },
   "jobs": {
@@ -1425,7 +1362,6 @@
     "feedback": "Comentarios",
     "jobs": "Ofertas de trabajo",
     "language": "Idioma",
-    "listings": "Mercado",
     "marketplace": "Mercado",
     "menu": "Menú",
     "messages": "Mensajes",
@@ -1434,15 +1370,11 @@
     "myTravelPlans": "Mis planes de viaje",
     "profile": "Perfil",
     "settings": "Configuración",
-    "travelPlans": "Planes de viaje",
     "vehicles": "Vehículos",
     "favorites": "Favoritos",
-    "jobsShort": "Trabajos",
-    "guides": "Guías",
     "saved": "Guardados",
     "more": "Más",
-    "guestNote": "No necesitas cuenta para buscar o guardar trabajos.",
-    "road": "En ruta"
+    "guestNote": "No necesitas cuenta para buscar o guardar trabajos."
   },
   "offline": {
     "draftMessages": "Escribir borradores de mensajes (se guardan localmente)",
@@ -2176,5 +2108,18 @@
     "light": "Claro",
     "dark": "Oscuro",
     "system": "Automático"
+  },
+  "areaLinks": {
+    "nearby": "Quién está cerca",
+    "rides": "Viajes compartidos",
+    "employers": "Opiniones de empleadores",
+    "budget": "Calculadora de presupuesto",
+    "checklist": "Antes de salir",
+    "carsale": "Vender un coche",
+    "watches": "Búsquedas guardadas",
+    "rentals": "Material para pedir prestado",
+    "safety": "Seguridad en ruta",
+    "questions": "Preguntas y respuestas",
+    "stories": "Historias de viaje"
   }
 }

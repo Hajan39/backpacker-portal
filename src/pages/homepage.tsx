@@ -1,14 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { InviteCard } from "@/components/common/invite-card";
-import { LandingStats } from "@/components/common/landing-stats";
-import { BrowseCategories } from "@/components/home/browse-categories";
-import { BrowseCountries } from "@/components/home/browse-countries";
 import { GuidesTeaser } from "@/components/home/guides-teaser";
 import { HomeAreas } from "@/components/home/home-areas";
-import { HomeAssistant } from "@/components/home/home-assistant";
 import { HomeHero } from "@/components/home/home-hero";
-import { HomeStages } from "@/components/home/home-stages";
-import { HowItWorks } from "@/components/home/how-it-works";
 import { LatestJobs } from "@/components/home/latest-jobs";
 import { SignupCta } from "@/components/home/signup-cta";
 import { RecentJobs } from "@/components/jobs/recent-jobs";
@@ -42,13 +36,7 @@ const HomePage: React.FC = () => {
         <HomeAreas />
         <LatestJobs />
         <RecentJobs />
-        <LandingStats />
-        <HowItWorks />
-        <BrowseCountries />
-        <BrowseCategories />
         <GuidesTeaser />
-        <HomeStages />
-        <HomeAssistant />
 
         {/* Invite / referral (logged-in only). Restyled from here so the
             heading and background match the rest of the page. */}

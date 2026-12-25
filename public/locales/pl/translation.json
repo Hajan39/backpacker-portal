@@ -533,8 +533,7 @@
       "facebook": "BackpackerPortal na Facebooku",
       "linkedin": "BackpackerPortal na LinkedIn"
     },
-    "popular": "Popularne wyszukiwania pracy",
-    "jobsWith": "Praca: {{what}}"
+    "popular": "Popularne wyszukiwania pracy"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "Praca na farmie",
-      "title": "Przeglądaj według",
-      "titleAccent": "kategorii"
-    },
-    "countries": {
-      "title": "Przeglądaj według",
-      "titleAccent": "kraju"
+      "agriculture": "Praca na farmie"
     },
     "finalCta": {
       "action": "Załóż darmowe konto",
@@ -689,10 +682,7 @@
       "searchLabel": "Szukaj pracy",
       "subline": "Praca sezonowa, używany sprzęt i przejazdy dla ludzi na working holiday. A gdy czegoś nie wiesz, pytasz kogoś, kto zna to miejsce.",
       "keywordPlaceholder": "Stanowisko, firma lub miejsce",
-      "shortcuts": "Szybkie wyszukiwania",
-      "explore": "Poznaj portal",
-      "findWork": "Znajdź pracę",
-      "jobsHint": "Szukasz pracy? Zacznij tutaj."
+      "shortcuts": "Szybkie wyszukiwania"
     },
     "latest": {
       "seeAll": "Zobacz wszystkie oferty",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "Praca sezonowa i working holiday, używany sprzęt i pojazdy, wypożyczanie sprzętu, wspólne przejazdy, plany podróży i rady podróżników. Przeglądanie za darmo.",
       "title": "Working holiday: praca, sprzęt i przejazdy"
-    },
-    "stats": {
-      "daily": {
-        "label": "dodajemy nowe oferty",
-        "value": "Codziennie"
-      },
-      "free": {
-        "label": "przeglądanie bez konta",
-        "value": "Za darmo"
-      },
-      "jobs": {
-        "label": "Praca w podróży"
-      }
     },
     "guides": {
       "title": "Poradniki working holiday",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "Co możesz",
       "titleAccent": "tu zrobić",
-      "work": {
-        "title": "Praca za granicą",
-        "text": "Praca sezonowa i working holiday, codziennie nowe oferty."
-      },
-      "market": {
-        "title": "Ogłoszenia",
-        "text": "Kupuj i sprzedawaj sprzęt oraz pojazdy wśród podróżników."
-      },
-      "rentals": {
-        "title": "Wypożyczanie sprzętu",
-        "text": "Namioty, deski i narzędzia na dni."
-      },
-      "rides": {
-        "title": "Wspólne przejazdy",
-        "text": "Zaoferuj miejsce lub je znajdź. Aby zobaczyć przejazdy, potrzebujesz bezpłatnego konta."
-      },
-      "trips": {
-        "title": "Podróże i historie",
-        "text": "Zaplanuj wyjazd ze znajomymi i czytaj, co przeżyli inni."
-      },
-      "community": {
-        "title": "Społeczność",
-        "text": "Zapytaj o miejsce, a odpowiedzą ci ludzie, którzy je znają."
-      }
-    },
-    "value": {
-      "title": "Kiedy się",
-      "titleAccent": "przydaje",
-      "before": {
-        "title": "Przed wylotem",
-        "text": "Sprawdź, kto może dostać wizę i ile ona kosztuje. Kalkulator budżetu pokaże potem, ile zostałoby ci po kilku miesiącach pracy."
-      },
-      "on": {
-        "title": "Gdy już tam jesteś",
-        "text": "Może w weekend ktoś jedzie w twoją stronę, a namiot da się pożyczyć."
-      },
-      "back": {
-        "title": "Przed powrotem do domu",
-        "text": "Sprzedaj samochód i sprzęt ludziom, którzy właśnie przyjechali. W poradniku o samochodach znajdziesz, jakich papierów potrzebuje kupujący."
-      }
+      "jobs": "Praca sezonowa i working holiday, codziennie nowe oferty.",
+      "market": "Kupuj i sprzedawaj sprzęt oraz pojazdy wśród podróżników.",
+      "trips": "Zaplanuj wyjazd ze znajomymi i czytaj, co przeżyli inni.",
+      "guides": "Przed wyjazdem przeczytaj o wizach i pracy sezonowej."
     },
     "ai": {
-      "title": "Działa z twoim asystentem AI",
-      "text": "Jeśli korzystasz już z asystenta AI, możesz połączyć go z Backpacker Portal. Będzie wtedy szukać za ciebie w aktualnych ofertach pracy i sprzętu. To nic nie kosztuje i nie wymaga konta.",
-      "example": "„Znajdź pracę sezonową w Australii z zakwaterowaniem, którą mogę zacząć w marcu”.",
-      "note": "To, których asystentów można połączyć i czy potrafią regularnie powtarzać wyszukiwanie, zależy od nich. Sami nie wysyłamy takich powiadomień.",
-      "link": "Jak go połączyć"
+      "title": "Działa z twoim asystentem AI"
     }
   },
   "jobs": {
@@ -1427,7 +1364,6 @@
     "feedback": "Opinie",
     "jobs": "Praca",
     "language": "Język",
-    "listings": "Rynek",
     "marketplace": "Rynek",
     "menu": "Menu",
     "messages": "Wiadomości",
@@ -1436,15 +1372,11 @@
     "myTravelPlans": "Moje plany podróży",
     "profile": "Profil",
     "settings": "Ustawienia",
-    "travelPlans": "Plany podróży",
     "vehicles": "Pojazdy",
     "favorites": "Ulubione",
-    "jobsShort": "Praca",
-    "guides": "Poradniki",
     "saved": "Zapisane",
     "more": "Więcej",
-    "guestNote": "Szukanie i zapisywanie ofert bez konta.",
-    "road": "W drodze"
+    "guestNote": "Szukanie i zapisywanie ofert bez konta."
   },
   "offline": {
     "draftMessages": "Pisać szkice wiadomości (zapisywane lokalnie)",
@@ -2000,5 +1932,18 @@
     "light": "Jasny",
     "dark": "Ciemny",
     "system": "Automatyczny"
+  },
+  "areaLinks": {
+    "nearby": "Kto jest w pobliżu",
+    "rides": "Wspólne przejazdy",
+    "employers": "Opinie o pracodawcach",
+    "budget": "Kalkulator budżetu",
+    "checklist": "Przed wyjazdem",
+    "carsale": "Sprzedaż auta",
+    "watches": "Zapisane wyszukiwania",
+    "rentals": "Sprzęt do wypożyczenia",
+    "safety": "Bezpiecznie w drodze",
+    "questions": "Pytania i odpowiedzi",
+    "stories": "Historie podróży"
   }
 }

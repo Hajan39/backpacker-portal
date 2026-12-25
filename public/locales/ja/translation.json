@@ -533,8 +533,7 @@
       "facebook": "FacebookのBackpackerPortal",
       "linkedin": "LinkedInのBackpackerPortal"
     },
-    "popular": "人気の求人検索",
-    "jobsWith": "求人：{{what}}"
+    "popular": "人気の求人検索"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "ファームの仕事",
-      "title": "気になる",
-      "titleAccent": "カテゴリーから探す"
-    },
-    "countries": {
-      "title": "気になる",
-      "titleAccent": "国から探す"
+      "agriculture": "ファームの仕事"
     },
     "finalCta": {
       "action": "無料アカウントを作成",
@@ -689,10 +682,7 @@
       "searchLabel": "求人を検索",
       "subline": "ワーキングホリデー中の人のための、季節の仕事、中古の道具、相乗り。わからないことは、その町に詳しい人に聞けます。",
       "keywordPlaceholder": "職種・会社・地名",
-      "shortcuts": "クイック検索",
-      "explore": "サイトを見てみる",
-      "findWork": "仕事を探す",
-      "jobsHint": "仕事をお探しですか？こちらから検索できます。"
+      "shortcuts": "クイック検索"
     },
     "latest": {
       "seeAll": "すべての求人を見る",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "ワーキングホリデーと季節の求人、中古の道具と車、道具の貸し借り、相乗り、旅の計画、旅行者のアドバイス。閲覧は無料です。",
       "title": "ワーキングホリデーの求人・道具・相乗り"
-    },
-    "stats": {
-      "daily": {
-        "label": "新着求人を追加",
-        "value": "毎日"
-      },
-      "free": {
-        "label": "閲覧にアカウント不要",
-        "value": "無料"
-      },
-      "jobs": {
-        "label": "旅先の求人"
-      }
     },
     "guides": {
       "title": "ワーキングホリデーガイド",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "ここで",
       "titleAccent": "できること",
-      "work": {
-        "title": "海外の仕事",
-        "text": "季節の仕事やワーキングホリデーの求人を毎日追加しています。"
-      },
-      "market": {
-        "title": "売買",
-        "text": "旅行者どうしで道具や車を売り買いできます。"
-      },
-      "rentals": {
-        "title": "道具を借りる",
-        "text": "テント、ボード、工具を1日単位で。"
-      },
-      "rides": {
-        "title": "相乗り",
-        "text": "空席を出したり、探したりできます。閲覧には無料アカウントが必要です。"
-      },
-      "trips": {
-        "title": "旅の計画と記録",
-        "text": "友だちと旅を計画し、ほかの人の体験を読めます。"
-      },
-      "community": {
-        "title": "コミュニティ",
-        "text": "場所について質問すると、詳しい人が答えてくれます。"
-      }
-    },
-    "value": {
-      "title": "こんなときに",
-      "titleAccent": "役立ちます",
-      "before": {
-        "title": "出発の前に",
-        "text": "ビザを取れる人と費用を確認できます。予算の計算では、数か月働いたあとにいくら残るかがわかります。"
-      },
-      "on": {
-        "title": "現地に着いたら",
-        "text": "週末に同じ方向へ行く人がいるかもしれません。テントは借りられます。"
-      },
-      "back": {
-        "title": "帰国の前に",
-        "text": "車や道具は、着いたばかりの人に売れます。買う人に渡す書類は車の売買ガイドにあります。"
-      }
+      "jobs": "季節の仕事やワーキングホリデーの求人を毎日追加しています。",
+      "market": "旅行者どうしで道具や車を売り買いできます。",
+      "trips": "友だちと旅を計画し、ほかの人の体験を読めます。",
+      "guides": "出発前に、ビザや季節の仕事について確認しましょう。"
     },
     "ai": {
-      "title": "お使いのAIアシスタントで使えます",
-      "text": "すでにAIアシスタントをお使いなら、Backpacker Portalにつなげます。最新の仕事と道具を代わりに検索してくれます。無料で、アカウントは不要です。",
-      "example": "「オーストラリアで3月から始められる、住まい付きの季節の仕事を探して」",
-      "note": "接続できるアシスタントや、検索を定期的に繰り返せるかどうかは、アシスタントによって異なります。当サイトがこの通知を送ることはありません。",
-      "link": "つなぎ方を見る"
+      "title": "お使いのAIアシスタントで使えます"
     }
   },
   "jobs": {
@@ -1287,7 +1224,7 @@
       "sold": "売却済み",
       "total": "合計"
     },
-    "title": "マーケット",
+    "title": "売買",
     "categories": {
       "campingGear": "キャンプ用品",
       "electronics": "電子機器",
@@ -1423,8 +1360,7 @@
     "feedback": "フィードバック",
     "jobs": "求人",
     "language": "言語",
-    "listings": "マーケット",
-    "marketplace": "マーケット",
+    "marketplace": "売買",
     "menu": "メニュー",
     "messages": "メッセージ",
     "myListings": "自分の出品",
@@ -1432,15 +1368,11 @@
     "myTravelPlans": "自分の旅行プラン",
     "profile": "プロフィール",
     "settings": "設定",
-    "travelPlans": "旅行プラン",
     "vehicles": "車両",
     "favorites": "お気に入り",
-    "jobsShort": "求人",
-    "guides": "ガイド",
     "saved": "保存済み",
     "more": "その他",
-    "guestNote": "求人の検索や保存にアカウントは不要です。",
-    "road": "旅の途中で"
+    "guestNote": "求人の検索や保存にアカウントは不要です。"
   },
   "offline": {
     "draftMessages": "メッセージの下書き（端末に保存）",
@@ -1996,5 +1928,18 @@
     "light": "ライト",
     "dark": "ダーク",
     "system": "自動"
+  },
+  "areaLinks": {
+    "nearby": "近くにいる人",
+    "rides": "相乗り",
+    "employers": "雇用主の評判",
+    "budget": "予算の計算",
+    "checklist": "出発の前に",
+    "carsale": "車を売る",
+    "watches": "保存した検索",
+    "rentals": "借りられる旅行用品",
+    "safety": "旅の安全",
+    "questions": "質問と回答",
+    "stories": "旅の物語"
   }
 }

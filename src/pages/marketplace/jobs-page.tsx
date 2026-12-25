@@ -18,6 +18,7 @@ import {
 } from "@/components/jobs/job-filters";
 import { categoryLabel } from "@/components/jobs/labels";
 import { SourceCredits } from "@/components/jobs/source-credits";
+import { AreaLinks } from "@/components/layout/area-links";
 import { WatchButton } from "@/components/watches/watch-button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
@@ -147,6 +148,8 @@ const JobsPage: React.FC = () => {
               </Link>
             )}
           </div>
+
+          <AreaLinks area="jobs" />
 
           <div className="flex gap-2">
             <div className="min-w-0 flex-1">

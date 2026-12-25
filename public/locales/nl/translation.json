@@ -533,8 +533,7 @@
       "facebook": "BackpackerPortal op Facebook",
       "linkedin": "BackpackerPortal op LinkedIn"
     },
-    "popular": "Populaire zoekopdrachten",
-    "jobsWith": "Banen: {{what}}"
+    "popular": "Populaire zoekopdrachten"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "Werk op de boerderij",
-      "title": "Zoek op",
-      "titleAccent": "categorie"
-    },
-    "countries": {
-      "title": "Zoek op",
-      "titleAccent": "land"
+      "agriculture": "Werk op de boerderij"
     },
     "finalCta": {
       "action": "Maak een gratis account",
@@ -689,10 +682,7 @@
       "searchLabel": "Banen zoeken",
       "subline": "Seizoenswerk, tweedehands spullen en ritten voor mensen op working holiday. En als je iets niet weet, vraag je het aan iemand die de plek kent.",
       "keywordPlaceholder": "Functie, bedrijf of plaats",
-      "shortcuts": "Snel zoeken",
-      "explore": "Ontdek het portaal",
-      "findWork": "Vind werk",
-      "jobsHint": "Zoek je een baan? Begin hier."
+      "shortcuts": "Snel zoeken"
     },
     "latest": {
       "seeAll": "Alle banen bekijken",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "Working-holiday- en seizoensbanen, tweedehands spullen en voertuigen, spullen lenen, meerijden, reisplannen en advies van reizigers. Gratis te bekijken.",
       "title": "Working holiday: werk, spullen en ritten"
-    },
-    "stats": {
-      "daily": {
-        "label": "nieuwe banen",
-        "value": "Dagelijks"
-      },
-      "free": {
-        "label": "rondkijken, geen account nodig",
-        "value": "Gratis"
-      },
-      "jobs": {
-        "label": "Reisbanen"
-      }
     },
     "guides": {
       "title": "Working-holidaygidsen",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "Wat je hier",
       "titleAccent": "kunt doen",
-      "work": {
-        "title": "Werk in het buitenland",
-        "text": "Seizoenswerk en working-holidaybanen, elke dag nieuwe."
-      },
-      "market": {
-        "title": "Marktplaats",
-        "text": "Koop en verkoop spullen en voertuigen onder reizigers."
-      },
-      "rentals": {
-        "title": "Spullen lenen",
-        "text": "Tenten, boards en gereedschap per dag."
-      },
-      "rides": {
-        "title": "Meerijden",
-        "text": "Bied een plek aan of vind er een. Je hebt een gratis account nodig om ritten te zien."
-      },
-      "trips": {
-        "title": "Reizen en verhalen",
-        "text": "Plan een reis met vrienden en lees wat anderen meemaakten."
-      },
-      "community": {
-        "title": "Community",
-        "text": "Stel een vraag over een plek en krijg antwoord van mensen die hem kennen."
-      }
-    },
-    "value": {
-      "title": "Wanneer je er",
-      "titleAccent": "iets aan hebt",
-      "before": {
-        "title": "Voor je vliegt",
-        "text": "Lees wie het visum kan krijgen en wat het kost. De budgetcalculator laat daarna zien wat je na een paar maanden werk overhoudt."
-      },
-      "on": {
-        "title": "Als je er bent",
-        "text": "Misschien rijdt er in het weekend iemand jouw kant op, en die tent kun je lenen."
-      },
-      "back": {
-        "title": "Voor je naar huis gaat",
-        "text": "Verkoop je auto en spullen aan mensen die net aankomen. In de autogids staat welke papieren de koper nodig heeft."
-      }
+      "jobs": "Seizoenswerk en working-holidaybanen, elke dag nieuwe.",
+      "market": "Koop en verkoop spullen en voertuigen onder reizigers.",
+      "trips": "Plan een reis met vrienden en lees wat anderen meemaakten.",
+      "guides": "Lees je in over visa en seizoenswerk voordat je vertrekt."
     },
     "ai": {
-      "title": "Werkt met jouw AI-assistent",
-      "text": "Gebruik je al een AI-assistent, dan kun je hem aan Backpacker Portal koppelen. Hij zoekt dan voor je in actuele banen en spullen. Het kost niets en je hebt geen account nodig.",
-      "example": "“Zoek seizoenswerk in Australië met onderdak waar ik in maart kan beginnen.”",
-      "note": "Welke assistenten je kunt koppelen en of ze een zoekopdracht regelmatig kunnen herhalen, hangt van de assistent af. Wij sturen die meldingen niet zelf.",
-      "link": "Zo koppel je hem"
+      "title": "Werkt met jouw AI-assistent"
     }
   },
   "jobs": {
@@ -1287,7 +1224,7 @@
       "sold": "Verkocht",
       "total": "Totaal"
     },
-    "title": "Marktplaats",
+    "title": "Markt",
     "categories": {
       "campingGear": "Kampeeruitrusting",
       "electronics": "Elektronica",
@@ -1423,8 +1360,7 @@
     "feedback": "Feedback",
     "jobs": "Vacatures",
     "language": "Taal",
-    "listings": "Marktplaats",
-    "marketplace": "Marktplaats",
+    "marketplace": "Markt",
     "menu": "Menu",
     "messages": "Berichten",
     "myListings": "Mijn advertenties",
@@ -1432,15 +1368,11 @@
     "myTravelPlans": "Mijn reisplannen",
     "profile": "Profiel",
     "settings": "Instellingen",
-    "travelPlans": "Reisplannen",
     "vehicles": "Voertuigen",
     "favorites": "Favorieten",
-    "jobsShort": "Banen",
-    "guides": "Gidsen",
     "saved": "Opgeslagen",
     "more": "Meer",
-    "guestNote": "Je hebt geen account nodig om banen te zoeken of op te slaan.",
-    "road": "Onderweg"
+    "guestNote": "Je hebt geen account nodig om banen te zoeken of op te slaan."
   },
   "offline": {
     "draftMessages": "Conceptberichten schrijven (lokaal opgeslagen)",
@@ -1996,5 +1928,18 @@
     "light": "Licht",
     "dark": "Donker",
     "system": "Automatisch"
+  },
+  "areaLinks": {
+    "nearby": "Wie is in de buurt",
+    "rides": "Samen rijden",
+    "employers": "Ervaringen met werkgevers",
+    "budget": "Budgetcalculator",
+    "checklist": "Voor vertrek",
+    "carsale": "Auto verkopen",
+    "watches": "Opgeslagen zoekopdrachten",
+    "rentals": "Spullen te leen",
+    "safety": "Veilig onderweg",
+    "questions": "Vragen en antwoorden",
+    "stories": "Reisverhalen"
   }
 }

@@ -55,6 +55,7 @@ import { Route as RidesNewRouteImport } from './routes/rides/new'
 import { Route as ToolsBudgetRouteImport } from './routes/tools/budget'
 import { Route as ToolsCarSaleRouteImport } from './routes/tools/car-sale'
 import { Route as ToolsChecklistRouteImport } from './routes/tools/checklist'
+import { Route as TravelLogsIndexRouteImport } from './routes/travel-logs/index'
 import { Route as TravelLogsLogIdRouteImport } from './routes/travel-logs/$logId'
 import { Route as TravelIndexRouteImport } from './routes/travel/index'
 import { Route as TravelPlanIdRouteImport } from './routes/travel/$planId'
@@ -82,7 +83,6 @@ import { Route as TravelLogsLogIdEditRouteImport } from './routes/travel-logs/$l
 const IndexLazyRouteImport = createFileRoute('/')()
 const CommunityLazyRouteImport = createFileRoute('/community')()
 const FaqLazyRouteImport = createFileRoute('/faq')()
-const RoadLazyRouteImport = createFileRoute('/road')()
 const InfoAboutLazyRouteImport = createFileRoute('/info/about')()
 const InfoContactLazyRouteImport = createFileRoute('/info/contact')()
 const InfoHelpLazyRouteImport = createFileRoute('/info/help')()
@@ -94,7 +94,6 @@ const LegalTermsOfServiceLazyRouteImport = createFileRoute(
   '/legal/terms-of-service',
 )()
 const MarketplaceIndexLazyRouteImport = createFileRoute('/marketplace/')()
-const TravelLogsIndexLazyRouteImport = createFileRoute('/travel-logs/')()
 const TravelLogsCreateLazyRouteImport = createFileRoute('/travel-logs/create')()
 const UserProfileLazyRouteImport = createFileRoute('/user/profile')()
 const UserTravelLogsLazyRouteImport = createFileRoute('/user/travel-logs')()
@@ -144,11 +143,6 @@ const NearbyRoute = NearbyRouteImport.update({
   path: '/nearby',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RoadLazyRoute = RoadLazyRouteImport.update({
-  id: '/road',
-  path: '/road',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/road.lazy').then((d) => d.Route))
 const SafetyRoute = SafetyRouteImport.update({
   id: '/safety',
   path: '/safety',
@@ -387,7 +381,7 @@ const ToolsChecklistRoute = ToolsChecklistRouteImport.update({
   path: '/tools/checklist',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TravelLogsIndexLazyRoute = TravelLogsIndexLazyRouteImport.update({
+const TravelLogsIndexRoute = TravelLogsIndexRouteImport.update({
   id: '/travel-logs/',
   path: '/travel-logs/',
   getParentRoute: () => rootRouteImport,
@@ -565,7 +559,6 @@ export interface FileRoutesByFullPath {
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
-  '/road': typeof RoadLazyRoute
   '/admin/boosts': typeof AdminBoostsRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
@@ -617,10 +610,10 @@ export interface FileRoutesByFullPath {
   '/guides/': typeof GuidesIndexRoute
   '/questions/': typeof QuestionsIndexRoute
   '/rides/': typeof RidesIndexRoute
+  '/travel-logs/': typeof TravelLogsIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/trip/': typeof TripIndexRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
-  '/travel-logs/': typeof TravelLogsIndexLazyRoute
   '/$lang/guides/$slug': typeof LangGuidesSlugRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
@@ -650,7 +643,6 @@ export interface FileRoutesByTo {
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
-  '/road': typeof RoadLazyRoute
   '/admin/boosts': typeof AdminBoostsRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
@@ -698,10 +690,10 @@ export interface FileRoutesByTo {
   '/guides': typeof GuidesIndexRoute
   '/questions': typeof QuestionsIndexRoute
   '/rides': typeof RidesIndexRoute
+  '/travel-logs': typeof TravelLogsIndexRoute
   '/travel': typeof TravelIndexRoute
   '/trip': typeof TripIndexRoute
   '/marketplace': typeof MarketplaceIndexLazyRoute
-  '/travel-logs': typeof TravelLogsIndexLazyRoute
   '/$lang/guides/$slug': typeof LangGuidesSlugRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
@@ -733,7 +725,6 @@ export interface FileRoutesById {
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
-  '/road': typeof RoadLazyRoute
   '/admin/boosts': typeof AdminBoostsRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
@@ -785,10 +776,10 @@ export interface FileRoutesById {
   '/guides/': typeof GuidesIndexRoute
   '/questions/': typeof QuestionsIndexRoute
   '/rides/': typeof RidesIndexRoute
+  '/travel-logs/': typeof TravelLogsIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/trip/': typeof TripIndexRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
-  '/travel-logs/': typeof TravelLogsIndexLazyRoute
   '/$lang/guides/$slug': typeof LangGuidesSlugRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
@@ -821,7 +812,6 @@ export interface FileRouteTypes {
     | '/saved'
     | '/community'
     | '/faq'
-    | '/road'
     | '/admin/boosts'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
@@ -873,10 +863,10 @@ export interface FileRouteTypes {
     | '/guides/'
     | '/questions/'
     | '/rides/'
+    | '/travel-logs/'
     | '/travel/'
     | '/trip/'
     | '/marketplace/'
-    | '/travel-logs/'
     | '/$lang/guides/$slug'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
@@ -906,7 +896,6 @@ export interface FileRouteTypes {
     | '/saved'
     | '/community'
     | '/faq'
-    | '/road'
     | '/admin/boosts'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
@@ -954,10 +943,10 @@ export interface FileRouteTypes {
     | '/guides'
     | '/questions'
     | '/rides'
+    | '/travel-logs'
     | '/travel'
     | '/trip'
     | '/marketplace'
-    | '/travel-logs'
     | '/$lang/guides/$slug'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
@@ -988,7 +977,6 @@ export interface FileRouteTypes {
     | '/saved'
     | '/community'
     | '/faq'
-    | '/road'
     | '/admin/boosts'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
@@ -1040,10 +1028,10 @@ export interface FileRouteTypes {
     | '/guides/'
     | '/questions/'
     | '/rides/'
+    | '/travel-logs/'
     | '/travel/'
     | '/trip/'
     | '/marketplace/'
-    | '/travel-logs/'
     | '/$lang/guides/$slug'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
@@ -1075,7 +1063,6 @@ export interface RootRouteChildren {
   SavedRoute: typeof SavedRoute
   CommunityLazyRoute: typeof CommunityLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
-  RoadLazyRoute: typeof RoadLazyRoute
   AdminBoostsRoute: typeof AdminBoostsRoute
   AdminEmployerChecksRoute: typeof AdminEmployerChecksRoute
   AdminEmployerReviewsRoute: typeof AdminEmployerReviewsRoute
@@ -1124,9 +1111,9 @@ export interface RootRouteChildren {
   GuidesIndexRoute: typeof GuidesIndexRoute
   QuestionsIndexRoute: typeof QuestionsIndexRoute
   RidesIndexRoute: typeof RidesIndexRoute
+  TravelLogsIndexRoute: typeof TravelLogsIndexRoute
   TravelIndexRoute: typeof TravelIndexRoute
   TripIndexRoute: typeof TripIndexRoute
-  TravelLogsIndexLazyRoute: typeof TravelLogsIndexLazyRoute
   LangGuidesSlugRoute: typeof LangGuidesSlugRoute
   MeBoostIdRoute: typeof MeBoostIdRoute
   MeRentalsRentalIdRoute: typeof MeRentalsRentalIdRoute
@@ -1193,13 +1180,6 @@ declare module '@tanstack/react-router' {
       path: '/nearby'
       fullPath: '/nearby'
       preLoaderRoute: typeof NearbyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/road': {
-      id: '/road'
-      path: '/road'
-      fullPath: '/road'
-      preLoaderRoute: typeof RoadLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/safety': {
@@ -1528,7 +1508,7 @@ declare module '@tanstack/react-router' {
       id: '/travel-logs/'
       path: '/travel-logs'
       fullPath: '/travel-logs/'
-      preLoaderRoute: typeof TravelLogsIndexLazyRouteImport
+      preLoaderRoute: typeof TravelLogsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/travel-logs/$logId': {
@@ -1817,7 +1797,6 @@ const rootRouteChildren: RootRouteChildren = {
   SavedRoute: SavedRoute,
   CommunityLazyRoute: CommunityLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
-  RoadLazyRoute: RoadLazyRoute,
   AdminBoostsRoute: AdminBoostsRoute,
   AdminEmployerChecksRoute: AdminEmployerChecksRoute,
   AdminEmployerReviewsRoute: AdminEmployerReviewsRoute,
@@ -1866,9 +1845,9 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesIndexRoute: GuidesIndexRoute,
   QuestionsIndexRoute: QuestionsIndexRoute,
   RidesIndexRoute: RidesIndexRoute,
+  TravelLogsIndexRoute: TravelLogsIndexRoute,
   TravelIndexRoute: TravelIndexRoute,
   TripIndexRoute: TripIndexRoute,
-  TravelLogsIndexLazyRoute: TravelLogsIndexLazyRoute,
   LangGuidesSlugRoute: LangGuidesSlugRoute,
   MeBoostIdRoute: MeBoostIdRoute,
   MeRentalsRentalIdRoute: MeRentalsRentalIdRoute,

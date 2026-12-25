@@ -533,8 +533,7 @@
       "facebook": "BackpackerPortal trên Facebook",
       "linkedin": "BackpackerPortal trên LinkedIn"
     },
-    "popular": "Tìm việc phổ biến",
-    "jobsWith": "Việc làm: {{what}}"
+    "popular": "Tìm việc phổ biến"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "Việc nông trại",
-      "title": "Duyệt theo",
-      "titleAccent": "danh mục"
-    },
-    "countries": {
-      "title": "Duyệt theo",
-      "titleAccent": "quốc gia"
+      "agriculture": "Việc nông trại"
     },
     "finalCta": {
       "action": "Tạo tài khoản miễn phí",
@@ -689,10 +682,7 @@
       "searchLabel": "Tìm việc",
       "subline": "Việc thời vụ, đồ cũ và xe đi chung cho người đi working holiday. Nếu chưa rõ điều gì, bạn có thể hỏi người đã quen nơi đó.",
       "keywordPlaceholder": "Công việc, công ty hoặc địa điểm",
-      "shortcuts": "Tìm nhanh",
-      "explore": "Khám phá trang web",
-      "findWork": "Tìm việc",
-      "jobsHint": "Bạn đang tìm việc? Bắt đầu từ đây."
+      "shortcuts": "Tìm nhanh"
     },
     "latest": {
       "seeAll": "Xem tất cả việc làm",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "Việc working holiday và thời vụ, đồ dùng và xe cũ, mượn đồ, đi chung xe, kế hoạch chuyến đi và lời khuyên từ người du lịch. Xem miễn phí.",
       "title": "Working holiday: việc làm, đồ dùng và xe đi chung"
-    },
-    "stats": {
-      "daily": {
-        "label": "có thêm việc mới",
-        "value": "Hằng ngày"
-      },
-      "free": {
-        "label": "để xem, không cần tài khoản",
-        "value": "Miễn phí"
-      },
-      "jobs": {
-        "label": "Việc làm du lịch"
-      }
     },
     "guides": {
       "title": "Cẩm nang làm việc kết hợp kỳ nghỉ",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "Bạn có thể",
       "titleAccent": "làm gì ở đây",
-      "work": {
-        "title": "Việc làm ở nước ngoài",
-        "text": "Việc thời vụ và working holiday, mỗi ngày đều có việc mới."
-      },
-      "market": {
-        "title": "Chợ",
-        "text": "Mua bán đồ dùng và xe với những người du lịch khác."
-      },
-      "rentals": {
-        "title": "Mượn đồ",
-        "text": "Lều, ván và dụng cụ, mượn theo ngày."
-      },
-      "rides": {
-        "title": "Đi chung xe",
-        "text": "Mời người đi cùng hoặc tìm chỗ. Bạn cần tài khoản miễn phí để xem các chuyến."
-      },
-      "trips": {
-        "title": "Chuyến đi và câu chuyện",
-        "text": "Lên kế hoạch cùng bạn bè và đọc trải nghiệm của người khác."
-      },
-      "community": {
-        "title": "Cộng đồng",
-        "text": "Hỏi về một nơi và nhận câu trả lời từ người hiểu nơi đó."
-      }
-    },
-    "value": {
-      "title": "Khi nào",
-      "titleAccent": "bạn cần đến",
-      "before": {
-        "title": "Trước khi bay",
-        "text": "Xem ai xin được thị thực và hết bao nhiêu tiền. Sau đó công cụ tính ngân sách cho biết bạn còn lại bao nhiêu sau vài tháng làm việc."
-      },
-      "on": {
-        "title": "Khi đã đến nơi",
-        "text": "Cuối tuần có thể có người đi cùng hướng với bạn, còn lều thì mượn được."
-      },
-      "back": {
-        "title": "Trước khi về nước",
-        "text": "Bán xe và đồ cho người vừa đến. Hướng dẫn mua bán xe cho biết người mua cần giấy tờ gì."
-      }
+      "jobs": "Việc thời vụ và working holiday, mỗi ngày đều có việc mới.",
+      "market": "Mua bán đồ dùng và xe với những người du lịch khác.",
+      "trips": "Lên kế hoạch cùng bạn bè và đọc trải nghiệm của người khác.",
+      "guides": "Tìm hiểu về visa và việc làm thời vụ trước khi lên đường."
     },
     "ai": {
-      "title": "Dùng được với trợ lý AI của bạn",
-      "text": "Nếu bạn đã dùng trợ lý AI, bạn có thể kết nối với Backpacker Portal. Trợ lý sẽ tìm giúp bạn việc làm và đồ dùng hiện có. Không mất phí và không cần tài khoản.",
-      "example": "“Tìm việc thời vụ ở Úc có chỗ ở, bắt đầu vào tháng 3.”",
-      "note": "Trợ lý nào kết nối được và có thể lặp lại tìm kiếm theo lịch hay không tùy vào từng trợ lý. Chúng tôi không tự gửi các thông báo này.",
-      "link": "Cách kết nối"
+      "title": "Dùng được với trợ lý AI của bạn"
     }
   },
   "jobs": {
@@ -1423,7 +1360,6 @@
     "feedback": "Phản hồi",
     "jobs": "Việc làm",
     "language": "Ngôn ngữ",
-    "listings": "Chợ",
     "marketplace": "Chợ",
     "menu": "Menu",
     "messages": "Tin nhắn",
@@ -1432,15 +1368,11 @@
     "myTravelPlans": "Kế hoạch du lịch của tôi",
     "profile": "Hồ sơ",
     "settings": "Cài đặt",
-    "travelPlans": "Kế hoạch du lịch",
     "vehicles": "Xe cộ",
     "favorites": "Yêu thích",
-    "jobsShort": "Việc làm",
-    "guides": "Cẩm nang",
     "saved": "Đã lưu",
     "more": "Thêm",
-    "guestNote": "Không cần tài khoản để tìm hay lưu việc làm.",
-    "road": "Trên đường"
+    "guestNote": "Không cần tài khoản để tìm hay lưu việc làm."
   },
   "offline": {
     "draftMessages": "Soạn nháp tin nhắn (lưu trên máy)",
@@ -1996,5 +1928,18 @@
     "light": "Sáng",
     "dark": "Tối",
     "system": "Tự động"
+  },
+  "areaLinks": {
+    "nearby": "Ai ở gần",
+    "rides": "Đi chung xe",
+    "employers": "Đánh giá nhà tuyển dụng",
+    "budget": "Tính ngân sách",
+    "checklist": "Trước khi đi",
+    "carsale": "Bán xe",
+    "watches": "Tìm kiếm đã lưu",
+    "rentals": "Đồ cho mượn",
+    "safety": "An toàn trên đường",
+    "questions": "Hỏi và đáp",
+    "stories": "Câu chuyện du lịch"
   }
 }

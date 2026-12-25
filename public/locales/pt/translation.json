@@ -533,8 +533,7 @@
       "facebook": "BackpackerPortal no Facebook",
       "linkedin": "BackpackerPortal no LinkedIn"
     },
-    "popular": "Buscas de emprego populares",
-    "jobsWith": "Empregos: {{what}}"
+    "popular": "Buscas de emprego populares"
   },
   "gdpr": {
     "dataRequest": {
@@ -669,13 +668,7 @@
   },
   "homepage": {
     "categories": {
-      "agriculture": "Trabalho em fazendas",
-      "title": "Explorar por",
-      "titleAccent": "categoria"
-    },
-    "countries": {
-      "title": "Explorar por",
-      "titleAccent": "país"
+      "agriculture": "Trabalho em fazendas"
     },
     "finalCta": {
       "action": "Criar conta grátis",
@@ -689,10 +682,7 @@
       "searchLabel": "Buscar vagas",
       "subline": "Vagas sazonais, equipamento usado e caronas para quem está em working holiday. E quando tiver dúvida, você pergunta a alguém que conhece o lugar.",
       "keywordPlaceholder": "Cargo, empresa ou local",
-      "shortcuts": "Buscas rápidas",
-      "explore": "Explorar o portal",
-      "findWork": "Encontrar trabalho",
-      "jobsHint": "Procurando trabalho? Comece aqui."
+      "shortcuts": "Buscas rápidas"
     },
     "latest": {
       "seeAll": "Ver todas as vagas",
@@ -702,19 +692,6 @@
     "seo": {
       "description": "Vagas de working holiday e sazonais, equipamentos e veículos usados, equipamento emprestado, caronas, planos de viagem e dicas de viajantes. Consulta grátis.",
       "title": "Working holiday: vagas, equipamento e caronas"
-    },
-    "stats": {
-      "daily": {
-        "label": "novas vagas adicionadas",
-        "value": "Todo dia"
-      },
-      "free": {
-        "label": "para explorar, sem precisar de conta",
-        "value": "Grátis"
-      },
-      "jobs": {
-        "label": "Vagas para viajantes"
-      }
     },
     "guides": {
       "title": "Guias de working holiday",
@@ -741,53 +718,13 @@
     "areas": {
       "title": "O que você pode",
       "titleAccent": "fazer aqui",
-      "work": {
-        "title": "Trabalho no exterior",
-        "text": "Vagas sazonais e de working holiday, novas todos os dias."
-      },
-      "market": {
-        "title": "Classificados",
-        "text": "Compre e venda equipamentos e veículos entre viajantes."
-      },
-      "rentals": {
-        "title": "Equipamento emprestado",
-        "text": "Barracas, pranchas e ferramentas por dia."
-      },
-      "rides": {
-        "title": "Caronas",
-        "text": "Ofereça um lugar ou encontre um. Para ver as caronas, você precisa de uma conta gratuita."
-      },
-      "trips": {
-        "title": "Viagens e histórias",
-        "text": "Planeje uma viagem com amigos e leia o que outros viveram."
-      },
-      "community": {
-        "title": "Comunidade",
-        "text": "Pergunte sobre um lugar e receba respostas de quem o conhece."
-      }
-    },
-    "value": {
-      "title": "Quando",
-      "titleAccent": "ajuda",
-      "before": {
-        "title": "Antes do voo",
-        "text": "Veja quem pode tirar o visto e quanto custa. A calculadora mostra depois quanto sobraria após alguns meses de trabalho."
-      },
-      "on": {
-        "title": "Quando já está lá",
-        "text": "Talvez alguém vá na sua direção no fim de semana, e a barraca pode ser emprestada."
-      },
-      "back": {
-        "title": "Antes de voltar para casa",
-        "text": "Venda o carro e o equipamento a quem acabou de chegar. O guia de carros diz quais documentos o comprador precisa."
-      }
+      "jobs": "Vagas sazonais e de working holiday, novas todos os dias.",
+      "market": "Compre e venda equipamentos e veículos entre viajantes.",
+      "trips": "Planeje uma viagem com amigos e leia o que outros viveram.",
+      "guides": "Leia sobre vistos e trabalho sazonal antes de ir."
     },
     "ai": {
-      "title": "Funciona com seu assistente de IA",
-      "text": "Se você já usa um assistente de IA, pode conectá-lo ao Backpacker Portal. Ele passa a procurar para você entre as vagas e os equipamentos atuais. Não custa nada e não precisa de conta.",
-      "example": "“Encontre vagas sazonais na Austrália com alojamento para começar em março.”",
-      "note": "Quais assistentes podem ser conectados e se conseguem repetir uma busca periodicamente depende de cada assistente. Nós não enviamos esses avisos.",
-      "link": "Como conectar"
+      "title": "Funciona com seu assistente de IA"
     }
   },
   "jobs": {
@@ -1425,7 +1362,6 @@
     "feedback": "Feedback",
     "jobs": "Empregos",
     "language": "Idioma",
-    "listings": "Mercado",
     "marketplace": "Mercado",
     "menu": "Menu",
     "messages": "Mensagens",
@@ -1434,15 +1370,11 @@
     "myTravelPlans": "Meus planos de viagem",
     "profile": "Perfil",
     "settings": "Configurações",
-    "travelPlans": "Planos de viagem",
     "vehicles": "Veículos",
     "favorites": "Favoritos",
-    "jobsShort": "Vagas",
-    "guides": "Guias",
     "saved": "Salvos",
     "more": "Mais",
-    "guestNote": "Não precisa de conta para buscar ou salvar vagas.",
-    "road": "Na estrada"
+    "guestNote": "Não precisa de conta para buscar ou salvar vagas."
   },
   "offline": {
     "draftMessages": "Escrever rascunhos de mensagens (salvos no dispositivo)",
@@ -1998,5 +1930,18 @@
     "light": "Claro",
     "dark": "Escuro",
     "system": "Automático"
+  },
+  "areaLinks": {
+    "nearby": "Quem está por perto",
+    "rides": "Boleias partilhadas",
+    "employers": "Avaliações de empregadores",
+    "budget": "Calculadora de orçamento",
+    "checklist": "Antes de partir",
+    "carsale": "Vender um carro",
+    "watches": "Buscas salvas",
+    "rentals": "Equipamento para pedir emprestado",
+    "safety": "Segurança na estrada",
+    "questions": "Perguntas e respostas",
+    "stories": "Histórias de viagem"
   }
 }

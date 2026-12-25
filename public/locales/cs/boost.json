@@ -1,7 +1,7 @@
 {
   "title": "Zvýraznit inzerát",
   "promote": "Zvýraznit",
-  "intro": "Inzerát se bude {{count}} dní zobrazovat v samostatném rámečku nad výsledky bazaru.",
+  "intro": "Inzerát se bude {{count}} dní zobrazovat v samostatném rámečku nad výsledky tržiště.",
   "vatIncluded": "včetně DPH",
   "vatNone": "Prodávající není plátce DPH.",
   "terms": {

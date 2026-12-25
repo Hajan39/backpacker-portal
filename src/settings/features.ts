@@ -7,6 +7,7 @@ import {
   type LucideIcon,
   MapPin,
   MessageCircleQuestion,
+  ScrollText,
   ShieldCheck,
   Star,
   Tent,
@@ -16,7 +17,8 @@ import {
 /**
  * Additions that can be switched off without touching the rest of the site:
  * set VITE_DISABLED_FEATURES (for example "rides,employers") and redeploy.
- * Each one has its own pages, tables and texts (public/locales/<lng>/<id>.json).
+ * Each one has its own pages, tables and texts (public/locales/<lng>/<id>.json);
+ * its name in links is `areaLinks.<id>` in translation.json.
  */
 export type FeatureId =
   | "watches"
@@ -28,11 +30,16 @@ export type FeatureId =
   | "checklist"
   | "safety"
   | "questions"
-  | "carsale";
+  | "carsale"
+  | "stories";
+
+/** The part of the site where people look for it. */
+export type AreaId = "jobs" | "market" | "trips" | "guides";
 
 type Feature = {
   id: FeatureId;
   path: string;
+  area: AreaId;
   icon: LucideIcon;
   /** False until its pages exist. */
   ready: boolean;
@@ -42,18 +49,62 @@ export const FEATURES: Feature[] = [
   {
     id: "questions",
     path: "/questions",
+    area: "guides",
     icon: MessageCircleQuestion,
     ready: true,
   },
-  { id: "nearby", path: "/nearby", icon: MapPin, ready: true },
-  { id: "rides", path: "/rides", icon: Users, ready: true },
-  { id: "rentals", path: "/marketplace/rentals", icon: Tent, ready: true },
-  { id: "employers", path: "/employers", icon: Star, ready: true },
-  { id: "budget", path: "/tools/budget", icon: Calculator, ready: true },
-  { id: "checklist", path: "/tools/checklist", icon: ListChecks, ready: true },
-  { id: "safety", path: "/safety", icon: ShieldCheck, ready: true },
-  { id: "carsale", path: "/tools/car-sale", icon: Car, ready: true },
-  { id: "watches", path: "/me/watches", icon: Bell, ready: true },
+  { id: "nearby", path: "/nearby", area: "trips", icon: MapPin, ready: true },
+  { id: "rides", path: "/rides", area: "trips", icon: Users, ready: true },
+  {
+    id: "rentals",
+    path: "/marketplace/rentals",
+    area: "market",
+    icon: Tent,
+    ready: true,
+  },
+  {
+    id: "employers",
+    path: "/employers",
+    area: "jobs",
+    icon: Star,
+    ready: true,
+  },
+  {
+    id: "budget",
+    path: "/tools/budget",
+    area: "guides",
+    icon: Calculator,
+    ready: true,
+  },
+  {
+    id: "checklist",
+    path: "/tools/checklist",
+    area: "guides",
+    icon: ListChecks,
+    ready: true,
+  },
+  {
+    id: "stories",
+    path: "/travel-logs",
+    area: "trips",
+    icon: ScrollText,
+    ready: true,
+  },
+  {
+    id: "safety",
+    path: "/safety",
+    area: "trips",
+    icon: ShieldCheck,
+    ready: true,
+  },
+  {
+    id: "carsale",
+    path: "/tools/car-sale",
+    area: "market",
+    icon: Car,
+    ready: true,
+  },
+  { id: "watches", path: "/me/watches", area: "jobs", icon: Bell, ready: true },
 ];
 
 const disabled = new Set(
