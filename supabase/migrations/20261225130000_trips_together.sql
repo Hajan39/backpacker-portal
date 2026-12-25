@@ -112,7 +112,9 @@ create policy travel_plan_stops_select on public.travel_plan_stops
 
 drop policy "Users can view their own travel plans" on public.travel_plans;
 create policy "Users can view their own travel plans" on public.travel_plans
-  for select using (id in (select private.my_plans()));
+  -- The owner by the row itself: a plan being created is not in the table yet
+  -- for the function, and the API returns it.
+  for select using (owner_id = (select auth.uid()) or id in (select private.my_plans()));
 
 create function private.plan_change(
   p_plan uuid, p_action text, p_subject text, p_fields text[] default '{}'
