@@ -356,7 +356,8 @@ export function ListingForm({
         model: value.vehicleDetails.model,
         year: value.vehicleDetails.year,
         mileage_km: value.vehicleDetails.mileage_km || undefined,
-        vin: value.vehicleDetails.vin || undefined,
+        // Empty removes it.
+        vin: value.vehicleDetails.vin,
         inspection_valid_until:
           value.vehicleDetails.inspection_valid_until || undefined,
         inspection_notes: value.vehicleDetails.inspection_notes || undefined,

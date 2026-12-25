@@ -6,6 +6,7 @@ import {
   type Member,
   member,
   must,
+  newListing,
   newMember,
   openPage,
   signInOn,
@@ -279,4 +280,85 @@ test("the cookie page names everything a member's browser keeps", async ({
     .poll(() => [...seen])
     .toContain("localStorage backpacker-portal-auth");
   expect(unlisted(seen)).toEqual([]);
+});
+
+test("the VIN of a car is known only to its owner", async ({ browser }) => {
+  const [owner, stranger] = await Promise.all([
+    member("Owner"),
+    member("Stranger"),
+  ]);
+  const car = await newListing(owner, {
+    title: "Mazda Bongo",
+    category: "vehicle",
+    price: 4000,
+  });
+  await must(
+    owner.db
+      .from("listing_vehicle_details")
+      .insert({
+        listing_id: car,
+        make: "Mazda",
+        model: "Bongo",
+        year: 2004,
+        vin: "JM0TESTVIN0000001",
+      })
+      .select("listing_id")
+  );
+  const vins = (who: Pick<Member["db"], "from">) =>
+    who.from("listing_vins").select("vin").eq("listing_id", car);
+
+  // The advert is public, its VIN is not.
+  for (const who of [anonymous(), stranger.db]) {
+    const { data } = await who
+      .from("listing_vehicle_details")
+      .select("make, vin")
+      .eq("listing_id", car);
+    expect(data).toEqual([{ make: "Mazda", vin: null }]);
+  }
+  expect((await vins(anonymous())).error).toBeTruthy();
+  expect((await vins(stranger.db)).data).toEqual([]);
+
+  // Nobody else changes it either.
+  await stranger.db
+    .from("listing_vehicle_details")
+    .update({ vin: "STOLEN" })
+    .eq("listing_id", car);
+  expect((await vins(owner.db)).data).toEqual([{ vin: "JM0TESTVIN0000001" }]);
+
+  // The owner still sees it on the site, and it survives an edit.
+  const page = await signInOn(await openPage(browser), owner);
+  await page.goto(`/marketplace/listings/${car}`);
+  await expect(page.getByText("JM0TESTVIN0000001")).toBeVisible();
+  await must(
+    owner.db
+      .from("listing_vehicle_details")
+      .update({ mileage_km: 210_000 })
+      .eq("listing_id", car)
+      .select("listing_id")
+  );
+  expect((await vins(owner.db)).data).toHaveLength(1);
+  await must(
+    owner.db
+      .from("listing_vehicle_details")
+      .update({ vin: "" })
+      .eq("listing_id", car)
+      .select("listing_id")
+  );
+  expect((await vins(owner.db)).data).toEqual([]);
+});
+
+test("nobody becomes a member of long standing by themselves", async () => {
+  const someone = await member("Newcomer");
+  const since = async () =>
+    (await rpc(anonymous(), "member_trust", { p_member: someone.id }))[0]
+      .member_since;
+  const before = await since();
+  await must(
+    someone.db
+      .from("users")
+      .update({ created_at: "2001-01-01" })
+      .eq("id", someone.id)
+      .select("id")
+  );
+  expect(await since()).toBe(before);
 });
