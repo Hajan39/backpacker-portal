@@ -1,0 +1,59 @@
+{
+  "title": "Propojte svého AI asistenta",
+  "intro": "Asistent, kterého už používáte, může hledat aktuální práci a vybavení na Backpacker Portalu.",
+  "free": "Je to zdarma a nepotřebujete tu účet, heslo ani klíč. Své heslo k Backpacker Portalu asistentovi nikdy nedávejte.",
+  "can": {
+    "title": "Co umí vyhledat",
+    "jobs": "Aktuální práci podle země, místa, oboru a toho, co nabízí",
+    "gear": "Vybavení a auta na prodej a vybavení k půjčení",
+    "guides": "Naše průvodce o vízech, sezónní práci a podvodech"
+  },
+  "cannot": {
+    "title": "Co neumí",
+    "private": "Vidět jízdy, kontakty členů, zprávy, uložené položky ani nic dalšího, k čemu je potřeba účet",
+    "act": "Odpovědět na nabídku, koupit, rezervovat, někomu napsat ani nic změnit; to uděláte na webu"
+  },
+  "setup": {
+    "title": "Jak ho propojit"
+  },
+  "address": "Adresa serveru",
+  "copy": "Zkopírovat",
+  "copied": "Zkopírováno",
+  "testedOn": "Vyzkoušeli jsme {{date}}",
+  "code": "Spusťte tento příkaz v terminálu, zapněte Claude Code a ptejte se.",
+  "others": {
+    "title": "Další asistenti",
+    "intro": "Adresa funguje pro každého asistenta, který umí vzdálené MCP servery bez přihlášení. Tyto jsme sami nezkoušeli, řiďte se proto jejich nápovědou:"
+  },
+  "claude": "Claude na webu a v počítači: Customize, Connectors, Add custom connector, vložte adresu a zvolte „No sign-in“.",
+  "gemini": "Gemini: podle Googlu se vlastní aplikace připojují ve webové verzi Gemini a zatím je potřeba osobní účet, věk od 18 let, poloha v USA a zapnutá historie. Mohou platit i další omezení, třeba jazyková.",
+  "conditions": "Aktuální podmínky",
+  "prompts": {
+    "title": "Na co se zeptat",
+    "jobs": "Najdi na Backpacker Portalu sezónní práci s ubytováním na Novém Zélandu. Vypiš pět nejnovějších s odkazy.",
+    "gear": "Prodává někdo na Backpacker Portalu kempingové vybavení v Queenstownu? Co si tam můžu půjčit?",
+    "guide": "Co píše průvodce Backpacker Portalu o working holiday v Kanadě?"
+  },
+  "schedule": {
+    "title": "Opakované hledání",
+    "text": "Někteří asistenti umějí spouštět úkoly podle plánu. Požádejte svého, ať hledání zopakuje třeba každé pondělí a ukáže jen inzeráty, které ještě neukázal. Plán i upozornění zajišťuje asistent a závisí na jeho tarifu, nastavení a vaší zemi. Backpacker Portal je nespouští."
+  },
+  "data": {
+    "title": "Co dostanete",
+    "text": "Stejné inzeráty jako na webu, nejvýš minutu staré. Každý má stálé ID, odkaz a den zveřejnění. Než se rozhodnete, vždy otevřete odkaz a ověřte si mzdu, vízum a ubytování."
+  },
+  "limits": {
+    "title": "Férové používání",
+    "text": "Z jedné adresy jde udělat asi 20 hledání za minutu a najednou přijde 20 výsledků. Osobní i pravidelná hledání jsou vítaná. Kopírování, zrcadlení nebo prodej celé databáze ne."
+  },
+  "privacy": {
+    "title": "Soukromí",
+    "text": "Zapisujeme jen to, jaký nástroj se použil, jak dlouho to trvalo a zda to vyšlo, ne na co jste se ptali. Náš hosting vidí adresu požadavku jako u každé stránky. Co si uloží asistent, určuje jeho provozovatel."
+  },
+  "trouble": {
+    "title": "Když to nefunguje",
+    "limit": "„Too many requests“: počkejte minutu. U asistenta v cloudu můžete mít limit společný s dalšími lidmi.",
+    "empty": "Nic se nenašlo: použijte méně filtrů nebo zemi místo města.",
+    "missing": "Nevidíte, kde server přidat: váš tarif, země nebo organizace to možná zatím neumožňuje."
+  }
+}

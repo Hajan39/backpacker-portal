@@ -705,13 +705,16 @@
       "text": "S bezplatným účtem budete mít uložené nabídky na všech zařízeních."
     },
     "hero": {
-      "headline": "Najděte si práci",
-      "headlineAccent": "na cestách",
+      "headline": "Práce, cestování a život v zahraničí.",
+      "headlineAccent": "Na jednom místě.",
       "searchButton": "Hledat práci",
       "searchLabel": "Hledat práci",
-      "subline": "Sezónní a working holiday práce na Novém Zélandu, v USA, Kanadě, Austrálii, Británii a dalších zemích.",
+      "subline": "Najděte si práci, pořiďte vybavení, sdílejte jízdu, naplánujte cestu a zeptejte se lidí, kteří tam byli.",
       "keywordPlaceholder": "Pozice, firma nebo místo",
-      "shortcuts": "Rychlá hledání"
+      "shortcuts": "Rychlá hledání",
+      "explore": "Prozkoumat portál",
+      "findWork": "Najít práci",
+      "jobsHint": "Hledáte práci? Začněte tady."
     },
     "latest": {
       "seeAll": "Zobrazit všechny nabídky",
@@ -719,8 +722,8 @@
       "titleAccent": "pro cestovatele"
     },
     "seo": {
-      "description": "Sezónní práce, working holiday a práce na dálku pro cestovatele. Hledejte nabídky podle země i oboru, zdarma a bez registrace.",
-      "title": "Working holiday a sezónní práce v zahraničí"
+      "description": "Working holiday a sezónní práce, vybavení a auta z druhé ruky, půjčování vybavení, spolujízdy, plánování cest a rady cestovatelů. Prohlížení zdarma.",
+      "title": "Práce, cestování a život v zahraničí na jednom místě"
     },
     "stats": {
       "daily": {
@@ -756,6 +759,57 @@
         "title": "Odpovězte přímo",
         "text": "Odpovídáte na daném webu, zaměstnavateli nebo agentuře. Na nabídky od členů portálu potřebujete bezplatný účet."
       }
+    },
+    "areas": {
+      "title": "Co tu",
+      "titleAccent": "najdete",
+      "work": {
+        "title": "Práce v zahraničí",
+        "text": "Sezónní a working holiday práce, každý den nové nabídky."
+      },
+      "market": {
+        "title": "Bazar",
+        "text": "Kupujte a prodávejte vybavení a auta mezi cestovateli."
+      },
+      "rentals": {
+        "title": "Půjčovna vybavení",
+        "text": "Stan nebo prkno si na pár dní půjčte, místo abyste je kupovali."
+      },
+      "rides": {
+        "title": "Spolujízdy",
+        "text": "Nabídněte volné místo, nebo si ho najděte. Jízdy uvidíte s bezplatným účtem."
+      },
+      "trips": {
+        "title": "Cesty a zážitky",
+        "text": "Naplánujte cestu s přáteli a čtěte, co zažili ostatní."
+      },
+      "community": {
+        "title": "Komunita",
+        "text": "Zeptejte se na místo a odpoví vám lidé, kteří ho znají."
+      }
+    },
+    "value": {
+      "title": "S vámi",
+      "titleAccent": "po celou cestu",
+      "before": {
+        "title": "Než vyrazíte",
+        "text": "Porovnejte nabídky práce, přečtěte si o vízech, spočítejte rozpočet a odškrtejte si seznam."
+      },
+      "on": {
+        "title": "Na cestě",
+        "text": "Najděte spolujízdu, půjčte si nebo kupte vybavení a zeptejte se těch, kdo to tam znají."
+      },
+      "back": {
+        "title": "Když jedete dál",
+        "text": "Prodejte, co už nepotřebujete, podělte se o zážitky a poraďte těm, kdo přijedou po vás."
+      }
+    },
+    "ai": {
+      "title": "Funguje s vaším AI asistentem",
+      "text": "Používáte už AI asistenta? Propojte ho s Backpacker Portalem a nechte ho projít aktuální práci a vybavení za vás. Zdarma a bez účtu.",
+      "example": "„Najdi sezónní práci v Austrálii s ubytováním, kam můžu nastoupit v březnu.“",
+      "note": "Které asistenty lze propojit a jestli umějí hledání pravidelně opakovat, záleží na nich. Sami tato upozornění neposíláme.",
+      "link": "Jak ho propojit"
     }
   },
   "jobs": {

@@ -1,0 +1,59 @@
+{
+  "title": "Połącz swojego asystenta AI",
+  "intro": "Asystent, z którego już korzystasz, może szukać aktualnych ofert pracy i sprzętu na Backpacker Portal.",
+  "free": "To nic nie kosztuje i nie wymaga tu konta, hasła ani klucza. Nigdy nie podawaj asystentowi swojego hasła do Backpacker Portal.",
+  "can": {
+    "title": "Co może sprawdzić",
+    "jobs": "Aktualne oferty pracy według kraju, miejsca, branży i warunków",
+    "gear": "Sprzęt i pojazdy na sprzedaż oraz sprzęt do wypożyczenia",
+    "guides": "Nasze poradniki o wizach, pracy sezonowej i oszustwach"
+  },
+  "cannot": {
+    "title": "Czego nie może",
+    "private": "Zobaczyć przejazdów, kontaktów członków, wiadomości, zapisanych pozycji ani niczego, co wymaga konta",
+    "act": "Aplikować, kupować, rezerwować, pisać do kogoś ani niczego zmieniać; to robisz na stronie"
+  },
+  "setup": {
+    "title": "Jak go połączyć"
+  },
+  "address": "Adres serwera",
+  "copy": "Kopiuj",
+  "copied": "Skopiowano",
+  "testedOn": "Sprawdzone przez nas {{date}}",
+  "code": "Uruchom to polecenie w terminalu, włącz Claude Code i pytaj.",
+  "others": {
+    "title": "Inni asystenci",
+    "intro": "Adres działa z każdym asystentem, który obsługuje zdalne serwery MCP bez logowania. Tych sami nie wypróbowaliśmy, więc kieruj się ich pomocą:"
+  },
+  "claude": "Claude w przeglądarce i na komputerze: Customize, Connectors, Add custom connector, wklej adres i wybierz „No sign-in”.",
+  "gemini": "Gemini: według Google własne aplikacje łączy się w internetowej wersji Gemini i na razie potrzebne są konto osobiste, ukończone 18 lat, pobyt w USA i włączona historia. Mogą obowiązywać inne ograniczenia, na przykład językowe.",
+  "conditions": "Aktualne warunki",
+  "prompts": {
+    "title": "O co zapytać",
+    "jobs": "Poszukaj na Backpacker Portal pracy sezonowej z zakwaterowaniem w Nowej Zelandii. Podaj pięć najnowszych ofert z linkami.",
+    "gear": "Czy ktoś sprzedaje na Backpacker Portal sprzęt kempingowy w Queenstown? Co mogę tam wypożyczyć?",
+    "guide": "Co mówi poradnik Backpacker Portal o working holiday w Kanadzie?"
+  },
+  "schedule": {
+    "title": "Powtarzanie wyszukiwania",
+    "text": "Niektórzy asystenci potrafią wykonywać zadania według harmonogramu. Poproś swojego, aby powtarzał wyszukiwanie, na przykład w każdy poniedziałek, i pokazywał tylko nowe ogłoszenia. Harmonogram i powiadomienia zapewnia asystent, zależą one od jego planu, ustawień i twojego regionu. Backpacker Portal ich nie uruchamia."
+  },
+  "data": {
+    "title": "Co otrzymasz",
+    "text": "Te same ogłoszenia co na stronie, najwyżej sprzed minuty. Każde ma stały identyfikator, link i dzień publikacji. Zanim zdecydujesz, zawsze otwórz link i sprawdź płacę, wizę i zakwaterowanie."
+  },
+  "limits": {
+    "title": "Uczciwe korzystanie",
+    "text": "Z jednego adresu można wykonać około 20 wyszukiwań na minutę i otrzymać 20 wyników naraz. Wyszukiwania osobiste i cykliczne są mile widziane. Kopiowanie, powielanie lub odsprzedaż całej bazy nie."
+  },
+  "privacy": {
+    "title": "Prywatność",
+    "text": "Zapisujemy tylko, jakiego narzędzia użyto, ile to trwało i czy się udało, a nie treść pytania. Nasz hosting widzi adres żądania, jak przy każdej stronie. To, co zachowuje asystent, zależy od jego dostawcy."
+  },
+  "trouble": {
+    "title": "Gdy nie działa",
+    "limit": "„Too many requests”: poczekaj minutę. W przypadku asystenta w chmurze możesz dzielić limit z innymi.",
+    "empty": "Brak wyników: użyj mniej filtrów albo kraju zamiast miasta.",
+    "missing": "Nie widzisz, gdzie dodać serwer: twój plan, region lub organizacja może jeszcze na to nie pozwalać."
+  }
+}

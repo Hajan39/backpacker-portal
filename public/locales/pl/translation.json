@@ -705,13 +705,16 @@
       "text": "Załóż darmowe konto, aby mieć zapisane oferty na wszystkich swoich urządzeniach."
     },
     "hero": {
-      "headline": "Znajdź pracę",
-      "headlineAccent": "w podróży",
+      "headline": "Praca, podróże i życie za granicą.",
+      "headlineAccent": "Wszystko w jednym miejscu.",
       "searchButton": "Szukaj pracy",
       "searchLabel": "Szukaj pracy",
-      "subline": "Praca sezonowa i working holiday w Nowej Zelandii, USA, Kanadzie, Australii, Wielkiej Brytanii i nie tylko.",
+      "subline": "Znajdź pracę, zdobądź sprzęt, podziel się przejazdem, zaplanuj wyjazd i zapytaj ludzi, którzy już tam byli.",
       "keywordPlaceholder": "Stanowisko, firma lub miejsce",
-      "shortcuts": "Szybkie wyszukiwania"
+      "shortcuts": "Szybkie wyszukiwania",
+      "explore": "Poznaj portal",
+      "findWork": "Znajdź pracę",
+      "jobsHint": "Szukasz pracy? Zacznij tutaj."
     },
     "latest": {
       "seeAll": "Zobacz wszystkie oferty",
@@ -719,8 +722,8 @@
       "titleAccent": "dla podróżników"
     },
     "seo": {
-      "description": "Praca sezonowa, working holiday i zdalna dla podróżników. Szukaj ofert według kraju i kategorii, za darmo i bez konta.",
-      "title": "Working Holiday i praca sezonowa"
+      "description": "Praca sezonowa i working holiday, używany sprzęt i pojazdy, wypożyczanie sprzętu, wspólne przejazdy, plany podróży i rady podróżników. Przeglądanie za darmo.",
+      "title": "Praca, podróże i życie za granicą w jednym miejscu"
     },
     "stats": {
       "daily": {
@@ -756,6 +759,57 @@
         "title": "Aplikuj bezpośrednio",
         "text": "Aplikujesz w tamtym serwisie, do pracodawcy lub rekrutera. Oferty dodane przez członków wymagają darmowego konta."
       }
+    },
+    "areas": {
+      "title": "Co możesz",
+      "titleAccent": "tu zrobić",
+      "work": {
+        "title": "Praca za granicą",
+        "text": "Praca sezonowa i working holiday, codziennie nowe oferty."
+      },
+      "market": {
+        "title": "Ogłoszenia",
+        "text": "Kupuj i sprzedawaj sprzęt oraz pojazdy wśród podróżników."
+      },
+      "rentals": {
+        "title": "Wypożyczanie sprzętu",
+        "text": "Pożycz namiot lub deskę na kilka dni zamiast kupować."
+      },
+      "rides": {
+        "title": "Wspólne przejazdy",
+        "text": "Zaoferuj miejsce lub je znajdź. Aby zobaczyć przejazdy, potrzebujesz bezpłatnego konta."
+      },
+      "trips": {
+        "title": "Podróże i historie",
+        "text": "Zaplanuj wyjazd ze znajomymi i czytaj, co przeżyli inni."
+      },
+      "community": {
+        "title": "Społeczność",
+        "text": "Zapytaj o miejsce, a odpowiedzą ci ludzie, którzy je znają."
+      }
+    },
+    "value": {
+      "title": "Z tobą",
+      "titleAccent": "przez całą drogę",
+      "before": {
+        "title": "Zanim wyjedziesz",
+        "text": "Porównaj oferty pracy, poczytaj o wizach, policz budżet i odhacz listę."
+      },
+      "on": {
+        "title": "W drodze",
+        "text": "Znajdź przejazd, pożycz lub kup sprzęt i zapytaj ludzi, którzy znają to miejsce."
+      },
+      "back": {
+        "title": "Gdy ruszasz dalej",
+        "text": "Sprzedaj to, czego już nie potrzebujesz, opowiedz swoją historię i pomóż tym, którzy przyjadą po tobie."
+      }
+    },
+    "ai": {
+      "title": "Działa z twoim asystentem AI",
+      "text": "Korzystasz już z asystenta AI? Połącz go z Backpacker Portal i pozwól mu przejrzeć aktualne oferty pracy i sprzęt. Za darmo i bez konta.",
+      "example": "„Znajdź pracę sezonową w Australii z zakwaterowaniem, którą mogę zacząć w marcu”.",
+      "note": "To, których asystentów można połączyć i czy potrafią regularnie powtarzać wyszukiwanie, zależy od nich. Sami nie wysyłamy takich powiadomień.",
+      "link": "Jak go połączyć"
     }
   },
   "jobs": {

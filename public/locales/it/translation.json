@@ -705,13 +705,16 @@
       "text": "Crea un account gratuito per ritrovare i lavori salvati su tutti i tuoi dispositivi."
     },
     "hero": {
-      "headline": "Trova lavoro",
-      "headlineAccent": "mentre viaggi",
+      "headline": "Lavoro, viaggi e vita all'estero.",
+      "headlineAccent": "Tutto in un unico posto.",
       "searchButton": "Cerca lavoro",
       "searchLabel": "Cerca lavoro",
-      "subline": "Lavori stagionali e working holiday in Nuova Zelanda, Stati Uniti, Canada, Australia, Regno Unito e altrove.",
+      "subline": "Trova lavoro, procurati l'attrezzatura, condividi un passaggio, pianifica il viaggio e chiedi a chi c'è già stato.",
       "keywordPlaceholder": "Lavoro, azienda o luogo",
-      "shortcuts": "Ricerche rapide"
+      "shortcuts": "Ricerche rapide",
+      "explore": "Esplora il portale",
+      "findWork": "Trova lavoro",
+      "jobsHint": "Cerchi lavoro? Inizia qui."
     },
     "latest": {
       "seeAll": "Vedi tutti i lavori",
@@ -719,8 +722,8 @@
       "titleAccent": "per chi viaggia"
     },
     "seo": {
-      "description": "Lavori stagionali, working holiday e da remoto per chi viaggia. Cerca offerte per paese e categoria, gratis e senza account.",
-      "title": "Lavori stagionali e Working Holiday"
+      "description": "Lavori stagionali e working holiday, attrezzatura e veicoli usati, attrezzatura in prestito, passaggi, piani di viaggio e consigli di chi viaggia. Consultazione gratuita.",
+      "title": "Lavoro, viaggi e vita all'estero in un unico posto"
     },
     "stats": {
       "daily": {
@@ -756,6 +759,57 @@
         "title": "Candidati direttamente",
         "text": "Ti candidi su quel sito, presso il datore di lavoro o il selezionatore. Per i lavori pubblicati dai membri serve un account gratuito."
       }
+    },
+    "areas": {
+      "title": "Cosa puoi",
+      "titleAccent": "fare qui",
+      "work": {
+        "title": "Lavoro all'estero",
+        "text": "Lavori stagionali e working holiday, nuovi ogni giorno."
+      },
+      "market": {
+        "title": "Mercatino",
+        "text": "Compra e vendi attrezzatura e veicoli tra viaggiatori."
+      },
+      "rentals": {
+        "title": "Attrezzatura in prestito",
+        "text": "Prendi in prestito una tenda o una tavola per qualche giorno invece di comprarla."
+      },
+      "rides": {
+        "title": "Passaggi",
+        "text": "Offri un posto o trovane uno. Per vedere i passaggi serve un account gratuito."
+      },
+      "trips": {
+        "title": "Viaggi e racconti",
+        "text": "Pianifica un viaggio con gli amici e leggi cosa hanno vissuto gli altri."
+      },
+      "community": {
+        "title": "Community",
+        "text": "Chiedi di un posto e ti risponde chi lo conosce."
+      }
+    },
+    "value": {
+      "title": "Con te",
+      "titleAccent": "per tutto il viaggio",
+      "before": {
+        "title": "Prima di partire",
+        "text": "Confronta i lavori, informati sui visti, calcola il budget e spunta la lista."
+      },
+      "on": {
+        "title": "In viaggio",
+        "text": "Trova un passaggio, prendi in prestito o compra attrezzatura e chiedi a chi conosce il posto."
+      },
+      "back": {
+        "title": "Quando riparti",
+        "text": "Vendi ciò che non ti serve più, racconta la tua storia e aiuta chi arriva dopo di te."
+      }
+    },
+    "ai": {
+      "title": "Funziona con il tuo assistente IA",
+      "text": "Usi già un assistente IA? Collegalo a Backpacker Portal e lascia che guardi per te lavori e attrezzatura disponibili. Gratis e senza account.",
+      "example": "«Trova lavori stagionali in Australia con alloggio, da iniziare a marzo.»",
+      "note": "Quali assistenti si possono collegare e se sanno ripetere una ricerca a intervalli dipende dall'assistente. Questi avvisi non li inviamo noi.",
+      "link": "Come collegarlo"
     }
   },
   "jobs": {

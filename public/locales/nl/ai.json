@@ -1,0 +1,59 @@
+{
+  "title": "Koppel je AI-assistent",
+  "intro": "De assistent die je al gebruikt kan actuele banen en spullen op Backpacker Portal zoeken.",
+  "free": "Het is gratis en je hebt hier geen account, wachtwoord of sleutel nodig. Geef een assistent nooit je wachtwoord van Backpacker Portal.",
+  "can": {
+    "title": "Wat hij kan opzoeken",
+    "jobs": "Actuele banen per land, plaats, soort werk en wat de baan biedt",
+    "gear": "Spullen en voertuigen te koop en spullen om te lenen",
+    "guides": "Onze gidsen over visa, seizoenswerk en oplichting"
+  },
+  "cannot": {
+    "title": "Wat hij niet kan",
+    "private": "Ritten, contactgegevens van leden, berichten, bewaarde items of iets anders zien waarvoor een account nodig is",
+    "act": "Solliciteren, kopen, boeken, iemand schrijven of iets wijzigen; dat doe je zelf op de website"
+  },
+  "setup": {
+    "title": "Zo koppel je hem"
+  },
+  "address": "Adres van de server",
+  "copy": "Kopiëren",
+  "copied": "Gekopieerd",
+  "testedOn": "Door ons getest op {{date}}",
+  "code": "Voer deze opdracht uit in een terminal, start Claude Code en stel je vraag.",
+  "others": {
+    "title": "Andere assistenten",
+    "intro": "Het adres werkt voor elke assistent die externe MCP-servers zonder inloggen ondersteunt. Deze hebben we niet zelf geprobeerd, dus volg hun eigen hulp:"
+  },
+  "claude": "Claude op het web en de desktop: Customize, Connectors, Add custom connector, plak het adres en kies “No sign-in”.",
+  "gemini": "Gemini: volgens Google koppel je eigen apps in de webversie van Gemini en heb je voorlopig een persoonlijk account, een leeftijd vanaf 18, een locatie in de VS en ingeschakelde geschiedenis nodig. Er kunnen andere beperkingen gelden, bijvoorbeeld voor de taal.",
+  "conditions": "Actuele voorwaarden",
+  "prompts": {
+    "title": "Wat je kunt vragen",
+    "jobs": "Zoek op Backpacker Portal naar seizoenswerk met onderdak in Nieuw-Zeeland. Geef me de vijf nieuwste met links.",
+    "gear": "Verkoopt iemand op Backpacker Portal kampeerspullen in Queenstown? Wat kan ik daar lenen?",
+    "guide": "Wat zegt de gids van Backpacker Portal over een working holiday in Canada?"
+  },
+  "schedule": {
+    "title": "Een zoekopdracht herhalen",
+    "text": "Sommige assistenten kunnen taken volgens een schema uitvoeren. Vraag de jouwe om de zoekopdracht te herhalen, bijvoorbeeld elke maandag, en alleen nieuwe advertenties te tonen. Het schema en de meldingen komen van de assistent en hangen af van het abonnement, de instellingen en je regio. Backpacker Portal voert ze niet uit."
+  },
+  "data": {
+    "title": "Wat je terugkrijgt",
+    "text": "Dezelfde advertenties als op de website, hooguit een minuut oud. Elke advertentie heeft een vaste ID, een link en de publicatiedatum. Open altijd de link en controleer loon, visum en onderdak voor je beslist."
+  },
+  "limits": {
+    "title": "Eerlijk gebruik",
+    "text": "Eén adres kan ongeveer 20 zoekopdrachten per minuut doen en krijgt 20 resultaten per keer. Persoonlijke en geplande zoekopdrachten zijn welkom. De hele database kopiëren, spiegelen of doorverkopen niet."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "text": "We noteren alleen welk hulpmiddel is gebruikt, hoelang het duurde en of het lukte, niet wat je vroeg. Onze hosting ziet het adres van het verzoek, net als bij elke pagina. Wat de assistent bewaart, bepaalt de aanbieder."
+  },
+  "trouble": {
+    "title": "Als het niet werkt",
+    "limit": "“Too many requests”: wacht een minuut. Bij een assistent in de cloud deel je de limiet misschien met anderen.",
+    "empty": "Niets gevonden: gebruik minder filters of een land in plaats van een stad.",
+    "missing": "Je ziet niet waar je een server toevoegt: je abonnement, regio of organisatie staat het misschien nog niet toe."
+  }
+}

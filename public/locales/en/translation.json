@@ -705,13 +705,16 @@
       "text": "Create a free account to keep your saved jobs on all your devices."
     },
     "hero": {
-      "headline": "Find work",
-      "headlineAccent": "while you travel",
+      "headline": "Work, travel and life abroad.",
+      "headlineAccent": "All in one place.",
       "searchButton": "Search jobs",
       "searchLabel": "Search jobs",
-      "subline": "Seasonal and working-holiday jobs in New Zealand, the US, Canada, Australia, the UK and more.",
+      "subline": "Find work, get your gear, share a ride, plan the trip and ask people who have been there.",
       "keywordPlaceholder": "Job, company or place",
-      "shortcuts": "Quick searches"
+      "shortcuts": "Quick searches",
+      "explore": "Explore the portal",
+      "findWork": "Find work",
+      "jobsHint": "Looking for a job? Search here."
     },
     "latest": {
       "seeAll": "See all jobs",
@@ -719,8 +722,8 @@
       "titleAccent": "for travellers"
     },
     "seo": {
-      "description": "Seasonal, working-holiday and remote jobs for travellers. Search openings by country and category, free and without an account.",
-      "title": "Working Holiday & Seasonal Jobs"
+      "description": "Working-holiday and seasonal jobs, second-hand gear and vehicles, gear to borrow, shared rides, trip plans and advice from travellers. Free to browse.",
+      "title": "Work, travel and life abroad in one place"
     },
     "stats": {
       "daily": {
@@ -756,6 +759,57 @@
         "title": "Apply directly",
         "text": "You apply on that site, to the employer or recruiter. Jobs posted by members need a free account."
       }
+    },
+    "areas": {
+      "title": "What you can",
+      "titleAccent": "do here",
+      "work": {
+        "title": "Work abroad",
+        "text": "Seasonal and working-holiday jobs, new ones every day."
+      },
+      "market": {
+        "title": "Marketplace",
+        "text": "Buy and sell gear and vehicles with other travellers."
+      },
+      "rentals": {
+        "title": "Borrow gear",
+        "text": "Borrow a tent or a board for a few days instead of buying it."
+      },
+      "rides": {
+        "title": "Shared rides",
+        "text": "Offer a seat or find one. You need a free account to see rides."
+      },
+      "trips": {
+        "title": "Trips and stories",
+        "text": "Plan a trip with friends and read what others went through."
+      },
+      "community": {
+        "title": "Community",
+        "text": "Ask about a place and get answers from people who know it."
+      }
+    },
+    "value": {
+      "title": "With you",
+      "titleAccent": "all the way",
+      "before": {
+        "title": "Before you go",
+        "text": "Compare jobs, read about visas, work out a budget and tick off a checklist."
+      },
+      "on": {
+        "title": "On the road",
+        "text": "Find a ride, borrow or buy gear and ask people who know the place."
+      },
+      "back": {
+        "title": "When you move on",
+        "text": "Sell what you no longer need, share your story and answer those who come after you."
+      }
+    },
+    "ai": {
+      "title": "Works with your AI assistant",
+      "text": "Do you already use an AI assistant? Connect it to Backpacker Portal and let it look through current jobs and gear for you. Free and without an account.",
+      "example": "“Find seasonal jobs in Australia with accommodation that I could start in March.”",
+      "note": "Which assistants can be connected, and whether they can repeat a search on a schedule, depends on the assistant. We do not send these alerts ourselves.",
+      "link": "How to connect it"
     }
   },
   "jobs": {

@@ -705,13 +705,16 @@
       "text": "Erstelle ein kostenloses Konto, um deine gespeicherten Jobs auf allen Geräten zu behalten."
     },
     "hero": {
-      "headline": "Finde Arbeit",
-      "headlineAccent": "auf Reisen",
+      "headline": "Arbeit, Reisen und Leben im Ausland.",
+      "headlineAccent": "Alles an einem Ort.",
       "searchButton": "Jobs suchen",
       "searchLabel": "Jobs suchen",
-      "subline": "Saison- und Working-Holiday-Jobs in Neuseeland, den USA, Kanada, Australien, Großbritannien und mehr.",
+      "subline": "Finde Arbeit, besorg dir Ausrüstung, teile eine Fahrt, plane die Reise und frag Leute, die schon dort waren.",
       "keywordPlaceholder": "Job, Firma oder Ort",
-      "shortcuts": "Schnellsuche"
+      "shortcuts": "Schnellsuche",
+      "explore": "Portal entdecken",
+      "findWork": "Arbeit finden",
+      "jobsHint": "Du suchst einen Job? Hier geht's los."
     },
     "latest": {
       "seeAll": "Alle Jobs ansehen",
@@ -719,8 +722,8 @@
       "titleAccent": "für Reisende"
     },
     "seo": {
-      "description": "Saison-, Working-Holiday- und Remote-Jobs für Reisende. Durchsuche Stellen nach Land und Kategorie, kostenlos und ohne Konto.",
-      "title": "Working-Holiday- & Saisonjobs"
+      "description": "Working-Holiday- und Saisonjobs, gebrauchte Ausrüstung und Fahrzeuge, Leihausrüstung, Mitfahrten, Reiseplanung und Tipps von Reisenden. Stöbern ist kostenlos.",
+      "title": "Arbeit, Reisen und Leben im Ausland an einem Ort"
     },
     "stats": {
       "daily": {
@@ -756,6 +759,57 @@
         "title": "Direkt bewerben",
         "text": "Du bewirbst dich auf der jeweiligen Seite beim Arbeitgeber oder Recruiter. Für Jobs von Mitgliedern brauchst du ein kostenloses Konto."
       }
+    },
+    "areas": {
+      "title": "Was du hier",
+      "titleAccent": "machen kannst",
+      "work": {
+        "title": "Arbeit im Ausland",
+        "text": "Saison- und Working-Holiday-Jobs, täglich neue."
+      },
+      "market": {
+        "title": "Marktplatz",
+        "text": "Kaufe und verkaufe Ausrüstung und Fahrzeuge unter Reisenden."
+      },
+      "rentals": {
+        "title": "Ausrüstung leihen",
+        "text": "Leih dir Zelt oder Brett für ein paar Tage, statt es zu kaufen."
+      },
+      "rides": {
+        "title": "Mitfahrten",
+        "text": "Biete einen Platz an oder finde einen. Fahrten siehst du mit einem kostenlosen Konto."
+      },
+      "trips": {
+        "title": "Reisen und Geschichten",
+        "text": "Plane eine Reise mit Freunden und lies, was andere erlebt haben."
+      },
+      "community": {
+        "title": "Community",
+        "text": "Frag nach einem Ort und bekomme Antworten von Leuten, die ihn kennen."
+      }
+    },
+    "value": {
+      "title": "Bei dir,",
+      "titleAccent": "den ganzen Weg",
+      "before": {
+        "title": "Bevor du losfährst",
+        "text": "Vergleiche Jobs, lies über Visa, rechne dein Budget aus und hake eine Checkliste ab."
+      },
+      "on": {
+        "title": "Unterwegs",
+        "text": "Finde eine Mitfahrt, leihe oder kaufe Ausrüstung und frag Leute, die den Ort kennen."
+      },
+      "back": {
+        "title": "Wenn du weiterziehst",
+        "text": "Verkaufe, was du nicht mehr brauchst, erzähl deine Geschichte und hilf denen, die nach dir kommen."
+      }
+    },
+    "ai": {
+      "title": "Funktioniert mit deinem KI-Assistenten",
+      "text": "Du nutzt schon einen KI-Assistenten? Verbinde ihn mit Backpacker Portal und lass ihn aktuelle Jobs und Ausrüstung für dich durchsehen. Kostenlos und ohne Konto.",
+      "example": "„Finde Saisonjobs in Australien mit Unterkunft, die ich im März anfangen kann.“",
+      "note": "Welche Assistenten sich verbinden lassen und ob sie eine Suche regelmäßig wiederholen können, hängt vom Assistenten ab. Wir selbst verschicken diese Hinweise nicht.",
+      "link": "So verbindest du ihn"
     }
   },
   "jobs": {

@@ -705,13 +705,16 @@
       "text": "Crée un compte gratuit pour retrouver tes offres enregistrées sur tous tes appareils."
     },
     "hero": {
-      "headline": "Trouve un job",
-      "headlineAccent": "en voyageant",
+      "headline": "Travail, voyage et vie à l'étranger.",
+      "headlineAccent": "Au même endroit.",
       "searchButton": "Rechercher",
       "searchLabel": "Rechercher un job",
-      "subline": "Jobs saisonniers et PVT en Nouvelle-Zélande, aux États-Unis, au Canada, en Australie, au Royaume-Uni et ailleurs.",
+      "subline": "Trouve un job, équipe-toi, partage un trajet, prépare ton voyage et pose tes questions à ceux qui y sont allés.",
       "keywordPlaceholder": "Poste, entreprise ou lieu",
-      "shortcuts": "Recherches rapides"
+      "shortcuts": "Recherches rapides",
+      "explore": "Explorer le portail",
+      "findWork": "Trouver un job",
+      "jobsHint": "Tu cherches un job ? Commence ici."
     },
     "latest": {
       "seeAll": "Voir toutes les offres",
@@ -719,8 +722,8 @@
       "titleAccent": "pour les voyageurs"
     },
     "seo": {
-      "description": "Jobs saisonniers, PVT et à distance pour les voyageurs. Cherche des offres par pays et catégorie, gratuitement et sans compte.",
-      "title": "Jobs saisonniers et PVT"
+      "description": "Jobs saisonniers et PVT, matériel et véhicules d'occasion, matériel à emprunter, covoiturage, projets de voyage et conseils de voyageurs. Consultation gratuite.",
+      "title": "Travail, voyage et vie à l'étranger au même endroit"
     },
     "stats": {
       "daily": {
@@ -756,6 +759,57 @@
         "title": "Postule directement",
         "text": "Tu postules sur ce site, auprès de l'employeur ou du recruteur. Les offres publiées par des membres nécessitent un compte gratuit."
       }
+    },
+    "areas": {
+      "title": "Ce que tu peux",
+      "titleAccent": "faire ici",
+      "work": {
+        "title": "Travailler à l'étranger",
+        "text": "Jobs saisonniers et PVT, de nouveaux chaque jour."
+      },
+      "market": {
+        "title": "Petites annonces",
+        "text": "Achète et vends du matériel et des véhicules entre voyageurs."
+      },
+      "rentals": {
+        "title": "Emprunter du matériel",
+        "text": "Emprunte une tente ou une planche quelques jours au lieu de l'acheter."
+      },
+      "rides": {
+        "title": "Covoiturage",
+        "text": "Propose une place ou trouves-en une. Il faut un compte gratuit pour voir les trajets."
+      },
+      "trips": {
+        "title": "Voyages et récits",
+        "text": "Prépare un voyage entre amis et lis ce que d'autres ont vécu."
+      },
+      "community": {
+        "title": "Communauté",
+        "text": "Pose une question sur un lieu, des gens qui le connaissent te répondent."
+      }
+    },
+    "value": {
+      "title": "Avec toi",
+      "titleAccent": "tout au long du chemin",
+      "before": {
+        "title": "Avant de partir",
+        "text": "Compare les jobs, renseigne-toi sur les visas, calcule ton budget et coche ta liste."
+      },
+      "on": {
+        "title": "Sur la route",
+        "text": "Trouve un trajet, emprunte ou achète du matériel et demande à ceux qui connaissent le coin."
+      },
+      "back": {
+        "title": "Quand tu repars",
+        "text": "Vends ce dont tu n'as plus besoin, raconte ton voyage et aide ceux qui arrivent après toi."
+      }
+    },
+    "ai": {
+      "title": "Fonctionne avec ton assistant IA",
+      "text": "Tu utilises déjà un assistant IA ? Connecte-le à Backpacker Portal et laisse-le parcourir les jobs et le matériel du moment. Gratuit et sans compte.",
+      "example": "« Trouve des jobs saisonniers en Australie avec logement, pour commencer en mars. »",
+      "note": "Les assistants compatibles et la possibilité de répéter une recherche régulièrement dépendent de chaque assistant. Nous n'envoyons pas ces alertes nous-mêmes.",
+      "link": "Comment le connecter"
     }
   },
   "jobs": {

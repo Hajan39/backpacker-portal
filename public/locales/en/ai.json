@@ -1,0 +1,59 @@
+{
+  "title": "Connect your AI assistant",
+  "intro": "Let the assistant you already use search current jobs and gear on Backpacker Portal.",
+  "free": "It is free and needs no account, password or key here. Never give an assistant your Backpacker Portal password.",
+  "can": {
+    "title": "What it can look up",
+    "jobs": "Current jobs by country, place, type of work and what the job offers",
+    "gear": "Gear and vehicles for sale and gear to borrow",
+    "guides": "Our guides to visas, seasonal work and scams"
+  },
+  "cannot": {
+    "title": "What it cannot do",
+    "private": "See rides, contacts of members, messages, saved items or anything else that needs an account",
+    "act": "Apply for a job, buy, book, write to anybody or change anything; you do that on the website"
+  },
+  "setup": {
+    "title": "How to connect it"
+  },
+  "address": "Address of the server",
+  "copy": "Copy",
+  "copied": "Copied",
+  "testedOn": "Tested by us on {{date}}",
+  "code": "Run this command in a terminal, start Claude Code and ask.",
+  "others": {
+    "title": "Other assistants",
+    "intro": "The address works for any assistant that supports remote MCP servers without sign-in. We have not tried these ourselves, so follow their own help:"
+  },
+  "claude": "Claude on the web and desktop: Customize, Connectors, Add custom connector, paste the address and choose “No sign-in”.",
+  "gemini": "Gemini: according to Google, custom apps are connected in the Gemini web app and for now need a personal account, age 18 or over, a location in the US and history turned on. Other limits, for example of language, may apply.",
+  "conditions": "Current conditions",
+  "prompts": {
+    "title": "What to ask",
+    "jobs": "Search Backpacker Portal for seasonal jobs with accommodation in New Zealand. Give me the five newest with links.",
+    "gear": "Is anybody selling camping gear in Queenstown on Backpacker Portal? What can I borrow there?",
+    "guide": "What does the Backpacker Portal guide say about a working holiday in Canada?"
+  },
+  "schedule": {
+    "title": "Repeating a search",
+    "text": "Some assistants can run a task on a schedule. Ask yours to repeat the search, for example every Monday, and show only adverts it has not shown yet. The schedule and the alerts come from the assistant and depend on its plan, settings and your region. Backpacker Portal does not run them."
+  },
+  "data": {
+    "title": "What you get back",
+    "text": "The same adverts as on the website, at most a minute old. Each has a permanent ID, a link and the day it was published. Always open the link and check pay, visa and accommodation before you decide."
+  },
+  "limits": {
+    "title": "Fair use",
+    "text": "One address can make about 20 searches a minute and gets 20 results at a time. Personal and scheduled searches are welcome. Copying, mirroring or reselling the whole database is not."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "text": "We write down only which tool was used, how long it took and whether it worked, not what you asked. Our hosting sees the address of the request, as with any page. What the assistant keeps is up to its provider."
+  },
+  "trouble": {
+    "title": "When it does not work",
+    "limit": "“Too many requests”: wait a minute. In a cloud assistant you may share the limit with other people.",
+    "empty": "Nothing found: use fewer filters or a country instead of a town.",
+    "missing": "You cannot see where to add a server: your plan, region or organisation may not allow it yet."
+  }
+}

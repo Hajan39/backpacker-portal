@@ -1,0 +1,59 @@
+{
+  "title": "Verbinde deinen KI-Assistenten",
+  "intro": "Der Assistent, den du schon nutzt, kann aktuelle Jobs und Ausrüstung auf Backpacker Portal suchen.",
+  "free": "Das ist kostenlos und braucht hier kein Konto, kein Passwort und keinen Schlüssel. Gib einem Assistenten nie dein Passwort für Backpacker Portal.",
+  "can": {
+    "title": "Was er nachsehen kann",
+    "jobs": "Aktuelle Jobs nach Land, Ort, Bereich und Angebot",
+    "gear": "Ausrüstung und Fahrzeuge zum Kauf und Ausrüstung zum Leihen",
+    "guides": "Unsere Ratgeber zu Visa, Saisonarbeit und Betrug"
+  },
+  "cannot": {
+    "title": "Was er nicht kann",
+    "private": "Fahrten, Kontakte von Mitgliedern, Nachrichten, Gemerktes oder anderes sehen, wofür man ein Konto braucht",
+    "act": "Sich bewerben, kaufen, buchen, jemandem schreiben oder etwas ändern; das machst du auf der Website"
+  },
+  "setup": {
+    "title": "So verbindest du ihn"
+  },
+  "address": "Adresse des Servers",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "testedOn": "Von uns getestet am {{date}}",
+  "code": "Führe diesen Befehl im Terminal aus, starte Claude Code und frag los.",
+  "others": {
+    "title": "Andere Assistenten",
+    "intro": "Die Adresse funktioniert für jeden Assistenten, der entfernte MCP-Server ohne Anmeldung unterstützt. Diese haben wir nicht selbst ausprobiert, richte dich also nach ihrer Hilfe:"
+  },
+  "claude": "Claude im Web und am Computer: Customize, Connectors, Add custom connector, Adresse einfügen und „No sign-in“ wählen.",
+  "gemini": "Gemini: Laut Google verbindet man eigene Apps in der Web-App von Gemini und braucht derzeit ein privates Konto, ein Alter ab 18, einen Standort in den USA und einen eingeschalteten Verlauf. Weitere Einschränkungen, etwa bei der Sprache, sind möglich.",
+  "conditions": "Aktuelle Bedingungen",
+  "prompts": {
+    "title": "Was du fragen kannst",
+    "jobs": "Suche auf Backpacker Portal nach Saisonjobs mit Unterkunft in Neuseeland. Zeig mir die fünf neuesten mit Links.",
+    "gear": "Verkauft jemand auf Backpacker Portal Campingausrüstung in Queenstown? Was kann ich dort leihen?",
+    "guide": "Was steht im Ratgeber von Backpacker Portal über Working Holiday in Kanada?"
+  },
+  "schedule": {
+    "title": "Eine Suche wiederholen",
+    "text": "Manche Assistenten können Aufgaben nach Zeitplan ausführen. Bitte deinen, die Suche zum Beispiel jeden Montag zu wiederholen und nur neue Anzeigen zu zeigen. Zeitplan und Hinweise kommen vom Assistenten und hängen von Tarif, Einstellungen und deiner Region ab. Backpacker Portal führt sie nicht aus."
+  },
+  "data": {
+    "title": "Was du bekommst",
+    "text": "Dieselben Anzeigen wie auf der Website, höchstens eine Minute alt. Jede hat eine feste ID, einen Link und das Datum der Veröffentlichung. Öffne immer den Link und prüfe Lohn, Visum und Unterkunft, bevor du dich entscheidest."
+  },
+  "limits": {
+    "title": "Faire Nutzung",
+    "text": "Eine Adresse kann etwa 20 Suchen pro Minute machen und bekommt 20 Ergebnisse auf einmal. Persönliche und regelmäßige Suchen sind willkommen. Die ganze Datenbank kopieren, spiegeln oder weiterverkaufen ist nicht erlaubt."
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "text": "Wir notieren nur, welches Werkzeug benutzt wurde, wie lange es dauerte und ob es klappte, nicht deine Frage. Unser Hosting sieht die Adresse der Anfrage wie bei jeder Seite. Was der Assistent speichert, bestimmt sein Anbieter."
+  },
+  "trouble": {
+    "title": "Wenn es nicht klappt",
+    "limit": "„Too many requests“: Warte eine Minute. Bei einem Assistenten in der Cloud teilst du das Limit vielleicht mit anderen.",
+    "empty": "Nichts gefunden: Nimm weniger Filter oder ein Land statt einer Stadt.",
+    "missing": "Du siehst nicht, wo man einen Server hinzufügt: Dein Tarif, deine Region oder deine Organisation erlaubt es vielleicht noch nicht."
+  }
+}

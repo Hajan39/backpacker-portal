@@ -705,13 +705,16 @@
       "text": "Crea una cuenta gratis para tener tus trabajos guardados en todos tus dispositivos."
     },
     "hero": {
-      "headline": "Encuentra trabajo",
-      "headlineAccent": "mientras viajas",
+      "headline": "Trabajo, viajes y vida en el extranjero.",
+      "headlineAccent": "Todo en un solo lugar.",
       "searchButton": "Buscar trabajos",
       "searchLabel": "Buscar trabajos",
-      "subline": "Trabajos de temporada y de working holiday en Nueva Zelanda, EE. UU., Canadá, Australia, Reino Unido y más.",
+      "subline": "Encuentra trabajo, consigue tu equipo, comparte coche, planea el viaje y pregunta a quien ya estuvo allí.",
       "keywordPlaceholder": "Puesto, empresa o lugar",
-      "shortcuts": "Búsquedas rápidas"
+      "shortcuts": "Búsquedas rápidas",
+      "explore": "Explorar el portal",
+      "findWork": "Encontrar trabajo",
+      "jobsHint": "¿Buscas trabajo? Empieza aquí."
     },
     "latest": {
       "seeAll": "Ver todos los trabajos",
@@ -719,8 +722,8 @@
       "titleAccent": "para viajeros"
     },
     "seo": {
-      "description": "Únete a la comunidad de viajeros. Descubre trabajos temporales en todo el mundo, compra y vende equipos entre viajeros y conéctate con personas en el camino.",
-      "title": "Backpacker Portal - Comunidad de viajeros, trabajos y compartir equipos"
+      "description": "Trabajos de temporada y working holiday, equipo y vehículos de segunda mano, equipo prestado, viajes compartidos, rutas y consejos de viajeros. Consulta gratis.",
+      "title": "Trabajo, viajes y vida en el extranjero en un solo lugar"
     },
     "stats": {
       "daily": {
@@ -756,6 +759,57 @@
         "title": "Postula directamente",
         "text": "Postulas en ese sitio, ante el empleador o el reclutador. Para los trabajos publicados por miembros necesitas una cuenta gratuita."
       }
+    },
+    "areas": {
+      "title": "Qué puedes",
+      "titleAccent": "hacer aquí",
+      "work": {
+        "title": "Trabajo en el extranjero",
+        "text": "Trabajos de temporada y working holiday, nuevos cada día."
+      },
+      "market": {
+        "title": "Mercado",
+        "text": "Compra y vende equipo y vehículos entre viajeros."
+      },
+      "rentals": {
+        "title": "Equipo prestado",
+        "text": "Pide prestada una tienda o una tabla unos días en vez de comprarla."
+      },
+      "rides": {
+        "title": "Viajes compartidos",
+        "text": "Ofrece una plaza o encuentra una. Para ver los viajes necesitas una cuenta gratuita."
+      },
+      "trips": {
+        "title": "Rutas e historias",
+        "text": "Planea un viaje con amigos y lee lo que vivieron otros."
+      },
+      "community": {
+        "title": "Comunidad",
+        "text": "Pregunta por un lugar y te responde gente que lo conoce."
+      }
+    },
+    "value": {
+      "title": "Contigo",
+      "titleAccent": "todo el camino",
+      "before": {
+        "title": "Antes de salir",
+        "text": "Compara trabajos, infórmate sobre visados, calcula tu presupuesto y completa una lista."
+      },
+      "on": {
+        "title": "En ruta",
+        "text": "Encuentra coche compartido, pide prestado o compra equipo y pregunta a quien conoce el lugar."
+      },
+      "back": {
+        "title": "Cuando sigues adelante",
+        "text": "Vende lo que ya no necesitas, cuenta tu historia y ayuda a quienes vienen después."
+      }
+    },
+    "ai": {
+      "title": "Funciona con tu asistente de IA",
+      "text": "¿Ya usas un asistente de IA? Conéctalo a Backpacker Portal y deja que busque por ti entre los trabajos y el equipo actuales. Gratis y sin cuenta.",
+      "example": "«Busca trabajos de temporada en Australia con alojamiento para empezar en marzo.»",
+      "note": "Qué asistentes se pueden conectar y si pueden repetir una búsqueda de forma programada depende de cada asistente. Nosotros no enviamos esos avisos.",
+      "link": "Cómo conectarlo"
     }
   },
   "jobs": {

@@ -705,13 +705,16 @@
       "text": "Tạo tài khoản miễn phí để giữ các việc đã lưu trên mọi thiết bị."
     },
     "hero": {
-      "headline": "Tìm việc làm",
-      "headlineAccent": "khi đi du lịch",
+      "headline": "Làm việc, du lịch và sống ở nước ngoài.",
+      "headlineAccent": "Tất cả ở một nơi.",
       "searchButton": "Tìm việc",
       "searchLabel": "Tìm việc",
-      "subline": "Việc làm thời vụ và làm việc kết hợp kỳ nghỉ tại New Zealand, Mỹ, Canada, Úc, Anh và nhiều nơi khác.",
+      "subline": "Tìm việc, sắm đồ, đi chung xe, lên kế hoạch chuyến đi và hỏi những người đã từng đến đó.",
       "keywordPlaceholder": "Công việc, công ty hoặc địa điểm",
-      "shortcuts": "Tìm nhanh"
+      "shortcuts": "Tìm nhanh",
+      "explore": "Khám phá trang web",
+      "findWork": "Tìm việc",
+      "jobsHint": "Bạn đang tìm việc? Bắt đầu từ đây."
     },
     "latest": {
       "seeAll": "Xem tất cả việc làm",
@@ -719,8 +722,8 @@
       "titleAccent": "cho lữ khách"
     },
     "seo": {
-      "description": "Việc làm thời vụ, làm việc kết hợp kỳ nghỉ và từ xa cho lữ khách. Tìm theo quốc gia và danh mục, miễn phí và không cần tài khoản.",
-      "title": "Việc làm kỳ nghỉ & thời vụ"
+      "description": "Việc working holiday và thời vụ, đồ dùng và xe cũ, mượn đồ, đi chung xe, kế hoạch chuyến đi và lời khuyên từ người du lịch. Xem miễn phí.",
+      "title": "Việc làm, du lịch và cuộc sống ở nước ngoài tại một nơi"
     },
     "stats": {
       "daily": {
@@ -756,6 +759,57 @@
         "title": "Ứng tuyển trực tiếp",
         "text": "Bạn ứng tuyển trên trang đó, gửi đến nhà tuyển dụng hoặc bên môi giới. Với việc do thành viên đăng, bạn cần tài khoản miễn phí."
       }
+    },
+    "areas": {
+      "title": "Bạn có thể",
+      "titleAccent": "làm gì ở đây",
+      "work": {
+        "title": "Việc làm ở nước ngoài",
+        "text": "Việc thời vụ và working holiday, mỗi ngày đều có việc mới."
+      },
+      "market": {
+        "title": "Chợ",
+        "text": "Mua bán đồ dùng và xe với những người du lịch khác."
+      },
+      "rentals": {
+        "title": "Mượn đồ",
+        "text": "Mượn lều hoặc ván vài ngày thay vì mua."
+      },
+      "rides": {
+        "title": "Đi chung xe",
+        "text": "Mời người đi cùng hoặc tìm chỗ. Bạn cần tài khoản miễn phí để xem các chuyến."
+      },
+      "trips": {
+        "title": "Chuyến đi và câu chuyện",
+        "text": "Lên kế hoạch cùng bạn bè và đọc trải nghiệm của người khác."
+      },
+      "community": {
+        "title": "Cộng đồng",
+        "text": "Hỏi về một nơi và nhận câu trả lời từ người hiểu nơi đó."
+      }
+    },
+    "value": {
+      "title": "Cùng bạn",
+      "titleAccent": "suốt hành trình",
+      "before": {
+        "title": "Trước khi đi",
+        "text": "So sánh việc làm, đọc về thị thực, tính ngân sách và hoàn thành danh sách chuẩn bị."
+      },
+      "on": {
+        "title": "Trên đường",
+        "text": "Tìm xe đi chung, mượn hoặc mua đồ và hỏi người hiểu nơi đó."
+      },
+      "back": {
+        "title": "Khi bạn đi tiếp",
+        "text": "Bán những gì không còn cần, chia sẻ câu chuyện và giúp những người đến sau."
+      }
+    },
+    "ai": {
+      "title": "Dùng được với trợ lý AI của bạn",
+      "text": "Bạn đã dùng trợ lý AI? Hãy kết nối với Backpacker Portal để trợ lý xem giúp bạn việc làm và đồ dùng mới nhất. Miễn phí và không cần tài khoản.",
+      "example": "“Tìm việc thời vụ ở Úc có chỗ ở, bắt đầu vào tháng 3.”",
+      "note": "Trợ lý nào kết nối được và có thể lặp lại tìm kiếm theo lịch hay không tùy vào từng trợ lý. Chúng tôi không tự gửi các thông báo này.",
+      "link": "Cách kết nối"
     }
   },
   "jobs": {

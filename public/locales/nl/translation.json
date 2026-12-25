@@ -705,13 +705,16 @@
       "text": "Maak een gratis account en houd je opgeslagen vacatures op al je apparaten."
     },
     "hero": {
-      "headline": "Vind werk",
-      "headlineAccent": "terwijl je reist",
+      "headline": "Werk, reizen en leven in het buitenland.",
+      "headlineAccent": "Alles op één plek.",
       "searchButton": "Banen zoeken",
       "searchLabel": "Banen zoeken",
-      "subline": "Seizoenswerk en working-holidaybanen in Nieuw-Zeeland, de VS, Canada, Australië, het VK en meer.",
+      "subline": "Vind werk, regel je spullen, deel een rit, plan je reis en vraag het aan mensen die er al waren.",
       "keywordPlaceholder": "Functie, bedrijf of plaats",
-      "shortcuts": "Snel zoeken"
+      "shortcuts": "Snel zoeken",
+      "explore": "Ontdek het portaal",
+      "findWork": "Vind werk",
+      "jobsHint": "Zoek je een baan? Begin hier."
     },
     "latest": {
       "seeAll": "Alle banen bekijken",
@@ -719,8 +722,8 @@
       "titleAccent": "voor reizigers"
     },
     "seo": {
-      "description": "Seizoenswerk, working-holiday- en remote banen voor reizigers. Zoek vacatures per land en categorie, gratis en zonder account.",
-      "title": "Working holiday & seizoenswerk"
+      "description": "Working-holiday- en seizoensbanen, tweedehands spullen en voertuigen, spullen lenen, meerijden, reisplannen en advies van reizigers. Gratis te bekijken.",
+      "title": "Werk, reizen en leven in het buitenland op één plek"
     },
     "stats": {
       "daily": {
@@ -756,6 +759,57 @@
         "title": "Solliciteer direct",
         "text": "Je solliciteert op die site, bij de werkgever of recruiter. Voor vacatures van leden heb je een gratis account nodig."
       }
+    },
+    "areas": {
+      "title": "Wat je hier",
+      "titleAccent": "kunt doen",
+      "work": {
+        "title": "Werk in het buitenland",
+        "text": "Seizoenswerk en working-holidaybanen, elke dag nieuwe."
+      },
+      "market": {
+        "title": "Marktplaats",
+        "text": "Koop en verkoop spullen en voertuigen onder reizigers."
+      },
+      "rentals": {
+        "title": "Spullen lenen",
+        "text": "Leen een tent of board voor een paar dagen in plaats van er een te kopen."
+      },
+      "rides": {
+        "title": "Meerijden",
+        "text": "Bied een plek aan of vind er een. Je hebt een gratis account nodig om ritten te zien."
+      },
+      "trips": {
+        "title": "Reizen en verhalen",
+        "text": "Plan een reis met vrienden en lees wat anderen meemaakten."
+      },
+      "community": {
+        "title": "Community",
+        "text": "Stel een vraag over een plek en krijg antwoord van mensen die hem kennen."
+      }
+    },
+    "value": {
+      "title": "Met je mee,",
+      "titleAccent": "de hele reis",
+      "before": {
+        "title": "Voor je vertrekt",
+        "text": "Vergelijk banen, lees over visa, bereken je budget en vink je checklist af."
+      },
+      "on": {
+        "title": "Onderweg",
+        "text": "Vind een rit, leen of koop spullen en vraag het aan mensen die de plek kennen."
+      },
+      "back": {
+        "title": "Als je verder trekt",
+        "text": "Verkoop wat je niet meer nodig hebt, deel je verhaal en help wie na jou komt."
+      }
+    },
+    "ai": {
+      "title": "Werkt met jouw AI-assistent",
+      "text": "Gebruik je al een AI-assistent? Koppel hem aan Backpacker Portal en laat hem actuele banen en spullen voor je doorzoeken. Gratis en zonder account.",
+      "example": "“Zoek seizoenswerk in Australië met onderdak waar ik in maart kan beginnen.”",
+      "note": "Welke assistenten je kunt koppelen en of ze een zoekopdracht regelmatig kunnen herhalen, hangt van de assistent af. Wij sturen die meldingen niet zelf.",
+      "link": "Zo koppel je hem"
     }
   },
   "jobs": {

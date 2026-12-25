@@ -705,13 +705,16 @@
       "text": "Kaydettiğin işleri tüm cihazlarında tutmak için ücretsiz hesap oluştur."
     },
     "hero": {
-      "headline": "Gezerken",
-      "headlineAccent": "iş bul",
+      "headline": "Yurt dışında iş, gezi ve yaşam.",
+      "headlineAccent": "Hepsi tek yerde.",
       "searchButton": "İş ara",
       "searchLabel": "İş ara",
-      "subline": "Yeni Zelanda, ABD, Kanada, Avustralya, Birleşik Krallık ve daha fazlasında sezonluk ve working holiday işleri.",
+      "subline": "İş bul, ekipmanını edin, yolculuğu paylaş, gezini planla ve oraya gitmiş kişilere sor.",
       "keywordPlaceholder": "İş, şirket veya yer",
-      "shortcuts": "Hızlı aramalar"
+      "shortcuts": "Hızlı aramalar",
+      "explore": "Portalı keşfet",
+      "findWork": "İş bul",
+      "jobsHint": "İş mi arıyorsun? Buradan başla."
     },
     "latest": {
       "seeAll": "Tüm ilanları gör",
@@ -719,8 +722,8 @@
       "titleAccent": "gezginler için"
     },
     "seo": {
-      "description": "Gezginler için sezonluk, working holiday ve uzaktan işler. Ülkeye ve kategoriye göre ilan ara; ücretsiz ve hesap gerekmez.",
-      "title": "Working Holiday ve Sezonluk İşler"
+      "description": "Working holiday ve sezonluk işler, ikinci el ekipman ve araçlar, ödünç ekipman, yolculuk paylaşımı, gezi planları ve gezginlerden tavsiyeler. Göz atmak ücretsiz.",
+      "title": "Yurt dışında iş, gezi ve yaşam tek yerde"
     },
     "stats": {
       "daily": {
@@ -756,6 +759,57 @@
         "title": "Doğrudan başvur",
         "text": "O sitede, işverene veya işe alım uzmanına başvurursun. Üyelerin verdiği ilanlar için ücretsiz hesap gerekir."
       }
+    },
+    "areas": {
+      "title": "Burada",
+      "titleAccent": "neler yapabilirsin",
+      "work": {
+        "title": "Yurt dışında iş",
+        "text": "Sezonluk ve working holiday işleri, her gün yenileri."
+      },
+      "market": {
+        "title": "Pazar",
+        "text": "Gezginlerle ekipman ve araç alıp sat."
+      },
+      "rentals": {
+        "title": "Ekipman ödünç al",
+        "text": "Çadırı veya tahtayı satın almak yerine birkaç günlüğüne ödünç al."
+      },
+      "rides": {
+        "title": "Yolculuk paylaşımı",
+        "text": "Boş koltuk sun veya bul. Yolculukları görmek için ücretsiz hesap gerekir."
+      },
+      "trips": {
+        "title": "Geziler ve hikâyeler",
+        "text": "Arkadaşlarınla gezi planla ve başkalarının yaşadıklarını oku."
+      },
+      "community": {
+        "title": "Topluluk",
+        "text": "Bir yer hakkında sor, orayı bilenler yanıtlasın."
+      }
+    },
+    "value": {
+      "title": "Yolun",
+      "titleAccent": "başından sonuna",
+      "before": {
+        "title": "Yola çıkmadan önce",
+        "text": "İşleri karşılaştır, vizeler hakkında oku, bütçeni hesapla ve listeni tamamla."
+      },
+      "on": {
+        "title": "Yoldayken",
+        "text": "Yolculuk bul, ekipman ödünç al veya satın al ve orayı bilenlere sor."
+      },
+      "back": {
+        "title": "Yoluna devam ederken",
+        "text": "Artık ihtiyacın olmayanı sat, hikâyeni paylaş ve senden sonra gelenlere yardım et."
+      }
+    },
+    "ai": {
+      "title": "Yapay zekâ asistanınla çalışır",
+      "text": "Zaten bir yapay zekâ asistanı mı kullanıyorsun? Backpacker Portal'a bağla, güncel işlere ve ekipmanlara senin için baksın. Ücretsiz ve hesap gerekmez.",
+      "example": "“Avustralya'da martta başlayabileceğim, konaklamalı sezonluk işler bul.”",
+      "note": "Hangi asistanların bağlanabildiği ve aramayı düzenli tekrarlayıp tekrarlayamadığı asistana bağlıdır. Bu bildirimleri biz göndermiyoruz.",
+      "link": "Nasıl bağlanır"
     }
   },
   "jobs": {
