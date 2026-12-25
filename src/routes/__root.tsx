@@ -46,17 +46,9 @@ const queryClient = new QueryClient({
       retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 10_000),
     },
     mutations: {
-      retry: (failureCount, error) => {
-        // Don't retry mutations on client errors
-        if (error instanceof Error) {
-          const message = error.message.toLowerCase();
-          if (message.includes("4")) {
-            return false;
-          }
-        }
-        // Retry network errors only once for mutations
-        return failureCount < 1;
-      },
+      // The first try may have been saved although the answer got lost;
+      // sending it again is for the member to decide.
+      retry: false,
     },
   },
 });
