@@ -21,6 +21,7 @@ hodí na Facebook i Instagram.
 | `car-guide-en.png` | Pravidla prodeje auta v Austrálii |
 | `cover-cs.png`, `cover-en.png` | Úvodní fotka stránky na Facebooku |
 | `public/icons/icon-512.png` | Profilový obrázek |
+| `public/brand/*.svg` | Logo bez pozadí: barevné, pro tmavý podklad, černé a bílé |
 
 Obrázek nahrajte k příspěvku a odkaz dejte do textu. Úřední lhůty na
 `car-guide-en.png` jsou z 25. prosince 2026, za pár měsíců je znovu ověřte.

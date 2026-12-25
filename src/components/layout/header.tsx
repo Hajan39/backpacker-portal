@@ -114,6 +114,7 @@ const Header: React.FC = () => {
     return () => window.removeEventListener(OPEN_MOBILE_MENU_EVENT, openMenu);
   });
 
+  const [brandFirst, brandSecond] = t("brand.name").split(" ");
   const installState = useInstallState();
   const handOver = () => {
     handingOver.current = true;
@@ -185,9 +186,10 @@ const Header: React.FC = () => {
                 />
                 {/* Four buttons for members leave no room on narrow phones. */}
                 <span
-                  className={`whitespace-nowrap font-bold text-base text-primary tracking-tight sm:text-lg lg:hidden xl:inline ${currentUser ? "max-[439px]:hidden" : ""}`}
+                  className={`whitespace-nowrap font-bold text-base text-foreground tracking-tight sm:text-lg lg:hidden xl:inline ${currentUser ? "max-[439px]:hidden" : ""}`}
                 >
-                  {t("brand.name")}
+                  {brandFirst}{" "}
+                  <span className="text-primary">{brandSecond}</span>
                 </span>
               </Link>
             </div>
