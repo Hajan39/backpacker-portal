@@ -2172,7 +2172,17 @@
     "subtitle": "Add it to your home screen for quick access on the road.",
     "action": "Install",
     "dismiss": "Not now",
-    "close": "Dismiss"
+    "close": "Dismiss",
+    "open": "Add to your phone",
+    "text": "The portal gets its own icon and opens like an app. You don't need an app store.",
+    "installed": "The app is installed.",
+    "manual": "Open the browser menu and choose “Install app” or “Add to Home screen”.",
+    "apple1": "Tap Share. In newer versions of Safari it is under the ⋯ button.",
+    "apple2": "Choose “Add to Home Screen”.",
+    "apple3": "Open the portal from its new icon, sign in and turn on notifications.",
+    "notify": "Turn on notifications",
+    "notifyOn": "Notifications are on.",
+    "signIn": "Sign in to get notifications"
   },
   "favorites": {
     "loadError": "Failed to load favorites",

@@ -1871,7 +1871,17 @@
     "subtitle": "Aggiungilo alla schermata home per un accesso rapido in viaggio.",
     "action": "Installa",
     "dismiss": "Non ora",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "open": "Aggiungi al telefono",
+    "text": "Il portale avrà la sua icona e si aprirà come un'app. Non serve nessuno store.",
+    "installed": "L'app è installata.",
+    "manual": "Apri il menu del browser e scegli «Installa app» o «Aggiungi a schermata Home».",
+    "apple1": "Tocca Condividi. Nelle versioni più recenti di Safari è sotto il pulsante ⋯.",
+    "apple2": "Scegli «Aggiungi alla schermata Home».",
+    "apple3": "Apri il portale dalla nuova icona, accedi e attiva le notifiche.",
+    "notify": "Attiva le notifiche",
+    "notifyOn": "Le notifiche sono attive.",
+    "signIn": "Accedi per ricevere le notifiche"
   },
   "favorites": {
     "loadError": "Impossibile caricare i preferiti",

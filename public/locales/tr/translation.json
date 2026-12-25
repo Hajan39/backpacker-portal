@@ -1869,7 +1869,17 @@
     "subtitle": "Yolda hızlı erişim için ana ekranına ekle.",
     "action": "Yükle",
     "dismiss": "Şimdi değil",
-    "close": "Kapat"
+    "close": "Kapat",
+    "open": "Telefona ekle",
+    "text": "Portalın kendi simgesi olur ve uygulama gibi açılır. Uygulama mağazası gerekmez.",
+    "installed": "Uygulama yüklendi.",
+    "manual": "Tarayıcı menüsünü aç ve “Uygulamayı yükle” ya da “Ana ekrana ekle” seçeneğini seç.",
+    "apple1": "Paylaş'a dokun. Yeni Safari sürümlerinde ⋯ düğmesinin altındadır.",
+    "apple2": "“Ana Ekrana Ekle”yi seç.",
+    "apple3": "Portalı yeni simgesinden aç, giriş yap ve bildirimleri aç.",
+    "notify": "Bildirimleri aç",
+    "notifyOn": "Bildirimler açık.",
+    "signIn": "Bildirim almak için giriş yap"
   },
   "favorites": {
     "loadError": "Favoriler yüklenemedi",

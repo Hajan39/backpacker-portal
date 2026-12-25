@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Bell } from "lucide-react";
 import { Suspense } from "react";
 import { useTranslation } from "react-i18next";
+import { PhoneAppButton } from "@/components/common/phone-app";
 import { requestAuth } from "@/components/layout/auth-events";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -84,6 +85,7 @@ function Offer({ criteria, leftOut }: WatchButtonProps) {
             </Link>
           </span>
         )}
+        {done && <PhoneAppButton className="mt-1" />}
         {reason && reason !== "duplicate" && (
           <span className="mt-2 flex flex-wrap items-center gap-x-3 text-danger">
             {t(`error.${reason}`)}

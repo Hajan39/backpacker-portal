@@ -1873,7 +1873,17 @@
     "subtitle": "Dodaj do ekranu głównego, by mieć szybki dostęp w podróży.",
     "action": "Zainstaluj",
     "dismiss": "Nie teraz",
-    "close": "Zamknij"
+    "close": "Zamknij",
+    "open": "Dodaj do telefonu",
+    "text": "Portal dostanie własną ikonę i będzie się otwierać jak aplikacja. Sklep z aplikacjami nie jest potrzebny.",
+    "installed": "Aplikacja jest zainstalowana.",
+    "manual": "Otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.",
+    "apple1": "Stuknij Udostępnij. W nowszym Safari znajdziesz to pod przyciskiem ⋯.",
+    "apple2": "Wybierz „Do ekranu początkowego”.",
+    "apple3": "Otwórz portal z nowej ikony, zaloguj się i włącz powiadomienia.",
+    "notify": "Włącz powiadomienia",
+    "notifyOn": "Powiadomienia są włączone.",
+    "signIn": "Zaloguj się, aby dostawać powiadomienia"
   },
   "favorites": {
     "loadError": "Nie udało się wczytać ulubionych",

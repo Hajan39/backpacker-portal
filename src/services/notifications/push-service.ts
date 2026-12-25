@@ -1,7 +1,7 @@
 import { supabase } from "@/settings/supabase";
+import { isAppleMobile } from "./app-install";
 
 const PUBLIC_KEY: string | undefined = import.meta.env.VITE_VAPID_PUBLIC_KEY;
-const APPLE_MOBILE = /iPhone|iPad|iPod/;
 
 export type PushState =
   | "unavailable"
@@ -26,9 +26,7 @@ export async function getPushState(): Promise<PushState> {
   }
   if (!isSupported()) {
     // Safari on iPhone offers push only to a site on the home screen.
-    return APPLE_MOBILE.test(navigator.userAgent)
-      ? "needs-home-screen"
-      : "unavailable";
+    return isAppleMobile() ? "needs-home-screen" : "unavailable";
   }
   if (Notification.permission === "denied") {
     return "blocked";

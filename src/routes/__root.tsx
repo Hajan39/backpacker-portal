@@ -12,6 +12,7 @@ import { ConnectionStatusBanner } from "../components/common/connection-status-b
 import { ErrorBoundary } from "../components/common/error-boundary";
 import { InstallPrompt } from "../components/common/install-prompt";
 import { NotificationsSync } from "../components/common/notifications-sync";
+import { PhoneApp } from "../components/common/phone-app";
 import { ReferralCapture } from "../components/common/referral-capture";
 import ScrollToTop from "../components/common/scroll-to-top";
 import { WriteLimitNotice } from "../components/common/write-limit-notice";
@@ -79,6 +80,7 @@ export const Route = createRootRoute({
                   <CommandPalette />
                   <ReferralCapture />
                   <InstallPrompt />
+                  <PhoneApp />
                   <NotificationsSync />
                   <WriteLimitNotice />
                   {import.meta.env.DEV && <TanStackRouterDevtools />}

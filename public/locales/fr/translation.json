@@ -1871,7 +1871,17 @@
     "subtitle": "Ajoute-le à ton écran d'accueil pour un accès rapide sur la route.",
     "action": "Installer",
     "dismiss": "Pas maintenant",
-    "close": "Fermer"
+    "close": "Fermer",
+    "open": "Ajouter au téléphone",
+    "text": "Le portail aura sa propre icône et s'ouvrira comme une application. Pas besoin de passer par un magasin d'applications.",
+    "installed": "L'application est installée.",
+    "manual": "Ouvre le menu du navigateur et choisis « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+    "apple1": "Touche Partager. Dans les versions récentes de Safari, il se trouve sous le bouton ⋯.",
+    "apple2": "Choisis « Sur l'écran d'accueil ».",
+    "apple3": "Ouvre le portail depuis sa nouvelle icône, connecte-toi et active les notifications.",
+    "notify": "Activer les notifications",
+    "notifyOn": "Les notifications sont activées.",
+    "signIn": "Se connecter pour recevoir des notifications"
   },
   "favorites": {
     "loadError": "Impossible de charger les favoris",
