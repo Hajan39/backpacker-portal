@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { NotificationsList } from "@/components/common/notifications-list";
 import { PageLayout } from "@/components/common/page-layout";
+import { PhoneAppButton } from "@/components/common/phone-app";
 import { PushToggle } from "@/components/common/push-toggle";
 import { SEOHead } from "@/components/seo/seo-head";
 import { useNotifications } from "@/hooks/use-notifications";
@@ -19,6 +20,7 @@ const NotificationsPage: React.FC = () => {
       />
       <div className="space-y-4">
         <PushToggle className="rounded-lg bg-card p-4 shadow" />
+        <PhoneAppButton />
         {isLoading && (
           <div className="flex items-center justify-center py-12">
             <LoadingSpinner />

@@ -20,6 +20,7 @@ import {
   Search,
   Settings,
   ShoppingBag,
+  Smartphone,
   User,
   UserPlus,
   Users,
@@ -28,8 +29,10 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AdminLink } from "@/components/admin/admin-link";
+import { openPhoneApp } from "@/components/common/phone-app";
 import { Sheet } from "@/components/common/sheet";
 import { useMergeGuestSavedJobs } from "@/hooks/use-favorites";
+import { useInstallState } from "@/services/notifications/app-install";
 import { enabledFeatures } from "@/settings/features";
 import { canAccessMessenger } from "@/utils/auth-utils";
 import { getUserDisplayName } from "@/utils/user-utils";
@@ -111,6 +114,7 @@ const Header: React.FC = () => {
     return () => window.removeEventListener(OPEN_MOBILE_MENU_EVENT, openMenu);
   });
 
+  const installState = useInstallState();
   const handOver = () => {
     handingOver.current = true;
     setIsMobileMenuOpen(false);
@@ -712,6 +716,22 @@ const Header: React.FC = () => {
             />
             {t("footer.about.aboutUs", "About Us")}
           </Link>
+          {installState !== "app" && (
+            <button
+              className={`${MENU_LINK_CLASS} w-full text-left`}
+              onClick={() => {
+                handOver();
+                openPhoneApp();
+              }}
+              type="button"
+            >
+              <Smartphone
+                aria-hidden="true"
+                className="h-5 w-5 text-muted-foreground"
+              />
+              {t("install.open", "Add to your phone")}
+            </button>
+          )}
         </nav>
 
         {isAuthenticated && (

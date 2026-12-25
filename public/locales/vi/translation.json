@@ -1869,7 +1869,17 @@
     "subtitle": "Thêm vào màn hình chính để truy cập nhanh khi đi đường.",
     "action": "Cài đặt",
     "dismiss": "Để sau",
-    "close": "Đóng"
+    "close": "Đóng",
+    "open": "Thêm vào điện thoại",
+    "text": "Cổng thông tin sẽ có biểu tượng riêng và mở như một ứng dụng. Bạn không cần cửa hàng ứng dụng.",
+    "installed": "Ứng dụng đã được cài đặt.",
+    "manual": "Mở menu trình duyệt và chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.",
+    "apple1": "Chạm vào Chia sẻ. Trong các phiên bản Safari mới, mục này nằm trong nút ⋯.",
+    "apple2": "Chọn “Thêm vào MH chính”.",
+    "apple3": "Mở cổng thông tin từ biểu tượng mới, đăng nhập và bật thông báo.",
+    "notify": "Bật thông báo",
+    "notifyOn": "Thông báo đang bật.",
+    "signIn": "Đăng nhập để nhận thông báo"
   },
   "favorites": {
     "loadError": "Không tải được mục yêu thích",

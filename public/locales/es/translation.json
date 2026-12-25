@@ -2049,7 +2049,17 @@
     "subtitle": "Añádelo a tu pantalla de inicio para acceso rápido en la ruta.",
     "action": "Instalar",
     "dismiss": "Ahora no",
-    "close": "Descartar"
+    "close": "Descartar",
+    "open": "Añadir al móvil",
+    "text": "El portal tendrá su propio icono y se abrirá como una aplicación. No necesitas ninguna tienda de aplicaciones.",
+    "installed": "La aplicación está instalada.",
+    "manual": "Abre el menú del navegador y elige «Instalar aplicación» o «Añadir a pantalla de inicio».",
+    "apple1": "Toca Compartir. En las versiones nuevas de Safari está en el botón ⋯.",
+    "apple2": "Elige «Añadir a pantalla de inicio».",
+    "apple3": "Abre el portal desde el icono nuevo, inicia sesión y activa las notificaciones.",
+    "notify": "Activar notificaciones",
+    "notifyOn": "Las notificaciones están activadas.",
+    "signIn": "Inicia sesión para recibir notificaciones"
   },
   "favorites": {
     "loadError": "No se pudieron cargar los favoritos",

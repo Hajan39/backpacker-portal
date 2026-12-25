@@ -1869,7 +1869,17 @@
     "subtitle": "Füge es zum Startbildschirm hinzu für schnellen Zugriff unterwegs.",
     "action": "Installieren",
     "dismiss": "Nicht jetzt",
-    "close": "Schließen"
+    "close": "Schließen",
+    "open": "Zum Handy hinzufügen",
+    "text": "Das Portal bekommt ein eigenes Symbol und öffnet sich wie eine App. Einen App-Store brauchst du dafür nicht.",
+    "installed": "Die App ist installiert.",
+    "manual": "Öffne das Browsermenü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
+    "apple1": "Tippe auf Teilen. In neueren Safari-Versionen findest du es unter der Taste ⋯.",
+    "apple2": "Wähle „Zum Home-Bildschirm“.",
+    "apple3": "Öffne das Portal über das neue Symbol, melde dich an und schalte die Benachrichtigungen ein.",
+    "notify": "Benachrichtigungen einschalten",
+    "notifyOn": "Benachrichtigungen sind eingeschaltet.",
+    "signIn": "Anmelden und Benachrichtigungen erhalten"
   },
   "favorites": {
     "loadError": "Favoriten konnten nicht geladen werden",

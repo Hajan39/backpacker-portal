@@ -1871,7 +1871,17 @@
     "subtitle": "Adicione à tela inicial para acesso rápido na estrada.",
     "action": "Instalar",
     "dismiss": "Agora não",
-    "close": "Fechar"
+    "close": "Fechar",
+    "open": "Adicionar ao celular",
+    "text": "O portal ganha um ícone próprio e abre como um aplicativo. Você não precisa de uma loja de aplicativos.",
+    "installed": "O aplicativo está instalado.",
+    "manual": "Abra o menu do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.",
+    "apple1": "Toque em Compartilhar. Nas versões mais novas do Safari, fica no botão ⋯.",
+    "apple2": "Escolha “Adicionar à Tela de Início”.",
+    "apple3": "Abra o portal pelo novo ícone, entre na sua conta e ative as notificações.",
+    "notify": "Ativar notificações",
+    "notifyOn": "As notificações estão ativadas.",
+    "signIn": "Entre para receber notificações"
   },
   "favorites": {
     "loadError": "Não foi possível carregar os favoritos",

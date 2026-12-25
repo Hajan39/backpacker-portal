@@ -35,6 +35,7 @@ export default defineConfig({
       VITE_SUPABASE_URL: "https://mock-project.supabase.co",
       VITE_SUPABASE_ANON_KEY: "mock-anon-key",
       VITE_SENTRY_DSN: "",
+      VITE_VAPID_PUBLIC_KEY: "mock-public-key",
     },
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],

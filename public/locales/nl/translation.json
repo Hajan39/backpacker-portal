@@ -1869,7 +1869,17 @@
     "subtitle": "Voeg het toe aan je startscherm voor snelle toegang onderweg.",
     "action": "Installeren",
     "dismiss": "Niet nu",
-    "close": "Sluiten"
+    "close": "Sluiten",
+    "open": "Op je telefoon zetten",
+    "text": "Het portaal krijgt een eigen pictogram en opent als een app. Je hebt er geen appwinkel voor nodig.",
+    "installed": "De app is geïnstalleerd.",
+    "manual": "Open het browsermenu en kies ‘App installeren’ of ‘Toevoegen aan startscherm’.",
+    "apple1": "Tik op Deel. In nieuwere versies van Safari staat dit onder de knop ⋯.",
+    "apple2": "Kies ‘Zet op beginscherm’.",
+    "apple3": "Open het portaal via het nieuwe pictogram, log in en zet meldingen aan.",
+    "notify": "Meldingen aanzetten",
+    "notifyOn": "Meldingen staan aan.",
+    "signIn": "Log in om meldingen te krijgen"
   },
   "favorites": {
     "loadError": "Favorieten laden mislukt",

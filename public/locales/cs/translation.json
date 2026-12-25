@@ -2171,11 +2171,21 @@
     "confirm": "Už jen krok. Otevřete e-mail, který jsme vám poslali, a potvrďte adresu."
   },
   "install": {
-    "title": "Nainstaluj Backpacker Portal",
+    "title": "Nainstalujte si Backpacker Portal",
     "subtitle": "Přidejte si aplikaci na plochu pro rychlý přístup na cestách.",
     "action": "Instalovat",
     "dismiss": "Teď ne",
-    "close": "Zavřít"
+    "close": "Zavřít",
+    "open": "Přidat do telefonu",
+    "text": "Portál dostane vlastní ikonu a otevře se jako aplikace. Obchod s aplikacemi k tomu nepotřebujete.",
+    "installed": "Aplikace je nainstalovaná.",
+    "manual": "Otevřete nabídku prohlížeče a zvolte „Instalovat aplikaci“ nebo „Přidat na plochu“.",
+    "apple1": "Klepněte na Sdílet. V novějším Safari je pod tlačítkem ⋯.",
+    "apple2": "Zvolte „Přidat na plochu“.",
+    "apple3": "Otevřete portál z nové ikony, přihlaste se a zapněte upozornění.",
+    "notify": "Zapnout upozornění",
+    "notifyOn": "Upozornění jsou zapnutá.",
+    "signIn": "Přihlásit se a dostávat upozornění"
   },
   "favorites": {
     "loadError": "Nepodařilo se načíst oblíbené",
