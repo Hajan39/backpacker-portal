@@ -2,7 +2,7 @@
  * All colours of the site: trail green, warm clay and what they mean.
  * Components use the names (bg-card, text-muted-foreground, border-danger-line)
  * and never a shade, so light and dark cannot drift apart. docs/design-system.md
- * lists the pairs with their contrast; src/theme.test.ts measures them.
+ * lists the pairs with their contrast; tests/unit/theme.test.ts measures them.
  */
 
 :root {

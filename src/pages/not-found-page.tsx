@@ -45,7 +45,7 @@ const NotFoundPage: React.FC = () => {
       noIndex={true}
       title="Page Not Found"
     >
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-background via-primary-soft to-primary-soft px-4 py-12">
+      <div className="flex min-h-screen items-center justify-center bg-page-wash px-4 py-12">
         <div className="mx-auto max-w-3xl text-center">
           {/* 404 Illustration with Animation */}
           <div className="fade-in zoom-in mb-8 animate-in duration-500">

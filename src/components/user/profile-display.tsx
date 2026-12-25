@@ -69,7 +69,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
       {/* Profile Header Card */}
       <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
         {/* Banner */}
-        <div className="h-24 bg-gradient-to-r from-primary via-primary to-accent-hover" />
+        <div className="h-24 bg-gradient-to-r from-primary to-accent-hover" />
         {/* Avatar + info row */}
         <div className="-mt-12 flex items-end justify-between px-6 pb-5">
           <div className="flex items-end gap-4">

@@ -114,7 +114,7 @@ const AboutPage: React.FC = () => {
         {/* Story Section */}
         <section className="bg-card py-20">
           <div className="container mx-auto px-4">
-            <div className="mx-auto max-w-4xl rounded-lg border border-border bg-linear-to-br from-warning-soft to-warning-soft/50 p-8 shadow-sm">
+            <div className="mx-auto max-w-4xl rounded-lg border border-border bg-accent-soft p-8 shadow-sm">
               <div className="text-center">
                 <h3 className="mb-6 font-bold text-3xl text-foreground">
                   {t("about.story.title")}

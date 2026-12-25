@@ -45,7 +45,7 @@ export function InviteCard() {
   return (
     <section className="bg-muted py-8">
       <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-3xl rounded-2xl border border-primary-line bg-gradient-to-br from-primary-soft to-primary-soft p-6 sm:p-8">
+        <div className="mx-auto max-w-3xl rounded-2xl border border-primary-line bg-primary-soft p-6 sm:p-8">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
               <UserPlus className="h-6 w-6" />

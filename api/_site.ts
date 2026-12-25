@@ -186,11 +186,11 @@ export function homeHtml(heading: "h1" | "p" = "h1"): string {
       `<h2 class="mt-6 font-semibold text-lg">${title}</h2><ul>${links
         .map(
           ([label, path]) =>
-            `<li><a class="text-primary-700 underline" href="${path}">${label}</a></li>`
+            `<li><a class="text-primary underline" href="${path}">${label}</a></li>`
         )
         .join("")}</ul>`
   ).join("\n");
-  return `<div class="mx-auto max-w-5xl px-4 py-8 text-slate-900">
+  return `<div class="mx-auto max-w-5xl px-4 py-8 text-foreground">
 <${heading} class="font-bold text-3xl">${HEADING}</${heading}>
 <p class="mt-3">${INTRO}</p>
 ${sections}

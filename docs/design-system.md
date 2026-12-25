@@ -1,0 +1,81 @@
+# Design system
+
+One set of colours with a meaning, defined in `src/theme.css` for light and dark
+mode. Components use the names, never a shade such as `green-700`, so the two
+modes cannot drift apart. `tests/unit/theme.test.ts` fails when a shade appears
+or a pair below gets too little contrast.
+
+## Colours
+
+| Name | Use |
+| --- | --- |
+| `background`, `card`, `muted`, `muted-strong` | page, boxes, quiet areas, hover of quiet buttons |
+| `foreground`, `muted-foreground` | text, secondary text |
+| `border`, `input`, `ring` | decorative lines, edges of fields, focus |
+| `primary` | evergreen: links, main buttons, what is selected |
+| `accent` | clay: a highlight, not a second main colour |
+| `success`, `warning`, `danger`, `info` | states |
+
+A coloured name has the same variants everywhere: `bg-X` with
+`text-X-foreground` and `hover:bg-X-hover` for a filled button, `text-X` for
+text on a page or box, `bg-X-soft` with `border-X-line` for a notice.
+A state is never told by colour alone; an icon or words go with it.
+
+## Measured contrast
+
+WCAG 2.2 AA asks for 4.5 for text and 3 for edges of controls and focus.
+
+| Front | Back | Light | Dark |
+| --- | --- | --- | --- |
+| foreground | background | 15.2 | 15.9 |
+| foreground | card | 16.2 | 14.1 |
+| muted-foreground | background | 5.9 | 9.1 |
+| muted-foreground | card | 6.3 | 8.1 |
+| muted-foreground | muted-strong | 4.9 | 5.5 |
+| primary-text | background | 7.1 | 10.8 |
+| primary-text | card | 7.6 | 9.6 |
+| primary-text | primary-soft | 6.5 | 7.2 |
+| primary-foreground | primary | 5.5 | 5.5 |
+| primary-foreground | primary-hover | 7.6 | 7.6 |
+| accent-text | card | 7.3 | 9.3 |
+| accent-text | accent-soft | 6.4 | 8.3 |
+| accent-foreground | accent | 5.2 | 5.7 |
+| success-text | success-soft | 6.3 | 8.8 |
+| warning-text | warning-soft | 6.8 | 9.7 |
+| danger-text | danger-soft | 6.6 | 8.5 |
+| info-text | info-soft | 7.4 | 8.4 |
+| night-muted | night | 9.1 | 9.1 |
+| night-primary | night | 9.6 | 9.6 |
+| night-accent | night-soft | 7.4 | 7.4 |
+| input | card | 3.8 | 4.0 |
+| input | background | 3.6 | 4.5 |
+| ring | card | 5.5 | 9.0 |
+| ring | background | 5.1 | 10.1 |
+
+`border` is decoration only and has no required contrast.
+
+## Fixed colours
+
+These do not follow the mode, on purpose:
+
+- `night*`: the footer and heroes with a photo are dark in both modes.
+- White text and black veils over photos.
+- Map tiles, flags, company logos and photos of members.
+- Print is always light.
+- E-mails: mail clients do not share the mode; colours come from the light set.
+
+## Modes
+
+Light, dark or the system's choice, in settings and in the header menu. The
+choice is kept in `localStorage.theme`; without it the site follows the system,
+also when that changes. `THEME_SCRIPT` in `api/_site.ts` sets the class before
+the first paint, on server-rendered pages too.
+
+## Checks
+
+- `tests/unit/theme.test.ts`: contrast, no shades, same colours on server pages.
+- `tests/e2e/smoke-looks.spec.ts`: main pages in light, dark and system mode, on
+  desktop and phone. `SCREENSHOTS=folder` keeps the pictures.
+- `tests/e2e/smoke-a11y.spec.ts`: accessibility rules in both modes.
+
+The icons in `public/icons` are drawn from `icon.svg`; change it and redraw them.

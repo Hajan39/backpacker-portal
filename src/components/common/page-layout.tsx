@@ -40,7 +40,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
     return (
       <div className={`min-h-screen ${className}`}>
         {/* Hero Section */}
-        <div className="relative overflow-hidden bg-linear-to-br from-night-soft via-night-soft to-night px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="relative overflow-hidden bg-linear-to-br from-night-soft to-night px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           {/* Animated Icons */}
           {heroAnimatedIcons?.map((item, index) => {
             const Icon = item.icon;
@@ -85,9 +85,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   }
 
   return (
-    <div
-      className={`min-h-screen bg-linear-to-br from-background via-primary to-primary py-8 ${className}`}
-    >
+    <div className={`min-h-screen bg-page-wash py-8 ${className}`}>
       <div
         className={`mx-auto px-4 sm:px-6 lg:px-8 ${maxWidthClasses[maxWidth]}`}
       >
