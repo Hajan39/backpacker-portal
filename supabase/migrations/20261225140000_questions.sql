@@ -1,8 +1,8 @@
 -- Questions about a place and answers by people who were there.
 --
--- Nobody reads or writes the tables over the API: reading goes through three
--- views, which leave out what a moderator took down and the author when their
--- profile is hidden, and writing through functions.
+-- Everybody reads what no moderator took down, but not the column with the
+-- author: three views add the name when the profile may be seen. Writing goes
+-- through functions only.
 
 create table public.questions (
   id uuid primary key default gen_random_uuid(),
@@ -98,54 +98,75 @@ create policy question_revisions_select on public.question_revisions
   for select to authenticated
   using (author_id = (select auth.uid()) or public.is_admin((select auth.uid())));
 
--- Who wrote it, for whoever may see their profile.
-create function private.question_author(p_author uuid)
-returns table (id uuid, name text)
+grant select (id, title, body, country_code, place, context, tags, language, accepted_answer_id,
+  answer_count, search, created_at, updated_at, edited_at) on public.questions to anon, authenticated;
+grant select (id, question_id, body, helpful, created_at, edited_at)
+  on public.question_answers to anon, authenticated;
+grant select (id, question_id, answer_id, body, created_at, edited_at)
+  on public.question_comments to anon, authenticated;
+create policy questions_read on public.questions
+  for select to anon, authenticated using (hidden_at is null);
+create policy question_answers_read on public.question_answers
+  for select to anon, authenticated using (
+    hidden_at is null and exists (select 1 from public.questions q where q.id = question_id));
+create policy question_comments_read on public.question_comments
+  for select to anon, authenticated using (
+    hidden_at is null and exists (select 1 from public.questions q where q.id = question_id)
+    and (answer_id is null
+         or exists (select 1 from public.question_answers a where a.id = answer_id)));
+
+-- Who wrote it, for whoever may see their profile, and what is the caller's.
+create function private.post_details(p_kind text, p_id uuid)
+returns table (author_id uuid, author_name text, mine boolean, voted boolean,
+  log_id uuid, log_title text)
 language sql stable security definer set search_path = '' as $$
+  with post as (
+    select q.author_id, null::uuid as log from public.questions q
+    where p_kind = 'question' and q.id = p_id
+    union all
+    select a.author_id, a.log_id from public.question_answers a
+    where p_kind = 'answer' and a.id = p_id
+    union all
+    select c.author_id, null from public.question_comments c
+    where p_kind = 'question_comment' and c.id = p_id
+  )
   -- A name may be the address somebody signed up with.
-  select u.id, case when x.name like '%@%' then split_part(x.name, '@', 1) else x.name end
-  from public.users u cross join lateral (select coalesce(u.display_name, u.name) as name) x
-  where u.id = p_author and private.sees_member(u.id);
+  select u.id, case when u.name like '%@%' then split_part(u.name, '@', 1) else u.name end,
+    coalesce(p.author_id = (select auth.uid()), false),
+    exists (select 1 from public.answer_votes v
+            where v.answer_id = p_id and v.member_id = (select auth.uid())),
+    l.id, l.title
+  from post p
+  left join lateral (
+    select x.id, coalesce(x.display_name, x.name) as name from public.users x
+    where x.id = p.author_id and private.sees_member(x.id)) u on true
+  left join public.travel_logs l
+    on l.id = p.log and l.visibility = 'PUBLIC' and l.user_id = p.author_id;
 $$;
 
-create view public.public_questions as
+create view public.public_questions with (security_invoker = on) as
 select q.id, q.title, q.body, q.country_code, q.place, q.context, q.tags, q.language,
   q.accepted_answer_id, q.answer_count, q.search, q.created_at, q.updated_at, q.edited_at,
-  (select a.id from private.question_author(q.author_id) a) as author_id,
-  (select a.name from private.question_author(q.author_id) a) as author_name,
-  coalesce(q.author_id = (select auth.uid()), false) as mine,
+  d.author_id, d.author_name, d.mine,
   -- For search engines, which read the page without running it.
   (select coalesce(jsonb_agg(jsonb_build_object('body', x.body, 'helpful', x.helpful,
       'accepted', x.id = q.accepted_answer_id, 'created_at', x.created_at)), '[]'::jsonb)
-   from (select * from public.question_answers a
-         where a.question_id = q.id and a.hidden_at is null
+   from (select a.id, a.body, a.helpful, a.created_at from public.question_answers a
+         where a.question_id = q.id
          order by a.id = q.accepted_answer_id desc nulls last, a.helpful desc, a.created_at
          limit 10) x) as top_answers
-from public.questions q where q.hidden_at is null;
+from public.questions q left join lateral private.post_details('question', q.id) d on true;
 
-create view public.public_answers as
+create view public.public_answers with (security_invoker = on) as
 select a.id, a.question_id, a.body, a.helpful, a.created_at, a.edited_at,
-  (select p.id from private.question_author(a.author_id) p) as author_id,
-  (select p.name from private.question_author(a.author_id) p) as author_name,
-  a.author_id = (select auth.uid()) is true as mine,
-  exists (select 1 from public.answer_votes v
-          where v.answer_id = a.id and v.member_id = (select auth.uid())) as voted,
-  l.id as log_id, l.title as log_title
-from public.question_answers a
-join public.questions q on q.id = a.question_id and q.hidden_at is null
-left join public.travel_logs l
-  on l.id = a.log_id and l.visibility = 'PUBLIC' and l.user_id = a.author_id
-where a.hidden_at is null;
+  d.author_id, d.author_name, d.mine, d.voted, d.log_id, d.log_title
+from public.question_answers a left join lateral private.post_details('answer', a.id) d on true;
 
-create view public.public_question_comments as
+create view public.public_question_comments with (security_invoker = on) as
 select c.id, c.question_id, c.answer_id, c.body, c.created_at, c.edited_at,
-  (select p.id from private.question_author(c.author_id) p) as author_id,
-  (select p.name from private.question_author(c.author_id) p) as author_name,
-  c.author_id = (select auth.uid()) is true as mine
+  d.author_id, d.author_name, d.mine
 from public.question_comments c
-join public.questions q on q.id = c.question_id and q.hidden_at is null
-left join public.question_answers a on a.id = c.answer_id
-where c.hidden_at is null and a.hidden_at is null;
+left join lateral private.post_details('question_comment', c.id) d on true;
 
 revoke all on public.public_questions, public.public_answers, public.public_question_comments
   from public, anon, authenticated;
@@ -609,8 +630,8 @@ revoke all on function private.may_post(text, text, integer, integer), private.n
   private.count_votes(), private.questions_of_deleted_member()
   from public, anon, authenticated;
 -- The views run it as whoever reads them; the schema is not part of the API.
-revoke all on function private.question_author(uuid) from public;
-grant execute on function private.question_author(uuid) to anon, authenticated, service_role;
+revoke all on function private.post_details(text, uuid) from public;
+grant execute on function private.post_details(text, uuid) to anon, authenticated, service_role;
 revoke all on function
   public.save_question(uuid, text, text, text, text, text, text[], text),
   public.save_answer(uuid, uuid, text, uuid), public.save_question_comment(uuid, uuid, uuid, text),

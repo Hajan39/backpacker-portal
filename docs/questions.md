@@ -1,11 +1,12 @@
 # Questions and answers
 
-- **Reading:** through `public_questions`, `public_answers` and
-  `public_question_comments`. They leave out what a moderator took down, and the
-  name of an author whose profile is not public.
+- **Reading:** row policies leave out what a moderator took down. The column with
+  the author is not readable; `public_questions`, `public_answers` and
+  `public_question_comments` add the name of an author whose profile the reader
+  may see.
 - **Writing:** only through functions (`save_question`, `save_answer`,
   `save_question_comment`, `delete_question_post`, `vote_answer`,
-  `accept_answer`). Nobody has rights to the tables.
+  `accept_answer`).
 - **Signals:** one vote per member, none for one's own answer, none from an
   account made in the last 24 hours. Only whoever asked accepts an answer, and
   never their own.

@@ -90,21 +90,24 @@ revoke all on function public.member_portfolio(uuid) from public;
 grant execute on function public.member_portfolio(uuid) to anon, authenticated, service_role;
 
 -- Profiles whose members let search engines keep them. Only what they show.
-create view public.public_portfolios as
-select u.id,
-  case when u.name like '%@%' then split_part(u.name, '@', 1) else u.name end as title,
-  u.bio, p.entries, p.updated_at
-from (
-  select x.id, coalesce(x.display_name, x.name) as name, x.bio
-  from public.users x join public.profile_visibility v on v.user_id = x.id
-  where v.in_search and x.is_visible_in_community is true and x.deleted_at is null
-) u
-cross join lateral (
-  select m.entries, (select max(e.updated_at) from public.member_experiences e
-                     where e.member_id = u.id) as updated_at
-  from public.member_portfolio(u.id) m
-) p
-where jsonb_array_length(p.entries) > 0;
+create function private.open_portfolios()
+returns table (id uuid, title text, bio text, entries jsonb, updated_at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select u.id,
+    case when n.name like '%@%' then split_part(n.name, '@', 1) else n.name end,
+    u.bio, p.entries,
+    (select max(e.updated_at) from public.member_experiences e where e.member_id = u.id)
+  from public.profile_visibility v
+  join public.users u on u.id = v.user_id
+  cross join lateral (select coalesce(u.display_name, u.name) as name) n
+  cross join lateral public.member_portfolio(u.id) p
+  where v.in_search and u.is_visible_in_community is true and u.deleted_at is null
+    and jsonb_array_length(p.entries) > 0;
+$$;
+revoke all on function private.open_portfolios() from public;
+grant execute on function private.open_portfolios() to anon, authenticated, service_role;
+create view public.public_portfolios with (security_invoker = on) as
+select * from private.open_portfolios();
 revoke all on public.public_portfolios from public, anon, authenticated;
 grant select on public.public_portfolios to anon, authenticated, service_role;
 
