@@ -57,7 +57,7 @@ jobs:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           PGSSLMODE: require
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: db-schema-${{ github.run_id }}
           path: |
