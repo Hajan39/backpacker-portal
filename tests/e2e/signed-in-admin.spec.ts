@@ -476,6 +476,41 @@ test("a password alone does not open the administration once a phone is paired",
   expect(await code(boss.db.rpc("admin_overview"))).toBeUndefined();
 });
 
+test("a block waits for the address of a deleted account", async ({
+  browser,
+}) => {
+  const [first, admin] = await Promise.all([member("First"), member("Admin")]);
+  makeAdmin(admin.id);
+  await done(
+    admin.db.rpc("admin_block_member", {
+      p_member: first.id,
+      p_reason: "Repeated spam",
+    })
+  );
+  await done(first.db.rpc("delete_my_account"));
+  const db = anonymous();
+  const { data } = await db.auth.signUp({
+    email: first.email,
+    password: first.password,
+  });
+  const again = { ...first, id: data.user?.id ?? "", db };
+  expect(again.id).not.toBe(first.id);
+  const page = await signIn(browser, again);
+  await expect(page.getByTestId("blocked-notice")).toContainText("Repeated spam");
+  expect(
+    await message(
+      db.from("travel_logs").insert({ user_id: again.id, title: "x", content: "y" })
+    )
+  ).toBe("account_blocked");
+  await done(admin.db.rpc("admin_unblock_member", { p_member: again.id }));
+  await story(again, "Allowed again");
+  expect(
+    ask(
+      `select count(*) from private.kept_blocks where address = private.address_mark('${first.email}')`
+    )
+  ).toBe("0");
+});
+
 test("a photo is deleted for good, and only the one chosen", async ({
   browser,
 }) => {

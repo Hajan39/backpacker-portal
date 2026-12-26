@@ -62,8 +62,12 @@ Paid promotion of a hidden advert is not returned by itself: do that in Stripe.
 A block for some days stops applying at that minute. The hidden content comes
 back with the daily job (`cleanup-jobs.yml`).
 
-Somebody who deletes a blocked account can register again. The site keeps no list
-of such people.
+When somebody deletes a blocked account, the block waits for their address
+(`private.kept_blocks`): an account registered again with it, or with
+`name+anything@`, starts blocked with the same reason. The site keeps a mark made
+from the address with a secret key, not the address, until the end of the block
+and three years at most. Unblocking the new account deletes it. Another address
+gets around this.
 
 **A new table** needs the trigger `refuse_blocked_account`, or a reason not to
 have it. A test lists the tables without it.
