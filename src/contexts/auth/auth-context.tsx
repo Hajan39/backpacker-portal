@@ -217,9 +217,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         queryClient.setQueryData(["user-profile", user.id], newProfile);
         queryClient.invalidateQueries({ queryKey: ["user-profile", user.id] });
 
-        // The block of a deleted account waits for its address.
-        queryClient.invalidateQueries({ queryKey: ["my-block", user.id] });
-
         // Record referral attribution for this new user (best-effort,
         // must never block or fail signup).
         try {
@@ -233,6 +230,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       } catch (error) {
         console.error("Error ensuring user profile:", error);
         // Don't throw error - allow authentication to continue even if profile creation fails
+      } finally {
+        // The block of a deleted account comes back with the new profile,
+        // whoever created it, and the notice may have asked before that.
+        queryClient.invalidateQueries({ queryKey: ["my-block", user.id] });
       }
     },
     [queryClient]
@@ -307,11 +308,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
 
         // Set Sentry user context pro error tracking
-        SentryUtils.setUser({
-          id: user.id,
-          email: user.email || undefined,
-          username: user.user_metadata?.full_name || undefined,
-        });
+        // The number is enough to find whom an error troubles.
+        SentryUtils.setUser({ id: user.id });
 
         // Add breadcrumb pro login
         SentryUtils.addBreadcrumb({
