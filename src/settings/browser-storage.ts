@@ -56,7 +56,7 @@ export const BROWSER_STORAGE: StoredItem[] = [
     duration: "untilCleared",
   },
   {
-    names: ["bp_lastRead_*", "checklist:*", "bp_ref", "bp_pwa_dismissed"],
+    names: ["checklist:*", "bp_ref", "bp_pwa_dismissed"],
     where: "localStorage",
     provider: "BackpackerPortal",
     purpose: "small",
