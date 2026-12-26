@@ -44,6 +44,8 @@ const CommunityPage: React.FC = () => {
     data: allProfiles,
     isLoading,
     isFetchingNextPage,
+    isNextPageError,
+    pages,
     hasNextPage,
     loadMore,
     isError,
@@ -243,7 +245,9 @@ const CommunityPage: React.FC = () => {
           isEmpty={filteredProfiles.length === 0}
           isFetchingNextPage={isFetchingNextPage}
           isLoading={isLoading}
+          isNextPageError={isNextPageError}
           onLoadMore={loadMore}
+          pages={hasActiveFilters ? undefined : pages}
         >
           {filteredProfiles.length > 0 ? (
             <InfiniteScrollGrid>

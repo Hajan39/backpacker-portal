@@ -66,6 +66,8 @@ create policy promotion_credits_own on public.promotion_credits for select to au
 - (T) A `security definer` function is listed in
   [docs/security-definer-functions.md](../docs/security-definer-functions.md).
 - Revoke `execute` from `public` and `anon`, then grant it by name.
+- A new table that members write to gets the trigger `private.limit_row_size`, so
+  that nobody can store megabytes in one row.
 - Lock what you check and change. Test that a stranger and a guest are refused, in
   `tests/e2e/signed-in-privacy.spec.ts` or the file of the feature.
 

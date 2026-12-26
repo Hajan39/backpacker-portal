@@ -441,7 +441,6 @@
       "title": "Zpětná vazba je jen pro registrované uživatele",
       "message": "Chcete-li posílat zpětnou vazbu a zapojit se do komunity, musíte se přihlásit nebo zaregistrovat."
     },
-    "searchError": "Vyhledávání selhalo",
     "searchPlaceholder": "Hledat zpětnou vazbu...",
     "status": {
       "submitted": "Odesláno",
@@ -1236,7 +1235,6 @@
   "messages": {
     "badge": "Vaše schránka",
     "conversation": "Konverzace",
-    "conversations": "Konverzace",
     "filters": {
       "all": "Vše",
       "direct": "Přímé",
@@ -1245,9 +1243,7 @@
     },
     "inputLabel": "Napište zprávu",
     "inputPlaceholder": "Napište zprávu...",
-    "loading": "Načítání...",
     "noConversations": "Zatím žádné konverzace.",
-    "noMessages": "Zatím žádné zprávy.",
     "noConversationsFiltered": "Žádné konverzace tohoto typu.",
     "pickConversation": "Vyberte konverzaci.",
     "restriction": {
@@ -1267,7 +1263,6 @@
     "unread": "nepřečteno"
   },
   "nav": {
-    "faq": "Časté dotazy",
     "jobs": "Pracovní nabídky",
     "mobile": {
       "jobs": "Práce",
@@ -1967,7 +1962,6 @@
       "legend": "Legenda"
     },
     "invited": "{{count}} pozváno",
-    "startPrompt": "Pozvěte prvního cestovatele a získejte odznak.",
     "toNext": "Do úrovně {{tier}} chybí: {{remaining}}",
     "menu": "Pozvat přátele"
   },

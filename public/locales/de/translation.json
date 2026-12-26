@@ -441,7 +441,6 @@
       "title": "Feedback nur für registrierte Nutzer",
       "message": "Um Feedback zu senden und mit der Community zu interagieren, musst du dich anmelden oder registrieren."
     },
-    "searchError": "Suche fehlgeschlagen",
     "searchPlaceholder": "Feedback durchsuchen...",
     "status": {
       "submitted": "Eingereicht",
@@ -1233,7 +1232,6 @@
   "messages": {
     "badge": "Dein Posteingang",
     "conversation": "Konversation",
-    "conversations": "Konversationen",
     "filters": {
       "all": "Alle",
       "direct": "Direkt",
@@ -1242,9 +1240,7 @@
     },
     "inputLabel": "Nachricht eingeben",
     "inputPlaceholder": "Nachricht schreiben...",
-    "loading": "Laden...",
     "noConversations": "Noch keine Konversationen.",
-    "noMessages": "Noch keine Nachrichten.",
     "noConversationsFiltered": "Keine Konversationen dieser Art.",
     "pickConversation": "Wähle eine Konversation, um zu chatten.",
     "restriction": {
@@ -1264,7 +1260,6 @@
     "unread": "ungelesen"
   },
   "nav": {
-    "faq": "FAQ",
     "jobs": "Stellenangebote",
     "mobile": {
       "jobs": "Jobs",
@@ -1651,7 +1646,6 @@
       "legend": "Legende"
     },
     "invited": "{{count}} eingeladen",
-    "startPrompt": "Lade deinen ersten Reisenden ein und verdiene ein Abzeichen.",
     "toNext": "noch {{remaining}} bis {{tier}}",
     "menu": "Freunde einladen"
   },

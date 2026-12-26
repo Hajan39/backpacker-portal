@@ -33,6 +33,8 @@ type FeedbackListProps = {
   onNewFeedback?: () => void;
 };
 
+const PAGE_SIZE = 20;
+
 const FeedbackList: React.FC<FeedbackListProps> = ({
   onFeedbackClick,
   onNewFeedback,
@@ -44,45 +46,41 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
   const [filters, setFilters] = useState<FeedbackFilters>({});
   const [showFilters, setShowFilters] = useState(false);
 
-  const loadFeedbacks = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await feedbackService.getFeedbackList(filters);
-      setFeedbacks(data);
-    } catch (err) {
-      console.error(err);
-      showError(
-        t("feedback.loadError", "Failed to load feedback"),
-        t("common.tryAgain", "Please try again")
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, [filters, t]);
+  const [search, setSearch] = useState("");
+  const [limit, setLimit] = useState(PAGE_SIZE);
 
   useEffect(() => {
-    loadFeedbacks();
-  }, [loadFeedbacks]);
-
-  const handleSearch = async (searchTerm: string) => {
-    if (!searchTerm.trim()) {
-      await loadFeedbacks();
-      return;
-    }
-
+    let current = true;
     setLoading(true);
-    try {
-      const results = await feedbackService.searchFeedback(searchTerm, filters);
-      setFeedbacks(results);
-    } catch (err) {
-      console.error(err);
-      showError(
-        t("feedback.searchError", "Search failed"),
-        t("common.tryAgain", "Please try again")
-      );
-    } finally {
-      setLoading(false);
-    }
+    feedbackService
+      .getFeedbackList({ ...filters, search }, limit)
+      .then((data) => {
+        if (current) {
+          setFeedbacks(data);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        if (current) {
+          showError(
+            t("feedback.loadError", "Failed to load feedback"),
+            t("common.tryAgain", "Please try again")
+          );
+        }
+      })
+      .finally(() => {
+        if (current) {
+          setLoading(false);
+        }
+      });
+    return () => {
+      current = false;
+    };
+  }, [filters, search, limit, t]);
+
+  const handleSearch = (term: string) => {
+    setLimit(PAGE_SIZE);
+    setSearch(term.trim());
   };
 
   const handleVote = useCallback(
@@ -257,7 +255,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="flex-1">
             <FeedbackSearchForm
-              onSubmit={(data) => handleSearch(data.searchTerm)}
+              onSubmit={async (data) => handleSearch(data.searchTerm)}
             />
           </div>
           <Button
@@ -278,12 +276,12 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
         {showFilters && (
           <FeedbackFiltersForm
             onReset={() => {
+              setLimit(PAGE_SIZE);
               setFilters({});
-              void loadFeedbacks();
             }}
             onSubmit={(newFilters) => {
+              setLimit(PAGE_SIZE);
               setFilters(newFilters);
-              void loadFeedbacks();
             }}
           />
         )}
@@ -411,6 +409,18 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
           ))
         )}
       </div>
+      {feedbacks.length === limit && (
+        <div className="text-center">
+          <Button
+            disabled={loading}
+            onClick={() => setLimit(limit + PAGE_SIZE)}
+            type="button"
+            variant="outline"
+          >
+            {t("common.loadMore")}
+          </Button>
+        </div>
+      )}
     </div>
   );
 };

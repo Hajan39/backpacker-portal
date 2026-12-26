@@ -48,6 +48,8 @@ const TravelPage: React.FC = () => {
     data: publicPlans,
     isLoading,
     isFetchingNextPage,
+    isNextPageError,
+    pages,
     hasNextPage,
     loadMore,
     isError,
@@ -405,7 +407,9 @@ const TravelPage: React.FC = () => {
           isEmpty={publicFilteredPlans.length === 0}
           isFetchingNextPage={isFetchingNextPage}
           isLoading={isLoading}
+          isNextPageError={isNextPageError}
           onLoadMore={loadMore}
+          pages={hasActiveFilters ? undefined : pages}
         >
           {publicFilteredPlans.length > 0 && (
             <InfiniteScrollGrid>

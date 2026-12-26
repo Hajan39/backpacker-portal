@@ -201,6 +201,7 @@ export const UserService = {
           .eq("is_visible_in_community", true)
           .is("deleted_at", null)
           .order("created_at", { ascending: false })
+          .order("id")
           .range(offset, offset + limit - 1);
 
         if (error) {

@@ -441,7 +441,6 @@
       "title": "Les retours sont réservés aux inscrits",
       "message": "Pour envoyer un retour et échanger avec la communauté, connecte-toi ou inscris-toi."
     },
-    "searchError": "La recherche a échoué",
     "searchPlaceholder": "Rechercher dans les retours...",
     "status": {
       "submitted": "Envoyé",
@@ -1235,7 +1234,6 @@
   "messages": {
     "badge": "Ta messagerie",
     "conversation": "Conversation",
-    "conversations": "Conversations",
     "filters": {
       "all": "Tous",
       "direct": "Directs",
@@ -1244,9 +1242,7 @@
     },
     "inputLabel": "Saisir un message",
     "inputPlaceholder": "Écrire un message...",
-    "loading": "Chargement...",
     "noConversations": "Pas encore de conversations.",
-    "noMessages": "Pas encore de messages.",
     "noConversationsFiltered": "Aucune conversation de ce type.",
     "pickConversation": "Choisis une conversation pour commencer à discuter.",
     "restriction": {
@@ -1266,7 +1262,6 @@
     "unread": "non lu"
   },
   "nav": {
-    "faq": "FAQ",
     "jobs": "Offres d'emploi",
     "mobile": {
       "jobs": "Emplois",
@@ -1653,7 +1648,6 @@
       "legend": "Légende"
     },
     "invited": "{{count}} invités",
-    "startPrompt": "Invite ton premier voyageur pour gagner un badge.",
     "toNext": "encore {{remaining}} pour {{tier}}",
     "menu": "Inviter des amis"
   },

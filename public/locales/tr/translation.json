@@ -441,7 +441,6 @@
       "title": "Geri bildirim yalnızca kayıtlı kullanıcılara açık",
       "message": "Geri bildirim göndermek ve toplulukla etkileşime geçmek için giriş yapmalı veya kayıt olmalısın."
     },
-    "searchError": "Arama başarısız",
     "searchPlaceholder": "Geri bildirim ara...",
     "status": {
       "submitted": "Gönderildi",
@@ -1233,7 +1232,6 @@
   "messages": {
     "badge": "Gelen kutun",
     "conversation": "Sohbet",
-    "conversations": "Sohbetler",
     "filters": {
       "all": "Tümü",
       "direct": "Doğrudan",
@@ -1242,9 +1240,7 @@
     },
     "inputLabel": "Mesaj yaz",
     "inputPlaceholder": "Bir mesaj yaz...",
-    "loading": "Yükleniyor...",
     "noConversations": "Henüz sohbet yok.",
-    "noMessages": "Henüz mesaj yok.",
     "noConversationsFiltered": "Bu türde sohbet yok.",
     "pickConversation": "Yazışmaya başlamak için bir sohbet seç.",
     "restriction": {
@@ -1264,7 +1260,6 @@
     "unread": "okunmadı"
   },
   "nav": {
-    "faq": "SSS",
     "jobs": "İş İlanları",
     "mobile": {
       "jobs": "İşler",
@@ -1651,7 +1646,6 @@
       "legend": "Efsane"
     },
     "invited": "{{count}} davet edildi",
-    "startPrompt": "Rozet kazanmak için ilk gezginini davet et.",
     "toNext": "{{tier}} için {{remaining}} kaldı",
     "menu": "Arkadaş davet et"
   },

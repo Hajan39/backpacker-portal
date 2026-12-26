@@ -441,7 +441,6 @@
       "title": "仅注册用户可反馈",
       "message": "提交反馈和参与社区互动需要先登录或注册。"
     },
-    "searchError": "搜索失败",
     "searchPlaceholder": "搜索反馈...",
     "status": {
       "submitted": "已提交",
@@ -1233,7 +1232,6 @@
   "messages": {
     "badge": "你的收件箱",
     "conversation": "对话",
-    "conversations": "对话列表",
     "filters": {
       "all": "全部",
       "direct": "私信",
@@ -1242,9 +1240,7 @@
     },
     "inputLabel": "输入消息",
     "inputPlaceholder": "写消息...",
-    "loading": "加载中...",
     "noConversations": "还没有对话。",
-    "noMessages": "还没有消息。",
     "noConversationsFiltered": "没有此类对话。",
     "pickConversation": "选择一个对话开始聊天。",
     "restriction": {
@@ -1264,7 +1260,6 @@
     "unread": "未读"
   },
   "nav": {
-    "faq": "常见问题",
     "jobs": "工作",
     "mobile": {
       "jobs": "工作",
@@ -1651,7 +1646,6 @@
       "legend": "传奇"
     },
     "invited": "已邀请 {{count}} 人",
-    "startPrompt": "邀请你的第一位旅行者以获得徽章。",
     "toNext": "再邀请 {{remaining}} 位即可达成{{tier}}",
     "menu": "邀请朋友"
   },

@@ -441,7 +441,6 @@
       "title": "Il feedback è riservato agli utenti registrati",
       "message": "Per inviare feedback e interagire con la community devi accedere o registrarti."
     },
-    "searchError": "Ricerca non riuscita",
     "searchPlaceholder": "Cerca tra i feedback...",
     "status": {
       "submitted": "Inviato",
@@ -1235,7 +1234,6 @@
   "messages": {
     "badge": "La tua posta",
     "conversation": "Conversazione",
-    "conversations": "Conversazioni",
     "filters": {
       "all": "Tutti",
       "direct": "Diretti",
@@ -1244,9 +1242,7 @@
     },
     "inputLabel": "Scrivi un messaggio",
     "inputPlaceholder": "Scrivi un messaggio...",
-    "loading": "Caricamento...",
     "noConversations": "Ancora nessuna conversazione.",
-    "noMessages": "Ancora nessun messaggio.",
     "noConversationsFiltered": "Nessuna conversazione di questo tipo.",
     "pickConversation": "Seleziona una conversazione per iniziare a chattare.",
     "restriction": {
@@ -1266,7 +1262,6 @@
     "unread": "da leggere"
   },
   "nav": {
-    "faq": "FAQ",
     "jobs": "Offerte di lavoro",
     "mobile": {
       "jobs": "Lavoro",
@@ -1653,7 +1648,6 @@
       "legend": "Leggenda"
     },
     "invited": "{{count}} invitati",
-    "startPrompt": "Invita il tuo primo viaggiatore per ottenere un badge.",
     "toNext": "ancora {{remaining}} per {{tier}}",
     "menu": "Invita gli amici"
   },

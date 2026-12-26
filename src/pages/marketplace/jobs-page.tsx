@@ -62,6 +62,8 @@ const JobsPage: React.FC = () => {
     data: jobs,
     isLoading,
     isFetchingNextPage,
+    isNextPageError,
+    pages,
     hasNextPage,
     loadMore,
     isError,
@@ -313,7 +315,9 @@ const JobsPage: React.FC = () => {
               }
               hasMore={hasNextPage}
               isFetchingNextPage={isFetchingNextPage}
+              isNextPageError={isNextPageError}
               onLoadMore={loadMore}
+              pages={pages}
             >
               <div className="grid grid-flow-row-dense grid-cols-1 gap-3 lg:grid-cols-2">
                 {jobs.map((job, index) => (

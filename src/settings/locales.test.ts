@@ -77,7 +77,6 @@ const SAME_NAMES = [
   ["translation", "areaLinks.budget", "budget", "title"],
   ["translation", "navigation.saved", "translation", "jobs.saved.title"],
   ["translation", "navigation.feedback", "translation", "feedback.pageTitle"],
-  ["translation", "nav.faq", "translation", "faq.page.heading"],
 ];
 // Everything outside of plain text except the star of ratings.
 const EMOJI = /(?!\u2605)[\u2600-\u27BF\uFE0F\u{1F000}-\u{1FAFF}]/u;

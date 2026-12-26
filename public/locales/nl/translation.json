@@ -441,7 +441,6 @@
       "title": "Feedback is alleen voor geregistreerde gebruikers",
       "message": "Om feedback te geven en met de community in gesprek te gaan, moet je inloggen of je registreren."
     },
-    "searchError": "Zoeken mislukt",
     "searchPlaceholder": "Feedback zoeken...",
     "status": {
       "submitted": "Ingediend",
@@ -1233,7 +1232,6 @@
   "messages": {
     "badge": "Jouw inbox",
     "conversation": "Gesprek",
-    "conversations": "Gesprekken",
     "filters": {
       "all": "Alle",
       "direct": "Direct",
@@ -1242,9 +1240,7 @@
     },
     "inputLabel": "Typ een bericht",
     "inputPlaceholder": "Schrijf een bericht...",
-    "loading": "Laden...",
     "noConversations": "Nog geen gesprekken.",
-    "noMessages": "Nog geen berichten.",
     "noConversationsFiltered": "Geen gesprekken van dit type.",
     "pickConversation": "Kies een gesprek om te chatten.",
     "restriction": {
@@ -1264,7 +1260,6 @@
     "unread": "ongelezen"
   },
   "nav": {
-    "faq": "FAQ",
     "jobs": "Vacatures",
     "mobile": {
       "jobs": "Banen",
@@ -1651,7 +1646,6 @@
       "legend": "Legende"
     },
     "invited": "{{count}} uitgenodigd",
-    "startPrompt": "Nodig je eerste reiziger uit om een badge te verdienen.",
     "toNext": "nog {{remaining}} tot {{tier}}",
     "menu": "Vrienden uitnodigen"
   },

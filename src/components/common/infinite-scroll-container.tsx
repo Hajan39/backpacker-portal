@@ -4,6 +4,9 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { useInfiniteScrollTrigger } from "@/hooks/use-infinite-query";
 
+/** So many pages load by themselves. Then a button, so that the footer can be reached. */
+const PAGES_BY_THEMSELVES = 3;
+
 type InfiniteScrollContainerProps = {
   /** Child content to render */
   children: ReactNode;
@@ -20,6 +23,15 @@ type InfiniteScrollContainerProps = {
   /** Whether next page is loading */
   isFetchingNextPage?: boolean;
 
+  /** Whether the last attempt at the next page failed */
+  isNextPageError?: boolean;
+
+  /**
+   * Number of pages loaded so far. Leave it out where the page itself filters
+   * what was loaded, there the search has to go through everything.
+   */
+  pages?: number;
+
   /** Loading component for initial load */
   loadingComponent?: ReactNode;
 
@@ -31,9 +43,6 @@ type InfiniteScrollContainerProps = {
 
   /** Distance from bottom to trigger auto-load (in pixels) */
   threshold?: number;
-
-  /** Show "Load More" button instead of auto-loading */
-  useButton?: boolean;
 
   /** Custom className for container */
   className?: string;
@@ -64,10 +73,12 @@ export function InfiniteScrollContainer({
   endMessage,
   isEmpty = false,
   threshold = 300,
-  useButton = false,
+  isNextPageError = false,
+  pages = 0,
   className = "",
 }: InfiniteScrollContainerProps) {
   const { t } = useTranslation();
+  const useButton = isNextPageError || pages >= PAGES_BY_THEMSELVES;
   // Use intersection observer for auto-loading
   const sentinelRef = useInfiniteScrollTrigger(onLoadMore, {
     threshold,
@@ -98,7 +109,12 @@ export function InfiniteScrollContainer({
 
       {/* Load more button or auto-load sentinel */}
       {hasMore && !isFetchingNextPage && (
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6 flex flex-col items-center gap-3">
+          {isNextPageError && (
+            <p className="text-danger text-sm" role="alert">
+              {t("error.loadFailed")}
+            </p>
+          )}
           {useButton ? (
             <Button
               disabled={isFetchingNextPage}
@@ -106,7 +122,7 @@ export function InfiniteScrollContainer({
               type="button"
               variant="outline"
             >
-              {t("common.loadMore", "Load More")}
+              {isNextPageError ? t("common.retry") : t("common.loadMore")}
             </Button>
           ) : (
             <div className="h-4 w-full" ref={sentinelRef} />
@@ -117,7 +133,7 @@ export function InfiniteScrollContainer({
       {/* End message */}
       {!(hasMore || isLoading || isEmpty) && (
         <div className="mt-6 text-center text-muted-foreground">
-          {endMessage || <DefaultEndMessage />}
+          {endMessage === undefined ? <DefaultEndMessage /> : endMessage}
         </div>
       )}
     </div>

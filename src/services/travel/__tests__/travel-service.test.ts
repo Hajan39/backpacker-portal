@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mockSingle = vi.fn();
 const mockRange = vi.fn((): any => ({ data: [], error: null }));
 const mockOrder = vi.fn((): any => ({
+  order: () => ({ range: mockRange }),
   range: mockRange,
   data: [],
   error: null,

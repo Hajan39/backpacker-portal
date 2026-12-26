@@ -441,7 +441,6 @@
       "title": "Phản hồi chỉ dành cho người dùng đã đăng ký",
       "message": "Để gửi phản hồi và tương tác với cộng đồng, bạn cần đăng nhập hoặc đăng ký."
     },
-    "searchError": "Tìm kiếm không thành công",
     "searchPlaceholder": "Tìm phản hồi...",
     "status": {
       "submitted": "Đã gửi",
@@ -1233,7 +1232,6 @@
   "messages": {
     "badge": "Hộp thư của bạn",
     "conversation": "Cuộc trò chuyện",
-    "conversations": "Các cuộc trò chuyện",
     "filters": {
       "all": "Tất cả",
       "direct": "Trực tiếp",
@@ -1242,9 +1240,7 @@
     },
     "inputLabel": "Nhập tin nhắn",
     "inputPlaceholder": "Viết tin nhắn...",
-    "loading": "Đang tải...",
     "noConversations": "Chưa có cuộc trò chuyện nào.",
-    "noMessages": "Chưa có tin nhắn nào.",
     "noConversationsFiltered": "Không có cuộc trò chuyện loại này.",
     "pickConversation": "Chọn một cuộc trò chuyện để bắt đầu nhắn tin.",
     "restriction": {
@@ -1264,7 +1260,6 @@
     "unread": "chưa đọc"
   },
   "nav": {
-    "faq": "Câu hỏi thường gặp",
     "jobs": "Việc làm",
     "mobile": {
       "jobs": "Việc làm",
@@ -1651,7 +1646,6 @@
       "legend": "Huyền thoại"
     },
     "invited": "đã mời {{count}}",
-    "startPrompt": "Mời lữ khách đầu tiên để nhận huy hiệu.",
     "toNext": "còn {{remaining}} để đạt {{tier}}",
     "menu": "Mời bạn bè"
   },

@@ -441,7 +441,6 @@
       "title": "Los comentarios son solo para usuarios registrados",
       "message": "Para enviar comentarios e interactuar con la comunidad, debes iniciar sesión o registrarte."
     },
-    "searchError": "La búsqueda falló",
     "searchPlaceholder": "Buscar comentarios...",
     "status": {
       "submitted": "Enviado",
@@ -1235,7 +1234,6 @@
   "messages": {
     "badge": "Tu bandeja de entrada",
     "conversation": "Conversación",
-    "conversations": "Conversaciones",
     "filters": {
       "all": "Todos",
       "direct": "Directos",
@@ -1244,9 +1242,7 @@
     },
     "inputLabel": "Escribe un mensaje",
     "inputPlaceholder": "Escribe un mensaje...",
-    "loading": "Cargando...",
     "noConversations": "Aún no hay conversaciones.",
-    "noMessages": "Aún no hay mensajes.",
     "noConversationsFiltered": "No hay conversaciones de este tipo.",
     "pickConversation": "Selecciona una conversación para comenzar a chatear.",
     "restriction": {
@@ -1266,7 +1262,6 @@
     "unread": "sin leer"
   },
   "nav": {
-    "faq": "Preguntas frecuentes",
     "jobs": "Ofertas de trabajo",
     "mobile": {
       "jobs": "Trabajos",
@@ -1831,7 +1826,6 @@
       "legend": "Leyenda"
     },
     "invited": "{{count}} invitados",
-    "startPrompt": "Invita a tu primer viajero para ganar una insignia.",
     "toNext": "{{remaining}} más para {{tier}}",
     "menu": "Invitar a amigos"
   },

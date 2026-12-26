@@ -441,7 +441,6 @@
       "title": "O feedback é só para usuários cadastrados",
       "message": "Para enviar feedback e interagir com a comunidade, entre ou cadastre-se."
     },
-    "searchError": "Falha na pesquisa",
     "searchPlaceholder": "Pesquisar feedback...",
     "status": {
       "submitted": "Enviado",
@@ -1235,7 +1234,6 @@
   "messages": {
     "badge": "Sua caixa de entrada",
     "conversation": "Conversa",
-    "conversations": "Conversas",
     "filters": {
       "all": "Todas",
       "direct": "Diretas",
@@ -1244,9 +1242,7 @@
     },
     "inputLabel": "Digite uma mensagem",
     "inputPlaceholder": "Escreva uma mensagem...",
-    "loading": "Carregando...",
     "noConversations": "Nenhuma conversa ainda.",
-    "noMessages": "Nenhuma mensagem ainda.",
     "noConversationsFiltered": "Nenhuma conversa deste tipo.",
     "pickConversation": "Selecione uma conversa para começar o papo.",
     "restriction": {
@@ -1266,7 +1262,6 @@
     "unread": "não lida"
   },
   "nav": {
-    "faq": "FAQ",
     "jobs": "Empregos",
     "mobile": {
       "jobs": "Vagas",
@@ -1653,7 +1648,6 @@
       "legend": "Lenda"
     },
     "invited": "{{count}} convidados",
-    "startPrompt": "Convide seu primeiro viajante para ganhar um selo.",
     "toNext": "mais {{remaining}} para {{tier}}",
     "menu": "Convidar amigos"
   },

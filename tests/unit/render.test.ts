@@ -1,0 +1,63 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { fromScheduler } from "../../api/_cron";
+import handler from "../../api/render";
+
+const SHELL =
+  '<html><head><title>x</title><meta name="robots" content="index"></head></html>';
+const fetchMock = vi.fn();
+
+beforeEach(() => {
+  vi.stubEnv("VITE_SUPABASE_URL", "https://db.test");
+  vi.stubEnv("VITE_SUPABASE_ANON_KEY", "anon");
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+  vi.stubGlobal("fetch", fetchMock);
+  fetchMock.mockReset().mockResolvedValueOnce(new Response(SHELL));
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
+
+const open = (id = "1") =>
+  handler(new Request(`https://site.test/api/render?type=job&id=${id}`));
+
+it("says 404 for a job that is gone and for an address that is no id", async () => {
+  fetchMock.mockResolvedValueOnce(Response.json([]));
+  const gone = await open();
+  expect(gone.status).toBe(404);
+  expect(await gone.text()).toContain('content="noindex, follow"');
+
+  fetchMock
+    .mockReset()
+    .mockResolvedValueOnce(new Response(SHELL))
+    .mockResolvedValueOnce(new Response("{}", { status: 400 }));
+  expect((await open("nonsense")).status).toBe(404);
+});
+
+it.each([
+  ["answers with an error", () => Promise.resolve(new Response("", { status: 500 }))],
+  ["does not answer", () => Promise.reject(new Error("timeout"))],
+])("asks search engines to come back when the database %s", async (_, answer) => {
+  fetchMock.mockImplementationOnce(answer);
+  const response = await open();
+  expect(response.status).toBe(503);
+  expect(response.headers.get("Retry-After")).toBe("300");
+  expect(response.headers.get("Cache-Control")).toBe("no-store");
+  // People still get the app.
+  expect(await response.text()).toBe(SHELL);
+});
+
+it("lets in the scheduler only with the whole secret", () => {
+  const ask = (authorization?: string) =>
+    fromScheduler(
+      new Request("https://site.test", {
+        headers: authorization ? { authorization } : {},
+      })
+    );
+  expect(ask("Bearer undefined")).toBe(false);
+  vi.stubEnv("CRON_SECRET", "abc");
+  expect(ask("Bearer abc")).toBe(true);
+  expect(ask("Bearer abd")).toBe(false);
+  expect(ask("Bearer ab")).toBe(false);
+  expect(ask()).toBe(false);
+});
