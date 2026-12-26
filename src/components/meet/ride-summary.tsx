@@ -5,8 +5,19 @@ import { countryName } from "@/utils/country-names";
 import { formatPrice } from "@/utils/currency";
 import { formatDay } from "@/utils/local-date";
 
+type Facts = Pick<
+  Ride,
+  | "departure_date"
+  | "departure_time"
+  | "country_code"
+  | "seats"
+  | "seats_taken"
+  | "contribution"
+  | "currency"
+> & { cancelled_at?: string | null };
+
 /** When, how many seats and what it costs. */
-export function RideFacts({ ride }: { ride: Ride }) {
+export function RideFacts({ ride }: { ride: Facts }) {
   const { t, i18n } = useTranslation("rides");
   const free = ride.seats - ride.seats_taken;
   let seats = free > 0 ? t("seatsFree", { count: free }) : t("full");

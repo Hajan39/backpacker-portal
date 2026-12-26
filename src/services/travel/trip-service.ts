@@ -1,4 +1,6 @@
 import { deliverNotifications } from "@/services/notifications/notifications-service";
+import type { TripBudget } from "@/services/travel/trip-budget";
+import type { RideOnPlan } from "@/services/travel/trip-rides";
 import { supabase } from "@/settings/supabase";
 import type { Tables } from "@/types/database.types";
 
@@ -30,6 +32,9 @@ export type SharedTrip = {
   expires_at: string;
   changed_at: string;
   stops: Pick<PlanStop, "day" | "title" | "place" | "note">[];
+  /** Both only when the owner turned them on for links. */
+  budget: Omit<TripBudget, "settling"> | null;
+  rides: Omit<RideOnPlan, "id" | "cancelled_at">[];
 };
 
 export type TripProblem = "conflict" | "limit" | "failed";
@@ -60,7 +65,7 @@ export function costTotals(
 export const linkAddress = (kind: LinkKind, secret: string): string =>
   `${window.location.origin}/trip${kind === "invite" ? "/join" : ""}#${secret}`;
 
-function check<T>(result: { data: T; error: unknown }): NonNullable<T> {
+export function check<T>(result: { data: T; error: unknown }): NonNullable<T> {
   if (result.error) {
     throw result.error;
   }

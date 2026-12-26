@@ -227,6 +227,26 @@ type Functions = {
       p_currency?: string | null;
     };
   };
+  save_plan_budget: {
+    Args: {
+      p_plan: string;
+      p_seen: string | null;
+      p_currency: string;
+      p_split: string;
+      p_total?: number | null;
+      p_per_person?: number | null;
+      p_shared_costs?: string | null;
+      p_own_costs?: string | null;
+      p_deposit?: number | null;
+      p_deposit_due?: string | null;
+      p_settling?: string | null;
+      p_note?: string | null;
+      p_in_links?: boolean;
+    };
+  };
+  set_plan_ride: {
+    Args: { p_plan: string; p_ride: string; p_in_links: boolean | null };
+  };
   set_plan_member: {
     Args: { p_plan: string; p_user: string; p_role: string | null };
   };

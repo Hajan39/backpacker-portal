@@ -21,7 +21,7 @@
   "linkKind": "Ne için",
   "share": "Okumak için, güvendiğin birine",
   "invite": "Plana katılmak için",
-  "shareHint": "Hesapsız çalışır; başlığı, tarihleri, varış yerlerini, notları ve durakları gösterir. Maliyetleri, durak bağlantılarını, kişileri ve acil durum kişisini göstermez.",
+  "shareHint": "Hesapsız çalışır; başlığı, tarihleri, varış yerlerini, notları ve durakları gösterir. Maliyetleri, durak bağlantılarını, kişileri ve acil durum kişisini göstermez. Bütçeyi ve yolculukları yalnızca onlar için açarsan gösterir.",
   "inviteHint": "Bağlantıya sahip olan giriş yaptıktan sonra katılabilir. Yalnızca istediğin kişilere gönder.",
   "days": "Geçerlilik",
   "createLink": "Bağlantı oluştur",
@@ -43,7 +43,10 @@
     "member_role": "Rol değiştirildi",
     "member_removed": "Kişi çıkarıldı",
     "member_joined": "Bağlantıyla katıldı",
-    "member_left": "Plandan ayrıldı"
+    "member_left": "Plandan ayrıldı",
+    "budget_changed": "Bütçe değişti",
+    "ride_added": "Yolculuk eklendi",
+    "ride_removed": "Yolculuk çıkarıldı"
   },
   "contact": "Acil durum kişisi",
   "contactHint": "Yalnızca sen görürsün. Bu kişiyi asla aramayız ve ona yazmayız; planını bilmesi için onunla bir bağlantı paylaş.",
@@ -62,5 +65,38 @@
   "joinSignIn": "Daveti görmek için giriş yap.",
   "join": "Plana katıl",
   "planChanged": "Plan bu arada değişti, bu yüzden hiçbir şey kaydedilmedi. Sayfayı yeniden yükle.",
-  "visibilityHint": "Herkese açık plan, duraklarını maliyet ve bağlantılarla herkese gösterir. İçindeki kişiler görünmez."
+  "visibilityHint": "Herkese açık plan, duraklarını maliyet ve bağlantılarla herkese gösterir. İçindeki kişiler görünmez.",
+  "budget": {
+    "title": "Gezi bütçesi",
+    "hint": "Yola çıkmadan önce para konusunda anlaşın.",
+    "none": "Plan sahibi henüz bütçe yazmadı.",
+    "add": "Bütçe yaz",
+    "total": "Herkes için toplam",
+    "perPerson": "Kişi başı",
+    "split": "Nasıl paylaşıyorsunuz",
+    "equal": "Eşit olarak",
+    "own": "Herkes kendi payını öder",
+    "agreed": "Anlaşıldığı gibi",
+    "sharedCosts": "Birlikte ödedikleriniz",
+    "ownCosts": "Herkesin kendi ödediği",
+    "deposit": "Kapora",
+    "depositDue": "Kapora son tarihi",
+    "settling": "Nasıl hesaplaşıyorsunuz",
+    "settlingHint": "Bunu yalnızca plandaki kişiler görür. Bağlantı bunu asla göstermez.",
+    "note": "Not",
+    "inLinks": "Bütçeyi okuma bağlantılarında göster",
+    "inLinksHint": "Bağlantısı olan, nasıl hesaplaştığınız dışında her şeyi görür.",
+    "badAmount": "1200 veya 49,90 gibi bir tutar gir.",
+    "estimate": "Plan sahibinin tahmini. Bu site üzerinden ödeme yapılmaz."
+  },
+  "ride": {
+    "add": "Yolculuk ekle",
+    "none": "Henüz ortak yolculuk yok. Bir tane ekle, plandaki herkes saatini ve ücretini görsün.",
+    "added": "Planda",
+    "remove": "Plandan çıkar: {{route}}",
+    "gone": "Bu yolculuk artık mevcut değil.",
+    "over": "Bu yolculuk geçmişte kaldı.",
+    "inLinks": "Okuma bağlantılarında göster",
+    "pay": "Ödemeyi doğrudan sürücüyle konuş."
+  }
 }

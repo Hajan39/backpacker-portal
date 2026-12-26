@@ -21,7 +21,7 @@
   "linkKind": "What for",
   "share": "To read, for somebody you trust",
   "invite": "To join the plan",
-  "shareHint": "Works without an account and shows the title, dates, destinations, notes and stops. It does not show costs, links of the stops, people or the emergency contact.",
+  "shareHint": "Works without an account and shows the title, dates, destinations, notes and stops. It does not show costs, links of the stops, people or the emergency contact. The budget and rides are there only if you turn that on for them.",
   "inviteHint": "Whoever has the link can join after signing in. Send it only to the people you mean.",
   "days": "Valid for",
   "createLink": "Create a link",
@@ -43,7 +43,10 @@
     "member_role": "Role changed",
     "member_removed": "Person removed",
     "member_joined": "Joined by a link",
-    "member_left": "Left the plan"
+    "member_left": "Left the plan",
+    "budget_changed": "Budget changed",
+    "ride_added": "Ride added",
+    "ride_removed": "Ride removed"
   },
   "contact": "Emergency contact",
   "contactHint": "Only you see it. We never call or write to this person; share a link with them so they know your plan.",
@@ -62,5 +65,38 @@
   "joinSignIn": "Sign in to see the invitation.",
   "join": "Join the plan",
   "planChanged": "This plan was changed meanwhile, so nothing was saved. Load the page again.",
-  "visibilityHint": "A public plan shows its stops, with costs and links, to everybody. The people on it are not shown."
+  "visibilityHint": "A public plan shows its stops, with costs and links, to everybody. The people on it are not shown.",
+  "budget": {
+    "title": "Trip budget",
+    "hint": "Agree on the money before you set off.",
+    "none": "The owner has not written a budget yet.",
+    "add": "Write a budget",
+    "total": "Total for everybody",
+    "perPerson": "Per person",
+    "split": "How you split it",
+    "equal": "Equally",
+    "own": "Everybody pays their own",
+    "agreed": "As agreed",
+    "sharedCosts": "What you pay together",
+    "ownCosts": "What everybody pays alone",
+    "deposit": "Deposit",
+    "depositDue": "Deposit due by",
+    "settling": "How you settle",
+    "settlingHint": "Only the people on the plan see this. A link never shows it.",
+    "note": "Note",
+    "inLinks": "Show the budget in links to read",
+    "inLinksHint": "Whoever has the link sees everything here except how you settle.",
+    "badAmount": "Enter an amount such as 1200 or 49.90.",
+    "estimate": "An estimate by the owner of the plan. Nothing is paid through this site."
+  },
+  "ride": {
+    "add": "Add a ride",
+    "none": "No rides yet. Add one and everybody on the plan sees its time and price.",
+    "added": "On the plan",
+    "remove": "Take off the plan: {{route}}",
+    "gone": "This ride is no longer available.",
+    "over": "This ride is over.",
+    "inLinks": "Show in links to read",
+    "pay": "Agree on the payment with the driver directly."
+  }
 }

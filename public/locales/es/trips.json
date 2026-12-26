@@ -21,7 +21,7 @@
   "linkKind": "Para qué",
   "share": "Para leer, para alguien de confianza",
   "invite": "Para unirse al plan",
-  "shareHint": "Funciona sin cuenta y muestra el título, las fechas, los destinos, las notas y las paradas. No muestra costes, enlaces de las paradas, personas ni el contacto de emergencia.",
+  "shareHint": "Funciona sin cuenta y muestra el título, las fechas, los destinos, las notas y las paradas. No muestra costes, enlaces de las paradas, personas ni el contacto de emergencia. El presupuesto y los viajes compartidos solo aparecen si lo activas en ellos.",
   "inviteHint": "Quien tenga el enlace puede unirse tras iniciar sesión. Envíalo solo a quien quieras.",
   "days": "Válido durante",
   "createLink": "Crear un enlace",
@@ -43,7 +43,10 @@
     "member_role": "Rol cambiado",
     "member_removed": "Persona quitada",
     "member_joined": "Entró con un enlace",
-    "member_left": "Dejó el plan"
+    "member_left": "Dejó el plan",
+    "budget_changed": "Presupuesto cambiado",
+    "ride_added": "Viaje compartido añadido",
+    "ride_removed": "Viaje compartido quitado"
   },
   "contact": "Contacto de emergencia",
   "contactHint": "Solo lo ves tú. Nunca llamamos ni escribimos a esta persona; comparte un enlace con ella para que conozca tu plan.",
@@ -62,5 +65,38 @@
   "joinSignIn": "Inicia sesión para ver la invitación.",
   "join": "Unirme al plan",
   "planChanged": "El plan cambió mientras tanto y no se guardó nada. Vuelve a cargar la página.",
-  "visibilityHint": "Un plan público muestra a todos sus paradas, con costes y enlaces. No se ve quién participa."
+  "visibilityHint": "Un plan público muestra a todos sus paradas, con costes y enlaces. No se ve quién participa.",
+  "budget": {
+    "title": "Presupuesto del viaje",
+    "hint": "Hablad del dinero antes de salir.",
+    "none": "Todavía no hay presupuesto. Lo escribe quien creó el plan.",
+    "add": "Escribir un presupuesto",
+    "total": "Total para todos",
+    "perPerson": "Por persona",
+    "split": "Cómo lo repartís",
+    "equal": "A partes iguales",
+    "own": "Cada cual paga lo suyo",
+    "agreed": "Según lo acordado",
+    "sharedCosts": "Lo que pagáis entre todos",
+    "ownCosts": "Lo que paga cada persona",
+    "deposit": "Señal",
+    "depositDue": "Señal antes del",
+    "settling": "Cómo ajustáis cuentas",
+    "settlingHint": "Solo lo ven las personas del plan. Un enlace nunca lo muestra.",
+    "note": "Nota",
+    "inLinks": "Mostrar el presupuesto en los enlaces de lectura",
+    "inLinksHint": "Quien tenga el enlace lo ve todo menos cómo ajustáis cuentas.",
+    "badAmount": "Escribe un importe, por ejemplo 1200 o 49,90.",
+    "estimate": "Una estimación de quien creó el plan. No se paga nada a través de este sitio."
+  },
+  "ride": {
+    "add": "Añadir un viaje compartido",
+    "none": "Aún no hay viajes compartidos. Añade uno y todos en el plan verán la hora y el precio.",
+    "added": "En el plan",
+    "remove": "Quitar del plan: {{route}}",
+    "gone": "Este viaje ya no está disponible.",
+    "over": "Este viaje ya ha pasado.",
+    "inLinks": "Mostrar en los enlaces de lectura",
+    "pay": "Acuerda el pago directamente con quien conduce."
+  }
 }

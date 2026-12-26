@@ -21,7 +21,7 @@
   "linkKind": "Para quê",
   "share": "Para ler, para alguém de confiança",
   "invite": "Para entrar no plano",
-  "shareHint": "Funciona sem conta e mostra título, datas, destinos, notas e paradas. Não mostra custos, links das paradas, pessoas nem o contato de emergência.",
+  "shareHint": "Funciona sem conta e mostra título, datas, destinos, notas e paradas. Não mostra custos, links das paradas, pessoas nem o contato de emergência. O orçamento e as boleias só aparecem se você ativar isso neles.",
   "inviteHint": "Quem tiver o link pode entrar depois do login. Envie só para quem você quer.",
   "days": "Válido por",
   "createLink": "Criar link",
@@ -43,7 +43,10 @@
     "member_role": "Função alterada",
     "member_removed": "Pessoa removida",
     "member_joined": "Entrou por um link",
-    "member_left": "Saiu do plano"
+    "member_left": "Saiu do plano",
+    "budget_changed": "Orçamento alterado",
+    "ride_added": "Boleia adicionada",
+    "ride_removed": "Boleia removida"
   },
   "contact": "Contato de emergência",
   "contactHint": "Só você vê. Nunca ligamos nem escrevemos para esta pessoa; compartilhe um link para que ela conheça seu plano.",
@@ -62,5 +65,38 @@
   "joinSignIn": "Entre para ver o convite.",
   "join": "Entrar no plano",
   "planChanged": "O plano mudou nesse meio-tempo, então nada foi salvo. Recarregue a página.",
-  "visibilityHint": "Um plano público mostra as paradas, com custos e links, a todos. As pessoas não aparecem."
+  "visibilityHint": "Um plano público mostra as paradas, com custos e links, a todos. As pessoas não aparecem.",
+  "budget": {
+    "title": "Orçamento da viagem",
+    "hint": "Combinem o dinheiro antes de partir.",
+    "none": "O dono do plano ainda não escreveu um orçamento.",
+    "add": "Escrever um orçamento",
+    "total": "Total para todos",
+    "perPerson": "Por pessoa",
+    "split": "Como vocês dividem",
+    "equal": "Em partes iguais",
+    "own": "Cada um paga o seu",
+    "agreed": "Conforme combinado",
+    "sharedCosts": "O que vocês pagam juntos",
+    "ownCosts": "O que cada um paga sozinho",
+    "deposit": "Sinal",
+    "depositDue": "Sinal até",
+    "settling": "Como vocês acertam as contas",
+    "settlingHint": "Só as pessoas do plano veem isto. Um link nunca mostra.",
+    "note": "Nota",
+    "inLinks": "Mostrar o orçamento nos links de leitura",
+    "inLinksHint": "Quem tem o link vê tudo, menos como vocês acertam as contas.",
+    "badAmount": "Digite um valor, por exemplo 1200 ou 49,90.",
+    "estimate": "Uma estimativa do dono do plano. Nada é pago através deste site."
+  },
+  "ride": {
+    "add": "Adicionar uma boleia",
+    "none": "Ainda não há boleias. Adicione uma e todos no plano veem a hora e o preço.",
+    "added": "No plano",
+    "remove": "Tirar do plano: {{route}}",
+    "gone": "Esta boleia já não está disponível.",
+    "over": "Esta boleia já aconteceu.",
+    "inLinks": "Mostrar nos links de leitura",
+    "pay": "Combine o pagamento diretamente com quem dirige."
+  }
 }

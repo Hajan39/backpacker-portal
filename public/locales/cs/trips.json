@@ -21,7 +21,7 @@
   "linkKind": "K čemu",
   "share": "Ke čtení, pro někoho, komu věříte",
   "invite": "K připojení k plánu",
-  "shareHint": "Funguje bez účtu a ukazuje název, data, cíle, poznámky a zastávky. Neukazuje ceny, odkazy u zastávek, lidi ani nouzový kontakt.",
+  "shareHint": "Funguje bez účtu a ukazuje název, data, cíle, poznámky a zastávky. Neukazuje ceny, odkazy u zastávek, lidi ani nouzový kontakt. Rozpočet a spolujízdy ukáže, jen když to u nich zapnete.",
   "inviteHint": "Kdo má odkaz, může se po přihlášení připojit. Pošlete ho jen těm, které myslíte.",
   "days": "Platí",
   "createLink": "Vytvořit odkaz",
@@ -43,7 +43,10 @@
     "member_role": "Změněná role",
     "member_removed": "Odebraná osoba",
     "member_joined": "Připojení přes odkaz",
-    "member_left": "Odchod z plánu"
+    "member_left": "Odchod z plánu",
+    "budget_changed": "Změněný rozpočet",
+    "ride_added": "Přidaná spolujízda",
+    "ride_removed": "Odebraná spolujízda"
   },
   "contact": "Nouzový kontakt",
   "contactHint": "Vidíte ho jen vy. Nikdy této osobě nevoláme ani nepíšeme; pošlete jí odkaz, ať váš plán zná.",
@@ -62,5 +65,38 @@
   "joinSignIn": "Pozvánku uvidíte po přihlášení.",
   "join": "Připojit se k plánu",
   "planChanged": "Plán se mezitím změnil, takže se nic neuložilo. Načtěte stránku znovu.",
-  "visibilityHint": "Veřejný plán ukazuje zastávky i s cenami a odkazy všem. Lidé v něm vidět nejsou."
+  "visibilityHint": "Veřejný plán ukazuje zastávky i s cenami a odkazy všem. Lidé v něm vidět nejsou.",
+  "budget": {
+    "title": "Rozpočet cesty",
+    "hint": "Domluvte se na penězích, než vyrazíte.",
+    "none": "Vlastník zatím rozpočet nenapsal.",
+    "add": "Napsat rozpočet",
+    "total": "Celkem za všechny",
+    "perPerson": "Na osobu",
+    "split": "Jak se dělíte",
+    "equal": "Rovným dílem",
+    "own": "Každý si platí své",
+    "agreed": "Podle dohody",
+    "sharedCosts": "Co platíte společně",
+    "ownCosts": "Co si platí každý",
+    "deposit": "Záloha",
+    "depositDue": "Záloha do",
+    "settling": "Jak se vyrovnáte",
+    "settlingHint": "Vidí to jen lidé v plánu. Odkaz to nikdy neukáže.",
+    "note": "Poznámka",
+    "inLinks": "Ukázat rozpočet v odkazech ke čtení",
+    "inLinksHint": "Kdo má odkaz, uvidí všechno kromě toho, jak se vyrovnáte.",
+    "badAmount": "Zadejte částku, například 1200 nebo 49,90.",
+    "estimate": "Odhad vlastníka plánu. Přes tento web se nic neplatí."
+  },
+  "ride": {
+    "add": "Přidat spolujízdu",
+    "none": "Zatím žádná spolujízda. Když nějakou přidáte, uvidí všichni v plánu její čas a cenu.",
+    "added": "V plánu",
+    "remove": "Odebrat z plánu: {{route}}",
+    "gone": "Tato spolujízda už není dostupná.",
+    "over": "Tato spolujízda už proběhla.",
+    "inLinks": "Ukázat v odkazech ke čtení",
+    "pay": "Na placení se domluvte přímo s řidičem."
+  }
 }

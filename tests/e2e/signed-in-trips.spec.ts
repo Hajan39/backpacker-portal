@@ -364,3 +364,120 @@ test("a link shows nothing once the trip or its owner is gone", async () => {
     (await friend.db.rpc("accept_plan_invite", { p_secret: share })).error?.code
   ).toBe("P0002");
 });
+
+test("a budget and rides are for the people on the plan and links the owner chose", async ({
+  browser,
+}) => {
+  const [owner, friend, driver, stranger] = await Promise.all(
+    ["Owner", "Friend", "Driver", "Stranger"].map((name) => member(name))
+  );
+  const id = await plan(owner, { participant_ids: [friend.id] });
+  const town = `Town ${randomUUID().slice(0, 8)}`;
+  const ride = (
+    await must(
+      driver.db
+        .from("rides")
+        .insert({
+          driver_id: driver.id,
+          from_town: "Picton",
+          to_town: town,
+          country_code: "NZ",
+          departure_date: new Date(Date.now() + 9 * 86_400_000)
+            .toISOString()
+            .slice(0, 10),
+          departure_time: "09:00",
+          seats: 3,
+          contribution: 12,
+          currency: "NZD",
+          note: "Behind the church",
+        })
+        .select("id")
+        .single()
+    )
+  ).id as string;
+  const share = (await must(
+    owner.db.rpc("create_plan_link", { p_plan: id, p_kind: "share", p_days: 7 })
+  )) as string;
+
+  const [page, friendPage, guest] = await Promise.all([
+    signIn(browser, owner),
+    signIn(browser, friend),
+    openPage(browser),
+  ]);
+  await page.goto(`/travel/${id}`);
+  await page.getByRole("button", { name: "Write a budget" }).click();
+  const form = page.getByTestId("budget-form");
+  await form.getByLabel("Total for everybody").fill("2400");
+  await form.getByLabel("How you settle").fill("Account 123");
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByTestId("trip-budget")).toContainText("2,400");
+
+  await page.getByRole("button", { name: "Add a ride" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("To", { exact: true }).fill(town);
+  await dialog.getByRole("button", { name: "Search" }).click();
+  await dialog.getByRole("button", { name: `Add: Picton → ${town}` }).click();
+  await expect(dialog.getByText("On the plan")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("plan-ride")).toContainText(town);
+
+  await friendPage.goto(`/travel/${id}`);
+  await expect(friendPage.getByTestId("trip-budget")).toContainText(
+    "Account 123"
+  );
+  await expect(friendPage.getByTestId("plan-ride")).toContainText("3 seats");
+
+  // Nobody else reads or changes them.
+  const budget = {
+    p_plan: id,
+    p_seen: null,
+    p_currency: "EUR",
+    p_split: "equal",
+    p_total: 1,
+  };
+  const attach = { p_plan: id, p_ride: ride, p_in_links: true };
+  for (const { db } of [friend, driver, stranger, { db: anonymous() }]) {
+    expect((await db.rpc("save_plan_budget", budget)).error?.code).toBe(
+      "42501"
+    );
+    expect((await db.rpc("set_plan_ride", attach)).error?.code).toBe("42501");
+  }
+  for (const { db } of [driver, stranger]) {
+    expect(await must(db.from("travel_plan_budgets").select("*"))).toEqual([]);
+    expect(await must(db.from("travel_plan_rides").select("*"))).toEqual([]);
+  }
+
+  // A link shows them after the owner says so.
+  await guest.goto(`/trip#${share}`);
+  await expect(guest.getByText("Shared by")).toBeVisible();
+  await expect(guest.getByTestId("trip-budget")).toHaveCount(0);
+  await expect(guest.getByTestId("shared-rides")).toHaveCount(0);
+  await page.getByTestId("plan-ride").getByRole("switch").click();
+  await expect(
+    page.getByTestId("plan-ride").getByRole("switch")
+  ).toBeChecked();
+  await page.getByRole("button", { name: "Edit: Trip budget" }).click();
+  await form.getByLabel("Show the budget in links to read").click();
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toBeHidden();
+  await guest.reload();
+  await expect(guest.getByTestId("trip-budget")).toContainText("2,400");
+  await expect(guest.getByTestId("shared-rides")).toContainText(town);
+  await expect(guest.locator("main")).not.toContainText(
+    /Account 123|Behind the church|Driver/
+  );
+
+  // The driver cancels: members see that, a link no longer shows the ride.
+  await done(
+    driver.db
+      .from("rides")
+      .update({ cancelled_at: new Date().toISOString() })
+      .eq("id", ride)
+  );
+  await friendPage.reload();
+  await expect(friendPage.getByTestId("plan-ride")).toContainText("Cancelled");
+  await guest.reload();
+  await expect(guest.getByTestId("trip-budget")).toBeVisible();
+  await expect(guest.getByTestId("shared-rides")).toHaveCount(0);
+  expectClean(page, friendPage, guest);
+});

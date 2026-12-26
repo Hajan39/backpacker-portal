@@ -21,7 +21,7 @@
   "linkKind": "Pour quoi",
   "share": "Pour lire, pour une personne de confiance",
   "invite": "Pour rejoindre le plan",
-  "shareHint": "Fonctionne sans compte et montre le titre, les dates, les destinations, les notes et les étapes. Ni les coûts, ni les liens des étapes, ni les personnes, ni le contact d'urgence.",
+  "shareHint": "Fonctionne sans compte et montre le titre, les dates, les destinations, les notes et les étapes. Ni les coûts, ni les liens des étapes, ni les personnes, ni le contact d'urgence. Le budget et les covoiturages n'y figurent que si tu l'actives pour eux.",
   "inviteHint": "Toute personne qui a le lien peut rejoindre le plan après connexion. Envoie-le seulement à qui tu veux.",
   "days": "Valable",
   "createLink": "Créer un lien",
@@ -43,7 +43,10 @@
     "member_role": "Rôle modifié",
     "member_removed": "Personne retirée",
     "member_joined": "Arrivée par un lien",
-    "member_left": "Départ du plan"
+    "member_left": "Départ du plan",
+    "budget_changed": "Budget modifié",
+    "ride_added": "Covoiturage ajouté",
+    "ride_removed": "Covoiturage retiré"
   },
   "contact": "Contact d'urgence",
   "contactHint": "Toi seul le vois. Nous n'appelons et n'écrivons jamais à cette personne ; partage un lien avec elle pour qu'elle connaisse ton plan.",
@@ -62,5 +65,38 @@
   "joinSignIn": "Connecte-toi pour voir l'invitation.",
   "join": "Rejoindre le plan",
   "planChanged": "Le plan a changé entre-temps, rien n'a donc été enregistré. Recharge la page.",
-  "visibilityHint": "Un plan public montre à tous ses étapes, avec coûts et liens. Les personnes n'y sont pas visibles."
+  "visibilityHint": "Un plan public montre à tous ses étapes, avec coûts et liens. Les personnes n'y sont pas visibles.",
+  "budget": {
+    "title": "Budget du voyage",
+    "hint": "Mettez-vous d'accord sur l'argent avant de partir.",
+    "none": "Pas encore de budget. C'est au propriétaire du plan de l'écrire.",
+    "add": "Écrire un budget",
+    "total": "Total pour tout le monde",
+    "perPerson": "Par personne",
+    "split": "Comment vous partagez",
+    "equal": "À parts égales",
+    "own": "Chacun paie sa part",
+    "agreed": "Comme convenu",
+    "sharedCosts": "Ce que vous payez ensemble",
+    "ownCosts": "Ce que chacun paie seul",
+    "deposit": "Acompte",
+    "depositDue": "Acompte avant le",
+    "settling": "Comment vous réglez les comptes",
+    "settlingHint": "Seules les personnes du plan le voient. Un lien ne le montre jamais.",
+    "note": "Note",
+    "inLinks": "Montrer le budget dans les liens de lecture",
+    "inLinksHint": "Avec le lien, on voit tout sauf la façon dont vous réglez les comptes.",
+    "badAmount": "Saisis un montant, par exemple 1200 ou 49,90.",
+    "estimate": "Une estimation du propriétaire du plan. Aucun paiement ne passe par ce site."
+  },
+  "ride": {
+    "add": "Ajouter un covoiturage",
+    "none": "Pas encore de covoiturage. Ajoutes-en un et tout le plan verra l'heure et le prix.",
+    "added": "Dans le plan",
+    "remove": "Retirer du plan : {{route}}",
+    "gone": "Ce covoiturage n'est plus disponible.",
+    "over": "Ce covoiturage est passé.",
+    "inLinks": "Montrer dans les liens de lecture",
+    "pay": "Mets-toi d'accord sur le paiement directement avec la personne au volant."
+  }
 }
