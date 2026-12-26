@@ -118,7 +118,6 @@
   "common": {
     "accepting": "Kabul ediliyor...",
     "add": "Ekle",
-    "adding": "Ekleniyor...",
     "all": "Tümü",
     "apply": "Uygula",
     "authRequired": "Kimlik Doğrulama Gerekli",
@@ -144,7 +143,6 @@
     "loginRequired": "İlanlarını görmek için lütfen giriş yap",
     "noItemsFound": "Öğe bulunamadı",
     "noListingsFound": "İlan bulunamadı",
-    "noResults": "Öğe bulunamadı",
     "notifications": {
       "loadError": "Bildirimler yüklenemedi.",
       "markAsReadError": "Bildirimler okundu olarak işaretlenemedi.",
@@ -157,7 +155,6 @@
     "otherParty": "Karşı taraf",
     "rejecting": "Reddediliyor...",
     "results": "{{count}} öğe gösteriliyor",
-    "sending": "Gönderiliyor...",
     "submitting": "Gönderiliyor...",
     "remove": "Kaldır",
     "retry": "Tekrar dene",
@@ -171,7 +168,6 @@
     "success": "Başarılı",
     "you": "Sen",
     "tryAgain": "Lütfen tekrar dene",
-    "clear": "Temizle",
     "unknown": "Bilinmiyor",
     "loadMore": "Daha fazla yükle",
     "endOfList": "Listenin sonuna geldin",
@@ -322,7 +318,6 @@
           "security": "Güvenlik çerezleri",
           "session": "Giriş için oturum çerezleri"
         },
-        "required": "Gerekli",
         "title": "Zorunlu çerezler"
       },
       "examples": "Örnekler:",
@@ -415,8 +410,6 @@
       "ui-ux": "UI/UX"
     },
     "category": "Kategori",
-    "communityDescription": "BackpackerPortal'ın geleceğini şekillendirmeye yardım et",
-    "communityFeedback": "Topluluk Geri Bildirimi",
     "description": "Açıklama",
     "descriptionPlaceholder": "Geri bildirimini ayrıntılı anlat; hata bildiriyorsan hatayı yeniden oluşturma adımlarını da ekle",
     "details": "Geri Bildirim Ayrıntıları",
@@ -479,31 +472,6 @@
     "statusLabel": "Durum",
     "visibility": "Diğer üyeler geri bildirimini görebilir ve oylayabilir. Güvenlik bildirimleri gizli kalır."
   },
-  "fileUpload": {
-    "authRequiredMessage": "Dosya yüklemek için lütfen giriş yap",
-    "clearAll": "Tümünü temizle",
-    "dropZoneSubtitle": "Desteklenen",
-    "dropZoneTitle": "Dosyaları buraya bırak veya seçmek için tıkla",
-    "fileCategory": {
-      "other": "Diğer"
-    },
-    "invalidFiles": "geçersiz dosya",
-    "malwareScanEnabled": "Zararlı yazılım taraması açık",
-    "maxFiles": "Maks. dosya sayısı",
-    "maxSize": "Maks. boyut",
-    "noValidFiles": "Geçerli dosya yok",
-    "noValidFilesMessage": "Lütfen yüklemek için geçerli dosyalar seç",
-    "selectedFiles": "Seçilen dosyalar",
-    "unknownError": "Bilinmeyen hata",
-    "upload": "Yükle",
-    "uploaded": "Yüklendi",
-    "uploadFailed": "Yükleme başarısız",
-    "uploading": "Yükleniyor...",
-    "uploadSuccess": "Yükleme başarılı",
-    "uploadSuccessMessage": "{{count}} dosya başarıyla yüklendi",
-    "validFiles": "geçerli dosya",
-    "authRequired": "Kimlik doğrulama gerekli"
-  },
   "footer": {
     "about": {
       "aboutUs": "Hakkımızda",
@@ -536,32 +504,6 @@
     "popular": "Popüler iş aramaları"
   },
   "gdpr": {
-    "dataRequest": {
-      "correction": "Verilerimi düzelt",
-      "description": "Açıklama",
-      "descriptionPlaceholder": "Lütfen talebini açıkla...",
-      "portability": "Veri taşınabilirliği",
-      "selectType": "Talep türü seç",
-      "submit": "Talebi gönder",
-      "type": "Talep türü",
-      "withdrawal": "Onayı geri çek",
-      "title": "Veri talebi"
-    },
-    "privacySettings": {
-      "analyticsDescription": "Sitemizi nasıl kullandığını anlamamıza yardımcı olur",
-      "communications": "İletişim",
-      "communicationsDescription": "Güncellemeler ve bildirimler al",
-      "cookiePreferences": "Çerez tercihleri",
-      "dataActions": "Veri işlemleri",
-      "deleteData": "Verilerimi sil",
-      "exportData": "Verilerimi dışa aktar",
-      "requestData": "Veri değişikliği talep et",
-      "save": "Ayarları kaydet",
-      "thirdParty": "Üçüncü taraf hizmetleri",
-      "thirdPartyDescription": "Üçüncü taraf hizmetlerinin çalışmasına izin ver",
-      "title": "Gizlilik ayarları",
-      "analytics": "Analitik çerezler"
-    },
     "cookieBanner": {
       "acceptAll": "Tümünü kabul et",
       "acceptEssential": "Yalnızca zorunlu",
@@ -729,7 +671,6 @@
     }
   },
   "jobs": {
-    "accommodation": "Konaklama",
     "actions": {
       "apply": "Hemen başvur",
       "messageAuthor": "İlan sahibine yaz",
@@ -765,9 +706,6 @@
       "title": "İşe başvur",
       "submitting": "Gönderiliyor..."
     },
-    "author": {
-      "anonymous": "Anonim"
-    },
     "categories": {
       "agriculture": "Tarım",
       "construction": "İnşaat",
@@ -794,7 +732,6 @@
         "frequency": "Ödeme sıklığı",
         "location": "Konum",
         "locationSalary": "Konum ve ücret",
-        "salary": "Ücret",
         "salaryAmount": "Ücret tutarı",
         "tags": "Etiketler",
         "tagsHelp": "Başkalarının ilanını bulabilmesi için ilgili etiketler ekle",
@@ -877,7 +814,6 @@
       "youAreHere": "Buradasın",
       "geoUnsupported": "Bu cihazda konum özelliği kullanılamıyor."
     },
-    "moreTags": "Daha fazla etiket",
     "my": {
       "badge": "Panelin",
       "description": "İş ilanlarını ve başvuruları yönet",
@@ -893,20 +829,10 @@
       "extended": "İlanın uzatıldı",
       "actForBusiness": "Bir işletme adına hareket ettiğini göster"
     },
-    "noJobsDescription": "Aramayı veya filtreleri değiştirmeyi dene",
-    "noJobsFound": "İş bulunamadı",
     "noResults": {
       "title": "İş ilanı bulunamadı",
       "remove": "“{{label}}” filtresini kaldır"
     },
-    "performance": {
-      "info": "Performans bilgisi"
-    },
-    "postedBy": "İlanı veren",
-    "search": {
-      "label": "Ara"
-    },
-    "searchPlaceholder": "İlanlarda ara...",
     "resultsTotal_one": "{{formattedCount}} iş ilanı",
     "resultsTotal_other": "{{formattedCount}} iş ilanı",
     "viewList": "Liste",
@@ -972,7 +898,6 @@
       "consent": "Kaydolarak bu haftalık e-postayı almayı kabul edersin. İstediğin zaman abonelikten çıkabilirsin.",
       "privacy": "Gizlilik politikası",
       "success": "Abone oldun. Haftada bir e-posta gönderiyoruz.",
-      "successUnfiltered": "Abone oldun. Filtreleme henüz kullanılamadığı için haftalık e-posta tüm yeni işleri içerecek.",
       "already": "Bu adres zaten abone.",
       "updated": "Bu adres haftalık e-postayı zaten alıyor. Filtreleri değiştirmek için e-postadaki bağlantıyla abonelikten çık ve buradan yeniden kaydol.",
       "invalid": "Geçerli bir e-posta adresi gir.",
@@ -981,8 +906,6 @@
     "detail": {
       "apply": "Başvur",
       "safety": "İş bulmak için asla para ödeme; işverenin kim olduğunu öğrenmeden para veya kimlik fotokopisi gönderme.",
-      "report": "Bu ilanı bildir",
-      "reportSubject": "İlan bildirimi",
       "guide": "Working holiday rehberi: {{country}}",
       "more": "Benzer ilanlar",
       "expired": "Bu iş ilanı artık açık değil."
@@ -1115,18 +1038,7 @@
       "location": "Konum",
       "maxPrice": "Maks. fiyat",
       "minPrice": "Min. fiyat",
-      "anyCondition": "Tüm durumlar",
-      "priceRange": "Fiyat aralığı",
-      "min": "Min.",
-      "max": "Maks.",
-      "anyCurrency": "Tüm para birimleri",
-      "locationPlaceholder": "Şehir veya ülke...",
-      "locationExample": "ör. Prag",
-      "vehicleFilters": "Araç filtreleri",
-      "makeExample": "ör. Toyota, Ford...",
-      "modelExample": "ör. Camry, F-150...",
-      "yearRange": "Yıl aralığı",
-      "apply": "Filtreleri uygula"
+      "locationExample": "ör. Prag"
     },
     "form": {
       "addLocation": "Konum ekle",
@@ -1271,7 +1183,6 @@
       "tab": "Ödünç verme",
       "buy": "Satın al",
       "rent": "Ödünç al",
-      "forRent": "Ödünç verilir",
       "perDay": "Günlük {{price}}",
       "free": "Ücretsiz ödünç alınır",
       "open": "Bu eşya ödünçte ya da birine söz verilmiş. Önce o işlemi tamamla ya da iptal et.",
@@ -1310,7 +1221,6 @@
     }
   },
   "messages": {
-    "ariaLabel": "Mesaj yaz",
     "badge": "Gelen kutun",
     "conversation": "Sohbet",
     "conversations": "Sohbetler",
@@ -1327,7 +1237,6 @@
     "noMessages": "Henüz mesaj yok.",
     "noConversationsFiltered": "Bu türde sohbet yok.",
     "pickConversation": "Yazışmaya başlamak için bir sohbet seç.",
-    "placeholder": "Mesaj yaz...",
     "restriction": {
       "message": "Mesajlara erişmek için giriş yapmalısın",
       "title": "Erişim kısıtlı"
@@ -1342,13 +1251,8 @@
     "sendFailed": "Mesaj gönderilemedi"
   },
   "nav": {
-    "community": "Topluluk",
-    "communityDesc": "Gezginlerle tanış",
     "faq": "SSS",
     "jobs": "İş İlanları",
-    "jobsDesc": "Dünya genelinde seyahat işleri bul",
-    "vehicles": "Araçlar",
-    "vehiclesDesc": "Araç al ve sat",
     "mobile": {
       "jobs": "İşler",
       "guides": "Rehberler",
@@ -1376,34 +1280,6 @@
     "more": "Daha fazla",
     "guestNote": "İş aramak ve kaydetmek için hesap gerekmez."
   },
-  "offline": {
-    "draftMessages": "Taslak mesajlar (cihazda kayıtlı)",
-    "features": "Çevrimdışıyken şunları yapabilirsin:",
-    "message": "Lütfen internet bağlantını kontrol edip tekrar dene.",
-    "retry": "Tekrar dene",
-    "title": "Çevrimdışısınız",
-    "viewCached": "Daha önce yüklenen sayfaları görüntüle",
-    "viewProfile": "Profilini görüntüle"
-  },
-  "performance": {
-    "metrics": {
-      "lastUpdate": "Son güncelleme",
-      "memory": "Bellek",
-      "renderTime": "İşleme süresi",
-      "domNodes": "DOM düğümleri"
-    },
-    "monitor": {
-      "title": "Performans izleyici"
-    },
-    "status": {
-      "critical": "Kritik",
-      "warning": "Uyarı",
-      "good": "İyi"
-    },
-    "suggestions": {
-      "title": "Optimizasyon önerileri"
-    }
-  },
   "profile": {
     "addInterest": "İlgi alanı ekle",
     "addLanguage": "Dil ekle",
@@ -1412,7 +1288,6 @@
     "bioPlaceholder": "Kendinden ve seyahat hayallerinden bahset...",
     "createProfile": "Profil oluştur",
     "createProfilePrompt": "Bir profil oluştur ki başkaları kendilerine kimin yazdığını bilsin.",
-    "createSuccess": "Profil oluşturuldu",
     "dateOfBirth": "Doğum tarihi",
     "displayName": "Görünen ad",
     "displayNamePlaceholder": "Başkaları seni nasıl görecek",
@@ -1509,28 +1384,20 @@
     },
     "create": {
       "add": "Ekle",
-      "cancel": "İptal",
       "create": "Plan oluştur",
-      "creating": "Oluşturuluyor...",
       "destinationPlaceholder": "Varış yeri ekle...",
       "destinations": "Varış yerleri",
       "duration": "Süre",
       "endDate": "Bitiş tarihi",
-      "errors": {
-        "failed": "Seyahat planı oluşturulamadı. Lütfen tekrar dene.",
-        "invalidDates": "Başlangıç tarihi bitiş tarihinden önce olmalı"
-      },
       "itinerary": "Gezi programı",
       "notes": "Notlar ve ayrıntılar",
       "notesLabel": "Ek notlar",
       "notesPlaceholder": "Gezini, özel gereksinimlerini veya diğer ayrıntıları anlat...",
-      "participantPlaceholder": "Katılımcı e-postası ekle...",
       "participants": "Katılımcılar",
       "startDate": "Başlangıç tarihi",
       "titlePlaceholder": "örn. Sırt çantasıyla Avrupa 2024",
       "tripTitle": "Gezi başlığı",
       "visibility": "Görünürlük ve paylaşım",
-      "visibilityLabel": "Bu planı kim görebilir?",
       "basicInfo": "Temel bilgiler",
       "endBeforeStart": "Bitiş tarihi başlangıç tarihinden önce olamaz.",
       "error": "Seyahat planı oluşturulamadı. Lütfen tekrar dene.",
@@ -1571,7 +1438,6 @@
       "description": "Filtreleri değiştirmeyi dene veya ilk seyahat planını oluştur",
       "title": "Seyahat planı bulunamadı"
     },
-    "participants": "katılımcı",
     "private": "Gizli",
     "public": "Herkese açık",
     "results": "{{count}} seyahat planı gösteriliyor",
@@ -1582,7 +1448,6 @@
       "title": "Benimle paylaşılanlar",
       "badge": "Paylaşılan"
     },
-    "title": "Seyahat Planlama",
     "visibility": {
       "private": "Gizli",
       "privateDesc": "Bu planı yalnızca sen ve davet edilen katılımcılar görebilir",
@@ -1606,7 +1471,6 @@
       "notFound": "Plan bulunamadı.",
       "description": "Gezi detayları ve programı",
       "basics": "Temel bilgiler",
-      "saveItinerary": "Programı kaydet",
       "noItems": "Öğe yok."
     },
     "participantSearch": {
@@ -1680,10 +1544,6 @@
     "noLogs": "Seyahat günlüğü bulunamadı"
   },
   "ui": {
-    "drawer": {
-      "close": "Paneli kapat",
-      "closeMenu": "Menüyü kapat"
-    },
     "error": {
       "dismiss": "Hata mesajını kapat"
     },
@@ -1701,11 +1561,7 @@
     "notifications": {
       "ariaLabel": "Bildirimler",
       "list": "Bildirim listesi",
-      "markAllAsRead": "Tümünü okundu say",
-      "title": "Bildirimler"
-    },
-    "tagsInput": {
-      "removeTag": "Etiketi kaldır"
+      "markAllAsRead": "Tümünü okundu say"
     },
     "share": {
       "copied": "Bağlantı kopyalandı",
@@ -1729,7 +1585,6 @@
       "next": "Sonraki slayt"
     },
     "image": {
-      "loadError": "Görsel yüklenemedi",
       "add": "Görsel ekle",
       "preview": "Önizleme {{number}}"
     }

@@ -118,7 +118,6 @@
   "common": {
     "accepting": "Đang chấp nhận...",
     "add": "Thêm",
-    "adding": "Đang thêm...",
     "all": "Tất cả",
     "apply": "Áp dụng",
     "authRequired": "Cần đăng nhập",
@@ -144,7 +143,6 @@
     "loginRequired": "Vui lòng đăng nhập để xem tin của bạn",
     "noItemsFound": "Không tìm thấy mục nào",
     "noListingsFound": "Không tìm thấy tin đăng nào",
-    "noResults": "Không tìm thấy mục nào",
     "notifications": {
       "loadError": "Không tải được thông báo.",
       "markAsReadError": "Không đánh dấu đã đọc được.",
@@ -157,7 +155,6 @@
     "otherParty": "Bên kia",
     "rejecting": "Đang từ chối...",
     "results": "Đang hiển thị {{count}} mục",
-    "sending": "Đang gửi...",
     "submitting": "Đang gửi...",
     "remove": "Xóa",
     "retry": "Thử lại",
@@ -171,7 +168,6 @@
     "success": "Thành công",
     "you": "Bạn",
     "tryAgain": "Vui lòng thử lại",
-    "clear": "Xóa",
     "unknown": "Không rõ",
     "loadMore": "Tải thêm",
     "endOfList": "Bạn đã đến cuối danh sách",
@@ -322,7 +318,6 @@
           "security": "Cookie bảo mật",
           "session": "Cookie phiên để đăng nhập"
         },
-        "required": "Bắt buộc",
         "title": "Cookie thiết yếu"
       },
       "examples": "Ví dụ:",
@@ -415,8 +410,6 @@
       "ui-ux": "UI/UX"
     },
     "category": "Danh mục",
-    "communityDescription": "Góp phần định hình tương lai của BackpackerPortal",
-    "communityFeedback": "Phản hồi từ cộng đồng",
     "description": "Mô tả",
     "descriptionPlaceholder": "Mô tả chi tiết phản hồi của bạn; nếu báo lỗi, hãy kèm các bước để tái hiện",
     "details": "Chi tiết phản hồi",
@@ -479,31 +472,6 @@
     "statusLabel": "Trạng thái",
     "visibility": "Các thành viên khác có thể xem và bình chọn góp ý của bạn. Báo cáo bảo mật được giữ riêng tư."
   },
-  "fileUpload": {
-    "authRequiredMessage": "Vui lòng đăng nhập để tải tệp lên",
-    "clearAll": "Xóa tất cả",
-    "dropZoneSubtitle": "Hỗ trợ",
-    "dropZoneTitle": "Kéo tệp vào đây hoặc nhấp để chọn",
-    "fileCategory": {
-      "other": "Khác"
-    },
-    "invalidFiles": "tệp không hợp lệ",
-    "malwareScanEnabled": "Đã bật quét mã độc",
-    "maxFiles": "Số tệp tối đa",
-    "maxSize": "Dung lượng tối đa",
-    "noValidFiles": "Không có tệp hợp lệ",
-    "noValidFilesMessage": "Vui lòng chọn tệp hợp lệ để tải lên",
-    "selectedFiles": "Tệp đã chọn",
-    "unknownError": "Lỗi không xác định",
-    "upload": "Tải lên",
-    "uploaded": "Đã tải lên",
-    "uploadFailed": "Tải lên không thành công",
-    "uploading": "Đang tải lên...",
-    "uploadSuccess": "Tải lên thành công",
-    "uploadSuccessMessage": "Đã tải lên {{count}} tệp",
-    "validFiles": "tệp hợp lệ",
-    "authRequired": "Cần đăng nhập"
-  },
   "footer": {
     "about": {
       "aboutUs": "Về chúng tôi",
@@ -536,32 +504,6 @@
     "popular": "Tìm việc phổ biến"
   },
   "gdpr": {
-    "dataRequest": {
-      "correction": "Chỉnh sửa dữ liệu của tôi",
-      "description": "Mô tả",
-      "descriptionPlaceholder": "Vui lòng mô tả yêu cầu của bạn...",
-      "portability": "Chuyển dữ liệu",
-      "selectType": "Chọn loại yêu cầu",
-      "submit": "Gửi yêu cầu",
-      "type": "Loại yêu cầu",
-      "withdrawal": "Rút lại sự đồng ý",
-      "title": "Yêu cầu về dữ liệu"
-    },
-    "privacySettings": {
-      "analyticsDescription": "Giúp chúng tôi hiểu cách bạn dùng trang web",
-      "communications": "Liên lạc",
-      "communicationsDescription": "Nhận tin cập nhật và thông báo",
-      "cookiePreferences": "Tùy chọn cookie",
-      "dataActions": "Thao tác dữ liệu",
-      "deleteData": "Xóa dữ liệu của tôi",
-      "exportData": "Xuất dữ liệu của tôi",
-      "requestData": "Yêu cầu thay đổi dữ liệu",
-      "save": "Lưu cài đặt",
-      "thirdParty": "Dịch vụ bên thứ ba",
-      "thirdPartyDescription": "Cho phép dịch vụ bên thứ ba hoạt động",
-      "title": "Cài đặt quyền riêng tư",
-      "analytics": "Cookie phân tích"
-    },
     "cookieBanner": {
       "acceptAll": "Chấp nhận tất cả",
       "acceptEssential": "Chỉ cookie thiết yếu",
@@ -729,7 +671,6 @@
     }
   },
   "jobs": {
-    "accommodation": "Chỗ ở",
     "actions": {
       "apply": "Ứng tuyển ngay",
       "messageAuthor": "Nhắn người đăng",
@@ -765,9 +706,6 @@
       "title": "Ứng tuyển",
       "submitting": "Đang gửi..."
     },
-    "author": {
-      "anonymous": "Ẩn danh"
-    },
     "categories": {
       "agriculture": "Nông nghiệp",
       "construction": "Xây dựng",
@@ -794,7 +732,6 @@
         "frequency": "Kỳ trả lương",
         "location": "Địa điểm",
         "locationSalary": "Địa điểm và lương",
-        "salary": "Lương",
         "salaryAmount": "Mức lương",
         "tags": "Thẻ",
         "tagsHelp": "Thêm thẻ phù hợp để người khác dễ tìm thấy tin của bạn",
@@ -877,7 +814,6 @@
       "youAreHere": "Bạn đang ở đây",
       "geoUnsupported": "Thiết bị này không hỗ trợ định vị."
     },
-    "moreTags": "Thêm thẻ khác",
     "my": {
       "badge": "Bảng điều khiển của bạn",
       "description": "Quản lý tin tuyển dụng và đơn ứng tuyển",
@@ -893,20 +829,10 @@
       "extended": "Tin của bạn đã được gia hạn",
       "actForBusiness": "Chứng tỏ bạn đại diện cho một doanh nghiệp"
     },
-    "noJobsDescription": "Thử điều chỉnh từ khóa hoặc bộ lọc",
-    "noJobsFound": "Không tìm thấy việc làm",
     "noResults": {
       "title": "Không tìm thấy tin tuyển dụng",
       "remove": "Bỏ “{{label}}”"
     },
-    "performance": {
-      "info": "Thông tin hiệu năng"
-    },
-    "postedBy": "Người đăng",
-    "search": {
-      "label": "Tìm kiếm"
-    },
-    "searchPlaceholder": "Tìm trong các tin...",
     "resultsTotal_one": "{{formattedCount}} tin tuyển dụng",
     "resultsTotal_other": "{{formattedCount}} tin tuyển dụng",
     "viewList": "Danh sách",
@@ -972,7 +898,6 @@
       "consent": "Khi đăng ký, bạn đồng ý nhận email hằng tuần này. Bạn có thể hủy đăng ký bất cứ lúc nào.",
       "privacy": "Chính sách quyền riêng tư",
       "success": "Bạn đã đăng ký. Chúng tôi gửi email mỗi tuần một lần.",
-      "successUnfiltered": "Bạn đã đăng ký. Tính năng lọc chưa có, nên email hằng tuần sẽ gồm tất cả việc mới.",
       "already": "Địa chỉ này đã đăng ký rồi.",
       "updated": "Địa chỉ này đang nhận email hằng tuần. Để đổi bộ lọc, hãy hủy đăng ký bằng liên kết trong email rồi đăng ký lại tại đây.",
       "invalid": "Nhập địa chỉ email hợp lệ.",
@@ -981,8 +906,6 @@
     "detail": {
       "apply": "Ứng tuyển",
       "safety": "Đừng bao giờ trả tiền để được nhận việc, và đừng gửi tiền hay bản sao giấy tờ tùy thân khi chưa biết rõ nhà tuyển dụng là ai.",
-      "report": "Báo cáo tin này",
-      "reportSubject": "Báo cáo tin tuyển dụng",
       "guide": "Cẩm nang làm việc kết hợp kỳ nghỉ: {{country}}",
       "more": "Việc làm tương tự",
       "expired": "Công việc này không còn tuyển."
@@ -1115,18 +1038,7 @@
       "location": "Địa điểm",
       "maxPrice": "Giá tối đa",
       "minPrice": "Giá tối thiểu",
-      "anyCondition": "Mọi tình trạng",
-      "priceRange": "Khoảng giá",
-      "min": "Từ",
-      "max": "Đến",
-      "anyCurrency": "Mọi loại tiền",
-      "locationPlaceholder": "Thành phố hoặc quốc gia...",
-      "locationExample": "vd: Praha",
-      "vehicleFilters": "Bộ lọc xe",
-      "makeExample": "vd: Toyota, Ford...",
-      "modelExample": "vd: Camry, F-150...",
-      "yearRange": "Khoảng năm",
-      "apply": "Áp dụng bộ lọc"
+      "locationExample": "vd: Praha"
     },
     "form": {
       "addLocation": "Thêm địa điểm",
@@ -1271,7 +1183,6 @@
       "tab": "Cho mượn",
       "buy": "Mua",
       "rent": "Mượn",
-      "forRent": "Có cho mượn",
       "perDay": "{{price}} mỗi ngày",
       "free": "Mượn miễn phí",
       "open": "Đồ đang cho mượn hoặc đã hứa cho người khác. Hãy hoàn tất hoặc hủy lượt đó trước.",
@@ -1310,7 +1221,6 @@
     }
   },
   "messages": {
-    "ariaLabel": "Nhập tin nhắn",
     "badge": "Hộp thư của bạn",
     "conversation": "Cuộc trò chuyện",
     "conversations": "Các cuộc trò chuyện",
@@ -1327,7 +1237,6 @@
     "noMessages": "Chưa có tin nhắn nào.",
     "noConversationsFiltered": "Không có cuộc trò chuyện loại này.",
     "pickConversation": "Chọn một cuộc trò chuyện để bắt đầu nhắn tin.",
-    "placeholder": "Nhập tin nhắn...",
     "restriction": {
       "message": "Bạn cần đăng nhập để xem tin nhắn",
       "title": "Hạn chế truy cập"
@@ -1342,13 +1251,8 @@
     "sendFailed": "Không gửi được tin nhắn"
   },
   "nav": {
-    "community": "Cộng đồng",
-    "communityDesc": "Kết nối với lữ khách",
     "faq": "Câu hỏi thường gặp",
     "jobs": "Việc làm",
-    "jobsDesc": "Tìm việc làm du lịch khắp thế giới",
-    "vehicles": "Xe cộ",
-    "vehiclesDesc": "Mua và bán xe",
     "mobile": {
       "jobs": "Việc làm",
       "guides": "Cẩm nang",
@@ -1376,34 +1280,6 @@
     "more": "Thêm",
     "guestNote": "Không cần tài khoản để tìm hay lưu việc làm."
   },
-  "offline": {
-    "draftMessages": "Soạn nháp tin nhắn (lưu trên máy)",
-    "features": "Khi ngoại tuyến, bạn có thể:",
-    "message": "Vui lòng kiểm tra kết nối internet rồi thử lại.",
-    "retry": "Thử lại",
-    "title": "Bạn đang ngoại tuyến",
-    "viewCached": "Xem các trang đã tải trước đó",
-    "viewProfile": "Xem hồ sơ của bạn"
-  },
-  "performance": {
-    "metrics": {
-      "lastUpdate": "Cập nhật lần cuối",
-      "memory": "Bộ nhớ",
-      "renderTime": "Thời gian kết xuất",
-      "domNodes": "Nút DOM"
-    },
-    "monitor": {
-      "title": "Giám sát hiệu năng"
-    },
-    "status": {
-      "critical": "Nghiêm trọng",
-      "warning": "Cảnh báo",
-      "good": "Tốt"
-    },
-    "suggestions": {
-      "title": "Gợi ý tối ưu"
-    }
-  },
   "profile": {
     "addInterest": "Thêm sở thích",
     "addLanguage": "Thêm ngôn ngữ",
@@ -1412,7 +1288,6 @@
     "bioPlaceholder": "Kể về bản thân và những ước mơ du lịch của bạn...",
     "createProfile": "Tạo hồ sơ",
     "createProfilePrompt": "Tạo hồ sơ để người khác biết ai đang nhắn cho họ.",
-    "createSuccess": "Đã tạo hồ sơ",
     "dateOfBirth": "Ngày sinh",
     "displayName": "Tên hiển thị",
     "displayNamePlaceholder": "Tên người khác sẽ thấy",
@@ -1509,28 +1384,20 @@
     },
     "create": {
       "add": "Thêm",
-      "cancel": "Hủy",
       "create": "Tạo kế hoạch",
-      "creating": "Đang tạo...",
       "destinationPlaceholder": "Thêm điểm đến...",
       "destinations": "Điểm đến",
       "duration": "Thời gian",
       "endDate": "Ngày kết thúc",
-      "errors": {
-        "failed": "Không tạo được kế hoạch du lịch. Vui lòng thử lại.",
-        "invalidDates": "Ngày bắt đầu phải trước ngày kết thúc"
-      },
       "itinerary": "Lịch trình",
       "notes": "Ghi chú và chi tiết",
       "notesLabel": "Ghi chú thêm",
       "notesPlaceholder": "Mô tả chuyến đi, yêu cầu đặc biệt hoặc chi tiết khác...",
-      "participantPlaceholder": "Thêm email người đi cùng...",
       "participants": "Người tham gia",
       "startDate": "Ngày bắt đầu",
       "titlePlaceholder": "vd: Du lịch bụi châu Âu 2024",
       "tripTitle": "Tên chuyến đi",
       "visibility": "Hiển thị và chia sẻ",
-      "visibilityLabel": "Ai có thể xem kế hoạch này?",
       "basicInfo": "Thông tin cơ bản",
       "endBeforeStart": "Ngày kết thúc không được trước ngày bắt đầu.",
       "error": "Không tạo được kế hoạch du lịch. Vui lòng thử lại.",
@@ -1571,7 +1438,6 @@
       "description": "Thử điều chỉnh bộ lọc hoặc tạo kế hoạch du lịch đầu tiên",
       "title": "Không tìm thấy kế hoạch du lịch"
     },
-    "participants": "người tham gia",
     "private": "Riêng tư",
     "public": "Công khai",
     "results": "Đang hiển thị {{count}} kế hoạch du lịch",
@@ -1582,7 +1448,6 @@
       "title": "Được chia sẻ với tôi",
       "badge": "Được chia sẻ"
     },
-    "title": "Lập kế hoạch du lịch",
     "visibility": {
       "private": "Riêng tư",
       "privateDesc": "Chỉ bạn và người được mời mới xem được kế hoạch này",
@@ -1606,7 +1471,6 @@
       "notFound": "Không tìm thấy kế hoạch.",
       "description": "Chi tiết và lịch trình chuyến đi",
       "basics": "Thông tin cơ bản",
-      "saveItinerary": "Lưu lịch trình",
       "noItems": "Chưa có mục nào."
     },
     "participantSearch": {
@@ -1680,10 +1544,6 @@
     "noLogs": "Không tìm thấy nhật ký du lịch"
   },
   "ui": {
-    "drawer": {
-      "close": "Đóng ngăn kéo",
-      "closeMenu": "Đóng menu"
-    },
     "error": {
       "dismiss": "Bỏ qua lỗi"
     },
@@ -1701,11 +1561,7 @@
     "notifications": {
       "ariaLabel": "Thông báo",
       "list": "Danh sách thông báo",
-      "markAllAsRead": "Đánh dấu đã đọc tất cả",
-      "title": "Thông báo"
-    },
-    "tagsInput": {
-      "removeTag": "Xóa thẻ"
+      "markAllAsRead": "Đánh dấu đã đọc tất cả"
     },
     "share": {
       "copied": "Đã sao chép liên kết",
@@ -1729,7 +1585,6 @@
       "next": "Trang chiếu sau"
     },
     "image": {
-      "loadError": "Không tải được hình ảnh",
       "add": "Thêm ảnh",
       "preview": "Xem trước {{number}}"
     }

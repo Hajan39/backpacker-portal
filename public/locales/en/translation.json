@@ -118,7 +118,6 @@
   "common": {
     "accepting": "Accepting...",
     "add": "Add",
-    "adding": "Adding...",
     "all": "All",
     "apply": "Apply",
     "authRequired": "Authentication Required",
@@ -144,7 +143,6 @@
     "loginRequired": "Please log in to view your listings",
     "noItemsFound": "No items found",
     "noListingsFound": "No listings found",
-    "noResults": "No items found",
     "notifications": {
       "loadError": "Failed to load notifications.",
       "markAsReadError": "Failed to mark notifications as read.",
@@ -157,7 +155,6 @@
     "otherParty": "Other Party",
     "rejecting": "Rejecting...",
     "results": "Showing {{count}} items",
-    "sending": "Sending...",
     "submitting": "Submitting...",
     "remove": "Remove",
     "retry": "Try again",
@@ -171,7 +168,6 @@
     "success": "Success",
     "you": "You",
     "tryAgain": "Please try again",
-    "clear": "Clear",
     "unknown": "Unknown",
     "loadMore": "Load More",
     "endOfList": "You've reached the end of the list",
@@ -349,7 +345,6 @@
           "security": "Security cookies",
           "session": "Session cookies for login"
         },
-        "required": "Required",
         "title": "Essential cookies"
       },
       "examples": "Examples:",
@@ -415,8 +410,6 @@
       "ui-ux": "UI/UX"
     },
     "category": "Category",
-    "communityDescription": "Help shape the future of BackpackerPortal",
-    "communityFeedback": "Community Feedback",
     "description": "Description",
     "descriptionPlaceholder": "Detailed description of your feedback, including steps to reproduce if it's a bug report",
     "details": "Feedback Details",
@@ -479,31 +472,6 @@
     "statusLabel": "Status",
     "visibility": "Other members can see and vote on your feedback. Security reports stay private."
   },
-  "fileUpload": {
-    "authRequiredMessage": "Please sign in to upload files",
-    "clearAll": "Clear All",
-    "dropZoneSubtitle": "Supports",
-    "dropZoneTitle": "Drop files here or click to browse",
-    "fileCategory": {
-      "other": "Other"
-    },
-    "invalidFiles": "invalid files",
-    "malwareScanEnabled": "Malware scanning enabled",
-    "maxFiles": "Max files",
-    "maxSize": "Max size",
-    "noValidFiles": "No valid files",
-    "noValidFilesMessage": "Please select valid files to upload",
-    "selectedFiles": "Selected Files",
-    "unknownError": "Unknown error",
-    "upload": "Upload",
-    "uploaded": "Uploaded",
-    "uploadFailed": "Upload failed",
-    "uploading": "Uploading...",
-    "uploadSuccess": "Upload successful",
-    "uploadSuccessMessage": "Successfully uploaded {{count}} file(s)",
-    "validFiles": "valid files",
-    "authRequired": "Authentication required"
-  },
   "footer": {
     "about": {
       "aboutUs": "About Us",
@@ -536,32 +504,6 @@
     "popular": "Popular job searches"
   },
   "gdpr": {
-    "dataRequest": {
-      "correction": "Correct My Data",
-      "description": "Description",
-      "descriptionPlaceholder": "Please describe your request...",
-      "portability": "Data Portability",
-      "selectType": "Select request type",
-      "submit": "Submit Request",
-      "type": "Request Type",
-      "withdrawal": "Withdraw Consent",
-      "title": "Data Request"
-    },
-    "privacySettings": {
-      "analyticsDescription": "Help us understand how you use our website",
-      "communications": "Communications",
-      "communicationsDescription": "Receive updates and notifications",
-      "cookiePreferences": "Cookie Preferences",
-      "dataActions": "Data Actions",
-      "deleteData": "Delete My Data",
-      "exportData": "Export My Data",
-      "requestData": "Request Data Changes",
-      "save": "Save Settings",
-      "thirdParty": "Third-Party Services",
-      "thirdPartyDescription": "Allow third-party services to function",
-      "title": "Privacy Settings",
-      "analytics": "Analytics Cookies"
-    },
     "cookieBanner": {
       "acceptAll": "Accept all",
       "acceptEssential": "Essential Only",
@@ -729,7 +671,6 @@
     }
   },
   "jobs": {
-    "accommodation": "Accommodation",
     "actions": {
       "apply": "Apply Now",
       "messageAuthor": "Message Author",
@@ -765,9 +706,6 @@
       "title": "Apply for Job",
       "submitting": "Submitting..."
     },
-    "author": {
-      "anonymous": "Anonymous"
-    },
     "categories": {
       "agriculture": "Agriculture",
       "construction": "Construction",
@@ -794,7 +732,6 @@
         "frequency": "Frequency",
         "location": "Location",
         "locationSalary": "Location & Salary",
-        "salary": "Salary",
         "salaryAmount": "Salary Amount",
         "tags": "Tags",
         "tagsHelp": "Add relevant tags to help others find your job offer",
@@ -877,7 +814,6 @@
       "youAreHere": "You are here",
       "geoUnsupported": "Location isn't available on this device."
     },
-    "moreTags": "More tags",
     "my": {
       "badge": "Your Dashboard",
       "description": "Manage your job offers and applications",
@@ -893,20 +829,10 @@
       "extended": "Your ad has been extended",
       "actForBusiness": "Show that you act for a business"
     },
-    "noJobsDescription": "Try adjusting your search or filters",
-    "noJobsFound": "No jobs found",
     "noResults": {
       "title": "No job offers found",
       "remove": "Remove “{{label}}”"
     },
-    "performance": {
-      "info": "Performance information"
-    },
-    "postedBy": "Posted by",
-    "search": {
-      "label": "Search"
-    },
-    "searchPlaceholder": "Search in offers...",
     "resultsTotal_one": "{{formattedCount}} job offer",
     "resultsTotal_other": "{{formattedCount}} job offers",
     "viewList": "List",
@@ -972,7 +898,6 @@
       "consent": "By signing up you agree to receive this weekly email. You can unsubscribe at any time.",
       "privacy": "Privacy Policy",
       "success": "You're subscribed. We email once a week.",
-      "successUnfiltered": "You're subscribed. Filtering isn't available yet, so the weekly email will include all new jobs.",
       "already": "This address is already subscribed.",
       "updated": "This address already gets the weekly email. To change its filters, unsubscribe using the link in the email and sign up again here.",
       "invalid": "Enter a valid email address.",
@@ -981,8 +906,6 @@
     "detail": {
       "apply": "Apply",
       "safety": "Never pay to get a job, and don't send money or copies of your ID before you know who the employer is.",
-      "report": "Report this job",
-      "reportSubject": "Job report",
       "guide": "Working holiday guide: {{country}}",
       "more": "More jobs like this",
       "expired": "This job is no longer open."
@@ -1115,18 +1038,7 @@
       "location": "Location",
       "maxPrice": "Max Price",
       "minPrice": "Min Price",
-      "anyCondition": "Any condition",
-      "priceRange": "Price Range",
-      "min": "Min",
-      "max": "Max",
-      "anyCurrency": "Any currency",
-      "locationPlaceholder": "City or country...",
-      "locationExample": "e.g. Prague",
-      "vehicleFilters": "Vehicle Filters",
-      "makeExample": "e.g. Toyota, Ford...",
-      "modelExample": "e.g. Camry, F-150...",
-      "yearRange": "Year Range",
-      "apply": "Apply Filters"
+      "locationExample": "e.g. Prague"
     },
     "form": {
       "addLocation": "Add Location",
@@ -1271,7 +1183,6 @@
       "tab": "Lending",
       "buy": "Buy",
       "rent": "Borrow",
-      "forRent": "For rent",
       "perDay": "{{price}} per day",
       "free": "Free to borrow",
       "open": "This thing is lent or promised to somebody. Finish or cancel that loan first.",
@@ -1310,7 +1221,6 @@
     }
   },
   "messages": {
-    "ariaLabel": "Type a message",
     "badge": "Your Inbox",
     "conversation": "Conversation",
     "conversations": "Conversations",
@@ -1327,7 +1237,6 @@
     "noMessages": "No messages yet.",
     "noConversationsFiltered": "No conversations of this type.",
     "pickConversation": "Select a conversation to start chatting.",
-    "placeholder": "Type a message...",
     "restriction": {
       "message": "You need to be logged in to access messages",
       "title": "Access Restricted"
@@ -1342,13 +1251,8 @@
     "sendFailed": "Failed to send message"
   },
   "nav": {
-    "community": "Community",
-    "communityDesc": "Connect with travelers",
     "faq": "FAQ",
     "jobs": "Job Offers",
-    "jobsDesc": "Find travel jobs worldwide",
-    "vehicles": "Vehicles",
-    "vehiclesDesc": "Buy and sell vehicles",
     "mobile": {
       "jobs": "Jobs",
       "guides": "Guides",
@@ -1375,34 +1279,6 @@
     "saved": "Saved jobs",
     "more": "More",
     "guestNote": "No account needed to search or save jobs."
-  },
-  "offline": {
-    "draftMessages": "Draft messages (saved locally)",
-    "features": "While offline, you can:",
-    "message": "Please check your internet connection and try again.",
-    "retry": "Try Again",
-    "title": "You're offline",
-    "viewCached": "View previously loaded pages",
-    "viewProfile": "View your profile"
-  },
-  "performance": {
-    "metrics": {
-      "lastUpdate": "Last Update",
-      "memory": "Memory",
-      "renderTime": "Render Time",
-      "domNodes": "DOM Nodes"
-    },
-    "monitor": {
-      "title": "Performance Monitor"
-    },
-    "status": {
-      "critical": "Critical",
-      "warning": "Warning",
-      "good": "Good"
-    },
-    "suggestions": {
-      "title": "Optimization Suggestions"
-    }
   },
   "privacy": {
     "contact": {
@@ -1591,7 +1467,6 @@
     "bioPlaceholder": "Tell us about yourself and your travel dreams...",
     "createProfile": "Create Profile",
     "createProfilePrompt": "Create a profile so that others know who is writing to them.",
-    "createSuccess": "Profile created successfully",
     "dateOfBirth": "Date of Birth",
     "displayName": "Display Name",
     "displayNamePlaceholder": "How others will see you",
@@ -1813,28 +1688,20 @@
     },
     "create": {
       "add": "Add",
-      "cancel": "Cancel",
       "create": "Create Plan",
-      "creating": "Creating...",
       "destinationPlaceholder": "Add destination...",
       "destinations": "Destinations",
       "duration": "Duration",
       "endDate": "End Date",
-      "errors": {
-        "failed": "Failed to create travel plan. Please try again.",
-        "invalidDates": "Start date must be before end date"
-      },
       "itinerary": "Itinerary",
       "notes": "Notes & Details",
       "notesLabel": "Additional Notes",
       "notesPlaceholder": "Describe your trip, special requirements, or any other details...",
-      "participantPlaceholder": "Add participant email...",
       "participants": "Participants",
       "startDate": "Start Date",
       "titlePlaceholder": "e.g. Backpacking Europe 2024",
       "tripTitle": "Trip Title",
       "visibility": "Visibility & Sharing",
-      "visibilityLabel": "Who can see this plan?",
       "basicInfo": "Basic Information",
       "endBeforeStart": "The end date must not be before the start date.",
       "error": "Could not create the travel plan. Please try again.",
@@ -1875,7 +1742,6 @@
       "description": "Try adjusting your filters or create your first travel plan",
       "title": "No travel plans found"
     },
-    "participants": "participants",
     "private": "Private",
     "public": "Public",
     "results": "Travel plans: {{count}}",
@@ -1886,7 +1752,6 @@
       "title": "Shared with me",
       "badge": "Shared"
     },
-    "title": "Travel Planning",
     "visibility": {
       "private": "Private",
       "privateDesc": "Only you and invited participants can see this plan",
@@ -1910,7 +1775,6 @@
       "notFound": "Plan not found.",
       "description": "Trip details and itinerary",
       "basics": "Basics",
-      "saveItinerary": "Save itinerary",
       "noItems": "No items."
     },
     "participantSearch": {
@@ -1984,10 +1848,6 @@
     "noLogs": "No travel logs found"
   },
   "ui": {
-    "drawer": {
-      "close": "Close drawer",
-      "closeMenu": "Close menu"
-    },
     "error": {
       "dismiss": "Dismiss error"
     },
@@ -2005,11 +1865,7 @@
     "notifications": {
       "ariaLabel": "Notifications",
       "list": "Notifications list",
-      "markAllAsRead": "Mark all as read",
-      "title": "Notifications"
-    },
-    "tagsInput": {
-      "removeTag": "Remove tag"
+      "markAllAsRead": "Mark all as read"
     },
     "share": {
       "copied": "Link copied",
@@ -2033,7 +1889,6 @@
       "next": "Next slide"
     },
     "image": {
-      "loadError": "Image failed to load",
       "add": "Add image",
       "preview": "Preview {{number}}"
     }
