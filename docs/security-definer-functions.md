@@ -37,7 +37,7 @@ table and in the list in the first of them.
 | `member_portfolio` | everybody | A member id | Experience in the sections the member switched on, public stories and checked employers when switched on, whether search engines may keep the profile | Same as the profile; entries taken down are left out | OK |
 | `member_trust` | everybody | A member id | Month of joining, whether the e-mail is confirmed, ratings; the number of deals only when the member shows it | Same as the profile | OK |
 | `rental_busy_days` | everybody | A listing id | Taken days, without who or why | Listing is offered | OK |
-| `subscribe_newsletter` | everybody | E-mail, language, filter | Whether this is a new address or "already" subscribed | Double opt-in | Accepted, see below |
+| `subscribe_newsletter` | everybody | E-mail, language, filter | That an e-mail is on its way. Only the owner of the account learns that they subscribe already | Double opt-in | OK |
 | `private.can_manage_group_members` | members | A group id | Yes/no about the caller | `auth.uid()` | OK |
 | `private.is_group_admin` | members | A group id | Yes/no about the caller | `auth.uid()` | OK |
 | `private.is_group_member` | members | A group id | Yes/no about the caller | `auth.uid()` | OK |
@@ -110,10 +110,10 @@ table and in the list in the first of them.
    over the address of the first. Fixed in #28.
 3. **Number of invited friends** of hidden and deleted members (low). Fixed.
 4. **E-mail after a withdrawn application** (low). Fixed.
-5. **"Already subscribed"** (low, accepted). `subscribe_newsletter` tells anybody
-   who enters an address whether it already gets the weekly e-mail. Hiding it
-   would leave people who sign up twice waiting for a confirmation that never
-   comes. If it should go, the server has to send them an e-mail instead.
+5. **"Already subscribed"** (low). `subscribe_newsletter` told anybody who
+   entered an address whether it gets the weekly e-mail. Fixed in
+   `20261226500000_newsletter_same_answer.sql`: the answer is the same for every
+   address, except for the member it belongs to.
 6. **`search_path` without `pg_temp`** (hardening). Members cannot create
    temporary tables over the API, so it could not be used. Fixed.
 
