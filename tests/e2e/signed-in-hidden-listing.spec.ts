@@ -64,12 +64,13 @@ test("admin-hidden listings no longer expose locations or vehicle details", asyn
         .eq("listing_id", id)
     );
 
-  // A visible listing exposes the same public fields as before.
+  // A visible listing shows its place and car. The VIN is kept elsewhere, for
+  // the owner alone.
   expect(await location(anonymous())).toEqual([
     { latitude: 50, longitude: 15 },
   ]);
   expect(await vehicle(anonymous())).toEqual([
-    { vin: "1ABCDEFGHJKLMNPRS", make: "Test Make", model: "Test Model" },
+    { vin: null, make: "Test Make", model: "Test Model" },
   ]);
 
   await done(
@@ -91,8 +92,13 @@ test("admin-hidden listings no longer expose locations or vehicle details", asyn
     { latitude: 50, longitude: 15 },
   ]);
   expect(await vehicle(owner.db)).toEqual([
-    { vin: "1ABCDEFGHJKLMNPRS", make: "Test Make", model: "Test Model" },
+    { vin: null, make: "Test Make", model: "Test Model" },
   ]);
+
+  const vins = (db: typeof owner.db) =>
+    must(db.from("listing_vins").select("vin").eq("listing_id", id));
+  expect(await vins(owner.db)).toEqual([{ vin: "1ABCDEFGHJKLMNPRS" }]);
+  expect(await vins(reader.db)).toEqual([]);
 
   // Restoring the listing makes the public details available again.
   await done(
