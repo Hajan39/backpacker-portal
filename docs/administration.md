@@ -28,9 +28,15 @@ it only when it is typed whole. In a report they see a copy of the reported thin
 ## Hiding
 
 The author gets a notification with the reason, can still see and edit the thing
-and cannot publish it again. Putting it back returns it to where it was: an advert
+and cannot publish it again. When the author changes a hidden story or plan, it
+counts as private: administrators do not see the new text, and putting it back only
+lets the author publish it. Otherwise putting it back returns it to where it was: an advert
 with its price and lending, a review to approved or waiting. A ride stays
-cancelled, because its passengers were told. An advert in the middle of a handover
+cancelled, because its passengers were told. Hidden jobs and rides cannot be opened by their address either, except by the
+author and by those who applied or have a seat. Jobs from other sites are hidden
+in the same way; the programs that sort them cannot list them again.
+
+An advert in the middle of a handover
 cannot be hidden until the handover ends.
 
 Photos stay in the storage under their long random address. Somebody who saved
@@ -45,7 +51,7 @@ uploads and paid adverts. We do not ban the sign-in, so that they learn the reas
 and keep the rights they have by law.
 
 Open handovers, offers, requests and seats in rides are cancelled. What is
-already lent goes on, so that the other side can close it. With the box ticked,
+already lent goes on: a blocked member can still confirm that it came back. With the box ticked,
 everything they published is hidden and comes back with the end of the block.
 Paid promotion of a hidden advert is not returned by itself: do that in Stripe.
 
@@ -60,7 +66,7 @@ have it. A test lists the tables without it.
 
 ## Rights
 
-Only another administrator gives or takes them, so at least one always remains.
+Only another administrator gives or takes them, and the last administrator cannot delete the account, so one always remains.
 Nobody changes their own, and an administrator cannot be blocked before losing
 the rights. All others get a notification. The first administrator is set in the
 SQL editor of Supabase:
@@ -75,4 +81,5 @@ An administrator should have a password used nowhere else.
 
 It says who did what to whom and why. Nobody can add, change or delete a line,
 not even with the key of the server. Lines go after three years. When a member
-deletes the account, the line stays without them.
+deletes the account, the line stays without them. Of an administrator who left,
+only the number of the account stays.

@@ -3,8 +3,8 @@
 -- functions and triggers; the policies it drops let an administrator write
 -- past the log or read private stories, and no page used them.
 --
--- Going back: drop the triggers refuse_blocked_account and keep_hidden, the
--- policies named *_not_hidden and blocked_add_no_files, the functions admin_*
+-- Going back: drop the triggers refuse_blocked_account, keep_hidden, keep_id and
+-- keep_an_admin, the policies named *_not_hidden and blocked_*_no_files, the functions admin_*
 -- and the three tables, then run decide_report and take_down from
 -- 20261225100000 again.
 
@@ -12,7 +12,8 @@
 
 create table public.admin_log (
   id bigint generated always as identity primary key,
-  actor_id uuid references public.users(id) on delete set null,
+  -- No reference: whoever deletes the account does not delete the trace.
+  actor_id uuid,
   action text not null,
   target_type text not null,
   target_id text,
@@ -53,6 +54,8 @@ create table public.hidden_items (
   -- True when it went with the whole account and comes back with it.
   with_account boolean not null default false,
   before jsonb not null default '{}'::jsonb,
+  -- Its owner wrote in it since, so it may be private now.
+  touched boolean not null default false,
   created_at timestamptz not null default now(),
   primary key (item_type, item_id)
 );
@@ -97,7 +100,13 @@ create function private.refuse_blocked_account() returns trigger
 language plpgsql security definer set search_path to ''
 as $$
 begin
-  if public.is_end_user_request() and private.is_account_blocked(auth.uid()) then
+  if not public.is_end_user_request() or auth.uid() is null then
+    return null;
+  end if;
+  -- A block waits for what is being written, and what comes later waits for it.
+  perform pg_advisory_xact_lock_shared(hashtextextended('member:' || auth.uid(), 0));
+  if private.is_account_blocked(auth.uid())
+     and coalesce(current_setting('app.closes_rental', true), '') <> 'yes' then
     raise exception 'account_blocked' using errcode = '42501';
   end if;
   return null;
@@ -150,6 +159,67 @@ create policy blocked_change_no_files on storage.objects as restrictive
   for update to authenticated
   using (not private.is_account_blocked((select auth.uid())));
 
+-- What is lent has to come back, also from and to a blocked member.
+create or replace function public.advance_rental(p_rental uuid, p_to text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $$
+declare
+  me uuid := auth.uid();
+  rental public.rentals;
+  today date := private.latest_today();
+begin
+  perform 1 from public.listings l
+  join public.rentals r on r.listing_id = l.id
+  where r.id = p_rental and me in (r.owner_id, r.borrower_id)
+  for no key update of l;
+  select * into rental from public.rentals r
+  where r.id = p_rental and me in (r.owner_id, r.borrower_id) for update;
+  if rental.id is null then
+    raise exception 'rental_not_found' using errcode = '42501';
+  end if;
+  -- A blocked member still gives back and takes back what is lent. Only the
+  -- database can set this, and it ends with this request.
+  if p_to in ('returned', 'completed') and rental.status in ('active', 'returned') then
+    perform set_config('app.closes_rental', 'yes', true);
+  end if;
+
+  if p_to = 'active' and rental.status = 'approved' and me = rental.owner_id then
+    if rental.first_day > today then
+      raise exception 'rental_early' using errcode = '23514';
+    end if;
+    begin
+      update public.rentals set status = 'active', status_since = now() where id = p_rental;
+    exception when unique_violation then
+      raise exception 'rental_still_out' using errcode = '23514';
+    end;
+    perform private.log_rental(p_rental, rental.listing_id, 'active');
+    perform private.tell_about_rental(rental.borrower_id, p_rental, 'rental_active', rental.title);
+  elsif p_to = 'returned' and rental.status = 'active' and me = rental.borrower_id then
+    update public.rentals set status = 'returned', status_since = now() where id = p_rental;
+    perform private.log_rental(p_rental, rental.listing_id, 'returned');
+    perform private.tell_about_rental(rental.owner_id, p_rental, 'rental_returned', rental.title);
+  elsif p_to = 'completed' and rental.status in ('active', 'returned') and me = rental.owner_id then
+    if rental.status = 'active' then
+      perform private.log_rental(p_rental, rental.listing_id, 'returned');
+    end if;
+    update public.rentals
+    set status = 'completed', status_since = now(), handover_note = null
+    where id = p_rental;
+    perform private.free_rest(p_rental);
+    perform private.log_rental(p_rental, rental.listing_id, 'completed');
+    perform private.tell_about_rental(rental.borrower_id, p_rental, 'rental_completed', rental.title);
+  elsif rental.status = p_to then
+    -- The same click again.
+    return;
+  else
+    raise exception 'rental_state' using errcode = '23514';
+  end if;
+end;
+$$;
+
 -- Everything members publish --------------------------------------------------
 
 -- Only what others can see on the site, or could before it was hidden. Private
@@ -168,14 +238,15 @@ as $$
     or l.status::text in ('for_sale', 'pending_transfer')
     or exists (select 1 from public.listing_rentals r where r.listing_id = l.id and r.active))
   union all
-  select j.id, j.author_id, j.title || ', ' || j.company, j.description, j.created_at,
+  -- Jobs from other sites belong to no member.
+  select j.id, case when j.source is null then j.author_id end, j.title || ', ' || j.company, j.description, j.created_at,
     case when h.item_id is not null then 'hidden'
          when j.closed_at is not null or j.valid_until < current_date then 'ended'
          else 'live' end,
     '/marketplace/jobs/' || j.id
   from public.jobs j
-  left join public.hidden_items h on h.item_type = 'job' and h.item_id = j.id
-  where p_type = 'job' and j.source is null
+  left join public.hidden_items h on h.item_type = p_type and h.item_id = j.id
+  where p_type = case when j.source is null then 'job' else 'imported_job' end
   union all
   select r.id, r.driver_id, r.from_town || ' - ' || r.to_town || ', ' || r.departure_date,
     r.note, r.created_at,
@@ -187,13 +258,15 @@ as $$
   left join public.hidden_items h on h.item_type = 'ride' and h.item_id = r.id
   where p_type = 'ride'
   union all
-  select g.id, g.user_id, g.title, g.content, g.created_at,
+  select g.id, g.user_id, case when h.touched then h.title else g.title end,
+    case when not coalesce(h.touched, false) then g.content end, g.created_at,
     case when h.item_id is not null then 'hidden' else 'live' end, '/travel-logs/' || g.id
   from public.travel_logs g
   left join public.hidden_items h on h.item_type = 'story' and h.item_id = g.id
   where p_type = 'story' and (g.visibility = 'PUBLIC' or h.item_id is not null)
   union all
-  select p.id, p.owner_id, p.title, p.notes, p.created_at,
+  select p.id, p.owner_id, case when h.touched then h.title else p.title end,
+    case when not coalesce(h.touched, false) then p.notes end, p.created_at,
     case when h.item_id is not null then 'hidden' else 'live' end, '/travel/' || p.id
   from public.travel_plans p
   left join public.hidden_items h on h.item_type = 'plan' and h.item_id = p.id
@@ -249,7 +322,7 @@ $$;
 create function private.content_types() returns text[]
 language sql immutable set search_path to ''
 as $$
-  select array['listing', 'job', 'ride', 'story', 'plan', 'question', 'answer',
+  select array['listing', 'job', 'imported_job', 'ride', 'story', 'plan', 'question', 'answer',
     'question_comment', 'member_review', 'employer_review', 'experience',
     'feedback', 'feedback_comment'];
 $$;
@@ -274,7 +347,7 @@ declare
   was jsonb := '{}'::jsonb;
 begin
   select c.* into item from private.site_content(p_type) c where c.id = p_id;
-  if item.id is null or item.state not in ('live', 'waiting') then
+  if item.id is null or item.state = 'hidden' then
     return false;
   end if;
   perform private.act_as_site();
@@ -295,9 +368,11 @@ begin
     update public.listing_sales set status = 'cancelled'
     where listing_id = p_id and status::text = 'active';
     update public.listings set status = 'owned' where id = p_id and status::text = 'for_sale';
-  elsif p_type = 'job' then
-    update public.jobs set listed = false, closed_at = now() where id = p_id;
-  elsif p_type = 'ride' then
+  elsif p_type in ('job', 'imported_job') then
+    select jsonb_build_object('listed', j.listed, 'closed_at', j.closed_at) into was
+    from public.jobs j where j.id = p_id;
+    update public.jobs set listed = false, closed_at = coalesce(closed_at, now()) where id = p_id;
+  elsif p_type = 'ride' and item.state = 'live' then
     update public.rides set cancelled_at = now() where id = p_id;
   elsif p_type = 'story' then
     update public.travel_logs set visibility = 'PRIVATE' where id = p_id;
@@ -326,7 +401,7 @@ begin
           nullif(btrim(p_reason), ''), p_with_account, was)
   on conflict (item_type, item_id) do update
   set reason = excluded.reason, with_account = excluded.with_account,
-      before = excluded.before, created_at = now();
+      before = excluded.before, touched = false, created_at = now();
   perform private.log_admin(p_actor, 'hidden', p_type, p_id::text, item.owner_id,
     item.title, p_reason);
   -- One message says that an account was blocked; not one for every thing.
@@ -346,6 +421,8 @@ as $$
 declare
   item record;
   kept public.hidden_items;
+  -- Changed by its owner since: nobody else decides that others read it.
+  yours boolean;
 begin
   select c.* into item from private.site_content(p_type) c where c.id = p_id;
   if item.id is null or item.state <> 'hidden' then
@@ -361,6 +438,9 @@ begin
   perform private.act_as_site();
   delete from public.hidden_items h
   where h.item_type = p_type and h.item_id = p_id returning * into kept;
+  yours := coalesce(kept.touched, false) or (p_type = 'plan' and exists (
+    select 1 from public.travel_plan_stops t
+    where t.plan_id = p_id and t.updated_at > kept.created_at));
 
   if p_type = 'listing' then
     if kept.before ->> 'owner' = item.owner_id::text then
@@ -374,11 +454,12 @@ begin
         update public.listing_rentals set active = true where listing_id = p_id;
       end if;
     end if;
-  elsif p_type = 'job' then
-    update public.jobs set listed = true, closed_at = null where id = p_id;
-  elsif p_type = 'story' then
+  elsif p_type in ('job', 'imported_job') then
+    update public.jobs set listed = coalesce((kept.before ->> 'listed')::boolean, true),
+      closed_at = (kept.before ->> 'closed_at')::timestamptz where id = p_id;
+  elsif p_type = 'story' and not yours then
     update public.travel_logs set visibility = 'PUBLIC' where id = p_id;
-  elsif p_type = 'plan' then
+  elsif p_type = 'plan' and not yours then
     update public.travel_plans set visibility = 'PUBLIC' where id = p_id;
   elsif p_type = 'question' then
     update public.questions set hidden_at = null where id = p_id;
@@ -400,7 +481,8 @@ begin
   perform private.log_admin(p_actor, 'restored', p_type, p_id::text, item.owner_id,
     item.title, p_note);
   if not p_with_account and item.owner_id is distinct from p_actor then
-    perform public.notify_member(item.owner_id, 'hidden:' || p_id, 'content_restored',
+    perform public.notify_member(item.owner_id, 'hidden:' || p_id,
+      case when yours then 'content_released' else 'content_restored' end,
       jsonb_build_object('title', left(item.title, 120)), item.link);
   end if;
   return true;
@@ -421,6 +503,10 @@ begin
                  where h.item_type = kind and h.item_id = (row_now ->> tg_argv[1])::uuid) then
     raise exception 'hidden_by_moderator' using errcode = '42501';
   end if;
+  if tg_op = 'UPDATE' and kind in ('story', 'plan') and public.is_end_user_request() then
+    update public.hidden_items h set touched = true
+    where h.item_type = kind and h.item_id = (row_now ->> tg_argv[1])::uuid and not h.touched;
+  end if;
   return new;
 end;
 $$;
@@ -435,32 +521,71 @@ create trigger keep_hidden before insert or update on public.travel_logs
 create trigger keep_hidden before insert or update on public.travel_plans
   for each row execute function private.keep_hidden('plan', 'id', 'visibility');
 
+-- A thing with another number would be another thing, past the lines above.
+create function private.keep_id() returns trigger
+language plpgsql set search_path to ''
+as $$
+begin
+  if new.id is distinct from old.id and public.is_end_user_request() then
+    raise exception 'The id stays' using errcode = '42501';
+  end if;
+  return new;
+end;
+$$;
+do $$
+declare name text;
+begin
+  foreach name in array array['listings', 'listing_sales', 'jobs', 'rides', 'travel_logs',
+    'travel_plans', 'questions', 'question_answers', 'question_comments', 'reviews',
+    'employer_reviews', 'member_experiences', 'feedback', 'feedback_comments'] loop
+    execute format('create trigger keep_id before update on public.%I
+      for each row execute function private.keep_id()', name);
+  end loop;
+end;
+$$;
+
+-- The programs that sort imported jobs do not know what was hidden.
+create function private.keep_job_hidden() returns trigger
+language plpgsql security definer set search_path to ''
+as $$
+begin
+  if new.listed and exists (select 1 from public.hidden_items h
+      where h.item_type in ('job', 'imported_job') and h.item_id = new.id) then
+    new.listed := false;
+  end if;
+  return new;
+end;
+$$;
+create trigger keep_hidden before update on public.jobs
+  for each row execute function private.keep_job_hidden();
+
 -- Feedback has no state of its own to switch off, so readers do not get it.
+-- And whoever keeps the address of a job or a ride could still open it.
+-- Its owner and those who already deal with them go on seeing it.
 create function private.hidden_ids(p_type text) returns uuid[]
 language sql stable security definer set search_path to ''
 as $$
   select coalesce(array_agg(h.item_id), '{}'::uuid[])
-  from public.hidden_items h where h.item_type = p_type;
+  from public.hidden_items h
+  where (h.item_type = p_type or (p_type = 'job' and h.item_type = 'imported_job'))
+    and (h.owner_id = (select auth.uid())) is not true
+    and not (p_type = 'job' and exists (select 1 from public.applications a
+      where a.job_id = h.item_id and a.applicant_id = (select auth.uid())))
+    and not (p_type = 'ride' and exists (select 1 from public.ride_requests q
+      where q.ride_id = h.item_id and q.member_id = (select auth.uid())));
 $$;
 create policy feedback_not_hidden on public.feedback as restrictive for select
-  using (user_id = (select auth.uid()) or id <> all ((select private.hidden_ids('feedback'))::uuid[]));
+  using (id <> all ((select private.hidden_ids('feedback'))::uuid[]));
 create policy feedback_comments_not_hidden on public.feedback_comments as restrictive for select
-  using (user_id = (select auth.uid())
-         or id <> all ((select private.hidden_ids('feedback_comment'))::uuid[]));
+  using (id <> all ((select private.hidden_ids('feedback_comment'))::uuid[]));
+create policy jobs_not_hidden on public.jobs as restrictive for select
+  using (id <> all ((select private.hidden_ids('job'))::uuid[]));
+create policy rides_not_hidden on public.rides as restrictive for select
+  using (id <> all ((select private.hidden_ids('ride'))::uuid[]));
 
 -- Reports use the same way of hiding -------------------------------------------
 
-create or replace function private.take_down(p_type text, p_id uuid) returns void
-language plpgsql security definer set search_path to ''
-as $$
-begin
-  if p_type = 'employer_review' or p_type <> all (private.content_types()) then
-    raise exception 'cannot_take_down' using errcode = '23514';
-  end if;
-  perform private.hide_item(auth.uid(), p_type, p_id, null);
-end;
-$$;
-
+drop function private.take_down(text, uuid);
 drop function public.decide_report(uuid, timestamptz, text, text, boolean);
 create function public.decide_report(p_report uuid, p_seen timestamptz, p_status text,
   p_note text default null, p_take_down boolean default false, p_reason text default null)
@@ -470,6 +595,7 @@ as $$
 declare
   me uuid := private.require_admin();
   item public.reports;
+  kind text;
 begin
   if p_status is null or p_status not in ('open', 'escalated', 'resolved', 'dismissed') then
     raise exception 'Unknown status' using errcode = '23514';
@@ -497,7 +623,15 @@ begin
        or item.target_type <> all (private.content_types()) then
       raise exception 'cannot_take_down' using errcode = '23514';
     end if;
-    perform private.hide_item(me, item.target_type, item.target_id, p_reason);
+    kind := case when item.target_type = 'job' and exists (select 1 from public.jobs j
+      where j.id = item.target_id and j.source is not null)
+      then 'imported_job' else item.target_type end;
+    -- Never written down as taken down when it was not.
+    if not private.hide_item(me, kind, item.target_id, p_reason)
+       and not exists (select 1 from private.site_content(kind) c
+                       where c.id = item.target_id and c.state = 'hidden') then
+      raise exception 'nothing_to_hide' using errcode = '23514';
+    end if;
   end if;
 end;
 $$;
@@ -721,6 +855,7 @@ declare
 begin
   perform private.require_admin();
   perform pg_advisory_xact_lock(hashtextextended('admin_members', 0));
+  perform pg_advisory_xact_lock(hashtextextended('member:' || p_member, 0));
   me := auth.uid();
   if not exists (select 1 from public.users u where u.id = me and u.role = 'ADMIN') then
     raise exception 'Only for administrators' using errcode = '42501';
@@ -891,6 +1026,22 @@ begin
   from public.users u where u.role = 'ADMIN' and u.deleted_at is null and u.id <> me;
 end;
 $$;
+
+-- Somebody has to remain, also when administrators delete their accounts.
+create function private.keep_an_admin() returns trigger
+language plpgsql security definer set search_path to ''
+as $$
+begin
+  perform pg_advisory_xact_lock(hashtextextended('admin_members', 0));
+  if not exists (select 1 from public.users u
+                 where u.role = 'ADMIN' and u.deleted_at is null and u.id <> old.id) then
+    raise exception 'last_admin' using errcode = '23514';
+  end if;
+  return old;
+end;
+$$;
+create trigger keep_an_admin before delete on public.users
+  for each row when (old.role = 'ADMIN') execute function private.keep_an_admin();
 
 -- An offensive picture or text of a profile. It cannot be put back.
 create function public.admin_clean_profile(p_member uuid, p_parts text[], p_reason text)
@@ -1072,7 +1223,7 @@ begin
        or (n.nspname = 'private' and p.proname in ('require_admin', 'log_admin',
              'is_account_blocked', 'refuse_blocked_account', 'blocked_keep_profile',
              'site_content', 'content_types', 'act_as_site', 'hide_item', 'restore_item',
-             'keep_hidden', 'hidden_ids', 'take_down', 'log_decision', 'member_to_manage',
+             'keep_hidden', 'keep_id', 'keep_job_hidden', 'hidden_ids', 'keep_an_admin', 'log_decision', 'member_to_manage',
              'lift_block'))
   loop
     execute format('revoke all on function %s from public, anon, authenticated', f.name);
@@ -1135,7 +1286,7 @@ alter table public.member_notifications add constraint member_notifications_kind
     'rental_declined', 'rental_cancelled', 'rental_expired', 'rental_active',
     'rental_returned', 'rental_completed', 'rental_starts', 'rental_ends', 'rental_overdue',
     'rental_match', 'job_match', 'ride_match', 'verification_new', 'verification_done',
-    'answer_new', 'answer_accepted', 'content_hidden', 'content_restored',
+    'answer_new', 'answer_accepted', 'content_hidden', 'content_restored', 'content_released',
     'account_blocked', 'account_unblocked', 'profile_cleaned', 'admin_role'));
 
 -- A member gets what was decided about them, with the reasons they were told.

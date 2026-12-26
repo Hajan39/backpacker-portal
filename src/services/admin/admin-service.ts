@@ -17,6 +17,7 @@ export type HistoryEntry = Functions["admin_history"]["Returns"][number];
 export const CONTENT_TYPES = [
   "listing",
   "job",
+  "imported_job",
   "ride",
   "story",
   "plan",

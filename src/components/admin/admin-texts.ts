@@ -4,6 +4,7 @@ import type { ContentState, ContentType } from "@/services/admin/admin-service";
 export const CONTENT_NAMES: Record<ContentType, string> = {
   listing: "Inzeráty",
   job: "Práce od členů",
+  imported_job: "Práce z jiných webů",
   ride: "Spolujízdy",
   story: "Příběhy",
   plan: "Veřejné plány cest",
@@ -35,6 +36,8 @@ export const REASONS = [
 ];
 
 const PROBLEMS: Record<string, string> = {
+  nothing_to_hide:
+    "Věc už na webu není, takže není co skrýt. Vyřiďte nahlášení bez skrytí.",
   reason_needed: "Napište důvod, aspoň tři znaky.",
   handover_open:
     "Věc se právě předává. Počkejte na konec předání, nebo zablokujte účet.",

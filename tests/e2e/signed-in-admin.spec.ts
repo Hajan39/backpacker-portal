@@ -294,6 +294,92 @@ test("blocks end by themselves, and a blocked member can leave", async () => {
   expect(ask(`select count(*) from account_blocks where user_id = '${second.id}'`)).toBe("0");
 });
 
+test("a reported job from another site really goes", async () => {
+  const [reader, moderator] = await Promise.all([
+    member("Reader"),
+    member("Moderator"),
+  ]);
+  makeAdmin(moderator.id);
+  const { id } = await must(
+    service()
+      .from("jobs")
+      .insert({
+        author_id: moderator.id,
+        title: "Too good",
+        company: "Nobody",
+        location: "Hastings",
+        salary: 1,
+        description: "Pay first",
+        category: "farm",
+        duration: "1-3",
+        source: "elsewhere",
+        apply_url: "https://jobs.example/1",
+      })
+      .select("id")
+      .single()
+  );
+  expect(await seenByGuests("jobs", id)).toBe(1);
+  await done(
+    reader.db.rpc("create_report", {
+      p_type: "job",
+      p_id: id,
+      p_reason: "scam",
+    })
+  );
+  const report = await must(
+    moderator.db
+      .from("reports")
+      .select("id, updated_at")
+      .eq("target_id", id)
+      .single()
+  );
+  await done(
+    moderator.db.rpc("decide_report", {
+      p_report: report.id,
+      p_seen: report.updated_at,
+      p_status: "resolved",
+      p_take_down: true,
+      p_reason: "because",
+    })
+  );
+  // Not even by its address, and no program puts it back.
+  expect(await seenByGuests("jobs", id)).toBe(0);
+  await done(service().from("jobs").update({ listed: true }).eq("id", id));
+  expect(ask(`select listed from jobs where id = '${id}'`)).toBe("f");
+});
+
+test("what the author wrote in a hidden story stays private", async () => {
+  const [author, moderator] = await Promise.all([
+    member("Author"),
+    member("Moderator"),
+  ]);
+  makeAdmin(moderator.id);
+  const id = await story(author, "Public title");
+  const item = { p_type: "story", p_id: id };
+  await done(moderator.db.rpc("admin_hide", { ...item, p_reason: "because" }));
+  await done(
+    author.db.from("travel_logs").update({ content: "My secret" }).eq("id", id)
+  );
+  const seen = await must(
+    moderator.db.rpc("admin_content", {
+      p_type: "story",
+      p_member: author.id,
+    })
+  );
+  expect(JSON.stringify(seen)).not.toContain("My secret");
+  await done(moderator.db.rpc("admin_restore", item));
+  expect(await seenByGuests("travel_logs", id)).toBe(0);
+  // Another number would not make it another story either.
+  expect(
+    await code(
+      author.db
+        .from("travel_logs")
+        .update({ id: moderator.id, visibility: "PUBLIC" })
+        .eq("id", id)
+    )
+  ).toBe("42501");
+});
+
 test("rights are given and taken only by others", async () => {
   const [first, second, third] = await Promise.all([
     member("First"),

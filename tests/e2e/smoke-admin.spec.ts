@@ -8,7 +8,7 @@ const OTHER = "00000000-0000-4000-8000-000000000061";
 const AT = "2026-12-01T09:00:00Z";
 const LONG = "Alexandra-Konstantinopoulos-Papadopoulou-of-the-Northern-Orchards";
 const TYPES =
-  "listing job ride story plan question answer question_comment member_review employer_review experience feedback feedback_comment".split(
+  "listing job imported_job ride story plan question answer question_comment member_review employer_review experience feedback feedback_comment".split(
     " "
   );
 const content = (counts: object) =>

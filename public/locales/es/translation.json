@@ -2088,6 +2088,7 @@
     "answer_accepted": "Tu respuesta a {{title}} fue elegida como solución",
     "content_hidden": "Hemos ocultado {{title}}. Motivo: {{reason}}. Si no estás de acuerdo, escríbenos.",
     "content_restored": "{{title}} vuelve a estar en el sitio",
+    "content_released": "{{title}} ya no está oculto, puedes volver a publicarlo",
     "account_blocked": "Tu cuenta está bloqueada. Motivo: {{reason}}. Si no estás de acuerdo, escríbenos.",
     "account_unblocked": "Tu cuenta ya no está bloqueada",
     "profile_cleaned": "Hemos eliminado una parte de tu perfil. Motivo: {{reason}}",

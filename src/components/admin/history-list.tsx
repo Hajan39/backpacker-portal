@@ -51,7 +51,8 @@ export function HistoryList({ member }: { member?: string }) {
             )}
             <p className="text-muted-foreground">
               {czechTime(entry.created_at)},{" "}
-              {entry.actor_name ?? (entry.actor_id ? "správce" : "automaticky")}
+              {entry.actor_name ??
+                (entry.actor_id ? "bývalý správce" : "automaticky")}
               {entry.member_id && !member && (
                 <>
                   {", týká se: "}

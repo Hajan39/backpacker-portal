@@ -1911,6 +1911,7 @@
     "answer_accepted": "Twoja odpowiedź na {{title}} została wybrana jako rozwiązanie",
     "content_hidden": "Ukryliśmy {{title}}. Powód: {{reason}}. Nie zgadzasz się? Napisz do nas.",
     "content_restored": "{{title}} znów jest na stronie",
+    "content_released": "{{title}} nie jest już ukryte, możesz opublikować to ponownie",
     "account_blocked": "Twoje konto jest zablokowane. Powód: {{reason}}. Nie zgadzasz się? Napisz do nas.",
     "account_unblocked": "Twoje konto nie jest już zablokowane",
     "profile_cleaned": "Usunęliśmy część Twojego profilu. Powód: {{reason}}",

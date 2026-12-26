@@ -88,7 +88,7 @@ function Item({ item, type }: { item: ContentItem; type: ContentType }) {
           onSubmit={(reason) => hide.mutate(reason)}
           pending={hide.isPending}
         >
-          {type === "ride" && (
+          {type === "ride" && item.state === "live" && (
             <p className="text-sm">
               Jízda se zruší a spolucestující dostanou zprávu. Vrátit se nedá.
             </p>
@@ -96,7 +96,7 @@ function Item({ item, type }: { item: ContentItem; type: ContentType }) {
         </ReasonForm>
       ) : (
         <div className="flex flex-wrap items-center gap-2">
-          {(item.state === "live" || item.state === "waiting") && (
+          {item.state !== "hidden" && (
             <Button
               onClick={() => setAsking(true)}
               type="button"

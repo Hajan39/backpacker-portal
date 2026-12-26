@@ -1907,6 +1907,7 @@
     "answer_accepted": "您对 {{title}} 的回答被选为解决方案",
     "content_hidden": "我们隐藏了“{{title}}”。原因：{{reason}}。如有异议，请联系我们。",
     "content_restored": "“{{title}}”已恢复显示",
+    "content_released": "“{{title}}”已取消隐藏，你可以重新发布",
     "account_blocked": "你的账号已被封禁。原因：{{reason}}。如有异议，请联系我们。",
     "account_unblocked": "你的账号已解封",
     "profile_cleaned": "我们删除了你个人资料的一部分。原因：{{reason}}",
