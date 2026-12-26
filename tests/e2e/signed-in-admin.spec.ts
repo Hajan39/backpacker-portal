@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { problems } from "./accessibility";
 import {
   anonymous,
+  appCode,
   done,
   expectClean,
   type Member,
@@ -404,6 +405,75 @@ test("what the author wrote in a hidden story stays private", async () => {
         .eq("id", id)
     )
   ).toBe("42501");
+});
+
+test("a password alone does not open the administration once a phone is paired", async ({
+  browser,
+}) => {
+  const [boss, author] = await Promise.all([member("Boss"), member("Author")]);
+  const id = await story(author, "Second step");
+  const page = await signIn(browser, boss);
+  makeAdmin(boss.id);
+  await page.goto("/admin");
+  await page.getByRole("link", { name: "Zapnout druhé ověření" }).click();
+  await page.getByRole("button", { name: "Spárovat telefon" }).click();
+  const key = (await page.locator("main code").textContent()) ?? "";
+  await expect(page.getByAltText("QR kód pro ověřovací aplikaci")).toBeVisible();
+  // Pairing that was not finished takes no rights away.
+  expect(await code(boss.db.rpc("admin_overview"))).toBeUndefined();
+  await page.getByLabel("Šestimístný kód z aplikace").fill(appCode(key));
+  await page.getByRole("button", { name: "Zapnout druhé ověření" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Druhé ověření je zapnuté" })
+  ).toBeVisible();
+  await page.goto("/admin");
+  await expect(page.getByTestId("waiting-reports")).toBeVisible();
+  expectClean(page);
+
+  // Whoever has only the password gets the rights of a member.
+  for (const [name, args] of calls(author.id, id)) {
+    expect(await code(boss.db.rpc(name, args)), name).toBe("42501");
+  }
+  expect(
+    await must(boss.db.from("imported_jobs").select("id").limit(1))
+  ).toEqual([]);
+  expect(await must(boss.db.from("reports").select("id").limit(1))).toEqual([]);
+  // Nor can they take the phone off or pair their own.
+  const factor = ask(`select id from auth.mfa_factors where user_id = '${boss.id}'`);
+  expect(
+    (await boss.db.auth.mfa.unenroll({ factorId: factor })).error
+  ).not.toBeNull();
+  expect(
+    (await boss.db.auth.mfa.enroll({ factorType: "totp", friendlyName: "Mine" }))
+      .error
+  ).not.toBeNull();
+  expect(ask(`select status from auth.mfa_factors where user_id = '${boss.id}'`)).toBe(
+    "verified"
+  );
+
+  const later = await signIn(browser, boss);
+  await later.goto("/admin/members");
+  await expect(
+    later.getByRole("heading", { level: 1, name: "Potvrzení správce" })
+  ).toBeVisible();
+  const field = later.getByLabel("Šestimístný kód z aplikace");
+  const right = appCode(key, 30);
+  await field.fill(right === "000000" ? "111111" : "000000");
+  await later.getByRole("button", { name: "Pokračovat" }).click();
+  await expect(later.getByRole("alert")).toContainText("Kód nesouhlasí");
+  await field.fill(appCode(key, 30));
+  await later.getByRole("button", { name: "Pokračovat" }).click();
+  await expect(
+    later.getByRole("heading", { level: 1, name: "Členové" })
+  ).toBeVisible();
+
+  await later.goto("/admin/security");
+  await later.getByRole("button", { name: "Vypnout nebo změnit telefon" }).click();
+  await later.getByRole("button", { name: "Vypnout", exact: true }).click();
+  await expect(
+    later.getByRole("button", { name: "Spárovat telefon" })
+  ).toBeVisible();
+  expect(await code(boss.db.rpc("admin_overview"))).toBeUndefined();
 });
 
 test("a photo is deleted for good, and only the one chosen", async ({

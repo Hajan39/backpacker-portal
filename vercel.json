@@ -220,6 +220,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/admin/security",
+      "destination": "/app.html"
+    },
+    {
       "source": "/admin/setup",
       "destination": "/app.html"
     },
