@@ -49,3 +49,20 @@ export async function deleteMyAccount(userId: string): Promise<void> {
   // The session belongs to nobody now; only forget it in this browser.
   await supabase.auth.signOut({ scope: "local" });
 }
+
+export type AccountBlock = { reason: string; until: string | null };
+
+/** Null for everybody whose account is not blocked now. */
+export async function getMyBlock(userId: string): Promise<AccountBlock | null> {
+  const { data, error } = await supabase
+    .from("account_blocks")
+    .select("reason, until")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) {
+    throw error;
+  }
+  return data && (!data.until || Date.parse(data.until) > Date.now())
+    ? data
+    : null;
+}

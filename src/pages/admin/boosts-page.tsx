@@ -1,12 +1,11 @@
 /**
- * Orders of paid promotion. English only, like the rest of the admin. Money
- * is returned in Stripe, not here: docs/boost.md.
+ * Orders of paid promotion. Money is returned in Stripe, not here:
+ * docs/boost.md.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AdminNav } from "@/components/admin/admin-nav";
+import { AdminPage } from "@/components/admin/admin-page";
+import { czechTime } from "@/components/admin/admin-texts";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
-import { PageLayout } from "@/components/common/page-layout";
-import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -15,8 +14,16 @@ import {
   checkBoostOrder,
   priceOf,
 } from "@/services/boost/boost-service";
-import { formatDate } from "@/utils/format-date";
 
+const PAYMENTS: Record<string, string> = {
+  pending: "čeká na zaplacení",
+  processing: "platba se zpracovává",
+  paid: "zaplaceno",
+  failed: "platba selhala",
+  expired: "nezaplaceno včas",
+  refunded: "peníze vráceny",
+  disputed: "banka platbu zpochybnila",
+};
 type Order = Awaited<ReturnType<typeof allBoostOrders>>[number];
 
 function OrderItem({ order }: { order: Order }) {
@@ -30,23 +37,25 @@ function OrderItem({ order }: { order: Order }) {
   return (
     <Card className="gap-2 p-4" data-testid="boost-order">
       <h3 className="wrap-anywhere font-semibold">
-        {order.title}, {priceOf(order, "en")}
-        {!order.live && " (trial)"}
+        {order.title}, {priceOf(order, "cs")}
+        {!order.live && " (zkušební)"}
       </h3>
       <p className="text-sm">
-        {formatDate(order.created_at)}: {order.payment}
+        {czechTime(order.created_at)}:{" "}
+        {PAYMENTS[order.payment] ?? order.payment}
         {order.refunded_amount > 0 &&
-          `, returned ${priceOf({ ...order, amount: order.refunded_amount }, "en")}`}
+          `, vráceno ${priceOf({ ...order, amount: order.refunded_amount }, "cs")}`}
       </p>
       {trouble && <p className="font-medium text-danger text-sm">{trouble}</p>}
       <p className="break-all text-muted-foreground text-sm">
-        Order {order.id}
-        {order.payment_intent && `, payment ${order.payment_intent}`}
+        Objednávka {order.id}
+        {order.payment_intent && `, platba ${order.payment_intent}`}
       </p>
       <ul className="text-sm">
         {order.boost_events.map((event) => (
           <li key={event.id}>
-            {formatDate(event.created_at)}: {event.type}, then {event.payment}
+            {czechTime(event.created_at)}: {event.type}, pak{" "}
+            {PAYMENTS[event.payment] ?? event.payment}
           </li>
         ))}
       </ul>
@@ -57,12 +66,12 @@ function OrderItem({ order }: { order: Order }) {
           onClick={() => check.mutate()}
           variant="outline"
         >
-          Compare with Stripe
+          Porovnat se Stripe
         </Button>
       )}
       {check.isError && (
         <p className="text-danger text-sm" role="alert">
-          Stripe could not be asked ({check.error.message}).
+          Stripe neodpověděl ({check.error.message}).
         </p>
       )}
     </Card>
@@ -81,24 +90,20 @@ const BoostsPage: React.FC = () => {
   const troubled = data.filter((order) => boostTrouble(order));
   const others = data.filter((order) => !boostTrouble(order));
   return (
-    <PageLayout maxWidth="lg" title="Promoted adverts">
-      <SEOHead
-        description="Orders of paid promotion."
-        noIndex={true}
-        title="Promoted adverts"
-      />
-      <AdminNav />
+    <AdminPage title="Placené inzeráty">
       {isLoading && <LoadingSpinner />}
       {isError && (
         <p className="text-danger" role="alert">
-          The orders could not be loaded.
+          Objednávky se nepodařilo načíst.
         </p>
       )}
-      {!(isLoading || isError) && data.length === 0 && <p>No orders yet.</p>}
+      {!(isLoading || isError) && data.length === 0 && (
+        <p>Zatím žádné objednávky.</p>
+      )}
       {(
         [
-          ["Needs attention", troubled],
-          ["Other orders", others],
+          ["Potřebují pozornost", troubled],
+          ["Ostatní objednávky", others],
         ] as const
       ).map(
         ([title, orders]) =>
@@ -113,7 +118,7 @@ const BoostsPage: React.FC = () => {
             </section>
           )
       )}
-    </PageLayout>
+    </AdminPage>
   );
 };
 

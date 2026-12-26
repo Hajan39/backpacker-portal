@@ -1906,7 +1906,13 @@
     "verification_new": "Un employeur attend une vérification",
     "verification_done": "La vérification de {{title}} est terminée",
     "answer_new": "Quelqu'un a répondu à ta question {{title}}",
-    "answer_accepted": "Ta réponse à {{title}} a été choisie comme solution"
+    "answer_accepted": "Ta réponse à {{title}} a été choisie comme solution",
+    "content_hidden": "Nous avons masqué {{title}}. Motif : {{reason}}. Pas d'accord ? Écris-nous.",
+    "content_restored": "{{title}} est de retour sur le site",
+    "account_blocked": "Ton compte est bloqué. Motif : {{reason}}. Pas d'accord ? Écris-nous.",
+    "account_unblocked": "Ton compte n'est plus bloqué",
+    "profile_cleaned": "Nous avons supprimé une partie de ton profil. Motif : {{reason}}",
+    "admin_role": "Les administrateurs du site ont changé"
   },
   "reviews": {
     "rate": "Comment ça s’est passé avec {{name}} ?",
@@ -1948,5 +1954,13 @@
     "safety": "En sécurité sur la route",
     "questions": "Questions et réponses",
     "stories": "Récits de voyage"
+  },
+  "blockedAccount": {
+    "forever": "Ton compte est bloqué.",
+    "until": "Ton compte est bloqué jusqu'au {{date}}.",
+    "reason": "Motif : {{reason}}",
+    "what": "Tu peux lire le site, mais pas écrire ni publier. Dans les paramètres, tu peux télécharger tes données ou supprimer le compte.",
+    "contact": "Écris-nous",
+    "hidden": "Les administrateurs ont masqué ceci, impossible de le publier. Écris-nous."
   }
 }

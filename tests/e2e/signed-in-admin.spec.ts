@@ -1,0 +1,357 @@
+import { execFileSync } from "node:child_process";
+import { expect, test } from "@playwright/test";
+import { problems } from "./accessibility";
+import {
+  anonymous,
+  done,
+  expectClean,
+  type Member,
+  makeAdmin,
+  member,
+  must,
+  newListing,
+  service,
+  signIn,
+} from "./signed-in-helpers";
+
+/** Asks the throwaway database what no member can see. */
+const ask = (sql: string) =>
+  execFileSync(
+    "docker",
+    // biome-ignore format: one command
+    ["exec", "supabase_db_e2e", "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-Atc", sql],
+    { encoding: "utf8" }
+  ).trim();
+
+const story = async (author: Member, title: string, visibility = "PUBLIC") =>
+  (
+    await must(
+      author.db
+        .from("travel_logs")
+        .insert({ user_id: author.id, title, content: "On the road", visibility })
+        .select("id")
+        .single()
+    )
+  ).id as string;
+const code = async (query: PromiseLike<{ error: unknown }>) =>
+  ((await query).error as { code?: string } | null)?.code;
+const message = async (query: PromiseLike<{ error: unknown }>) =>
+  ((await query).error as { message?: string } | null)?.message;
+const seenByGuests = async (table: string, id: string) =>
+  (await must(anonymous().from(table).select("id").eq("id", id))).length;
+
+/** Every function of the administration with arguments that would work. */
+const calls = (them: string, id: string): [string, object][] => [
+  ["admin_overview", {}],
+  ["admin_members", {}],
+  ["admin_member", { p_member: them }],
+  ["admin_content", { p_type: "story" }],
+  ["admin_hide", { p_type: "story", p_id: id, p_reason: "because" }],
+  ["admin_restore", { p_type: "story", p_id: id }],
+  ["admin_block_member", { p_member: them, p_reason: "because" }],
+  ["admin_unblock_member", { p_member: them }],
+  ["admin_set_role", { p_member: them, p_role: "ADMIN" }],
+  ["admin_clean_profile", { p_member: them, p_parts: ["bio"], p_reason: "because" }],
+  ["admin_messages", {}],
+  ["admin_set_message", { p_id: id, p_status: "read" }],
+  ["admin_feedback", {}],
+  ["admin_set_feedback", { p_id: id, p_status: "planned" }],
+  ["admin_history", {}],
+  ["run_admin_schedule", {}],
+];
+
+test("the administration is closed to everybody else", async () => {
+  const [author, other] = await Promise.all([member("Author"), member("Other")]);
+  const id = await story(author, "Mine");
+  for (const [name, args] of calls(author.id, id)) {
+    for (const db of [anonymous(), other.db, author.db]) {
+      expect(await code(db.rpc(name, args)), name).toBe("42501");
+    }
+  }
+  for (const table of ["admin_log", "hidden_items"]) {
+    expect(await code(other.db.from(table).select("*")), table).toBe("42501");
+  }
+  expect(await must(other.db.from("account_blocks").select("reason"))).toEqual([]);
+  // Nor does anybody become an administrator, not even with help of one.
+  expect(
+    await code(
+      other.db.from("users").update({ role: "ADMIN" }).eq("id", other.id)
+    )
+  ).toBe("42501");
+  const admin = await member("Admin");
+  makeAdmin(admin.id);
+  await admin.db.from("users").update({ role: "ADMIN" }).eq("id", other.id);
+  expect(ask(`select role from users where id = '${other.id}'`)).toBe("USER");
+  // The log cannot be rewritten, not even with the key of the server.
+  expect(await code(service().from("admin_log").delete().gt("id", 0))).toBe("42501");
+  expect(
+    await code(admin.db.from("admin_log").insert({ action: "x", target_type: "y" }))
+  ).toBe("42501");
+});
+
+test("every table a member writes to refuses a blocked one", () => {
+  // A table added later has to be decided about: see docs/administration.md.
+  expect(
+    ask(`select string_agg(c.relname, ',' order by c.relname) from pg_class c
+      where c.relnamespace = 'public'::regnamespace and c.relkind = 'r'
+        and not exists (select 1 from pg_trigger t
+          where t.tgrelid = c.oid and t.tgname = 'refuse_blocked_account')`).split(",")
+  ).toEqual([
+    "account_blocks",
+    "admin_log",
+    "contact_submissions",
+    "data_requests",
+    "gdpr_consents",
+    "hidden_items",
+    "member_contact",
+    "member_notifications",
+    "newsletter_subscribers",
+    "privacy_settings",
+    "profile_visibility",
+    "push_subscriptions",
+    "user_settings",
+    "write_log",
+  ]);
+});
+
+test("an administrator hides a story and puts it back", async ({ browser }) => {
+  const [author, reader, moderator] = await Promise.all([
+    member("Author"),
+    member("Reader"),
+    member("Moderator"),
+  ]);
+  const title = `Story ${author.id.slice(0, 8)}`;
+  const id = await story(author, title);
+  const secret = await story(author, `${title} secret`, "PRIVATE");
+  const page = await signIn(browser, moderator);
+  makeAdmin(moderator.id);
+  // Private things stay private, also from administrators.
+  expect(
+    await must(moderator.db.from("travel_logs").select("id").eq("id", secret))
+  ).toEqual([]);
+
+  await page.goto("/admin/content?type=story");
+  const items = page.getByTestId("admin-content-item");
+  await page.getByLabel("Hledat v textu").fill(title);
+  await page.getByRole("button", { name: "Hledat" }).click();
+  await expect(items).toHaveCount(1);
+  await items.getByRole("button", { name: "Skrýt" }).click();
+  await items.getByLabel("Důvod (dotyčný člen ho uvidí)").fill("An advert");
+  await items.getByRole("button", { name: "Skrýt" }).click();
+  await expect(items.getByText("Důvod skrytí:")).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+  expect(await seenByGuests("travel_logs", id)).toBe(0);
+  expect(
+    await must(reader.db.from("travel_logs").select("id").eq("id", id))
+  ).toEqual([]);
+
+  // The author learns why and cannot publish it again.
+  const [notice] = await must(
+    author.db.from("member_notifications").select("kind, params")
+  );
+  expect(notice).toMatchObject({
+    kind: "content_hidden",
+    params: { title, reason: "An advert" },
+  });
+  expect(
+    await message(
+      author.db.from("travel_logs").update({ visibility: "PUBLIC" }).eq("id", id)
+    )
+  ).toBe("hidden_by_moderator");
+
+  await items.getByRole("button", { name: "Vrátit na web" }).click();
+  await expect(items.getByText("Na webu", { exact: true })).toBeVisible();
+  expect(await seenByGuests("travel_logs", id)).toBe(1);
+  await page.goto("/admin/log");
+  await expect(page.getByText(`Vráceno na web: ${title}`)).toBeVisible();
+  expectClean(page);
+});
+
+test("a blocked member reads, exports and leaves, nothing else", async ({
+  browser,
+}) => {
+  const [bad, other, moderator] = await Promise.all([
+    member("Trouble"),
+    member("Other"),
+    member("Moderator"),
+  ]);
+  const tent = await newListing(bad, {
+    title: "Tent",
+    category: "camping_gear",
+    price: 50,
+  });
+  const id = await story(bad, "Visible");
+  await done(
+    bad.db.from("users").update({ is_visible_in_community: true }).eq("id", bad.id)
+  );
+  const theirs = await signIn(browser, bad);
+  const page = await signIn(browser, moderator);
+  makeAdmin(moderator.id);
+
+  await page.goto("/admin/members");
+  await page.getByLabel("Jméno nebo celá e-mailová adresa").fill(bad.email);
+  await page.getByRole("button", { name: "Hledat" }).click();
+  await page.getByTestId("admin-member").click();
+  await expect(page.getByText(bad.email)).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole("button", { name: "Zablokovat účet" }).click();
+  await page.getByLabel("Častý důvod").selectOption({ index: 1 });
+  await page.getByLabel("Poznámka jen pro správce").fill("Seen elsewhere");
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole("button", { name: "Zablokovat účet" }).click();
+  await expect(page.getByText(/^Zablokovaný od/)).toBeVisible();
+
+  expect(await seenByGuests("listings", tent)).toBe(0);
+  expect(await seenByGuests("travel_logs", id)).toBe(0);
+  const { db } = bad;
+  const refused: [string, PromiseLike<{ error: unknown }>][] = [
+    ["listing", db.from("listings").update({ status: "for_sale" }).eq("id", tent)],
+    ["delete", db.from("listings").delete().eq("id", tent)],
+    ["story", db.from("travel_logs").insert({ user_id: bad.id, title: "x" })],
+    ["profile", db.from("users").update({ bio: "x" }).eq("id", bad.id)],
+    [
+      "conversation",
+      db.from("conversations").insert({
+        type: "PRIVATE",
+        participant_ids: [bad.id, other.id],
+      }),
+    ],
+    [
+      "question",
+      db.rpc("save_question", {
+        p_id: null,
+        p_title: "Where do I get a tax number?",
+        p_country: "NZ",
+        p_body: "I have just arrived and need one for work.",
+        p_language: "en",
+      }),
+    ],
+    ["report", db.rpc("create_report", { p_type: "member", p_id: other.id, p_reason: "spam" })],
+  ];
+  for (const [name, query] of refused) {
+    expect(await message(query), name).toBe("account_blocked");
+  }
+  const { error: upload } = await db.storage
+    .from("listings")
+    .upload(`${bad.id}/x.png`, new Blob(["x"], { type: "image/png" }));
+  expect(upload).not.toBeNull();
+
+  // What stays theirs.
+  await done(
+    db.from("contact_submissions").insert({
+      name: "Trouble",
+      email: bad.email,
+      subject: "Why",
+      message: "I disagree",
+      user_id: bad.id,
+    })
+  );
+  const exported = await must(db.rpc("export_my_data"));
+  expect(exported.account_block).toMatchObject({ user_id: bad.id });
+  expect(JSON.stringify(exported)).not.toContain("Seen elsewhere");
+  await theirs.reload();
+  await expect(theirs.getByTestId("blocked-notice")).toBeVisible();
+  expect(await problems(theirs)).toEqual([]);
+
+  // Others are not touched by it.
+  await story(other, "Mine");
+
+  await page.getByRole("button", { name: "Odblokovat účet" }).click();
+  await page.getByRole("button", { name: "Potvrdit" }).click();
+  await expect(page.getByRole("button", { name: "Zablokovat účet" })).toBeVisible();
+  expect(await seenByGuests("listings", tent)).toBe(1);
+  expect(await seenByGuests("travel_logs", id)).toBe(1);
+  await story(bad, "Again");
+  expectClean(page, theirs);
+});
+
+test("blocks end by themselves, and a blocked member can leave", async () => {
+  const [first, second, moderator] = await Promise.all([
+    member("First"),
+    member("Second"),
+    member("Moderator"),
+  ]);
+  makeAdmin(moderator.id);
+  const id = await story(first, "Visible");
+  for (const { id: p_member } of [first, second]) {
+    await done(
+      moderator.db.rpc("admin_block_member", {
+        p_member,
+        p_reason: "because",
+        p_days: 7,
+      })
+    );
+  }
+  ask(
+    `update account_blocks set until = now() - interval '1 minute' where user_id = '${first.id}'`
+  );
+  await story(first, "Already allowed");
+  expect(await seenByGuests("travel_logs", id)).toBe(0);
+  ask("select run_admin_schedule()");
+  expect(await seenByGuests("travel_logs", id)).toBe(1);
+
+  await done(second.db.rpc("delete_my_account"));
+  expect(ask(`select count(*) from account_blocks where user_id = '${second.id}'`)).toBe("0");
+});
+
+test("rights are given and taken only by others", async () => {
+  const [first, second, third] = await Promise.all([
+    member("First"),
+    member("Second"),
+    member("Third"),
+  ]);
+  makeAdmin(first.id);
+  const role = (who: Member, p_member: string, p_role: string) =>
+    message(who.db.rpc("admin_set_role", { p_member, p_role }));
+  expect(await role(first, first.id, "USER")).toBe("not_yourself");
+  expect(await role(first, second.id, "ADMIN")).toBeUndefined();
+  expect(
+    await message(
+      first.db.rpc("admin_block_member", {
+        p_member: second.id,
+        p_reason: "because",
+      })
+    )
+  ).toBe("is_admin");
+  // Both at once: one of them has to remain.
+  const both = await Promise.all([
+    role(first, second.id, "USER"),
+    role(second, first.id, "USER"),
+  ]);
+  expect(both.filter((answer) => answer === undefined)).toHaveLength(1);
+  await done(
+    (both[0] ? second : first).db.rpc("admin_block_member", {
+      p_member: third.id,
+      p_reason: "because",
+    })
+  );
+});
+
+test("messages from the site are answered and deleted", async ({ browser }) => {
+  const moderator = await member("Moderator");
+  const subject = `Lost ${moderator.id.slice(0, 8)}`;
+  await done(
+    anonymous().from("contact_submissions").insert({
+      name: "Guest",
+      email: "guest@example.test",
+      subject,
+      message: "<img src=x onerror=alert(1)>",
+    })
+  );
+  const page = await signIn(browser, moderator);
+  makeAdmin(moderator.id);
+  await page.goto("/admin/messages");
+  const item = page.getByTestId("contact-message").filter({ hasText: subject });
+  await expect(item).toContainText("<img src=x");
+  expect(await problems(page)).toEqual([]);
+  await item.getByRole("button", { name: "Zodpovězeno" }).click();
+  await expect(item).toHaveCount(0);
+  await page.getByRole("button", { name: "Zodpovězené" }).click();
+  await item.getByRole("button", { name: "Smazat" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Smazat" }).click();
+  await expect(item).toHaveCount(0);
+  expect(
+    ask(`select count(*) from contact_submissions where subject = '${subject}'`)
+  ).toBe("0");
+  expectClean(page);
+});

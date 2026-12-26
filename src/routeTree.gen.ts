@@ -18,10 +18,15 @@ import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as NearbyRouteImport } from './routes/nearby'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as SavedRouteImport } from './routes/saved'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminBoostsRouteImport } from './routes/admin/boosts'
+import { Route as AdminContentRouteImport } from './routes/admin/content'
 import { Route as AdminEmployerChecksRouteImport } from './routes/admin/employer-checks'
 import { Route as AdminEmployerReviewsRouteImport } from './routes/admin/employer-reviews'
+import { Route as AdminFeedbackRouteImport } from './routes/admin/feedback'
 import { Route as AdminImportsRouteImport } from './routes/admin/imports'
+import { Route as AdminLogRouteImport } from './routes/admin/log'
+import { Route as AdminMessagesRouteImport } from './routes/admin/messages'
 import { Route as AdminReportsRouteImport } from './routes/admin/reports'
 import { Route as AdminSetupRouteImport } from './routes/admin/setup'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
@@ -65,6 +70,8 @@ import { Route as UserLayoutRouteImport } from './routes/user/_layout'
 import { Route as UsersUidRouteImport } from './routes/users.$uid'
 import { Route as LangGuidesIndexRouteImport } from './routes/$lang/guides/index'
 import { Route as LangGuidesSlugRouteImport } from './routes/$lang/guides/$slug'
+import { Route as AdminMembersIndexRouteImport } from './routes/admin/members.index'
+import { Route as AdminMembersIdRouteImport } from './routes/admin/members.$id'
 import { Route as MarketplaceJobsJobIdRouteImport } from './routes/marketplace/jobs/$jobId'
 import { Route as MarketplaceListingsListingIdRouteImport } from './routes/marketplace/listings/$listingId'
 import { Route as MeBoostIdRouteImport } from './routes/me/boost/$id'
@@ -153,9 +160,19 @@ const SavedRoute = SavedRouteImport.update({
   path: '/saved',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminBoostsRoute = AdminBoostsRouteImport.update({
   id: '/admin/boosts',
   path: '/admin/boosts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminContentRoute = AdminContentRouteImport.update({
+  id: '/admin/content',
+  path: '/admin/content',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminEmployerChecksRoute = AdminEmployerChecksRouteImport.update({
@@ -168,9 +185,24 @@ const AdminEmployerReviewsRoute = AdminEmployerReviewsRouteImport.update({
   path: '/admin/employer-reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminFeedbackRoute = AdminFeedbackRouteImport.update({
+  id: '/admin/feedback',
+  path: '/admin/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminImportsRoute = AdminImportsRouteImport.update({
   id: '/admin/imports',
   path: '/admin/imports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLogRoute = AdminLogRouteImport.update({
+  id: '/admin/log',
+  path: '/admin/log',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMessagesRoute = AdminMessagesRouteImport.update({
+  id: '/admin/messages',
+  path: '/admin/messages',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminReportsRoute = AdminReportsRouteImport.update({
@@ -452,6 +484,16 @@ const LangGuidesSlugRoute = LangGuidesSlugRouteImport.update({
   path: '/$lang/guides/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminMembersIndexRoute = AdminMembersIndexRouteImport.update({
+  id: '/admin/members/',
+  path: '/admin/members/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMembersIdRoute = AdminMembersIdRouteImport.update({
+  id: '/admin/members/$id',
+  path: '/admin/members/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketplaceJobsIndexLazyRoute =
   MarketplaceJobsIndexLazyRouteImport.update({
     id: '/',
@@ -560,9 +602,13 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/admin/boosts': typeof AdminBoostsRoute
+  '/admin/content': typeof AdminContentRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
+  '/admin/feedback': typeof AdminFeedbackRoute
   '/admin/imports': typeof AdminImportsRoute
+  '/admin/log': typeof AdminLogRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -606,6 +652,7 @@ export interface FileRoutesByFullPath {
   '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
+  '/admin/': typeof AdminIndexRoute
   '/employers/': typeof EmployersIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/questions/': typeof QuestionsIndexRoute
@@ -615,6 +662,7 @@ export interface FileRoutesByFullPath {
   '/trip/': typeof TripIndexRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/$lang/guides/$slug': typeof LangGuidesSlugRoute
+  '/admin/members/$id': typeof AdminMembersIdRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
   '/me/boost/$id': typeof MeBoostIdRoute
@@ -627,6 +675,7 @@ export interface FileRoutesByFullPath {
   '/me/travel/create': typeof MeTravelCreateRoute
   '/travel-logs/$logId/edit': typeof TravelLogsLogIdEditRoute
   '/$lang/guides/': typeof LangGuidesIndexRoute
+  '/admin/members/': typeof AdminMembersIndexRoute
   '/me/jobs/': typeof MeJobsIndexRoute
   '/me/listings/': typeof MeListingsIndexRoute
   '/me/travel/': typeof MeTravelIndexRoute
@@ -644,9 +693,13 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/admin/boosts': typeof AdminBoostsRoute
+  '/admin/content': typeof AdminContentRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
+  '/admin/feedback': typeof AdminFeedbackRoute
   '/admin/imports': typeof AdminImportsRoute
+  '/admin/log': typeof AdminLogRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -686,6 +739,7 @@ export interface FileRoutesByTo {
   '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
+  '/admin': typeof AdminIndexRoute
   '/employers': typeof EmployersIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/questions': typeof QuestionsIndexRoute
@@ -695,6 +749,7 @@ export interface FileRoutesByTo {
   '/trip': typeof TripIndexRoute
   '/marketplace': typeof MarketplaceIndexLazyRoute
   '/$lang/guides/$slug': typeof LangGuidesSlugRoute
+  '/admin/members/$id': typeof AdminMembersIdRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
   '/me/boost/$id': typeof MeBoostIdRoute
@@ -707,6 +762,7 @@ export interface FileRoutesByTo {
   '/me/travel/create': typeof MeTravelCreateRoute
   '/travel-logs/$logId/edit': typeof TravelLogsLogIdEditRoute
   '/$lang/guides': typeof LangGuidesIndexRoute
+  '/admin/members': typeof AdminMembersIndexRoute
   '/me/jobs': typeof MeJobsIndexRoute
   '/me/listings': typeof MeListingsIndexRoute
   '/me/travel': typeof MeTravelIndexRoute
@@ -726,9 +782,13 @@ export interface FileRoutesById {
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
   '/admin/boosts': typeof AdminBoostsRoute
+  '/admin/content': typeof AdminContentRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
+  '/admin/feedback': typeof AdminFeedbackRoute
   '/admin/imports': typeof AdminImportsRoute
+  '/admin/log': typeof AdminLogRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -772,6 +832,7 @@ export interface FileRoutesById {
   '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
   '/user/travel-logs': typeof UserTravelLogsLazyRoute
+  '/admin/': typeof AdminIndexRoute
   '/employers/': typeof EmployersIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/questions/': typeof QuestionsIndexRoute
@@ -781,6 +842,7 @@ export interface FileRoutesById {
   '/trip/': typeof TripIndexRoute
   '/marketplace/': typeof MarketplaceIndexLazyRoute
   '/$lang/guides/$slug': typeof LangGuidesSlugRoute
+  '/admin/members/$id': typeof AdminMembersIdRoute
   '/marketplace/jobs/$jobId': typeof MarketplaceJobsJobIdRoute
   '/marketplace/listings/$listingId': typeof MarketplaceListingsListingIdRoute
   '/me/boost/$id': typeof MeBoostIdRoute
@@ -793,6 +855,7 @@ export interface FileRoutesById {
   '/me/travel/create': typeof MeTravelCreateRoute
   '/travel-logs/$logId_/edit': typeof TravelLogsLogIdEditRoute
   '/$lang/guides/': typeof LangGuidesIndexRoute
+  '/admin/members/': typeof AdminMembersIndexRoute
   '/me/jobs/': typeof MeJobsIndexRoute
   '/me/listings/': typeof MeListingsIndexRoute
   '/me/travel/': typeof MeTravelIndexRoute
@@ -813,9 +876,13 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/admin/boosts'
+    | '/admin/content'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
+    | '/admin/feedback'
     | '/admin/imports'
+    | '/admin/log'
+    | '/admin/messages'
     | '/admin/reports'
     | '/admin/setup'
     | '/auth/callback'
@@ -859,6 +926,7 @@ export interface FileRouteTypes {
     | '/travel-logs/create'
     | '/user/profile'
     | '/user/travel-logs'
+    | '/admin/'
     | '/employers/'
     | '/guides/'
     | '/questions/'
@@ -868,6 +936,7 @@ export interface FileRouteTypes {
     | '/trip/'
     | '/marketplace/'
     | '/$lang/guides/$slug'
+    | '/admin/members/$id'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
     | '/me/boost/$id'
@@ -880,6 +949,7 @@ export interface FileRouteTypes {
     | '/me/travel/create'
     | '/travel-logs/$logId/edit'
     | '/$lang/guides/'
+    | '/admin/members/'
     | '/me/jobs/'
     | '/me/listings/'
     | '/me/travel/'
@@ -897,9 +967,13 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/admin/boosts'
+    | '/admin/content'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
+    | '/admin/feedback'
     | '/admin/imports'
+    | '/admin/log'
+    | '/admin/messages'
     | '/admin/reports'
     | '/admin/setup'
     | '/auth/callback'
@@ -939,6 +1013,7 @@ export interface FileRouteTypes {
     | '/travel-logs/create'
     | '/user/profile'
     | '/user/travel-logs'
+    | '/admin'
     | '/employers'
     | '/guides'
     | '/questions'
@@ -948,6 +1023,7 @@ export interface FileRouteTypes {
     | '/trip'
     | '/marketplace'
     | '/$lang/guides/$slug'
+    | '/admin/members/$id'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
     | '/me/boost/$id'
@@ -960,6 +1036,7 @@ export interface FileRouteTypes {
     | '/me/travel/create'
     | '/travel-logs/$logId/edit'
     | '/$lang/guides'
+    | '/admin/members'
     | '/me/jobs'
     | '/me/listings'
     | '/me/travel'
@@ -978,9 +1055,13 @@ export interface FileRouteTypes {
     | '/community'
     | '/faq'
     | '/admin/boosts'
+    | '/admin/content'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
+    | '/admin/feedback'
     | '/admin/imports'
+    | '/admin/log'
+    | '/admin/messages'
     | '/admin/reports'
     | '/admin/setup'
     | '/auth/callback'
@@ -1024,6 +1105,7 @@ export interface FileRouteTypes {
     | '/travel-logs/create'
     | '/user/profile'
     | '/user/travel-logs'
+    | '/admin/'
     | '/employers/'
     | '/guides/'
     | '/questions/'
@@ -1033,6 +1115,7 @@ export interface FileRouteTypes {
     | '/trip/'
     | '/marketplace/'
     | '/$lang/guides/$slug'
+    | '/admin/members/$id'
     | '/marketplace/jobs/$jobId'
     | '/marketplace/listings/$listingId'
     | '/me/boost/$id'
@@ -1045,6 +1128,7 @@ export interface FileRouteTypes {
     | '/me/travel/create'
     | '/travel-logs/$logId_/edit'
     | '/$lang/guides/'
+    | '/admin/members/'
     | '/me/jobs/'
     | '/me/listings/'
     | '/me/travel/'
@@ -1064,9 +1148,13 @@ export interface RootRouteChildren {
   CommunityLazyRoute: typeof CommunityLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
   AdminBoostsRoute: typeof AdminBoostsRoute
+  AdminContentRoute: typeof AdminContentRoute
   AdminEmployerChecksRoute: typeof AdminEmployerChecksRoute
   AdminEmployerReviewsRoute: typeof AdminEmployerReviewsRoute
+  AdminFeedbackRoute: typeof AdminFeedbackRoute
   AdminImportsRoute: typeof AdminImportsRoute
+  AdminLogRoute: typeof AdminLogRoute
+  AdminMessagesRoute: typeof AdminMessagesRoute
   AdminReportsRoute: typeof AdminReportsRoute
   AdminSetupRoute: typeof AdminSetupRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
@@ -1107,6 +1195,7 @@ export interface RootRouteChildren {
   TravelLogsCreateLazyRoute: typeof TravelLogsCreateLazyRoute
   UserProfileLazyRoute: typeof UserProfileLazyRoute
   UserTravelLogsLazyRoute: typeof UserTravelLogsLazyRoute
+  AdminIndexRoute: typeof AdminIndexRoute
   EmployersIndexRoute: typeof EmployersIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
   QuestionsIndexRoute: typeof QuestionsIndexRoute
@@ -1115,12 +1204,14 @@ export interface RootRouteChildren {
   TravelIndexRoute: typeof TravelIndexRoute
   TripIndexRoute: typeof TripIndexRoute
   LangGuidesSlugRoute: typeof LangGuidesSlugRoute
+  AdminMembersIdRoute: typeof AdminMembersIdRoute
   MeBoostIdRoute: typeof MeBoostIdRoute
   MeRentalsRentalIdRoute: typeof MeRentalsRentalIdRoute
   MeTravelIdRoute: typeof MeTravelIdRoute
   MeTravelCreateRoute: typeof MeTravelCreateRoute
   TravelLogsLogIdEditRoute: typeof TravelLogsLogIdEditRoute
   LangGuidesIndexRoute: typeof LangGuidesIndexRoute
+  AdminMembersIndexRoute: typeof AdminMembersIndexRoute
   MeTravelIndexRoute: typeof MeTravelIndexRoute
 }
 
@@ -1196,11 +1287,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SavedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/boosts': {
       id: '/admin/boosts'
       path: '/admin/boosts'
       fullPath: '/admin/boosts'
       preLoaderRoute: typeof AdminBoostsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/content': {
+      id: '/admin/content'
+      path: '/admin/content'
+      fullPath: '/admin/content'
+      preLoaderRoute: typeof AdminContentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/employer-checks': {
@@ -1217,11 +1322,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEmployerReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/feedback': {
+      id: '/admin/feedback'
+      path: '/admin/feedback'
+      fullPath: '/admin/feedback'
+      preLoaderRoute: typeof AdminFeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/imports': {
       id: '/admin/imports'
       path: '/admin/imports'
       fullPath: '/admin/imports'
       preLoaderRoute: typeof AdminImportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/log': {
+      id: '/admin/log'
+      path: '/admin/log'
+      fullPath: '/admin/log'
+      preLoaderRoute: typeof AdminLogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/messages': {
+      id: '/admin/messages'
+      path: '/admin/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AdminMessagesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/reports': {
@@ -1595,6 +1721,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangGuidesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/members/': {
+      id: '/admin/members/'
+      path: '/admin/members'
+      fullPath: '/admin/members/'
+      preLoaderRoute: typeof AdminMembersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/members/$id': {
+      id: '/admin/members/$id'
+      path: '/admin/members/$id'
+      fullPath: '/admin/members/$id'
+      preLoaderRoute: typeof AdminMembersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marketplace/jobs/': {
       id: '/marketplace/jobs/'
       path: '/'
@@ -1798,9 +1938,13 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityLazyRoute: CommunityLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
   AdminBoostsRoute: AdminBoostsRoute,
+  AdminContentRoute: AdminContentRoute,
   AdminEmployerChecksRoute: AdminEmployerChecksRoute,
   AdminEmployerReviewsRoute: AdminEmployerReviewsRoute,
+  AdminFeedbackRoute: AdminFeedbackRoute,
   AdminImportsRoute: AdminImportsRoute,
+  AdminLogRoute: AdminLogRoute,
+  AdminMessagesRoute: AdminMessagesRoute,
   AdminReportsRoute: AdminReportsRoute,
   AdminSetupRoute: AdminSetupRoute,
   AuthCallbackRoute: AuthCallbackRoute,
@@ -1841,6 +1985,7 @@ const rootRouteChildren: RootRouteChildren = {
   TravelLogsCreateLazyRoute: TravelLogsCreateLazyRoute,
   UserProfileLazyRoute: UserProfileLazyRoute,
   UserTravelLogsLazyRoute: UserTravelLogsLazyRoute,
+  AdminIndexRoute: AdminIndexRoute,
   EmployersIndexRoute: EmployersIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
   QuestionsIndexRoute: QuestionsIndexRoute,
@@ -1849,12 +1994,14 @@ const rootRouteChildren: RootRouteChildren = {
   TravelIndexRoute: TravelIndexRoute,
   TripIndexRoute: TripIndexRoute,
   LangGuidesSlugRoute: LangGuidesSlugRoute,
+  AdminMembersIdRoute: AdminMembersIdRoute,
   MeBoostIdRoute: MeBoostIdRoute,
   MeRentalsRentalIdRoute: MeRentalsRentalIdRoute,
   MeTravelIdRoute: MeTravelIdRoute,
   MeTravelCreateRoute: MeTravelCreateRoute,
   TravelLogsLogIdEditRoute: TravelLogsLogIdEditRoute,
   LangGuidesIndexRoute: LangGuidesIndexRoute,
+  AdminMembersIndexRoute: AdminMembersIndexRoute,
   MeTravelIndexRoute: MeTravelIndexRoute,
 }
 export const routeTree = rootRouteImport

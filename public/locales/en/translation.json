@@ -2207,7 +2207,13 @@
     "verification_new": "An employer is waiting for a check",
     "verification_done": "The check of {{title}} is finished",
     "answer_new": "Somebody answered your question {{title}}",
-    "answer_accepted": "Your answer to {{title}} was chosen as the solution"
+    "answer_accepted": "Your answer to {{title}} was chosen as the solution",
+    "content_hidden": "We hid {{title}}. Reason: {{reason}}. If you disagree, write to us.",
+    "content_restored": "{{title}} is back on the site",
+    "account_blocked": "Your account is blocked. Reason: {{reason}}. If you disagree, write to us.",
+    "account_unblocked": "Your account is no longer blocked",
+    "profile_cleaned": "We removed a part of your profile. Reason: {{reason}}",
+    "admin_role": "The administrators of the site have changed"
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",
@@ -2249,5 +2255,13 @@
     "safety": "Safety on the road",
     "questions": "Questions and answers",
     "stories": "Travel Stories"
+  },
+  "blockedAccount": {
+    "forever": "Your account is blocked.",
+    "until": "Your account is blocked until {{date}}.",
+    "reason": "Reason: {{reason}}",
+    "what": "You can read the site, but not write or publish anything. In the settings you can download your data or delete the account.",
+    "contact": "Write to us",
+    "hidden": "The administrators have hidden this, so it cannot be published. Write to us."
   }
 }

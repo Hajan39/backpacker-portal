@@ -2210,7 +2210,13 @@
     "verification_new": "Zaměstnavatel čeká na ověření",
     "verification_done": "Ověření firmy {{title}} je hotové",
     "answer_new": "Na vaši otázku {{title}} někdo odpověděl",
-    "answer_accepted": "Vaše odpověď na {{title}} byla vybrána jako řešení"
+    "answer_accepted": "Vaše odpověď na {{title}} byla vybrána jako řešení",
+    "content_hidden": "Skryli jsme {{title}}. Důvod: {{reason}}. Nesouhlasíte? Napište nám.",
+    "content_restored": "{{title}} je zase na webu",
+    "account_blocked": "Váš účet je zablokovaný. Důvod: {{reason}}. Nesouhlasíte? Napište nám.",
+    "account_unblocked": "Váš účet je odblokovaný",
+    "profile_cleaned": "Smazali jsme část vašeho profilu. Důvod: {{reason}}",
+    "admin_role": "Změnila se práva správců webu"
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",
@@ -2252,5 +2258,13 @@
     "safety": "Bezpečně na cestě",
     "questions": "Otázky a odpovědi",
     "stories": "Cestovatelské příběhy"
+  },
+  "blockedAccount": {
+    "forever": "Váš účet je zablokovaný.",
+    "until": "Váš účet je zablokovaný do {{date}}.",
+    "reason": "Důvod: {{reason}}",
+    "what": "Web můžete číst, ale nic nenapíšete ani nezveřejníte. V nastavení si můžete stáhnout svá data nebo účet smazat.",
+    "contact": "Napsat nám",
+    "hidden": "Tohle skryli správci webu, takže to nejde zveřejnit. Napište nám."
   }
 }

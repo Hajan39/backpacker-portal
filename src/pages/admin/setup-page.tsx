@@ -1,7 +1,5 @@
 /**
- * What the owner still has to set up. In Czech, unlike the rest of the admin:
- * it is a list for the operator, not a tool for moderators. The server looks
- * at its settings (api/_setup.ts) and never sends a value; the rest is read from
+ * What the owner still has to set up. The server looks at its settings (api/_setup.ts) and never sends a value; the rest is read from
  * the public repository.
  */
 import { useQuery } from "@tanstack/react-query";
@@ -12,10 +10,8 @@ import {
   CircleDashed,
   CircleHelp,
 } from "lucide-react";
-import { AdminNav } from "@/components/admin/admin-nav";
+import { AdminPage } from "@/components/admin/admin-page";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
-import { PageLayout } from "@/components/common/page-layout";
-import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getSetupState } from "@/services/admin/setup-service";
@@ -100,14 +96,8 @@ const SetupPage: React.FC = () => {
     ["Hotovo", items.filter(({ state }) => state === "done")],
   ];
   return (
-    <PageLayout maxWidth="lg" title="Co zbývá nastavit">
-      <SEOHead
-        description="Přehled nastavení webu."
-        noIndex={true}
-        title="Co zbývá nastavit"
-      />
-      <AdminNav />
-      <div lang="cs">
+    <AdminPage title="Co zbývá nastavit">
+      <div>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p aria-live="polite" className="text-foreground">
             {data && `Hotovo ${groups[3][1].length} z ${items.length}.`}
@@ -145,7 +135,7 @@ const SetupPage: React.FC = () => {
             )
         )}
       </div>
-    </PageLayout>
+    </AdminPage>
   );
 };
 

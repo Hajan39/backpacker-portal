@@ -1904,7 +1904,13 @@
     "verification_new": "有雇主等待核实",
     "verification_done": "{{title}} 的核实已完成",
     "answer_new": "有人回答了您的问题 {{title}}",
-    "answer_accepted": "您对 {{title}} 的回答被选为解决方案"
+    "answer_accepted": "您对 {{title}} 的回答被选为解决方案",
+    "content_hidden": "我们隐藏了“{{title}}”。原因：{{reason}}。如有异议，请联系我们。",
+    "content_restored": "“{{title}}”已恢复显示",
+    "account_blocked": "你的账号已被封禁。原因：{{reason}}。如有异议，请联系我们。",
+    "account_unblocked": "你的账号已解封",
+    "profile_cleaned": "我们删除了你个人资料的一部分。原因：{{reason}}",
+    "admin_role": "网站管理员有变动"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",
@@ -1946,5 +1952,13 @@
     "safety": "旅途安全",
     "questions": "问答",
     "stories": "旅行故事"
+  },
+  "blockedAccount": {
+    "forever": "你的账号已被封禁。",
+    "until": "你的账号被封禁至 {{date}}。",
+    "reason": "原因：{{reason}}",
+    "what": "你可以浏览网站，但不能发言或发布内容。你可以在设置中下载自己的数据或删除账号。",
+    "contact": "联系我们",
+    "hidden": "管理员已隐藏此内容，因此无法发布。请联系我们。"
   }
 }

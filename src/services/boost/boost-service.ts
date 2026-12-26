@@ -137,29 +137,29 @@ export function boostTrouble(
 ) {
   const age = now - Date.parse(order.created_at);
   if (order.problem === "amount") {
-    return "Paid a different amount. Not promoted, return the money.";
+    return "Zaplacená jiná částka. Inzerát se nezvýraznil, vraťte peníze.";
   }
   if (order.problem) {
-    return "Paid, but the advert was not on sale. Not promoted, return the money.";
+    return "Zaplaceno, ale inzerát nebyl v prodeji. Nezvýraznil se, vraťte peníze.";
   }
   if (order.payment === "disputed") {
-    return "The bank disputes the payment. Answer in Stripe.";
+    return "Banka platbu zpochybnila. Odpovězte ve Stripe.";
   }
   if (order.payment === "paid" && order.refunded_amount > 0) {
-    return "Part of the money was returned; the promotion runs on.";
+    return "Vrátila se část peněz, zvýraznění běží dál.";
   }
   if (
     order.payment === "paid" &&
     order.boost_events?.length === 0 &&
     age > HOUR
   ) {
-    return "Paid, but Stripe never sent a message. Check the address and the secret of the webhook, refunds depend on it.";
+    return "Zaplaceno, ale Stripe neposlal zprávu. Zkontrolujte adresu a klíč webhooku, závisí na něm vracení peněz.";
   }
   if (order.payment === "pending" && age > 2 * HOUR) {
-    return "No word from Stripe. Compare with Stripe.";
+    return "Stripe se neozval. Porovnejte objednávku se Stripe.";
   }
   if (order.payment === "processing" && age > 7 * 24 * HOUR) {
-    return "The payment takes too long. Compare with Stripe.";
+    return "Platba trvá moc dlouho. Porovnejte objednávku se Stripe.";
   }
   return null;
 }

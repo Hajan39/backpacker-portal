@@ -24,6 +24,7 @@ const SECRET = "whsec_for_this_test";
 type Call = { url: string; body: string; headers: Headers };
 let calls: Call[];
 let role: string;
+let blocks: { until: string | null }[];
 let seen: object[];
 let refusal: { status: number; message: string } | null;
 let session: Record<string, unknown>;
@@ -41,6 +42,9 @@ function answer(url: string, method: string): Response {
   }
   if (url.includes("/rest/v1/users")) {
     return reply([{ role }]);
+  }
+  if (url.includes("/rest/v1/account_blocks")) {
+    return reply(blocks);
   }
   if (url.includes("/rest/v1/boost_events")) {
     return reply(seen);
@@ -68,6 +72,7 @@ function answer(url: string, method: string): Response {
 beforeEach(() => {
   calls = [];
   role = "TRAVELER";
+  blocks = [];
   seen = [];
   refusal = null;
   disputes = [];
@@ -230,6 +235,16 @@ it("sells nothing without a member, their consent and their own advert", async (
   expect(
     await (await ask({ listing: LISTING, agreed: true })).json()
   ).toEqual({ error: "failed" });
+});
+
+it("sells nothing to a blocked member until the block runs out", async () => {
+  blocks = [{ until: null }];
+  expect((await ask({ listing: LISTING, agreed: true })).status).toBe(401);
+  blocks = [{ until: "2999-01-01T00:00:00Z" }];
+  expect((await ask({ listing: LISTING, agreed: true })).status).toBe(401);
+  expect(calls.some(({ url }) => url.includes("stripe"))).toBe(false);
+  blocks = [{ until: "2020-01-01T00:00:00Z" }];
+  expect((await ask({ listing: LISTING, agreed: true })).status).not.toBe(401);
 });
 
 it("asks Stripe about an order for its buyer, and for nobody else", async () => {

@@ -301,23 +301,21 @@ test("a report is written, read by a moderator and decided", async ({
   await admin.goto("/admin/reports");
   const report = admin.getByTestId("report").filter({ hasText: name });
   await expect(report.getByText("Asked for a deposit first.")).toBeVisible();
-  await report.getByLabel("Why (only moderators read it)").fill("Looks real.");
-  await report.getByRole("button", { name: "Dismiss" }).click();
+  await report.getByLabel("Poznámka jen pro správce").fill("Looks real.");
+  await report.getByRole("button", { name: "Zamítnout" }).click();
   await expect(report).toHaveCount(0);
-  await admin.getByRole("button", { name: "Dismissed" }).click();
-  await expect(report.getByText("dismissed, Looks real.")).toBeVisible();
+  await admin.getByRole("button", { name: "Zamítnutá" }).click();
+  await expect(report.getByText("zamítnuto, Looks real.")).toBeVisible();
   expect(
     await statusOf(listing)
   ).toBe("for_sale");
 
   // Reported once more, and this time it goes.
-  await report.getByRole("button", { name: "Open again" }).click();
-  await admin.getByRole("button", { name: "Open", exact: true }).click();
-  await report.getByRole("button", { name: "Take down and resolve" }).click();
-  await admin
-    .getByRole("dialog")
-    .getByRole("button", { name: "Take down" })
-    .click();
+  await report.getByRole("button", { name: "Otevřít znovu" }).click();
+  await admin.getByRole("button", { name: "Otevřená" }).click();
+  await report.getByRole("button", { name: "Skrýt a vyřídit" }).click();
+  await report.getByLabel("Častý důvod").selectOption({ index: 1 });
+  await report.getByRole("button", { name: "Skrýt", exact: true }).click();
   await expect(report).toHaveCount(0);
   expect(
     await statusOf(listing)

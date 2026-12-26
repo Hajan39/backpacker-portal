@@ -1906,7 +1906,13 @@
     "verification_new": "Un datore di lavoro aspetta la verifica",
     "verification_done": "La verifica di {{title}} è conclusa",
     "answer_new": "Qualcuno ha risposto alla tua domanda {{title}}",
-    "answer_accepted": "La tua risposta a {{title}} è stata scelta come soluzione"
+    "answer_accepted": "La tua risposta a {{title}} è stata scelta come soluzione",
+    "content_hidden": "Abbiamo nascosto {{title}}. Motivo: {{reason}}. Se non sei d'accordo, scrivici.",
+    "content_restored": "{{title}} è di nuovo sul sito",
+    "account_blocked": "Il tuo account è bloccato. Motivo: {{reason}}. Se non sei d'accordo, scrivici.",
+    "account_unblocked": "Il tuo account non è più bloccato",
+    "profile_cleaned": "Abbiamo rimosso una parte del tuo profilo. Motivo: {{reason}}",
+    "admin_role": "Gli amministratori del sito sono cambiati"
   },
   "reviews": {
     "rate": "Com’è andata con {{name}}?",
@@ -1948,5 +1954,13 @@
     "safety": "Sicurezza in viaggio",
     "questions": "Domande e risposte",
     "stories": "Storie di viaggio"
+  },
+  "blockedAccount": {
+    "forever": "Il tuo account è bloccato.",
+    "until": "Il tuo account è bloccato fino al {{date}}.",
+    "reason": "Motivo: {{reason}}",
+    "what": "Puoi leggere il sito, ma non scrivere né pubblicare. Nelle impostazioni puoi scaricare i tuoi dati o eliminare l'account.",
+    "contact": "Scrivici",
+    "hidden": "Gli amministratori lo hanno nascosto, quindi non può essere pubblicato. Scrivici."
   }
 }

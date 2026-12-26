@@ -1904,7 +1904,13 @@
     "verification_new": "Có nhà tuyển dụng đang chờ kiểm tra",
     "verification_done": "Đã kiểm tra xong {{title}}",
     "answer_new": "Có người đã trả lời câu hỏi {{title}} của bạn",
-    "answer_accepted": "Câu trả lời của bạn cho {{title}} được chọn làm lời giải"
+    "answer_accepted": "Câu trả lời của bạn cho {{title}} được chọn làm lời giải",
+    "content_hidden": "Chúng tôi đã ẩn {{title}}. Lý do: {{reason}}. Nếu bạn không đồng ý, hãy viết cho chúng tôi.",
+    "content_restored": "{{title}} đã trở lại trang web",
+    "account_blocked": "Tài khoản của bạn bị khóa. Lý do: {{reason}}. Nếu bạn không đồng ý, hãy viết cho chúng tôi.",
+    "account_unblocked": "Tài khoản của bạn đã được mở khóa",
+    "profile_cleaned": "Chúng tôi đã xóa một phần hồ sơ của bạn. Lý do: {{reason}}",
+    "admin_role": "Quản trị viên của trang web đã thay đổi"
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",
@@ -1946,5 +1952,13 @@
     "safety": "An toàn trên đường",
     "questions": "Hỏi và đáp",
     "stories": "Câu chuyện du lịch"
+  },
+  "blockedAccount": {
+    "forever": "Tài khoản của bạn bị khóa.",
+    "until": "Tài khoản của bạn bị khóa đến {{date}}.",
+    "reason": "Lý do: {{reason}}",
+    "what": "Bạn có thể đọc trang web nhưng không thể viết hay đăng gì. Trong phần cài đặt, bạn có thể tải dữ liệu hoặc xóa tài khoản.",
+    "contact": "Viết cho chúng tôi",
+    "hidden": "Quản trị viên đã ẩn mục này nên không thể đăng. Hãy viết cho chúng tôi."
   }
 }

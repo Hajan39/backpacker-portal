@@ -1,12 +1,9 @@
-/**
- * Moderation of employer reviews. English only, like the rest of the admin.
- */
+/** Reviews of employers are published only after somebody has read them. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { AdminNav } from "@/components/admin/admin-nav";
-import { PageLayout } from "@/components/common/page-layout";
-import { SEOHead } from "@/components/seo/seo-head";
+import { AdminPage } from "@/components/admin/admin-page";
+import { czechDate } from "@/components/admin/admin-texts";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -15,8 +12,12 @@ import {
   type OwnReview,
   type ReviewStatus,
 } from "@/services/employers/employers-service";
-import { formatDate } from "@/utils/format-date";
 
+const STATUSES: Record<ReviewStatus, string> = {
+  pending: "Čekají",
+  approved: "Schválené",
+  rejected: "Zamítnuté",
+};
 const inputClass =
   "w-full rounded-md border border-input bg-card px-3 py-2 text-base sm:text-sm";
 
@@ -28,21 +29,23 @@ function ReviewItem({ review }: { review: OwnReview }) {
   const decide = useMutation({
     mutationFn: (status: "approved" | "rejected") =>
       moderateReview(review, status, reason, reply),
-    onSettled: () =>
-      queryClient.invalidateQueries({ queryKey: ["employer-moderation"] }),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["employer-moderation"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-overview"] });
+    },
     onError: (error: { code?: string }) =>
       setProblem(
         error.code === "P0002"
-          ? "The author changed or deleted this review. Read it again."
-          : "Saving failed."
+          ? "Autor recenzi mezitím změnil nebo smazal. Přečtěte ji znovu."
+          : "Uložení se nepovedlo."
       ),
   });
   const employer = review.employers;
   const scores = [
-    `pay ${review.rating_pay}`,
-    `conditions ${review.rating_conditions}`,
-    `accommodation ${review.rating_accommodation ?? "-"}`,
-    `would return ${review.would_return ? "yes" : "no"}`,
+    `výplata ${review.rating_pay}`,
+    `podmínky ${review.rating_conditions}`,
+    `ubytování ${review.rating_accommodation ?? "-"}`,
+    `vrátil(a) by se: ${review.would_return ? "ano" : "ne"}`,
   ].join(", ");
 
   return (
@@ -52,22 +55,22 @@ function ReviewItem({ review }: { review: OwnReview }) {
         {employer?.kind})
       </h2>
       <p className="break-words text-muted-foreground text-sm">
-        {review.role}, {review.worked_from.slice(0, 7)} to{" "}
-        {review.worked_to.slice(0, 7)}. Sent {formatDate(review.updated_at)}.{" "}
-        {review.show_name ? "Name shown." : "Anonymous."}{" "}
+        {review.role}, {review.worked_from.slice(0, 7)} až{" "}
+        {review.worked_to.slice(0, 7)}. Odesláno {czechDate(review.updated_at)}.{" "}
+        {review.show_name ? "Se jménem." : "Bez jména."}{" "}
         <Link
           className="underline"
-          params={{ uid: review.author_id }}
-          to="/users/$uid"
+          params={{ id: review.author_id }}
+          to="/admin/members/$id"
         >
-          Author profile
+          Autor
         </Link>
       </p>
       <p className="text-sm">{scores}</p>
       <p className="whitespace-pre-line break-words">{review.text}</p>
       <label className="block text-sm">
         <span className="font-medium">
-          Reply on the employer's behalf (published with the review)
+          Odpověď za firmu (zveřejní se s recenzí)
         </span>
         <textarea
           className={`${inputClass} mt-1 min-h-20`}
@@ -77,9 +80,7 @@ function ReviewItem({ review }: { review: OwnReview }) {
         />
       </label>
       <label className="block text-sm">
-        <span className="font-medium">
-          Reason for rejection (the author reads it)
-        </span>
+        <span className="font-medium">Důvod zamítnutí (autor ho uvidí)</span>
         <input
           className={`${inputClass} mt-1 h-11`}
           maxLength={500}
@@ -99,7 +100,7 @@ function ReviewItem({ review }: { review: OwnReview }) {
           type="button"
           variant="success"
         >
-          {review.status === "approved" ? "Save reply" : "Approve"}
+          {review.status === "approved" ? "Uložit odpověď" : "Schválit"}
         </Button>
         <Button
           disabled={decide.isPending || !reason.trim()}
@@ -107,7 +108,7 @@ function ReviewItem({ review }: { review: OwnReview }) {
           type="button"
           variant="destructive"
         >
-          Reject
+          Zamítnout
         </Button>
       </div>
     </Card>
@@ -121,13 +122,7 @@ const EmployerReviewsPage: React.FC = () => {
     queryFn: () => listForModeration(status),
   });
   return (
-    <PageLayout maxWidth="lg" title="Employer reviews">
-      <SEOHead
-        description="Moderation of employer reviews"
-        noIndex
-        title="Employer reviews"
-      />
-      <AdminNav />
+    <AdminPage title="Recenze firem">
       <div className="mb-4 flex flex-wrap gap-2">
         {(["pending", "approved", "rejected"] as const).map((value) => (
           <Button
@@ -137,17 +132,17 @@ const EmployerReviewsPage: React.FC = () => {
             type="button"
             variant={status === value ? "primary" : "outline"}
           >
-            {value.charAt(0).toUpperCase() + value.slice(1)}
+            {STATUSES[value]}
           </Button>
         ))}
       </div>
-      {isPending && <p>Loading...</p>}
+      {isPending && <p>Načítám...</p>}
       {isError && (
         <p className="text-danger" role="alert">
-          The reviews could not be loaded.
+          Recenze se nepodařilo načíst.
         </p>
       )}
-      {data?.length === 0 && <p>Nothing here.</p>}
+      {data?.length === 0 && <p>Nic tu není.</p>}
       <div className="space-y-4">
         {data?.map((review) => (
           <ReviewItem
@@ -156,7 +151,7 @@ const EmployerReviewsPage: React.FC = () => {
           />
         ))}
       </div>
-    </PageLayout>
+    </AdminPage>
   );
 };
 

@@ -46,7 +46,12 @@ table and in the list in the first of them.
 | `cancel_rental` | members | Rental | Cancels | Caller is owner or borrower; not once handed over | OK |
 | `change_rental_days` | members | Rental, days, terms | Changes a waiting request | Caller is the borrower | OK |
 | `create_report` | members | Kind and id of a thing, reason, words | Writes a report with a copy of the thing; true, or false when it was reported already | Caller has a profile, does not own the thing; 10 an hour, 20 a day; the reporter gets nothing of the copy | OK |
-| `decide_report` | members | Report, the version read, status, note, take down | Moves a report and can take the thing down | `is_admin(auth.uid())`; refused when somebody decided meanwhile | OK |
+| `admin_overview`, `admin_members`, `admin_member`, `admin_content`, `admin_messages`, `admin_feedback`, `admin_history` | members | Filters, a member id | What the pages in `/admin` show; never messages, private stories or plans; the e-mail only for one member | `private.require_admin()` | OK |
+| `admin_hide`, `admin_restore`, `admin_set_message`, `admin_set_feedback` | members | Kind and id, reason | Hides or returns one thing, moves a message or feedback | `private.require_admin()`; written into the log | OK |
+| `admin_block_member`, `admin_unblock_member`, `admin_set_role`, `admin_clean_profile` | members | Member, reason | Blocks, gives rights, clears a profile | `private.member_to_manage`: an administrator, asked again under a lock, never about themselves; an administrator cannot be blocked | OK |
+| `private.is_account_blocked`, `private.hidden_ids` | members, everybody | A member id; a kind | Yes/no; ids of hidden feedback | For policies; the schema is not in the API | OK |
+| `run_admin_schedule` | nobody | – | Ends blocks that ran out, forgets old log | Only the daily job | OK |
+| `decide_report` | members | Report, the version read, status, note, take down, reason for the author | Moves a report and can take the thing down | `is_admin(auth.uid())`; refused when somebody decided meanwhile | OK |
 | `checked_employers`, `job_checked_since` | everybody | –, a job id | The day a moderator checked the employer | Only adverts by the checked member for that business and country; no evidence, no member | OK |
 | `decide_employer_check` | members | Request, the version read, status, reason | Approves, rejects or revokes | `is_admin(auth.uid())`; not one's own request; refused when it changed meanwhile | OK |
 | `job_signals` | members | – | Adverts matching simple rules, with the rule | `is_admin(auth.uid())` | OK |

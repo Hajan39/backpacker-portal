@@ -44,6 +44,17 @@ jobs:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           PGSSLMODE: require
 
+      # Ends blocks of accounts that ran out and gives their contents back.
+      - name: End blocks that ran out
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          DB_URL=$(printf '%s' "$DB_URL" | tr -d '\r\n')
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "SELECT public.run_admin_schedule();"
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PGSSLMODE: require
+
       - name: Delete expired jobs
         if: ${{ !cancelled() }}
         run: |
