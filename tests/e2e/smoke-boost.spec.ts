@@ -55,7 +55,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     const cards = page.getByTestId("vehicle-card");
     await expect(cards).toHaveCount(3);
     await expect(cards.nth(1)).toContainText("Plain tent");
-    await expect(cards.nth(2)).toContainText("Promoted");
+    await expect(cards.nth(2)).toContainText("TOP · Promoted");
     await expect(cards.nth(1)).not.toContainText("Promoted");
     expect(await problems(page)).toEqual([]);
   });

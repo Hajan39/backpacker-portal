@@ -117,7 +117,7 @@ const LocationItem: React.FC<{
       {canRemove && (
         <Button
           aria-label={t("common.remove", "Remove")}
-          className="mt-7 h-7 w-7 shrink-0 p-0 text-danger hover:text-danger"
+          className="mt-5 h-11 w-11 shrink-0 p-0 text-danger hover:text-danger"
           onClick={onRemove}
           size="sm"
           type="button"
@@ -799,7 +799,7 @@ export function ListingForm({
                                       <span>{item}</span>
                                       <button
                                         aria-label={`${t("common.remove", "Remove")}: ${item}`}
-                                        className="text-muted-foreground hover:text-foreground"
+                                        className="-my-1 -mr-1 flex size-8 items-center justify-center text-muted-foreground hover:text-foreground"
                                         onClick={() => {
                                           const current =
                                             field.state.value || [];
@@ -809,7 +809,7 @@ export function ListingForm({
                                         }}
                                         type="button"
                                       >
-                                        <X className="h-3 w-3" />
+                                        <X className="size-4" />
                                       </button>
                                     </div>
                                   ))}

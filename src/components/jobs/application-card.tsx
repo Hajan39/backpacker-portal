@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type {
   ApplicationStatus,
@@ -37,8 +38,8 @@ export function ApplicationCard({
   return (
     <Card className="p-4">
       {/* Header */}
-      <div className="mb-3 flex items-start justify-between">
-        <div>
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <div className="min-w-0">
           {showJob && application.job && (
             <div className="mb-2">
               <Link
@@ -63,21 +64,23 @@ export function ApplicationCard({
               {application.applicant.profile_picture ? (
                 <img
                   alt={application.applicant.name}
-                  className="h-10 w-10 rounded-full object-cover"
+                  className="h-10 w-10 shrink-0 rounded-full object-cover"
                   height={40}
                   loading="lazy"
                   src={application.applicant.profile_picture}
                   width={40}
                 />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted-strong">
-                  👤
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted-strong">
+                  <User aria-hidden="true" className="size-5" />
                 </div>
               )}
-              <div>
-                <p className="font-medium">{application.applicant.name}</p>
+              <div className="min-w-0">
+                <p className="wrap-anywhere font-medium">
+                  {application.applicant.name}
+                </p>
                 {application.applicant.email && (
-                  <p className="text-muted-foreground text-xs">
+                  <p className="wrap-anywhere text-muted-foreground text-xs">
                     {application.applicant.email}
                   </p>
                 )}
@@ -141,14 +144,14 @@ export function ApplicationCard({
           {application.status === "PENDING" && onUpdateStatus && (
             <>
               <button
-                className="flex-1 rounded bg-success px-3 py-2 text-sm text-white hover:bg-success-hover"
+                className="min-h-11 flex-1 rounded bg-success px-3 py-2 text-sm text-white hover:bg-success-hover"
                 onClick={() => onUpdateStatus(application.id, "ACCEPTED")}
                 type="button"
               >
                 {t("jobs.application.accept", "Accept")}
               </button>
               <button
-                className="flex-1 rounded bg-danger px-3 py-2 text-sm text-white hover:bg-danger-hover"
+                className="min-h-11 flex-1 rounded bg-danger px-3 py-2 text-sm text-white hover:bg-danger-hover"
                 onClick={() => onUpdateStatus(application.id, "REJECTED")}
                 type="button"
               >
@@ -159,7 +162,7 @@ export function ApplicationCard({
 
           {application.status === "PENDING" && onWithdraw && (
             <button
-              className="flex-1 rounded bg-night px-3 py-2 text-sm text-white hover:bg-night-soft"
+              className="min-h-11 flex-1 rounded bg-night px-3 py-2 text-sm text-white hover:bg-night-soft"
               onClick={() => onWithdraw(application.id)}
               type="button"
             >

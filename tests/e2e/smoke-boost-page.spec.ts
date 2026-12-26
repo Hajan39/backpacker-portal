@@ -63,7 +63,7 @@ test("who paid sees the result although Stripe sent no message", async ({
 
   fails = false;
   stripeKnows = true;
-  await expect(page.getByText("Promoted until")).toBeVisible();
+  await expect(page.getByText(/Promoted until .*(2998|2999)/)).toBeVisible();
   await expect(page.getByText("waiting for Stripe")).toHaveCount(0);
   expect(asked[0]).toEqual({ order: ORDER });
 });

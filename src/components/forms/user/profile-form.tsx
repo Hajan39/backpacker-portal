@@ -208,12 +208,12 @@ const LoadedProfileForm: React.FC<
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-4 md:p-6">
+    <div className="mx-auto max-w-5xl space-y-6 md:p-6">
       {/* Header */}
       <div className="text-center md:text-left">
-        <h1 className="font-bold text-3xl text-foreground md:text-4xl">
+        <h2 className="font-bold text-2xl text-foreground md:text-3xl">
           {t("profile.editProfile")}
-        </h1>
+        </h2>
         <p className="mt-2 text-muted-foreground">
           {t("profile.profileDescription")}
         </p>

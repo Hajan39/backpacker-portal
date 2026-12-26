@@ -22,7 +22,7 @@ import { useUser } from "@/contexts/user/user-context";
 import { showError, showSuccess } from "@/utils/toast";
 
 const SettingsPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(["translation", "experience"]);
   const { currentUser } = useAuth();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);

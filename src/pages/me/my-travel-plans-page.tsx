@@ -145,7 +145,8 @@ const MyTravelPlansPage: React.FC = () => {
                 </div>
                 <div className="flex gap-2 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
                   <Link
-                    className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-muted-foreground"
+                    aria-label={t("travel.actions.edit", "Edit plan")}
+                    className="inline-flex size-11 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-muted-foreground"
                     params={{ id: plan.id }}
                     title={t("travel.actions.edit", "Edit plan")}
                     to="/me/travel/$id"
@@ -153,7 +154,8 @@ const MyTravelPlansPage: React.FC = () => {
                     <Edit className="h-4 w-4" />
                   </Link>
                   <button
-                    className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-danger"
+                    aria-label={t("travel.actions.delete", "Delete plan")}
+                    className="inline-flex size-11 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-danger"
                     onClick={() => handleDeletePlan(plan.id)}
                     title={t("travel.actions.delete", "Delete plan")}
                     type="button"

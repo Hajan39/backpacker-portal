@@ -330,7 +330,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
       </div>
 
       {/* Actions */}
-      <div className="flex justify-end gap-3 pt-4">
+      <div className="flex flex-wrap justify-end gap-3 pt-4">
         {onCancel && (
           <form.CancelButton onClick={onCancel}>
             {t("common.cancel", "Cancel")}

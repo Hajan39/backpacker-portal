@@ -20,6 +20,10 @@ import {
 import { getAllCurrencies } from "@/utils/currency";
 
 const REFRESH_MS = 30_000;
+/** The database takes addresses a browser refuses; they must not break a plan. */
+const hostOf = (link: string) =>
+  URL.canParse(link) ? new URL(link).hostname : link;
+
 const LINK_CLASS =
   "inline-flex min-h-11 items-center text-primary underline underline-offset-2";
 
@@ -295,7 +299,7 @@ export function PlanStops({
                         rel="noopener noreferrer nofollow"
                         target="_blank"
                       >
-                        {new URL(stop.link).hostname}
+                        {hostOf(stop.link)}
                       </a>
                     )}
                   </p>

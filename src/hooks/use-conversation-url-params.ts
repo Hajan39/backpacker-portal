@@ -10,7 +10,7 @@ import type { Conversation } from "@/types/messages";
 export function useConversationUrlParams(
   conversations: Conversation[],
   activeConversationId: string | null,
-  setActiveConversationId: (id: string) => void
+  setActiveConversationId: (id: string | null) => void
 ) {
   const [directConversation, setDirectConversation] =
     useState<Conversation | null>(null);
@@ -19,11 +19,9 @@ export function useConversationUrlParams(
   });
   const convId = search?.convId;
 
-  // Initial URL param check
+  // The address decides; without a conversation in it the list is shown.
   useEffect(() => {
-    if (convId) {
-      setActiveConversationId(convId);
-    }
+    setActiveConversationId(convId ?? null);
   }, [convId, setActiveConversationId]);
 
   // Check when conversations load and load direct conversation if needed

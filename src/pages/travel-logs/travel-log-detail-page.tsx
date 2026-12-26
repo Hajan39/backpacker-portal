@@ -90,12 +90,9 @@ const TravelLogDetailPage: React.FC = () => {
 
           <div className="p-6">
             {/* Title & Meta */}
-            <div className="mb-4 flex items-start justify-between">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="mb-2 font-bold text-3xl text-foreground">
-                  {log.title}
-                </h1>
-                <div className="flex items-center gap-3 text-muted-foreground text-sm">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-sm">
                   {log.location && <span>📍 {log.location}</span>}
                   <span>📅 {formatDate(log.created_at)}</span>
                   <Badge

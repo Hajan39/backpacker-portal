@@ -302,11 +302,11 @@ const CommunityPage: React.FC = () => {
                         </div>
                       )}
                       <div>
-                        <div className="font-semibold text-primary">
+                        <div className="font-semibold text-foreground">
                           {profile.display_name || profile.name}
                         </div>
                         {profile.location && (
-                          <div className="flex items-center gap-1 text-primary text-sm">
+                          <div className="flex items-center gap-1 text-muted-foreground text-sm">
                             <MapPin className="h-3 w-3" />
                             <span>{profile.location}</span>
                           </div>
@@ -315,7 +315,7 @@ const CommunityPage: React.FC = () => {
                     </div>
 
                     {profile.bio && (
-                      <p className="mb-3 line-clamp-3 text-primary text-sm">
+                      <p className="mb-3 line-clamp-3 text-muted-foreground text-sm">
                         {profile.bio}
                       </p>
                     )}
@@ -323,17 +323,17 @@ const CommunityPage: React.FC = () => {
                     {profile.profile_data?.languages &&
                       profile.profile_data?.languages.length > 0 && (
                         <div className="mt-auto pt-3">
-                          <div className="mb-1 flex items-center gap-1 text-primary text-xs">
+                          <div className="mb-1 flex items-center gap-1 text-muted-foreground text-xs">
                             <Languages className="h-3 w-3" />
-                            <span>Languages:</span>
+                            <span>{t("profile.languages", "Languages")}:</span>
                           </div>
-                          <div className="text-primary text-xs">
+                          <div className="text-muted-foreground text-xs">
                             {profile.profile_data?.languages
                               .slice(0, MAX_LANGUAGES_TO_DISPLAY)
                               .join(" • ")}
                             {profile.profile_data?.languages.length >
                               MAX_LANGUAGES_TO_DISPLAY && (
-                              <span className="text-primary">
+                              <span>
                                 {" "}
                                 +
                                 {profile.profile_data?.languages.length -

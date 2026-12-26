@@ -165,14 +165,13 @@ const MessagesPage: React.FC = () => {
   // Handle conversation selection with URL update
   const handleConversationSelect = (conversationId: string) => {
     setActiveConversationId(conversationId);
-
-    // Update URL with convId parameter
-    navigate({
+    // In the history, so the back button of a phone leads to the list.
+    void navigate({
       to: "/me/messages",
       search: { convId: conversationId },
-      replace: true,
     });
   };
+  const backToList = () => void navigate({ to: "/me/messages", search: {} });
 
   const handleSend = async () => {
     const draft = text.trim();
@@ -233,7 +232,7 @@ const MessagesPage: React.FC = () => {
         title={t("messages.seo.title")}
         useHeroMode={true}
       >
-        <div className="mx-auto max-w-5xl p-4">
+        <div className="mx-auto max-w-5xl md:p-4">
           <div className="grid gap-4 md:grid-cols-3">
             <ConversationsList
               activeConversationId={activeConversationId}
@@ -254,6 +253,7 @@ const MessagesPage: React.FC = () => {
               loadingMessages={loadingMessages}
               messages={messages}
               messageText={text}
+              onBack={backToList}
               onMessageTextChange={setText}
               onSend={handleSend}
               participantId={otherParticipantId}

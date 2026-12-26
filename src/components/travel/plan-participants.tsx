@@ -121,11 +121,11 @@ export function PlanParticipants({
           const name = nameOf(profiles[index]?.data);
           return (
             <li
-              className="flex items-center justify-between gap-2 rounded-md bg-muted px-3 py-2 text-sm"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-muted px-3 py-2 text-sm"
               key={id}
             >
               <span className="wrap-anywhere min-w-0">{name}</span>
-              <span className="flex shrink-0 items-center gap-1">
+              <span className="flex min-w-0 flex-wrap items-center gap-1">
                 {actions?.(id)}
                 {onChange && (
                   <Button

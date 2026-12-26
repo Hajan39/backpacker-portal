@@ -31,7 +31,7 @@ export function TravelPlanCard({
 
   const cardClasses =
     variant === "shared"
-      ? "group cursor-pointer rounded-xl border border-info-line bg-info-soft p-4 shadow-sm transition-all hover:border-info-line hover:shadow-md"
+      ? "group cursor-pointer rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:border-primary-line hover:shadow-md"
       : "group cursor-pointer rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:border-primary-line hover:shadow-md";
 
   return (
@@ -43,7 +43,7 @@ export function TravelPlanCard({
       {variant === "shared" && (
         <div className="mb-2 flex items-center gap-2">
           <Users className="h-4 w-4 text-primary" />
-          <Badge className="bg-info-soft text-primary text-xs">
+          <Badge className="bg-primary-soft text-primary text-xs">
             {t("travel.shared.badge", "Shared")}
           </Badge>
         </div>

@@ -33,6 +33,11 @@
   --accent-text: #9a3412;
   --accent-soft: #fdeee4;
   --accent-line: #f3bd9d;
+  /* Gold: paid adverts and nothing else */
+  --gold: #f5c542;
+  --gold-foreground: #2b1d00;
+  --gold-soft: #fff6d9;
+  --gold-line: #d9a514;
   /* Status */
   --success: #15803d;
   --success-hover: #166534;
@@ -89,6 +94,8 @@
   --accent-text: #f7b58f;
   --accent-soft: #3a2418;
   --accent-line: #7c4a2e;
+  --gold-soft: #2e2610;
+  --gold-line: #d9a514;
   --success-text: #8fe3a8;
   --success-soft: #16351f;
   --success-line: #2f6b42;
@@ -139,6 +146,10 @@
   --color-accent-line: var(--accent-line);
   --text-color-accent: var(--accent-text);
   --border-color-accent: var(--accent-text);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-line: var(--gold-line);
   --color-success: var(--success);
   --color-success-hover: var(--success-hover);
   --color-success-foreground: var(--success-foreground);

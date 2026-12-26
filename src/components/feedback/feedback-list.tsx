@@ -4,7 +4,6 @@ import FeedbackSearchForm from "@forms/feedback/feedback-search-form";
 import { feedbackService } from "@services/feedback/feedback-service";
 import { Button } from "@ui/button";
 import { SkeletonCard } from "@ui/skeleton";
-import { formatDistanceToNow } from "date-fns";
 import {
   Bug,
   ChevronDown,
@@ -26,6 +25,7 @@ import type {
   FeedbackType,
   FeedbackWithDetails,
 } from "@/types/feedback";
+import { relativeDate } from "@/utils/job-format";
 import { showError, showSuccess } from "@/utils/toast";
 
 type FeedbackListProps = {
@@ -37,7 +37,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
   onFeedbackClick,
   onNewFeedback,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { currentUser } = useAuth();
   const [feedbacks, setFeedbacks] = useState<FeedbackWithDetails[]>([]);
   const [loading, setLoading] = useState(true);
@@ -245,26 +245,12 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="font-bold text-2xl text-foreground">
-            {t("feedback.communityFeedback", "Community Feedback")}
-          </h2>
-          <p className="text-muted-foreground">
-            {t(
-              "feedback.communityDescription",
-              "Help shape the future of BackpackerPortal"
-            )}
-          </p>
-        </div>
-        {onNewFeedback && (
-          <Button onClick={onNewFeedback} size="lg">
-            <Plus className="mr-2 h-4 w-4" />
-            {t("feedback.submitNew", "Submit New")}
-          </Button>
-        )}
-      </div>
+      {onNewFeedback && (
+        <Button onClick={onNewFeedback} size="lg">
+          <Plus className="mr-2 h-4 w-4" />
+          {t("feedback.submitNew", "Submit New")}
+        </Button>
+      )}
 
       {/* Search and Filters */}
       <div className="space-y-4">
@@ -325,8 +311,8 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
               key={feedback.id}
             >
               <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <div className="mb-2 flex items-center gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                     <div className="flex items-center gap-2 text-muted-foreground text-sm">
                       {getTypeIcon(feedback.type as FeedbackType)}
                       <span>{getTypeLabel(feedback.type as FeedbackType)}</span>
@@ -334,7 +320,10 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                     <span
                       className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(feedback.priority as FeedbackPriority)}`}
                     >
-                      {feedback.priority}
+                      {t(
+                        `feedback.priorities.${feedback.priority}`,
+                        feedback.priority ?? ""
+                      )}
                     </span>
                     <span
                       className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getStatusColor(feedback.status as FeedbackStatus)}`}
@@ -345,7 +334,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
 
                   <h3 className="mb-2 font-semibold text-foreground text-lg">
                     <button
-                      className="cursor-pointer text-left after:absolute after:inset-0 focus:outline-none"
+                      className="min-h-11 cursor-pointer text-left after:absolute after:inset-0 focus:outline-none"
                       onClick={() => onFeedbackClick?.(feedback)}
                       type="button"
                     >
@@ -377,15 +366,9 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
                           t("feedback.anonymous", "Anonymous")}
                       </span>
                       <span>
-                        {formatDistanceToNow(
-                          new Date(
-                            feedback.createdAt ||
-                              feedback.created_at ||
-                              new Date()
-                          ),
-                          {
-                            addSuffix: true,
-                          }
+                        {relativeDate(
+                          feedback.createdAt || feedback.created_at,
+                          i18n.resolvedLanguage ?? "en"
                         )}
                       </span>
                       {(feedback.comments?.length || 0) > 0 && (

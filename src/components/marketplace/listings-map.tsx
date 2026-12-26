@@ -110,7 +110,7 @@ export function ListingsMap({
   selectedListingId,
 }: ListingsMapProps) {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Get valid listings with primary location coordinates
   // Using only primary location to avoid map clutter
@@ -176,9 +176,9 @@ export function ListingsMap({
             return null;
           }
 
-          // Create custom icon - blue for featured, gray for regular
+          // Create custom icon - gold for paid, gray for regular
           const isFeatured = Boolean(listing.promoted_until);
-          const backgroundColor = isFeatured ? "var(--primary)" : "#52645c";
+          const backgroundColor = isFeatured ? "var(--gold-line)" : "#52645c";
           const isSelected = selectedListingId === listing.id;
           const borderColor = isSelected ? "var(--accent)" : "white";
           const borderWidth = isSelected ? 4 : 3;
@@ -235,7 +235,7 @@ export function ListingsMap({
                         amount={listing.sale.price}
                         className="mb-2 block text-primary text-sm"
                         currency={listing.sale.currency as CurrencyCode}
-                        variant="native"
+                        locale={i18n.language}
                       />
                     )}
                     {"city" in loc && loc.city && (

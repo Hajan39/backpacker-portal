@@ -148,7 +148,11 @@ const UserPublicProfilePage: React.FC = () => {
     >
       <PageLayout
         maxWidth="2xl"
-        title={profile.display_name || t("profile.profileInfo", "User Profile")}
+        title={
+          profile.display_name ||
+          profile.name ||
+          t("profile.profileInfo", "User Profile")
+        }
       >
         <div className="space-y-6">
           {/* Header Card */}
@@ -175,9 +179,6 @@ const UserPublicProfilePage: React.FC = () => {
                 {/* Profile Info */}
                 <div className="flex-1">
                   <div className="mb-4">
-                    <h1 className="mb-2 break-all font-bold text-2xl text-foreground">
-                      {profile.display_name || profile.name}
-                    </h1>
                     {profile.location && (
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <MapPin className="h-4 w-4 shrink-0" />
