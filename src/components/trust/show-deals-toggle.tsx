@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Toggle } from "@/components/ui/toggle";
+import { Switch } from "@/components/ui/switch";
 import { setShowsDeals, showsDeals } from "@/services/trust/trust-service";
 
 /** Off until the member switches it on. Saved at once. */
@@ -31,11 +31,11 @@ export function ShowDealsToggle({ userId }: { userId: string }) {
           {t("settings.dealsNote")}
         </p>
       </div>
-      <Toggle
+      <Switch
+        aria-label={t("settings.deals")}
         checked={change.isPending ? change.variables : data}
         disabled={isPending || change.isPending}
-        label={t("settings.deals")}
-        onChange={() => change.mutate(!data)}
+        onCheckedChange={() => change.mutate(!data)}
       />
     </div>
   );

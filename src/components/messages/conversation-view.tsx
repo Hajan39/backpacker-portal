@@ -2,7 +2,7 @@ import { MessageCircle } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
-import { Avatar } from "@/components/user/avatar";
+import { MemberAvatar } from "@/components/user/member-avatar";
 import { useBlockedMembers } from "@/hooks/use-blocked-members";
 import type { Conversation, Message } from "@/types/messages";
 import { areTogether } from "@/utils/message-time";
@@ -92,7 +92,7 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
         )}
         {!loadingMessages && messages.length === 0 && (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-center text-muted-foreground">
-            <Avatar
+            <MemberAvatar
               className="size-16 text-2xl"
               name={participantName}
               photo={participantPhoto}

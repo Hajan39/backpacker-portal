@@ -9,7 +9,6 @@ import { toast } from "sonner";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import {
-  Avatar,
   Field,
   fieldClass,
   MessageButton,
@@ -19,6 +18,7 @@ import {
 import { RideFacts } from "@/components/meet/ride-summary";
 import { SEOHead } from "@/components/seo/seo-head";
 import { ReportButton } from "@/components/trust/report-button";
+import { MemberAvatar } from "@/components/user/member-avatar";
 import {
   answerRequest,
   cancelRide,
@@ -63,7 +63,7 @@ function useChange() {
 function Person({ id, person }: { id: string; person?: RidePerson }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <Avatar picture={person?.picture ?? null} />
+      <MemberAvatar name={person?.name} photo={person?.picture} />
       <Link
         className="inline-flex min-h-11 min-w-0 items-center break-all font-semibold text-primary underline underline-offset-2"
         params={{ uid: id }}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Toggle } from "@/components/ui/toggle";
+import { Switch } from "@/components/ui/switch";
 import {
   disablePush,
   enablePush,
@@ -65,11 +65,11 @@ export function PushToggle({ className = "" }: { className?: string }) {
         </p>
       </div>
       {!hint && (
-        <Toggle
+        <Switch
+          aria-label={t("activity.push.title", "Notifications on this device")}
           checked={state === "on"}
           disabled={busy}
-          label={t("activity.push.title", "Notifications on this device")}
-          onChange={change}
+          onCheckedChange={change}
         />
       )}
     </div>

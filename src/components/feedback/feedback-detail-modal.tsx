@@ -9,7 +9,7 @@ import {
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import type { FeedbackWithDetails } from "../../types/feedback";
-import Modal from "../ui/modal";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 
 type FeedbackDetailModalProps = {
   feedback: FeedbackWithDetails | null;
@@ -162,90 +162,91 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
   };
 
   return (
-    <Modal
-      onClose={onClose}
-      open={!!feedback}
-      title={t("feedback.details", "Feedback Details")}
-    >
-      <div className="space-y-4">
-        {/* Header */}
-        <div className="flex items-start gap-3">
-          {getTypeIcon(feedback.type)}
-          <div className="flex-1">
-            <h3 className="font-semibold text-lg text-primary">
-              {feedback.title}
-            </h3>
-            <div className="mt-2 flex flex-wrap gap-2">
-              <span className="inline-flex items-center rounded-full bg-info-soft px-2 py-1 font-medium text-info text-xs">
-                {getTypeLabel(feedback.type)}
-              </span>
-              <span className="inline-flex items-center rounded-full bg-accent-soft px-2 py-1 font-medium text-accent text-xs">
-                {getCategoryLabel(feedback.category)}
-              </span>
-              <span
-                className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(feedback.priority)}`}
-              >
-                {getPriorityLabel(feedback.priority)}
-              </span>
-              <span
-                className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getStatusColor(feedback.status)}`}
-              >
-                {getStatusLabel(feedback.status)}
-              </span>
+    <Dialog onOpenChange={(open) => !open && onClose()} open>
+      <DialogContent aria-describedby={undefined} className="sm:max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>{t("feedback.details", "Feedback Details")}</DialogTitle>
+        </DialogHeader>
+        <div className="space-y-4">
+          {/* Header */}
+          <div className="flex items-start gap-3">
+            {getTypeIcon(feedback.type)}
+            <div className="flex-1">
+              <h3 className="font-semibold text-lg text-primary">
+                {feedback.title}
+              </h3>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <span className="inline-flex items-center rounded-full bg-info-soft px-2 py-1 font-medium text-info text-xs">
+                  {getTypeLabel(feedback.type)}
+                </span>
+                <span className="inline-flex items-center rounded-full bg-accent-soft px-2 py-1 font-medium text-accent text-xs">
+                  {getCategoryLabel(feedback.category)}
+                </span>
+                <span
+                  className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getPriorityColor(feedback.priority)}`}
+                >
+                  {getPriorityLabel(feedback.priority)}
+                </span>
+                <span
+                  className={`inline-flex items-center rounded-full px-2 py-1 font-medium text-xs ${getStatusColor(feedback.status)}`}
+                >
+                  {getStatusLabel(feedback.status)}
+                </span>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Description */}
-        <div>
-          <h4 className="mb-2 font-medium text-primary">
-            {t("feedback.description", "Description")}
-          </h4>
-          <p className="whitespace-pre-wrap text-primary">
-            {feedback.description}
-          </p>
-        </div>
-
-        {/* Tags */}
-        {feedback.tags && feedback.tags.length > 0 && (
+          {/* Description */}
           <div>
             <h4 className="mb-2 font-medium text-primary">
-              {t("feedback.tags", "Tags")}
+              {t("feedback.description", "Description")}
             </h4>
-            <div className="flex flex-wrap gap-2">
-              {feedback.tags.map((tag: string) => (
-                <span
-                  className="inline-flex items-center rounded-full bg-muted px-2 py-1 font-medium text-foreground text-xs"
-                  key={tag}
-                >
-                  {tag}
-                </span>
-              ))}
+            <p className="whitespace-pre-wrap text-primary">
+              {feedback.description}
+            </p>
+          </div>
+
+          {/* Tags */}
+          {feedback.tags && feedback.tags.length > 0 && (
+            <div>
+              <h4 className="mb-2 font-medium text-primary">
+                {t("feedback.tags", "Tags")}
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {feedback.tags.map((tag: string) => (
+                  <span
+                    className="inline-flex items-center rounded-full bg-muted px-2 py-1 font-medium text-foreground text-xs"
+                    key={tag}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Stats */}
+          <div className="flex items-center gap-6 border-border border-t pt-4 text-muted-foreground text-sm">
+            <div className="flex items-center gap-1">
+              <ThumbsUp aria-hidden="true" className="size-4" />
+              <span>{feedback.upvotes || 0}</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <ThumbsDown aria-hidden="true" className="size-4" />
+              <span>{feedback.downvotes || 0}</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <MessageSquare aria-hidden="true" className="size-4" />
+              <span>{feedback.comments?.length || 0}</span>
+            </div>
+            <div>
+              {t("feedback.submittedBy", "Submitted by")}{" "}
+              {feedback.userName || t("feedback.anonymous", "Anonymous")}
             </div>
           </div>
-        )}
-
-        {/* Stats */}
-        <div className="flex items-center gap-6 border-border border-t pt-4 text-muted-foreground text-sm">
-          <div className="flex items-center gap-1">
-            <ThumbsUp aria-hidden="true" className="size-4" />
-            <span>{feedback.upvotes || 0}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <ThumbsDown aria-hidden="true" className="size-4" />
-            <span>{feedback.downvotes || 0}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <MessageSquare aria-hidden="true" className="size-4" />
-            <span>{feedback.comments?.length || 0}</span>
-          </div>
-          <div>
-            {t("feedback.submittedBy", "Submitted by")}{" "}
-            {feedback.userName || t("feedback.anonymous", "Anonymous")}
-          </div>
         </div>
-      </div>
-    </Modal>
+      </DialogContent>
+    </Dialog>
   );
 };
 

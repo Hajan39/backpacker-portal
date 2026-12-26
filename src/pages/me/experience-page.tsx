@@ -9,7 +9,7 @@ import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { Toggle } from "@/components/ui/toggle";
+import { Switch } from "@/components/ui/switch";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useCountries } from "@/hooks/use-location-data";
 import {
@@ -21,7 +21,7 @@ import {
   SECTIONS,
   type Section,
   SWITCHES,
-  type Switch,
+  type Switch as SwitchKey,
   saveExperience,
   setVisible,
   years,
@@ -172,7 +172,7 @@ function Switches({ userId }: { userId: string }) {
     queryFn: () => getVisibility(userId),
   });
   const change = useMutation({
-    mutationFn: ({ key, shown }: { key: Switch; shown: boolean }) =>
+    mutationFn: ({ key, shown }: { key: SwitchKey; shown: boolean }) =>
       setVisible(userId, key, shown),
     onSuccess: refresh,
     onError: () => toast.error(t("failed")),
@@ -191,15 +191,17 @@ function Switches({ userId }: { userId: string }) {
         return (
           <div className="flex items-center justify-between gap-4" key={key}>
             <span className="text-foreground">{label}</span>
-            <Toggle
+            <Switch
+              aria-label={label}
               checked={
                 change.isPending && change.variables.key === key
                   ? change.variables.shown
                   : (data?.[key] ?? false)
               }
               disabled={isPending || change.isPending}
-              label={label}
-              onChange={() => change.mutate({ key, shown: !data?.[key] })}
+              onCheckedChange={() =>
+                change.mutate({ key, shown: !data?.[key] })
+              }
             />
           </div>
         );

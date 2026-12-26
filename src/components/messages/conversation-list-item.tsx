@@ -1,6 +1,6 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { Avatar } from "@/components/user/avatar";
+import { MemberAvatar } from "@/components/user/member-avatar";
 import { cn } from "@/lib/utils";
 import type { Conversation } from "@/types/messages";
 import { shortTime } from "@/utils/message-time";
@@ -41,7 +41,7 @@ export const ConversationListItem: React.FC<ConversationListItemProps> = ({
       onClick={onClick}
       type="button"
     >
-      <Avatar className="size-12" name={participantName} photo={photo} />
+      <MemberAvatar className="size-12" name={participantName} photo={photo} />
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
           <span

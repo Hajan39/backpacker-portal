@@ -14,7 +14,7 @@ import { SettingsPageSEO } from "@/components/seo/seo-wrapper";
 import { ShowDealsToggle } from "@/components/trust/show-deals-toggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Toggle } from "@/components/ui/toggle";
+import { Switch } from "@/components/ui/switch";
 import { AccountData } from "@/components/user/account-data";
 import { BlockedMembers } from "@/components/user/blocked-members";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -213,11 +213,14 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <Toggle
+                  <Switch
+                    aria-label={t(
+                      "settings.cookies.essential",
+                      "Essential Cookies"
+                    )}
                     checked={cookies.essential}
                     disabled
-                    label={t("settings.cookies.essential", "Essential Cookies")}
-                    onChange={() => handleCookieChange("essential")}
+                    onCheckedChange={() => handleCookieChange("essential")}
                   />
                 </div>
 
@@ -233,10 +236,13 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <Toggle
+                  <Switch
+                    aria-label={t(
+                      "settings.cookies.analytics",
+                      "Analytics Cookies"
+                    )}
                     checked={cookies.analytics}
-                    label={t("settings.cookies.analytics", "Analytics Cookies")}
-                    onChange={() => handleCookieChange("analytics")}
+                    onCheckedChange={() => handleCookieChange("analytics")}
                   />
                 </div>
               </CardContent>
@@ -266,13 +272,13 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <Toggle
-                      checked={notifications.email}
-                      label={t(
+                    <Switch
+                      aria-label={t(
                         "settings.notifications.email",
                         "Email Notifications"
                       )}
-                      onChange={() => handleNotificationChange("email")}
+                      checked={notifications.email}
+                      onCheckedChange={() => handleNotificationChange("email")}
                     />
                   </div>
 

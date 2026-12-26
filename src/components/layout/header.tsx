@@ -1,51 +1,44 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { useMessages } from "@contexts/messages/messages-context";
-import { useUser } from "@contexts/user/user-context";
 import EmailVerificationBanner from "@forms/auth/email-verification-banner";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import {
-  Briefcase,
   CircleHelp,
-  FileText,
-  Gift,
   Globe,
   Heart,
   Info,
   LogIn,
   LogOut,
   Menu,
-  MessageCircle,
   MessageSquare,
   Search,
-  Settings,
-  ShoppingBag,
   Smartphone,
-  User,
   UserPlus,
   Users,
 } from "lucide-react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AdminLink } from "@/components/admin/admin-link";
 import { openPhoneApp } from "@/components/common/phone-app";
 import { Sheet } from "@/components/common/sheet";
 import { useMergeGuestSavedJobs } from "@/hooks/use-favorites";
+import { cn } from "@/lib/utils";
 import { useInstallState } from "@/services/notifications/app-install";
 import { canAccessMessenger } from "@/utils/auth-utils";
-import { getUserDisplayName } from "@/utils/user-utils";
 import { OPEN_COMMAND_PALETTE_EVENT } from "../common/command-palette";
 import { AuthDialog } from "./auth-dialog";
 import { GlobalSearch } from "./global-search";
 import LanguageModal, { languages } from "./language-modal";
 import { useMainAreas } from "./main-areas";
 import { OPEN_MOBILE_MENU_EVENT } from "./menu-events";
+import { MessagesLink } from "./messages-link";
 import Navigation from "./navigation";
 import NotificationsBell from "./notifications-bell";
 import { ThemePicker } from "./theme-picker";
 import { useAuthDialog } from "./use-auth-dialog";
+import { useMemberLinks } from "./use-member-links";
 import { useReturnFocus } from "./use-return-focus";
+import { UserMenu } from "./user-menu";
 
 const nameOfLanguage = (code: string) =>
   languages.find((language) => language.code === code)?.nativeName ??
@@ -54,16 +47,15 @@ const nameOfLanguage = (code: string) =>
 const MENU_LINK_CLASS =
   "flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-foreground hover:bg-muted";
 
+/** The same row when it does something instead of leading somewhere. */
+const MENU_ROW_CLASS =
+  "h-12 w-full justify-start gap-3 rounded-xl px-3 text-left text-base";
+
 const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { currentUser, logout, loading } = useAuth();
-  const { profile } = useUser();
-  const { unreadCount } = useMessages();
-  const navigate = useNavigate();
-  const [showUserMenu, setShowUserMenu] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showLanguageModal, setShowLanguageModal] = useState(false);
-  const userMenuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { rememberOpener, restoreFocus } = useReturnFocus(menuButtonRef);
   const auth = useAuthDialog(rememberOpener);
@@ -87,36 +79,12 @@ const Header: React.FC = () => {
 
   const [brandFirst, brandSecond] = t("brand.name").split(" ");
   const mainAreas = useMainAreas();
+  const memberLinks = useMemberLinks();
   const installState = useInstallState();
   const handOver = () => {
     handingOver.current = true;
     setIsMobileMenuOpen(false);
   };
-
-  // Close user menu when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        userMenuRef.current &&
-        !userMenuRef.current.contains(event.target as Node)
-      ) {
-        setShowUserMenu(false);
-      }
-    };
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setShowUserMenu(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleEscape);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, []);
 
   const closeMenu = () => setIsMobileMenuOpen(false);
 
@@ -127,7 +95,6 @@ const Header: React.FC = () => {
   const handleLogout = async () => {
     try {
       await logout();
-      setShowUserMenu(false);
     } catch (error) {
       console.error(error);
       // Handle logout error silently for now
@@ -177,75 +144,42 @@ const Header: React.FC = () => {
             {/* Right: Desktop Notifications, Messages, Auth and Language + Mobile Messages & Menu Button */}
             <div className="flex items-center gap-1 md:gap-3">
               {/* Mobile Only: open command palette (search + quick nav) */}
-              <button
+              <Button
                 aria-label={t("commandPalette.open", "Search")}
-                className="inline-flex size-11 items-center justify-center rounded-full hover:bg-muted xl:hidden"
+                className="rounded-full xl:hidden"
                 onClick={() =>
                   window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))
                 }
+                size="icon"
                 type="button"
+                variant="ghost"
               >
-                <Search className="h-5 w-5 text-muted-foreground" />
-              </button>
+                <Search
+                  aria-hidden="true"
+                  className="size-5 text-muted-foreground"
+                />
+              </Button>
 
               {/* One instance for all widths: it holds a realtime channel */}
               {currentUser && <NotificationsBell />}
 
-              {/* Mobile Only: Messages */}
               {currentUser && canAccessMessenger(currentUser) && (
-                <button
-                  aria-label={t("navigation.messages", "Messages")}
-                  className="relative inline-flex size-11 items-center justify-center rounded-full hover:bg-muted md:hidden"
-                  onClick={() => {
-                    navigate({
-                      to: "/me/messages",
-                      resetScroll: true,
-                      replace: false,
-                    });
-                  }}
-                  type="button"
-                >
-                  <MessageCircle className="h-5 w-5 text-muted-foreground" />
-                  {unreadCount > 0 && (
-                    <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-bold text-white text-xs">
-                      {unreadCount > 99 ? "99+" : unreadCount}
-                    </span>
-                  )}
-                </button>
+                <MessagesLink />
               )}
 
-              {/* Desktop Only: Notifications, Messages, Auth and Language */}
+              {/* Desktop Only: Auth and Language */}
               <div className="hidden items-center space-x-4 md:flex">
-                {currentUser && canAccessMessenger(currentUser) && (
-                  <button
-                    aria-label={t("navigation.messages", "Messages")}
-                    className="relative inline-flex items-center"
-                    onClick={() => {
-                      navigate({
-                        to: "/me/messages",
-                        resetScroll: true,
-                        replace: false,
-                      });
-                    }}
-                    type="button"
-                  >
-                    <MessageCircle className="h-5 w-5 text-muted-foreground" />
-                    {unreadCount > 0 && (
-                      <span className="-right-1 -top-1 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-bold text-white text-xs">
-                        {unreadCount > 99 ? "99+" : unreadCount}
-                      </span>
-                    )}
-                  </button>
-                )}
                 {/* Language Switcher */}
-                <button
+                <Button
                   aria-label={`${t("ui.languageSelector", "Language selector")}: ${currentLanguage.toUpperCase()}`}
-                  className="group relative flex items-center space-x-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm transition-colors hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="gap-2 rounded-full"
                   onClick={() => {
                     rememberOpener();
                     setShowLanguageModal(true);
                   }}
+                  size="sm"
                   type="button"
+                  variant="outline"
                 >
                   <div className="flex items-center space-x-2">
                     <span className="hidden font-medium text-foreground sm:inline">
@@ -253,277 +187,11 @@ const Header: React.FC = () => {
                     </span>
                     <Globe className="h-3 w-3 text-muted-foreground transition-colors duration-200 group-hover:text-primary" />
                   </div>
-                </button>
+                </Button>
 
                 {/* Auth Section */}
                 {currentUser ? (
-                  <div className="relative" ref={userMenuRef}>
-                    <button
-                      aria-expanded={showUserMenu}
-                      className="flex items-center space-x-2 rounded-full p-2 text-sm hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring"
-                      data-testid="user-menu"
-                      onClick={() => setShowUserMenu(!showUserMenu)}
-                      type="button"
-                    >
-                      {/* Avatar - profile picture > Google picture > initials */}
-                      {profile?.profile_picture ||
-                      currentUser.user_metadata?.avatar_url ? (
-                        <img
-                          alt={t("ui.userAvatar", "User avatar")}
-                          className="h-8 w-8 rounded-full object-cover ring-1 ring-ring"
-                          height={32}
-                          src={
-                            profile?.profile_picture ||
-                            currentUser.user_metadata?.avatar_url
-                          }
-                          width={32}
-                        />
-                      ) : (
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-line ring-1 ring-ring">
-                          <span className="font-medium text-primary text-xs">
-                            {getUserDisplayName(currentUser)
-                              ?.charAt(0)
-                              .toUpperCase() ||
-                              currentUser.email?.charAt(0).toUpperCase()}
-                          </span>
-                        </div>
-                      )}
-                      <svg
-                        className={`h-4 w-4 transition-transform ${showUserMenu ? "rotate-180" : ""}`}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <title>{t("ui.userMenu", "User menu")}</title>
-                        <path
-                          d="M19 9l-7 7-7-7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                        />
-                      </svg>
-                    </button>
-
-                    {/* User Dropdown Menu */}
-                    {showUserMenu && (
-                      <div className="absolute top-full right-0 z-[100] mt-2 w-56 rounded-md border border-border bg-card py-1 shadow-xl ring-1 ring-black/5">
-                        <div className="border-border border-b px-4 py-3">
-                          <p className="font-medium text-foreground text-sm">
-                            {getUserDisplayName(currentUser) ||
-                              t("user.profile")}
-                          </p>
-                          <p className="truncate text-muted-foreground text-sm">
-                            {currentUser.email}
-                          </p>
-                        </div>
-
-                        <Link
-                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
-                          onClick={() => setShowUserMenu(false)}
-                          to="/me/profile"
-                        >
-                          <div className="flex items-center space-x-2">
-                            <svg
-                              className="h-4 w-4"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <title>{t("user.myProfile", "My Profile")}</title>
-                              <path
-                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                              />
-                            </svg>
-                            <span>{t("user.myProfile")}</span>
-                          </div>
-                        </Link>
-                        <Link
-                          className="flex items-center space-x-2 px-4 py-2 text-foreground text-sm hover:bg-muted"
-                          onClick={() => setShowUserMenu(false)}
-                          to="/me/applications"
-                        >
-                          <FileText aria-hidden="true" className="h-4 w-4" />
-                          <span>
-                            {t(
-                              "applications.myApplications.title",
-                              "My Applications"
-                            )}
-                          </span>
-                        </Link>
-
-                        <Link
-                          className="flex items-center space-x-2 px-4 py-2 text-foreground text-sm hover:bg-muted"
-                          onClick={() => setShowUserMenu(false)}
-                          to="/me/invite"
-                        >
-                          <Gift aria-hidden="true" className="h-4 w-4" />
-                          <span>{t("invite.menu", "Invite friends")}</span>
-                        </Link>
-
-                        <Link
-                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
-                          onClick={() => setShowUserMenu(false)}
-                          to="/me/jobs"
-                        >
-                          <div className="flex items-center space-x-2">
-                            <svg
-                              className="h-4 w-4"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <title>
-                                {t("jobs.my.menu", "My job offers")}
-                              </title>
-                              <path
-                                d="M4 7h16M4 12h16M4 17h16"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                              />
-                            </svg>
-                            <span>{t("jobs.my.menu", "My job offers")}</span>
-                          </div>
-                        </Link>
-
-                        <Link
-                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
-                          onClick={() => setShowUserMenu(false)}
-                          to="/me/listings"
-                        >
-                          <div className="flex items-center space-x-2">
-                            <svg
-                              className="h-4 w-4"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <title>
-                                {t("navigation.myListings", "My Listings")}
-                              </title>
-                              <path
-                                d="M3 13l2-5h14l2 5M5 13h14M7 16h10M7 16l-2 3M17 16l2 3"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                              />
-                            </svg>
-                            <span>
-                              {t("navigation.myListings", "My listings")}
-                            </span>
-                          </div>
-                        </Link>
-
-                        <Link
-                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
-                          onClick={() => setShowUserMenu(false)}
-                          to="/me/travel"
-                        >
-                          <div className="flex items-center space-x-2">
-                            <svg
-                              className="h-4 w-4"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <title>
-                                {t(
-                                  "navigation.myTravelPlans",
-                                  "My Travel Plans"
-                                )}
-                              </title>
-                              <path
-                                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 4m0 13V4m0 0L9 7"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                              />
-                            </svg>
-                            <span>
-                              {t("navigation.myTravelPlans", "My travel plans")}
-                            </span>
-                          </div>
-                        </Link>
-
-                        <Link
-                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
-                          onClick={() => setShowUserMenu(false)}
-                          to="/me/favorites"
-                        >
-                          <div className="flex items-center space-x-2">
-                            <Heart className="h-4 w-4" />
-                            <span>
-                              {t("navigation.favorites", "Favorites")}
-                            </span>
-                          </div>
-                        </Link>
-
-                        <AdminLink
-                          className="flex items-center space-x-2 px-4 py-2 text-foreground text-sm hover:bg-muted"
-                          iconClassName="h-4 w-4"
-                          onClick={() => setShowUserMenu(false)}
-                        />
-
-                        <Link
-                          className="block px-4 py-2 text-foreground text-sm hover:bg-muted"
-                          onClick={() => setShowUserMenu(false)}
-                          to="/me/settings"
-                        >
-                          <div className="flex items-center space-x-2">
-                            <svg
-                              className="h-4 w-4"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <title>{t("user.settings", "Settings")}</title>
-                              <path
-                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                              />
-                              <path
-                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                              />
-                            </svg>
-                            <span>{t("user.settings")}</span>
-                          </div>
-                        </Link>
-
-                        <button
-                          className="block w-full px-4 py-2 text-left text-foreground text-sm hover:bg-muted"
-                          data-testid="logout-button"
-                          onClick={handleLogout}
-                          type="button"
-                        >
-                          <div className="flex items-center space-x-2">
-                            <svg
-                              className="h-4 w-4"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <title>{t("auth.signOut", "Sign Out")}</title>
-                              <path
-                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                              />
-                            </svg>
-                            <span>{t("auth.signOut")}</span>
-                          </div>
-                        </button>
-                      </div>
-                    )}
-                  </div>
+                  <UserMenu onLogout={handleLogout} />
                 ) : // biome-ignore lint/style/noNestedTernary: standard authenticated/loading/guest pattern
                 loading ? (
                   // Loading state - show skeleton instead of login buttons
@@ -558,17 +226,19 @@ const Header: React.FC = () => {
 
               {/* Mobile Menu Button */}
               <div className="md:hidden">
-                <button
+                <Button
                   aria-expanded={isMobileMenuOpen}
                   aria-haspopup="dialog"
                   aria-label={t("navigation.menu", "Menu")}
-                  className="inline-flex size-11 items-center justify-center rounded-full text-foreground hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="rounded-full"
                   onClick={openMenu}
                   ref={menuButtonRef}
+                  size="icon"
                   type="button"
+                  variant="ghost"
                 >
                   <Menu aria-hidden="true" className="h-6 w-6" />
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -691,20 +361,21 @@ const Header: React.FC = () => {
             {t("footer.about.aboutUs", "About Us")}
           </Link>
           {installState !== "app" && (
-            <button
-              className={`${MENU_LINK_CLASS} w-full text-left`}
+            <Button
+              className={MENU_ROW_CLASS}
               onClick={() => {
                 handOver();
                 openPhoneApp();
               }}
               type="button"
+              variant="ghost"
             >
               <Smartphone
                 aria-hidden="true"
                 className="h-5 w-5 text-muted-foreground"
               />
               {t("install.open", "Add to your phone")}
-            </button>
+            </Button>
           )}
         </nav>
 
@@ -714,114 +385,51 @@ const Header: React.FC = () => {
               {t("navigation.mySection", "My")}
             </h3>
             <div className="space-y-1">
-              <Link
-                className={MENU_LINK_CLASS}
-                onClick={closeMenu}
-                to="/me/profile"
-              >
-                <User
-                  aria-hidden="true"
-                  className="h-5 w-5 text-muted-foreground"
-                />
-                {t("navigation.profile", "Profile")}
-              </Link>
-              <Link
-                className={MENU_LINK_CLASS}
-                onClick={closeMenu}
-                to="/me/applications"
-              >
-                <FileText
-                  aria-hidden="true"
-                  className="h-5 w-5 text-muted-foreground"
-                />
-                {t("applications.myApplications.title", "My Applications")}
-              </Link>
-              <Link
-                className={MENU_LINK_CLASS}
-                onClick={closeMenu}
-                to="/me/invite"
-              >
-                <Gift
-                  aria-hidden="true"
-                  className="h-5 w-5 text-muted-foreground"
-                />
-                {t("invite.menu", "Invite friends")}
-              </Link>
-              <Link
-                className={MENU_LINK_CLASS}
-                onClick={closeMenu}
-                to="/me/jobs"
-              >
-                <Briefcase
-                  aria-hidden="true"
-                  className="h-5 w-5 text-muted-foreground"
-                />
-                {t("jobs.my.menu", "My job offers")}
-              </Link>
-              <Link
-                className={MENU_LINK_CLASS}
-                onClick={closeMenu}
-                to="/me/listings"
-              >
-                <ShoppingBag
-                  aria-hidden="true"
-                  className="h-5 w-5 text-muted-foreground"
-                />
-                {t("navigation.myListings", "My Listings")}
-              </Link>
-              <Link
-                className={MENU_LINK_CLASS}
-                onClick={closeMenu}
-                to="/me/favorites"
-              >
-                <Heart
-                  aria-hidden="true"
-                  className="h-5 w-5 text-muted-foreground"
-                />
-                {t("navigation.favorites", "Favorites")}
-              </Link>
-              <AdminLink
-                className={MENU_LINK_CLASS}
-                iconClassName="h-5 w-5 text-muted-foreground"
-                onClick={closeMenu}
-              />
-              <Link
-                className={MENU_LINK_CLASS}
-                onClick={closeMenu}
-                to="/me/settings"
-              >
-                <Settings
-                  aria-hidden="true"
-                  className="h-5 w-5 text-muted-foreground"
-                />
-                {t("navigation.settings", "Settings")}
-              </Link>
-              <button
-                className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left font-medium text-danger hover:bg-danger-soft"
+              {memberLinks.map(({ to, Icon, label }) => (
+                <Link
+                  className={MENU_LINK_CLASS}
+                  key={to}
+                  onClick={closeMenu}
+                  to={to}
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className="size-5 text-muted-foreground"
+                  />
+                  {label}
+                </Link>
+              ))}
+              <Button
+                className={cn(
+                  MENU_ROW_CLASS,
+                  "text-danger hover:bg-danger-soft hover:text-danger"
+                )}
                 data-testid="logout-button-mobile"
                 onClick={() => {
                   closeMenu();
                   handleLogout();
                 }}
                 type="button"
+                variant="ghost"
               >
                 <LogOut aria-hidden="true" className="h-5 w-5" />
                 {t("auth.signOut", "Sign out")}
-              </button>
+              </Button>
             </div>
           </div>
         )}
 
         {/* Language Switcher */}
         <div className="mt-4 border-border border-t pt-4">
-          <button
-            className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left hover:bg-muted"
+          <Button
+            className={MENU_ROW_CLASS}
             onClick={() => {
               handOver();
               rememberOpener();
               setShowLanguageModal(true);
             }}
             type="button"
+            variant="ghost"
           >
             <span className="flex-1 font-medium text-foreground">
               {t("navigation.language", "Language")}:{" "}
@@ -831,7 +439,7 @@ const Header: React.FC = () => {
               aria-hidden="true"
               className="h-5 w-5 text-muted-foreground"
             />
-          </button>
+          </Button>
           <ThemePicker className="mt-3 px-3 text-foreground" />
         </div>
       </Sheet>

@@ -3,8 +3,8 @@ import { ArrowLeft } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Avatar } from "@/components/user/avatar";
 import { BlockButton } from "@/components/user/block-button";
+import { MemberAvatar } from "@/components/user/member-avatar";
 import type { Conversation } from "@/types/messages";
 import { TopicIcon } from "./topic-icon";
 
@@ -46,7 +46,7 @@ export const ConversationHeader: React.FC<ConversationHeaderProps> = ({
       >
         <ArrowLeft aria-hidden="true" className="size-5" />
       </Button>
-      <Avatar name={participantName} photo={photo} />
+      <MemberAvatar name={participantName} photo={photo} />
       <div className="min-w-0 flex-1 pl-1">
         <h2 className="truncate font-sans font-semibold text-base text-foreground">
           {participantId ? (
