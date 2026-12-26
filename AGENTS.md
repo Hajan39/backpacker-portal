@@ -7,6 +7,9 @@
 - Never access, mutate, seed, or test against production data. Never print secrets or commit environment files.
 - Do not apply production database migrations, change paid plans/services, rotate credentials, or deploy production without explicit human approval.
 
+## User interface
+- Follow `docs/ui-rules.md`: Tailwind and shadcn/ui from `src/components/ui`, no hand-made buttons, fields, cards or dialogs. A test counts exceptions in old code and the numbers may only go down.
+
 ## Required verification
 - Run the checks relevant to the change and report exact commands and outcomes. Do not claim checks passed if they were not run.
 - Add regression tests for fixed bugs. For authorization changes, test both allowed access and denied cross-user access.
