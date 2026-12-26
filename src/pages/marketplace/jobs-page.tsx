@@ -5,7 +5,6 @@ import type React from "react";
 import { Fragment, lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfiniteScrollContainer } from "@/components/common/infinite-scroll-container";
-import { Sheet } from "@/components/common/sheet";
 import { EmptyResults } from "@/components/jobs/empty-results";
 import { JobAlertForm } from "@/components/jobs/job-alert-form";
 import { JobCard } from "@/components/jobs/job-card";
@@ -19,19 +18,20 @@ import {
 import { categoryLabel } from "@/components/jobs/labels";
 import { SourceCredits } from "@/components/jobs/source-credits";
 import { AreaLinks } from "@/components/layout/area-links";
+import { JobsPageSEO } from "@/components/seo/seo-wrapper";
+import { Segmented, SegmentedItem } from "@/components/ui/segmented";
+import { Sheet } from "@/components/ui/sheet";
 import { WatchButton } from "@/components/watches/watch-button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { useJobFacets } from "@/hooks/use-job-facets";
 import { useJobSearch } from "@/hooks/use-job-search";
 import { useTrackSearch } from "@/hooks/use-track-search";
-import { cn } from "@/lib/utils";
 import { JobsService } from "@/services/jobs/jobs-service";
 import { watchFromJobSearch } from "@/services/watches/watch-criteria";
 import { isFeatureEnabled } from "@/settings/features";
 import { countryName } from "@/utils/job-format";
 import { toJobFilters } from "@/utils/job-search";
-import { JobsPageSEO } from "../../components/seo/seo-wrapper";
 
 const PAGE_SIZE = 20;
 /** The email sign-up follows this many results. */
@@ -133,14 +133,14 @@ const JobsPage: React.FC = () => {
   return (
     <JobsPageSEO>
       <div className="min-h-screen bg-page-wash pt-4 pb-10 sm:pt-8">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-1 flex items-center justify-between gap-3 sm:mb-3">
-            <h1 className="font-bold text-2xl text-foreground tracking-tight sm:text-3xl">
+            <h1 className="font-semibold text-2xl text-foreground tracking-tight sm:text-3xl">
               {t("jobs.browse.title", "Jobs for travellers")}
             </h1>
             {currentUser && (
               <Link
-                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-input bg-card font-medium text-foreground text-sm hover:border-primary sm:px-3"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-card font-medium text-foreground text-sm shadow-xs hover:border-input hover:bg-muted sm:px-3"
                 to="/me/jobs/create"
               >
                 <Plus aria-hidden="true" className="size-4" />
@@ -169,7 +169,7 @@ const JobsPage: React.FC = () => {
             </div>
             <button
               aria-haspopup="dialog"
-              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-input bg-card px-3 font-medium text-foreground text-sm md:hidden"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-border bg-card px-3 font-medium text-foreground text-sm shadow-xs md:hidden"
               onClick={() => setSheetOpen(true)}
               type="button"
             >
@@ -243,25 +243,18 @@ const JobsPage: React.FC = () => {
                 </button>
               )}
             </div>
-            <div className="inline-flex shrink-0 rounded-xl border border-input bg-card p-0.5">
+            <Segmented className="shrink-0">
               {VIEWS.map(({ value, Icon, key, label }) => (
-                <button
+                <SegmentedItem
                   aria-pressed={view === value}
-                  className={cn(
-                    "inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 font-medium text-sm",
-                    view === value
-                      ? "bg-primary text-white"
-                      : "text-foreground hover:bg-muted"
-                  )}
                   key={value}
                   onClick={() => setView(value)}
-                  type="button"
                 >
                   <Icon aria-hidden="true" className="size-4" />
                   {t(key, label)}
-                </button>
+                </SegmentedItem>
               ))}
-            </div>
+            </Segmented>
           </div>
 
           {isFeatureEnabled("watches") && (
@@ -302,7 +295,7 @@ const JobsPage: React.FC = () => {
           )}
 
           {view === "list" && !isError && isLoading && (
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               <JobCardSkeletons />
             </div>
           )}
@@ -322,12 +315,14 @@ const JobsPage: React.FC = () => {
               isFetchingNextPage={isFetchingNextPage}
               onLoadMore={loadMore}
             >
-              <div className="space-y-3">
+              <div className="grid grid-flow-row-dense grid-cols-1 gap-3 lg:grid-cols-2">
                 {jobs.map((job, index) => (
                   <Fragment key={job.id}>
                     <JobCard job={job} />
                     {index === Math.min(ALERT_AFTER, jobs.length) - 1 && (
-                      <JobAlertForm search={search} />
+                      <div className="lg:col-span-full">
+                        <JobAlertForm search={search} />
+                      </div>
                     )}
                   </Fragment>
                 ))}

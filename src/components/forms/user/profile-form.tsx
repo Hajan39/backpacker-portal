@@ -15,11 +15,11 @@ import {
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { useAppForm } from "@/components/forms/form-context";
 import { PHOTO_TYPES, uploadPhoto } from "@/services/photos-service";
 import type { UserProfile } from "@/types/user";
 import { sanitizeTags, sanitizeText } from "@/utils/sanitization";
 import { showToast } from "@/utils/toast";
-import { useAppForm } from "../form-context";
 import { LocationSelect } from "./location-select";
 
 type ProfileFormProps = {
@@ -211,7 +211,7 @@ const LoadedProfileForm: React.FC<
     <div className="mx-auto max-w-5xl space-y-6 md:p-6">
       {/* Header */}
       <div className="text-center md:text-left">
-        <h2 className="font-bold text-2xl text-foreground md:text-3xl">
+        <h2 className="font-semibold text-2xl text-foreground md:text-3xl">
           {t("profile.editProfile")}
         </h2>
         <p className="mt-2 text-muted-foreground">

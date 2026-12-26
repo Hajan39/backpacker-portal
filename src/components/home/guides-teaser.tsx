@@ -11,11 +11,11 @@ export function GuidesTeaser() {
   return (
     <section
       aria-labelledby="home-guides"
-      className="mx-auto max-w-5xl px-4 py-4 sm:px-6"
+      className="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8"
     >
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+      <div className="rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6">
         <h2
-          className="flex items-center gap-2 font-bold text-foreground text-xl"
+          className="flex items-center gap-2 font-semibold text-foreground text-lg"
           id="home-guides"
         >
           <BookOpen aria-hidden="true" className="size-5 text-primary" />
@@ -31,7 +31,7 @@ export function GuidesTeaser() {
           {COUNTRIES.map((code) => (
             <li key={code}>
               <a
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-input px-4 font-medium text-foreground text-sm hover:border-primary"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 font-medium text-foreground text-sm hover:border-input hover:bg-muted"
                 href={guideHref(GUIDE_SLUGS[code])}
               >
                 {countryName(code, i18n.language)}

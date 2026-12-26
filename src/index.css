@@ -1,14 +1,22 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/inter";
 @import "./theme.css";
+
+/* Arial with the measures of Inter, so that text does not move when Inter loads. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Body copy is a clean system sans; Lora is kept for headings and accents. */
-  font-family:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.6;
   font-weight: 400;
   width: 100%;
@@ -31,6 +39,20 @@ body {
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* Older screens say 2xl; a card has one corner everywhere. */
+  --radius-2xl: calc(var(--radius) + 4px);
+}
+
+/* Lines hold the page together, shadows only lift what can be moved. */
+@theme {
+  --shadow-xs: 0 1px 2px 0 rgb(26 31 29 / 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(26 31 29 / 0.05);
+  --shadow: 0 1px 2px 0 rgb(26 31 29 / 0.05);
+  --shadow-md: 0 2px 6px -1px rgb(26 31 29 / 0.08);
+  --shadow-lg:
+    0 1px 2px 0 rgb(26 31 29 / 0.04), 0 8px 20px -6px rgb(26 31 29 / 0.12);
+  --shadow-xl:
+    0 2px 4px 0 rgb(26 31 29 / 0.04), 0 16px 36px -10px rgb(26 31 29 / 0.2);
 }
 
 @layer base {
@@ -39,51 +61,22 @@ body {
   }
   body {
     @apply bg-background text-foreground;
-    font-family:
-      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-      "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-sans);
   }
-  /* Default headings use body font, but can be overridden with font-heading class */
   h1,
-  h2,
+  h2 {
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
   h3,
-  h4,
-  h5,
-  h6 {
-    font-family: "Lora Variable", "Georgia", "Times New Roman", serif;
+  h4 {
+    letter-spacing: -0.01em;
   }
 }
 
-/* Serif italic accent used inside headings and for taglines */
-.font-accent {
-  font-family: "Lora Variable", "Georgia", "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 500;
-}
-
-/* Page behind everything, with a hint of the forest and of clay in the corners. */
+/* Page behind everything. */
 .bg-page-wash {
-  background:
-    radial-gradient(
-      60rem 30rem at 100% 0%,
-      color-mix(in oklab, var(--accent-soft) 55%, transparent),
-      transparent 60%
-    ),
-    radial-gradient(
-      50rem 28rem at 0% 10%,
-      color-mix(in oklab, var(--primary-soft) 80%, transparent),
-      transparent 60%
-    ), var(--background);
-}
-/* On a dark page the clay is a brown stain. */
-.dark .bg-page-wash {
   background: var(--background);
-}
-/* Safari saves the see-through gradients to a PDF as solid black. */
-@media print {
-  .bg-page-wash {
-    background: var(--background);
-  }
 }
 
 .leaflet-popup-content-wrapper,
@@ -95,11 +88,6 @@ body {
 /* Street maps exist only in light colours. */
 .dark .leaflet-tile-pane {
   filter: brightness(0.75) contrast(1.05) saturate(0.85);
-}
-
-/* Utility class for decorative headings */
-.font-heading {
-  font-family: "Lora Variable", "Georgia", "Times New Roman", serif;
 }
 
 /* Mobile-specific styles */

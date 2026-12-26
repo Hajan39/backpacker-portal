@@ -245,12 +245,12 @@ var root=document.documentElement,device=matchMedia("(prefers-color-scheme: dark
 function apply(){var theme=null;try{theme=localStorage.getItem("theme")}catch(e){}
 var dark=theme==="dark"||(theme!=="light"&&device.matches);
 root.classList.toggle("dark",dark);
-document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=dark?"#0d1715":"#0f766e"})}
+document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=dark?"#101211":"#0f766e"})}
 apply();device.addEventListener("change",apply);
 ["storage","themechange","afterprint"].forEach(function(name){addEventListener(name,apply)});
 addEventListener("beforeprint",function(){root.classList.remove("dark")})})()`;
 
 /** Colours of the server-rendered pages, the same as in src/theme.css. */
-export const THEME_STYLE = `:root{color-scheme:light;--page:#f6f8f5;--surface:#ffffff;--text:#17231f;--muted:#52645c;--link:#115e59;--line:#d8e2dc;--tint:#e0f2ee;--tint-line:#a3d5cc}
-:root.dark{color-scheme:dark;--page:#0d1715;--surface:#14231f;--text:#e8f1ed;--muted:#a8bbb3;--link:#74d8ca;--line:#294039;--tint:#173b36;--tint-line:#2a6d64}
+export const THEME_STYLE = `:root{color-scheme:light;--page:#faf9f7;--surface:#ffffff;--text:#1a1f1d;--muted:#5a605c;--link:#115e59;--line:#e6e4df;--tint:#e0f2ee;--tint-line:#a3d5cc}
+:root.dark{color-scheme:dark;--page:#101211;--surface:#181b1a;--text:#eef0ee;--muted:#a9b0ac;--link:#74d8ca;--line:#2c3130;--tint:#17332f;--tint-line:#275c55}
 `;

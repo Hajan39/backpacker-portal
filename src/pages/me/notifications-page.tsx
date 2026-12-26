@@ -5,6 +5,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { PhoneAppButton } from "@/components/common/phone-app";
 import { PushToggle } from "@/components/common/push-toggle";
 import { SEOHead } from "@/components/seo/seo-head";
+import { Card } from "@/components/ui/card";
 import { useNotifications } from "@/hooks/use-notifications";
 
 const NotificationsPage: React.FC = () => {
@@ -38,9 +39,9 @@ const NotificationsPage: React.FC = () => {
           </div>
         )}
         {!(isLoading || isError) && (
-          <div className="overflow-hidden rounded-lg bg-card shadow">
+          <Card className="gap-0 overflow-hidden py-0">
             <NotificationsList items={items} onOpen={open} />
-          </div>
+          </Card>
         )}
       </div>
     </PageLayout>

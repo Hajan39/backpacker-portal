@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import {
-  Avatar,
   Field,
   fieldClass,
   MessageButton,
@@ -25,6 +24,7 @@ import { RateDeals } from "@/components/reviews/rate-deals";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { MemberAvatar } from "@/components/user/member-avatar";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { localToday } from "@/services/rentals/rental-days";
 import {
@@ -341,7 +341,10 @@ function Detail({
           <Fact name={t("deposit")}>{texts.deposit(rental)}</Fact>
           <Fact name={t(isOwner ? "detail.borrower" : "detail.owner")}>
             <span className="flex items-center gap-3">
-              <Avatar picture={other?.profile_picture ?? null} />
+              <MemberAvatar
+                name={other?.display_name || other?.name}
+                photo={other?.profile_picture}
+              />
               {otherId ? (
                 <Link
                   className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2"

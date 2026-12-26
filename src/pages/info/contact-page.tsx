@@ -1,4 +1,5 @@
 import { Button } from "@ui/button";
+import { Card, CardContent } from "@ui/card";
 import { Input } from "@ui/input";
 import { Textarea } from "@ui/textarea";
 import {
@@ -14,12 +15,12 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { PageHeader } from "@/components/common/page-header";
+import { ContactPageSEO } from "@/components/seo/seo-wrapper";
 import { ContactService } from "@/services/contact/contact-service";
 import { CONTACT_CONFIG, getContactEmail } from "@/settings/contact-config";
 import { countryName } from "@/utils/job-format";
 import { showError, showSuccess } from "@/utils/toast";
-import { ContactPageSEO } from "../../components/seo/seo-wrapper";
 
 const ContactPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -158,23 +159,9 @@ const ContactPage: React.FC = () => {
 
   return (
     <ContactPageSEO>
-      <div className="min-h-screen bg-card">
+      <div className="min-h-screen bg-background">
         {/* Hero Section */}
-        <DarkHeroSection
-          animatedIcons={[
-            { Icon: Mail, position: "top-10 left-10" },
-            {
-              Icon: MessageSquare,
-              position: "top-20 right-20",
-              animationClass: "animate-float-delayed",
-            },
-            { Icon: Phone, position: "bottom-20 left-1/4" },
-            {
-              Icon: MapPin,
-              position: "bottom-10 right-1/4",
-              animationClass: "animate-float-delayed",
-            },
-          ]}
+        <PageHeader
           badge={t("contact.hero.badge", "Contact Us")}
           description={t(
             "contact.hero.subtitle",
@@ -183,12 +170,12 @@ const ContactPage: React.FC = () => {
           title={t("contact.hero.title", "Get in Touch")}
         />
 
-        <div className="container mx-auto px-4 py-16">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="grid gap-12 *:min-w-0 lg:grid-cols-2">
             {/* Contact Form */}
             <div>
-              <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
-                <h2 className="mb-6 font-bold text-2xl text-foreground">
+              <div className="rounded-xl border border-border bg-card p-6 shadow-xs">
+                <h2 className="mb-6 font-semibold text-2xl text-foreground">
                   {t("contact.form.title", "Send us a message")}
                 </h2>
                 <form className="space-y-4" onSubmit={handleSubmit}>
@@ -275,64 +262,58 @@ const ContactPage: React.FC = () => {
                       value={formData.message}
                     />
                   </div>
-                  <Button
-                    className="w-full"
-                    disabled={loading}
-                    type="submit"
-                    variant="amber"
-                  >
+                  <Button className="w-full" disabled={loading} type="submit">
                     <Send className="mr-2 h-4 w-4" />
                     {t("contact.form.send", "Send Message")}
                   </Button>
                 </form>
               </div>
-              <section
-                className="mt-8 scroll-mt-24 rounded-lg border border-border bg-card p-6 shadow-sm"
-                id="advertising"
-              >
-                <h2 className="mb-3 flex items-center gap-2 font-bold text-2xl text-foreground">
-                  <Megaphone
-                    aria-hidden="true"
-                    className="size-6 shrink-0 text-primary"
-                  />
-                  {t("contact.advertising.title", "Advertising")}
-                </h2>
-                <p className="mb-4 text-muted-foreground">
-                  {t(
-                    "contact.advertising.text",
-                    "Do you run a website or a business that travellers can use? We can place a link to your page here. Tell us what you want to promote and we will agree on the place, the time and the price."
-                  )}
-                </p>
-                <Button
-                  onClick={() => {
-                    setFormData((filled) => ({
-                      ...filled,
-                      subject: t("contact.advertising.title", "Advertising"),
-                    }));
-                    document.getElementById("contact-message")?.focus();
-                  }}
-                  type="button"
-                  variant="outline"
-                >
-                  {t("contact.advertising.button", "Write about advertising")}
-                </Button>
-              </section>
+              <Card className="mt-8 scroll-mt-24" id="advertising">
+                <CardContent>
+                  <h2 className="mb-3 flex items-center gap-2 font-semibold text-2xl text-foreground">
+                    <Megaphone
+                      aria-hidden="true"
+                      className="size-6 shrink-0 text-primary"
+                    />
+                    {t("contact.advertising.title", "Advertising")}
+                  </h2>
+                  <p className="mb-4 text-muted-foreground">
+                    {t(
+                      "contact.advertising.text",
+                      "Do you run a website or a business that travellers can use? We can place a link to your page here. Tell us what you want to promote and we will agree on the place, the time and the price."
+                    )}
+                  </p>
+                  <Button
+                    onClick={() => {
+                      setFormData((filled) => ({
+                        ...filled,
+                        subject: t("contact.advertising.title", "Advertising"),
+                      }));
+                      document.getElementById("contact-message")?.focus();
+                    }}
+                    type="button"
+                    variant="outline"
+                  >
+                    {t("contact.advertising.button", "Write about advertising")}
+                  </Button>
+                </CardContent>
+              </Card>
             </div>
 
             {/* Contact Information */}
             <div className="space-y-8">
               {/* General Contact Info */}
               <div>
-                <h3 className="mb-6 font-bold text-2xl text-foreground">
+                <h3 className="mb-6 font-semibold text-2xl text-foreground">
                   {t("contact.info.title", "Contact Information")}
                 </h3>
                 <div className="space-y-4">
                   {contactInfo.map((info) => (
                     <div
-                      className="group relative flex items-start gap-4 rounded-lg border border-border bg-card p-4 shadow-sm transition-all hover:border-accent-line hover:shadow-md"
+                      className="group relative flex items-start gap-4 rounded-xl border border-border bg-card p-4 shadow-xs transition-all hover:border-primary-line"
                       key={info.id}
                     >
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-accent to-accent-hover text-white shadow-sm transition-all group-hover:scale-105">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-text transition-all">
                         <div className="h-6 w-6 [&>svg]:h-full [&>svg]:w-full">
                           {info.icon}
                         </div>
@@ -341,7 +322,9 @@ const ContactPage: React.FC = () => {
                         <h4 className="font-semibold text-foreground">
                           {info.title}
                         </h4>
-                        <p className="font-medium text-accent">{info.value}</p>
+                        <p className="font-medium text-primary-text">
+                          {info.value}
+                        </p>
                         <p className="text-muted-foreground text-sm">
                           {info.description}
                         </p>
@@ -353,16 +336,16 @@ const ContactPage: React.FC = () => {
 
               {/* Departments */}
               <div>
-                <h3 className="mb-6 font-bold text-2xl text-foreground">
+                <h3 className="mb-6 font-semibold text-2xl text-foreground">
                   {t("contact.departments.title", "Departments")}
                 </h3>
                 <div className="space-y-4">
                   {departments.map((dept) => (
                     <div
-                      className="group relative flex items-start gap-4 rounded-lg border border-border bg-card p-4 shadow-sm transition-all hover:border-accent-line hover:shadow-md"
+                      className="group relative flex items-start gap-4 rounded-xl border border-border bg-card p-4 shadow-xs transition-all hover:border-primary-line"
                       key={dept.id}
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-accent to-accent-hover text-white shadow-sm transition-all group-hover:scale-105">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-text transition-all">
                         <div className="h-5 w-5 [&>svg]:h-full [&>svg]:w-full">
                           {dept.icon}
                         </div>
@@ -372,7 +355,7 @@ const ContactPage: React.FC = () => {
                           {dept.title}
                         </h4>
                         <a
-                          className="font-medium text-accent hover:underline"
+                          className="font-medium text-primary-text hover:underline"
                           href={`mailto:${dept.email}`}
                         >
                           {dept.email}

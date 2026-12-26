@@ -178,7 +178,7 @@ export function ListingsMap({
 
           // Create custom icon - gold for paid, gray for regular
           const isFeatured = Boolean(listing.promoted_until);
-          const backgroundColor = isFeatured ? "var(--gold-line)" : "#52645c";
+          const backgroundColor = isFeatured ? "var(--gold-line)" : "#5a605c";
           const isSelected = selectedListingId === listing.id;
           const borderColor = isSelected ? "var(--accent)" : "white";
           const borderWidth = isSelected ? 4 : 3;

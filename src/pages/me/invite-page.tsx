@@ -15,8 +15,7 @@ import {
 } from "@/services/referrals/referrals-service";
 
 const BOX = "rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6";
-const HEADING =
-  "flex items-center gap-2 font-sans font-semibold text-foreground text-lg";
+const HEADING = "flex items-center gap-2 font-semibold text-foreground text-lg";
 const ICON = "size-5 shrink-0 text-primary";
 
 function Counts({ joined, counted }: { joined: number; counted: number }) {

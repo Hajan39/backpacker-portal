@@ -73,10 +73,10 @@ function jobsHtml(jobs: JobRow[]): string {
         .filter(Boolean)
         .map(esc)
         .join(" · ");
-      return `<tr><td style="padding:14px 0;border-top:1px solid #dfe7e3">
+      return `<tr><td style="padding:14px 0;border-top:1px solid #e6e4df">
 <a href="${SITE}/marketplace/jobs/${j.id}?utm_source=email&utm_medium=job_alert&utm_campaign=weekly"
-style="color:#0f766e;font-weight:600;text-decoration:none;font-size:16px">${esc(j.title)}</a>
-${sub ? `<div style="color:#52645c;font-size:14px;line-height:1.5;margin-top:4px">${sub}</div>` : ""}</td></tr>`;
+style="color:#115e59;font-weight:600;text-decoration:none;font-size:16px">${esc(j.title)}</a>
+${sub ? `<div style="color:#5a605c;font-size:14px;line-height:1.5;margin-top:4px">${sub}</div>` : ""}</td></tr>`;
     })
     .join("");
 }

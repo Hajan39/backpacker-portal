@@ -94,7 +94,7 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
         <Search className="pointer-events-none absolute left-3 h-4 w-4 text-muted-foreground" />
         <input
           aria-label={placeholder}
-          className="h-9 w-full rounded-md border border-border bg-card py-1 pr-8 pl-9 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
+          className="h-9 w-full rounded-lg border border-input bg-card py-1 pr-8 pl-9 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setOpen(true)}
           onKeyDown={(e) => {
@@ -120,7 +120,7 @@ export function GlobalSearch({ className = "" }: { className?: string }) {
       </div>
 
       {open && (
-        <div className="absolute top-full left-0 z-50 mt-1 w-full min-w-[320px] rounded-md border border-border bg-card shadow-lg">
+        <div className="absolute top-full left-0 z-50 mt-1 w-full min-w-[320px] overflow-hidden rounded-xl border border-border bg-card shadow-lg">
           {loading && (
             <div className="px-4 py-3 text-center text-muted-foreground text-sm">
               {t("search.searching", "Searching...")}

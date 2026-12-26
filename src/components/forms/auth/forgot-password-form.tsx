@@ -2,7 +2,7 @@ import { authService } from "@services/auth/auth-service";
 import { Button } from "@ui/button";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useAppForm } from "../form-context";
+import { useAppForm } from "@/components/forms/form-context";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthDescription, AuthTitle } from "./auth-heading";
 import { CaptchaSlot } from "./captcha-slot";

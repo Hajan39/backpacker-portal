@@ -90,7 +90,7 @@ Missing tables (referenced in code but don't exist):
 - `feedback_votes` - Voting methods are stubs
 - `gdpr_requests` - GDPR feature removed
 
-Run `npm run regenerate:database` after creating any tables.
+Run `npm run db:types` after creating any tables.
 
 ## 📊 Code Health Summary
 

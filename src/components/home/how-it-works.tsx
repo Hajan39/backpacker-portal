@@ -30,10 +30,7 @@ export function HowItWorks() {
   ];
 
   return (
-    <section
-      aria-labelledby="home-how"
-      className="mx-auto max-w-5xl px-4 py-8 sm:px-6"
-    >
+    <section aria-labelledby="home-how" className="mb-10 max-w-5xl">
       <SectionHeading
         accent={t("homepage.how.titleAccent", "works")}
         id="home-how"
@@ -42,7 +39,7 @@ export function HowItWorks() {
       <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {steps.map((step, index) => (
           <li
-            className="rounded-2xl border border-border bg-card p-5 shadow-sm"
+            className="rounded-xl border border-border bg-card p-4 shadow-xs sm:p-5"
             key={step.title}
           >
             <h3 className="font-semibold text-foreground">
@@ -52,7 +49,7 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-center text-muted-foreground text-sm">
+      <p className="mt-4 text-muted-foreground text-sm">
         {t(
           "homepage.how.who",
           "Backpacker Portal is run by {{name}} (company ID {{id}}), Czech Republic.",

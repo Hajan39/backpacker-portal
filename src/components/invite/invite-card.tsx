@@ -18,7 +18,7 @@ export function InviteCard() {
     >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-primary-line bg-primary-soft p-4 sm:p-6">
         <div className="min-w-0 flex-1 basis-60">
-          <h2 className="font-bold text-lg sm:text-xl" id="home-invite">
+          <h2 className="font-semibold text-lg sm:text-xl" id="home-invite">
             <Link
               className="inline-flex min-h-11 items-center gap-2 text-foreground hover:text-primary hover:underline"
               to="/me/invite"

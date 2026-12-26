@@ -10,9 +10,9 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { formatDate } from "@/utils/format-date";
 import { socialLink } from "@/utils/social-link";
-import { LoadingSpinner } from "../common/loading-spinner";
 
 type ProfileDisplayProps = {
   onEdit?: () => void;
@@ -67,13 +67,13 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
   return (
     <div className="space-y-6">
       {/* Profile Header Card */}
-      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
         {/* Banner */}
-        <div className="h-24 bg-gradient-to-r from-primary to-accent-hover" />
+        <div className="h-20 bg-primary-soft" />
         {/* Avatar + info row */}
         <div className="-mt-12 flex items-end justify-between px-6 pb-5">
           <div className="flex items-end gap-4">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full border-4 border-white bg-primary shadow-md">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full border-4 border-card bg-primary shadow-xs">
               <span className="font-bold text-2xl text-white">
                 {profile.display_name?.charAt(0)?.toUpperCase() ||
                   profile.first_name?.charAt(0)?.toUpperCase() ||
@@ -81,7 +81,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
               </span>
             </div>
             <div className="mb-1">
-              <h1 className="font-bold text-2xl text-foreground">
+              <h1 className="font-semibold text-2xl text-foreground">
                 {profile.display_name ||
                   `${profile.first_name} ${profile.last_name}`.trim() ||
                   profile.email}

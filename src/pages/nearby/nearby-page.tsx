@@ -11,7 +11,6 @@ import { EmptyState } from "@/components/common/empty-state";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import {
-  Avatar,
   Field,
   fieldClass,
   MessageButton,
@@ -20,6 +19,7 @@ import {
 } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
 import { ReportButton } from "@/components/trust/report-button";
+import { MemberAvatar } from "@/components/user/member-avatar";
 import {
   deleteStay,
   isHiddenFromCommunity,
@@ -193,7 +193,7 @@ function People({ stay }: { stay: Stay }) {
     <ul className="divide-y divide-border">
       {people.data.map((person) => (
         <li className="flex gap-3 py-4" key={person.stay_id}>
-          <Avatar picture={person.picture} />
+          <MemberAvatar name={person.name} photo={person.picture} />
           <div className="min-w-0 flex-1">
             <Link
               className="inline-flex min-h-11 max-w-full items-center break-all font-semibold text-primary underline underline-offset-2"

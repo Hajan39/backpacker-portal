@@ -8,6 +8,7 @@ import { TravelLogDetailSEO } from "@/components/seo/seo-wrapper";
 import { TravelLogReactions } from "@/components/travel-logs/travel-log-reactions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getTravelLogById } from "@/services/travel-logs/travel-logs-service";
 import { formatDate } from "@/utils/format-date";
@@ -75,7 +76,7 @@ const TravelLogDetailPage: React.FC = () => {
         </Button>
 
         {/* Main Content */}
-        <div className="overflow-hidden rounded-lg bg-card shadow">
+        <Card className="gap-0 overflow-hidden py-0">
           {/* Header Image */}
           {log.photos && log.photos.length > 0 && (
             <div className="aspect-video bg-muted-strong">
@@ -183,7 +184,7 @@ const TravelLogDetailPage: React.FC = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </Card>
       </PageLayout>
     </TravelLogDetailSEO>
   );

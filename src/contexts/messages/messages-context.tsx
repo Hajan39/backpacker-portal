@@ -9,8 +9,8 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useAuth } from "@/contexts/auth/auth-context";
 import type { Conversation, CreateConversationData } from "@/types/messages";
-import { useAuth } from "../auth/auth-context";
 
 type MessagesContextType = {
   conversations: Conversation[];

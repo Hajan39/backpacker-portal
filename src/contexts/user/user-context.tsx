@@ -1,12 +1,12 @@
 import { UserService } from "@services/user/user-service";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, type ReactNode, useCallback, useContext } from "react";
+import { useAuth } from "@/contexts/auth/auth-context";
 import type {
   CreateUserProfileData,
   UpdateUserProfileData,
   UserProfile,
 } from "@/types/user";
-import { useAuth } from "../auth/auth-context";
 
 type UserContextType = {
   profile: UserProfile | null;

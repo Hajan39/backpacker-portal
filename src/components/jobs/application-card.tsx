@@ -1,12 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { FileText, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type {
-  ApplicationStatus,
-  ApplicationWithDetails,
-} from "../../types/jobs";
-import { Badge } from "../ui/badge";
-import { Card } from "../ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import type { ApplicationStatus, ApplicationWithDetails } from "@/types/jobs";
 
 const HTTP_URL = /^https?:\/\//i;
 
@@ -149,31 +147,33 @@ export function ApplicationCard({
         <div className="mt-3 flex gap-2 border-t pt-3">
           {application.status === "PENDING" && onUpdateStatus && (
             <>
-              <button
-                className="min-h-11 flex-1 rounded bg-success px-3 py-2 text-sm text-white hover:bg-success-hover"
+              <Button
+                className="flex-1"
                 onClick={() => onUpdateStatus(application.id, "ACCEPTED")}
                 type="button"
               >
                 {t("jobs.application.accept", "Accept")}
-              </button>
-              <button
-                className="min-h-11 flex-1 rounded bg-danger px-3 py-2 text-sm text-white hover:bg-danger-hover"
+              </Button>
+              <Button
+                className="flex-1"
                 onClick={() => onUpdateStatus(application.id, "REJECTED")}
                 type="button"
+                variant="outline"
               >
                 {t("listings.offers.reject", "Reject")}
-              </button>
+              </Button>
             </>
           )}
 
           {application.status === "PENDING" && onWithdraw && (
-            <button
-              className="min-h-11 flex-1 rounded bg-night px-3 py-2 text-sm text-white hover:bg-night-soft"
+            <Button
+              className="flex-1"
               onClick={() => onWithdraw(application.id)}
               type="button"
+              variant="outline"
             >
               {t("jobs.application.withdraw", "Withdraw application")}
-            </button>
+            </Button>
           )}
         </div>
       )}

@@ -5,7 +5,7 @@ import { usePhoneTabs } from "./main-areas";
 import { OPEN_MOBILE_MENU_EVENT } from "./menu-events";
 
 const ITEM_CLASS =
-  "relative flex min-w-0 flex-1 touch-manipulation flex-col items-center justify-center gap-1 px-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2";
+  "relative flex min-w-0 flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 px-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2";
 
 function ItemBody({
   Icon,
@@ -18,16 +18,14 @@ function ItemBody({
 }) {
   return (
     <>
-      {active && (
-        <span
+      <span
+        className={`flex h-7 w-13 items-center justify-center rounded-full transition-colors ${active ? "bg-primary-soft" : ""}`}
+      >
+        <Icon
           aria-hidden="true"
-          className="absolute top-0 h-0.5 w-8 rounded-full bg-primary"
+          className={`size-5 ${active ? "stroke-[2.25px]" : "stroke-[1.75px]"}`}
         />
-      )}
-      <Icon
-        aria-hidden="true"
-        className={`h-5 w-5 ${active ? "stroke-[2.25px]" : "stroke-[1.75px]"}`}
-      />
+      </span>
       <span
         className={`max-w-full truncate text-xs leading-normal ${active ? "font-semibold" : "font-medium"}`}
       >
@@ -38,7 +36,7 @@ function ItemBody({
 }
 
 const itemClass = (active: boolean) =>
-  `${ITEM_CLASS} ${active ? "text-primary" : "text-muted-foreground hover:text-primary"}`;
+  `${ITEM_CLASS} ${active ? "text-primary" : "text-muted-foreground hover:text-foreground"}`;
 
 export const MobileBottomNav: React.FC = () => {
   const { t } = useTranslation();
@@ -47,7 +45,7 @@ export const MobileBottomNav: React.FC = () => {
   return (
     <nav
       aria-label={t("ui.navigation.mobile", "Mobile")}
-      className="fixed inset-x-0 bottom-0 z-50 border-border border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-border border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <div className="mx-auto flex h-(--bottom-nav-height) max-w-xl items-stretch">
         {tabs.map(({ to, Icon, label, active }) => (

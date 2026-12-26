@@ -4,27 +4,22 @@ This directory contains reusable components for creating consistent page layouts
 
 ## Components
 
-### 1. DarkHeroSection
+### 1. PageHeader
 
-A dark gradient hero section with animated background icons and centered content.
+The heading of a page: light, low, aligned left. Every page uses it, the home page has its own.
 
-**Location:** `src/components/common/dark-hero-section.tsx`
+**Location:** `src/components/common/page-header.tsx`
 
 **Usage:**
 ```tsx
-import { DarkHeroSection } from "@/components/common/dark-hero-section";
-import { Globe, Users, Briefcase } from "lucide-react";
+import { PageHeader } from "@/components/common/page-header";
 import { Button } from "@ui/button";
 
-<DarkHeroSection
+<PageHeader
   badge="New Feature"
   title="Welcome to Backpacker Portal"
   subtitle="Your adventure starts here"
   description="Find jobs, buy gear, and connect with travelers worldwide"
-  animatedIcons={[
-    { Icon: Globe, position: "top-10 left-10", animationClass: "animate-float" },
-    { Icon: Users, position: "bottom-20 right-10", animationClass: "animate-pulse" }
-  ]}
   actions={
     <>
       <Button size="lg">Get Started</Button>
@@ -36,16 +31,13 @@ import { Button } from "@ui/button";
 
 **Props:**
 - `title` (string, required): Main heading
-- `subtitle?` (string): Subheading in amber color
+- `subtitle?` (string): Second line under the title
 - `badge?` (string): Badge text above title
 - `description?` (string | ReactNode): Paragraph below title (supports complex content)
-- `backgroundImage?` (string): Background image path (default: "/images/mountains.webp")
-- `animatedIcons?` (array): Array of animated icons with position and animation class
 - `actions?` (ReactNode): CTA buttons or other action elements
 - `children?` (ReactNode): Additional custom content
 
 **Used in:**
-- `homepage.tsx`
 - `about-page.tsx`
 - `contact-page.tsx`
 - `help-page.tsx`
@@ -338,12 +330,9 @@ All components follow the unified design system:
 
 ### After (New Pattern):
 ```tsx
-<DarkHeroSection
+<PageHeader
   title="About Us"
   description="Learn about our mission"
-  animatedIcons={[
-    { Icon: Globe, position: "top-10 left-10" }
-  ]}
 />
 ```
 

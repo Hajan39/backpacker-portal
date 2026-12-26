@@ -1,29 +1,22 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { UserService } from "@services/user/user-service";
 import { Link } from "@tanstack/react-router";
-import {
-  Globe,
-  Heart,
-  Languages,
-  MapPin,
-  MessageCircle,
-  Users,
-} from "lucide-react";
+import { Languages, MapPin, Users } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ActiveFilter } from "@/components/common/active-filters";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
+import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
 import {
   InfiniteScrollContainer,
   InfiniteScrollGrid,
 } from "@/components/common/infinite-scroll-container";
 import { ListFilterInput } from "@/components/common/list-filter-input";
+import { MainPageLayout } from "@/components/layouts/main-page-layout";
+import { CommunityPageSEO } from "@/components/seo/seo-wrapper";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { canAccessCommunity } from "@/utils/auth-utils";
-import GuestRestrictionBanner from "../components/common/guest-restriction-banner";
-import { MainPageLayout } from "../components/layouts/main-page-layout";
-import { CommunityPageSEO } from "../components/seo/seo-wrapper";
 
 type CommunityFilters = {
   location?: string;
@@ -219,28 +212,6 @@ const CommunityPage: React.FC = () => {
         }
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
-        heroAnimatedIcons={[
-          {
-            Icon: Users,
-            position: "top-10 left-10 md:left-20",
-            animationClass: "animate-float-slow",
-          },
-          {
-            Icon: Globe,
-            position: "bottom-10 right-10 md:right-20",
-            animationClass: "animate-float-delayed",
-          },
-          {
-            Icon: Heart,
-            position: "top-20 right-10 md:right-32",
-            animationClass: "animate-float",
-          },
-          {
-            Icon: MessageCircle,
-            position: "bottom-20 left-10 md:left-32",
-            animationClass: "animate-float-slow",
-          },
-        ]}
         loading={isLoading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}

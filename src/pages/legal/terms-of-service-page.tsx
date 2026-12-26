@@ -12,13 +12,13 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ContentCard } from "@/components/common/content-card";
-import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { useLegalLanguage } from "@/components/common/legal-language-note";
+import { PageHeader } from "@/components/common/page-header";
 import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
+import { TermsOfServicePageSEO } from "@/components/seo/seo-wrapper";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
-import { TermsOfServicePageSEO } from "../../components/seo/seo-wrapper";
 
 const TermsOfServicePage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -293,39 +293,26 @@ const TermsOfServicePage: React.FC = () => {
 
   return (
     <TermsOfServicePageSEO>
-      <div className="min-h-screen bg-muted" lang={legal.lang}>
+      <div className="min-h-screen bg-background" lang={legal.lang}>
         {/* Hero Section */}
-        <DarkHeroSection
-          animatedIcons={[
-            { Icon: FileText, position: "top-10 left-10" },
-            {
-              Icon: Shield,
-              position: "top-20 right-20",
-              animationClass: "animate-float-delayed",
-            },
-          ]}
+        <PageHeader
           badge={t("terms.hero.badge", "Terms of use")}
-          description={
-            <>
-              <p className="text-primary-foreground text-xl md:text-2xl">
-                {t(
-                  "terms.hero.subtitle",
-                  "Read the rules and terms of use for BackpackerPortal"
-                )}
-              </p>
-              <div className="mt-6 text-primary-foreground">
-                {t("terms.hero.lastUpdated", "Last update")}: {lastUpdated}
-              </div>
-            </>
-          }
+          description={t(
+            "terms.hero.subtitle",
+            "Read the rules and terms of use for BackpackerPortal"
+          )}
           title={t("terms.hero.title", "Terms of use")}
-        />
+        >
+          <p className="mt-2 text-muted-foreground text-sm">
+            {t("terms.hero.lastUpdated", "Last update")}: {lastUpdated}
+          </p>
+        </PageHeader>
 
-        <div className="container mx-auto px-4 py-16">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           {legal.note}
           {/* Introduction */}
           <ContentCard
-            className="mb-16"
+            className="mb-10"
             icon={FileText}
             maxWidth="4xl"
             title={t("terms.introduction.title", "Introduction")}
@@ -345,11 +332,11 @@ const TermsOfServicePage: React.FC = () => {
           </ContentCard>
 
           {/* Main Sections */}
-          <div className="mx-auto max-w-6xl space-y-8">
+          <div className="max-w-5xl space-y-6">
             {sections.map((section) => (
               <div key={`terms-section-${generateId()}`}>
                 <div className="border-border border-b p-6">
-                  <h3 className="font-bold text-foreground text-xl">
+                  <h3 className="font-semibold text-foreground text-xl">
                     {section.icon}
                     {section.title}
                   </h3>
@@ -421,7 +408,6 @@ const TermsOfServicePage: React.FC = () => {
                         </li>
                       </ul>
                     ),
-                    variant: "amber",
                   },
                   {
                     title: t(

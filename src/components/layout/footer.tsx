@@ -64,7 +64,7 @@ const Footer: React.FC = () => {
         <div className="hidden gap-8 md:grid md:grid-cols-4">
           {/* Company Info */}
           <div className="space-y-4">
-            <h3 className="font-sans font-semibold text-sm text-white">
+            <h3 className="font-semibold text-sm text-white">
               {t("footer.company.title")}
             </h3>
             <p className="text-night-muted text-sm">
@@ -112,7 +112,7 @@ const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h3 className="font-sans font-semibold text-sm text-white">
+            <h3 className="font-semibold text-sm text-white">
               {t("footer.quickLinks.title")}
             </h3>
             <ul className="space-y-2 text-sm">
@@ -163,7 +163,7 @@ const Footer: React.FC = () => {
 
           {/* About & Legal */}
           <div className="space-y-4">
-            <h3 className="font-sans font-semibold text-sm text-white">
+            <h3 className="font-semibold text-sm text-white">
               {t("footer.about.title")}
             </h3>
             <ul className="space-y-2 text-sm">
@@ -213,7 +213,7 @@ const Footer: React.FC = () => {
 
           {/* Legal */}
           <div className="space-y-4">
-            <h3 className="font-sans font-semibold text-sm text-white">
+            <h3 className="font-semibold text-sm text-white">
               {t("footer.legal.title")}
             </h3>
             <ul className="space-y-2 text-sm">

@@ -21,11 +21,15 @@ import {
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { ErrorMessage } from "@/components/common/error-message";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { PageLayout } from "@/components/common/page-layout";
 import {
   PortfolioCard,
   portfolioQuery,
 } from "@/components/experience/portfolio-card";
 import { MemberRating } from "@/components/reviews/member-rating";
+import { PublicProfileSEO } from "@/components/seo/seo-wrapper";
 import { MemberTrustCard } from "@/components/trust/member-trust-card";
 import { ReportButton } from "@/components/trust/report-button";
 import { BlockButton } from "@/components/user/block-button";
@@ -35,10 +39,6 @@ import {
 } from "@/services/referrals/referrals-service";
 import type { UserProfile } from "@/types/user";
 import { socialLink } from "@/utils/social-link";
-import { ErrorMessage } from "../components/common/error-message";
-import { LoadingSpinner } from "../components/common/loading-spinner";
-import { PageLayout } from "../components/common/page-layout";
-import { PublicProfileSEO } from "../components/seo/seo-wrapper";
 
 const REFERRAL_TIER_LABELS: Record<string, string> = {
   scout: "Scout",

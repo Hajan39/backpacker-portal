@@ -11,9 +11,9 @@ import { InviteCard } from "@/components/invite/invite-card";
 import { InviteWelcome } from "@/components/invite/invite-welcome";
 import { RecentJobs } from "@/components/jobs/recent-jobs";
 import { requestAuth } from "@/components/layout/auth-events";
+import { SEOWrapper } from "@/components/seo/seo-wrapper";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { hasStoredSession } from "@/utils/boot-screen";
-import { SEOWrapper } from "../components/seo/seo-wrapper";
 
 const HomePage: React.FC = () => {
   const { t } = useTranslation();
@@ -42,7 +42,7 @@ const HomePage: React.FC = () => {
         {isMember ? (
           <>
             <MemberBoard />
-            <div className="px-4 sm:px-6 max-sm:[&>form]:mt-0">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 [&>form]:mt-0">
               <JobSearchForm />
             </div>
             <LatestJobs />
@@ -54,7 +54,7 @@ const HomePage: React.FC = () => {
           </>
         ) : (
           <>
-            <div className="mx-auto max-w-5xl px-4 pt-4 empty:hidden sm:px-6">
+            <div className="mx-auto max-w-7xl px-4 pt-4 empty:hidden sm:px-6">
               <InviteWelcome />
             </div>
             <HomeHero />

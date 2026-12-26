@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 import { type FormEvent, type Ref, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CountrySelect } from "@/components/jobs/job-filters";
+import { Button } from "@/components/ui/button";
 import { useJobFacets } from "@/hooks/use-job-facets";
 import { bootQuery } from "@/utils/boot-screen";
 import { jobSearchHref } from "@/utils/job-search";
@@ -27,10 +28,10 @@ export function JobSearchForm({
 
   return (
     <form
-      className="mx-auto mt-6 flex max-w-3xl flex-wrap gap-2 rounded-2xl border border-border bg-card p-2 shadow-lg sm:flex-nowrap sm:items-center"
+      className="mt-6 flex max-w-3xl flex-wrap gap-2 rounded-xl border border-border bg-card p-2 shadow-lg sm:flex-nowrap sm:items-center"
       onSubmit={handleSearch}
     >
-      <label className="flex min-h-12 min-w-0 flex-1 basis-full items-center gap-2 rounded-xl px-2 focus-within:ring-2 focus-within:ring-ring sm:basis-0">
+      <label className="flex min-h-12 min-w-0 flex-1 basis-full items-center gap-2 rounded-lg px-2 focus-within:ring-2 focus-within:ring-ring sm:basis-0">
         <Search
           aria-hidden="true"
           className="size-5 shrink-0 text-muted-foreground"
@@ -49,17 +50,14 @@ export function JobSearchForm({
         />
       </label>
       <CountrySelect
-        className="h-12 min-w-0 flex-1 sm:w-56 sm:flex-none"
+        className="h-12 flex-1 sm:w-56 sm:flex-none md:h-12"
         facets={facets}
         onChange={setCountry}
         value={country}
       />
-      <button
-        className="min-h-12 shrink-0 rounded-xl bg-primary px-6 font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        type="submit"
-      >
+      <Button className="shrink-0 px-6 text-base" size="lg" type="submit">
         {t("homepage.hero.searchButton", "Search jobs")}
-      </button>
+      </Button>
     </form>
   );
 }

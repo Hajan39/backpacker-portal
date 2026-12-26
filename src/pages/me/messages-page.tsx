@@ -1,5 +1,4 @@
 import { useNavigate } from "@tanstack/react-router";
-import { Mail, MessageCircle, Send, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -65,24 +64,6 @@ const MessagesPage: React.FC = () => {
     <MessagesPageSEO>
       <PageLayout
         description={t("messages.seo.description")}
-        heroAnimatedIcons={[
-          {
-            icon: MessageCircle,
-            position: "left-10 top-10",
-            animation: "float-slow",
-          },
-          {
-            icon: Users,
-            position: "right-20 top-20",
-            animation: "float-delayed",
-          },
-          { icon: Send, position: "left-20 bottom-20", animation: "float" },
-          {
-            icon: Mail,
-            position: "right-10 bottom-10",
-            animation: "float-slow",
-          },
-        ]}
         heroBadge={t("messages.badge", "Your Inbox")}
         title={t("messages.seo.title")}
         useHeroMode={true}
@@ -208,19 +189,19 @@ const MessagesPage: React.FC = () => {
   return (
     <MessagesPageSEO>
       <div
-        className="mx-auto flex h-[calc(100dvh-var(--top)-var(--bottom-nav-height)-env(safe-area-inset-bottom))] min-h-96 max-w-6xl flex-col sm:px-6 md:py-6 lg:h-[calc(100dvh-var(--top))]"
+        className="mx-auto flex h-[calc(100dvh-var(--top)-var(--bottom-nav-height)-env(safe-area-inset-bottom))] min-h-96 max-w-7xl flex-col sm:px-6 md:py-6 lg:h-[calc(100dvh-var(--top))] lg:px-8"
         ref={frameRef}
         style={{ "--top": `${top}px` } as React.CSSProperties}
       >
         <h1
           className={cn(
-            "px-4 py-3 font-bold text-2xl text-foreground sm:px-0 md:pt-0 md:text-3xl",
+            "px-4 py-3 font-semibold text-2xl text-foreground sm:px-0 md:pt-0 md:text-3xl",
             activeConversationId && "max-md:sr-only"
           )}
         >
           {t("messages.seo.title")}
         </h1>
-        <div className="flex min-h-0 flex-1 overflow-hidden border-border bg-card max-sm:border-t sm:rounded-2xl sm:border sm:shadow-sm">
+        <div className="flex min-h-0 flex-1 overflow-hidden border-border bg-card max-sm:border-t sm:rounded-xl sm:border sm:shadow-xs">
           <ConversationsList
             activeConversationId={activeConversationId}
             conversations={conversations}

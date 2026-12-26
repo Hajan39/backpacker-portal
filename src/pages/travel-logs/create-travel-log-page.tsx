@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { CreateTravelLogForm } from "@/components/forms/travel-logs/create-travel-log-form";
 import { SEOHead } from "@/components/seo/seo-head";
+import { Card } from "@/components/ui/card";
 
 const CreateTravelLogPage: React.FC = () => {
   const navigate = useNavigate();
@@ -22,12 +23,12 @@ const CreateTravelLogPage: React.FC = () => {
         noIndex={true}
         title="Create Travel Log"
       />
-      <div className="rounded-lg bg-card p-6 shadow">
+      <Card className="gap-0 p-4 sm:p-6">
         <CreateTravelLogForm
           onCancel={() => navigate({ to: "/travel-logs" })}
           onSuccess={() => navigate({ to: "/user/travel-logs" })}
         />
-      </div>
+      </Card>
     </PageLayout>
   );
 };

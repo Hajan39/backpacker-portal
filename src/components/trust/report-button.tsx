@@ -111,7 +111,7 @@ export function ReportButton({ type, id }: Target) {
         {t("report.button")}
       </button>
       <Dialog onOpenChange={setOpen} open={open}>
-        <DialogContent className="max-h-[90dvh] overflow-y-auto">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>{t("report.title")}</DialogTitle>
             <DialogDescription>

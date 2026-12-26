@@ -1559,7 +1559,6 @@
     "error": {
       "dismiss": "Скрыть ошибку"
     },
-    "loadingSpinner": "Индикатор загрузки",
     "modal": {
       "close": "Закрыть"
     },
@@ -1588,7 +1587,6 @@
     "warningIcon": "Значок предупреждения",
     "brandLogo": "Логотип BackpackerPortal",
     "languageSelector": "Выбор языка",
-    "userAvatar": "Аватар пользователя",
     "userMenu": "Меню пользователя",
     "carousel": {
       "label": "карусель",

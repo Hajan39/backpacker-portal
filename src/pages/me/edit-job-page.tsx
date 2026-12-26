@@ -7,10 +7,12 @@ import { ArrowLeft, Users } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { JobForm, jobToFormData } from "@/components/forms/jobs/job-form";
 import { ApplicationsList } from "@/components/jobs/applications-list";
+import { CreateJobPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { JobsService } from "@/services/jobs/jobs-service";
@@ -21,8 +23,6 @@ import type {
   Job,
   UpdateJobData,
 } from "@/types/jobs";
-import { ErrorMessage } from "../../components/common/error-message";
-import { CreateJobPageSEO } from "../../components/seo/seo-wrapper";
 
 const EditJobPage: React.FC = () => {
   const { t } = useTranslation();

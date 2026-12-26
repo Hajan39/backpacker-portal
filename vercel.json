@@ -1,4 +1,10 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "claude/*": false,
+      "dependabot/**": false
+    }
+  },
   "redirects": [
     {
       "source": "/images/backpacker.webp",

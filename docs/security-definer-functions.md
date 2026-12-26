@@ -119,6 +119,24 @@ table and in the list in the first of them.
 
 ## Not callable from outside
 
+Parts of the administration. They do not ask who is calling: nobody has `execute`
+on them, and each function that calls them asks first (`private.require_admin()`,
+`is_admin(auth.uid())`) or is the daily job. Whoever grants one of them to a role of
+the API opens the administration to that role. Read on 26 December 2026 in a database
+built from the repository; all are in order.
+
+| Function | What it does | Called by |
+| --- | --- | --- |
+| `private.require_admin` | The check itself: refuses unless `is_admin(auth.uid())` | Everything in `/admin` |
+| `private.second_step_done` | Whether the session passed the second step, or the caller has none | `is_admin` |
+| `private.site_content` | Lists all things of one kind with their state, hidden ones too | `admin_content`, `admin_member`, `admin_overview`, `decide_report` and the two below |
+| `private.hide_item`, `private.restore_item` | Takes a thing off the site and returns it, with a log entry and a message | `admin_hide`, `admin_restore`, `decide_report`, `admin_block_member`, `private.lift_block` |
+| `private.lift_block` | Ends a block and returns what it hid | `admin_unblock_member`, `run_admin_schedule` |
+| `private.act_as_site` | Clears the member from the transaction, so that guards let the site act | The functions above, after their check |
+| `private.log_admin` | Writes one line into the log | The functions above, `private.keep_block`, `private.log_decision` |
+| `private.queue_photos` | Marks files for deletion, only in folders of the given owners | `admin_remove_photos`, `admin_clean_profile` |
+| `private.address_mark` | Keyed hash of an e-mail address | `private.keep_block`, `private.remember_block`, `private.lift_block` |
+
 For the server (service role) or for other functions only:
 `private.check_rental`, `private.keep_vin_private`, `private.may_post`, `private.new_account`, `private.said_before`, `private.as_day`, `private.link_of`, `private.lock_plan`, `private.plan_change`, `private.take_itinerary`, `private.tell_plan_member`, `private.may_alert`, `private.export_more`, `private.export_my_data_base`, `private.finished_deal`, `private.report_target`, `private.sees_member`, `private.take_down`, `private.deals_with`, `private.decline_waiting`, `private.drop_rental`, `private.free_rest`, `private.log_rental`, `private.member_can_deal`, `private.tell_about_rental`, `claim_newsletter_confirmation`, `claim_notifications`, `count_write`, `handle_new_user`, `import_job`, `listing_params`, `listing_watch_matches`, `members_blocked`, `notify_member`, `remind_expiring_jobs`, `report_jobs_to_watches`, `run_rental_schedule`, `settle_invites`, `stop_notification_emails`.
 
@@ -129,4 +147,4 @@ profiles whose members allowed search engines. `private.post_details` gives the 
 of questions the name of an author whose profile the caller may see.
 
 Triggers, which cannot be called at all:
-`private.clean_rental_offer`, `private.check_experience`, `private.count_answers`, `private.count_votes`, `private.questions_of_deleted_member`, `private.log_plan_change`, `private.split_new_plan`, `private.forget_old_reports`, `private.forget_ride_alerts`, `private.report_ride_to_watches`, `private.guard_rental_periods`, `private.rentals_after_listing_change`, `private.rentals_before_listing_change`, `private.rentals_of_deleted_member`, `applications_need_open_job`, `apply_listing_transfer`, `close_offers_of_deleted_listing`, `conversation_follows_messages`, `count_ride_seats`, `employer_without_reviews_goes`, `forget_listing_alerts`, `forget_old_writes`, `forget_writes_of_member`, `guard_applications_write`, `guard_conversations_write`, `guard_listing_offers_write`, `guard_listing_transfers_write`, `guard_listings_write`, `guard_member_stays`, `guard_messages_write`, `guard_reviews_write`, `guard_ride_requests`, `guard_rides`, `guard_travel_plan_participants`, `guard_users_write`, `jobs_keep_applications`, `jobs_stay_closed`, `limit_contact_submissions`, `limit_listing_watches`, `limit_writes`, `listings_keep_history`, `mark_import_removed`, `notify_application`, `notify_message`, `notify_offer_change`, `notify_ride_cancelled`, `notify_ride_request`, `notify_transfer_change`, `refuse_blocked_contact`, `remember_current_listings`, `report_listing_to_watches`, `tell_admins_about_review`, `users_follow_account`.
+`private.refuse_blocked_account`, `private.blocked_keep_profile`, `private.keep_hidden`, `private.keep_job_hidden`, `private.keep_an_admin`, `private.log_decision`, `private.clean_rental_offer`, `private.check_experience`, `private.count_answers`, `private.count_votes`, `private.questions_of_deleted_member`, `private.log_plan_change`, `private.split_new_plan`, `private.forget_old_reports`, `private.forget_ride_alerts`, `private.report_ride_to_watches`, `private.guard_rental_periods`, `private.rentals_after_listing_change`, `private.rentals_before_listing_change`, `private.rentals_of_deleted_member`, `applications_need_open_job`, `apply_listing_transfer`, `close_offers_of_deleted_listing`, `conversation_follows_messages`, `count_ride_seats`, `employer_without_reviews_goes`, `forget_listing_alerts`, `forget_old_writes`, `forget_writes_of_member`, `guard_applications_write`, `guard_conversations_write`, `guard_listing_offers_write`, `guard_listing_transfers_write`, `guard_listings_write`, `guard_member_stays`, `guard_messages_write`, `guard_reviews_write`, `guard_ride_requests`, `guard_rides`, `guard_travel_plan_participants`, `guard_users_write`, `jobs_keep_applications`, `jobs_stay_closed`, `limit_contact_submissions`, `limit_listing_watches`, `limit_writes`, `listings_keep_history`, `mark_import_removed`, `notify_application`, `notify_message`, `notify_offer_change`, `notify_ride_cancelled`, `notify_ride_request`, `notify_transfer_change`, `refuse_blocked_contact`, `remember_current_listings`, `report_listing_to_watches`, `tell_admins_about_review`, `users_follow_account`.
