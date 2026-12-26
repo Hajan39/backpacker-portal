@@ -44,7 +44,10 @@ Photos of a hidden thing stay in the storage under their long random address, an
 somebody who saved the address can still open one. "Smazat fotky" deletes them for
 good, and so does deleting the picture of a profile. The database allows it only
 for the files an administrator named with a reason, and only from the folder of
-the author or of whoever sold the thing before. A copy may stay for a while in
+the author or of whoever sold the thing before. Being an administrator is not
+enough: the policy `own_folder_delete` asks `private.may_delete_photo`, which knows
+only the files that `admin_remove_photos` or the removal of a profile picture put
+on the list. Without that policy the older, wider rules of the buckets would decide. A copy may stay for a while in
 browsers and in the network that delivers the files.
 
 ## Blocking
