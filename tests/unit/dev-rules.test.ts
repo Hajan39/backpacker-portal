@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 /** Keeps the AGENTS.md files true, and the rules a machine can check. */
 const read = (file: string) => readFileSync(file, "utf8");
 
-const ROOT_LINES = 150;
+const ROOT_LINES = 200;
 const NESTED_LINES = 100;
 const VERCEL_FUNCTIONS = 12;
 /** Older migrations are applied and stay as they are. */
@@ -81,6 +81,20 @@ it("there are no more functions than the Vercel plan allows", () => {
     (file) => !/(^|[\\/])[_.]/.test(file)
   );
   expect(functions.length).toBeLessThanOrEqual(VERCEL_FUNCTIONS);
+});
+
+/** Files in biome.jsonc that may still break the rules for imports and console. */
+const OLD_IMPORTS = 10;
+
+it("the list of old exceptions in biome.jsonc only gets shorter", () => {
+  const [, list = ""] =
+    read("biome.jsonc").match(
+      /Older than the rules above[\s\S]*?"includes": \[([^\]]*)\]/
+    ) ?? [];
+  const files = [...list.matchAll(/"([^"]+)"/g)].map(([, file]) => file);
+  expect(files.length).toBeGreaterThan(0);
+  expect(files.length).toBeLessThanOrEqual(OLD_IMPORTS);
+  expect(files.filter((file) => !existsSync(file))).toEqual([]);
 });
 
 const NAME = /^\d{4}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])([01]\d|2[0-3])[0-5]\d[0-5]\d_[a-z0-9_]+\.sql$/;

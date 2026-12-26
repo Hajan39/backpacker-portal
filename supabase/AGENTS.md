@@ -21,6 +21,17 @@ examples are in [docs/database-rules.md](../docs/database-rules.md). Rules marke
 - We do not use declarative schemas. `supabase/schema.sql` is a dump for building a
   test database, not the source.
 
+## The way of a change
+
+1. `npm run db:new -- add_trip_notes` makes the file. `npm run db:start` once.
+2. `npm run db:reset` builds the local database from `supabase/schema.sql` and the
+   migrations. It is empty, runs in Docker and cannot reach another one.
+3. `npm run db:lint` and `npm run db:test`. `supabase/tests/access.test.sql`
+   shows how to ask as owner, other member and guest.
+4. `npm run db:types`, and commit `src/types/database.generated.ts`.
+5. CI does the same. `npm run db:migrations` checks that nothing on `main` was
+   edited and that new files come last. After the merge CI applies them.
+
 ## SQL
 
 - Lowercase keywords (T: the first word of a statement), snake_case names, plural

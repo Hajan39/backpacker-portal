@@ -85,7 +85,7 @@ themselves.
 `SUPABASE_SERVICE_ROLE_KEY`, `IMPORT_AUTHOR_ID`, `SITE_URL`, `ADZUNA_APP_ID`,
 `ADZUNA_APP_KEY`.
 
-**Local tooling**: `ANALYZE`, `PW_CHROMIUM_PATH`, `CI`.
+**Local tooling**: `ANALYZE`, `PW_CHROMIUM_PATH`, `PW_PORT`, `MIGRATIONS_BASE`, `CI`.
 
 ## Commands
 
@@ -95,14 +95,15 @@ themselves.
 | `npm run build` | Type-check and production build into `dist/` |
 | `npm run preview` | Serve the built app |
 | `ANALYZE=1 npm run build` | Also write `node_modules/.cache/bundle-stats.html` |
-| `npx biome check .` | Lint and format check (`npm run format` fixes) |
-| `npm run tsc` / `npm run tsc:api` | Type-check `src/` / `api/` |
-| `npm run test:run` | Unit tests (Vitest) |
-| `npm run e2e:smoke` | Browser smoke tests on the build, backend mocked |
-| `npm run e2e:signed-in` | Sign-in, jobs, messages, sales and feedback on a local Supabase (`scripts/e2e/start-supabase.sh`; runs in CI) |
-| `npm run e2e` | Same as `e2e:smoke` (see `tests/e2e/README.md`) |
+| `npm run check` | Lint, format, types and unit tests |
+| `npm run lint` / `npm run format:check` | Biome (`npm run lint:fix`, `npm run format` fix) |
+| `npm run typecheck` | Type-check `src/`, `api/`, `scripts/` and `tests/e2e/` |
+| `npm test` | Unit tests (Vitest); `npm run test:watch` watches |
+| `npm run test:e2e` | Browser smoke tests on the build, backend mocked (see `tests/e2e/README.md`) |
+| `npm run verify` | All of the above with the build |
+| `npm run db:start` | Local database in Docker, without data; see [docs/development-standard.md](docs/development-standard.md) |
+| `npm run test:e2e:signed-in` | Sign-in, jobs, messages, sales and feedback on a local Supabase (`scripts/e2e/start-supabase.sh`; runs in CI) |
 
-`npx tsc -b` does not cover `scripts/` and `tests/e2e/`; `npm run tsc:scripts` does.
 The importers and the backup have their own `package.json`.
 
 The rules for changing the code are in [AGENTS.md](AGENTS.md).

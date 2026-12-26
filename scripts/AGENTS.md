@@ -23,7 +23,10 @@ export function isSourceFailure(result: SourceResult): boolean {
 - Scripts may run twice. Do not create a second copy or lose data when they do.
 - Secrets come from the environment. Print names and counts, no values and no
   personal data. Artifacts of the repository can be read by others.
-- Imports of TypeScript files end in `.ts`. Check with `npm run tsc:scripts`; tests
+- Imports of TypeScript files end in `.ts`. Check with `npm run typecheck`; tests
   are in `scripts/__tests__/` or next to the code.
+- `scripts/dev` and `scripts/agents` are the checks behind the hooks, `scripts/db`
+  the local database. They are plain JavaScript without packages, so they start
+  fast. `tests/unit/dev-scripts.test.ts` tests them.
 - `scripts/build/` runs as part of the build, `scripts/marketing/` by hand after a
   change of the logo, see [docs/design-system.md](../docs/design-system.md).
