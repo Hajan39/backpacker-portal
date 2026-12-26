@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { type FormEvent } from "react";
+import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Field, fieldClass } from "@/components/meet/meet-ui";
@@ -7,14 +7,16 @@ import { Button } from "@/components/ui/button";
 import {
   planFinances,
   saveTripFinances,
-  tripProblem,
   type TripFinances,
+  tripProblem,
 } from "@/services/travel/trip-service";
 import { getAllCurrencies } from "@/utils/currency";
 
 const optionalAmount = (value: FormDataEntryValue | null): number | null => {
   const text = String(value ?? "").trim();
-  if (!text) return null;
+  if (!text) {
+    return null;
+  }
   const amount = Number(text);
   return Number.isFinite(amount) && amount >= 0 ? amount : null;
 };
@@ -179,7 +181,7 @@ function FinanceEditor({
           rows={2}
         />
       </Field>
-      <label className="flex items-start gap-2 text-sm text-foreground">
+      <label className="flex items-start gap-2 text-foreground text-sm">
         <input
           className="mt-1 size-4"
           defaultChecked={initial?.share_budget ?? false}
@@ -195,7 +197,11 @@ function FinanceEditor({
         </span>
       </label>
       {canEdit && (
-        <Button disabled={save.isPending} loading={save.isPending} type="submit">
+        <Button
+          disabled={save.isPending}
+          loading={save.isPending}
+          type="submit"
+        >
           {tr("common.save")}
         </Button>
       )}
@@ -203,7 +209,7 @@ function FinanceEditor({
   );
 }
 
-export function TripFinances({
+export function TripFinancesSection({
   planId,
   canEdit,
 }: {
@@ -221,7 +227,11 @@ export function TripFinances({
     return <p className="text-muted-foreground">{tr("common.loading")}</p>;
   }
   if (isError) {
-    return <p className="text-danger" role="alert">{t("failed")}</p>;
+    return (
+      <p className="text-danger" role="alert">
+        {t("failed")}
+      </p>
+    );
   }
   return <FinanceEditor canEdit={canEdit} initial={data} planId={planId} />;
 }
