@@ -1,6 +1,7 @@
 /**
  * Writes the sign-in e-mails to supabase/templates. Supabase sends them, so
  * the files have to be pasted there: Authentication, Emails, Templates.
+ * Run it after changing api/_mail-design.ts; a unit test checks it.
  */
 import { writeFileSync } from "node:fs";
 import { mailDocument, mailParagraph } from "../../api/_mail-design.ts";
@@ -30,12 +31,23 @@ const MAILS = {
   },
 };
 
-for (const [name, { title, text, action, cs }] of Object.entries(MAILS)) {
-  const html = mailDocument({
-    language: "en",
-    title,
-    body: `${mailParagraph(`${text} ${IGNORE.en}`)}<div lang="cs">${mailParagraph(`${cs} ${IGNORE.cs}`)}</div>`,
-    action: { label: action, url: "{{ .ConfirmationURL }}" },
-  });
-  writeFileSync(`supabase/templates/${name}.html`, `${html}\n`);
+/** The finished HTML by the name of the template. */
+export function authMails() {
+  return Object.fromEntries(
+    Object.entries(MAILS).map(([name, { title, text, action, cs }]) => {
+      const html = mailDocument({
+        language: "en",
+        title,
+        body: `${mailParagraph(`${text} ${IGNORE.en}`)}<div lang="cs">${mailParagraph(`${cs} ${IGNORE.cs}`)}</div>`,
+        action: { label: action, url: "{{ .ConfirmationURL }}" },
+      });
+      return [name, `${html}\n`];
+    })
+  );
+}
+
+if (process.argv[1]?.endsWith("auth-mails.mjs")) {
+  for (const [name, html] of Object.entries(authMails())) {
+    writeFileSync(`supabase/templates/${name}.html`, html);
+  }
 }

@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { globSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { authMails } from "../../scripts/build/auth-mails.mjs";
 import { THEME_SCRIPT, THEME_STYLE } from "../../api/_site.ts";
 
 const css = readFileSync("src/theme.css", "utf8");
@@ -98,6 +99,21 @@ it("server-rendered pages have the same colours", () => {
   const manifest = JSON.parse(readFileSync("public/manifest.json", "utf8"));
   expect(manifest.theme_color).toBe(light.primary);
   expect(manifest.background_color).toBe(light.background);
+});
+
+it("e-mails use the light colours", () => {
+  const allowed = new Set(Object.values(light));
+  const used = ["api/_mail-design.ts", "api/send-job-alerts.ts"].flatMap(
+    (file) => readFileSync(file, "utf8").match(/#[0-9a-f]{6}\b/g) ?? []
+  );
+  expect(used.length).toBeGreaterThan(5);
+  expect(used.filter((colour) => !allowed.has(colour))).toEqual([]);
+});
+
+it("the sign-in e-mails for Supabase match the design", () => {
+  for (const [name, html] of Object.entries(authMails())) {
+    expect(readFileSync(`supabase/templates/${name}.html`, "utf8")).toBe(html);
+  }
 });
 
 it("components name a colour by its meaning, not by its shade", () => {
