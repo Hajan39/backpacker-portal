@@ -74,7 +74,7 @@ const AboutPage: React.FC = () => {
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-4xl rounded-lg border border-border bg-accent-soft p-8 shadow-sm">
               <div className="text-center">
-                <h3 className="mb-6 font-bold text-3xl text-foreground">
+                <h3 className="mb-6 font-semibold text-3xl text-foreground">
                   {t("about.story.title")}
                 </h3>
                 <p className="text-foreground text-lg leading-relaxed">

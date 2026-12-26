@@ -24,7 +24,7 @@ const CarSalePage: React.FC = () => {
       <SEOHead description={t("subtitle")} title={t("title")} />
       <div className="space-y-8">
         <section>
-          <h2 className="mb-3 font-bold text-2xl text-foreground">
+          <h2 className="mb-3 font-semibold text-2xl text-foreground">
             {t("steps.title")}
           </h2>
           <Card>
@@ -58,7 +58,7 @@ const CarSalePage: React.FC = () => {
           </Card>
         </section>
         <section>
-          <h2 className="mb-3 font-bold text-2xl text-foreground">
+          <h2 className="mb-3 font-semibold text-2xl text-foreground">
             {t("form.title")}
           </h2>
           <ContractBuilder prefill={prefill} />

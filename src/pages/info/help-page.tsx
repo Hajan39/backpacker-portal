@@ -264,7 +264,7 @@ const HelpPage: React.FC = () => {
                   {expandedSections[categoryId] && (
                     <div className="rounded-lg border border-border bg-card shadow-sm">
                       <div className="border-border border-b p-6">
-                        <h2 className="flex items-center gap-3 font-bold text-2xl text-foreground">
+                        <h2 className="flex items-center gap-3 font-semibold text-2xl text-foreground">
                           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-linear-to-br from-accent to-accent-hover text-white shadow-sm">
                             <div className="h-6 w-6 [&>svg]:h-full [&>svg]:w-full">
                               {category.icon}
@@ -299,7 +299,7 @@ const HelpPage: React.FC = () => {
 
           {/* Guides Section */}
           <div className="mt-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+            <h2 className="mb-8 text-center font-semibold text-3xl text-foreground">
               {t("help.guides.title")}
             </h2>
             <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
@@ -322,7 +322,7 @@ const HelpPage: React.FC = () => {
           {/* Contact Support */}
           <div className="mt-16 text-center">
             <div className="mx-auto max-w-2xl rounded-lg border border-border bg-card p-8 shadow-sm">
-              <h3 className="mb-4 font-bold text-2xl text-foreground">
+              <h3 className="mb-4 font-semibold text-2xl text-foreground">
                 {t("help.contact.title")}
               </h3>
               <p className="mb-6 text-muted-foreground">

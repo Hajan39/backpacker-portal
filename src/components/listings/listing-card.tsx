@@ -3,6 +3,8 @@ import { Calendar, Eye, ImageOff, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { BoostLink } from "@/components/boost/boost-link";
 import { TopBadge } from "@/components/boost/top-badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { analyticsService } from "@/services/analytics/analytics-service";
 import { type CurrencyCode, formatPrice } from "@/utils/currency";
@@ -56,10 +58,10 @@ export function ListingCard({
   const rental = listing.rental?.active ? listing.rental : null;
 
   return (
-    <div
+    <Card
       className={cn(
         // A phone shows a row with a small photo, so that several fit at once.
-        "overflow-hidden rounded-lg bg-card shadow transition-shadow hover:shadow-lg max-sm:grid max-sm:grid-cols-[7.5rem_minmax(0,1fr)]",
+        "gap-0 overflow-hidden py-0 transition hover:border-primary-line hover:shadow-md max-sm:grid max-sm:grid-cols-[7.5rem_minmax(0,1fr)]",
         listing.promoted_until && "ring-2 ring-gold-line"
       )}
       data-testid="vehicle-card"
@@ -71,7 +73,7 @@ export function ListingCard({
         params={{ listingId: listing.id }}
         to="/marketplace/listings/$listingId"
       >
-        <div className="relative bg-muted-strong max-sm:h-full max-sm:min-h-30 sm:aspect-video">
+        <div className="relative bg-muted-strong max-sm:h-full max-sm:min-h-30 sm:aspect-4/3">
           {hasImages ? (
             // biome-ignore lint/correctness/useImageSize: dynamic user listing photo
             <img
@@ -100,7 +102,7 @@ export function ListingCard({
       </Link>
 
       {/* Content */}
-      <div className="min-w-0 p-3 sm:p-4">
+      <div className="min-w-0 p-3">
         {/* Header */}
         <Link
           className="mb-1 block sm:mb-2"
@@ -108,7 +110,7 @@ export function ListingCard({
           params={{ listingId: listing.id }}
           to="/marketplace/listings/$listingId"
         >
-          <h3 className="line-clamp-2 font-semibold text-base text-foreground hover:text-primary sm:line-clamp-1 sm:text-lg">
+          <h3 className="line-clamp-2 font-semibold text-base text-foreground hover:text-primary sm:line-clamp-1">
             {listing.title}
           </h3>
         </Link>
@@ -142,23 +144,23 @@ export function ListingCard({
         )}
 
         {/* Description */}
-        <p className="mb-3 line-clamp-2 text-muted-foreground text-sm max-sm:hidden">
+        <p className="mb-2 line-clamp-2 text-muted-foreground text-sm max-sm:hidden">
           {listing.description}
         </p>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 sm:border-t sm:pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <div>
             {sale && listing.status === "for_sale" && (
               <PriceDisplay
                 amount={sale.price}
-                className="text-lg text-primary sm:text-xl"
+                className="text-foreground text-lg"
                 currency={sale.currency as CurrencyCode}
                 locale={i18n.language}
               />
             )}
             {rental && (
-              <p className="font-semibold text-primary">
+              <p className="font-semibold text-foreground">
                 {rental.price_per_day > 0
                   ? t("listings.rental.perDay", {
                       price: formatPrice(
@@ -224,30 +226,33 @@ export function ListingCard({
       )}
       {showActions && (
         <div className="flex flex-wrap gap-2 border-t p-3 max-sm:col-span-2 sm:mx-4 sm:px-0 sm:pb-4">
-          <button
-            className="min-h-11 flex-1 rounded bg-primary-soft px-3 py-1.5 font-medium text-primary text-sm transition-colors hover:bg-primary-soft"
+          <Button
+            className="flex-1"
             onClick={() => onEdit?.(listing)}
             type="button"
+            variant="outline"
           >
             {t("listings.card.edit")}
-          </button>
-          <Link
-            className="hidden min-h-11 flex-1 items-center justify-center rounded bg-muted px-3 py-1.5 font-medium text-foreground text-sm transition-colors hover:bg-muted-strong sm:flex"
-            params={{ listingId: listing.id }}
-            to="/marketplace/listings/$listingId"
-          >
-            <Eye className="mr-1 inline h-4 w-4" />
-            {t("listings.card.view")}
-          </Link>
-          <button
-            className="min-h-11 rounded bg-danger-soft px-3 py-1.5 font-medium text-danger text-sm transition-colors hover:bg-danger-soft"
+          </Button>
+          <Button asChild className="flex-1 max-sm:hidden" variant="outline">
+            <Link
+              params={{ listingId: listing.id }}
+              to="/marketplace/listings/$listingId"
+            >
+              <Eye aria-hidden="true" className="mr-1.5 size-4" />
+              {t("listings.card.view")}
+            </Link>
+          </Button>
+          <Button
+            className="text-danger hover:bg-danger-soft hover:text-danger"
             onClick={() => onDelete?.(listing)}
             type="button"
+            variant="ghost"
           >
             {t("listings.card.delete")}
-          </button>
+          </Button>
         </div>
       )}
-    </div>
+    </Card>
   );
 }

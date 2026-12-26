@@ -96,7 +96,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
     <div
       className={`rounded-lg border border-warning-line bg-warning-soft p-4 max-sm:py-1 ${className}`}
     >
-      <div className="flex items-center space-x-3 sm:items-start">
+      <div className="flex items-center space-x-3">
         <div className="flex-shrink-0">
           <svg
             className="h-5 w-5 text-warning"
@@ -114,17 +114,19 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
           </svg>
         </div>
 
-        <div className="min-w-0 flex-1 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:justify-between max-sm:gap-x-3">
-          <h3 className="font-medium text-sm text-warning">
-            {t("auth.verifyEmailTitle")}
-          </h3>
-          <p className="mt-1 text-sm text-warning max-sm:sr-only">
-            {t("auth.verifyEmailDescription")}
-          </p>
+        <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3">
+          <div className="min-w-0 sm:flex-1">
+            <h3 className="font-medium text-sm text-warning">
+              {t("auth.verifyEmailTitle")}
+            </h3>
+            <p className="text-sm text-warning max-sm:sr-only">
+              {t("auth.verifyEmailDescription")}
+            </p>
+          </div>
 
           {message && (
             <output
-              className={`mt-2 block text-sm max-sm:order-last max-sm:mt-0 max-sm:w-full max-sm:pb-1 ${
+              className={`order-last block w-full pb-1 text-sm ${
                 message.ok ? "text-success" : "text-danger"
               }`}
             >
@@ -133,7 +135,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
           )}
 
           <CaptchaSlot />
-          <div className="flex flex-wrap gap-2 sm:mt-3">
+          <div className="flex flex-wrap gap-2">
             <Button
               className="h-8 px-3 py-1 text-xs"
               loading={loading}

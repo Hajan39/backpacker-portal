@@ -57,7 +57,9 @@ export const SectionCards: React.FC<SectionCardsProps> = ({
       {(title || subtitle) && (
         <div className="mb-8 text-center">
           {title && (
-            <h1 className="mb-4 font-bold text-3xl text-foreground">{title}</h1>
+            <h1 className="mb-4 font-semibold text-3xl text-foreground">
+              {title}
+            </h1>
           )}
           {subtitle && (
             <p className="mx-auto max-w-2xl text-lg text-muted-foreground">

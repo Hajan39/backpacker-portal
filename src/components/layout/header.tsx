@@ -45,11 +45,11 @@ const nameOfLanguage = (code: string) =>
   code.toUpperCase();
 
 const MENU_LINK_CLASS =
-  "flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-foreground hover:bg-muted";
+  "flex min-h-12 items-center gap-3 rounded-lg px-3 font-medium text-foreground hover:bg-muted";
 
 /** The same row when it does something instead of leading somewhere. */
 const MENU_ROW_CLASS =
-  "h-12 w-full justify-start gap-3 rounded-xl px-3 text-left text-base";
+  "h-12 w-full justify-start gap-3 px-3 text-left text-base";
 
 const Header: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -106,9 +106,9 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-border border-b bg-card/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-50 border-border border-b bg-card/90 backdrop-blur-md">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
+          <div className="flex h-14 items-center justify-between md:h-16">
             {/* Left: Logo and Brand */}
             <div className="flex items-center">
               <Link
@@ -125,7 +125,7 @@ const Header: React.FC = () => {
                 />
                 {/* Four buttons for members leave no room on narrow phones. */}
                 <span
-                  className={`whitespace-nowrap font-bold text-base text-foreground tracking-tight sm:text-lg lg:hidden xl:inline ${currentUser ? "max-[439px]:hidden" : ""}`}
+                  className={`whitespace-nowrap font-semibold text-base text-foreground tracking-tight sm:text-lg lg:hidden xl:inline ${currentUser ? "max-[439px]:hidden" : ""}`}
                 >
                   {brandFirst}{" "}
                   <span className="text-primary">{brandSecond}</span>
@@ -168,18 +168,18 @@ const Header: React.FC = () => {
               )}
 
               {/* Desktop Only: Auth and Language */}
-              <div className="hidden items-center space-x-4 md:flex">
+              <div className="hidden items-center gap-2 md:flex">
                 {/* Language Switcher */}
                 <Button
                   aria-label={`${t("ui.languageSelector", "Language selector")}: ${currentLanguage.toUpperCase()}`}
-                  className="gap-2 rounded-full"
+                  className="gap-2"
                   onClick={() => {
                     rememberOpener();
                     setShowLanguageModal(true);
                   }}
                   size="sm"
                   type="button"
-                  variant="outline"
+                  variant="ghost"
                 >
                   <div className="flex items-center space-x-2">
                     <span className="hidden font-medium text-foreground sm:inline">
@@ -266,7 +266,7 @@ const Header: React.FC = () => {
               )}
             </p>
             <Button
-              className="h-11 w-full rounded-xl bg-primary hover:bg-primary-hover"
+              className="h-11 w-full"
               onClick={() => {
                 handOver();
                 auth.openAuth("register");
@@ -278,7 +278,7 @@ const Header: React.FC = () => {
               {t("auth.register", "Register")}
             </Button>
             <Button
-              className="h-11 w-full rounded-xl"
+              className="h-11 w-full"
               onClick={() => {
                 handOver();
                 auth.openAuth("login");
@@ -381,7 +381,7 @@ const Header: React.FC = () => {
 
         {isAuthenticated && (
           <div className="mt-4 border-border border-t pt-4">
-            <h3 className="mb-2 px-3 font-sans font-semibold text-muted-foreground text-xs uppercase tracking-wide">
+            <h3 className="mb-2 px-3 font-semibold text-muted-foreground text-xs uppercase tracking-wide">
               {t("navigation.mySection", "My")}
             </h3>
             <div className="space-y-1">
@@ -445,7 +445,9 @@ const Header: React.FC = () => {
       </Sheet>
 
       {/* Email Verification Banner */}
-      <EmailVerificationBanner className="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8" />
+      <div className="mx-auto max-w-7xl px-4 py-3 empty:hidden sm:px-6 lg:px-8">
+        <EmailVerificationBanner className="sm:py-2.5" />
+      </div>
 
       {/* Auth Modal */}
       <AuthDialog

@@ -401,7 +401,7 @@ const TravelPage: React.FC = () => {
       >
         {myFilteredPlans.length > 0 && (
           <div className="mb-6 sm:mb-12">
-            <h3 className="mb-3 font-bold text-foreground text-lg sm:mb-6 sm:text-2xl">
+            <h3 className="mb-3 font-semibold text-foreground text-lg sm:mb-6 sm:text-2xl">
               {t("travel.my.title", "My Travel Plans")}
             </h3>
             <ResultsGrid>
@@ -413,7 +413,7 @@ const TravelPage: React.FC = () => {
         )}
 
         {currentUser && publicFilteredPlans.length > 0 && (
-          <h3 className="mb-3 font-bold text-foreground text-lg sm:mb-6 sm:text-2xl">
+          <h3 className="mb-3 font-semibold text-foreground text-lg sm:mb-6 sm:text-2xl">
             {t("travel.publicPlans", "Public travel plans")}
           </h3>
         )}
@@ -452,7 +452,7 @@ const TravelPage: React.FC = () => {
         {/* Shared Plans Section */}
         {currentUser && shared.length > 0 && (
           <div className="mt-12">
-            <h3 className="mb-3 font-bold text-foreground text-lg sm:mb-6 sm:text-2xl">
+            <h3 className="mb-3 font-semibold text-foreground text-lg sm:mb-6 sm:text-2xl">
               {t("travel.shared.title", "Shared with me")}
             </h3>
             <ResultsGrid>

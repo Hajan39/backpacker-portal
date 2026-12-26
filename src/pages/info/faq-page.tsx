@@ -17,7 +17,7 @@ const FAQPage: React.FC = () => {
       <div className="bg-muted py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
-            <h1 className="mb-4 font-bold text-4xl text-foreground md:text-5xl">
+            <h1 className="mb-4 font-semibold text-4xl text-foreground md:text-5xl">
               {t("faq.page.heading", "FAQ")}
             </h1>
             <p className="mx-auto max-w-3xl text-muted-foreground text-xl">

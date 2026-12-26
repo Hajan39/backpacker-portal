@@ -112,7 +112,7 @@ const EmployerPage: React.FC = () => {
       >
         {t("detail.back")}
       </Link>
-      <h1 className="break-words font-bold text-3xl text-foreground">
+      <h1 className="break-words font-semibold text-3xl text-foreground">
         {employer.name}
       </h1>
       <p className="mt-1 break-words text-foreground">

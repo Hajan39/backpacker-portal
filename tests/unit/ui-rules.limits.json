@@ -63,10 +63,6 @@
     "input": 1,
     "card": 1
   },
-  "src/components/common/filter-select.tsx": {
-    "select": 1,
-    "card": 1
-  },
   "src/components/common/infinite-scroll-container.tsx": {
     "size": 1
   },
@@ -124,20 +120,15 @@
   "src/components/forms/image-gallery-upload.tsx": {
     "button": 2
   },
-  "src/components/forms/jobs/apply-job-form.tsx": {
-    "button": 2
-  },
   "src/components/forms/listings/listing-form.tsx": {
     "button": 1,
     "input": 1,
     "size": 1
   },
   "src/components/forms/travel-logs/create-travel-log-form.tsx": {
-    "button": 2,
     "input": 2
   },
   "src/components/forms/travel-logs/edit-travel-log-form.tsx": {
-    "button": 2,
     "input": 2
   },
   "src/components/forms/travel/travel-plan-form.tsx": {
@@ -160,7 +151,6 @@
     "card": 1
   },
   "src/components/home/job-search-form.tsx": {
-    "button": 1,
     "input": 1,
     "card": 1
   },
@@ -169,9 +159,6 @@
   },
   "src/components/home/signup-cta.tsx": {
     "button": 1
-  },
-  "src/components/jobs/application-card.tsx": {
-    "button": 3
   },
   "src/components/jobs/empty-results.tsx": {
     "button": 2,
@@ -190,7 +177,6 @@
   "src/components/jobs/job-filters.tsx": {
     "button": 1,
     "input": 1,
-    "select": 3,
     "card": 1
   },
   "src/components/jobs/jobs-map.tsx": {
@@ -232,9 +218,6 @@
   "src/components/listings/counter-offer.tsx": {
     "card": 1
   },
-  "src/components/listings/listing-card.tsx": {
-    "button": 2
-  },
   "src/components/listings/make-offer-dialog.tsx": {
     "size": 1
   },
@@ -249,9 +232,6 @@
   },
   "src/components/meet/ride-summary.tsx": {
     "card": 1
-  },
-  "src/components/messages/conversation-filters.tsx": {
-    "button": 1
   },
   "src/components/messages/conversation-list-item.tsx": {
     "button": 1
@@ -292,9 +272,6 @@
   },
   "src/components/start/next-steps.tsx": {
     "card": 1
-  },
-  "src/components/travel-logs/travel-log-card.tsx": {
-    "button": 2
   },
   "src/components/travel-logs/travel-log-reactions.tsx": {
     "button": 1
@@ -428,15 +405,11 @@
     "size": 2
   },
   "src/pages/marketplace/jobs-page.tsx": {
-    "button": 7,
-    "card": 3,
-    "size": 1
-  },
-  "src/pages/marketplace/listing-detail-page.tsx": {
+    "button": 6,
+    "card": 2,
     "size": 1
   },
   "src/pages/marketplace/listings-page.tsx": {
-    "card": 1,
     "size": 2
   },
   "src/pages/me/boost-page.tsx": {
@@ -470,7 +443,6 @@
     "card": 1
   },
   "src/pages/me/settings-page.tsx": {
-    "select": 1,
     "size": 1
   },
   "src/pages/me/watches-page.tsx": {

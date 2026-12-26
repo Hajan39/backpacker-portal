@@ -8,10 +8,10 @@ export function AssistantTeaser() {
   return (
     <section
       aria-labelledby="home-ai"
-      className="mx-auto max-w-5xl px-4 py-4 sm:px-6"
+      className="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8"
     >
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
-        <h2 className="font-bold text-xl" id="home-ai">
+      <div className="rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6">
+        <h2 className="font-semibold text-lg" id="home-ai">
           <Link
             className="inline-flex min-h-11 items-center gap-2 text-foreground hover:text-primary hover:underline"
             to="/ai"

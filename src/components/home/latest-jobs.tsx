@@ -6,6 +6,7 @@ import { JobCard } from "@/components/jobs/job-card";
 import { JobCardSkeletons } from "@/components/jobs/job-card-skeleton";
 import { JobsLink } from "@/components/jobs/jobs-link";
 import { SourceCredits } from "@/components/jobs/source-credits";
+import { Button } from "@/components/ui/button";
 import { JobsService } from "@/services/jobs/jobs-service";
 
 const LATEST_COUNT = 4;
@@ -26,7 +27,7 @@ export function LatestJobs() {
   return (
     <section
       aria-labelledby="home-latest"
-      className="mx-auto max-w-5xl px-4 py-8 sm:px-6"
+      className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8"
     >
       <SectionHeading
         accent={t("homepage.latest.titleAccent", "for travellers")}
@@ -41,14 +42,13 @@ export function LatestJobs() {
         )}
       </div>
       <SourceCredits jobs={data ?? []} />
-      <div className="mt-6 text-center">
-        <JobsLink
-          className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-6 font-semibold text-white transition-colors hover:bg-primary-hover"
-          search={{}}
-        >
-          {t("homepage.latest.seeAll", "See all jobs")}
-          <ArrowRight aria-hidden="true" className="size-4" />
-        </JobsLink>
+      <div className="mt-4">
+        <Button asChild className="gap-2 max-sm:w-full" variant="outline">
+          <JobsLink search={{}}>
+            {t("homepage.latest.seeAll", "See all jobs")}
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </JobsLink>
+        </Button>
       </div>
     </section>
   );

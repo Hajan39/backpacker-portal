@@ -1,6 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
 import { uploadPhotos } from "@/services/photos-service";
 import { updateTravelLog } from "../../../services/travel-logs/travel-logs-service";
 import type {
@@ -211,22 +212,14 @@ export function EditTravelLogForm({
       {error && <ErrorMessage message={error} />}
 
       <div className="flex gap-3">
-        <button
-          className="flex-1 rounded bg-primary px-4 py-2 text-white hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
-          disabled={loading}
-          type="submit"
-        >
+        <Button className="flex-1" disabled={loading} type="submit">
           {loading
             ? t("common.saving", "Saving...")
             : t("common.saveChanges", "Save Changes")}
-        </button>
-        <button
-          className="rounded border border-input px-4 py-2 hover:bg-muted"
-          onClick={handleCancel}
-          type="button"
-        >
+        </Button>
+        <Button onClick={handleCancel} type="button" variant="outline">
           {t("common.cancel", "Cancel")}
-        </button>
+        </Button>
       </div>
     </form>
   );

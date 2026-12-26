@@ -90,7 +90,7 @@ export function ListContainer<T>({
   if (items.length === 0) {
     const emptyStateClass =
       emptyStateStyle === "card"
-        ? "bg-card rounded-lg shadow p-12 text-center"
+        ? "rounded-xl border border-border border-dashed px-4 py-10 text-center"
         : "text-center py-12";
 
     return (

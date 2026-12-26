@@ -1,6 +1,7 @@
 import { Briefcase, type LucideIcon, ShoppingBag, User } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { Segmented, SegmentedItem } from "@/components/ui/segmented";
 
 type ConversationType = "ALL" | "LISTING" | "JOB" | "USER";
 
@@ -31,25 +32,22 @@ export const ConversationFilters: React.FC<ConversationFiltersProps> = ({
   ];
 
   return (
-    <div className="flex shrink-0 gap-2 overflow-x-auto border-border border-b px-4 py-2 [scrollbar-width:none]">
-      {filters.map((filter) => (
-        <button
-          aria-pressed={activeFilter === filter.type}
-          className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors ${
-            activeFilter === filter.type
-              ? "border-primary bg-primary text-white"
-              : "border-input text-foreground hover:border-primary hover:bg-primary-soft"
-          }`}
-          key={filter.type}
-          onClick={() => onFilterChange(filter.type)}
-          type="button"
-        >
-          {filter.Icon && (
-            <filter.Icon aria-hidden="true" className="size-4 max-sm:hidden" />
-          )}
-          {filter.label}
-        </button>
-      ))}
+    <div className="shrink-0 overflow-x-auto border-border border-b px-4 py-2 [scrollbar-width:none]">
+      <Segmented className="flex w-full min-w-fit">
+        {filters.map(({ type, label, Icon }) => (
+          <SegmentedItem
+            aria-pressed={activeFilter === type}
+            className="flex-1"
+            key={type}
+            onClick={() => onFilterChange(type)}
+          >
+            {Icon && (
+              <Icon aria-hidden="true" className="size-4 max-lg:hidden" />
+            )}
+            {label}
+          </SegmentedItem>
+        ))}
+      </Segmented>
     </div>
   );
 };

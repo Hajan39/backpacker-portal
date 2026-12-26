@@ -14,6 +14,7 @@ import { SettingsPageSEO } from "@/components/seo/seo-wrapper";
 import { ShowDealsToggle } from "@/components/trust/show-deals-toggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Switch } from "@/components/ui/switch";
 import { AccountData } from "@/components/user/account-data";
 import { BlockedMembers } from "@/components/user/blocked-members";
@@ -191,17 +192,17 @@ const SettingsPage: React.FC = () => {
         useHeroMode={true}
         usePageLayout={false}
       >
-        <div className="mx-auto max-w-4xl py-8">
-          <div className="space-y-8">
+        <div className="max-w-3xl pt-2">
+          <div className="space-y-4 sm:space-y-6">
             {/* Cookies & Privacy Section */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-xl">
+                <CardTitle className="text-lg">
                   {t("settings.cookies.title", "Cookies & Privacy")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <div>
                     <h3 className="font-medium text-foreground">
                       {t("settings.cookies.essential", "Essential Cookies")}
@@ -224,7 +225,7 @@ const SettingsPage: React.FC = () => {
                   />
                 </div>
 
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <div>
                     <h3 className="font-medium text-foreground">
                       {t("settings.cookies.analytics", "Analytics Cookies")}
@@ -252,12 +253,12 @@ const SettingsPage: React.FC = () => {
             {currentUser && (
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-xl">
+                  <CardTitle className="text-lg">
                     {t("settings.notifications.title", "Notifications")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-4">
                     <div>
                       <h3 className="font-medium text-foreground">
                         {t(
@@ -291,7 +292,7 @@ const SettingsPage: React.FC = () => {
             {currentUser && (
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-xl">
+                  <CardTitle className="text-lg">
                     {t("settings.privacy.title", "Privacy")}
                   </CardTitle>
                 </CardHeader>
@@ -306,8 +307,7 @@ const SettingsPage: React.FC = () => {
                         "Profile Visibility"
                       )}
                     </label>
-                    <select
-                      className="w-full rounded-md border border-input px-3 py-2"
+                    <NativeSelect
                       id="profileVisibility"
                       onChange={(e) => setIsPublic(e.target.value === "public")}
                       value={isPublic ? "public" : "private"}
@@ -318,7 +318,7 @@ const SettingsPage: React.FC = () => {
                       <option value="private">
                         {t("settings.privacy.private", "Private")}
                       </option>
-                    </select>
+                    </NativeSelect>
                   </div>
                   <ShowDealsToggle userId={currentUser.id} />
                   <Link

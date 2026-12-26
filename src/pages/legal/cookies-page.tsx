@@ -118,7 +118,7 @@ const CookiesPage: React.FC = () => {
 
           {/* Cookie Types */}
           <div className="mx-auto mb-16 max-w-6xl">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+            <h2 className="mb-8 text-center font-semibold text-3xl text-foreground">
               {t("cookies.types.title")}
             </h2>
             <div className="grid gap-6 md:grid-cols-2">
@@ -136,7 +136,7 @@ const CookiesPage: React.FC = () => {
                         </Badge>
                       )}
                     </div>
-                    <h3 className="font-bold text-foreground text-xl">
+                    <h3 className="font-semibold text-foreground text-xl">
                       {type.title}
                     </h3>
                   </div>
@@ -206,7 +206,7 @@ const CookiesPage: React.FC = () => {
 
           {/* Detailed Cookie List */}
           <div className="mx-auto mb-16 max-w-6xl">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+            <h2 className="mb-8 text-center font-semibold text-3xl text-foreground">
               {t("cookies.details.title")}
             </h2>
             <p className="mx-auto mb-8 max-w-3xl text-center text-foreground">

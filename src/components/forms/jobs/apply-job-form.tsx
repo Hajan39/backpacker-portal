@@ -3,6 +3,7 @@ import { JobsService } from "@services/jobs/jobs-service";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
 import type { TablesInsert } from "@/types/database.types";
 import { ErrorMessage } from "../../common/error-message";
 import { Input } from "../../ui/input";
@@ -130,20 +131,12 @@ export function ApplyJobForm({
       {error && <ErrorMessage message={error} />}
 
       <div className="flex gap-3">
-        <button
-          className="flex-1 rounded bg-primary px-4 py-2 text-white hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
-          disabled={loading}
-          type="submit"
-        >
+        <Button className="flex-1" disabled={loading} type="submit">
           {loading ? t("jobs.apply.submitting") : t("jobs.apply.submit")}
-        </button>
-        <button
-          className="rounded border border-input px-4 py-2 hover:bg-muted"
-          onClick={handleCancel}
-          type="button"
-        >
+        </Button>
+        <Button onClick={handleCancel} type="button" variant="outline">
           {t("common.cancel")}
-        </button>
+        </Button>
       </div>
     </form>
   );

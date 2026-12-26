@@ -119,7 +119,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
         className={
           usePageLayout
             ? `py-8 ${className}`
-            : `min-h-screen py-2 sm:py-6 ${useHeroMode ? "" : "bg-page-wash"} ${className}`
+            : `min-h-screen py-2 sm:py-4 ${useHeroMode ? "" : "bg-page-wash"} ${className}`
         }
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -127,7 +127,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
           {!(usePageLayout || useHeroMode) && (
             <div className="mb-8 flex items-center justify-between">
               <div>
-                <h1 className="mb-2 font-bold text-3xl text-foreground">
+                <h1 className="mb-2 font-semibold text-3xl text-foreground">
                   {title}
                 </h1>
                 {description && (
@@ -160,7 +160,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
           {/* Search and Actions Bar */}
           {(onSearchChange || onToggleFilters || createButton) && (
-            <div className="mb-3 flex items-center gap-2 sm:mb-6 sm:flex-wrap sm:gap-3">
+            <div className="mb-3 flex items-center gap-2 sm:mb-4 sm:flex-wrap sm:gap-3">
               {/* Search Bar */}
               {onSearchChange && (
                 <SearchBar
@@ -175,7 +175,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
               {onToggleFilters && (
                 <button
                   aria-expanded={showFilters}
-                  className="flex size-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-border bg-card font-medium text-foreground text-sm shadow-sm transition hover:border-input focus:outline-none focus:ring-2 focus:ring-ring sm:ml-auto sm:w-auto sm:px-4"
+                  className="flex size-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-card font-medium text-foreground text-sm shadow-xs transition hover:border-input hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring sm:ml-auto sm:w-auto sm:px-4"
                   onClick={onToggleFilters}
                   type="button"
                 >
@@ -187,7 +187,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
               )}
               {createButton && (
                 <Button
-                  className="flex h-11 shrink-0 items-center gap-2 rounded-xl max-sm:w-11 max-sm:px-0"
+                  className="flex h-11 shrink-0 items-center gap-2 max-sm:w-11 max-sm:px-0"
                   onClick={createButton.onClick}
                 >
                   <Plus aria-hidden="true" className="h-4 w-4 max-sm:size-5" />
@@ -211,9 +211,9 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
           {/* Filters */}
           {showFilters && filtersContent && (
-            <div className="mb-6 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 max-sm:[&_input:not([type=checkbox],[type=radio])]:min-h-11 max-sm:[&_input:not([type=checkbox],[type=radio])]:w-full max-sm:[&_input]:text-base max-sm:[&_select]:min-h-11 max-sm:[&_select]:w-full max-sm:[&_select]:text-base">
+            <div className="mb-6 rounded-xl border border-border bg-card p-4 shadow-xs sm:p-5 max-sm:[&_input:not([type=checkbox],[type=radio])]:min-h-11 max-sm:[&_input:not([type=checkbox],[type=radio])]:w-full max-sm:[&_input]:text-base max-sm:[&_select]:min-h-11 max-sm:[&_select]:w-full max-sm:[&_select]:text-base">
               <div className="mb-4 flex items-center justify-between">
-                <h3 className="font-sans font-semibold text-foreground">
+                <h3 className="font-semibold text-foreground">
                   {t("common.filters.title", "Filters")}
                 </h3>
                 {hasActiveFilters && onClearFilters && (

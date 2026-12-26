@@ -28,22 +28,22 @@ export const ContentCard: React.FC<ContentCardProps> = ({
 
   return (
     <div className={wrapperClass}>
-      <div className="rounded-lg border border-border bg-card shadow-sm">
+      <div className="rounded-xl border border-border bg-card shadow-xs">
         {title && separateHeader && (
-          <div className="border-border border-b p-6">
-            <h3 className="flex items-center gap-2 font-bold text-foreground text-xl">
+          <div className="border-border border-b p-4 sm:p-6">
+            <h3 className="flex items-center gap-2 font-semibold text-foreground text-xl">
               {Icon && <Icon className="h-6 w-6 text-primary" />}
               {title}
             </h3>
           </div>
         )}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {title && !separateHeader && Icon && (
             <div className="mb-6 flex items-start gap-4">
               <Icon className="mt-1 h-8 w-8 text-primary" />
               <div className="flex-1">
                 {typeof title === "string" ? (
-                  <h2 className="mb-4 font-bold text-2xl text-foreground">
+                  <h2 className="mb-4 font-semibold text-foreground text-xl">
                     {title}
                   </h2>
                 ) : (
@@ -56,7 +56,7 @@ export const ContentCard: React.FC<ContentCardProps> = ({
           {title && !separateHeader && !Icon && (
             <>
               {typeof title === "string" ? (
-                <h2 className="mb-4 font-bold text-2xl text-foreground">
+                <h2 className="mb-4 font-semibold text-foreground text-xl">
                   {title}
                 </h2>
               ) : (

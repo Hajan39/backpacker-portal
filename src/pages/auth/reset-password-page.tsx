@@ -114,7 +114,7 @@ const ResetPasswordPage: React.FC = () => {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-success-soft">
             <CheckCircle className="h-8 w-8 text-success" />
           </div>
-          <h1 className="mb-2 font-bold text-2xl text-foreground">
+          <h1 className="mb-2 font-semibold text-2xl text-foreground">
             {t("auth.passwordResetSuccess", "Password Updated")}
           </h1>
           <p className="text-muted-foreground text-sm">
@@ -132,7 +132,7 @@ const ResetPasswordPage: React.FC = () => {
     return (
       <div className="flex min-h-[60vh] items-center justify-center px-4">
         <div className="w-full max-w-md space-y-4 text-center">
-          <h1 className="font-bold text-2xl text-foreground">
+          <h1 className="font-semibold text-2xl text-foreground">
             {t("auth.resetLinkInvalidTitle", "Link expired or invalid")}
           </h1>
           <p className="text-muted-foreground text-sm">
@@ -157,7 +157,7 @@ const ResetPasswordPage: React.FC = () => {
       <div className="flex min-h-[60vh] items-center justify-center px-4">
         <div className="text-center">
           <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-accent" />
-          <h1 className="font-bold text-2xl text-foreground">
+          <h1 className="font-semibold text-2xl text-foreground">
             {t("auth.resetPasswordTitle", "Reset password")}
           </h1>
           <output className="mt-2 block text-muted-foreground text-sm">
@@ -180,7 +180,7 @@ const ResetPasswordPage: React.FC = () => {
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft">
             <KeyRound className="h-6 w-6 text-accent" />
           </div>
-          <h1 className="font-bold text-2xl text-foreground">
+          <h1 className="font-semibold text-2xl text-foreground">
             {t("auth.setNewPassword", "Set New Password")}
           </h1>
           <p className="mt-2 text-muted-foreground text-sm">

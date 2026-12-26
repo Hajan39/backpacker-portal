@@ -31,6 +31,7 @@ import {
 import { SEOHead } from "@/components/seo/seo-head";
 import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
 import { NextSteps } from "@/components/start/next-steps";
+import { Segmented, SegmentedItem } from "@/components/ui/segmented";
 import { WatchButton } from "@/components/watches/watch-button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useActiveFilters } from "@/hooks/use-active-filters";
@@ -77,9 +78,6 @@ const FILTER_CURRENCIES = [
   "NZD",
   "USD",
 ];
-
-const MODE_CLASS =
-  "inline-flex min-h-11 flex-1 items-center justify-center rounded-md px-6 font-medium text-foreground aria-[current=page]:bg-primary aria-[current=page]:text-white";
 
 type ListingsPageProps = {
   /** What members sell, or what they lend. */
@@ -419,41 +417,44 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
       <MainPageLayout
         activeFilters={activeFilters}
         beforeContent={
+          isFeatureEnabled("watches") && (
+            <WatchButton
+              criteria={watchFromFilters(
+                filters,
+                searchQuery,
+                forRent ? "rental" : "listing"
+              )}
+              leftOut={Boolean(filters.condition || filters.min_price)}
+            />
+          )
+        }
+        beforeSearch={
           <>
+            <AreaLinks area="market" />
             {isFeatureEnabled("rentals") && (
-              <nav
-                aria-label={title}
-                className="mb-4 flex max-w-sm gap-1 rounded-lg border border-border bg-card p-1"
-              >
-                <Link
-                  aria-current={forRent ? undefined : "page"}
-                  className={MODE_CLASS}
-                  to="/marketplace/listings"
-                >
-                  {t("listings.rental.buy", "Buy")}
-                </Link>
-                <Link
-                  aria-current={forRent ? "page" : undefined}
-                  className={MODE_CLASS}
-                  to="/marketplace/rentals"
-                >
-                  {t("listings.rental.rent", "Borrow")}
-                </Link>
-              </nav>
-            )}
-            {isFeatureEnabled("watches") && (
-              <WatchButton
-                criteria={watchFromFilters(
-                  filters,
-                  searchQuery,
-                  forRent ? "rental" : "listing"
-                )}
-                leftOut={Boolean(filters.condition || filters.min_price)}
-              />
+              <Segmented asChild className="mb-3 flex w-full sm:max-w-xs">
+                <nav aria-label={title}>
+                  <SegmentedItem asChild className="flex-1">
+                    <Link
+                      aria-current={forRent ? undefined : "page"}
+                      to="/marketplace/listings"
+                    >
+                      {t("listings.rental.buy", "Buy")}
+                    </Link>
+                  </SegmentedItem>
+                  <SegmentedItem asChild className="flex-1">
+                    <Link
+                      aria-current={forRent ? "page" : undefined}
+                      to="/marketplace/rentals"
+                    >
+                      {t("listings.rental.rent", "Borrow")}
+                    </Link>
+                  </SegmentedItem>
+                </nav>
+              </Segmented>
             )}
           </>
         }
-        beforeSearch={<AreaLinks area="market" />}
         createButton={createButton}
         description={description}
         error={

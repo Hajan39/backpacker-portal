@@ -6,6 +6,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { JobCard } from "@/components/jobs/job-card";
 import { ListingCard } from "@/components/listings/listing-card";
 import { SEOHead } from "@/components/seo/seo-head";
+import { Card } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
   type FavoriteItem,
@@ -170,11 +171,11 @@ const FavoritesPage: React.FC = () => {
                   {t("favorites.jobs", "Favorite job offers")} (
                   {favoriteJobs.length})
                 </h2>
-                <div className="rounded-lg bg-card shadow">
+                <Card className="gap-0 py-0">
                   {favoriteJobs.map((job) => (
                     <JobCard job={job} key={job.id} />
                   ))}
-                </div>
+                </Card>
               </section>
             )}
           </>

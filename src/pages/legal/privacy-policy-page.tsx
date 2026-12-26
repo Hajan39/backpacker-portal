@@ -197,7 +197,7 @@ const PrivacyPolicyPage: React.FC = () => {
           {legal.note}
           {/* Introduction */}
           <div className="mx-auto mb-16 max-w-4xl">
-            <h2 className="mb-6 font-bold text-3xl text-foreground">
+            <h2 className="mb-6 font-semibold text-3xl text-foreground">
               {t("privacy.introduction.title")}
             </h2>
             <p className="mb-4 text-lg text-muted-foreground">
@@ -210,7 +210,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
           {/* Privacy Principles */}
           <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+            <h2 className="mb-8 text-center font-semibold text-3xl text-foreground">
               {t("privacy.principles.title")}
             </h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -237,7 +237,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
           {/* Data Collection */}
           <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+            <h2 className="mb-8 text-center font-semibold text-3xl text-foreground">
               {t("privacy.data.title")}
             </h2>
             <div className="space-y-6">
@@ -247,7 +247,7 @@ const PrivacyPolicyPage: React.FC = () => {
                   key={`category-${generateId()}`}
                 >
                   <div className="border-border border-b p-6">
-                    <h3 className="font-bold text-foreground text-xl">
+                    <h3 className="font-semibold text-foreground text-xl">
                       {category.category}
                     </h3>
                   </div>
@@ -281,7 +281,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
           {/* Data Sharing */}
           <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+            <h2 className="mb-8 text-center font-semibold text-3xl text-foreground">
               {t("privacy.sharing.title")}
             </h2>
             <section
@@ -332,7 +332,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
           {/* User Rights */}
           <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+            <h2 className="mb-8 text-center font-semibold text-3xl text-foreground">
               {t("privacy.rights.title")}
             </h2>
             <div className="grid gap-6 md:grid-cols-2">
@@ -356,7 +356,7 @@ const PrivacyPolicyPage: React.FC = () => {
           <div className="mx-auto max-w-2xl text-center">
             <div className="rounded-lg border border-border bg-accent-soft shadow-sm">
               <div className="p-6">
-                <h3 className="mb-4 font-bold text-2xl text-foreground">
+                <h3 className="mb-4 font-semibold text-2xl text-foreground">
                   {t("privacy.contact.title")}
                 </h3>
                 <p className="mb-6 text-muted-foreground">

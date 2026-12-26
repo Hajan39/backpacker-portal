@@ -81,7 +81,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
               </span>
             </div>
             <div className="mb-1">
-              <h1 className="font-bold text-2xl text-foreground">
+              <h1 className="font-semibold text-2xl text-foreground">
                 {profile.display_name ||
                   `${profile.first_name} ${profile.last_name}`.trim() ||
                   profile.email}

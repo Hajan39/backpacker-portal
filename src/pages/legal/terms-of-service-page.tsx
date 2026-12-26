@@ -349,7 +349,7 @@ const TermsOfServicePage: React.FC = () => {
             {sections.map((section) => (
               <div key={`terms-section-${generateId()}`}>
                 <div className="border-border border-b p-6">
-                  <h3 className="font-bold text-foreground text-xl">
+                  <h3 className="font-semibold text-foreground text-xl">
                     {section.icon}
                     {section.title}
                   </h3>

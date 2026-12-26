@@ -48,7 +48,7 @@ export const ConversationHeader: React.FC<ConversationHeaderProps> = ({
       </Button>
       <MemberAvatar name={participantName} photo={photo} />
       <div className="min-w-0 flex-1 pl-1">
-        <h2 className="truncate font-sans font-semibold text-base text-foreground">
+        <h2 className="truncate font-semibold text-base text-foreground">
           {participantId ? (
             <Link
               className="block truncate hover:text-primary hover:underline"

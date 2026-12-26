@@ -4,14 +4,14 @@ type SectionHeadingProps = {
   id: string;
 };
 
-/** Section title with one serif-italic accented phrase. */
+/** Section title with one phrase in the colour of the brand. */
 export function SectionHeading({ title, accent, id }: SectionHeadingProps) {
   return (
     <h2
-      className="mb-6 text-center font-bold text-2xl text-foreground tracking-tight sm:mb-8 sm:text-3xl"
+      className="mb-4 font-semibold text-foreground text-xl tracking-tight sm:mb-5 sm:text-2xl"
       id={id}
     >
-      {title} <span className="font-accent text-primary">{accent}</span>
+      {title} <span className="text-primary">{accent}</span>
     </h2>
   );
 }

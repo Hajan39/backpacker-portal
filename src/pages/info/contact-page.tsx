@@ -189,7 +189,7 @@ const ContactPage: React.FC = () => {
             {/* Contact Form */}
             <div>
               <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
-                <h2 className="mb-6 font-bold text-2xl text-foreground">
+                <h2 className="mb-6 font-semibold text-2xl text-foreground">
                   {t("contact.form.title", "Send us a message")}
                 </h2>
                 <form className="space-y-4" onSubmit={handleSubmit}>
@@ -289,7 +289,7 @@ const ContactPage: React.FC = () => {
               </div>
               <Card className="mt-8 scroll-mt-24" id="advertising">
                 <CardContent>
-                  <h2 className="mb-3 flex items-center gap-2 font-bold text-2xl text-foreground">
+                  <h2 className="mb-3 flex items-center gap-2 font-semibold text-2xl text-foreground">
                     <Megaphone
                       aria-hidden="true"
                       className="size-6 shrink-0 text-primary"
@@ -323,7 +323,7 @@ const ContactPage: React.FC = () => {
             <div className="space-y-8">
               {/* General Contact Info */}
               <div>
-                <h3 className="mb-6 font-bold text-2xl text-foreground">
+                <h3 className="mb-6 font-semibold text-2xl text-foreground">
                   {t("contact.info.title", "Contact Information")}
                 </h3>
                 <div className="space-y-4">
@@ -353,7 +353,7 @@ const ContactPage: React.FC = () => {
 
               {/* Departments */}
               <div>
-                <h3 className="mb-6 font-bold text-2xl text-foreground">
+                <h3 className="mb-6 font-semibold text-2xl text-foreground">
                   {t("contact.departments.title", "Departments")}
                 </h3>
                 <div className="space-y-4">

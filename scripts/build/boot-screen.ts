@@ -56,11 +56,14 @@ document.body.appendChild(boot);
 setTimeout(function(){boot.remove()},15000)})()`;
 
 const TEMPLATE = `<template id="boot-template"><div id="boot-screen" class="fixed inset-0 z-60 overflow-hidden bg-page-wash">
-<div class="border-border border-b bg-card"><div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8"><img alt="" class="h-8 w-8 rounded-lg" height="32" src="/icons/icon.svg" width="32"><span class="whitespace-nowrap font-bold text-base text-foreground tracking-tight sm:text-lg">Backpacker <span class="text-primary">Portal</span></span></div></div>
-<div class="mx-auto max-w-5xl px-4 pt-8 pb-4 text-center sm:px-6 sm:pt-16">
-<p aria-level="1" role="heading" style="font-family:&quot;Lora Variable&quot;,Georgia,&quot;Times New Roman&quot;,serif" class="text-balance font-bold text-3xl text-foreground tracking-tight sm:text-5xl"><span data-t="h"></span> <span class="font-accent text-primary" data-t="a"></span></p>
-<p class="mx-auto mt-3 max-w-2xl text-balance text-base text-muted-foreground sm:text-lg" data-t="s"></p>
-<form action="/marketplace/jobs" class="mx-auto mt-6 flex max-w-3xl flex-wrap gap-2 rounded-2xl border border-border bg-card p-2 shadow-lg sm:flex-nowrap sm:items-center"><input class="h-12 min-h-12 min-w-0 flex-1 basis-full bg-transparent sm:basis-0 px-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none sm:pl-9" name="q" type="search"><span class="h-12 flex-1 rounded-xl border border-input bg-card sm:w-56 sm:flex-none"></span><button class="min-h-12 shrink-0 rounded-xl bg-primary px-6 font-semibold text-primary-foreground" type="submit"></button></form>
+<div class="border-border border-b bg-card"><div class="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 md:h-16 lg:px-8"><img alt="" class="h-8 w-8 rounded-lg" height="32" src="/icons/icon.svg" width="32"><span class="whitespace-nowrap font-semibold text-base text-foreground tracking-tight sm:text-lg">Backpacker <span class="text-primary">Portal</span></span></div></div>
+<div class="mx-auto max-w-7xl pb-4 sm:px-6 sm:pt-4 lg:px-8"><div class="relative isolate overflow-hidden bg-night sm:rounded-xl">
+<img alt="" class="-z-20 absolute inset-0 size-full object-cover object-[50%_35%]" height="768" src="/images/mountains.webp" width="1024"><div class="-z-10 absolute inset-0 bg-linear-to-b from-night/80 to-night/30 sm:bg-linear-to-r sm:via-night/60 sm:to-night/0"></div>
+<div class="px-4 pt-8 pb-5 sm:px-10 sm:pt-20 sm:pb-10">
+<p aria-level="1" role="heading" class="max-w-2xl text-balance font-semibold text-3xl text-white tracking-tight sm:text-5xl"><span data-t="h"></span> <span class="text-night-accent" data-t="a"></span></p>
+<p class="mt-3 max-w-xl text-pretty text-base text-white/90 sm:text-lg" data-t="s"></p>
+<form action="/marketplace/jobs" class="mt-6 flex max-w-3xl flex-wrap gap-2 rounded-xl border border-border bg-card p-2 shadow-lg sm:flex-nowrap sm:items-center"><input class="h-12 min-h-12 min-w-0 flex-1 basis-full bg-transparent sm:basis-0 px-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none sm:pl-9" name="q" type="search"><span class="h-12 flex-1 rounded-lg border border-input bg-card sm:w-56 sm:flex-none"></span><button class="min-h-12 shrink-0 rounded-lg bg-primary px-6 font-medium text-base text-primary-foreground" type="submit"></button></form>
+</div></div>
 </div></div></template>`;
 
 const ROOT = '<div id="root"></div>';
