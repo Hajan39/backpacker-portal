@@ -9,6 +9,8 @@ type PageLayoutProps = {
   maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "full";
   className?: string;
   useHeroMode?: boolean;
+  /** Next to the title in hero mode, for example a button that adds something. */
+  action?: ReactNode;
   heroBadge?: string;
   heroAnimatedIcons?: Array<{
     icon: LucideIcon;
@@ -24,6 +26,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   maxWidth = "2xl",
   className = "",
   useHeroMode = false,
+  action,
   heroBadge,
   heroAnimatedIcons,
 }) => {
@@ -38,15 +41,15 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
 
   if (useHeroMode) {
     return (
-      <div className={`min-h-screen ${className}`}>
-        {/* Hero Section */}
-        <div className="relative overflow-hidden bg-linear-to-br from-night-soft to-night px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className={`min-h-screen max-sm:bg-muted ${className}`}>
+        {/* Dark on large screens; a phone gets just the title. */}
+        <div className="relative overflow-hidden px-4 pt-4 sm:bg-linear-to-br sm:from-night-soft sm:to-night sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           {/* Animated Icons */}
           {heroAnimatedIcons?.map((item, index) => {
             const Icon = item.icon;
             return (
               <Icon
-                className={`absolute size-8 text-white/10 ${item.position} ${item.animation}`}
+                className={`absolute hidden size-8 text-white/10 sm:block ${item.position} ${item.animation}`}
                 key={`${item.position}-${item.animation}-${index}`}
               />
             );
@@ -55,17 +58,20 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
           {/* Content */}
           <div className={`relative mx-auto ${maxWidthClasses[maxWidth]}`}>
             {heroBadge && (
-              <div className="mb-3 inline-block rounded-full bg-white/10 px-3 py-1 font-medium text-night-primary text-xs backdrop-blur-sm sm:mb-4 sm:px-4 sm:py-1.5 sm:text-sm">
+              <div className="mb-4 hidden rounded-full bg-white/10 px-4 py-1.5 font-medium text-night-primary text-sm backdrop-blur-sm sm:inline-block">
                 {heroBadge}
               </div>
             )}
-            {title && (
-              <h1 className="mb-3 font-bold text-2xl text-white sm:mb-4 sm:text-4xl md:text-5xl">
-                {title}
-              </h1>
-            )}
+            <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:mb-4">
+              {title && (
+                <h1 className="max-w-full flex-1 break-words font-bold text-2xl text-foreground sm:text-4xl sm:text-white md:text-5xl">
+                  {title}
+                </h1>
+              )}
+              {action && <div className="shrink-0">{action}</div>}
+            </div>
             {description && (
-              <p className="max-w-2xl text-night-muted text-sm sm:text-base md:text-xl">
+              <p className="hidden max-w-2xl text-base text-night-muted sm:block md:text-xl">
                 {description}
               </p>
             )}
@@ -75,7 +81,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
         {/* Main Content */}
         <div className="bg-muted">
           <div
-            className={`mx-auto px-4 py-8 sm:px-6 lg:px-8 ${maxWidthClasses[maxWidth]}`}
+            className={`mx-auto px-4 py-4 sm:px-6 sm:py-8 lg:px-8 ${maxWidthClasses[maxWidth]}`}
           >
             {children}
           </div>
@@ -85,17 +91,21 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   }
 
   return (
-    <div className={`min-h-screen bg-page-wash py-8 ${className}`}>
+    <div className={`min-h-screen bg-page-wash py-4 sm:py-8 ${className}`}>
       <div
         className={`mx-auto px-4 sm:px-6 lg:px-8 ${maxWidthClasses[maxWidth]}`}
       >
         {(title || description) && (
-          <div className="mb-8">
+          <div className="mb-4 sm:mb-8">
             {title && (
-              <h1 className="mb-4 font-bold text-3xl text-primary">{title}</h1>
+              <h1 className="font-bold text-2xl text-foreground sm:mb-4 sm:text-3xl sm:text-primary">
+                {title}
+              </h1>
             )}
             {description && (
-              <p className="text-lg text-primary">{description}</p>
+              <p className="mt-1 text-muted-foreground text-sm sm:text-lg sm:text-primary">
+                {description}
+              </p>
             )}
           </div>
         )}

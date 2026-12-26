@@ -34,9 +34,9 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
     // people see. The dark hero stays for landing-style pages.
     return (
       <section>
-        <div className="mx-auto max-w-7xl px-4 pt-6 pb-2 sm:px-6 sm:pt-12 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-12 sm:pb-2 lg:px-8">
           {badge && (
-            <span className="mb-3 inline-block rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground text-xs uppercase tracking-wide">
+            <span className="mb-3 hidden rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground text-xs uppercase tracking-wide sm:inline-block">
               {badge}
             </span>
           )}
@@ -44,7 +44,7 @@ export const DarkHeroSection: React.FC<DarkHeroSectionProps> = ({
             {title}
           </h1>
           {description && (
-            <p className="mt-1 max-w-2xl font-accent text-base text-primary sm:text-xl">
+            <p className="mt-0.5 max-w-2xl text-muted-foreground text-sm sm:mt-1 sm:font-accent sm:text-primary sm:text-xl">
               {description}
             </p>
           )}

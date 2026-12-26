@@ -119,7 +119,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
         className={
           usePageLayout
             ? `py-8 ${className}`
-            : `min-h-screen py-6 ${useHeroMode ? "" : "bg-page-wash"} ${className}`
+            : `min-h-screen py-2 sm:py-6 ${useHeroMode ? "" : "bg-page-wash"} ${className}`
         }
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -160,7 +160,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
           {/* Search and Actions Bar */}
           {(onSearchChange || onToggleFilters || createButton) && (
-            <div className="mb-6 flex flex-wrap items-center gap-2 sm:gap-3">
+            <div className="mb-3 flex items-center gap-2 sm:mb-6 sm:flex-wrap sm:gap-3">
               {/* Search Bar */}
               {onSearchChange && (
                 <SearchBar
@@ -187,11 +187,13 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
               )}
               {createButton && (
                 <Button
-                  className="flex h-11 w-full items-center gap-2 rounded-xl sm:w-auto"
+                  className="flex h-11 shrink-0 items-center gap-2 rounded-xl max-sm:w-11 max-sm:px-0"
                   onClick={createButton.onClick}
                 >
-                  <Plus className="h-4 w-4" />
-                  {createButton.label}
+                  <Plus aria-hidden="true" className="h-4 w-4 max-sm:size-5" />
+                  <span className="sr-only sm:not-sr-only">
+                    {createButton.label}
+                  </span>
                 </Button>
               )}
             </div>
@@ -230,7 +232,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
           {/* Results Count */}
           {resultsCount !== undefined && !loading && (
-            <div className="mb-4 flex min-h-11 items-center justify-between gap-3">
+            <div className="mb-2 flex min-h-11 items-center justify-between gap-3 sm:mb-4">
               <p className="text-muted-foreground text-sm">
                 {resultsLabel ||
                   t("common.results", "Showing {{count}} items", {

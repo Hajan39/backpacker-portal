@@ -14,7 +14,7 @@ export function AreaLinks({ area }: { area: AreaId }) {
   }
   return (
     <ul
-      className="mb-3 flex flex-wrap items-center gap-x-5"
+      className="-mx-4 mb-2 flex items-center gap-x-5 overflow-x-auto whitespace-nowrap px-4 [scrollbar-width:none] sm:mx-0 sm:mb-3 sm:flex-wrap sm:px-0"
       data-testid="area-links"
     >
       {links.map(({ id, path, icon: Icon }) => (

@@ -28,7 +28,7 @@ export function ListingsList({
     <ListContainer
       emptyMessage={defaultEmptyMessage}
       emptyStateStyle="card"
-      gap="gap-6"
+      gap="gap-3 sm:gap-6"
       items={listings}
       layout="grid"
       loading={loading}

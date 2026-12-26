@@ -58,7 +58,8 @@ export function ListingCard({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-lg bg-card shadow transition-shadow hover:shadow-lg",
+        // A phone shows a row with a small photo, so that several fit at once.
+        "overflow-hidden rounded-lg bg-card shadow transition-shadow hover:shadow-lg max-sm:grid max-sm:grid-cols-[7.5rem_minmax(0,1fr)]",
         listing.promoted_until && "ring-2 ring-gold-line"
       )}
       data-testid="vehicle-card"
@@ -70,19 +71,19 @@ export function ListingCard({
         params={{ listingId: listing.id }}
         to="/marketplace/listings/$listingId"
       >
-        <div className="relative aspect-video bg-muted-strong">
+        <div className="relative bg-muted-strong max-sm:h-full max-sm:min-h-30 sm:aspect-video">
           {hasImages ? (
             // biome-ignore lint/correctness/useImageSize: dynamic user listing photo
             <img
               alt={listing.title}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover max-sm:absolute max-sm:inset-0"
               loading="lazy"
               src={primaryImage}
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-muted-foreground">
               <ImageOff aria-hidden="true" className="h-10 w-10" />
-              <span className="text-muted-foreground text-xs">
+              <span className="text-muted-foreground text-xs max-sm:sr-only">
                 {t("listings.card.noImage")}
               </span>
             </div>
@@ -91,7 +92,7 @@ export function ListingCard({
             <TopBadge className="absolute top-2 left-2" />
           )}
           <FavoriteButton
-            className="absolute right-2 bottom-2"
+            className="absolute right-1 bottom-1 sm:right-2 sm:bottom-2"
             itemId={listing.id}
             itemType="listing"
           />
@@ -99,21 +100,21 @@ export function ListingCard({
       </Link>
 
       {/* Content */}
-      <div className="p-4">
+      <div className="min-w-0 p-3 sm:p-4">
         {/* Header */}
         <Link
-          className="mb-2 block"
+          className="mb-1 block sm:mb-2"
           onClick={opened}
           params={{ listingId: listing.id }}
           to="/marketplace/listings/$listingId"
         >
-          <h3 className="line-clamp-1 font-semibold text-foreground text-lg hover:text-primary">
+          <h3 className="line-clamp-2 font-semibold text-base text-foreground hover:text-primary sm:line-clamp-1 sm:text-lg">
             {listing.title}
           </h3>
         </Link>
 
         {/* Category & Condition */}
-        <div className="mb-2 flex items-center gap-2">
+        <div className="mb-2 flex flex-wrap items-center gap-1 sm:gap-2">
           <Badge variant="outline">{categoryLabel}</Badge>
           {listing.condition && (
             <Badge variant="outline">
@@ -141,17 +142,17 @@ export function ListingCard({
         )}
 
         {/* Description */}
-        <p className="mb-3 line-clamp-2 text-muted-foreground text-sm">
+        <p className="mb-3 line-clamp-2 text-muted-foreground text-sm max-sm:hidden">
           {listing.description}
         </p>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 sm:border-t sm:pt-3">
           <div>
             {sale && listing.status === "for_sale" && (
               <PriceDisplay
                 amount={sale.price}
-                className="text-primary text-xl"
+                className="text-lg text-primary sm:text-xl"
                 currency={sale.currency as CurrencyCode}
                 locale={i18n.language}
               />
@@ -195,7 +196,7 @@ export function ListingCard({
         </div>
 
         {/* Created date */}
-        <div className="mt-2 flex items-center gap-1 text-muted-foreground text-xs">
+        <div className="mt-2 flex items-center gap-1 text-muted-foreground text-xs max-sm:hidden">
           <Calendar className="h-3 w-3" />
           <span>
             {new Date(listing.created_at || "").toLocaleDateString(
@@ -213,40 +214,40 @@ export function ListingCard({
             <span>{owner.display_name || owner.name}</span>
           </div>
         )}
-
-        {/* Actions */}
-        {showActions && (
-          <div className="mt-3 empty:hidden">
-            <BoostLink listing={listing} />
-          </div>
-        )}
-        {showActions && (
-          <div className="mt-3 flex flex-wrap gap-2 border-t pt-3">
-            <button
-              className="min-h-11 flex-1 rounded bg-primary-soft px-3 py-1.5 font-medium text-primary text-sm transition-colors hover:bg-primary-soft"
-              onClick={() => onEdit?.(listing)}
-              type="button"
-            >
-              {t("listings.card.edit")}
-            </button>
-            <Link
-              className="flex min-h-11 flex-1 items-center justify-center rounded bg-muted px-3 py-1.5 font-medium text-foreground text-sm transition-colors hover:bg-muted-strong"
-              params={{ listingId: listing.id }}
-              to="/marketplace/listings/$listingId"
-            >
-              <Eye className="mr-1 inline h-4 w-4" />
-              {t("listings.card.view")}
-            </Link>
-            <button
-              className="min-h-11 rounded bg-danger-soft px-3 py-1.5 font-medium text-danger text-sm transition-colors hover:bg-danger-soft"
-              onClick={() => onDelete?.(listing)}
-              type="button"
-            >
-              {t("listings.card.delete")}
-            </button>
-          </div>
-        )}
       </div>
+
+      {/* Actions */}
+      {showActions && (
+        <div className="px-3 pb-3 empty:hidden max-sm:col-span-2 max-sm:pt-3 sm:px-4">
+          <BoostLink listing={listing} />
+        </div>
+      )}
+      {showActions && (
+        <div className="flex flex-wrap gap-2 border-t p-3 max-sm:col-span-2 sm:mx-4 sm:px-0 sm:pb-4">
+          <button
+            className="min-h-11 flex-1 rounded bg-primary-soft px-3 py-1.5 font-medium text-primary text-sm transition-colors hover:bg-primary-soft"
+            onClick={() => onEdit?.(listing)}
+            type="button"
+          >
+            {t("listings.card.edit")}
+          </button>
+          <Link
+            className="hidden min-h-11 flex-1 items-center justify-center rounded bg-muted px-3 py-1.5 font-medium text-foreground text-sm transition-colors hover:bg-muted-strong sm:flex"
+            params={{ listingId: listing.id }}
+            to="/marketplace/listings/$listingId"
+          >
+            <Eye className="mr-1 inline h-4 w-4" />
+            {t("listings.card.view")}
+          </Link>
+          <button
+            className="min-h-11 rounded bg-danger-soft px-3 py-1.5 font-medium text-danger text-sm transition-colors hover:bg-danger-soft"
+            onClick={() => onDelete?.(listing)}
+            type="button"
+          >
+            {t("listings.card.delete")}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

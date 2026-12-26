@@ -216,7 +216,7 @@ export function ListingsMap({
               position={[loc.latitude, loc.longitude]}
             >
               <Popup>
-                <Card className="w-64 border-0 p-0 shadow-none">
+                <Card className="w-64 border-0 p-0 shadow-none max-sm:p-0">
                   <CardContent className="p-3">
                     {listing.photos && listing.photos.length > 0 && (
                       // biome-ignore lint/correctness/useImageSize: dynamic user listing photo

@@ -41,12 +41,15 @@ const HomePage: React.FC = () => {
         {isMember ? (
           <>
             <MemberBoard />
-            <div className="px-4 sm:px-6">
+            <div className="px-4 sm:px-6 max-sm:[&>form]:mt-0">
               <JobSearchForm />
             </div>
             <LatestJobs />
             <RecentJobs />
-            <HomeAreas />
+            {/* On a phone the tabs and the menu lead to the same places. */}
+            <div className="max-sm:hidden">
+              <HomeAreas />
+            </div>
           </>
         ) : (
           <>
@@ -56,8 +59,10 @@ const HomePage: React.FC = () => {
             <RecentJobs />
           </>
         )}
-        <GuidesTeaser />
-        <AssistantTeaser />
+        <div className={isMember ? "max-sm:hidden" : undefined}>
+          <GuidesTeaser />
+          <AssistantTeaser />
+        </div>
 
         {/* Invite / referral (logged-in only). Restyled from here so the
             heading and background match the rest of the page. */}

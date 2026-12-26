@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Ellipsis, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useMainAreas } from "./main-areas";
+import { usePhoneTabs } from "./main-areas";
 import { OPEN_MOBILE_MENU_EVENT } from "./menu-events";
 
 const ITEM_CLASS =
@@ -29,7 +29,7 @@ function ItemBody({
         className={`h-5 w-5 ${active ? "stroke-[2.25px]" : "stroke-[1.75px]"}`}
       />
       <span
-        className={`max-w-full truncate text-xs leading-none ${active ? "font-semibold" : "font-medium"}`}
+        className={`max-w-full truncate text-xs leading-normal ${active ? "font-semibold" : "font-medium"}`}
       >
         {label}
       </span>
@@ -42,7 +42,7 @@ const itemClass = (active: boolean) =>
 
 export const MobileBottomNav: React.FC = () => {
   const { t } = useTranslation();
-  const tabs = useMainAreas();
+  const tabs = usePhoneTabs();
 
   return (
     <nav

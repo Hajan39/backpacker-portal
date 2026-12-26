@@ -424,7 +424,7 @@ export default function ImportedJobsPage() {
             <span>Nabídky ({jobs?.length || 0})</span>
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-0">
+        <CardContent className="p-0 max-sm:p-0">
           {jobsLoading && (
             <div className="p-8 text-center">
               <RefreshCw className="mx-auto h-8 w-8 animate-spin text-muted-foreground" />
