@@ -61,6 +61,6 @@
     "beforeTax": "Vor Steuern: Für diesen Fall schätzen wir keine Einkommensteuer. Netto bleibt weniger.",
     "NZ": "Schätzung: Einkommensteuer in Stufen von {{low}} bis {{high}} plus ACC-Abgabe von {{levy}}. Angenommen werden der richtige Steuercode und keine weiteren Einkünfte im selben Steuerjahr."
   },
-  "toChecklist": "Checkliste vor der Abreise",
+  "toChecklist": "Vor der Abreise",
   "toGuide": "Ratgeber: {{country}}"
 }

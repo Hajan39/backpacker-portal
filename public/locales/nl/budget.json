@@ -61,6 +61,6 @@
     "beforeTax": "Vóór belasting: voor dit geval schatten we geen inkomstenbelasting. Netto houd je minder over.",
     "NZ": "Schatting: inkomstenbelasting in schijven van {{low}} tot {{high}} plus de ACC-heffing van {{levy}}. Uitgaande van de juiste belastingcode en geen ander inkomen in hetzelfde belastingjaar."
   },
-  "toChecklist": "Checklist voor vertrek",
+  "toChecklist": "Voor je vertrekt",
   "toGuide": "Gids: {{country}}"
 }

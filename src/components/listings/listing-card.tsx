@@ -221,7 +221,7 @@ export function ListingCard({
           </div>
         )}
         {showActions && (
-          <div className="mt-3 flex gap-2 border-t pt-3">
+          <div className="mt-3 flex flex-wrap gap-2 border-t pt-3">
             <button
               className="min-h-11 flex-1 rounded bg-primary-soft px-3 py-1.5 font-medium text-primary text-sm transition-colors hover:bg-primary-soft"
               onClick={() => onEdit?.(listing)}

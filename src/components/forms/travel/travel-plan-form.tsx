@@ -608,7 +608,7 @@ export function TravelPlanForm({
         selector={(state) => [state.canSubmit, state.isSubmitting]}
       >
         {([canSubmit, isSubmitting]) => (
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             {onCancel && (
               <Button
                 disabled={isSubmitting || loading}

@@ -1,3 +1,4 @@
+import { ImageOff } from "lucide-react";
 import { type ImgHTMLAttributes, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -112,7 +113,7 @@ const Image: React.FC<ImageProps> = ({
       {fallbackSrc && (
         <div className="absolute inset-0 flex items-center justify-center bg-muted">
           <div className="text-center text-muted-foreground text-sm">
-            <div>⚠️</div>
+            <ImageOff aria-hidden="true" className="mx-auto mb-1 size-8" />
             <div>{t("ui.image.loadError", "Image failed to load")}</div>
           </div>
         </div>

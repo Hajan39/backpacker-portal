@@ -1,16 +1,12 @@
 import { Link } from "@tanstack/react-router";
+import { MapPin } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { JobPerkBadges } from "@/components/jobs/job-perks";
 import { payLabel } from "@/components/jobs/labels";
 import type { Job } from "@/types/jobs";
-import {
-  countryFlag,
-  countryName,
-  relativeDate,
-  sourceName,
-} from "@/utils/job-format";
+import { jobPlace, relativeDate, sourceName } from "@/utils/job-format";
 import { getJobPay } from "@/utils/job-pay";
 
 type JobCardProps = {
@@ -25,10 +21,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
   const pay = getJobPay(job, locale);
   const posted = relativeDate(job.created_at, locale);
   const source = sourceName(job.source);
-  const flag = countryFlag(job.country);
-  const place =
-    job.location ||
-    (job.country ? countryName(job.country, locale) : undefined);
+  const place = jobPlace(job, locale);
 
   return (
     <article
@@ -62,14 +55,10 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
 
       {place && (
         <p className="mt-2 flex min-w-0 gap-1.5 text-foreground text-sm">
-          {flag && (
-            <span
-              aria-label={countryName(job.country ?? "", locale)}
-              role="img"
-            >
-              {flag}
-            </span>
-          )}
+          <MapPin
+            aria-hidden="true"
+            className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+          />
           <span className="truncate">{place}</span>
         </p>
       )}

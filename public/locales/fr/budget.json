@@ -61,6 +61,6 @@
     "beforeTax": "Avant impôt : nous n’estimons pas l’impôt dans ce cas. Votre salaire net sera plus bas.",
     "NZ": "Estimation : impôt sur le revenu par tranches de {{low}} à {{high}}, plus la cotisation ACC de {{levy}}. Suppose le bon code fiscal et aucun autre revenu pendant la même année fiscale."
   },
-  "toChecklist": "Liste avant le départ",
+  "toChecklist": "Avant de partir",
   "toGuide": "Guide : {{country}}"
 }

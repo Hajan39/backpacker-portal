@@ -830,7 +830,7 @@ export function ListingForm({
       {/* Locations */}
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <MapPin className="h-5 w-5 text-primary" />
               <CardTitle>{t("listings.form.locations", "Locations")}</CardTitle>
@@ -1043,7 +1043,7 @@ export function ListingForm({
         selector={(state) => [state.canSubmit, state.isSubmitting]}
       >
         {([canSubmit, isSubmitting]) => (
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             {onCancel && (
               <Button
                 disabled={isSubmitting}

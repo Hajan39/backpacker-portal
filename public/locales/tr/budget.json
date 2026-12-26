@@ -61,6 +61,6 @@
     "beforeTax": "Vergi öncesi: bu durum için gelir vergisi tahmini yapmıyoruz. Elinize geçen daha az olacaktır.",
     "NZ": "Tahmin: {{low}} ile {{high}} arasında dilimli gelir vergisi, artı {{levy}} ACC kesintisi. Doğru vergi kodu olduğu ve aynı vergi yılında başka gelir olmadığı varsayılır."
   },
-  "toChecklist": "Yola çıkmadan önce kontrol listesi",
+  "toChecklist": "Yola çıkmadan önce",
   "toGuide": "Rehber: {{country}}"
 }

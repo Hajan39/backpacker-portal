@@ -411,7 +411,7 @@ const LoadedProfileForm: React.FC<
 
         {/* Languages */}
         <Card className="p-6">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center space-x-2">
               <Globe className="h-5 w-5 text-primary" />
               <h3 className="font-semibold text-foreground text-lg">
@@ -477,7 +477,7 @@ const LoadedProfileForm: React.FC<
 
         {/* Interests */}
         <Card className="p-6">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center space-x-2">
               <Heart className="h-5 w-5 text-primary" />
               <h3 className="font-semibold text-foreground text-lg">

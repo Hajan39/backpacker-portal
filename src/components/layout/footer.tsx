@@ -291,7 +291,12 @@ const Footer: React.FC = () => {
               </a>
             </p>
             <p className="hidden md:block">
-              {t("footer.madeWith")} ❤️ {t("footer.forTravelers")}
+              {t("footer.madeWith")}{" "}
+              <Heart
+                aria-hidden="true"
+                className="inline size-3.5 fill-current"
+              />{" "}
+              {t("footer.forTravelers")}
             </p>
           </div>
         </div>

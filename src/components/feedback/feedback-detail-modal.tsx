@@ -1,4 +1,11 @@
-import { Bug, MessageSquare, Settings, Star } from "lucide-react";
+import {
+  Bug,
+  MessageSquare,
+  Settings,
+  Star,
+  ThumbsDown,
+  ThumbsUp,
+} from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import type { FeedbackWithDetails } from "../../types/feedback";
@@ -221,13 +228,16 @@ const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({
         {/* Stats */}
         <div className="flex items-center gap-6 border-border border-t pt-4 text-muted-foreground text-sm">
           <div className="flex items-center gap-1">
-            <span>👍 {feedback.upvotes || 0}</span>
+            <ThumbsUp aria-hidden="true" className="size-4" />
+            <span>{feedback.upvotes || 0}</span>
           </div>
           <div className="flex items-center gap-1">
-            <span>👎 {feedback.downvotes || 0}</span>
+            <ThumbsDown aria-hidden="true" className="size-4" />
+            <span>{feedback.downvotes || 0}</span>
           </div>
           <div className="flex items-center gap-1">
-            <span>💬 {feedback.comments?.length || 0}</span>
+            <MessageSquare aria-hidden="true" className="size-4" />
+            <span>{feedback.comments?.length || 0}</span>
           </div>
           <div>
             {t("feedback.submittedBy", "Submitted by")}{" "}

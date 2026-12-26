@@ -1,3 +1,4 @@
+import { TriangleAlert, X } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -20,16 +21,19 @@ export const ErrorMessage: React.FC<ErrorMessageProps> = ({
       role="alert"
     >
       <div className="flex items-start">
-        <span className="mr-3 text-danger">⚠️</span>
+        <TriangleAlert
+          aria-hidden="true"
+          className="mr-3 size-5 shrink-0 text-danger"
+        />
         <span className="flex-1 text-danger text-sm">{message}</span>
         {onDismiss && (
           <button
             aria-label={t("ui.error.dismiss", "Dismiss error")}
-            className="ml-3 text-danger hover:text-danger"
+            className="-my-3 -mr-3 inline-flex size-11 shrink-0 items-center justify-center text-danger"
             onClick={onDismiss}
             type="button"
           >
-            ✕
+            <X aria-hidden="true" className="size-4" />
           </button>
         )}
       </div>

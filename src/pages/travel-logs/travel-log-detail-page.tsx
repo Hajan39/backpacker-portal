@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Calendar, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { ShareButton } from "@/components/common/share-button";
@@ -93,8 +93,16 @@ const TravelLogDetailPage: React.FC = () => {
             <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-sm">
-                  {log.location && <span>📍 {log.location}</span>}
-                  <span>📅 {formatDate(log.created_at)}</span>
+                  {log.location && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin aria-hidden="true" className="size-4 shrink-0" />
+                      {log.location}
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar aria-hidden="true" className="size-4 shrink-0" />
+                    {formatDate(log.created_at)}
+                  </span>
                   <Badge
                     className={
                       log.visibility === "PUBLIC"
@@ -103,8 +111,8 @@ const TravelLogDetailPage: React.FC = () => {
                     }
                   >
                     {log.visibility === "PUBLIC"
-                      ? t("travelLogs.visibility.public", "🌍 Public")
-                      : t("travelLogs.visibility.private", "🔒 Private")}
+                      ? t("travelLogs.visibility.public", "Public")
+                      : t("travelLogs.visibility.private", "Private")}
                   </Badge>
                 </div>
               </div>

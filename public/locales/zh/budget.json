@@ -61,6 +61,6 @@
     "beforeTax": "税前金额：此情况我们不估算所得税，实际到手会更少。",
     "NZ": "估算：所得税按{{low}}至{{high}}分档计算，另加{{levy}}的ACC缴费。假设税码正确，且同一税务年度没有其他收入。"
   },
-  "toChecklist": "行前清单",
+  "toChecklist": "出发之前",
   "toGuide": "指南：{{country}}"
 }

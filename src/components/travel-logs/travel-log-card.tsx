@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Calendar, ImageOff, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/utils/format-date";
 import type { TravelLog } from "../../types/travel-logs";
@@ -37,8 +38,9 @@ export function TravelLogCard({
             src={firstPhoto}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-            {t("travelLogs.card.noPhoto", "📝 No photo")}
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-muted-foreground text-xs">
+            <ImageOff aria-hidden="true" className="size-10" />
+            {t("travelLogs.card.noPhoto", "No photo")}
           </div>
         )}
 
@@ -52,8 +54,8 @@ export function TravelLogCard({
             }
           >
             {log.visibility === "PUBLIC"
-              ? t("travelLogs.visibility.public", "🌍 Public")
-              : t("travelLogs.visibility.private", "🔒 Private")}
+              ? t("travelLogs.visibility.public", "Public")
+              : t("travelLogs.visibility.private", "Private")}
           </Badge>
         </div>
       </div>
@@ -65,8 +67,9 @@ export function TravelLogCard({
 
         {/* Location */}
         {log.location && (
-          <p className="mb-2 text-muted-foreground text-sm">
-            📍 {log.location}
+          <p className="mb-2 flex items-center gap-1.5 text-muted-foreground text-sm">
+            <MapPin aria-hidden="true" className="size-4 shrink-0" />
+            {log.location}
           </p>
         )}
 
@@ -78,8 +81,9 @@ export function TravelLogCard({
         )}
 
         {/* Date */}
-        <p className="mb-3 text-muted-foreground text-xs">
-          📅 {formatDate(log.created_at)}
+        <p className="mb-3 flex items-center gap-1.5 text-muted-foreground text-xs">
+          <Calendar aria-hidden="true" className="size-3.5 shrink-0" />
+          {formatDate(log.created_at)}
         </p>
 
         {/* Actions */}

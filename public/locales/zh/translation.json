@@ -424,7 +424,7 @@
     "noFeedback": "未找到反馈",
     "noFeedbackDescription": "试试调整搜索或筛选条件",
     "pageDescription": "分享想法、报告问题或提出疑问，帮助我们改进 BackpackerPortal。你的反馈决定我们的开发重点。",
-    "pageTitle": "社区反馈",
+    "pageTitle": "反馈",
     "priorities": {
       "critical": "紧急",
       "high": "高",
@@ -1371,7 +1371,7 @@
     "settings": "设置",
     "vehicles": "车辆",
     "favorites": "收藏",
-    "saved": "收藏",
+    "saved": "收藏的工作",
     "more": "更多",
     "guestNote": "搜索和收藏工作无需账号。"
   },
@@ -1620,7 +1620,7 @@
     "backToMyLogs": "返回我的旅行日志",
     "backToStories": "返回故事列表",
     "card": {
-      "noPhoto": "📝 暂无照片",
+      "noPhoto": "暂无照片",
       "readMore": "阅读更多"
     },
     "create": "创建旅行日记",
@@ -1656,8 +1656,8 @@
     "form": {
       "location": "地点",
       "locationPlaceholder": "例如：冰岛雷克雅未克",
-      "private": "🔒 私密（仅自己可见）",
-      "public": "🌍 公开（所有人可见）",
+      "private": "私密（仅自己可见）",
+      "public": "公开（所有人可见）",
       "story": "故事",
       "storyPlaceholder": "说说你的经历...",
       "title": "标题",
@@ -1673,8 +1673,8 @@
     "shareYourStory": "分享你的旅行故事",
     "title": "旅行故事",
     "visibility": {
-      "private": "🔒 私密",
-      "public": "🌍 公开"
+      "private": "私密",
+      "public": "公开"
     },
     "noLogs": "未找到游记"
   },
@@ -1784,7 +1784,7 @@
     },
     "invited": "已邀请 {{count}} 人",
     "startPrompt": "邀请你的第一位旅行者以获得徽章。",
-    "toNext": "再邀请 {{remaining}} 位即可达成{{tier}} {{emoji}}"
+    "toNext": "再邀请 {{remaining}} 位即可达成{{tier}}"
   },
   "newsletter": {
     "title": "获取工作提醒",
@@ -1839,6 +1839,10 @@
     "allJobs": "所有匹配“{{q}}”的工作"
   },
   "reactions": {
+    "like": "赞",
+    "love": "喜欢",
+    "funny": "有趣",
+    "wish": "我也想去",
     "loginToReact": "登录后即可回应"
   },
   "activity": {
@@ -1931,12 +1935,12 @@
     "system": "自动"
   },
   "areaLinks": {
-    "nearby": "谁在附近",
+    "nearby": "附近有谁",
     "rides": "拼车",
     "employers": "雇主评价",
     "budget": "预算计算器",
     "checklist": "出发之前",
-    "carsale": "卖车",
+    "carsale": "买卖汽车",
     "watches": "已保存的搜索",
     "rentals": "可借的旅行装备",
     "safety": "旅途安全",

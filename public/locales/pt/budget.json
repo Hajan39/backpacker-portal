@@ -61,6 +61,6 @@
     "beforeTax": "Antes dos impostos: neste caso não estimamos o imposto. O valor líquido será menor.",
     "NZ": "Estimativa: imposto sobre o rendimento por escalões de {{low}} a {{high}}, mais a contribuição ACC de {{levy}}. Pressupõe o código fiscal correto e nenhum outro rendimento no mesmo ano fiscal."
   },
-  "toChecklist": "Lista antes da viagem",
+  "toChecklist": "Antes de ir",
   "toGuide": "Guia: {{country}}"
 }

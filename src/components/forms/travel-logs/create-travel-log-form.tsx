@@ -188,7 +188,7 @@ export function CreateTravelLogForm({
               value="PRIVATE"
             />
             <span className="text-sm">
-              {t("travelLogs.form.private", "🔒 Private (Only visible to you)")}
+              {t("travelLogs.form.private", "Private (Only visible to you)")}
             </span>
           </label>
           <label className="flex cursor-pointer items-center gap-2">
@@ -206,7 +206,7 @@ export function CreateTravelLogForm({
               value="PUBLIC"
             />
             <span className="text-sm">
-              {t("travelLogs.form.public", "🌍 Public (Visible to everyone)")}
+              {t("travelLogs.form.public", "Public (Visible to everyone)")}
             </span>
           </label>
         </div>

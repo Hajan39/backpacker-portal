@@ -424,7 +424,7 @@
     "noFeedback": "No feedback found",
     "noFeedbackDescription": "Try adjusting your search or filters",
     "pageDescription": "Help us improve BackpackerPortal by sharing your ideas, reporting bugs or asking questions. Your feedback drives our development priorities.",
-    "pageTitle": "Community Feedback",
+    "pageTitle": "Feedback",
     "priorities": {
       "critical": "Critical",
       "high": "High",
@@ -969,7 +969,7 @@
       "email": "Your email",
       "submit": "Email me",
       "consent": "By signing up you agree to receive this weekly email. You can unsubscribe at any time.",
-      "privacy": "Privacy policy",
+      "privacy": "Privacy Policy",
       "success": "You're subscribed. We email once a week.",
       "successUnfiltered": "You're subscribed. Filtering isn't available yet, so the weekly email will include all new jobs.",
       "already": "This address is already subscribed.",
@@ -1371,7 +1371,7 @@
     "settings": "Settings",
     "vehicles": "Vehicles",
     "favorites": "Favorites",
-    "saved": "Saved",
+    "saved": "Saved jobs",
     "more": "More",
     "guestNote": "No account needed to search or save jobs."
   },
@@ -1923,7 +1923,7 @@
     "backToMyLogs": "Back to My Travel Logs",
     "backToStories": "Back to Stories",
     "card": {
-      "noPhoto": "📝 No photo",
+      "noPhoto": "No photo",
       "readMore": "Read More"
     },
     "create": "Create Travel Log",
@@ -1959,8 +1959,8 @@
     "form": {
       "location": "Location",
       "locationPlaceholder": "e.g., Reykjavik, Iceland",
-      "private": "🔒 Private (Only visible to you)",
-      "public": "🌍 Public (Visible to everyone)",
+      "private": "Private (Only visible to you)",
+      "public": "Public (Visible to everyone)",
       "story": "Story",
       "storyPlaceholder": "Tell us about your experience...",
       "title": "Title",
@@ -1976,8 +1976,8 @@
     "shareYourStory": "Share Your Travel Story",
     "title": "Travel Stories",
     "visibility": {
-      "private": "🔒 Private",
-      "public": "🌍 Public"
+      "private": "Private",
+      "public": "Public"
     },
     "noLogs": "No travel logs found"
   },
@@ -2087,7 +2087,7 @@
     },
     "invited": "{{count}} invited",
     "startPrompt": "Invite your first traveler to earn a badge.",
-    "toNext": "{{remaining}} more to {{tier}} {{emoji}}"
+    "toNext": "{{remaining}} more to {{tier}}"
   },
   "newsletter": {
     "title": "Get travel job alerts",
@@ -2142,6 +2142,10 @@
     "allJobs": "All jobs matching “{{q}}”"
   },
   "reactions": {
+    "like": "Like",
+    "love": "Love it",
+    "funny": "Funny",
+    "wish": "I want to go there",
     "loginToReact": "Sign in to react"
   },
   "activity": {
@@ -2239,7 +2243,7 @@
     "employers": "Employers reviewed",
     "budget": "Budget calculator",
     "checklist": "Before you go",
-    "carsale": "Selling a car",
+    "carsale": "Selling or buying a car",
     "watches": "Saved searches",
     "rentals": "Gear to borrow",
     "safety": "Safety on the road",

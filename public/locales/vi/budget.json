@@ -61,6 +61,6 @@
     "beforeTax": "Trước thuế: trường hợp này chúng tôi không ước tính thuế thu nhập. Tiền thực nhận sẽ thấp hơn.",
     "NZ": "Ước tính: thuế thu nhập theo bậc từ {{low}} đến {{high}} cộng khoản ACC {{levy}}. Giả định dùng đúng mã thuế và không có thu nhập khác trong cùng năm thuế."
   },
-  "toChecklist": "Danh sách việc cần làm trước khi đi",
+  "toChecklist": "Trước khi đi",
   "toGuide": "Cẩm nang: {{country}}"
 }

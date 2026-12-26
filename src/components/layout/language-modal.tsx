@@ -22,105 +22,88 @@ const HUMAN_LANGUAGES = new Set(["en", "cs"]);
 type Language = {
   code: string;
   name: string;
-  flag: string;
   nativeName: string;
 };
 
-const languages: Language[] = [
+export const languages: Language[] = [
   {
     code: "en",
     name: "English",
-    flag: "🇬🇧",
     nativeName: "English",
   },
   {
     code: "cs",
     name: "Czech",
-    flag: "🇨🇿",
     nativeName: "Čeština",
   },
   {
     code: "es",
     name: "Spanish",
-    flag: "🇪🇸",
     nativeName: "Español",
   },
   {
     code: "de",
     name: "German",
-    flag: "🇩🇪",
     nativeName: "Deutsch",
   },
   {
     code: "fr",
     name: "French",
-    flag: "🇫🇷",
     nativeName: "Français",
   },
   {
     code: "it",
     name: "Italian",
-    flag: "🇮🇹",
     nativeName: "Italiano",
   },
   {
     code: "pt",
     name: "Portuguese",
-    flag: "🇵🇹",
     nativeName: "Português",
   },
   {
     code: "pl",
     name: "Polish",
-    flag: "🇵🇱",
     nativeName: "Polski",
   },
   {
     code: "nl",
     name: "Dutch",
-    flag: "🇳🇱",
     nativeName: "Nederlands",
   },
   {
     code: "ru",
     name: "Russian",
-    flag: "🇷🇺",
     nativeName: "Русский",
   },
   {
     code: "tr",
     name: "Turkish",
-    flag: "🇹🇷",
     nativeName: "Türkçe",
   },
   {
     code: "zh",
     name: "Chinese",
-    flag: "🇨🇳",
     nativeName: "中文",
   },
   {
     code: "ja",
     name: "Japanese",
-    flag: "🇯🇵",
     nativeName: "日本語",
   },
   {
     code: "ko",
     name: "Korean",
-    flag: "🇰🇷",
     nativeName: "한국어",
   },
   {
     code: "th",
     name: "Thai",
-    flag: "🇹🇭",
     nativeName: "ไทย",
   },
   {
     code: "vi",
     name: "Vietnamese",
-    flag: "🇻🇳",
     nativeName: "Tiếng Việt",
   },
 ];
@@ -180,8 +163,11 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
                 onClick={() => handleLanguageSelect(language.code)}
                 type="button"
               >
-                <span aria-hidden="true" className="text-2xl">
-                  {language.flag}
+                <span
+                  aria-hidden="true"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-muted font-semibold text-muted-foreground text-xs uppercase"
+                >
+                  {language.code}
                 </span>
                 <span className="flex-1">
                   <span className="block font-medium text-foreground">

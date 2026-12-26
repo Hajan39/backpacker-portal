@@ -13,7 +13,7 @@ describe("ErrorMessage", () => {
 	it("displays warning icon", () => {
 		render(<ErrorMessage message="Error message" />);
 		
-		expect(screen.getByText("⚠️")).toBeInTheDocument();
+		expect(screen.getByRole("alert").querySelector("svg")).toBeInTheDocument();
 	});
 
 	it("applies custom className", () => {
@@ -29,7 +29,7 @@ describe("ErrorMessage", () => {
 		
 		const dismissButton = screen.getByLabelText("Dismiss error");
 		expect(dismissButton).toBeInTheDocument();
-		expect(dismissButton).toHaveTextContent("✕");
+		expect(dismissButton.querySelector("svg")).toBeInTheDocument();
 	});
 
 	it("does not show dismiss button when onDismiss is not provided", () => {
@@ -74,7 +74,7 @@ describe("ErrorMessage", () => {
 		const alert = screen.getByRole("alert");
 		expect(alert).toBeInTheDocument();
 		// Empty message still shows warning icon
-		expect(alert).toHaveTextContent("⚠️");
+		expect(alert.querySelector("svg")).toBeInTheDocument();
 	});
 
 	it("applies default styling classes", () => {

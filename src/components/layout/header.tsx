@@ -36,7 +36,7 @@ import { getUserDisplayName } from "@/utils/user-utils";
 import { OPEN_COMMAND_PALETTE_EVENT } from "../common/command-palette";
 import { AuthDialog } from "./auth-dialog";
 import { GlobalSearch } from "./global-search";
-import LanguageModal from "./language-modal";
+import LanguageModal, { languages } from "./language-modal";
 import { useMainAreas } from "./main-areas";
 import { OPEN_MOBILE_MENU_EVENT } from "./menu-events";
 import Navigation from "./navigation";
@@ -45,38 +45,9 @@ import { ThemePicker } from "./theme-picker";
 import { useAuthDialog } from "./use-auth-dialog";
 import { useReturnFocus } from "./use-return-focus";
 
-const LANG_FLAGS: Record<string, string> = {
-  en: "🇬🇧",
-  cs: "🇨🇿",
-  es: "🇪🇸",
-  de: "🇩🇪",
-  fr: "🇫🇷",
-  it: "🇮🇹",
-  pt: "🇵🇹",
-  pl: "🇵🇱",
-};
-
-const LANG_CODES: Record<string, string> = {
-  en: "EN",
-  cs: "CS",
-  es: "ES",
-  de: "DE",
-  fr: "FR",
-  it: "IT",
-  pt: "PT",
-  pl: "PL",
-};
-
-const LANG_NAMES: Record<string, string> = {
-  en: "English",
-  cs: "Čeština",
-  es: "Español",
-  de: "Deutsch",
-  fr: "Français",
-  it: "Italiano",
-  pt: "Português",
-  pl: "Polski",
-};
+const nameOfLanguage = (code: string) =>
+  languages.find((language) => language.code === code)?.nativeName ??
+  code.toUpperCase();
 
 const MENU_LINK_CLASS =
   "flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium text-foreground hover:bg-muted";
@@ -266,7 +237,7 @@ const Header: React.FC = () => {
                 )}
                 {/* Language Switcher */}
                 <button
-                  aria-label={`${t("ui.languageSelector", "Language selector")}: ${LANG_CODES[currentLanguage] ?? currentLanguage.toUpperCase()}`}
+                  aria-label={`${t("ui.languageSelector", "Language selector")}: ${currentLanguage.toUpperCase()}`}
                   className="group relative flex items-center space-x-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm transition-colors hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring"
                   onClick={() => {
                     rememberOpener();
@@ -275,12 +246,8 @@ const Header: React.FC = () => {
                   type="button"
                 >
                   <div className="flex items-center space-x-2">
-                    <span className="text-lg transition-transform duration-200 group-hover:scale-110">
-                      {LANG_FLAGS[currentLanguage] ?? "🌐"}
-                    </span>
                     <span className="hidden font-medium text-foreground sm:inline">
-                      {LANG_CODES[currentLanguage] ??
-                        currentLanguage.toUpperCase()}
+                      {currentLanguage.toUpperCase()}
                     </span>
                     <Globe className="h-3 w-3 text-muted-foreground transition-colors duration-200 group-hover:text-primary" />
                   </div>
@@ -809,12 +776,9 @@ const Header: React.FC = () => {
             }}
             type="button"
           >
-            <span aria-hidden="true" className="text-xl">
-              {LANG_FLAGS[currentLanguage] ?? "🌐"}
-            </span>
             <span className="flex-1 font-medium text-foreground">
               {t("navigation.language", "Language")}:{" "}
-              {LANG_NAMES[currentLanguage] ?? currentLanguage.toUpperCase()}
+              {nameOfLanguage(currentLanguage)}
             </span>
             <Globe
               aria-hidden="true"

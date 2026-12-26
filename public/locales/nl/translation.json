@@ -424,7 +424,7 @@
     "noFeedback": "Geen feedback gevonden",
     "noFeedbackDescription": "Pas je zoekopdracht of filters aan",
     "pageDescription": "Help ons BackpackerPortal te verbeteren door ideeën te delen, bugs te melden of vragen te stellen. Jouw feedback bepaalt onze prioriteiten in de ontwikkeling.",
-    "pageTitle": "Feedback van de community",
+    "pageTitle": "Feedback",
     "priorities": {
       "critical": "Kritiek",
       "high": "Hoog",
@@ -1371,7 +1371,7 @@
     "settings": "Instellingen",
     "vehicles": "Voertuigen",
     "favorites": "Favorieten",
-    "saved": "Opgeslagen",
+    "saved": "Opgeslagen banen",
     "more": "Meer",
     "guestNote": "Je hebt geen account nodig om banen te zoeken of op te slaan."
   },
@@ -1620,7 +1620,7 @@
     "backToMyLogs": "Terug naar mijn reisverslagen",
     "backToStories": "Terug naar verhalen",
     "card": {
-      "noPhoto": "📝 Geen foto",
+      "noPhoto": "Geen foto",
       "readMore": "Lees meer"
     },
     "create": "Reisverslag maken",
@@ -1656,8 +1656,8 @@
     "form": {
       "location": "Locatie",
       "locationPlaceholder": "bijv. Reykjavik, IJsland",
-      "private": "🔒 Privé (alleen zichtbaar voor jou)",
-      "public": "🌍 Openbaar (zichtbaar voor iedereen)",
+      "private": "Privé (alleen zichtbaar voor jou)",
+      "public": "Openbaar (zichtbaar voor iedereen)",
       "story": "Verhaal",
       "storyPlaceholder": "Vertel ons over je ervaring...",
       "title": "Titel",
@@ -1673,8 +1673,8 @@
     "shareYourStory": "Deel je reisverhaal",
     "title": "Reisverhalen",
     "visibility": {
-      "private": "🔒 Privé",
-      "public": "🌍 Openbaar"
+      "private": "Privé",
+      "public": "Openbaar"
     },
     "noLogs": "Geen reisverhalen gevonden"
   },
@@ -1784,7 +1784,7 @@
     },
     "invited": "{{count}} uitgenodigd",
     "startPrompt": "Nodig je eerste reiziger uit om een badge te verdienen.",
-    "toNext": "nog {{remaining}} tot {{tier}} {{emoji}}"
+    "toNext": "nog {{remaining}} tot {{tier}}"
   },
   "newsletter": {
     "title": "Ontvang vacaturemeldingen",
@@ -1839,6 +1839,10 @@
     "allJobs": "Alle banen voor “{{q}}”"
   },
   "reactions": {
+    "like": "Vind ik leuk",
+    "love": "Geweldig",
+    "funny": "Grappig",
+    "wish": "Daar wil ik heen",
     "loginToReact": "Log in om te reageren"
   },
   "activity": {
@@ -1932,11 +1936,11 @@
   },
   "areaLinks": {
     "nearby": "Wie is in de buurt",
-    "rides": "Samen rijden",
-    "employers": "Ervaringen met werkgevers",
+    "rides": "Meerijden",
+    "employers": "Werkgevers beoordeeld",
     "budget": "Budgetcalculator",
-    "checklist": "Voor vertrek",
-    "carsale": "Auto verkopen",
+    "checklist": "Voor je vertrekt",
+    "carsale": "Een auto verkopen of kopen",
     "watches": "Opgeslagen zoekopdrachten",
     "rentals": "Spullen te leen",
     "safety": "Veilig onderweg",

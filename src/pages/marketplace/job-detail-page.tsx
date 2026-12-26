@@ -6,6 +6,7 @@ import {
   Briefcase,
   ExternalLink,
   LogIn,
+  MapPin,
   MessageCircle,
   ShieldAlert,
 } from "lucide-react";
@@ -43,11 +44,11 @@ import { isFeatureEnabled } from "@/settings/features";
 import type { CreateConversationData } from "@/types/messages";
 import { isJobExpired } from "@/utils/job-expiry";
 import {
-  countryFlag,
   countryName,
   GUIDE_SLUGS,
   guideHref,
   humanize,
+  jobPlace,
   relativeDate,
   sourceName,
 } from "@/utils/job-format";
@@ -256,9 +257,8 @@ const JobDetailPage: React.FC = () => {
   const posted = relativeDate(job.created_at, locale);
   const source = sourceName(job.source);
   const pay = getJobPay(job, locale);
-  const flag = countryFlag(job.country);
   const country = job.country ? countryName(job.country, locale) : "";
-  const place = job.location || country;
+  const place = jobPlace(job, locale);
   const guide = job.country ? GUIDE_SLUGS[job.country] : undefined;
   const trackApply = () =>
     trackJobEvent("apply_click", job.id, {
@@ -478,12 +478,11 @@ const JobDetailPage: React.FC = () => {
                 />
               )}
               {place && (
-                <p className="mt-1 text-foreground">
-                  {flag && (
-                    <span aria-label={country} className="mr-1.5" role="img">
-                      {flag}
-                    </span>
-                  )}
+                <p className="mt-1 flex items-center gap-1.5 text-foreground">
+                  <MapPin
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-muted-foreground"
+                  />
                   {place}
                 </p>
               )}

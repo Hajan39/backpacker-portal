@@ -162,14 +162,14 @@ export function OffersList({
         return (
           <Card data-offer-price={offer.offered_price} key={offer.id}>
             <CardHeader>
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex-1">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted">
                       <User className="h-5 w-5 text-muted-foreground" />
                     </div>
                     <div>
-                      <CardTitle className="text-lg">
+                      <CardTitle className="wrap-anywhere text-lg">
                         {t("listings.offers.buyerOffer", "Buyer's Offer")}
                       </CardTitle>
                       <CardDescription>

@@ -201,7 +201,7 @@ export function ListingsMap({
                   color: white;
                   font-weight: bold;
                   font-size: 12px;
-                ">${isFeatured ? "★" : "📍"}</div>
+                ">${isFeatured ? "★" : "●"}</div>
               </div>
             `,
             iconSize: [32, 32],

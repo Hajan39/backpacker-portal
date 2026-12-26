@@ -173,12 +173,12 @@ export const JobsMap: React.FC<JobsMapProps> = ({
       addLine(job.title, "font-weight:700;font-size:14px;margin-bottom:4px");
       if (job.company) {
         addLine(
-          `🏢 ${job.company}`,
+          job.company,
           "color:var(--muted-foreground);font-size:13px;margin-bottom:2px"
         );
       }
       addLine(
-        `📍 ${job.location}`,
+        job.location,
         "color:var(--muted-foreground);font-size:13px;margin-bottom:8px"
       );
       const link = document.createElement("a");

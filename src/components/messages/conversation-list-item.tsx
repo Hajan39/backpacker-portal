@@ -1,5 +1,6 @@
 import type React from "react";
 import type { Conversation } from "@/types/messages";
+import { TopicIcon } from "./topic-icon";
 
 type ConversationListItemProps = {
   conversation: Conversation;
@@ -38,10 +39,7 @@ export const ConversationListItem: React.FC<ConversationListItemProps> = ({
     </div>
     {topicTitle && (
       <div className="mt-0.5 flex items-center gap-1 truncate text-muted-foreground text-xs">
-        <span>
-          {conversation.topic_ref_type === "LISTING" && "📦"}
-          {conversation.topic_ref_type === "JOB" && "💼"}
-        </span>
+        <TopicIcon type={conversation.topic_ref_type} />
         <span className="truncate">{topicTitle}</span>
       </div>
     )}

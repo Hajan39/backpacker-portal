@@ -189,7 +189,7 @@ const UserPublicProfilePage: React.FC = () => {
                     )}
                     {referralTier && (
                       <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-primary-line bg-primary-soft px-3 py-1 font-medium text-primary text-xs">
-                        <span>{referralTier.emoji}</span>
+                        <Award aria-hidden="true" className="size-3.5" />
                         <span>
                           {t(
                             `invite.tier.${referralTier.key}`,
