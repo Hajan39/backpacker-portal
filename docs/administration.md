@@ -17,6 +17,7 @@ gets no further.
 | `/admin/boosts` | Paid adverts, see `boost.md` |
 | `/admin/imports` | Jobs from other sites |
 | `/admin/log` | Every step of every administrator |
+| `/admin/security` | The second step of signing in |
 | `/admin/setup` | What is left to set up |
 
 ## What administrators do not see
@@ -79,6 +80,24 @@ update public.users set role = 'ADMIN' where id = '...';
 ```
 
 An administrator should have a password used nowhere else.
+
+## Second step
+
+In `/admin/security` an administrator pairs an authenticator app. From then on the
+database gives the rights only to a session confirmed with a code from it
+(`is_admin` reads the level `aal2`), and so does the server (`api/_member.ts`).
+With the password alone the account is an ordinary member, and Supabase does not
+let it remove the app or add another. Signing in to the site stays the same.
+
+It is voluntary: an administrator without a paired app keeps the rights. The
+overview reminds them.
+
+A lost phone: add the key saved at pairing to a new one. Without the key,
+delete the pairing in the SQL editor of Supabase and pair again:
+
+```sql
+delete from auth.mfa_factors where user_id = '...';
+```
 
 ## The log
 

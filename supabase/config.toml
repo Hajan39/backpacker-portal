@@ -55,6 +55,10 @@ enable_signup = true
 double_confirm_changes = true
 enable_confirmations = false
 
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
 [auth.external.google]
 enabled = false
 client_id = ""

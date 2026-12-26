@@ -1,7 +1,7 @@
 import { expect, type Page, type Route, test } from "@playwright/test";
 import { problems } from "./accessibility";
 import { mockSite } from "./smoke-helpers";
-import { ID, signInMocked } from "./smoke-member";
+import { ID, signInMocked, USER } from "./smoke-member";
 
 /** How the administration looks; what it may do is in signed-in-admin. */
 const OTHER = "00000000-0000-4000-8000-000000000061";
@@ -170,6 +170,62 @@ for (const [path, title, text] of pages) {
     expect(await problems(page)).toEqual([]);
   });
 }
+
+test("a paired phone is asked for its code first", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page, "ADMIN");
+  const factor = { id: OTHER, factor_type: "totp", status: "verified" };
+  await page.route("**/auth/v1/user", (route) =>
+    route.fulfill({ json: { ...USER, factors: [factor] } })
+  );
+  await page.route("**/factors/*/challenge", (route) =>
+    route.fulfill({ json: { id: OTHER, type: "totp", expires_at: 1 } })
+  );
+  await page.route("**/factors/*/verify", (route) =>
+    route.fulfill({
+      status: 422,
+      json: { code: 422, error_code: "mfa_verification_failed", msg: "no" },
+    })
+  );
+  let asked = 0;
+  await page.route("**/rpc/admin_*", (route) => {
+    asked += 1;
+    return route.abort();
+  });
+  await page.goto("/admin/members");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Potvrzení správce" })
+  ).toBeVisible();
+  await page.getByLabel("Šestimístný kód z aplikace").fill("123 456");
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320);
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole("button", { name: "Pokračovat" }).click();
+  await expect(page.getByRole("alert")).toContainText("Kód nesouhlasí");
+  expect(asked).toBe(0);
+});
+
+test("a phone is paired with a picture or a key", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page, "ADMIN");
+  await page.route("**/auth/v1/factors", (route) =>
+    route.fulfill({
+      json: {
+        id: OTHER,
+        type: "totp",
+        totp: {
+          qr_code: "<svg xmlns='http://www.w3.org/2000/svg'/>",
+          secret: "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567",
+          uri: "otpauth://totp/x?secret=ABC",
+        },
+      },
+    })
+  );
+  await page.goto("/admin/security");
+  await page.getByRole("button", { name: "Spárovat telefon" }).click();
+  await expect(page.getByText("ABCDEFGHIJKLMNOPQRSTUVWXYZ234567")).toBeVisible();
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320);
+  expect(await problems(page)).toEqual([]);
+});
 
 test("photos are chosen before they are deleted", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });

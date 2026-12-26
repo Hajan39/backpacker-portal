@@ -31,6 +31,9 @@ enable_signup = true
 [auth.email]
 enabled = true
 enable_confirmations = false
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
 [auth.rate_limit]
 sign_in_sign_ups = 1000
 [analytics]

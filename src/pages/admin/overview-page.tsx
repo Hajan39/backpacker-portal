@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { AdminPage, ListState } from "@/components/admin/admin-page";
 import { CONTENT_NAMES } from "@/components/admin/admin-texts";
+import { SecondStepReminder } from "@/components/admin/second-step";
 import { Card } from "@/components/ui/card";
 import {
   CONTENT_TYPES,
@@ -33,6 +34,7 @@ const OverviewPage: React.FC = () => {
   const { data } = query;
   return (
     <AdminPage title="Administrace">
+      <SecondStepReminder />
       <ListState empty={false} query={query} />
       {data && (
         <div className="space-y-10">

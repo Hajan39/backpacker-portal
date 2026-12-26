@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import { type Browser, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
@@ -163,6 +163,26 @@ export function makeAdmin(id: string) {
     "-c",
     `update public.users set role = 'ADMIN' where id = '${id}'`,
   ]);
+}
+
+const BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+
+/** What an authenticator app shows for this key (RFC 6238). */
+export function appCode(key: string, secondsAhead = 0): string {
+  const bits = [...key]
+    .map((char) => BASE32.indexOf(char).toString(2).padStart(5, "0"))
+    .join("");
+  const secret = Buffer.from(
+    (bits.match(/.{8}/g) ?? []).map((byte) => Number.parseInt(byte, 2))
+  );
+  const counter = Buffer.alloc(8);
+  counter.writeBigUInt64BE(
+    BigInt(Math.floor((Date.now() / 1000 + secondsAhead) / 30))
+  );
+  const hash = createHmac("sha1", secret).update(counter).digest();
+  const at = hash[19] % 16;
+  const number = hash.readUInt32BE(at) % 2 ** 31;
+  return String(number % 1_000_000).padStart(6, "0");
 }
 
 /** Something a member sells. */
