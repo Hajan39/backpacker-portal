@@ -842,7 +842,7 @@
     "application": {
       "sent": "Vaše přihláška byla odeslána.",
       "accept": "Přijmout",
-      "withdraw": "Stáhnout přihlášku",
+      "withdraw": "Vzít přihlášku zpět",
       "viewResume": "Zobrazit životopis",
       "appliedOn": "Odesláno {{date}}"
     },
@@ -1260,7 +1260,8 @@
       "guides": "Průvodce",
       "more": "Více",
       "market": "Tržiště",
-      "trips": "Cesty"
+      "trips": "Cesty",
+      "overview": "Přehled"
     }
   },
   "navigation": {

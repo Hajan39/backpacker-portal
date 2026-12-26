@@ -49,7 +49,8 @@ export function ViewToggle({
         </span>
       </Button>
       <Button
-        className="flex items-center gap-2"
+        // Cards beside a map need a wide screen.
+        className="hidden items-center gap-2 sm:flex"
         onClick={() => onViewModeChange("combined")}
         size="sm"
         title={t("marketplace.viewToggle.combinedView")}

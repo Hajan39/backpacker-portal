@@ -49,6 +49,12 @@ export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
 
   return (
     <PageLayout
+      action={
+        <Button className="flex items-center gap-2" onClick={onCreateClick}>
+          <Plus aria-hidden="true" className="h-5 w-5" />
+          {createLabel}
+        </Button>
+      }
       description={description}
       heroAnimatedIcons={heroAnimatedIcons}
       heroBadge={heroBadge}
@@ -56,14 +62,6 @@ export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
       title={title}
       useHeroMode={true}
     >
-      {/* Header with Create Button */}
-      <div className="mb-6 flex items-center justify-end">
-        <Button className="flex items-center gap-2" onClick={onCreateClick}>
-          <Plus className="h-5 w-5" />
-          {createLabel}
-        </Button>
-      </div>
-
       {/* Error State */}
       {error && (
         <div className="mb-4 rounded-lg border border-danger-line bg-danger-soft p-4 text-danger">

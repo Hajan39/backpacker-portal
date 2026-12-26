@@ -167,7 +167,7 @@ const MyListingsPage: React.FC = () => {
       {/* Tabs */}
       <Tabs onValueChange={handleTabChange} value={activeTab}>
         <TabsList
-          className={`mb-6 grid h-auto w-full ${lending ? "grid-cols-3" : "grid-cols-2"}`}
+          className={`mb-4 grid h-auto w-full sm:mb-6 ${lending ? "grid-cols-3" : "grid-cols-2"}`}
         >
           <TabsTrigger
             className="relative min-h-11 whitespace-normal px-1 text-xs leading-tight sm:px-3 sm:text-sm"
@@ -227,34 +227,36 @@ const MyListingsPage: React.FC = () => {
           {!loading && (
             <>
               {/* Stats */}
-              <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-                <div className="rounded-lg bg-card p-4 shadow">
-                  <div className="text-muted-foreground text-sm">
+              <div className="mb-4 grid grid-cols-4 gap-2 sm:mb-6 md:gap-4">
+                <div className="rounded-lg bg-card px-1 py-2 shadow max-sm:text-center sm:p-4">
+                  <div className="break-words text-muted-foreground text-xs sm:text-sm">
                     {t("listings.stats.total", "Total")}
                   </div>
-                  <div className="font-bold text-2xl">{listings.length}</div>
+                  <div className="font-bold text-lg sm:text-2xl">
+                    {listings.length}
+                  </div>
                 </div>
-                <div className="rounded-lg bg-card p-4 shadow">
-                  <div className="text-muted-foreground text-sm">
+                <div className="rounded-lg bg-card px-1 py-2 shadow max-sm:text-center sm:p-4">
+                  <div className="break-words text-muted-foreground text-xs sm:text-sm">
                     {t("listings.stats.inInventory", "In Inventory")}
                   </div>
-                  <div className="font-bold text-2xl text-foreground">
+                  <div className="font-bold text-foreground text-lg sm:text-2xl">
                     {listings.filter((l) => l.status === "owned").length}
                   </div>
                 </div>
-                <div className="rounded-lg bg-card p-4 shadow">
-                  <div className="text-muted-foreground text-sm">
+                <div className="rounded-lg bg-card px-1 py-2 shadow max-sm:text-center sm:p-4">
+                  <div className="break-words text-muted-foreground text-xs sm:text-sm">
                     {t("listings.stats.forSale", "For Sale")}
                   </div>
-                  <div className="font-bold text-2xl text-success">
+                  <div className="font-bold text-lg text-success sm:text-2xl">
                     {listings.filter((l) => l.status === "for_sale").length}
                   </div>
                 </div>
-                <div className="rounded-lg bg-card p-4 shadow">
-                  <div className="text-muted-foreground text-sm">
+                <div className="rounded-lg bg-card px-1 py-2 shadow max-sm:text-center sm:p-4">
+                  <div className="break-words text-muted-foreground text-xs sm:text-sm">
                     {t("listings.stats.sold", "Sold")}
                   </div>
-                  <div className="font-bold text-2xl text-accent">
+                  <div className="font-bold text-accent text-lg sm:text-2xl">
                     {listings.filter((l) => l.status === "sold").length}
                   </div>
                 </div>

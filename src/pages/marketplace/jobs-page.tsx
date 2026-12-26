@@ -134,17 +134,19 @@ const JobsPage: React.FC = () => {
     <JobsPageSEO>
       <div className="min-h-screen bg-page-wash pt-4 pb-10 sm:pt-8">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-1 flex items-center justify-between gap-3 sm:mb-3">
             <h1 className="font-bold text-2xl text-foreground tracking-tight sm:text-3xl">
               {t("jobs.browse.title", "Jobs for travellers")}
             </h1>
             {currentUser && (
               <Link
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-input bg-card px-3 font-medium text-foreground text-sm hover:border-primary"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-input bg-card font-medium text-foreground text-sm hover:border-primary sm:px-3"
                 to="/me/jobs/create"
               >
                 <Plus aria-hidden="true" className="size-4" />
-                {t("jobs.createNew", "Add offer")}
+                <span className="sr-only sm:not-sr-only">
+                  {t("jobs.createNew", "Add offer")}
+                </span>
               </Link>
             )}
           </div>

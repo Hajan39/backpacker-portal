@@ -27,10 +27,10 @@ export function JobSearchForm({
 
   return (
     <form
-      className="mx-auto mt-6 flex max-w-3xl flex-col gap-2 rounded-2xl border border-border bg-card p-2 shadow-lg sm:flex-row sm:items-center"
+      className="mx-auto mt-6 flex max-w-3xl flex-wrap gap-2 rounded-2xl border border-border bg-card p-2 shadow-lg sm:flex-nowrap sm:items-center"
       onSubmit={handleSearch}
     >
-      <label className="flex min-h-12 min-w-0 flex-1 items-center gap-2 rounded-xl px-2 focus-within:ring-2 focus-within:ring-ring">
+      <label className="flex min-h-12 min-w-0 flex-1 basis-full items-center gap-2 rounded-xl px-2 focus-within:ring-2 focus-within:ring-ring sm:basis-0">
         <Search
           aria-hidden="true"
           className="size-5 shrink-0 text-muted-foreground"
@@ -49,7 +49,7 @@ export function JobSearchForm({
         />
       </label>
       <CountrySelect
-        className="h-12 sm:w-56"
+        className="h-12 min-w-0 flex-1 sm:w-56 sm:flex-none"
         facets={facets}
         onChange={setCountry}
         value={country}

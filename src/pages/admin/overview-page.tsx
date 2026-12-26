@@ -76,7 +76,7 @@ const OverviewPage: React.FC = () => {
           </section>
           <section>
             <h2 className="mb-4 font-semibold text-xl">Obsah</h2>
-            <Card className="overflow-x-auto p-0">
+            <Card className="overflow-x-auto p-0 max-sm:p-0">
               <table className="w-full text-sm">
                 <thead className="border-b text-left text-muted-foreground">
                   <tr>

@@ -97,18 +97,19 @@ test("somebody signed in starts with what is theirs", async ({ page }) => {
       "New job applications: 2"
     );
     const mine = page.getByTestId("mine-applications");
-    await expect(mine).toContainText("Orchard · Accepted");
-    await expect(mine.getByRole("link").last()).toHaveAttribute(
-      "href",
-      "/me/applications"
-    );
+    await expect(mine).toContainText("Apple picker");
+    await expect(mine).toContainText("Accepted");
+    await expect(
+      width < 640 ? mine : mine.getByRole("link").last()
+    ).toHaveAttribute("href", "/me/applications");
     await expect(page.getByTestId("mine-listings")).toContainText("For Sale");
     await expect(page.getByTestId("mine-plans")).toContainText("South Island");
     // Nothing borrowed, no empty box about it.
     await expect(page.getByTestId("mine-rentals")).toHaveCount(0);
     // The search and the rest of the portal are still there.
     await expect(page.locator("main").getByRole("searchbox")).toHaveCount(1);
-    await expect(page.locator("#areas")).toBeVisible();
+    // A phone has the tabs for that.
+    await expect(page.locator("#areas")).toBeVisible({ visible: width >= 640 });
 
     expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width);
     expect(await problems(page)).toEqual([]);
@@ -125,6 +126,50 @@ test("somebody signed in starts with what is theirs", async ({ page }) => {
       });
     }
   }
+});
+
+test("a phone shows the whole overview without scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await rowsOf(page, {
+    listings: [
+      {
+        id: id(1),
+        owner_id: ID,
+        title: "Blue campervan",
+        status: "for_sale",
+        category: "camping_gear",
+        condition: "good",
+        description: "One season old",
+        photos: [],
+        created_at: "2026-12-01T10:00:00Z",
+      },
+    ],
+    applications: [
+      { id: id(4), status: "PENDING", job: { id: id(5), title: "Apple picker" } },
+    ],
+    travel_plans: [{ id: id(3), title: "South Island", start_date: null, end_date: null }],
+  });
+  await page.goto("/");
+  await expect(page.getByTestId("todo-applicants")).toBeInViewport();
+  for (const group of ["applications", "listings", "plans"]) {
+    await expect(page.getByTestId(`mine-${group}`)).toBeInViewport();
+  }
+
+  // The first tab leads back from anywhere; the guides moved to the menu.
+  const tabs = page.locator("nav.fixed");
+  await expect(tabs.locator('[aria-current="page"]')).toHaveText("Overview");
+  await page.goto("/me/listings");
+  // The heading and the button share a row, the first advert is on the screen.
+  await expect(page.getByTestId("vehicle-card").first()).toBeInViewport({
+    ratio: 0.9,
+  });
+  expect(await problems(page)).toEqual([]);
+  await tabs.getByRole("link", { name: "Overview" }).click();
+  await expect(page.getByTestId("member-board")).toBeVisible();
+  await page.locator("nav.fixed button").click();
+  await expect(
+    page.getByRole("dialog").getByRole("link", { name: "Guides" })
+  ).toBeVisible();
 });
 
 test("a new member sees where to begin", async ({ page }) => {

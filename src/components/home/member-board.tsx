@@ -24,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import Skeleton from "@/components/ui/skeleton";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useMessages } from "@/contexts/messages/messages-context";
+import { useIsPhone } from "@/hooks/use-is-phone";
 import { localToday } from "@/services/rentals/rental-days";
 import {
   loadOverviewData,
@@ -37,7 +38,7 @@ import { isFeatureEnabled } from "@/settings/features";
 import { removeBootScreen } from "@/utils/boot-screen";
 import { formatPrice } from "@/utils/currency";
 import { isJobExpired } from "@/utils/job-expiry";
-import { formatDay } from "@/utils/local-date";
+import { formatDay, formatShortDay } from "@/utils/local-date";
 
 const TODO_ICONS: Record<TodoKind | "messages", LucideIcon> = {
   messages: MessageCircle,
@@ -52,8 +53,10 @@ const TODO_ICONS: Record<TodoKind | "messages", LucideIcon> = {
 };
 const TODOS_SHOWN = 6;
 
-const LINK_CLASS =
-  "inline-flex min-h-11 items-center font-medium text-primary text-sm underline underline-offset-2";
+const ROW_CLASS =
+  "flex min-h-14 items-center gap-3 px-3 py-1.5 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 sm:px-4 sm:py-2";
+const LIST_CLASS =
+  "divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-sm";
 
 function TodoRow({
   todo,
@@ -90,22 +93,59 @@ function TodoRow({
   );
 }
 
-type CardProps = {
+type Item = { key: string; href?: string; title: string; note: ReactNode };
+type Group = {
   id: keyof Things;
   Icon: LucideIcon;
   title: string;
   total: number;
   to: LinkProps["to"];
   search?: { tab: string };
-  children: ReactNode;
+  items: Item[];
 };
 
-function Card({ id, Icon, title, total, to, search, children }: CardProps) {
+/** On a phone: one row with the newest thing and how it stands. */
+function PhoneRow({ id, Icon, title, total, to, search, items }: Group) {
+  const [latest] = items;
+  return (
+    <li>
+      <Link
+        className={ROW_CLASS}
+        data-testid={`mine-${id}`}
+        search={search as never}
+        to={to}
+      >
+        <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium text-foreground">{title}</span>
+          {latest && (
+            <span className="flex text-muted-foreground text-sm">
+              <span className="truncate">{latest.title}</span>
+              {latest.note && (
+                <span className="shrink-0 whitespace-pre">
+                  {" "}
+                  · {latest.note}
+                </span>
+              )}
+            </span>
+          )}
+        </span>
+        <span className="text-muted-foreground text-sm">{total}</span>
+        <ChevronRight
+          aria-hidden="true"
+          className="size-5 shrink-0 text-muted-foreground"
+        />
+      </Link>
+    </li>
+  );
+}
+
+function Card({ id, Icon, title, total, to, search, items }: Group) {
   const { t } = useTranslation("dashboard");
   return (
     <section
       aria-labelledby={`mine-${id}`}
-      className="flex flex-col rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5"
+      className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm"
       data-testid={`mine-${id}`}
     >
       <h3
@@ -118,10 +158,28 @@ function Card({ id, Icon, title, total, to, search, children }: CardProps) {
           {total}
         </span>
       </h3>
-      <ul className="mt-2 flex-1 divide-y divide-border">{children}</ul>
+      <ul className="mt-2 flex-1 divide-y divide-border">
+        {items.map(({ key, href, title: name, note }) => (
+          <li className="py-1" key={key}>
+            {href ? (
+              <Link
+                className="flex min-h-11 items-center break-words font-medium text-foreground hover:text-primary hover:underline"
+                to={href as "/"}
+              >
+                <span className="line-clamp-2">{name}</span>
+              </Link>
+            ) : (
+              <p className="flex min-h-11 items-center font-medium text-foreground">
+                {name}
+              </p>
+            )}
+            <p className="pb-2 text-muted-foreground text-sm">{note}</p>
+          </li>
+        ))}
+      </ul>
       <Link
         aria-label={`${t("showAll")}: ${title}`}
-        className={LINK_CLASS}
+        className="inline-flex min-h-11 items-center font-medium text-primary text-sm underline underline-offset-2"
         search={search as never}
         to={to}
       >
@@ -131,40 +189,13 @@ function Card({ id, Icon, title, total, to, search, children }: CardProps) {
   );
 }
 
-function Row({
-  href,
-  title,
-  note,
-}: {
-  /** Missing when the page behind it is gone. */
-  href?: string;
-  title: string;
-  note: ReactNode;
-}) {
-  return (
-    <li className="py-1">
-      {href ? (
-        <Link
-          className="flex min-h-11 items-center break-words font-medium text-foreground hover:text-primary hover:underline"
-          to={href as "/"}
-        >
-          <span className="line-clamp-2">{title}</span>
-        </Link>
-      ) : (
-        <p className="flex min-h-11 items-center font-medium text-foreground">
-          {title}
-        </p>
-      )}
-      <p className="pb-2 text-muted-foreground text-sm">{note}</p>
-    </li>
-  );
-}
-
-function Cards({ things }: { things: Things }) {
+/** What there is of each kind, in words; kinds without anything left out. */
+function useGroups(things: Things): Group[] {
   const { t, i18n } = useTranslation(["translation", "rides"]);
+  const phone = useIsPhone();
   const language = i18n.resolvedLanguage;
-  const { applications, jobs, listings, offersMade, rentals, rides, plans } =
-    things;
+  const day = (value: string) =>
+    phone ? formatShortDay(value, language) : formatDay(value, language);
   const answer = (status: string | null) =>
     t(
       `listings.offers.status.${(status ?? "pending").toLowerCase()}` as "listings.offers.status.pending"
@@ -181,168 +212,152 @@ function Cards({ things }: { things: Things }) {
         return t("listings.stats.inInventory");
     }
   };
-  const jobNote = (validUntil: string | null) => {
-    if (!validUntil) {
+  const jobNote = (job: Things["jobs"]["shown"][number]) => {
+    if (phone) {
       return null;
     }
-    const date = formatDay(validUntil, language);
-    return isJobExpired({ valid_until: validUntil })
+    if (!job.valid_until) {
+      return job.company;
+    }
+    const date = formatDay(job.valid_until, language);
+    return isJobExpired(job)
       ? t("jobs.my.expired", { date })
       : t("jobs.my.validUntil", { date });
   };
+  const { applications, jobs, listings, offersMade, rentals, rides, plans } =
+    things;
+  const groups: Group[] = [
+    {
+      id: "applications",
+      Icon: FileText,
+      title: t("applications.myApplications.title"),
+      total: applications.total,
+      to: "/me/applications",
+      items: applications.shown.map(({ id, job, status }) => ({
+        key: id,
+        href: job ? `/marketplace/jobs/${job.id}` : undefined,
+        title: job?.title ?? t("common.unknown"),
+        note: phone
+          ? answer(status)
+          : [job?.company, answer(status)].filter(Boolean).join(" · "),
+      })),
+    },
+    {
+      id: "jobs",
+      Icon: Briefcase,
+      title: t("jobs.my.menu"),
+      total: jobs.total,
+      to: "/me/jobs",
+      items: jobs.shown.map((job) => ({
+        key: job.id,
+        href: `/me/jobs/${job.id}`,
+        title: job.title,
+        note: jobNote(job),
+      })),
+    },
+    {
+      id: "listings",
+      Icon: Package,
+      title: t("navigation.myListings"),
+      total: listings.total,
+      to: "/me/listings",
+      items: listings.shown.map((listing) => ({
+        key: listing.id,
+        href: `/me/listings/${listing.id}`,
+        title: listing.title,
+        note: listingStatus(listing.status),
+      })),
+    },
+    {
+      id: "offersMade",
+      Icon: Tag,
+      title: t("dashboard:offersMade"),
+      total: offersMade.total,
+      to: "/me/listings",
+      search: { tab: "offers" },
+      items: offersMade.shown.map((offer) => ({
+        key: offer.id,
+        // Sold to somebody else, it cannot be opened any more.
+        href: offer.listing
+          ? `/marketplace/listings/${offer.listing_id}`
+          : undefined,
+        title: offer.listing?.title ?? t("listings.offers.unknownListing"),
+        note: phone
+          ? answer(offer.status)
+          : `${formatPrice(offer.offered_price, offer.currency, language)} · ${answer(offer.status)}`,
+      })),
+    },
+    {
+      id: "rentals",
+      Icon: Tent,
+      title: t("listings.rental.tab"),
+      total: rentals.total,
+      to: "/me/listings",
+      search: { tab: "rentals" },
+      items: rentals.shown.map((rental) => ({
+        key: rental.id,
+        href: `/me/rentals/${rental.id}`,
+        title: rental.title,
+        note: phone ? (
+          `${day(rental.first_day)} – ${day(rental.last_day)}`
+        ) : (
+          <>
+            {day(rental.first_day)} – {day(rental.last_day)}
+            {" · "}
+            <StatusText rental={rental} />
+          </>
+        ),
+      })),
+    },
+    {
+      id: "rides",
+      Icon: Car,
+      title: t("areaLinks.rides"),
+      total: rides.total,
+      to: "/rides",
+      items: rides.shown.map(({ ride, status }) => ({
+        key: ride.id,
+        href: `/rides/${ride.id}`,
+        title: `${ride.from_town} → ${ride.to_town}`,
+        note:
+          status && !phone
+            ? `${day(ride.departure_date)} · ${t(`rides:status.${status as "pending"}`)}`
+            : day(ride.departure_date),
+      })),
+    },
+    {
+      id: "plans",
+      Icon: MapIcon,
+      title: t("navigation.myTravelPlans"),
+      total: plans.total,
+      to: "/me/travel",
+      items: plans.shown.map((plan) => ({
+        key: plan.id,
+        href: `/travel/${plan.id}`,
+        title: plan.title,
+        note: [plan.start_date, phone ? null : plan.end_date]
+          .filter((value) => value !== null)
+          .map(day)
+          .join(" – "),
+      })),
+    },
+  ];
+  return groups.filter(({ total }) => total > 0);
+}
 
-  return (
+function Mine({ things }: { things: Things }) {
+  const groups = useGroups(things);
+  return useIsPhone() ? (
+    <ul className={LIST_CLASS}>
+      {groups.map((group) => (
+        <PhoneRow key={group.id} {...group} />
+      ))}
+    </ul>
+  ) : (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {applications.total > 0 && (
-        <Card
-          Icon={FileText}
-          id="applications"
-          title={t("applications.myApplications.title")}
-          to="/me/applications"
-          total={applications.total}
-        >
-          {applications.shown.map(({ id, job, status }) => (
-            <Row
-              href={job ? `/marketplace/jobs/${job.id}` : undefined}
-              key={id}
-              note={[job?.company, answer(status)].filter(Boolean).join(" · ")}
-              title={job?.title ?? t("common.unknown")}
-            />
-          ))}
-        </Card>
-      )}
-      {jobs.total > 0 && (
-        <Card
-          Icon={Briefcase}
-          id="jobs"
-          title={t("jobs.my.menu")}
-          to="/me/jobs"
-          total={jobs.total}
-        >
-          {jobs.shown.map((job) => (
-            <Row
-              href={`/me/jobs/${job.id}`}
-              key={job.id}
-              note={jobNote(job.valid_until) ?? job.company}
-              title={job.title}
-            />
-          ))}
-        </Card>
-      )}
-      {listings.total > 0 && (
-        <Card
-          Icon={Package}
-          id="listings"
-          title={t("navigation.myListings")}
-          to="/me/listings"
-          total={listings.total}
-        >
-          {listings.shown.map((listing) => (
-            <Row
-              href={`/me/listings/${listing.id}`}
-              key={listing.id}
-              note={listingStatus(listing.status)}
-              title={listing.title}
-            />
-          ))}
-        </Card>
-      )}
-      {offersMade.total > 0 && (
-        <Card
-          Icon={Tag}
-          id="offersMade"
-          search={{ tab: "offers" }}
-          title={t("dashboard:offersMade")}
-          to="/me/listings"
-          total={offersMade.total}
-        >
-          {offersMade.shown.map((offer) => (
-            <Row
-              // Sold to somebody else, it cannot be opened any more.
-              href={
-                offer.listing
-                  ? `/marketplace/listings/${offer.listing_id}`
-                  : undefined
-              }
-              key={offer.id}
-              note={`${formatPrice(offer.offered_price, offer.currency, language)} · ${answer(offer.status)}`}
-              title={
-                offer.listing?.title ?? t("listings.offers.unknownListing")
-              }
-            />
-          ))}
-        </Card>
-      )}
-      {rentals.total > 0 && (
-        <Card
-          Icon={Tent}
-          id="rentals"
-          search={{ tab: "rentals" }}
-          title={t("listings.rental.tab")}
-          to="/me/listings"
-          total={rentals.total}
-        >
-          {rentals.shown.map((rental) => (
-            <Row
-              href={`/me/rentals/${rental.id}`}
-              key={rental.id}
-              note={
-                <>
-                  {formatDay(rental.first_day, language)} –{" "}
-                  {formatDay(rental.last_day, language)}
-                  {" · "}
-                  <StatusText rental={rental} />
-                </>
-              }
-              title={rental.title}
-            />
-          ))}
-        </Card>
-      )}
-      {rides.total > 0 && (
-        <Card
-          Icon={Car}
-          id="rides"
-          title={t("areaLinks.rides")}
-          to="/rides"
-          total={rides.total}
-        >
-          {rides.shown.map(({ ride, status }) => (
-            <Row
-              href={`/rides/${ride.id}`}
-              key={ride.id}
-              note={[
-                formatDay(ride.departure_date, language),
-                status && t(`rides:status.${status as "pending"}`),
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-              title={`${ride.from_town} → ${ride.to_town}`}
-            />
-          ))}
-        </Card>
-      )}
-      {plans.total > 0 && (
-        <Card
-          Icon={MapIcon}
-          id="plans"
-          title={t("navigation.myTravelPlans")}
-          to="/me/travel"
-          total={plans.total}
-        >
-          {plans.shown.map((plan) => (
-            <Row
-              href={`/travel/${plan.id}`}
-              key={plan.id}
-              note={[plan.start_date, plan.end_date]
-                .filter((day) => day !== null)
-                .map((day) => formatDay(day, language))
-                .join(" – ")}
-              title={plan.title}
-            />
-          ))}
-        </Card>
-      )}
+      {groups.map((group) => (
+        <Card key={group.id} {...group} />
+      ))}
     </div>
   );
 }
@@ -397,7 +412,7 @@ function Board() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {(isError || data?.incomplete) && (
         <div
           className="flex flex-wrap items-center gap-3 rounded-2xl border border-warning-line bg-warning-soft p-4 text-warning"
@@ -412,13 +427,13 @@ function Board() {
       {data && (hasThings || todos.length > 0) && (
         <section aria-labelledby="board-todo">
           <h2
-            className="mb-3 font-sans font-semibold text-foreground text-xl"
+            className="mb-2 font-sans font-semibold text-base text-foreground sm:mb-3 sm:text-xl"
             id="board-todo"
           >
             {t("todo.title")}
           </h2>
           {todos.length === 0 ? (
-            <p className="rounded-2xl border border-border bg-card p-4 text-muted-foreground">
+            <p className="rounded-2xl border border-border bg-card p-3 text-muted-foreground sm:p-4">
               {t("todo.nothing")}
             </p>
           ) : (
@@ -429,12 +444,12 @@ function Board() {
       {hasThings && (
         <section aria-labelledby="board-mine">
           <h2
-            className="mb-3 font-sans font-semibold text-foreground text-xl"
+            className="mb-2 font-sans font-semibold text-base text-foreground sm:mb-3 sm:text-xl"
             id="board-mine"
           >
             {t("mine")}
           </h2>
-          <Cards things={things} />
+          <Mine things={things} />
         </section>
       )}
       {data && !hasThings && !data.incomplete && (
@@ -448,7 +463,7 @@ function Board() {
           </p>
         </div>
       )}
-      <div className="flex flex-wrap gap-3">
+      <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3 max-sm:[&>a]:h-auto max-sm:[&>a]:min-h-11 max-sm:[&>a]:whitespace-normal max-sm:[&>a]:px-2 max-sm:[&>a]:text-center">
         <Button asChild variant="outline">
           <Link to="/me/listings/create">{t("start:sell")}</Link>
         </Button>
@@ -492,7 +507,7 @@ function TodoList({
 function Heading() {
   const { t } = useTranslation("dashboard");
   return (
-    <h1 className="mb-6 font-bold text-3xl text-foreground tracking-tight sm:text-4xl">
+    <h1 className="mb-3 font-bold text-2xl text-foreground tracking-tight sm:mb-6 sm:text-4xl">
       {t("title")}
     </h1>
   );
@@ -506,7 +521,7 @@ export function MemberBoard() {
 
   return (
     <div
-      className="mx-auto max-w-5xl px-4 pt-8 pb-8 sm:px-6"
+      className="mx-auto max-w-5xl px-4 py-4 sm:px-6 sm:py-8"
       data-testid="member-board"
     >
       <Suspense fallback={<Waiting />}>

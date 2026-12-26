@@ -23,7 +23,7 @@ export const ResultsGrid: React.FC<ResultsGridProps> = ({
   // Use explicit classes for common cases (Tailwind needs full class names)
   const gridClasses = cn(
     "grid",
-    "gap-6",
+    "gap-3 sm:gap-6",
     sm === 1 && "sm:grid-cols-1",
     sm === 2 && "sm:grid-cols-2",
     sm === 3 && "sm:grid-cols-3",

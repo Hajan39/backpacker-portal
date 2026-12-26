@@ -35,8 +35,13 @@ export function ApplicationCard({
     WITHDRAWN: "bg-muted text-foreground",
   };
 
+  const canAct =
+    showActions &&
+    application.status === "PENDING" &&
+    Boolean(onUpdateStatus || onWithdraw);
+
   return (
-    <Card className="p-4">
+    <Card className="gap-0 p-4">
       {/* Header */}
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -128,7 +133,7 @@ export function ApplicationCard({
 
       {/* Applied Date */}
       {application.created_at && (
-        <p className="mb-3 text-muted-foreground text-xs">
+        <p className="text-muted-foreground text-xs">
           {t("jobs.application.appliedOn", {
             defaultValue: "Applied on {{date}}",
             date: new Date(application.created_at).toLocaleDateString(
@@ -140,8 +145,8 @@ export function ApplicationCard({
       )}
 
       {/* Actions */}
-      {showActions && (
-        <div className="flex gap-2 border-t pt-3">
+      {canAct && (
+        <div className="mt-3 flex gap-2 border-t pt-3">
           {application.status === "PENDING" && onUpdateStatus && (
             <>
               <button

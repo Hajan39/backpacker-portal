@@ -34,3 +34,12 @@ export function formatDay(day: string, language?: string): string {
     timeZone: "UTC",
   });
 }
+
+/** Without the year, where there is little room. */
+export function formatShortDay(day: string, language?: string): string {
+  return new Date(`${day}T00:00:00Z`).toLocaleDateString(language, {
+    day: "numeric",
+    month: "numeric",
+    timeZone: "UTC",
+  });
+}

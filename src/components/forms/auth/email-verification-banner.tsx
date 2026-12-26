@@ -94,9 +94,9 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
 
   return (
     <div
-      className={`rounded-lg border border-warning-line bg-warning-soft p-4 ${className}`}
+      className={`rounded-lg border border-warning-line bg-warning-soft p-4 max-sm:py-1 ${className}`}
     >
-      <div className="flex items-start space-x-3">
+      <div className="flex items-center space-x-3 sm:items-start">
         <div className="flex-shrink-0">
           <svg
             className="h-5 w-5 text-warning"
@@ -114,17 +114,17 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
           </svg>
         </div>
 
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:justify-between max-sm:gap-x-3">
           <h3 className="font-medium text-sm text-warning">
             {t("auth.verifyEmailTitle")}
           </h3>
-          <p className="mt-1 text-sm text-warning">
+          <p className="mt-1 text-sm text-warning max-sm:sr-only">
             {t("auth.verifyEmailDescription")}
           </p>
 
           {message && (
             <output
-              className={`mt-2 block text-sm ${
+              className={`mt-2 block text-sm max-sm:order-last max-sm:mt-0 max-sm:w-full max-sm:pb-1 ${
                 message.ok ? "text-success" : "text-danger"
               }`}
             >
@@ -133,7 +133,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
           )}
 
           <CaptchaSlot />
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 sm:mt-3">
             <Button
               className="h-8 px-3 py-1 text-xs"
               loading={loading}
@@ -144,7 +144,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
             </Button>
 
             <Button
-              className="h-8 px-3 py-1 text-xs"
+              className="h-8 px-3 py-1 text-xs max-sm:hidden"
               loading={loading}
               onClick={handleRefreshUser}
               variant="outline"
