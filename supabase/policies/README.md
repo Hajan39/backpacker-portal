@@ -1,5 +1,9 @@
 # Supabase Row Level Security (RLS) Policies
 
+> **Historické, nespouštějte.** Tyto soubory nic nepoužívá a neodpovídají dnešní
+> databázi. Platná pravidla jsou v `supabase/migrations`. Změna je nová migrace,
+> viz [supabase/AGENTS.md](../AGENTS.md).
+
 Tento adresář obsahuje SQL soubory s Row Level Security policies pro Backpacker Portal databázi.
 
 ## Jak aplikovat policies

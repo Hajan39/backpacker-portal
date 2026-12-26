@@ -194,5 +194,5 @@ export type GroupInvitation = {
    type EntityWithDetails = Entity & { additional_field: string };
    ```
 3. **Utility Types Separate:** Keep client-side utility types (configs, form data) separate from DB types
-4. **Regenerate After Migrations:** Always run `npm run regenerate:database` after schema changes
+4. **Regenerate After Migrations:** Always run `npm run db:types` after schema changes
 5. **Never Edit database.types.ts Manually:** Auto-generated file, edits will be overwritten

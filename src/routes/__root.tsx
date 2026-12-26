@@ -6,22 +6,22 @@ import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import type { CSSProperties } from "react";
 import { Toaster } from "sonner";
-import { BlockedNotice } from "../components/account/blocked-notice";
-import CookieBanner from "../components/banners/cookie-banner";
-import { CommandPalette } from "../components/common/command-palette";
-import { ConnectionStatusBanner } from "../components/common/connection-status-banner";
-import { ErrorBoundary } from "../components/common/error-boundary";
-import { InstallPrompt } from "../components/common/install-prompt";
-import { NotificationsSync } from "../components/common/notifications-sync";
-import { PhoneApp } from "../components/common/phone-app";
-import { ReferralCapture } from "../components/common/referral-capture";
-import ScrollToTop from "../components/common/scroll-to-top";
-import { WriteLimitNotice } from "../components/common/write-limit-notice";
-import Footer from "../components/layout/footer";
-import Header from "../components/layout/header";
-import { MobileBottomNav } from "../components/layout/mobile-bottom-nav";
-import { SkipLink } from "../components/layout/skip-link";
-import { AnalyticsProvider } from "../components/providers/analytics-provider";
+import { BlockedNotice } from "@/components/account/blocked-notice";
+import CookieBanner from "@/components/banners/cookie-banner";
+import { CommandPalette } from "@/components/common/command-palette";
+import { ConnectionStatusBanner } from "@/components/common/connection-status-banner";
+import { ErrorBoundary } from "@/components/common/error-boundary";
+import { InstallPrompt } from "@/components/common/install-prompt";
+import { NotificationsSync } from "@/components/common/notifications-sync";
+import { PhoneApp } from "@/components/common/phone-app";
+import { ReferralCapture } from "@/components/common/referral-capture";
+import ScrollToTop from "@/components/common/scroll-to-top";
+import { WriteLimitNotice } from "@/components/common/write-limit-notice";
+import Footer from "@/components/layout/footer";
+import Header from "@/components/layout/header";
+import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
+import { SkipLink } from "@/components/layout/skip-link";
+import { AnalyticsProvider } from "@/components/providers/analytics-provider";
 
 // Create a client
 const queryClient = new QueryClient({

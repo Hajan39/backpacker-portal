@@ -1,8 +1,8 @@
 import { trackStep } from "@/services/analytics/steps";
 import { deliverNotifications } from "@/services/notifications/notifications-service";
+import { isFeatureEnabled } from "@/settings/features";
+import { supabase } from "@/settings/supabase";
 import type { TablesUpdate } from "@/types/database.types";
-import { isFeatureEnabled } from "../../settings/features";
-import { supabase } from "../../settings/supabase";
 import type {
   CreateListingData,
   Listing,
@@ -21,14 +21,14 @@ import type {
   ListingWithDetails,
   ListingWithOwner,
   UpdateListingData,
-} from "../../types/listings";
-import { AuthorizationError } from "../../utils/auth-utils";
-import { cleanSearchTerm } from "../../utils/postgrest";
+} from "@/types/listings";
+import { AuthorizationError } from "@/utils/auth-utils";
+import { cleanSearchTerm } from "@/utils/postgrest";
 import {
   fetchOne,
   handleNetworkError,
   pickDefined,
-} from "../../utils/supabase-helpers";
+} from "@/utils/supabase-helpers";
 
 /**
  * Listings Service - Universal marketplace listings (vehicles, gear, electronics, etc.)

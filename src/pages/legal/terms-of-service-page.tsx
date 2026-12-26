@@ -15,10 +15,10 @@ import { ContentCard } from "@/components/common/content-card";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { useLegalLanguage } from "@/components/common/legal-language-note";
 import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
+import { TermsOfServicePageSEO } from "@/components/seo/seo-wrapper";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
-import { TermsOfServicePageSEO } from "../../components/seo/seo-wrapper";
 
 const TermsOfServicePage: React.FC = () => {
   const { t, i18n } = useTranslation();

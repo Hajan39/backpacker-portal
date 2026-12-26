@@ -1,4 +1,4 @@
-import type { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
+import type { Tables, TablesInsert, TablesUpdate } from "@/settings/supabase";
 
 export type JobsServiceError = Error & {
   code: "UNAUTHORIZED" | "NOT_FOUND" | "VALIDATION_ERROR" | "UNKNOWN";

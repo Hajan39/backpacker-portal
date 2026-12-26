@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Calendar, Eye, EyeOff, Globe, MapPin, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Badge } from "@/components/ui/badge";
 import type { TravelPlan } from "@/types/travel";
 import { formatDate } from "@/utils/format-date";
-import { Badge } from "../ui/badge";
 
 type TravelPlanCardProps = {
   plan: TravelPlan;

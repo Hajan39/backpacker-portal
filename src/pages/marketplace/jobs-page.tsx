@@ -19,6 +19,7 @@ import {
 import { categoryLabel } from "@/components/jobs/labels";
 import { SourceCredits } from "@/components/jobs/source-credits";
 import { AreaLinks } from "@/components/layout/area-links";
+import { JobsPageSEO } from "@/components/seo/seo-wrapper";
 import { WatchButton } from "@/components/watches/watch-button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
@@ -31,7 +32,6 @@ import { watchFromJobSearch } from "@/services/watches/watch-criteria";
 import { isFeatureEnabled } from "@/settings/features";
 import { countryName } from "@/utils/job-format";
 import { toJobFilters } from "@/utils/job-search";
-import { JobsPageSEO } from "../../components/seo/seo-wrapper";
 
 const PAGE_SIZE = 20;
 /** The email sign-up follows this many results. */

@@ -1,13 +1,13 @@
-import { cleanSearchTerm } from "@/utils/postgrest";
-import { supabase } from "../../settings/supabase";
+import { supabase } from "@/settings/supabase";
 import type {
   CreateTravelLogData,
   TravelLog,
   TravelLogQueryOptions,
   TravelLogWithUser,
   UpdateTravelLogData,
-} from "../../types/travel-logs";
-import { fetchOne, handleNetworkError } from "../../utils/supabase-helpers";
+} from "@/types/travel-logs";
+import { cleanSearchTerm } from "@/utils/postgrest";
+import { fetchOne, handleNetworkError } from "@/utils/supabase-helpers";
 
 /**
  * Travel Logs Service - Manages travel journals and diaries

@@ -4,8 +4,8 @@ Obě sady běží na GitHubu samy. Co se nespouští, sem nepatří.
 
 | Sada | Soubory | Příkaz | Proti čemu |
 | --- | --- | --- | --- |
-| Veřejný web | `smoke-*.spec.ts` | `npm run e2e:smoke` | produkční build, databáze nahrazená v prohlížeči |
-| Přihlášení členové | `signed-in*.spec.ts` | `npm run e2e:signed-in` | skutečná Supabase spuštěná jen pro test (`scripts/e2e/start-supabase.sh`) |
+| Veřejný web | `smoke-*.spec.ts` | `npm run test:e2e` | produkční build, databáze nahrazená v prohlížeči |
+| Přihlášení členové | `signed-in*.spec.ts` | `npm run test:e2e:signed-in` | skutečná Supabase spuštěná jen pro test (`scripts/e2e/start-supabase.sh`) |
 
 Přihlášené testy nikdy nespouštějte proti ostrému projektu: zakládají účty a data.
 

@@ -1,13 +1,22 @@
+# Installed by `npm ci`, except where CI is set (GitHub, Vercel).
+# See docs/development-standard.md.
 pre-commit:
   jobs:
-    - name: biome-check
-      run: npx @biomejs/biome check --write --no-errors-on-unmatched {staged_files}
-      glob:
-        - "*.js"
-        - "*.jsx"
-        - "*.ts"
-        - "*.tsx"
-        - "*.json"
-        - "*.jsonc"
-        - "*.css"
+    - name: biome
+      run: npx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css}"
       stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: message
+      run: node scripts/dev/commit-msg.mjs {1}
+
+pre-push:
+  parallel: true
+  jobs:
+    # Not again for code they passed for.
+    - name: types and build
+      run: node scripts/dev/run-checks.mjs --once typecheck build
+    - name: unit tests
+      run: node scripts/dev/run-checks.mjs --once test

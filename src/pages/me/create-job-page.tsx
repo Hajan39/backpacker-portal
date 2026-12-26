@@ -8,9 +8,9 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { JobForm } from "@/components/forms/jobs/job-form";
+import { CreateJobPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
 import type { CreateJobData, UpdateJobData } from "@/types/jobs";
-import { CreateJobPageSEO } from "../../components/seo/seo-wrapper";
 
 const CreateJobPage: React.FC = () => {
   const { t } = useTranslation();

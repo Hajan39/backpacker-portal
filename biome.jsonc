@@ -59,6 +59,87 @@
   },
   "overrides": [
     {
+      // docs/ui-rules.md and src/AGENTS.md
+      "includes": ["src/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": {
+              "level": "error",
+              "options": { "allow": ["error", "warn"] }
+            }
+          },
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "../**",
+                      "!**/api/_guides",
+                      "!**/public/locales/**"
+                    ],
+                    "message": "Import from another folder with @/."
+                  },
+                  {
+                    "group": ["@radix-ui/**"],
+                    "message": "Use the component from @/components/ui."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/components/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "../**",
+                      "!**/api/_guides",
+                      "!**/public/locales/**"
+                    ],
+                    "message": "Import from another folder with @/."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // Older than the rules above. A test keeps this list from growing: take a
+      // file out when you change it.
+      "includes": [
+        "src/components/common/sheet.tsx",
+        "src/components/feedback/feedback-detail-modal.tsx",
+        "src/components/forms/feedback/feedback-filters-form.tsx",
+        "src/components/forms/feedback/feedback-form.tsx",
+        "src/components/forms/feedback/feedback-search-form.tsx",
+        "src/components/layout/header.tsx",
+        "src/contexts/messages/messages-context.tsx",
+        "src/pages/feedback/feedback-page.tsx",
+        "src/services/messages/messages-service.ts",
+        "src/types/feedback.ts"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": { "noConsole": "off" },
+          "style": { "noRestrictedImports": "off" }
+        }
+      }
+    },
+    {
       "includes": ["src/contexts/context-factory.tsx"],
       "linter": {
         "rules": {
