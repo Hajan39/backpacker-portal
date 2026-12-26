@@ -13,9 +13,12 @@ import { setBlocked } from "@/services/user/blocking-service";
 export function BlockButton({
   memberId,
   name,
+  compact = false,
 }: {
   memberId: string;
   name: string;
+  /** Only the icon on a phone. */
+  compact?: boolean;
 }) {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
@@ -36,14 +39,20 @@ export function BlockButton({
   return (
     <>
       <Button
+        className={compact ? "max-sm:size-11 max-sm:px-0" : undefined}
         disabled={change.isPending}
         onClick={() => (isBlocked ? change.mutate(false) : setAsking(true))}
         size="sm"
         type="button"
-        variant="outline"
+        variant={compact ? "ghost" : "outline"}
       >
-        <Ban aria-hidden className="mr-2 size-4" />
-        {isBlocked ? t("blocking.unblock") : t("blocking.block")}
+        <Ban
+          aria-hidden
+          className={compact ? "size-5 sm:mr-2 sm:size-4" : "mr-2 size-4"}
+        />
+        <span className={compact ? "max-sm:sr-only" : undefined}>
+          {isBlocked ? t("blocking.unblock") : t("blocking.block")}
+        </span>
       </Button>
       <ConfirmDialog
         confirmLabel={t("blocking.block")}

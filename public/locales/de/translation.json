@@ -1247,7 +1247,10 @@
       "title": "Nachrichten"
     },
     "startFailed": "Unterhaltung konnte nicht gestartet werden",
-    "sendFailed": "Nachricht konnte nicht gesendet werden"
+    "sendFailed": "Nachricht konnte nicht gesendet werden",
+    "you": "Du",
+    "writeFirst": "Schreib die erste Nachricht.",
+    "unread": "ungelesen"
   },
   "nav": {
     "faq": "FAQ",

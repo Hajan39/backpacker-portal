@@ -1247,7 +1247,10 @@
       "title": "消息"
     },
     "startFailed": "无法开始会话",
-    "sendFailed": "消息发送失败"
+    "sendFailed": "消息发送失败",
+    "you": "您",
+    "writeFirst": "发送第一条消息吧。",
+    "unread": "未读"
   },
   "nav": {
     "faq": "常见问题",

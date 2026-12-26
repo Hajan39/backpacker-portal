@@ -1,61 +1,64 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 import type { Message } from "@/types/messages";
+import { clock, dayTitle } from "@/utils/message-time";
 
 type MessageBubbleProps = {
   message: Message;
   isMine: boolean;
-  showDate?: boolean;
+  /** The first of a day. */
+  showDate: boolean;
+  /** The same person wrote right before or after it. */
+  joinsPrevious: boolean;
+  joinsNext: boolean;
 };
 
 export const MessageBubble: React.FC<MessageBubbleProps> = ({
   message,
   isMine,
-  showDate = false,
+  showDate,
+  joinsPrevious,
+  joinsNext,
 }) => {
   const { i18n } = useTranslation();
-  const messageDate = message.created_at
-    ? new Date(message.created_at)
-    : new Date();
+  const date = message.created_at ? new Date(message.created_at) : new Date();
 
   return (
-    <div>
+    <li className={joinsPrevious ? "mt-0.5" : "mt-3"}>
       {showDate && (
-        <div className="my-3 text-center text-muted-foreground text-xs">
-          {messageDate.toLocaleDateString(i18n.resolvedLanguage, {
-            weekday: "short",
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          })}
-        </div>
+        <p className="mx-auto mb-3 w-fit rounded-full bg-muted px-3 py-1 text-muted-foreground text-xs">
+          {dayTitle(date, i18n.resolvedLanguage)}
+        </p>
       )}
-      <div className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
-        <div className="max-w-[75%]">
-          <div
-            className={`rounded px-3 py-2 text-sm ${
-              isMine ? "bg-primary text-white" : "bg-muted text-foreground"
-            }`}
-            data-testid="message"
+      <div
+        className={cn(
+          "flex max-w-[85%] flex-col sm:max-w-[70%]",
+          isMine ? "ml-auto items-end" : "items-start"
+        )}
+      >
+        <p
+          className={cn(
+            "wrap-anywhere whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-base sm:text-sm",
+            isMine
+              ? "bg-primary text-primary-foreground"
+              : "bg-muted text-foreground",
+            joinsPrevious && (isMine ? "rounded-tr-md" : "rounded-tl-md"),
+            isMine ? "rounded-br-md" : "rounded-bl-md"
+          )}
+          data-testid="message"
+        >
+          {message.text}
+        </p>
+        {!joinsNext && (
+          <time
+            className="mt-1 px-1 text-muted-foreground text-xs"
+            dateTime={date.toISOString()}
           >
-            <div className="wrap-break-word whitespace-pre-wrap">
-              {message.text}
-            </div>
-          </div>
-          <div
-            className={`mt-1 text-xs ${
-              isMine
-                ? "text-right text-muted-foreground"
-                : "text-left text-muted-foreground"
-            }`}
-          >
-            {messageDate.toLocaleTimeString(i18n.resolvedLanguage, {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
-          </div>
-        </div>
+            {clock(date, i18n.resolvedLanguage)}
+          </time>
+        )}
       </div>
-    </div>
+    </li>
   );
 };

@@ -1247,7 +1247,10 @@
       "title": "Berichten"
     },
     "startFailed": "Gesprek starten mislukt",
-    "sendFailed": "Bericht verzenden mislukt"
+    "sendFailed": "Bericht verzenden mislukt",
+    "you": "Jij",
+    "writeFirst": "Schrijf het eerste bericht.",
+    "unread": "ongelezen"
   },
   "nav": {
     "faq": "FAQ",

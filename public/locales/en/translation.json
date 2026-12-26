@@ -1247,7 +1247,10 @@
       "title": "Messages"
     },
     "startFailed": "Failed to start conversation",
-    "sendFailed": "Failed to send message"
+    "sendFailed": "Failed to send message",
+    "you": "You",
+    "writeFirst": "Write the first message.",
+    "unread": "unread"
   },
   "nav": {
     "faq": "FAQ",
