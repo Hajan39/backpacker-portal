@@ -62,5 +62,26 @@
   "joinSignIn": "Pozvánku uvidíte po přihlášení.",
   "join": "Připojit se k plánu",
   "planChanged": "Plán se mezitím změnil, takže se nic neuložilo. Načtěte stránku znovu.",
-  "visibilityHint": "Veřejný plán ukazuje zastávky i s cenami a odkazy všem. Lidé v něm vidět nejsou."
+  "visibilityHint": "Veřejný plán ukazuje zastávky i s cenami a odkazy všem. Lidé v něm vidět nejsou.",
+  "finance": {
+    "title": "Rozpočet a dohoda o penězích",
+    "currency": "Měna",
+    "estimatedTotal": "Odhad celkem",
+    "perPerson": "Odhad na osobu",
+    "splitMethod": "Jak rozdělíte náklady",
+    "split": {
+      "equal": "Společné náklady rozdělíme rovným dílem",
+      "individual": "Každý si platí své",
+      "agreed": "Rozdělení domluvíme individuálně"
+    },
+    "sharedCosts": "Co se platí společně",
+    "individualCosts": "Co si každý platí sám",
+    "depositAmount": "Záloha za osobu",
+    "depositDue": "Termín zálohy",
+    "settlement": "Jak a kdy se vyrovnáme",
+    "publicNote": "Veřejná poznámka k financím",
+    "shareBudget": "Zobrazit finanční shrnutí ve veřejném odkazu",
+    "shareHint": "Veřejný odkaz ukáže pouze uvedený odhad a tuto dohodu. Nezobrazuje, kdo zaplatil ani kdo komu dluží.",
+    "estimateDisclaimer": "Částky jsou orientační. Platby probíhají mimo tento web."
+  }
 }
