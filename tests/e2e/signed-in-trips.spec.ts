@@ -296,3 +296,126 @@ test("links let people read or join until they end", async ({ browser }) => {
   expect(await must(owner.db.from("trip_contacts").select("name"))).toEqual([]);
   expectClean(page, friendPage, guest);
 });
+
+
+test("trip finances stay member-only unless the owner opts in to a public summary", async ({
+  browser,
+}) => {
+  const [owner, editor, viewer, stranger] = await Promise.all(
+    ["Finance owner", "Finance editor", "Finance viewer", "Finance stranger"].map(
+      (name) => member(name)
+    )
+  );
+  const id = await plan(owner);
+  await done(
+    owner.db.rpc("set_plan_member", {
+      p_plan: id,
+      p_user: editor.id,
+      p_role: "editor",
+    })
+  );
+  await done(
+    owner.db.rpc("set_plan_member", {
+      p_plan: id,
+      p_user: viewer.id,
+      p_role: "viewer",
+    })
+  );
+
+  const draft = {
+    p_plan: id,
+    p_currency: "CZK",
+    p_estimated_total: 24000,
+    p_estimated_per_person: 12000,
+    p_split_method: "equal",
+    p_shared_costs: "Ubytování a půjčené auto",
+    p_individual_costs: "Jídlo a osobní aktivity",
+    p_deposit_amount: 2000,
+    p_deposit_due: "2027-01-15",
+    p_settlement_note: "Společné výdaje vyrovnáme poslední den.",
+    p_public_note: "Cena je orientační a může se změnit.",
+    p_share_budget: false,
+  };
+  await done(owner.db.rpc("save_trip_finances", draft));
+
+  expect(
+    await must(
+      owner.db
+        .from("travel_plan_finances")
+        .select("estimated_total, share_budget")
+        .eq("plan_id", id)
+        .single()
+    )
+  ).toMatchObject({ estimated_total: 24000, share_budget: false });
+  expect(
+    await must(
+      viewer.db
+        .from("travel_plan_finances")
+        .select("estimated_total")
+        .eq("plan_id", id)
+    )
+  ).toEqual([{ estimated_total: 24000 }]);
+  expect(
+    await must(
+      stranger.db
+        .from("travel_plan_finances")
+        .select("estimated_total")
+        .eq("plan_id", id)
+    )
+  ).toEqual([]);
+  expect(
+    (await anonymous().from("travel_plan_finances").select("plan_id")).error
+      ?.code
+  ).toBe("42501");
+
+  expect(
+    (await viewer.db.rpc("save_trip_finances", { ...draft, p_share_budget: true }))
+      .error?.code
+  ).toBe("42501");
+  await done(
+    editor.db.rpc("save_trip_finances", { ...draft, p_share_budget: true })
+  );
+
+  const secret = await must(
+    owner.db.rpc("create_plan_link", {
+      p_plan: id,
+      p_kind: "share",
+      p_days: 7,
+    })
+  );
+  const { data: publicTrip, error } = await anonymous().rpc("shared_trip", {
+    p_secret: secret,
+  });
+  if (error) throw error;
+  const budget = (publicTrip as { budget: Record<string, unknown> }).budget;
+  expect(budget).toMatchObject({
+    currency: "CZK",
+    estimated_total: 24000,
+    estimated_per_person: 12000,
+    split_method: "equal",
+    deposit_amount: 2000,
+    deposit_due: "2027-01-15",
+    public_note: "Cena je orientační a může se změnit.",
+  });
+  expect(Object.keys(budget).sort()).toEqual(
+    [
+      "currency",
+      "estimated_total",
+      "estimated_per_person",
+      "split_method",
+      "shared_costs",
+      "individual_costs",
+      "deposit_amount",
+      "deposit_due",
+      "settlement_note",
+      "public_note",
+    ].sort()
+  );
+
+  const ownerPage = await signIn(browser, owner);
+  await ownerPage.goto(`/travel/${id}`);
+  await expect(ownerPage.getByTestId("trip-finances-form")).toBeVisible();
+  await expect(ownerPage.getByLabel("Estimated total")).toHaveValue("24000");
+  await expect(ownerPage.getByLabel("Show the financial summary in the public link")).toBeChecked();
+  expectClean(ownerPage);
+});
