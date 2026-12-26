@@ -37,10 +37,9 @@ concurrency:
   group: scrape-jobs
   cancel-in-progress: false
 
+# Keys belong to the steps that use them, not to the ones that install packages.
 env:
   SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
-  IMPORT_AUTHOR_ID: ${{ secrets.IMPORT_AUTHOR_ID }}
-  SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
 jobs:
   scrape:
@@ -105,6 +104,8 @@ jobs:
             npx tsx import-all.ts "--sites=$SOURCE" "${ARGS[@]}"
           fi
         env:
+          IMPORT_AUTHOR_ID: ${{ secrets.IMPORT_AUTHOR_ID }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SOURCE: ${{ matrix.source }}
           DRY_RUN: ${{ inputs.dry_run }}
           MAX_JOBS: ${{ inputs.max_jobs }}
@@ -138,6 +139,9 @@ jobs:
 
       - name: Curate jobs
         run: npx tsx curate-jobs.ts
+        env:
+          IMPORT_AUTHOR_ID: ${{ secrets.IMPORT_AUTHOR_ID }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
   backfill-geocode:
     name: Geocode existing jobs
@@ -164,3 +168,6 @@ jobs:
 
       - name: Backfill coordinates
         run: npx tsx backfill-geocode.ts
+        env:
+          IMPORT_AUTHOR_ID: ${{ secrets.IMPORT_AUTHOR_ID }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
