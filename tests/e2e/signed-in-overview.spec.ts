@@ -74,6 +74,7 @@ test("the home page shows each member their own things and nobody else's", async
         to_town: "Darwin",
         country_code: "AU",
         departure_date: day(5),
+        departure_time: "08:00",
         seats: 3,
       })
       .select("id")
