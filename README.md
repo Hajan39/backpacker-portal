@@ -7,7 +7,7 @@ Production: <https://www.backpackerportal.com>.
 
 ## Architecture
 
-- **SPA**: React 19, Vite 7, TanStack Router and Query, Tailwind v4, i18next.
+- **SPA**: React 19, Vite 8, TanStack Router and Query, Tailwind v4, i18next.
 - **Data**: the SPA talks to Supabase (Postgres, Auth, Storage, Realtime)
   directly. Row level security is the access boundary.
 - **Vercel edge functions** (`api/`): meta tags for detail pages
@@ -49,6 +49,7 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_MEASUREMENT_ID` or `VITE_GA_MEASUREMENT_ID` | Google Analytics property override. |
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
+| `VITE_DISABLED_FEATURES` | Features to switch off, such as `rides,employers`; see `src/settings/features.ts`. |
 
 `/admin/setup` shows a signed-in admin what is still missing, with the steps. It
 says only whether a value is set.
@@ -101,8 +102,10 @@ themselves.
 | `npm run e2e:signed-in` | Sign-in, jobs, messages, sales and feedback on a local Supabase (`scripts/e2e/start-supabase.sh`; runs in CI) |
 | `npm run e2e` | Same as `e2e:smoke` (see `tests/e2e/README.md`) |
 
-`scripts/` has its own `package.json` per tool and is not covered by the root
-type-check.
+`npx tsc -b` does not cover `scripts/` and `tests/e2e/`; `npm run tsc:scripts` does.
+The importers and the backup have their own `package.json`.
+
+The rules for changing the code are in [AGENTS.md](AGENTS.md).
 
 ## Deployment
 
