@@ -32,6 +32,7 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
+import { useLeaveMemberPage } from "@/hooks/use-leave-member-page";
 import {
   globalSearch,
   type SearchResult,
@@ -320,10 +321,11 @@ export function CommandPalette() {
 
   const groups = getCommandGroups(!!currentUser, t);
 
+  const leaveMemberPage = useLeaveMemberPage();
   const runItem = (item: CommandActionItem) => {
     setOpen(false);
     if (item.action === "logout") {
-      logout();
+      void logout().then(leaveMemberPage);
       return;
     }
     if (item.authAction) {

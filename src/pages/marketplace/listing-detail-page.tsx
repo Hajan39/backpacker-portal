@@ -18,6 +18,7 @@ import { BoostLink } from "@/components/boost/boost-link";
 import { TopBadge } from "@/components/boost/top-badge";
 import { CarSaleLink } from "@/components/car-sale/car-sale-link";
 import { readPrefill } from "@/components/car-sale/contract";
+import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
 import { ShareButton } from "@/components/common/share-button";
@@ -67,7 +68,12 @@ const ListingDetailPage: React.FC = () => {
   const [showOfferDialog, setShowOfferDialog] = useState(false);
   const [contactingLoading, setContactingLoading] = useState(false);
 
-  const { data: listing = null, isPending: loading } = useQuery({
+  const {
+    data: listing = null,
+    isPending: loading,
+    isError: failed,
+    refetch: reload,
+  } = useQuery({
     // A buyer may open an item that is no longer public.
     queryKey: ["listing", listingId, "public", currentUser?.id],
     queryFn: () => getListingWithOwner(listingId),
@@ -114,6 +120,14 @@ const ListingDetailPage: React.FC = () => {
             {t("listings.detail.loading")}
           </p>
         </div>
+      </PageLayout>
+    );
+  }
+
+  if (failed) {
+    return (
+      <PageLayout title={t("listings.detail.title", "Listing Details")}>
+        <LoadFailed onRetry={() => void reload()} />
       </PageLayout>
     );
   }

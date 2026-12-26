@@ -23,6 +23,7 @@ import { OPEN_COMMAND_PALETTE_EVENT } from "@/components/common/command-palette"
 import { openPhoneApp } from "@/components/common/phone-app";
 import { Sheet } from "@/components/ui/sheet";
 import { useMergeGuestSavedJobs } from "@/hooks/use-favorites";
+import { useLeaveMemberPage } from "@/hooks/use-leave-member-page";
 import { cn } from "@/lib/utils";
 import { useInstallState } from "@/services/notifications/app-install";
 import { canAccessMessenger } from "@/utils/auth-utils";
@@ -92,9 +93,11 @@ const Header: React.FC = () => {
     i18n.changeLanguage(lng);
   };
 
+  const leaveMemberPage = useLeaveMemberPage();
   const handleLogout = async () => {
     try {
       await logout();
+      leaveMemberPage();
     } catch (error) {
       console.error(error);
       // Handle logout error silently for now

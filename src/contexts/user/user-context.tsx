@@ -11,6 +11,8 @@ import type {
 type UserContextType = {
   profile: UserProfile | null;
   loading: boolean;
+  /** The profile could not be read; it may well exist. */
+  failed: boolean;
   createProfile: (data: CreateUserProfileData) => Promise<void>;
   updateProfile: (data: UpdateUserProfileData) => Promise<void>;
   refreshProfile: () => Promise<void>;
@@ -38,6 +40,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
   const {
     data: profile = null,
     isLoading: profileLoading,
+    isError: failed,
     refetch: refetchProfile,
   } = useQuery<UserProfile | null, Error>({
     queryKey: ["user-profile", currentUser?.id],
@@ -136,6 +139,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
   const value: UserContextType = {
     profile,
     loading,
+    failed,
     createProfile,
     updateProfile,
     refreshProfile,

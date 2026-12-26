@@ -130,7 +130,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         </div>
 
         <div className="rounded-md border border-info-line bg-info-soft p-4">
-          <p className="text-info text-sm">{t("auth.verificationEmailSent")}</p>
+          <p className="text-info text-sm">{t("auth.verificationHint")}</p>
         </div>
 
         <div className="text-center">

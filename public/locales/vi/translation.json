@@ -49,7 +49,9 @@
     "callback": {
       "completing": "Đang hoàn tất đăng nhập...",
       "error": "Xác thực không thành công",
-      "redirecting": "Sẽ chuyển về trang chủ sau {{seconds}} giây..."
+      "redirecting": "Sẽ chuyển về trang chủ sau {{seconds}} giây...",
+      "confirmedTitle": "Email của bạn đã được xác nhận",
+      "confirmedHint": "Bạn đã mở liên kết trong một trình duyệt khác. Hãy đăng nhập bằng email và mật khẩu."
     },
     "confirmPassword": "Xác nhận mật khẩu",
     "confirmPasswordPlaceholder": "Nhập lại mật khẩu",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "Email này đã được dùng cho một tài khoản.",
       "rateLimit": "Quá nhiều yêu cầu. Vui lòng đợi một lát rồi thử lại.",
       "weakPassword": "Mật khẩu này yếu hoặc đã bị lộ trong một vụ rò rỉ dữ liệu. Hãy chọn mật khẩu khác.",
-      "captchaFailed": "Không thể xác minh bạn không phải là robot. Hãy thử lại hoặc tắt trình chặn quảng cáo."
+      "captchaFailed": "Không thể xác minh bạn không phải là robot. Hãy thử lại hoặc tắt trình chặn quảng cáo.",
+      "samePassword": "Mật khẩu mới phải khác mật khẩu hiện tại.",
+      "passwordNotChanged": "Không đổi được mật khẩu. Vui lòng thử lại."
     },
     "forgotPassword": "Quên mật khẩu?",
     "forgotPasswordDescription": "Nhập địa chỉ email, chúng tôi sẽ gửi cho bạn liên kết đặt lại mật khẩu.",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "Liên kết đặt lại mật khẩu này không còn dùng được. Hãy yêu cầu liên kết mới.",
     "requestNewLink": "Yêu cầu liên kết mới",
     "resetPasswordTitle": "Đặt lại mật khẩu",
-    "togglePasswordVisibility": "Hiện mật khẩu"
+    "togglePasswordVisibility": "Hiện mật khẩu",
+    "verificationHint": "Chúng tôi đã gửi cho bạn một email có liên kết. Nếu không nhận được, hãy xem thư mục spam. Nếu bạn đã có tài khoản, hãy đăng nhập hoặc chọn mật khẩu mới."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "Đã xảy ra lỗi",
     "route": {
       "message": "Rất tiếc, đã xảy ra lỗi không mong muốn trên trang này."
-    }
+    },
+    "loadFailed": "Không tải được. Hãy kiểm tra kết nối và thử lại."
   },
   "faq": {
     "future": {
@@ -758,7 +764,8 @@
         "title": "vd: Lễ tân khách sạn"
       },
       "submit": "Đăng tin tuyển dụng",
-      "title": "Tạo tin tuyển dụng mới"
+      "title": "Tạo tin tuyển dụng mới",
+      "categoryRequired": "Hãy chọn một danh mục."
     },
     "createNew": "Thêm tin",
     "description": {

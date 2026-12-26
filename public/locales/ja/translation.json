@@ -49,7 +49,9 @@
     "callback": {
       "completing": "ログインを完了しています...",
       "error": "認証に失敗しました",
-      "redirecting": "{{seconds}}秒後にトップページへ移動します..."
+      "redirecting": "{{seconds}}秒後にトップページへ移動します...",
+      "confirmedTitle": "メールアドレスが確認されました",
+      "confirmedHint": "リンクが別のブラウザで開かれました。メールアドレスとパスワードでログインしてください。"
     },
     "confirmPassword": "パスワード（確認）",
     "confirmPasswordPlaceholder": "パスワードを再入力",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "このメールアドレスのアカウントはすでに存在します。",
       "rateLimit": "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
       "weakPassword": "このパスワードは弱いか、過去に流出したものです。別のパスワードを選んでください。",
-      "captchaFailed": "ロボットでないことを確認できませんでした。もう一度お試しいただくか、広告ブロッカーをオフにしてください。"
+      "captchaFailed": "ロボットでないことを確認できませんでした。もう一度お試しいただくか、広告ブロッカーをオフにしてください。",
+      "samePassword": "新しいパスワードは現在のものと違うものにしてください。",
+      "passwordNotChanged": "パスワードを変更できませんでした。もう一度お試しください。"
     },
     "forgotPassword": "パスワードをお忘れですか？",
     "forgotPasswordDescription": "メールアドレスを入力すると、パスワード再設定用のリンクをお送りします。",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "このパスワード再設定リンクは使えなくなりました。新しいリンクをリクエストしてください。",
     "requestNewLink": "新しいリンクをリクエスト",
     "resetPasswordTitle": "パスワードの再設定",
-    "togglePasswordVisibility": "パスワードを表示"
+    "togglePasswordVisibility": "パスワードを表示",
+    "verificationHint": "リンクを記載したメールをお送りしました。届かない場合は迷惑メールフォルダをご確認ください。すでにアカウントをお持ちの場合は、ログインするか新しいパスワードを設定してください。"
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "問題が発生しました",
     "route": {
       "message": "このページで予期しないエラーが発生しました。"
-    }
+    },
+    "loadFailed": "読み込めませんでした。接続を確認して、もう一度お試しください。"
   },
   "faq": {
     "future": {
@@ -758,7 +764,8 @@
         "title": "例：ホテルのフロントスタッフ"
       },
       "submit": "求人を掲載",
-      "title": "新しい求人を作成"
+      "title": "新しい求人を作成",
+      "categoryRequired": "カテゴリを選んでください。"
     },
     "createNew": "求人を追加",
     "description": {

@@ -3,6 +3,10 @@ import type { Database } from "@/types/database.types";
 
 type TableName = keyof Database["public"]["Tables"];
 
+/** No such row, or an address that cannot be the id of one. */
+export const isNoRow = ({ code }: { code?: string }): boolean =>
+  code === "PGRST116" || code === "22P02";
+
 /**
  * fetchOne: fetch a single row by id, returns null if not found (PGRST116)
  */
@@ -18,7 +22,7 @@ export async function fetchOne<T>(
     .single();
 
   if (error) {
-    if (error.code === "PGRST116") {
+    if (isNoRow(error)) {
       return null;
     }
     throw new Error(`Failed to fetch ${table}: ${error.message}`);

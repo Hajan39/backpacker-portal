@@ -39,6 +39,8 @@ import {
 } from "@/utils/listing-labels";
 import { rentalRefusal } from "@/utils/rental-refusal";
 
+class PhotosNotUploaded extends Error {}
+
 const MIN_VEHICLE_YEAR = 1900;
 
 /** Where most travellers sell. Elsewhere the currency stays as it is. */
@@ -295,8 +297,10 @@ export function ListingForm({
       } catch (error) {
         console.error("Failed to save listing:", error);
         setSubmitError(
-          rentalRefusal(t, error) ??
-            t("listings.form.saveError", "Failed to save the listing.")
+          error instanceof PhotosNotUploaded
+            ? t("listings.form.uploadError")
+            : (rentalRefusal(t, error) ??
+                t("listings.form.saveError", "Failed to save the listing."))
         );
       }
     },
@@ -328,12 +332,7 @@ export function ListingForm({
       return currentUser ? await uploadPhotos(photoFiles, currentUser.id) : [];
     } catch (error) {
       console.error("Failed to upload photos:", error);
-      throw new Error(
-        t(
-          "listings.form.uploadError",
-          "Failed to upload photos. Please try again."
-        )
-      );
+      throw new PhotosNotUploaded();
     }
   }
 

@@ -59,7 +59,7 @@ function matching(url: URL) {
   );
 }
 
-const CORS = {
+export const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-headers": "*",
   "access-control-allow-methods": "GET, HEAD, POST, OPTIONS",

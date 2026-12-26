@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
 import { useAppForm } from "@/components/forms/form-context";
 import { PlanParticipants } from "@/components/travel/plan-participants";
 import { Button } from "@/components/ui/button";
@@ -171,13 +172,6 @@ export function TravelPlanForm({
         void form.handleSubmit();
       }}
     >
-      {/* Error Display */}
-      {error && (
-        <div className="rounded-lg border border-danger-line bg-danger-soft p-4 text-danger">
-          {error}
-        </div>
-      )}
-
       {/* Basic Information */}
       <Card>
         <CardHeader>
@@ -237,12 +231,6 @@ export function TravelPlanForm({
               )}
             </form.AppField>
           </div>
-
-          {dateError && (
-            <p className="text-danger text-sm" role="alert">
-              {dateError}
-            </p>
-          )}
 
           {/* Duration Display */}
           {values.start_date && values.end_date && (
@@ -604,6 +592,9 @@ export function TravelPlanForm({
       </Card>
 
       {/* Submit */}
+      {(dateError || error) && (
+        <ErrorMessage message={dateError || error || ""} />
+      )}
       <form.Subscribe
         selector={(state) => [state.canSubmit, state.isSubmitting]}
       >

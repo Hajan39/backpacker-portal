@@ -49,7 +49,9 @@
     "callback": {
       "completing": "Dokončování přihlášení...",
       "error": "Přihlášení selhalo",
-      "redirecting": "Přesměrování na hlavní stránku za {{seconds}} sekund..."
+      "redirecting": "Za {{seconds}} s vás přesměrujeme na hlavní stránku.",
+      "confirmedTitle": "Váš e-mail je potvrzený",
+      "confirmedHint": "Odkaz jste otevřeli v jiném prohlížeči. Přihlaste se svým e-mailem a heslem."
     },
     "confirmPassword": "Potvrdit heslo",
     "confirmPasswordPlaceholder": "Potvrďte své heslo",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "Účet s tímto e-mailem už existuje.",
       "rateLimit": "Příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.",
       "weakPassword": "Toto heslo je slabé nebo už uniklo na internet. Zvolte prosím jiné.",
-      "captchaFailed": "Nepodařilo se ověřit, že nejste robot. Zkuste to znovu, případně vypněte blokování reklam."
+      "captchaFailed": "Nepodařilo se ověřit, že nejste robot. Zkuste to znovu, případně vypněte blokování reklam.",
+      "samePassword": "Nové heslo musí být jiné než to současné.",
+      "passwordNotChanged": "Heslo se nepodařilo změnit. Zkuste to prosím znovu."
     },
     "forgotPassword": "Zapomněli jste heslo?",
     "forgotPasswordDescription": "Zadejte svůj e-mail a pošleme vám odkaz pro obnovení hesla.",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "Tento odkaz pro obnovení hesla už nefunguje. Vyžádejte si nový.",
     "requestNewLink": "Poslat nový odkaz",
     "resetPasswordTitle": "Obnovení hesla",
-    "togglePasswordVisibility": "Zobrazit heslo"
+    "togglePasswordVisibility": "Zobrazit heslo",
+    "verificationHint": "Poslali jsme vám e-mail s odkazem. Pokud nic nepřijde, podívejte se do spamu. Pokud už účet máte, přihlaste se nebo si zvolte nové heslo."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "Něco se pokazilo",
     "route": {
       "message": "Omlouváme se, ale na této stránce nastala neočekávaná chyba."
-    }
+    },
+    "loadFailed": "Nepodařilo se to načíst. Zkontrolujte připojení a zkuste to znovu."
   },
   "faq": {
     "future": {
@@ -677,7 +683,7 @@
   },
   "jobs": {
     "actions": {
-      "apply": "Přihlásit se",
+      "apply": "Odpovědět na nabídku",
       "messageAuthor": "Napsat autorovi",
       "allJobs": "Všechny nabídky",
       "applyExternal": "Odpovědět na nabídku",
@@ -708,7 +714,7 @@
       "resumeUrl": "Odkaz na životopis (nepovinný)",
       "resumeUrlHint": "Vložte odkaz na svůj online životopis nebo portfolio (Google Drive, Dropbox, vlastní web atd.)",
       "submit": "Odeslat přihlášku",
-      "title": "Přihlásit se na práci",
+      "title": "Odpovědět na nabídku",
       "submitting": "Odesílám..."
     },
     "categories": {
@@ -758,7 +764,8 @@
         "title": "např. Recepční v hotelu"
       },
       "submit": "Vytvořit nabídku",
-      "title": "Přidat novou pracovní nabídku"
+      "title": "Přidat novou pracovní nabídku",
+      "categoryRequired": "Vyberte kategorii."
     },
     "createNew": "Přidat nabídku",
     "description": {

@@ -14,6 +14,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorMessage } from "@/components/common/error-message";
 import { FavoriteButton } from "@/components/common/favorite-button";
+import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { ShareButton } from "@/components/common/share-button";
 import { CheckedJobMark } from "@/components/employers/checked-mark";
@@ -129,7 +130,8 @@ const JobDetailPage: React.FC = () => {
   const {
     data: job,
     isLoading: loading,
-    error: jobQueryError,
+    isError: jobFailed,
+    refetch: reloadJob,
   } = useQuery({
     queryKey: ["job", jobId],
     queryFn: () => JobsService.getJobById(jobId),
@@ -222,7 +224,17 @@ const JobDetailPage: React.FC = () => {
     );
   }
 
-  if (jobQueryError || !job) {
+  if (jobFailed) {
+    return (
+      <JobsPageSEO>
+        <Shell>
+          <LoadFailed onRetry={() => void reloadJob()} />
+        </Shell>
+      </JobsPageSEO>
+    );
+  }
+
+  if (!job) {
     return (
       <JobsPageSEO>
         <Shell>

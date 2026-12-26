@@ -65,11 +65,13 @@ import { Route as ToolsCarSaleRouteImport } from './routes/tools/car-sale'
 import { Route as ToolsChecklistRouteImport } from './routes/tools/checklist'
 import { Route as TravelLogsIndexRouteImport } from './routes/travel-logs/index'
 import { Route as TravelLogsLogIdRouteImport } from './routes/travel-logs/$logId'
+import { Route as TravelLogsCreateRouteImport } from './routes/travel-logs/create'
 import { Route as TravelIndexRouteImport } from './routes/travel/index'
 import { Route as TravelPlanIdRouteImport } from './routes/travel/$planId'
 import { Route as TripIndexRouteImport } from './routes/trip/index'
 import { Route as TripJoinRouteImport } from './routes/trip/join'
 import { Route as UserLayoutRouteImport } from './routes/user/_layout'
+import { Route as UserTravelLogsRouteImport } from './routes/user/travel-logs'
 import { Route as UsersUidRouteImport } from './routes/users.$uid'
 import { Route as LangGuidesIndexRouteImport } from './routes/$lang/guides/index'
 import { Route as LangGuidesSlugRouteImport } from './routes/$lang/guides/$slug'
@@ -104,9 +106,7 @@ const LegalTermsOfServiceLazyRouteImport = createFileRoute(
   '/legal/terms-of-service',
 )()
 const MarketplaceIndexLazyRouteImport = createFileRoute('/marketplace/')()
-const TravelLogsCreateLazyRouteImport = createFileRoute('/travel-logs/create')()
 const UserProfileLazyRouteImport = createFileRoute('/user/profile')()
-const UserTravelLogsLazyRouteImport = createFileRoute('/user/travel-logs')()
 const MarketplaceJobsIndexLazyRouteImport =
   createFileRoute('/marketplace/jobs/')()
 const MarketplaceListingsIndexLazyRouteImport = createFileRoute(
@@ -443,7 +443,7 @@ const TravelLogsLogIdRoute = TravelLogsLogIdRouteImport.update({
   path: '/travel-logs/$logId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TravelLogsCreateLazyRoute = TravelLogsCreateLazyRouteImport.update({
+const TravelLogsCreateRoute = TravelLogsCreateRouteImport.update({
   id: '/travel-logs/create',
   path: '/travel-logs/create',
   getParentRoute: () => rootRouteImport,
@@ -480,7 +480,7 @@ const UserProfileLazyRoute = UserProfileLazyRouteImport.update({
   path: '/user/profile',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/user/profile.lazy').then((d) => d.Route))
-const UserTravelLogsLazyRoute = UserTravelLogsLazyRouteImport.update({
+const UserTravelLogsRoute = UserTravelLogsRouteImport.update({
   id: '/user/travel-logs',
   path: '/user/travel-logs',
   getParentRoute: () => rootRouteImport,
@@ -660,9 +660,11 @@ export interface FileRoutesByFullPath {
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
+  '/travel-logs/create': typeof TravelLogsCreateRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/trip/join': typeof TripJoinRoute
   '/user': typeof UserLayoutRoute
+  '/user/travel-logs': typeof UserTravelLogsRoute
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
   '/info/contact': typeof InfoContactLazyRoute
@@ -670,9 +672,7 @@ export interface FileRoutesByFullPath {
   '/legal/cookies': typeof LegalCookiesLazyRoute
   '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
   '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
-  '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
-  '/user/travel-logs': typeof UserTravelLogsLazyRoute
   '/admin/': typeof AdminIndexRoute
   '/employers/': typeof EmployersIndexRoute
   '/guides/': typeof GuidesIndexRoute
@@ -749,9 +749,11 @@ export interface FileRoutesByTo {
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
+  '/travel-logs/create': typeof TravelLogsCreateRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/trip/join': typeof TripJoinRoute
   '/user': typeof UserLayoutRoute
+  '/user/travel-logs': typeof UserTravelLogsRoute
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
   '/info/contact': typeof InfoContactLazyRoute
@@ -759,9 +761,7 @@ export interface FileRoutesByTo {
   '/legal/cookies': typeof LegalCookiesLazyRoute
   '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
   '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
-  '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
-  '/user/travel-logs': typeof UserTravelLogsLazyRoute
   '/admin': typeof AdminIndexRoute
   '/employers': typeof EmployersIndexRoute
   '/guides': typeof GuidesIndexRoute
@@ -845,9 +845,11 @@ export interface FileRoutesById {
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
   '/travel-logs/$logId': typeof TravelLogsLogIdRoute
+  '/travel-logs/create': typeof TravelLogsCreateRoute
   '/travel/$planId': typeof TravelPlanIdRoute
   '/trip/join': typeof TripJoinRoute
   '/user/_layout': typeof UserLayoutRoute
+  '/user/travel-logs': typeof UserTravelLogsRoute
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
   '/info/contact': typeof InfoContactLazyRoute
@@ -855,9 +857,7 @@ export interface FileRoutesById {
   '/legal/cookies': typeof LegalCookiesLazyRoute
   '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
   '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
-  '/travel-logs/create': typeof TravelLogsCreateLazyRoute
   '/user/profile': typeof UserProfileLazyRoute
-  '/user/travel-logs': typeof UserTravelLogsLazyRoute
   '/admin/': typeof AdminIndexRoute
   '/employers/': typeof EmployersIndexRoute
   '/guides/': typeof GuidesIndexRoute
@@ -942,9 +942,11 @@ export interface FileRouteTypes {
     | '/tools/car-sale'
     | '/tools/checklist'
     | '/travel-logs/$logId'
+    | '/travel-logs/create'
     | '/travel/$planId'
     | '/trip/join'
     | '/user'
+    | '/user/travel-logs'
     | '/users/$uid'
     | '/info/about'
     | '/info/contact'
@@ -952,9 +954,7 @@ export interface FileRouteTypes {
     | '/legal/cookies'
     | '/legal/privacy-policy'
     | '/legal/terms-of-service'
-    | '/travel-logs/create'
     | '/user/profile'
-    | '/user/travel-logs'
     | '/admin/'
     | '/employers/'
     | '/guides/'
@@ -1031,9 +1031,11 @@ export interface FileRouteTypes {
     | '/tools/car-sale'
     | '/tools/checklist'
     | '/travel-logs/$logId'
+    | '/travel-logs/create'
     | '/travel/$planId'
     | '/trip/join'
     | '/user'
+    | '/user/travel-logs'
     | '/users/$uid'
     | '/info/about'
     | '/info/contact'
@@ -1041,9 +1043,7 @@ export interface FileRouteTypes {
     | '/legal/cookies'
     | '/legal/privacy-policy'
     | '/legal/terms-of-service'
-    | '/travel-logs/create'
     | '/user/profile'
-    | '/user/travel-logs'
     | '/admin'
     | '/employers'
     | '/guides'
@@ -1126,9 +1126,11 @@ export interface FileRouteTypes {
     | '/tools/car-sale'
     | '/tools/checklist'
     | '/travel-logs/$logId'
+    | '/travel-logs/create'
     | '/travel/$planId'
     | '/trip/join'
     | '/user/_layout'
+    | '/user/travel-logs'
     | '/users/$uid'
     | '/info/about'
     | '/info/contact'
@@ -1136,9 +1138,7 @@ export interface FileRouteTypes {
     | '/legal/cookies'
     | '/legal/privacy-policy'
     | '/legal/terms-of-service'
-    | '/travel-logs/create'
     | '/user/profile'
-    | '/user/travel-logs'
     | '/admin/'
     | '/employers/'
     | '/guides/'
@@ -1208,9 +1208,11 @@ export interface RootRouteChildren {
   ToolsCarSaleRoute: typeof ToolsCarSaleRoute
   ToolsChecklistRoute: typeof ToolsChecklistRoute
   TravelLogsLogIdRoute: typeof TravelLogsLogIdRoute
+  TravelLogsCreateRoute: typeof TravelLogsCreateRoute
   TravelPlanIdRoute: typeof TravelPlanIdRoute
   TripJoinRoute: typeof TripJoinRoute
   UserLayoutRoute: typeof UserLayoutRoute
+  UserTravelLogsRoute: typeof UserTravelLogsRoute
   UsersUidRoute: typeof UsersUidRoute
   InfoAboutLazyRoute: typeof InfoAboutLazyRoute
   InfoContactLazyRoute: typeof InfoContactLazyRoute
@@ -1218,9 +1220,7 @@ export interface RootRouteChildren {
   LegalCookiesLazyRoute: typeof LegalCookiesLazyRoute
   LegalPrivacyPolicyLazyRoute: typeof LegalPrivacyPolicyLazyRoute
   LegalTermsOfServiceLazyRoute: typeof LegalTermsOfServiceLazyRoute
-  TravelLogsCreateLazyRoute: typeof TravelLogsCreateLazyRoute
   UserProfileLazyRoute: typeof UserProfileLazyRoute
-  UserTravelLogsLazyRoute: typeof UserTravelLogsLazyRoute
   EmployersIndexRoute: typeof EmployersIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
   QuestionsIndexRoute: typeof QuestionsIndexRoute
@@ -1692,7 +1692,7 @@ declare module '@tanstack/react-router' {
       id: '/travel-logs/create'
       path: '/travel-logs/create'
       fullPath: '/travel-logs/create'
-      preLoaderRoute: typeof TravelLogsCreateLazyRouteImport
+      preLoaderRoute: typeof TravelLogsCreateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/travel/': {
@@ -1741,7 +1741,7 @@ declare module '@tanstack/react-router' {
       id: '/user/travel-logs'
       path: '/user/travel-logs'
       fullPath: '/user/travel-logs'
-      preLoaderRoute: typeof UserTravelLogsLazyRouteImport
+      preLoaderRoute: typeof UserTravelLogsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/users/$uid': {
@@ -2046,9 +2046,11 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsCarSaleRoute: ToolsCarSaleRoute,
   ToolsChecklistRoute: ToolsChecklistRoute,
   TravelLogsLogIdRoute: TravelLogsLogIdRoute,
+  TravelLogsCreateRoute: TravelLogsCreateRoute,
   TravelPlanIdRoute: TravelPlanIdRoute,
   TripJoinRoute: TripJoinRoute,
   UserLayoutRoute: UserLayoutRoute,
+  UserTravelLogsRoute: UserTravelLogsRoute,
   UsersUidRoute: UsersUidRoute,
   InfoAboutLazyRoute: InfoAboutLazyRoute,
   InfoContactLazyRoute: InfoContactLazyRoute,
@@ -2056,9 +2058,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalCookiesLazyRoute: LegalCookiesLazyRoute,
   LegalPrivacyPolicyLazyRoute: LegalPrivacyPolicyLazyRoute,
   LegalTermsOfServiceLazyRoute: LegalTermsOfServiceLazyRoute,
-  TravelLogsCreateLazyRoute: TravelLogsCreateLazyRoute,
   UserProfileLazyRoute: UserProfileLazyRoute,
-  UserTravelLogsLazyRoute: UserTravelLogsLazyRoute,
   EmployersIndexRoute: EmployersIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
   QuestionsIndexRoute: QuestionsIndexRoute,

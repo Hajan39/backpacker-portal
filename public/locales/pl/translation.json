@@ -49,7 +49,9 @@
     "callback": {
       "completing": "Kończenie logowania...",
       "error": "Uwierzytelnianie nie powiodło się",
-      "redirecting": "Przekierowanie na stronę główną za {{seconds}} s..."
+      "redirecting": "Przekierowanie na stronę główną za {{seconds}} s...",
+      "confirmedTitle": "Twój e-mail jest potwierdzony",
+      "confirmedHint": "Link został otwarty w innej przeglądarce. Zaloguj się e-mailem i hasłem."
     },
     "confirmPassword": "Potwierdź hasło",
     "confirmPasswordPlaceholder": "Potwierdź swoje hasło",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "Konto z tym adresem e-mail już istnieje.",
       "rateLimit": "Zbyt wiele żądań. Odczekaj chwilę i spróbuj ponownie.",
       "weakPassword": "To hasło jest słabe lub pochodzi z wycieku danych. Wybierz inne.",
-      "captchaFailed": "Nie udało się sprawdzić, że nie jesteś robotem. Spróbuj ponownie lub wyłącz blokowanie reklam."
+      "captchaFailed": "Nie udało się sprawdzić, że nie jesteś robotem. Spróbuj ponownie lub wyłącz blokowanie reklam.",
+      "samePassword": "Nowe hasło musi być inne niż obecne.",
+      "passwordNotChanged": "Nie udało się zmienić hasła. Spróbuj ponownie."
     },
     "forgotPassword": "Nie pamiętasz hasła?",
     "forgotPasswordDescription": "Wpisz swój adres e-mail, a wyślemy Ci link do zresetowania hasła.",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "Ten link do resetu hasła już nie działa. Poproś o nowy.",
     "requestNewLink": "Poproś o nowy link",
     "resetPasswordTitle": "Reset hasła",
-    "togglePasswordVisibility": "Pokaż hasło"
+    "togglePasswordVisibility": "Pokaż hasło",
+    "verificationHint": "Wysłaliśmy ci e-mail z linkiem. Jeśli nic nie przyjdzie, zajrzyj do spamu. Jeśli masz już konto, zaloguj się albo ustaw nowe hasło."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "Coś poszło nie tak",
     "route": {
       "message": "Przepraszamy, na tej stronie wystąpił nieoczekiwany błąd."
-    }
+    },
+    "loadFailed": "Nie udało się tego wczytać. Sprawdź połączenie i spróbuj ponownie."
   },
   "faq": {
     "future": {
@@ -758,7 +764,8 @@
         "title": "np. Recepcjonista hotelowy"
       },
       "submit": "Opublikuj ofertę",
-      "title": "Nowa oferta pracy"
+      "title": "Nowa oferta pracy",
+      "categoryRequired": "Wybierz kategorię."
     },
     "createNew": "Dodaj ofertę",
     "description": {

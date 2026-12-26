@@ -49,7 +49,9 @@
     "callback": {
       "completing": "Inloggen afronden...",
       "error": "Verificatie mislukt",
-      "redirecting": "Je wordt over {{seconds}} seconden doorgestuurd naar de homepage..."
+      "redirecting": "Je wordt over {{seconds}} seconden doorgestuurd naar de homepage...",
+      "confirmedTitle": "Je e-mailadres is bevestigd",
+      "confirmedHint": "Je hebt de link in een andere browser geopend. Log in met je e-mailadres en wachtwoord."
     },
     "confirmPassword": "Bevestig wachtwoord",
     "confirmPasswordPlaceholder": "Bevestig je wachtwoord",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "Er bestaat al een account met dit e-mailadres.",
       "rateLimit": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
       "weakPassword": "Dit wachtwoord is zwak of komt voor in een datalek. Kies een ander wachtwoord.",
-      "captchaFailed": "We konden niet controleren dat je geen robot bent. Probeer het opnieuw of zet je adblocker uit."
+      "captchaFailed": "We konden niet controleren dat je geen robot bent. Probeer het opnieuw of zet je adblocker uit.",
+      "samePassword": "Het nieuwe wachtwoord moet anders zijn dan het huidige.",
+      "passwordNotChanged": "Het wachtwoord kon niet worden gewijzigd. Probeer het opnieuw."
     },
     "forgotPassword": "Wachtwoord vergeten?",
     "forgotPasswordDescription": "Vul je e-mailadres in en we sturen je een link om je wachtwoord opnieuw in te stellen.",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "Deze link om je wachtwoord te resetten werkt niet meer. Vraag een nieuwe aan.",
     "requestNewLink": "Nieuwe link aanvragen",
     "resetPasswordTitle": "Wachtwoord resetten",
-    "togglePasswordVisibility": "Wachtwoord tonen"
+    "togglePasswordVisibility": "Wachtwoord tonen",
+    "verificationHint": "We hebben je een e-mail met een link gestuurd. Komt er niets aan, kijk dan in je spammap. Heb je al een account, log dan in of kies een nieuw wachtwoord."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "Er ging iets mis",
     "route": {
       "message": "Sorry, er is een onverwachte fout opgetreden op deze pagina."
-    }
+    },
+    "loadFailed": "Laden is niet gelukt. Controleer je verbinding en probeer het opnieuw."
   },
   "faq": {
     "future": {
@@ -758,7 +764,8 @@
         "title": "bijv. Hotelreceptionist"
       },
       "submit": "Vacature aanmaken",
-      "title": "Nieuwe vacature aanmaken"
+      "title": "Nieuwe vacature aanmaken",
+      "categoryRequired": "Kies een categorie."
     },
     "createNew": "Vacature toevoegen",
     "description": {
