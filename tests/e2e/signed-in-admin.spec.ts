@@ -518,16 +518,20 @@ test("a link to a trip shows what it should, until it ends", async () => {
   const seen = await read(secret);
   // No numbers of accounts, no money, no people.
   expect(Object.keys(seen).sort()).toEqual([
+    "budget",
     "by",
     "changed_at",
     "destinations",
     "end_date",
     "expires_at",
     "notes",
+    "rides",
     "start_date",
     "stops",
     "title",
   ]);
+  // Money and rides only when the owner turned them on for links.
+  expect(seen).toMatchObject({ budget: null, rides: [] });
   for (const wrong of [id, "", null, `${secret}0`, String(secret).toUpperCase()]) {
     expect(await read(wrong)).toBeNull();
   }
