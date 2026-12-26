@@ -26,7 +26,7 @@ export function AdminLink({
     staleTime: Number.POSITIVE_INFINITY,
   });
   return admin ? (
-    <Link className={className} onClick={onClick} to="/admin/setup">
+    <Link className={className} onClick={onClick} to="/admin">
       <ShieldCheck aria-hidden="true" className={iconClassName} />
       <span>{t("user.administration")}</span>
     </Link>

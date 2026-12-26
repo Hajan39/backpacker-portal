@@ -1469,6 +1469,7 @@
           "alerts": "What you search for: things, jobs and rides. Only you see it.",
           "loans": "Gear you lend or borrow: the days, the price, your request, the handover note and photos of the condition. Only the two people see them; everyone else sees only which days are taken. After you delete your account, the other person keeps the record of the loan without your profile, and your photos are deleted.",
           "reports": "What you report: the reason, your words and a copy of the thing as it was. Only moderators see it. It is deleted a year after the decision; after you delete your account it stays without your name.",
+          "moderation": "When administrators hide something of yours or block your account: what, when, why and who decided. We keep the record for three years; after you delete your account it stays without your name.",
           "trust": "Ratings after a finished sale or loan. Everybody sees them, but not who wrote them. How many deals you have finished is shown only if you switch it on.",
           "employerChecks": "What you send us to show that you act for a business. Only you and the moderators see it; the public sees only the date of the check. It is deleted when you withdraw it or delete your account. Of every decision we keep the name of the business.",
           "trips": "Trips you plan: the dates, stops, notes and costs you enter, who is on the plan and in which role, and who changed what. Only the people on the plan see them unless you make the plan public or create a link; a link shows a part of it, ends by itself and you can end it earlier. An emergency contact is visible to you alone; ask that person before you enter them. All of it is deleted with the plan or your account.",
@@ -2208,7 +2209,14 @@
     "verification_new": "An employer is waiting for a check",
     "verification_done": "The check of {{title}} is finished",
     "answer_new": "Somebody answered your question {{title}}",
-    "answer_accepted": "Your answer to {{title}} was chosen as the solution"
+    "answer_accepted": "Your answer to {{title}} was chosen as the solution",
+    "content_hidden": "We hid {{title}}. Reason: {{reason}}. If you disagree, write to us.",
+    "content_restored": "{{title}} is back on the site",
+    "content_released": "{{title}} is no longer hidden, you can publish it again",
+    "account_blocked": "Your account is blocked. Reason: {{reason}}. If you disagree, write to us.",
+    "account_unblocked": "Your account is no longer blocked",
+    "profile_cleaned": "We removed a part of your profile. Reason: {{reason}}",
+    "admin_role": "The administrators of the site have changed"
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",
@@ -2250,5 +2258,13 @@
     "safety": "Safety on the road",
     "questions": "Questions and answers",
     "stories": "Travel Stories"
+  },
+  "blockedAccount": {
+    "forever": "Your account is blocked.",
+    "until": "Your account is blocked until {{date}}.",
+    "reason": "Reason: {{reason}}",
+    "what": "You can read the site, but not write or publish anything. In the settings you can download your data or delete the account.",
+    "contact": "Write to us",
+    "hidden": "The administrators have hidden this, so it cannot be published. Write to us."
   }
 }

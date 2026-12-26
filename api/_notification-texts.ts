@@ -47,6 +47,15 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "Ověření firmy {{title}} je hotové",
     answer_new: "Na vaši otázku {{title}} někdo odpověděl",
     answer_accepted: "Vaše odpověď na {{title}} byla vybrána jako řešení",
+    content_hidden:
+      "Skryli jsme {{title}}. Důvod: {{reason}}. Nesouhlasíte? Napište nám.",
+    content_restored: "{{title}} je zase na webu",
+    content_released: "{{title}} už není skryté a můžete to znovu zveřejnit",
+    account_blocked:
+      "Váš účet je zablokovaný. Důvod: {{reason}}. Nesouhlasíte? Napište nám.",
+    account_unblocked: "Váš účet je odblokovaný",
+    profile_cleaned: "Smazali jsme část vašeho profilu. Důvod: {{reason}}",
+    admin_role: "Změnila se práva správců webu",
     open: "Otevřít",
     reason:
       "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
@@ -108,6 +117,17 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "Die Prüfung von {{title}} ist fertig",
     answer_new: "Jemand hat deine Frage {{title}} beantwortet",
     answer_accepted: "Deine Antwort auf {{title}} wurde als Lösung ausgewählt",
+    content_hidden:
+      "Wir haben „{{title}}“ ausgeblendet. Grund: {{reason}}. Nicht einverstanden? Schreib uns.",
+    content_restored: "„{{title}}“ ist wieder auf der Website",
+    content_released:
+      "„{{title}}“ ist nicht mehr ausgeblendet, du kannst es wieder veröffentlichen",
+    account_blocked:
+      "Dein Konto ist gesperrt. Grund: {{reason}}. Nicht einverstanden? Schreib uns.",
+    account_unblocked: "Dein Konto ist nicht mehr gesperrt",
+    profile_cleaned:
+      "Wir haben einen Teil deines Profils entfernt. Grund: {{reason}}",
+    admin_role: "Die Administratoren der Website haben sich geändert",
     open: "Öffnen",
     reason:
       "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
@@ -164,6 +184,15 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "The check of {{title}} is finished",
     answer_new: "Somebody answered your question {{title}}",
     answer_accepted: "Your answer to {{title}} was chosen as the solution",
+    content_hidden:
+      "We hid {{title}}. Reason: {{reason}}. If you disagree, write to us.",
+    content_restored: "{{title}} is back on the site",
+    content_released: "{{title}} is no longer hidden, you can publish it again",
+    account_blocked:
+      "Your account is blocked. Reason: {{reason}}. If you disagree, write to us.",
+    account_unblocked: "Your account is no longer blocked",
+    profile_cleaned: "We removed a part of your profile. Reason: {{reason}}",
+    admin_role: "The administrators of the site have changed",
     open: "Open",
     reason: "You get this because someone reacted to you on Backpacker Portal.",
     stop: "Stop these emails",
@@ -220,6 +249,16 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "La comprobación de {{title}} ha terminado",
     answer_new: "Alguien respondió a tu pregunta {{title}}",
     answer_accepted: "Tu respuesta a {{title}} fue elegida como solución",
+    content_hidden:
+      "Hemos ocultado {{title}}. Motivo: {{reason}}. Si no estás de acuerdo, escríbenos.",
+    content_restored: "{{title}} vuelve a estar en el sitio",
+    content_released: "{{title}} ya no está oculto, puedes volver a publicarlo",
+    account_blocked:
+      "Tu cuenta está bloqueada. Motivo: {{reason}}. Si no estás de acuerdo, escríbenos.",
+    account_unblocked: "Tu cuenta ya no está bloqueada",
+    profile_cleaned:
+      "Hemos eliminado una parte de tu perfil. Motivo: {{reason}}",
+    admin_role: "Han cambiado los administradores del sitio",
     open: "Abrir",
     reason:
       "Recibes este correo porque alguien te ha respondido en Backpacker Portal.",
@@ -280,6 +319,16 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "La vérification de {{title}} est terminée",
     answer_new: "Quelqu'un a répondu à ta question {{title}}",
     answer_accepted: "Ta réponse à {{title}} a été choisie comme solution",
+    content_hidden:
+      "Nous avons masqué {{title}}. Motif : {{reason}}. Pas d'accord ? Écris-nous.",
+    content_restored: "{{title}} est de retour sur le site",
+    content_released: "{{title}} n'est plus masqué, tu peux le republier",
+    account_blocked:
+      "Ton compte est bloqué. Motif : {{reason}}. Pas d'accord ? Écris-nous.",
+    account_unblocked: "Ton compte n'est plus bloqué",
+    profile_cleaned:
+      "Nous avons supprimé une partie de ton profil. Motif : {{reason}}",
+    admin_role: "Les administrateurs du site ont changé",
     open: "Ouvrir",
     reason:
       "Tu reçois cet e-mail parce que quelqu'un t'a répondu sur Backpacker Portal.",
@@ -344,6 +393,16 @@ export const notificationTexts: Record<string, Texts> = {
     answer_new: "Qualcuno ha risposto alla tua domanda {{title}}",
     answer_accepted:
       "La tua risposta a {{title}} è stata scelta come soluzione",
+    content_hidden:
+      "Abbiamo nascosto {{title}}. Motivo: {{reason}}. Se non sei d'accordo, scrivici.",
+    content_restored: "{{title}} è di nuovo sul sito",
+    content_released: "{{title}} non è più nascosto, puoi pubblicarlo di nuovo",
+    account_blocked:
+      "Il tuo account è bloccato. Motivo: {{reason}}. Se non sei d'accordo, scrivici.",
+    account_unblocked: "Il tuo account non è più bloccato",
+    profile_cleaned:
+      "Abbiamo rimosso una parte del tuo profilo. Motivo: {{reason}}",
+    admin_role: "Gli amministratori del sito sono cambiati",
     open: "Apri",
     reason:
       "Ricevi questa e-mail perché qualcuno ti ha risposto su Backpacker Portal.",
@@ -402,6 +461,16 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "{{title}}の確認が終わりました",
     answer_new: "質問「{{title}}」に回答がありました",
     answer_accepted: "「{{title}}」へのあなたの回答が解決策に選ばれました",
+    content_hidden:
+      "「{{title}}」を非表示にしました。理由：{{reason}}。異議がある場合はご連絡ください。",
+    content_restored: "「{{title}}」がサイトに再び表示されました",
+    content_released:
+      "「{{title}}」の非表示が解除されました。もう一度公開できます",
+    account_blocked:
+      "アカウントが停止されています。理由：{{reason}}。異議がある場合はご連絡ください。",
+    account_unblocked: "アカウントの停止が解除されました",
+    profile_cleaned: "プロフィールの一部を削除しました。理由：{{reason}}",
+    admin_role: "サイトの管理者が変更されました",
     open: "開く",
     reason:
       "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
@@ -458,6 +527,15 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "{{title}} 확인이 끝났어요",
     answer_new: "{{title}} 질문에 답변이 달렸어요",
     answer_accepted: "{{title}}에 쓴 답변이 해결책으로 뽑혔어요",
+    content_hidden:
+      "{{title}} 게시물을 숨겼습니다. 사유: {{reason}}. 동의하지 않으면 저희에게 문의해 주세요.",
+    content_restored: "{{title}} 게시물이 다시 표시됩니다",
+    content_released: "{{title}} 숨김이 해제되어 다시 게시할 수 있습니다",
+    account_blocked:
+      "계정이 차단되었습니다. 사유: {{reason}}. 동의하지 않으면 저희에게 문의해 주세요.",
+    account_unblocked: "계정 차단이 해제되었습니다",
+    profile_cleaned: "프로필 일부를 삭제했습니다. 사유: {{reason}}",
+    admin_role: "사이트 관리자가 변경되었습니다",
     open: "열기",
     reason:
       "Backpacker Portal에서 누군가 회원님에게 반응해서 보내드리는 메일이에요.",
@@ -516,6 +594,17 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "De controle van {{title}} is klaar",
     answer_new: "Iemand beantwoordde je vraag {{title}}",
     answer_accepted: "Je antwoord op {{title}} is als oplossing gekozen",
+    content_hidden:
+      "We hebben {{title}} verborgen. Reden: {{reason}}. Niet mee eens? Schrijf ons.",
+    content_restored: "{{title}} staat weer op de site",
+    content_released:
+      "{{title}} is niet meer verborgen, je kunt het weer publiceren",
+    account_blocked:
+      "Je account is geblokkeerd. Reden: {{reason}}. Niet mee eens? Schrijf ons.",
+    account_unblocked: "Je account is niet meer geblokkeerd",
+    profile_cleaned:
+      "We hebben een deel van je profiel verwijderd. Reden: {{reason}}",
+    admin_role: "De beheerders van de site zijn gewijzigd",
     open: "Openen",
     reason:
       "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
@@ -577,6 +666,16 @@ export const notificationTexts: Record<string, Texts> = {
     answer_new: "Ktoś odpowiedział na twoje pytanie {{title}}",
     answer_accepted:
       "Twoja odpowiedź na {{title}} została wybrana jako rozwiązanie",
+    content_hidden:
+      "Ukryliśmy {{title}}. Powód: {{reason}}. Nie zgadzasz się? Napisz do nas.",
+    content_restored: "{{title}} znów jest na stronie",
+    content_released:
+      "{{title}} nie jest już ukryte, możesz opublikować to ponownie",
+    account_blocked:
+      "Twoje konto jest zablokowane. Powód: {{reason}}. Nie zgadzasz się? Napisz do nas.",
+    account_unblocked: "Twoje konto nie jest już zablokowane",
+    profile_cleaned: "Usunęliśmy część Twojego profilu. Powód: {{reason}}",
+    admin_role: "Zmienili się administratorzy strony",
     open: "Otwórz",
     reason:
       "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
@@ -634,6 +733,15 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "A verificação de {{title}} terminou",
     answer_new: "Alguém respondeu à sua pergunta {{title}}",
     answer_accepted: "Sua resposta a {{title}} foi escolhida como solução",
+    content_hidden:
+      "Ocultámos {{title}}. Motivo: {{reason}}. Se não concordas, escreve-nos.",
+    content_restored: "{{title}} está de volta ao site",
+    content_released: "{{title}} já não está oculto, podes voltar a publicá-lo",
+    account_blocked:
+      "A tua conta está bloqueada. Motivo: {{reason}}. Se não concordas, escreve-nos.",
+    account_unblocked: "A tua conta já não está bloqueada",
+    profile_cleaned: "Removemos uma parte do teu perfil. Motivo: {{reason}}",
+    admin_role: "Os administradores do site mudaram",
     open: "Abrir",
     reason:
       "Você recebeu este e-mail porque alguém interagiu com você no Backpacker Portal.",
@@ -691,6 +799,16 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "Проверка компании {{title}} завершена",
     answer_new: "На твой вопрос {{title}} ответили",
     answer_accepted: "Твой ответ на {{title}} выбран решением",
+    content_hidden:
+      "Мы скрыли «{{title}}». Причина: {{reason}}. Не согласны? Напишите нам.",
+    content_restored: "«{{title}}» снова на сайте",
+    content_released:
+      "«{{title}}» больше не скрыто, вы можете опубликовать это снова",
+    account_blocked:
+      "Ваш аккаунт заблокирован. Причина: {{reason}}. Не согласны? Напишите нам.",
+    account_unblocked: "Ваш аккаунт разблокирован",
+    profile_cleaned: "Мы удалили часть вашего профиля. Причина: {{reason}}",
+    admin_role: "Изменился состав администраторов сайта",
     open: "Открыть",
     reason:
       "Ты получаешь это письмо, потому что кто-то откликнулся тебе на Backpacker Portal.",
@@ -745,6 +863,14 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "การตรวจสอบ {{title}} เสร็จแล้ว",
     answer_new: "มีคนตอบคำถาม {{title}} ของคุณ",
     answer_accepted: "คำตอบของคุณใน {{title}} ถูกเลือกเป็นคำตอบที่ใช่",
+    content_hidden:
+      "เราซ่อน {{title}} แล้ว เหตุผล: {{reason}} หากไม่เห็นด้วย เขียนถึงเราได้",
+    content_restored: "{{title}} กลับมาแสดงบนเว็บไซต์แล้ว",
+    content_released: "{{title}} ไม่ถูกซ่อนแล้ว คุณเผยแพร่ใหม่ได้",
+    account_blocked: "บัญชีของคุณถูกระงับ เหตุผล: {{reason}} หากไม่เห็นด้วย เขียนถึงเราได้",
+    account_unblocked: "บัญชีของคุณไม่ถูกระงับแล้ว",
+    profile_cleaned: "เราลบบางส่วนของโปรไฟล์คุณ เหตุผล: {{reason}}",
+    admin_role: "มีการเปลี่ยนแปลงผู้ดูแลเว็บไซต์",
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะมีคนตอบสนองต่อคุณบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
@@ -800,6 +926,15 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "{{title}} doğrulaması tamamlandı",
     answer_new: "{{title}} sorun cevaplandı",
     answer_accepted: "{{title}} için cevabın çözüm olarak seçildi",
+    content_hidden:
+      "{{title}} gizlendi. Neden: {{reason}}. Katılmıyorsan bize yaz.",
+    content_restored: "{{title}} yeniden sitede",
+    content_released: "{{title}} artık gizli değil, yeniden yayımlayabilirsin",
+    account_blocked:
+      "Hesabın engellendi. Neden: {{reason}}. Katılmıyorsan bize yaz.",
+    account_unblocked: "Hesabının engeli kaldırıldı",
+    profile_cleaned: "Profilinin bir bölümünü kaldırdık. Neden: {{reason}}",
+    admin_role: "Sitenin yöneticileri değişti",
     open: "Aç",
     reason:
       "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
@@ -857,6 +992,16 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "Đã kiểm tra xong {{title}}",
     answer_new: "Có người đã trả lời câu hỏi {{title}} của bạn",
     answer_accepted: "Câu trả lời của bạn cho {{title}} được chọn làm lời giải",
+    content_hidden:
+      "Chúng tôi đã ẩn {{title}}. Lý do: {{reason}}. Nếu bạn không đồng ý, hãy viết cho chúng tôi.",
+    content_restored: "{{title}} đã trở lại trang web",
+    content_released: "{{title}} không còn bị ẩn, bạn có thể đăng lại",
+    account_blocked:
+      "Tài khoản của bạn bị khóa. Lý do: {{reason}}. Nếu bạn không đồng ý, hãy viết cho chúng tôi.",
+    account_unblocked: "Tài khoản của bạn đã được mở khóa",
+    profile_cleaned:
+      "Chúng tôi đã xóa một phần hồ sơ của bạn. Lý do: {{reason}}",
+    admin_role: "Quản trị viên của trang web đã thay đổi",
     open: "Mở",
     reason:
       "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
@@ -911,6 +1056,15 @@ export const notificationTexts: Record<string, Texts> = {
     verification_done: "{{title}} 的核实已完成",
     answer_new: "有人回答了您的问题 {{title}}",
     answer_accepted: "您对 {{title}} 的回答被选为解决方案",
+    content_hidden:
+      "我们隐藏了“{{title}}”。原因：{{reason}}。如有异议，请联系我们。",
+    content_restored: "“{{title}}”已恢复显示",
+    content_released: "“{{title}}”已取消隐藏，你可以重新发布",
+    account_blocked:
+      "你的账号已被封禁。原因：{{reason}}。如有异议，请联系我们。",
+    account_unblocked: "你的账号已解封",
+    profile_cleaned: "我们删除了你个人资料的一部分。原因：{{reason}}",
+    admin_role: "网站管理员有变动",
     open: "打开",
     reason: "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
     stop: "不再接收此类邮件",

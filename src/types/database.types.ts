@@ -118,6 +118,18 @@ export type Database = {
           },
         ];
       };
+      account_blocks: {
+        Row: {
+          user_id: string;
+          reason: string;
+          until: string | null;
+          created_at: string;
+        };
+        // Only through admin_block_member().
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       member_blocks: {
         Row: { blocker_id: string; blocked_id: string; created_at: string };
         Insert: { blocker_id: string; blocked_id: string; created_at?: string };
@@ -2509,6 +2521,132 @@ export type Database = {
         };
         Returns: boolean;
       };
+      admin_overview: { Args: never; Returns: Json };
+      admin_members: {
+        Args: { p_search?: string; p_filter?: string; p_page?: number };
+        Returns: {
+          id: string;
+          name: string;
+          picture: string | null;
+          role: string;
+          created_at: string;
+          last_login: string | null;
+          blocked: boolean;
+          blocked_until: string | null;
+          open_reports: number;
+          total: number;
+        }[];
+      };
+      admin_member: { Args: { p_member: string }; Returns: Json };
+      admin_content: {
+        Args: {
+          p_type: string;
+          p_state?: string;
+          p_search?: string;
+          p_member?: string;
+          p_page?: number;
+        };
+        Returns: {
+          id: string;
+          owner_id: string | null;
+          owner_name: string | null;
+          title: string | null;
+          body: string | null;
+          created_at: string;
+          state: string;
+          link: string;
+          reason: string | null;
+          total: number;
+        }[];
+      };
+      admin_hide: {
+        Args: { p_type: string; p_id: string; p_reason: string };
+        Returns: undefined;
+      };
+      admin_restore: {
+        Args: { p_type: string; p_id: string; p_note?: string };
+        Returns: undefined;
+      };
+      admin_block_member: {
+        Args: {
+          p_member: string;
+          p_reason: string;
+          p_days?: number;
+          p_note?: string;
+          p_hide_content?: boolean;
+        };
+        Returns: undefined;
+      };
+      admin_unblock_member: {
+        Args: { p_member: string; p_note?: string };
+        Returns: undefined;
+      };
+      admin_set_role: {
+        Args: { p_member: string; p_role: string; p_note?: string };
+        Returns: undefined;
+      };
+      admin_clean_profile: {
+        Args: { p_member: string; p_parts: string[]; p_reason: string };
+        Returns: undefined;
+      };
+      admin_messages: {
+        Args: { p_status?: string; p_page?: number };
+        Returns: {
+          id: string;
+          name: string;
+          email: string;
+          subject: string;
+          message: string;
+          status: string;
+          user_id: string | null;
+          created_at: string;
+          total: number;
+        }[];
+      };
+      admin_set_message: {
+        Args: { p_id: string; p_status: string };
+        Returns: undefined;
+      };
+      admin_feedback: {
+        Args: { p_state?: string; p_page?: number };
+        Returns: {
+          id: string;
+          user_id: string;
+          user_name: string | null;
+          type: string;
+          category: string | null;
+          title: string;
+          description: string;
+          status: string;
+          page_url: string | null;
+          created_at: string;
+          votes: number;
+          comments: number;
+          hidden: boolean;
+          total: number;
+        }[];
+      };
+      admin_set_feedback: {
+        Args: { p_id: string; p_status: string };
+        Returns: undefined;
+      };
+      admin_history: {
+        Args: { p_member?: string; p_page?: number };
+        Returns: {
+          id: number;
+          actor_id: string | null;
+          actor_name: string | null;
+          action: string;
+          target_type: string;
+          target_id: string | null;
+          member_id: string | null;
+          member_name: string | null;
+          title: string | null;
+          note: string | null;
+          created_at: string;
+          total: number;
+        }[];
+      };
       decide_report: {
         Args: {
           p_report: string;
@@ -2516,6 +2654,7 @@ export type Database = {
           p_status: string;
           p_note?: string;
           p_take_down?: boolean;
+          p_reason?: string;
         };
         Returns: undefined;
       };

@@ -138,16 +138,19 @@ export async function decideReport(
   report: Pick<Report, "id" | "updated_at">,
   status: ReportStatus,
   note: string,
-  takeDown = false
+  /** Takes it down; its author reads this. */
+  takeDown?: string
 ): Promise<void> {
   const { error } = await supabase.rpc("decide_report", {
     p_report: report.id,
     p_seen: report.updated_at,
     p_status: status,
     p_note: note,
-    p_take_down: takeDown,
+    p_take_down: takeDown !== undefined,
+    p_reason: takeDown,
   });
   if (error) {
     throw error;
   }
+  deliverNotifications();
 }

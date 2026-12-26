@@ -1909,7 +1909,14 @@
     "verification_new": "Pracodawca czeka na sprawdzenie",
     "verification_done": "Sprawdzanie firmy {{title}} zakończone",
     "answer_new": "Ktoś odpowiedział na twoje pytanie {{title}}",
-    "answer_accepted": "Twoja odpowiedź na {{title}} została wybrana jako rozwiązanie"
+    "answer_accepted": "Twoja odpowiedź na {{title}} została wybrana jako rozwiązanie",
+    "content_hidden": "Ukryliśmy {{title}}. Powód: {{reason}}. Nie zgadzasz się? Napisz do nas.",
+    "content_restored": "{{title}} znów jest na stronie",
+    "content_released": "{{title}} nie jest już ukryte, możesz opublikować to ponownie",
+    "account_blocked": "Twoje konto jest zablokowane. Powód: {{reason}}. Nie zgadzasz się? Napisz do nas.",
+    "account_unblocked": "Twoje konto nie jest już zablokowane",
+    "profile_cleaned": "Usunęliśmy część Twojego profilu. Powód: {{reason}}",
+    "admin_role": "Zmienili się administratorzy strony"
   },
   "reviews": {
     "rate": "Jak poszło z {{name}}?",
@@ -1951,5 +1958,13 @@
     "safety": "Bezpiecznie w drodze",
     "questions": "Pytania i odpowiedzi",
     "stories": "Historie podróży"
+  },
+  "blockedAccount": {
+    "forever": "Twoje konto jest zablokowane.",
+    "until": "Twoje konto jest zablokowane do {{date}}.",
+    "reason": "Powód: {{reason}}",
+    "what": "Możesz czytać stronę, ale nie możesz pisać ani publikować. W ustawieniach pobierzesz swoje dane lub usuniesz konto.",
+    "contact": "Napisz do nas",
+    "hidden": "Administratorzy to ukryli, więc nie można tego opublikować. Napisz do nas."
   }
 }

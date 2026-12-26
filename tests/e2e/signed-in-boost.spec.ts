@@ -350,8 +350,8 @@ test("a moderator sees the orders and what needs attention", async ({
   const order = page
     .getByTestId("boost-order")
     .filter({ hasText: session.order });
-  await expect(order).toContainText("the advert was not on sale");
-  await expect(order).toContainText("return the money");
+  await expect(order).toContainText("inzerát nebyl v prodeji");
+  await expect(order).toContainText("vraťte peníze");
   expect(await problems(page)).toEqual([]);
   expectClean(page);
 });

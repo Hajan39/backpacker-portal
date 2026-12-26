@@ -1905,7 +1905,14 @@
     "verification_new": "確認を待つ雇用主がいます",
     "verification_done": "{{title}}の確認が終わりました",
     "answer_new": "質問「{{title}}」に回答がありました",
-    "answer_accepted": "「{{title}}」へのあなたの回答が解決策に選ばれました"
+    "answer_accepted": "「{{title}}」へのあなたの回答が解決策に選ばれました",
+    "content_hidden": "「{{title}}」を非表示にしました。理由：{{reason}}。異議がある場合はご連絡ください。",
+    "content_restored": "「{{title}}」がサイトに再び表示されました",
+    "content_released": "「{{title}}」の非表示が解除されました。もう一度公開できます",
+    "account_blocked": "アカウントが停止されています。理由：{{reason}}。異議がある場合はご連絡ください。",
+    "account_unblocked": "アカウントの停止が解除されました",
+    "profile_cleaned": "プロフィールの一部を削除しました。理由：{{reason}}",
+    "admin_role": "サイトの管理者が変更されました"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",
@@ -1947,5 +1954,13 @@
     "safety": "旅の安全",
     "questions": "質問と回答",
     "stories": "旅の物語"
+  },
+  "blockedAccount": {
+    "forever": "アカウントが停止されています。",
+    "until": "アカウントは{{date}}まで停止されています。",
+    "reason": "理由：{{reason}}",
+    "what": "サイトの閲覧はできますが、投稿や公開はできません。設定からデータのダウンロードやアカウントの削除ができます。",
+    "contact": "お問い合わせ",
+    "hidden": "管理者によって非表示にされたため、公開できません。お問い合わせください。"
   }
 }

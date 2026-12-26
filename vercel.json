@@ -16,6 +16,34 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/admin",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/members",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/members/:id",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/content",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/messages",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/feedback",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/log",
+      "destination": "/app.html"
+    },
+    {
       "source": "/admin/employer-reviews",
       "destination": "/app.html"
     },

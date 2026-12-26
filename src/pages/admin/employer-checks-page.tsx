@@ -1,13 +1,12 @@
 /**
- * Who acts for which business, and adverts worth a look. English only, like
- * the rest of the admin. What counts as evidence: docs/employer-checks.md.
+ * Who acts for which business, and adverts worth a look. What counts as evidence: docs/employer-checks.md.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { AdminNav } from "@/components/admin/admin-nav";
-import { PageLayout } from "@/components/common/page-layout";
-import { SEOHead } from "@/components/seo/seo-head";
+import { AdminPage } from "@/components/admin/admin-page";
+import { czechDate } from "@/components/admin/admin-texts";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -23,16 +22,29 @@ import {
   listEmployerChecks,
 } from "@/services/employers/employer-checks-service";
 import { sendReport } from "@/services/trust/trust-service";
-import { formatDate } from "@/utils/format-date";
 import { countryName } from "@/utils/job-format";
 
 const SIGNALS: Record<string, string> = {
-  same_text: "The same text is used for another business or by another member",
-  same_contact: "The same contact is in adverts of other members",
-  asks_for_money: "Words that often mean a demand for money or documents",
-  name_of_checked_employer:
-    "Carries the name of a checked employer, but its author is somebody else",
-  reported: "Open reports from members",
+  same_text: "Stejný text má i jiná firma nebo jiný člen",
+  same_contact: "Stejný kontakt je v inzerátech jiných členů",
+  asks_for_money: "Slova, která často znamenají vymáhání peněz nebo dokladů",
+  name_of_checked_employer: "Nese jméno ověřené firmy, ale psal ho někdo jiný",
+  reported: "Otevřená nahlášení od členů",
+};
+
+const STATUSES: Record<CheckStatus, string> = {
+  pending: "Čekají",
+  approved: "Ověřené",
+  rejected: "Zamítnuté",
+  revoked: "Odebrané",
+};
+const EVENTS: Record<string, string> = {
+  requested: "žádost",
+  changed: "úprava žádosti",
+  approved: "schváleno",
+  rejected: "zamítnuto",
+  revoked: "ověření odebráno",
+  withdrawn: "žádost stažena",
 };
 
 const LINK = "break-all text-primary underline underline-offset-2";
@@ -49,8 +61,10 @@ function CheckItem({
   const decide = useMutation({
     mutationFn: (status: Exclude<CheckStatus, "pending">) =>
       decideEmployerCheck(check, status, reason),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["employer-checks"] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["employer-checks"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-overview"] });
+    },
   });
   const button = (
     status: Exclude<CheckStatus, "pending">,
@@ -69,16 +83,20 @@ function CheckItem({
   return (
     <Card className="gap-3 p-4" data-testid="employer-check">
       <h3 className="wrap-anywhere font-semibold text-lg">
-        {check.name}, {check.town}, {countryName(check.country_code, "en")}
+        {check.name}, {check.town}, {countryName(check.country_code, "cs")}
       </h3>
       <p className="text-muted-foreground text-sm">
-        <a className={LINK} href={`/users/${check.member_id}`}>
-          The member
-        </a>{" "}
-        says they are: {check.position}
+        <Link
+          className={LINK}
+          params={{ id: check.member_id }}
+          to="/admin/members/$id"
+        >
+          Člen
+        </Link>{" "}
+        uvádí svou pozici: {check.position}
       </p>
       <dl className="space-y-1 text-sm">
-        <dt className="font-medium">Register</dt>
+        <dt className="font-medium">Rejstřík</dt>
         <dd>
           <a
             className={LINK}
@@ -91,7 +109,7 @@ function CheckItem({
         </dd>
         {check.website && (
           <>
-            <dt className="font-medium">Website</dt>
+            <dt className="font-medium">Web</dt>
             <dd>
               <a
                 className={LINK}
@@ -106,7 +124,7 @@ function CheckItem({
         )}
         {check.note && (
           <>
-            <dt className="font-medium">How to ask the business</dt>
+            <dt className="font-medium">Jak se firmy zeptat</dt>
             <dd className="wrap-anywhere whitespace-pre-line">{check.note}</dd>
           </>
         )}
@@ -114,7 +132,8 @@ function CheckItem({
       <ul className="text-foreground text-sm">
         {history.map((event) => (
           <li className="wrap-anywhere" key={event.id}>
-            {formatDate(event.created_at)}: {event.action}
+            {czechDate(event.created_at)}:{" "}
+            {EVENTS[event.action] ?? event.action}
             {event.reason && `, ${event.reason}`}
           </li>
         ))}
@@ -123,7 +142,7 @@ function CheckItem({
         <>
           <label className="block text-sm">
             <span className="font-medium">
-              Reason (the member reads it; needed unless you approve)
+              Důvod (člen ho uvidí; bez něj jde jen schválit)
             </span>
             <input
               className="mt-1 h-11 w-full rounded-md border border-input bg-card px-3 text-base sm:text-sm"
@@ -135,18 +154,18 @@ function CheckItem({
           {decide.isError && (
             <p className="text-danger text-sm" role="alert">
               {(decide.error as { code?: string }).code === "P0002"
-                ? "This changed meanwhile, or it is your own request. Load the page again."
-                : `Saving failed (${checkProblem(decide.error)}).`}
+                ? "Mezitím se to změnilo, nebo je to vaše vlastní žádost. Načtěte stránku znovu."
+                : `Uložení se nepovedlo (${checkProblem(decide.error)}).`}
             </p>
           )}
           <div className="flex flex-wrap gap-2">
             {check.status === "pending" ? (
               <>
-                {button("approved", "Approve", "primary")}
-                {button("rejected", "Reject", "outline")}
+                {button("approved", "Schválit", "primary")}
+                {button("rejected", "Zamítnout", "outline")}
               </>
             ) : (
-              button("revoked", "Revoke", "outline")
+              button("revoked", "Odebrat ověření", "outline")
             )}
           </div>
         </>
@@ -164,8 +183,8 @@ function Signals() {
     mutationFn: ({ id, why }: { id: string; why: string }) =>
       sendReport("job", id, "scam", why),
     onSuccess: (isNew) =>
-      toast.success(isNew ? "Added to the reports" : "You have reported it"),
-    onError: () => toast.error("That did not work"),
+      toast.success(isNew ? "Přidáno mezi nahlášení" : "Už jste to nahlásili"),
+    onError: () => toast.error("Nepovedlo se to"),
   });
   const jobs = new Map<string, JobSignal[]>();
   for (const row of data ?? []) {
@@ -173,18 +192,18 @@ function Signals() {
   }
   return (
     <section className="mt-10">
-      <h2 className="font-semibold text-xl">Adverts worth a look</h2>
+      <h2 className="font-semibold text-xl">Inzeráty, na které se podívat</h2>
       <p className="mb-4 text-foreground text-sm">
-        Found by simple rules in adverts written by members. Nothing happens to
-        them on its own; open a case to decide in Reports.
+        Našla je jednoduchá pravidla v inzerátech od členů. Samo se s nimi nic
+        nestane. O případu rozhodnete v části Nahlášení.
       </p>
-      {isPending && <p>Loading...</p>}
+      {isPending && <p>Načítám...</p>}
       {isError && (
         <p className="text-danger" role="alert">
-          The adverts could not be loaded.
+          Inzeráty se nepodařilo načíst.
         </p>
       )}
-      {data?.length === 0 && <p>Nothing here.</p>}
+      {data?.length === 0 && <p>Nic tu není.</p>}
       <ul className="space-y-4">
         {[...jobs].map(([id, rows]) => {
           const why = rows.map(
@@ -214,7 +233,7 @@ function Signals() {
                     type="button"
                     variant="outline"
                   >
-                    Open a case
+                    Založit případ
                   </Button>
                 </div>
               </Card>
@@ -237,10 +256,8 @@ const EmployerChecksPage: React.FC = () => {
     },
   });
   return (
-    <PageLayout maxWidth="lg" title="Employers">
-      <SEOHead description="Employer checks" noIndex title="Employers" />
-      <AdminNav />
-      <h2 className="mb-4 font-semibold text-xl">Who acts for a business</h2>
+    <AdminPage title="Ověření firem">
+      <h2 className="mb-4 font-semibold text-xl">Kdo jedná za firmu</h2>
       <div className="mb-4 flex flex-wrap gap-2">
         {CHECK_STATUSES.map((value) => (
           <Button
@@ -250,17 +267,17 @@ const EmployerChecksPage: React.FC = () => {
             type="button"
             variant={status === value ? "primary" : "outline"}
           >
-            {value.charAt(0).toUpperCase() + value.slice(1)}
+            {STATUSES[value]}
           </Button>
         ))}
       </div>
-      {isPending && <p>Loading...</p>}
+      {isPending && <p>Načítám...</p>}
       {isError && (
         <p className="text-danger" role="alert">
-          The requests could not be loaded.
+          Žádosti se nepodařilo načíst.
         </p>
       )}
-      {data?.checks.length === 0 && <p>Nothing here.</p>}
+      {data?.checks.length === 0 && <p>Nic tu není.</p>}
       <div className="space-y-4">
         {data?.checks.map((check) => (
           <CheckItem
@@ -273,7 +290,7 @@ const EmployerChecksPage: React.FC = () => {
         ))}
       </div>
       <Signals />
-    </PageLayout>
+    </AdminPage>
   );
 };
 

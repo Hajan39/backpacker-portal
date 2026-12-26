@@ -3,6 +3,19 @@ import type { Database } from "@/types/database.types";
 
 /** Window event: the member has written more than the limits allow. */
 export const TOO_MANY_WRITES = "too-many-writes";
+/** Window event: administrators blocked the account or hid this one thing. */
+export const REFUSED_BY_ADMINS = "refused-by-admins";
+const BY_ADMINS = ["account_blocked", "hidden_by_moderator"];
+
+/** Reads a copy, so whoever asked still gets the whole answer. */
+async function tellAboutRefusal(response: Response) {
+  const body = await response.json().catch(() => null);
+  if (BY_ADMINS.includes(body?.message)) {
+    window.dispatchEvent(
+      new CustomEvent(REFUSED_BY_ADMINS, { detail: body.message })
+    );
+  }
+}
 
 // Supabase configuration
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -81,6 +94,13 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
             typeof window !== "undefined"
           ) {
             window.dispatchEvent(new Event(TOO_MANY_WRITES));
+          }
+          if (
+            response.status === 403 &&
+            String(url).includes("/rest/v1/") &&
+            typeof window !== "undefined"
+          ) {
+            tellAboutRefusal(response.clone());
           }
           return response;
         })

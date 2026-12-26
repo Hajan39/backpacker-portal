@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { SEOHead } from "@/components/seo/seo-head";
+import { AdminPage } from "@/components/admin/admin-page";
+import { czechDate } from "@/components/admin/admin-texts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -35,17 +36,16 @@ import {
   type ImportStats,
   reimportJob,
 } from "@/services/jobs/imported-jobs-service";
-import { formatDate } from "@/utils/format-date";
 
 function StatusBadge({ status }: { status: ImportedJob["status"] }) {
   const variants: Record<
     ImportedJob["status"],
     { color: string; label: string }
   > = {
-    pending: { color: "bg-warning-soft text-warning", label: "Pending" },
-    imported: { color: "bg-success-soft text-success", label: "Imported" },
-    failed: { color: "bg-danger-soft text-danger", label: "Failed" },
-    skipped: { color: "bg-muted text-foreground", label: "Skipped" },
+    pending: { color: "bg-warning-soft text-warning", label: "Čeká" },
+    imported: { color: "bg-success-soft text-success", label: "Na webu" },
+    failed: { color: "bg-danger-soft text-danger", label: "Chyba" },
+    skipped: { color: "bg-muted text-foreground", label: "Vynecháno" },
   };
 
   const { color, label } = variants[status];
@@ -80,7 +80,7 @@ function StatsCard({
       <Card>
         <CardContent className="pt-4">
           <div className="font-bold text-2xl">{stats?.total || 0}</div>
-          <div className="text-muted-foreground text-sm">Total</div>
+          <div className="text-muted-foreground text-sm">Celkem</div>
         </CardContent>
       </Card>
       <Card>
@@ -88,7 +88,7 @@ function StatsCard({
           <div className="font-bold text-2xl text-warning">
             {stats?.pending || 0}
           </div>
-          <div className="text-muted-foreground text-sm">Pending</div>
+          <div className="text-muted-foreground text-sm">Čeká</div>
         </CardContent>
       </Card>
       <Card>
@@ -96,7 +96,7 @@ function StatsCard({
           <div className="font-bold text-2xl text-success">
             {stats?.imported || 0}
           </div>
-          <div className="text-muted-foreground text-sm">Imported</div>
+          <div className="text-muted-foreground text-sm">Na webu</div>
         </CardContent>
       </Card>
       <Card>
@@ -104,7 +104,7 @@ function StatsCard({
           <div className="font-bold text-2xl text-danger">
             {stats?.failed || 0}
           </div>
-          <div className="text-muted-foreground text-sm">Failed</div>
+          <div className="text-muted-foreground text-sm">Chyba</div>
         </CardContent>
       </Card>
       <Card>
@@ -112,7 +112,7 @@ function StatsCard({
           <div className="font-bold text-2xl text-muted-foreground">
             {stats?.skipped || 0}
           </div>
-          <div className="text-muted-foreground text-sm">Skipped</div>
+          <div className="text-muted-foreground text-sm">Vynecháno</div>
         </CardContent>
       </Card>
     </div>
@@ -160,7 +160,7 @@ function JobRow({
         </div>
         <StatusBadge status={job.status} />
         <div className="text-muted-foreground text-sm">
-          {formatDate(job.imported_at)}
+          {czechDate(job.imported_at)}
         </div>
         {expanded ? (
           <ChevronUp className="h-4 w-4" />
@@ -173,7 +173,7 @@ function JobRow({
           <div className="mb-4 grid gap-4 md:grid-cols-2">
             <div>
               <div className="mb-1 text-muted-foreground text-xs uppercase">
-                Source
+                Zdroj
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-sm">{job.source}</span>
@@ -191,14 +191,14 @@ function JobRow({
             </div>
             <div>
               <div className="mb-1 text-muted-foreground text-xs uppercase">
-                External ID
+                Číslo u zdroje
               </div>
               <div className="font-mono text-sm">{job.external_id}</div>
             </div>
             {rawData.category && (
               <div>
                 <div className="mb-1 text-muted-foreground text-xs uppercase">
-                  Category
+                  Obor
                 </div>
                 <div className="text-sm">{rawData.category}</div>
               </div>
@@ -206,7 +206,7 @@ function JobRow({
             {rawData.salaryText && (
               <div>
                 <div className="mb-1 text-muted-foreground text-xs uppercase">
-                  Salary
+                  Mzda
                 </div>
                 <div className="text-sm">{rawData.salaryText}</div>
               </div>
@@ -216,7 +216,7 @@ function JobRow({
           {job.description && (
             <div className="mb-4">
               <div className="mb-1 text-muted-foreground text-xs uppercase">
-                Description
+                Popis
               </div>
               <div className="max-h-32 overflow-y-auto rounded bg-card p-2 text-sm">
                 {job.description.slice(0, 500)}
@@ -228,7 +228,7 @@ function JobRow({
           {rawData.tags && rawData.tags.length > 0 && (
             <div className="mb-4">
               <div className="mb-1 text-muted-foreground text-xs uppercase">
-                Tags
+                Štítky
               </div>
               <div className="flex flex-wrap gap-1">
                 {rawData.tags.map((tag: string) => (
@@ -242,7 +242,7 @@ function JobRow({
 
           {job.error_message && (
             <div className="mb-4 rounded bg-danger-soft p-2 text-danger text-sm">
-              <strong>Error:</strong> {job.error_message}
+              <strong>Chyba:</strong> {job.error_message}
             </div>
           )}
 
@@ -263,14 +263,14 @@ function JobRow({
                 ) : (
                   <RefreshCw className="mr-1 h-3 w-3" />
                 )}
-                Import Now
+                Importovat
               </Button>
             )}
             {job.status === "imported" && job.job_id && (
               <Button asChild size="sm" variant="outline">
                 <a href={`/marketplace/jobs/${job.job_id}`}>
                   <ExternalLink className="mr-1 h-3 w-3" />
-                  View Job
+                  Otevřít na webu
                 </a>
               </Button>
             )}
@@ -288,7 +288,7 @@ function JobRow({
               ) : (
                 <Trash2 className="mr-1 h-3 w-3" />
               )}
-              Delete
+              Smazat
             </Button>
           </div>
         </div>
@@ -332,45 +332,40 @@ export default function ImportedJobsPage() {
     mutationFn: (id: string) => reimportJob(id, currentUser?.id || ""),
     onSuccess: (result) => {
       if (result.success) {
-        toast.success("Job imported successfully");
+        toast.success("Importováno");
         queryClient.invalidateQueries({ queryKey: ["imported-jobs"] });
         queryClient.invalidateQueries({ queryKey: ["imported-jobs-stats"] });
         queryClient.invalidateQueries({ queryKey: ["jobs"] });
       } else {
-        toast.error(result.error || "Failed to import job");
+        toast.error(result.error || "Import se nepovedl");
       }
     },
     onError: (error) => {
-      toast.error(error instanceof Error ? error.message : "Import failed");
+      toast.error(
+        error instanceof Error ? error.message : "Import se nepovedl"
+      );
     },
   });
 
   const deleteMutation = useMutation({
     mutationFn: deleteImportedJob,
     onSuccess: () => {
-      toast.success("Import record deleted");
+      toast.success("Záznam smazán");
       queryClient.invalidateQueries({ queryKey: ["imported-jobs"] });
       queryClient.invalidateQueries({ queryKey: ["imported-jobs-stats"] });
     },
     onError: (error) => {
-      toast.error(error instanceof Error ? error.message : "Delete failed");
+      toast.error(
+        error instanceof Error ? error.message : "Smazání se nepovedlo"
+      );
     },
   });
 
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-8">
-      <SEOHead
-        description="Manage imported job listings."
-        noIndex={true}
-        title="Admin: Imported Jobs"
-      />
-      <div className="mb-8">
-        <h1 className="font-bold text-3xl">Job Imports</h1>
-        <p className="mt-2 text-muted-foreground">
-          Manage jobs imported from external sources like BackpackerBoard
-        </p>
-      </div>
-
+    <AdminPage
+      intro="Nabídky stažené z jiných webů. Stahují se samy jednou denně."
+      title="Importované práce"
+    >
       {/* Stats */}
       <div className="mb-8">
         <StatsCard isLoading={statsLoading} stats={stats} />
@@ -386,7 +381,7 @@ export default function ImportedJobsPage() {
                 <input
                   className="w-full rounded-md border py-2 pr-4 pl-10"
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by title, company, or location..."
+                  placeholder="Hledat název, firmu nebo místo"
                   type="text"
                   value={searchQuery}
                 />
@@ -396,14 +391,14 @@ export default function ImportedJobsPage() {
               <Filter className="h-4 w-4 text-muted-foreground" />
               <Select onValueChange={setStatusFilter} value={statusFilter}>
                 <SelectTrigger className="w-40">
-                  <SelectValue placeholder="Filter by status" />
+                  <SelectValue placeholder="Stav" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="pending">Pending</SelectItem>
-                  <SelectItem value="imported">Imported</SelectItem>
-                  <SelectItem value="failed">Failed</SelectItem>
-                  <SelectItem value="skipped">Skipped</SelectItem>
+                  <SelectItem value="all">Všechny stavy</SelectItem>
+                  <SelectItem value="pending">Čeká</SelectItem>
+                  <SelectItem value="imported">Na webu</SelectItem>
+                  <SelectItem value="failed">Chyba</SelectItem>
+                  <SelectItem value="skipped">Vynecháno</SelectItem>
                 </SelectContent>
               </Select>
               <Button
@@ -415,7 +410,7 @@ export default function ImportedJobsPage() {
                 <RefreshCw
                   className={`mr-1 h-4 w-4 ${jobsLoading ? "animate-spin" : ""}`}
                 />
-                Refresh
+                Načíst znovu
               </Button>
             </div>
           </div>
@@ -426,14 +421,14 @@ export default function ImportedJobsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
-            <span>Imported Jobs ({jobs?.length || 0})</span>
+            <span>Nabídky ({jobs?.length || 0})</span>
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           {jobsLoading && (
             <div className="p-8 text-center">
               <RefreshCw className="mx-auto h-8 w-8 animate-spin text-muted-foreground" />
-              <p className="mt-2 text-muted-foreground">Loading imports...</p>
+              <p className="mt-2 text-muted-foreground">Načítám...</p>
             </div>
           )}
           {!jobsLoading && jobs && jobs.length > 0 && (
@@ -447,9 +442,7 @@ export default function ImportedJobsPage() {
                   onDelete={(id) => {
                     if (
                       // biome-ignore lint/suspicious/noAlert: admin confirmation dialog
-                      window.confirm(
-                        "Are you sure you want to delete this import record?"
-                      )
+                      window.confirm("Smazat záznam o importu?")
                     ) {
                       deleteMutation.mutate(id);
                     }
@@ -462,58 +455,14 @@ export default function ImportedJobsPage() {
           {!jobsLoading && (!jobs || jobs.length === 0) && (
             <div className="p-8 text-center">
               <Download className="mx-auto h-12 w-12 text-night-muted" />
-              <h3 className="mt-4 font-medium">No imported jobs</h3>
+              <h3 className="mt-4 font-medium">Nic tu není</h3>
               <p className="mt-2 text-muted-foreground">
-                Run the import script to fetch jobs from external sources.
+                Nové nabídky se objeví po dalším stažení.
               </p>
-              <div className="mt-4 rounded bg-muted p-4">
-                <code className="text-sm">
-                  cd scripts/backpackerboard-scraper && npm run import
-                </code>
-              </div>
             </div>
           )}
         </CardContent>
       </Card>
-
-      {/* Import instructions */}
-      <Card className="mt-6">
-        <CardHeader>
-          <CardTitle>How to Import Jobs</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ol className="list-inside list-decimal space-y-2 text-sm">
-            <li>
-              Navigate to the scraper directory:{" "}
-              <code className="rounded bg-muted px-2 py-0.5">
-                cd scripts/backpackerboard-scraper
-              </code>
-            </li>
-            <li>
-              Install dependencies:{" "}
-              <code className="rounded bg-muted px-2 py-0.5">
-                npm install && npx playwright install chromium
-              </code>
-            </li>
-            <li>
-              Set environment variables (SUPABASE_URL,
-              SUPABASE_SERVICE_ROLE_KEY, IMPORT_AUTHOR_ID)
-            </li>
-            <li>
-              Run a test import:{" "}
-              <code className="rounded bg-muted px-2 py-0.5">
-                npm run import:test
-              </code>
-            </li>
-            <li>
-              Run full import:{" "}
-              <code className="rounded bg-muted px-2 py-0.5">
-                npm run import
-              </code>
-            </li>
-          </ol>
-        </CardContent>
-      </Card>
-    </div>
+    </AdminPage>
   );
 }

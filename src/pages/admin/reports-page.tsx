@@ -1,15 +1,12 @@
-/**
- * Reports from members, for moderators. English only, like the rest of the
- * admin.
- */
+/** Reports from members. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { AdminNav } from "@/components/admin/admin-nav";
-import { PageLayout } from "@/components/common/page-layout";
-import { SEOHead } from "@/components/seo/seo-head";
+import { AdminPage } from "@/components/admin/admin-page";
+import { czechTime, problemOf } from "@/components/admin/admin-texts";
+import { ReasonForm } from "@/components/admin/reason-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
   decideReport,
   listReports,
@@ -20,39 +17,63 @@ import {
   type ReportStatus,
   type ReportTarget,
 } from "@/services/trust/trust-service";
-import { formatDate } from "@/utils/format-date";
 
 const REASONS: Record<ReportReason, string> = {
-  scam: "Fraud or a demand for money",
-  fake: "Not real, or somebody else's",
-  abuse: "Insults or threats",
-  illegal: "Against the law",
-  spam: "Advertising or repeated posts",
-  other: "Something else",
+  scam: "Podvod nebo vymáhání peněz",
+  fake: "Není skutečné nebo patří někomu jinému",
+  abuse: "Urážky nebo výhrůžky",
+  illegal: "V rozporu se zákonem",
+  spam: "Reklama nebo opakované příspěvky",
+  other: "Něco jiného",
 };
 const TARGETS: Record<ReportTarget, string> = {
-  member: "Member",
-  listing: "Listing",
-  job: "Job",
-  ride: "Ride",
-  member_review: "Rating of a member",
-  employer_review: "Employer review",
-  question: "Question",
-  answer: "Answer",
-  question_comment: "Comment",
-  experience: "Experience on a profile",
+  member: "Člen",
+  listing: "Inzerát",
+  job: "Práce",
+  ride: "Spolujízda",
+  member_review: "Hodnocení člena",
+  employer_review: "Recenze firmy",
+  question: "Otázka",
+  answer: "Odpověď",
+  question_comment: "Komentář",
+  experience: "Zkušenost v profilu",
+};
+const STATUSES: Record<ReportStatus, string> = {
+  open: "Otevřená",
+  escalated: "Odložená",
+  resolved: "Vyřízená",
+  dismissed: "Zamítnutá",
+};
+const EVENTS: Record<string, string> = {
+  escalated: "odloženo",
+  resolved: "vyřízeno",
+  dismissed: "zamítnuto",
+  reopened: "znovu otevřeno",
+  taken_down: "skryto",
+};
+const EVIDENCE: Record<string, string> = {
+  title: "Název",
+  text: "Text",
+  location: "Místo",
+  picture: "Fotka",
+  photos: "Fotky",
+  price: "Cena",
+  company: "Firma",
+  apply: "Odkaz k přihlášení",
+  source: "Zdroj",
+  date: "Datum",
+  reply: "Odpověď firmy",
 };
 /** What taking it down does. The rest is decided elsewhere. */
 const TAKE_DOWN: Partial<Record<ReportTarget, string>> = {
-  question: "The question and everything under it disappear for everybody.",
-  answer: "The answer and its comments disappear for everybody.",
-  question_comment: "The comment disappears for everybody.",
-  experience: "Only its author keeps seeing the entry.",
-  listing:
-    "The listing leaves the marketplace and lending. Its owner keeps it.",
-  job: "The job is closed for good.",
-  ride: "The ride is cancelled and its passengers are told.",
-  member_review: "The rating disappears from the profile and the average.",
+  question: "Otázka zmizí všem i se vším, co je pod ní.",
+  answer: "Odpověď zmizí všem i s komentáři.",
+  question_comment: "Komentář zmizí všem.",
+  experience: "Záznam uvidí už jen jeho autor.",
+  listing: "Inzerát zmizí z tržiště i z půjčování. Majiteli zůstane.",
+  job: "Nabídka práce se zavře.",
+  ride: "Jízda se zruší a spolucestující dostanou zprávu. Vrátit se nedá.",
+  member_review: "Hodnocení zmizí z profilu i z průměru.",
 };
 
 const evidenceOf = (report: Report) =>
@@ -71,11 +92,14 @@ function ReportItem({ report }: { report: Report }) {
       takeDown,
     }: {
       status: ReportStatus;
-      takeDown?: boolean;
+      /** The reason its author reads. */
+      takeDown?: string;
     }) => decideReport(report, status, note, takeDown),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["reports"] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["reports"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-overview"] });
+    },
   });
-  const problem = decide.error as { code?: string; message?: string } | null;
   const closed = report.status === "resolved" || report.status === "dismissed";
 
   return (
@@ -84,24 +108,32 @@ function ReportItem({ report }: { report: Report }) {
         {TARGETS[type]}: {REASONS[report.reason as ReportReason]}
       </h2>
       <p className="text-muted-foreground text-sm">
-        Sent {formatDate(report.created_at)}.{" "}
+        {czechTime(report.created_at)}.{" "}
         <a className="underline" href={report.link}>
-          Open it on the site
+          Otevřít na webu
         </a>
-        {report.target_owner && type !== "member" && (
+        {report.target_owner && (
           <>
             {" · "}
-            <a className="underline" href={`/users/${report.target_owner}`}>
-              Its author
-            </a>
+            <Link
+              className="underline"
+              params={{ id: report.target_owner }}
+              to="/admin/members/$id"
+            >
+              {type === "member" ? "Účet člena" : "Autor"}
+            </Link>
           </>
         )}
         {report.reporter_id && (
           <>
             {" · "}
-            <a className="underline" href={`/users/${report.reporter_id}`}>
-              Who reported it
-            </a>
+            <Link
+              className="underline"
+              params={{ id: report.reporter_id }}
+              to="/admin/members/$id"
+            >
+              Kdo to nahlásil
+            </Link>
           </>
         )}
       </p>
@@ -110,12 +142,14 @@ function ReportItem({ report }: { report: Report }) {
       )}
       <details className="rounded-md bg-muted p-3 text-sm">
         <summary className="cursor-pointer font-medium">
-          How it looked when it was reported
+          Jak to vypadalo při nahlášení
         </summary>
         <dl className="mt-2 space-y-2">
           {evidenceOf(report).map(([name, value]) => (
             <div key={name}>
-              <dt className="text-muted-foreground">{name}</dt>
+              <dt className="text-muted-foreground">
+                {EVIDENCE[name] ?? name}
+              </dt>
               <dd className="wrap-anywhere whitespace-pre-line">
                 {Array.isArray(value) ? value.join("\n") : String(value)}
               </dd>
@@ -127,14 +161,15 @@ function ReportItem({ report }: { report: Report }) {
         <ul className="text-foreground text-sm">
           {report.report_events.map((event) => (
             <li className="wrap-anywhere" key={event.id}>
-              {formatDate(event.created_at)}: {event.action.replace("_", " ")}
+              {czechTime(event.created_at)}:{" "}
+              {EVENTS[event.action] ?? event.action}
               {event.note && `, ${event.note}`}
             </li>
           ))}
         </ul>
       )}
       <label className="block text-sm">
-        <span className="font-medium">Why (only moderators read it)</span>
+        <span className="font-medium">Poznámka jen pro správce</span>
         <input
           className="mt-1 h-11 w-full rounded-md border border-input bg-card px-3 text-base sm:text-sm"
           maxLength={1000}
@@ -142,15 +177,9 @@ function ReportItem({ report }: { report: Report }) {
           value={note}
         />
       </label>
-      {problem && (
+      {decide.isError && !asking && (
         <p className="text-danger text-sm" role="alert">
-          {problem.code === "P0002" &&
-            "Somebody has decided this meanwhile. Load the page again."}
-          {problem.message === "handover_open" &&
-            "The listing is being handed over. Wait until that ends."}
-          {problem.code !== "P0002" &&
-            problem.message !== "handover_open" &&
-            "Saving failed."}
+          {problemOf(decide.error)}
         </p>
       )}
       <div className="flex flex-wrap gap-2">
@@ -161,7 +190,7 @@ function ReportItem({ report }: { report: Report }) {
             type="button"
             variant="outline"
           >
-            Open again
+            Otevřít znovu
           </Button>
         ) : (
           <>
@@ -172,7 +201,7 @@ function ReportItem({ report }: { report: Report }) {
                 type="button"
                 variant="destructive"
               >
-                Take down and resolve
+                Skrýt a vyřídit
               </Button>
             )}
             <Button
@@ -180,7 +209,7 @@ function ReportItem({ report }: { report: Report }) {
               onClick={() => decide.mutate({ status: "resolved" })}
               type="button"
             >
-              Resolve
+              Vyřídit
             </Button>
             <Button
               disabled={decide.isPending}
@@ -188,7 +217,7 @@ function ReportItem({ report }: { report: Report }) {
               type="button"
               variant="outline"
             >
-              Dismiss
+              Zamítnout
             </Button>
             {report.status === "open" && (
               <Button
@@ -197,21 +226,28 @@ function ReportItem({ report }: { report: Report }) {
                 type="button"
                 variant="outline"
               >
-                Escalate
+                Odložit
               </Button>
             )}
           </>
         )}
       </div>
-      <ConfirmDialog
-        confirmLabel="Take down"
-        description={TAKE_DOWN[type]}
-        onConfirm={() => decide.mutate({ status: "resolved", takeDown: true })}
-        onOpenChange={setAsking}
-        open={asking}
-        title="Take this down?"
-        variant="destructive"
-      />
+      {asking && (
+        <ReasonForm
+          action="Skrýt"
+          error={decide.error}
+          onCancel={() => {
+            decide.reset();
+            setAsking(false);
+          }}
+          onSubmit={(takeDown) =>
+            decide.mutate({ status: "resolved", takeDown })
+          }
+          pending={decide.isPending}
+        >
+          <p className="text-sm">{TAKE_DOWN[type]}</p>
+        </ReasonForm>
+      )}
     </Card>
   );
 }
@@ -224,9 +260,7 @@ const ReportsPage: React.FC = () => {
     queryFn: () => listReports(status, type),
   });
   return (
-    <PageLayout maxWidth="lg" title="Reports">
-      <SEOHead description="Reports from members" noIndex title="Reports" />
-      <AdminNav />
+    <AdminPage title="Nahlášení">
       <div className="mb-4 flex flex-wrap items-center gap-2">
         {REPORT_STATUSES.map((value) => (
           <Button
@@ -236,16 +270,16 @@ const ReportsPage: React.FC = () => {
             type="button"
             variant={status === value ? "primary" : "outline"}
           >
-            {value.charAt(0).toUpperCase() + value.slice(1)}
+            {STATUSES[value]}
           </Button>
         ))}
         <select
-          aria-label="What was reported"
+          aria-label="Co bylo nahlášeno"
           className="h-11 rounded-md border border-input bg-card px-3 text-base sm:text-sm"
           onChange={(event) => setType(event.target.value as ReportTarget | "")}
           value={type}
         >
-          <option value="">Everything</option>
+          <option value="">Všechno</option>
           {REPORT_TARGETS.map((value) => (
             <option key={value} value={value}>
               {TARGETS[value]}
@@ -253,13 +287,13 @@ const ReportsPage: React.FC = () => {
           ))}
         </select>
       </div>
-      {isPending && <p>Loading...</p>}
+      {isPending && <p>Načítám...</p>}
       {isError && (
         <p className="text-danger" role="alert">
-          The reports could not be loaded.
+          Nahlášení se nepodařilo načíst.
         </p>
       )}
-      {data?.length === 0 && <p>Nothing here.</p>}
+      {data?.length === 0 && <p>Nic tu není.</p>}
       <div className="space-y-4">
         {data?.map((report) => (
           <ReportItem
@@ -268,7 +302,7 @@ const ReportsPage: React.FC = () => {
           />
         ))}
       </div>
-    </PageLayout>
+    </AdminPage>
   );
 };
 

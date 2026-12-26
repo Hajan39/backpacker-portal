@@ -11,6 +11,9 @@ async function openAs(page: Page, role: string) {
     const row = { id: ID, role };
     return route.fulfill({ json: one ? row : [row] });
   });
+  await page.route("**/rpc/admin_overview", (route) =>
+    route.fulfill({ json: { waiting: {} } })
+  );
   await page.route("**/health?setup", (route) =>
     route.fulfill({
       json: {

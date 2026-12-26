@@ -118,8 +118,8 @@ test("an employer is checked, marked and revoked", async ({ browser }) => {
     .getByTestId("employer-check")
     .filter({ hasText: name });
   await expect(request).toContainText("https://register.example/1");
-  await expect(request.getByRole("button", { name: "Reject" })).toBeDisabled();
-  await request.getByRole("button", { name: "Approve" }).click();
+  await expect(request.getByRole("button", { name: "Zamítnout" })).toBeDisabled();
+  await request.getByRole("button", { name: "Schválit" }).click();
   await expect(request).toHaveCount(0);
 
   // The mark is on the advert of this member and not on the copy.
@@ -133,11 +133,11 @@ test("an employer is checked, marked and revoked", async ({ browser }) => {
   await admin.reload();
   await expect(
     admin.getByTestId("job-signal").filter({ hasText: name })
-  ).toContainText("Carries the name of a checked employer");
+  ).toContainText("Nese jméno ověřené firmy");
 
-  await admin.getByRole("button", { name: "Approved" }).click();
-  await request.getByLabel(/^Reason/).fill("Left the company.");
-  await request.getByRole("button", { name: "Revoke" }).click();
+  await admin.getByRole("button", { name: "Ověřené" }).click();
+  await request.getByLabel(/^Důvod/).fill("Left the company.");
+  await request.getByRole("button", { name: "Odebrat ověření" }).click();
   await expect(request).toHaveCount(0);
   expect(await since(job)).toBeNull();
   await page.reload();

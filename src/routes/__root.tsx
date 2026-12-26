@@ -6,6 +6,7 @@ import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import type { CSSProperties } from "react";
 import { Toaster } from "sonner";
+import { BlockedNotice } from "../components/account/blocked-notice";
 import CookieBanner from "../components/banners/cookie-banner";
 import { CommandPalette } from "../components/common/command-palette";
 import { ConnectionStatusBanner } from "../components/common/connection-status-banner";
@@ -67,6 +68,7 @@ export const Route = createRootRoute({
                 <ConnectionStatusBanner />
                 <div className="min-h-screen bg-background">
                   <Header />
+                  <BlockedNotice />
                   <main
                     className="outline-none"
                     id="main-content"
