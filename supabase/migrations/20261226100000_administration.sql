@@ -1033,6 +1033,32 @@ begin
 end;
 $$;
 
+-- A secret link to a trip is a way to publish too.
+create or replace function public.shared_trip(p_secret text)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $$
+  select jsonb_build_object(
+    'title', p.title, 'by', coalesce(u.display_name, u.name),
+    'start_date', p.start_date, 'end_date', p.end_date,
+    'destinations', p.destinations, 'notes', p.notes,
+    'expires_at', l.expires_at,
+    'changed_at', greatest(p.updated_at, (select max(s.updated_at)
+      from public.travel_plan_stops s where s.plan_id = p.id)),
+    'stops', coalesce((select jsonb_agg(jsonb_build_object(
+        'day', s.day, 'title', s.title, 'place', s.place, 'note', s.note)
+        order by s.position, s.id)
+      from public.travel_plan_stops s where s.plan_id = p.id), '[]'::jsonb))
+  from private.link_of(p_secret, 'share') l
+  join public.travel_plans p on p.id = l.plan_id
+  join public.users u on u.id = p.owner_id and u.deleted_at is null
+  where not private.is_account_blocked(p.owner_id)
+    and not exists (select 1 from public.hidden_items h
+      where h.item_type = 'plan' and h.item_id = p.id);
+$$;
+
 -- Rights ----------------------------------------------------------------------
 
 -- A new function is open to everybody until it is closed.
