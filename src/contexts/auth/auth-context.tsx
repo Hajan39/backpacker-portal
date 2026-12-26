@@ -217,6 +217,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         queryClient.setQueryData(["user-profile", user.id], newProfile);
         queryClient.invalidateQueries({ queryKey: ["user-profile", user.id] });
 
+        // The block of a deleted account waits for its address.
+        queryClient.invalidateQueries({ queryKey: ["my-block", user.id] });
+
         // Record referral attribution for this new user (best-effort,
         // must never block or fail signup).
         try {
