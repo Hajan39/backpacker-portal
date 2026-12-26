@@ -1,0 +1,23 @@
+{
+  "title": "Twój przegląd",
+  "mine": "Co tu masz",
+  "showAll": "Pokaż wszystko",
+  "offersMade": "Moje oferty dla sprzedających",
+  "offerJob": "Zaoferuj pracę",
+  "empty": "Gdy wyślesz zgłoszenie do pracy, dodasz ogłoszenie, złożysz ofertę lub zaplanujesz podróż, zobaczysz to tutaj.",
+  "incomplete": "Nie udało się wczytać części Twoich rzeczy.",
+  "todo": {
+    "title": "Czeka na Ciebie",
+    "nothing": "Teraz nic na Ciebie nie czeka.",
+    "more": "Więcej",
+    "messages": "Nieprzeczytane wiadomości",
+    "handover": "Potwierdź przekazanie",
+    "rental": "Wypożyczenie czeka na Twój ruch",
+    "offers": "Nowe oferty od kupujących",
+    "counter": "Sprzedający proponuje inną cenę",
+    "applicants": "Nowe zgłoszenia do pracy",
+    "seats": "Prośby o miejsce w aucie",
+    "ending": "Twoja oferta pracy wkrótce wygaśnie",
+    "rate": "Oceń, jak poszło"
+  }
+}

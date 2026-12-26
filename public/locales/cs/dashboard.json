@@ -1,0 +1,23 @@
+{
+  "title": "Váš přehled",
+  "mine": "Co tu máte",
+  "showAll": "Zobrazit vše",
+  "offersMade": "Moje nabídky prodejcům",
+  "offerJob": "Nabídnout práci",
+  "empty": "Jakmile se přihlásíte na práci, přidáte inzerát, pošlete nabídku nebo naplánujete cestu, uvidíte to tady.",
+  "incomplete": "Některé vaše věci se nepodařilo načíst.",
+  "todo": {
+    "title": "Čeká na vás",
+    "nothing": "Teď na vás nic nečeká.",
+    "more": "Další",
+    "messages": "Nepřečtené zprávy",
+    "handover": "Potvrďte předání",
+    "rental": "Půjčka čeká na váš krok",
+    "offers": "Nové nabídky od kupujících",
+    "counter": "Prodávající navrhuje jinou cenu",
+    "applicants": "Nové přihlášky na práci",
+    "seats": "Žádosti o místo v autě",
+    "ending": "Pracovní nabídka brzy vyprší",
+    "rate": "Ohodnoťte, jak to proběhlo"
+  }
+}

@@ -13,3 +13,12 @@ export function removeBootScreen(): boolean {
   boot?.remove();
   return hadFocus;
 }
+
+/** Whether this browser keeps a session, known before it has been checked. */
+export function hasStoredSession(): boolean {
+  try {
+    return localStorage.getItem("backpacker-portal-auth") !== null;
+  } catch {
+    return false;
+  }
+}

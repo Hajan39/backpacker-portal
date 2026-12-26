@@ -1,0 +1,23 @@
+{
+  "title": "我的概览",
+  "mine": "我的内容",
+  "showAll": "查看全部",
+  "offersMade": "我的出价",
+  "offerJob": "发布工作",
+  "empty": "申请工作、发布商品、出价或制定旅行计划后，都会显示在这里。",
+  "incomplete": "您的部分内容未能加载。",
+  "todo": {
+    "title": "等待您处理",
+    "nothing": "目前没有需要您处理的事项。",
+    "more": "更多",
+    "messages": "未读消息",
+    "handover": "请确认交接",
+    "rental": "借用事项等待您处理",
+    "offers": "买家的新出价",
+    "counter": "卖家提出了另一个价格",
+    "applicants": "新的求职申请",
+    "seats": "座位请求",
+    "ending": "您的招聘信息即将到期",
+    "rate": "请评价这次交易"
+  }
+}

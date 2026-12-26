@@ -1,0 +1,23 @@
+{
+  "title": "Your overview",
+  "mine": "What you have here",
+  "showAll": "Show all",
+  "offersMade": "Offers I made",
+  "offerJob": "Offer a job",
+  "empty": "Your job applications, adverts, offers and trips will be listed here as soon as you have some.",
+  "incomplete": "Some of your things did not load.",
+  "todo": {
+    "title": "Waiting for you",
+    "nothing": "Nothing is waiting for you right now.",
+    "more": "More",
+    "messages": "Unread messages",
+    "handover": "Confirm the handover",
+    "rental": "Your turn in a loan",
+    "offers": "New offers from buyers",
+    "counter": "The seller suggests another price",
+    "applicants": "New job applications",
+    "seats": "Requests for a seat",
+    "ending": "Your job offer ends soon",
+    "rate": "Rate how it went"
+  }
+}

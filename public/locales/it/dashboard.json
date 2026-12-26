@@ -1,0 +1,23 @@
+{
+  "title": "La tua panoramica",
+  "mine": "Cosa hai qui",
+  "showAll": "Mostra tutto",
+  "offersMade": "Le mie offerte ai venditori",
+  "offerJob": "Offri un lavoro",
+  "empty": "Quando ti candidi, pubblichi un annuncio, fai un'offerta o pianifichi un viaggio, lo trovi qui.",
+  "incomplete": "Alcune delle tue cose non sono state caricate.",
+  "todo": {
+    "title": "In attesa di te",
+    "nothing": "Al momento non c'è nulla in attesa.",
+    "more": "Altro",
+    "messages": "Messaggi non letti",
+    "handover": "Conferma la consegna",
+    "rental": "Prestito: tocca a te",
+    "offers": "Nuove offerte dagli acquirenti",
+    "counter": "Il venditore propone un altro prezzo",
+    "applicants": "Nuove candidature",
+    "seats": "Richieste di posto",
+    "ending": "La tua offerta di lavoro scade presto",
+    "rate": "Valuta com'è andata"
+  }
+}

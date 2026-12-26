@@ -324,6 +324,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         queryClient.removeQueries({ queryKey: ["user-profile"] });
         queryClient.removeQueries({ queryKey: ["conversations"] });
         queryClient.removeQueries({ queryKey: ["my-jobs"] });
+        queryClient.removeQueries({ queryKey: ["member-overview"] });
 
         // Add breadcrumb pro logout
         SentryUtils.addBreadcrumb({
