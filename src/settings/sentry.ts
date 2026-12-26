@@ -6,6 +6,26 @@ type Level = "fatal" | "error" | "warning" | "log" | "info" | "debug";
 
 // Regex patterns for ignoreErrors (top-level for performance)
 const withoutHash = (address: string) => address.split("#")[0];
+const ADDRESS_REGEX = /^(?:https?:\/\/|\/)/;
+const FRAGMENT_REGEX = /fragment$/;
+
+/** What follows # may be a secret, wherever in the measured data it stands. */
+export function hideSecrets<T>(data: T): T {
+  if (typeof data === "string") {
+    return (ADDRESS_REGEX.test(data) ? withoutHash(data) : data) as T;
+  }
+  if (Array.isArray(data)) {
+    return data.map(hideSecrets) as T;
+  }
+  if (data && typeof data === "object") {
+    return Object.fromEntries(
+      Object.entries(data)
+        .filter(([key]) => !FRAGMENT_REGEX.test(key))
+        .map(([key, value]) => [key, hideSecrets(value)])
+    ) as T;
+  }
+  return data;
+}
 const EXTENSION_CONTEXT_REGEX = /Extension context invalidated/;
 const REACT_DEVTOOLS_REGEX = /__REACT_DEVTOOLS_GLOBAL_HOOK__/;
 const SERVICE_WORKER_REGEX = /ServiceWorker/;
@@ -53,6 +73,16 @@ async function loadSentry(): Promise<void> {
 
     // Debug mode
     debug: import.meta.env.DEV,
+
+    // Only what is needed to find a bug. The library would send more by itself.
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: false,
+      httpBodies: [],
+      urlQueryParams: false,
+    },
+    beforeSendSpan: hideSecrets,
 
     // Before send hook for error filtering
     beforeSend(event) {
@@ -153,7 +183,7 @@ export const SentryUtils = {
     run((s) => s.addBreadcrumb(breadcrumb));
   },
 
-  setUser: (user: { id: string; email?: string; username?: string }): void => {
+  setUser: (user: { id: string }): void => {
     run((s) => s.setUser(user));
   },
 
