@@ -4,6 +4,7 @@ import {
   FileText,
   Info,
   Mail,
+  Megaphone,
   Phone,
   Shield,
   UserCheck,
@@ -204,6 +205,39 @@ const TermsOfServicePage: React.FC = () => {
         t(
           "terms.sections.payments.invites",
           "We give free promotion of adverts for inviting new members, under the rules on the invitation page. The reward cannot be exchanged for money or transferred, is valid for one year and can be withdrawn if it was gained with fake accounts"
+        ),
+      ],
+    },
+    {
+      icon: <Megaphone className="h-6 w-6 text-primary" />,
+      title: t(
+        "terms.sections.advertising.title",
+        "Advertising for other websites"
+      ),
+      content: [
+        t(
+          "terms.sections.advertising.offer",
+          "Companies and individuals can arrange advertising with a link to their own website. The place, the time and the price are agreed in writing beforehand"
+        ),
+        t(
+          "terms.sections.advertising.label",
+          "Every such advertisement is marked with the word “Advertisement” and does not change the order of adverts, jobs or other results"
+        ),
+        t(
+          "terms.sections.advertising.content",
+          "The advertiser is responsible for the advertisement and for the page it leads to. The page has to be lawful and match what the advertisement promises"
+        ),
+        t(
+          "terms.sections.advertising.refused",
+          "In particular, we do not accept advertising for unlawful goods and services, gambling, loans, jobs that applicants have to pay for, or misleading offers"
+        ),
+        t(
+          "terms.sections.advertising.removal",
+          "We can refuse or take down an advertisement that breaks these terms or the law"
+        ),
+        t(
+          "terms.sections.advertising.privacy",
+          "We do not give advertisers personal data of members and do not put outside tracking codes into advertisements"
         ),
       ],
     },

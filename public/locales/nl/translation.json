@@ -261,6 +261,11 @@
         "title": "Telefoon"
       },
       "title": "Contactgegevens"
+    },
+    "advertising": {
+      "title": "Adverteren",
+      "text": "Heb je een website of bedrijf waar reizigers iets aan hebben? We kunnen hier een link naar je pagina plaatsen. Vertel ons wat je wilt promoten, dan spreken we plek, duur en prijs af.",
+      "button": "Schrijf over adverteren"
     }
   },
   "cookies": {

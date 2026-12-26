@@ -17,3 +17,21 @@ test("the footer gives an e-mail, the contact page the operator", async ({
     /Jan Hanč.*06328229.*Ústecká 94\/9/
   );
 });
+
+test("the footer leads to the offer of advertising and it fills the form", async ({
+  page,
+}) => {
+  await mockSite(page);
+  await page.goto("/");
+  await page
+    .locator("footer")
+    .getByRole("link", { name: "Advertising" })
+    .filter({ visible: true })
+    .click();
+  await expect(page).toHaveURL(/\/info\/contact#advertising$/);
+  const write = page.getByRole("button", { name: "Write about advertising" });
+  await expect(write).toBeInViewport();
+  await write.click();
+  await expect(page.getByLabel("Subject")).toHaveValue("Advertising");
+  await expect(page.getByLabel("Message *")).toBeFocused();
+});

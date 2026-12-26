@@ -261,6 +261,11 @@
         "title": "Telefon"
       },
       "title": "İletişim Bilgileri"
+    },
+    "advertising": {
+      "title": "Reklam",
+      "text": "Gezginlerin işine yarayan bir siten ya da işletmen mi var? Buraya sayfanın bağlantısını koyabiliriz. Neyi tanıtmak istediğini yaz, yeri, süreyi ve fiyatı birlikte belirleyelim.",
+      "button": "Reklam için yaz"
     }
   },
   "cookies": {

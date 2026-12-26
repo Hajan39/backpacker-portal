@@ -261,6 +261,11 @@
         "title": "Telefone"
       },
       "title": "Informações de contato"
+    },
+    "advertising": {
+      "title": "Publicidade",
+      "text": "Você tem um site ou uma empresa útil para viajantes? Podemos colocar aqui um link para a sua página. Conte o que quer divulgar e combinamos o local, o período e o preço.",
+      "button": "Escrever sobre publicidade"
     }
   },
   "cookies": {

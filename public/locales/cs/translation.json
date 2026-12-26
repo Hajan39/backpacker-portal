@@ -261,6 +261,11 @@
         "title": "Telefon"
       },
       "title": "Kontaktní informace"
+    },
+    "advertising": {
+      "title": "Reklama",
+      "text": "Máte web nebo firmu, která se cestovatelům hodí? Můžeme sem dát odkaz na vaši stránku. Napište nám, co chcete propagovat, a domluvíme místo, dobu a cenu.",
+      "button": "Napsat o reklamě"
     }
   },
   "cookies": {
@@ -1676,6 +1681,15 @@
         "security": "Chránit své přihlašovací údaje",
         "title": "Povinnosti uživatelů",
         "truthful": "Poskytovat pravdivé a přesné informace"
+      },
+      "advertising": {
+        "title": "Reklama na cizí stránky",
+        "offer": "Firmy i jednotlivci si u nás mohou domluvit reklamu s odkazem na vlastní web. Místo, dobu a cenu sjednáváme předem a písemně",
+        "label": "Každá taková reklama je označená slovem „Reklama“ a nemění pořadí inzerátů, prací ani jiných výsledků",
+        "content": "Za obsah reklamy a za stránku, na kterou vede, odpovídá zadavatel. Stránka musí být v souladu se zákonem a odpovídat tomu, co reklama slibuje",
+        "refused": "Nepřijímáme zejména reklamu na nezákonné zboží a služby, hazard, půjčky, nabídky práce, za kterou má uchazeč platit, a klamavé nabídky",
+        "removal": "Reklamu můžeme odmítnout nebo stáhnout, pokud porušuje tyto podmínky nebo zákon",
+        "privacy": "Zadavatelům nepředáváme osobní údaje členů a do reklam nevkládáme cizí měřicí kódy"
       }
     }
   },
