@@ -56,7 +56,7 @@ const TODOS_SHOWN = 6;
 const ROW_CLASS =
   "flex min-h-14 items-center gap-3 px-3 py-1.5 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 sm:px-4 sm:py-2";
 const LIST_CLASS =
-  "divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-sm";
+  "divide-y divide-border overflow-hidden rounded-xl border border-border bg-card shadow-xs";
 
 function TodoRow({
   todo,
@@ -145,11 +145,11 @@ function Card({ id, Icon, title, total, to, search, items }: Group) {
   return (
     <section
       aria-labelledby={`mine-${id}`}
-      className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm"
+      className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-xs"
       data-testid={`mine-${id}`}
     >
       <h3
-        className="flex items-center gap-2 font-sans font-semibold text-foreground text-lg"
+        className="flex items-center gap-2 font-semibold text-foreground text-lg"
         id={`mine-${id}`}
       >
         <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
@@ -427,7 +427,7 @@ function Board() {
       {data && (hasThings || todos.length > 0) && (
         <section aria-labelledby="board-todo">
           <h2
-            className="mb-2 font-sans font-semibold text-base text-foreground sm:mb-3 sm:text-xl"
+            className="mb-2 font-semibold text-base text-foreground sm:mb-3 sm:text-lg"
             id="board-todo"
           >
             {t("todo.title")}
@@ -444,7 +444,7 @@ function Board() {
       {hasThings && (
         <section aria-labelledby="board-mine">
           <h2
-            className="mb-2 font-sans font-semibold text-base text-foreground sm:mb-3 sm:text-xl"
+            className="mb-2 font-semibold text-base text-foreground sm:mb-3 sm:text-lg"
             id="board-mine"
           >
             {t("mine")}
@@ -490,7 +490,7 @@ function TodoList({
   );
   const list = "divide-y divide-border";
   return (
-    <div className="overflow-hidden rounded-2xl border border-primary-line bg-card shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-primary-line bg-card shadow-xs">
       <ul className={list}>{todos.slice(0, TODOS_SHOWN).map(row)}</ul>
       {rest.length > 0 && (
         <details className="border-border border-t">
@@ -507,7 +507,7 @@ function TodoList({
 function Heading() {
   const { t } = useTranslation("dashboard");
   return (
-    <h1 className="mb-3 font-bold text-2xl text-foreground tracking-tight sm:mb-6 sm:text-4xl">
+    <h1 className="mb-3 font-semibold text-2xl text-foreground tracking-tight sm:mb-6 sm:text-3xl">
       {t("title")}
     </h1>
   );
@@ -521,7 +521,7 @@ export function MemberBoard() {
 
   return (
     <div
-      className="mx-auto max-w-5xl px-4 py-4 sm:px-6 sm:py-8"
+      className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8"
       data-testid="member-board"
     >
       <Suspense fallback={<Waiting />}>

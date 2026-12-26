@@ -91,13 +91,13 @@ const LocationsMap = lazy(() =>
 );
 
 const cardClass =
-  "rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6";
+  "rounded-xl border border-border bg-card p-4 shadow-xs sm:p-6";
 
 const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { t } = useTranslation();
   return (
-    <div className="min-h-screen bg-page-wash pt-6 pb-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-page-wash pt-1 pb-12 sm:pt-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link
           className="mb-4 inline-flex min-h-11 items-center gap-1.5 font-medium text-muted-foreground text-sm hover:text-primary"
           to="/marketplace/jobs"
@@ -230,7 +230,7 @@ const JobDetailPage: React.FC = () => {
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
               <Briefcase className="h-6 w-6" />
             </div>
-            <h1 className="mb-2 font-bold text-2xl text-foreground">
+            <h1 className="mb-2 font-semibold text-2xl text-foreground">
               {t("jobs.error.gone", "This job is no longer available")}
             </h1>
             <p className="mb-6 text-muted-foreground">
@@ -459,7 +459,7 @@ const JobDetailPage: React.FC = () => {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
           <div className="min-w-0 space-y-4 lg:col-span-2">
             <article className={cardClass}>
-              <h1 className="break-words font-bold text-2xl text-foreground leading-tight tracking-tight sm:text-3xl">
+              <h1 className="break-words font-semibold text-2xl text-foreground leading-tight tracking-tight sm:text-3xl">
                 {job.title}
               </h1>
               {job.company && (
@@ -488,7 +488,7 @@ const JobDetailPage: React.FC = () => {
               )}
               {pay && (
                 <div className="mt-3">
-                  <p className="font-bold text-2xl text-foreground">
+                  <p className="font-semibold text-foreground text-lg">
                     {payText}
                   </p>
                   {pay.yearly && (
@@ -524,7 +524,7 @@ const JobDetailPage: React.FC = () => {
 
               <div className="mt-4 flex flex-wrap items-center gap-2 border-border border-t pt-3">
                 <FavoriteButton
-                  className="border border-input"
+                  className="border border-border"
                   itemId={job.id}
                   itemType="job"
                 />
@@ -543,7 +543,7 @@ const JobDetailPage: React.FC = () => {
             </article>
 
             <section className={cardClass}>
-              <h2 className="mb-3 font-bold text-foreground text-xl">
+              <h2 className="mb-3 font-semibold text-foreground text-lg">
                 {t("jobs.description.title", "About the job")}
               </h2>
               <JobDescription
@@ -553,7 +553,7 @@ const JobDetailPage: React.FC = () => {
               />
             </section>
 
-            <section className="rounded-2xl border border-warning-line bg-warning-soft p-4">
+            <section className="rounded-xl border border-warning-line bg-warning-soft p-4">
               <p className="flex gap-3 text-sm text-warning">
                 <ShieldAlert aria-hidden="true" className="size-5 shrink-0" />
                 {t(
@@ -566,7 +566,7 @@ const JobDetailPage: React.FC = () => {
 
             {job.latitude != null && job.longitude != null && (
               <section className={cardClass}>
-                <h2 className="mb-3 font-bold text-foreground text-xl">
+                <h2 className="mb-3 font-semibold text-foreground text-lg">
                   {t("jobs.details.whereTitle", "Where it is")}
                 </h2>
                 <Suspense
@@ -605,7 +605,7 @@ const JobDetailPage: React.FC = () => {
 
           <aside className="hidden lg:block">
             <div className={`${cardClass} sticky top-24`}>
-              <h2 className="mb-3 font-bold text-foreground text-lg">
+              <h2 className="mb-3 font-semibold text-foreground text-lg">
                 {t("jobs.actions.interested", "Interested?")}
               </h2>
               {renderApplyActions()}
@@ -615,7 +615,7 @@ const JobDetailPage: React.FC = () => {
 
         {similarJobs.length > 0 && (
           <section className="mt-8">
-            <h2 className="mb-3 font-bold text-foreground text-xl">
+            <h2 className="mb-3 font-semibold text-foreground text-lg">
               {t("jobs.detail.more", "More jobs like this")}
             </h2>
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -629,7 +629,7 @@ const JobDetailPage: React.FC = () => {
 
         {barAction && (
           <div
-            className="fixed inset-x-0 bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] z-40 border-border border-t bg-card px-4 py-2 shadow-[0_-4px_12px_rgb(15_23_42/0.08)] lg:hidden"
+            className="fixed inset-x-0 bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] z-40 border-border border-t bg-card px-4 py-2 lg:hidden"
             data-apply-bar=""
           >
             <div className="mx-auto flex max-w-xl items-center gap-3">

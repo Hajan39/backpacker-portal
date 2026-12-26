@@ -43,7 +43,7 @@ test("the admin sees what is left to set up, a member does not", async ({
   await openServer(page);
   await page.goto("/");
   await page.getByTestId("user-menu").click();
-  await page.getByRole("link", { name: "Administration" }).click();
+  await page.getByRole("menuitem", { name: "Administration" }).click();
   await expect(page).toHaveURL(/\/admin$/);
   await page
     .getByRole("navigation", { name: "Administrace" })
@@ -69,7 +69,7 @@ test("the admin sees what is left to set up, a member does not", async ({
   await theirs.getByTestId("user-menu").click();
   await expect(theirs.getByTestId("logout-button")).toBeVisible();
   await expect(
-    theirs.getByRole("link", { name: "Administration" })
+    theirs.getByRole("menuitem", { name: "Administration" })
   ).toHaveCount(0);
   await theirs.goto("/admin/setup");
   await expect(theirs).not.toHaveURL(/admin/);

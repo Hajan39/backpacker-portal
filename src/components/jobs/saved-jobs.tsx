@@ -78,7 +78,7 @@ export function SavedJobs() {
         title={t("jobs.saved.title", "Saved jobs")}
       />
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <h1 className="font-bold text-2xl text-foreground sm:text-3xl">
+        <h1 className="font-semibold text-2xl text-foreground sm:text-3xl">
           {t("jobs.saved.title", "Saved jobs")}
         </h1>
 

@@ -25,15 +25,15 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
 
   return (
     <article
-      className="relative rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:border-primary-line hover:shadow-lg sm:p-5"
+      className="relative rounded-xl border border-border bg-card p-4 shadow-xs transition hover:border-primary-line hover:shadow-md"
       data-testid="job-card"
     >
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <h3 className="line-clamp-2 break-words font-semibold text-base text-foreground leading-snug sm:text-lg">
+          <h3 className="line-clamp-2 break-words font-semibold text-base text-foreground leading-snug">
             {/* The link covers the whole card. */}
             <Link
-              className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+              className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
               params={{ jobId: job.id }}
               to="/marketplace/jobs/$jobId"
             >
@@ -64,7 +64,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
       )}
 
       {pay && (
-        <p className="mt-1 font-bold text-base text-foreground">
+        <p className="mt-1 font-semibold text-base text-foreground">
           {payLabel(t, pay)}
         </p>
       )}
@@ -74,7 +74,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
       </div>
 
       {(posted || source) && (
-        <p className="mt-3 text-muted-foreground text-xs">
+        <p className="mt-2 text-muted-foreground text-xs">
           {[posted, source && t("jobs.card.via", "via {{source}}", { source })]
             .filter(Boolean)
             .join(" · ")}

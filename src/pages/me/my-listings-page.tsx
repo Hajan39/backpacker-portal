@@ -1,5 +1,5 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { DollarSign, Package, ShoppingBag, Tag, Tent } from "lucide-react";
+import { Package, Tag, Tent } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
@@ -11,6 +11,7 @@ import { MyRentals } from "@/components/rentals/my-rentals";
 import { RateDeals } from "@/components/reviews/rate-deals";
 import { SEOHead } from "@/components/seo/seo-head";
 import { ConfirmDialog } from "@/components/ui/alert-dialog";
+import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useConfirmDialog } from "@/hooks/use-dialog";
@@ -139,20 +140,6 @@ const MyListingsPage: React.FC = () => {
       emptyIcon={Package}
       emptyTitle={t("listings.my.emptyTitle", "No listings")}
       error={error}
-      heroAnimatedIcons={[
-        {
-          icon: ShoppingBag,
-          position: "left-10 top-10",
-          animation: "float-slow",
-        },
-        { icon: Tag, position: "right-20 top-20", animation: "float-delayed" },
-        { icon: Package, position: "left-20 bottom-20", animation: "float" },
-        {
-          icon: DollarSign,
-          position: "right-10 bottom-10",
-          animation: "float-slow",
-        },
-      ]}
       heroBadge={t("listings.my.badge", "Your Marketplace")}
       isEmpty={false}
       isLoading={false}
@@ -178,7 +165,7 @@ const MyListingsPage: React.FC = () => {
             {t("listings.tabs.myListings", "My Listings")}
             {/* Badge for offers received on my listings */}
             {unreadAsSeller > 0 && (
-              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-bold text-white text-xs">
+              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-semibold text-white text-xs">
                 {unreadAsSeller > 99 ? "99+" : unreadAsSeller}
               </span>
             )}
@@ -191,7 +178,7 @@ const MyListingsPage: React.FC = () => {
             {t("listings.tabs.myOffers", "My Offers")}
             {/* Badge for my offers that were answered */}
             {unreadAsBuyer > 0 && (
-              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-bold text-white text-xs">
+              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-semibold text-white text-xs">
                 {unreadAsBuyer > 99 ? "99+" : unreadAsBuyer}
               </span>
             )}
@@ -204,7 +191,7 @@ const MyListingsPage: React.FC = () => {
               <Tent className="mr-2 hidden h-4 w-4 sm:block" />
               {t("listings.rental.tab", "Lending")}
               {rentalNews > 0 && (
-                <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-bold text-white text-xs">
+                <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-semibold text-white text-xs">
                   {rentalNews > 99 ? "99+" : rentalNews}
                 </span>
               )}
@@ -229,38 +216,38 @@ const MyListingsPage: React.FC = () => {
             <>
               {/* Stats */}
               <div className="mb-4 grid grid-cols-4 gap-2 sm:mb-6 md:gap-4">
-                <div className="rounded-lg bg-card px-1 py-2 shadow max-sm:text-center sm:p-4">
+                <Card className="gap-0 px-1 py-2 max-sm:text-center sm:p-4">
                   <div className="break-words text-muted-foreground text-xs sm:text-sm">
                     {t("listings.stats.total", "Total")}
                   </div>
-                  <div className="font-bold text-lg sm:text-2xl">
+                  <div className="font-semibold text-lg sm:text-2xl">
                     {listings.length}
                   </div>
-                </div>
-                <div className="rounded-lg bg-card px-1 py-2 shadow max-sm:text-center sm:p-4">
+                </Card>
+                <Card className="gap-0 px-1 py-2 max-sm:text-center sm:p-4">
                   <div className="break-words text-muted-foreground text-xs sm:text-sm">
                     {t("listings.stats.inInventory", "In Inventory")}
                   </div>
-                  <div className="font-bold text-foreground text-lg sm:text-2xl">
+                  <div className="font-semibold text-foreground text-lg sm:text-2xl">
                     {listings.filter((l) => l.status === "owned").length}
                   </div>
-                </div>
-                <div className="rounded-lg bg-card px-1 py-2 shadow max-sm:text-center sm:p-4">
+                </Card>
+                <Card className="gap-0 px-1 py-2 max-sm:text-center sm:p-4">
                   <div className="break-words text-muted-foreground text-xs sm:text-sm">
                     {t("listings.stats.forSale", "For Sale")}
                   </div>
-                  <div className="font-bold text-lg text-success sm:text-2xl">
+                  <div className="font-semibold text-foreground text-lg sm:text-2xl">
                     {listings.filter((l) => l.status === "for_sale").length}
                   </div>
-                </div>
-                <div className="rounded-lg bg-card px-1 py-2 shadow max-sm:text-center sm:p-4">
+                </Card>
+                <Card className="gap-0 px-1 py-2 max-sm:text-center sm:p-4">
                   <div className="break-words text-muted-foreground text-xs sm:text-sm">
                     {t("listings.stats.sold", "Sold")}
                   </div>
-                  <div className="font-bold text-accent text-lg sm:text-2xl">
+                  <div className="font-semibold text-foreground text-lg sm:text-2xl">
                     {listings.filter((l) => l.status === "sold").length}
                   </div>
-                </div>
+                </Card>
               </div>
 
               <ListingsList

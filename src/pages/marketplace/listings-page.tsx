@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import type L from "leaflet";
-import { Car, DollarSign, MapPin, Package, ShoppingBag } from "lucide-react";
+import { Package } from "lucide-react";
 import {
   lazy,
   type ReactNode,
@@ -31,6 +31,7 @@ import {
 import { SEOHead } from "@/components/seo/seo-head";
 import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
 import { NextSteps } from "@/components/start/next-steps";
+import { Segmented, SegmentedItem } from "@/components/ui/segmented";
 import { WatchButton } from "@/components/watches/watch-button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useActiveFilters } from "@/hooks/use-active-filters";
@@ -77,9 +78,6 @@ const FILTER_CURRENCIES = [
   "NZD",
   "USD",
 ];
-
-const MODE_CLASS =
-  "inline-flex min-h-11 flex-1 items-center justify-center rounded-md px-6 font-medium text-foreground aria-[current=page]:bg-primary aria-[current=page]:text-white";
 
 type ListingsPageProps = {
   /** What members sell, or what they lend. */
@@ -419,41 +417,44 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
       <MainPageLayout
         activeFilters={activeFilters}
         beforeContent={
+          isFeatureEnabled("watches") && (
+            <WatchButton
+              criteria={watchFromFilters(
+                filters,
+                searchQuery,
+                forRent ? "rental" : "listing"
+              )}
+              leftOut={Boolean(filters.condition || filters.min_price)}
+            />
+          )
+        }
+        beforeSearch={
           <>
+            <AreaLinks area="market" />
             {isFeatureEnabled("rentals") && (
-              <nav
-                aria-label={title}
-                className="mb-4 flex max-w-sm gap-1 rounded-lg border border-border bg-card p-1"
-              >
-                <Link
-                  aria-current={forRent ? undefined : "page"}
-                  className={MODE_CLASS}
-                  to="/marketplace/listings"
-                >
-                  {t("listings.rental.buy", "Buy")}
-                </Link>
-                <Link
-                  aria-current={forRent ? "page" : undefined}
-                  className={MODE_CLASS}
-                  to="/marketplace/rentals"
-                >
-                  {t("listings.rental.rent", "Borrow")}
-                </Link>
-              </nav>
-            )}
-            {isFeatureEnabled("watches") && (
-              <WatchButton
-                criteria={watchFromFilters(
-                  filters,
-                  searchQuery,
-                  forRent ? "rental" : "listing"
-                )}
-                leftOut={Boolean(filters.condition || filters.min_price)}
-              />
+              <Segmented asChild className="mb-3 flex w-full sm:max-w-xs">
+                <nav aria-label={title}>
+                  <SegmentedItem asChild className="flex-1">
+                    <Link
+                      aria-current={forRent ? undefined : "page"}
+                      to="/marketplace/listings"
+                    >
+                      {t("listings.rental.buy", "Buy")}
+                    </Link>
+                  </SegmentedItem>
+                  <SegmentedItem asChild className="flex-1">
+                    <Link
+                      aria-current={forRent ? "page" : undefined}
+                      to="/marketplace/rentals"
+                    >
+                      {t("listings.rental.rent", "Borrow")}
+                    </Link>
+                  </SegmentedItem>
+                </nav>
+              </Segmented>
             )}
           </>
         }
-        beforeSearch={<AreaLinks area="market" />}
         createButton={createButton}
         description={description}
         error={
@@ -464,28 +465,6 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
         }
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
-        heroAnimatedIcons={[
-          {
-            Icon: ShoppingBag,
-            position: "top-10 left-10 md:left-20",
-            animationClass: "animate-float-slow",
-          },
-          {
-            Icon: Car,
-            position: "bottom-10 right-10 md:right-20",
-            animationClass: "animate-float-delayed",
-          },
-          {
-            Icon: DollarSign,
-            position: "top-20 right-10 md:right-32",
-            animationClass: "animate-float",
-          },
-          {
-            Icon: MapPin,
-            position: "bottom-20 left-10 md:left-32",
-            animationClass: "animate-float-slow",
-          },
-        ]}
         loading={viewMode === "list" ? isLoading : mapLoading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}

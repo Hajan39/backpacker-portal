@@ -2,6 +2,7 @@ import { Search } from "lucide-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { categoryLabel, perkLabel } from "@/components/jobs/labels";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useDebouncedText } from "@/hooks/use-job-search";
 import { cn } from "@/lib/utils";
 import type { JobFacets, JobPerk } from "@/types/jobs";
@@ -22,7 +23,7 @@ export const PERK_CHIPS: JobPerk[] = [
 ];
 
 export const FIELD_CLASS =
-  "h-11 w-full min-w-0 rounded-xl border border-input bg-card px-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 md:text-sm";
+  "h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 shadow-xs md:h-10 md:text-sm";
 const LABEL_CLASS = "mb-1 block font-medium text-foreground text-sm";
 
 type TextFieldProps = {
@@ -111,9 +112,9 @@ export function CountrySelect({
     );
 
   return (
-    <select
+    <NativeSelect
       aria-label={id ? undefined : t("jobs.browse.country", "Country")}
-      className={cn(FIELD_CLASS, className)}
+      className={className}
       id={id}
       name={name}
       onChange={(event) => onChange(event.target.value)}
@@ -126,7 +127,7 @@ export function CountrySelect({
           {option.count === undefined ? "" : ` (${option.count})`}
         </option>
       ))}
-    </select>
+    </NativeSelect>
   );
 }
 
@@ -165,8 +166,7 @@ export function LocationFields({ search, update, facets }: FieldsProps) {
         <label className={LABEL_CLASS} htmlFor={categoryId}>
           {t("jobs.browse.category", "Category")}
         </label>
-        <select
-          className={FIELD_CLASS}
+        <NativeSelect
           id={categoryId}
           onChange={(event) => update({ category: event.target.value })}
           value={search.category ?? ""}
@@ -183,7 +183,7 @@ export function LocationFields({ search, update, facets }: FieldsProps) {
               </option>
             );
           })}
-        </select>
+        </NativeSelect>
       </div>
     </>
   );
@@ -209,8 +209,7 @@ export function MoreFilters({
         <label className={LABEL_CLASS} htmlFor={id}>
           {t("jobs.filters.duration", "Duration")}
         </label>
-        <select
-          className={FIELD_CLASS}
+        <NativeSelect
           id={id}
           onChange={(event) => update({ duration: event.target.value })}
           value={search.duration ?? ""}
@@ -221,7 +220,7 @@ export function MoreFilters({
               {t(`jobs.durations.${value}`, label)}
             </option>
           ))}
-        </select>
+        </NativeSelect>
         <p className="mt-1 text-muted-foreground text-xs">
           {t(
             "jobs.browse.durationHint",
@@ -281,8 +280,8 @@ export function PerkChips({
             className={cn(
               "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-9 md:px-3",
               pressed
-                ? "border-primary bg-primary text-white"
-                : "border-input bg-card text-foreground hover:border-primary"
+                ? "border-primary bg-primary-soft text-primary"
+                : "border-border bg-card text-foreground hover:border-input hover:bg-muted"
             )}
             key={perk}
             onClick={() =>
@@ -299,7 +298,7 @@ export function PerkChips({
               <span
                 className={cn(
                   "text-xs",
-                  pressed ? "text-primary-foreground" : "text-muted-foreground"
+                  pressed ? "text-primary" : "text-muted-foreground"
                 )}
               >
                 {facets.perk[perk] ?? 0}

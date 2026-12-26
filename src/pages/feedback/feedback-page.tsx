@@ -4,13 +4,13 @@ import { Button } from "@ui/button";
 import { ChevronDown, ChevronUp, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
+import { PageHeader } from "@/components/common/page-header";
+import FeedbackDetailModal from "@/components/feedback/feedback-detail-modal-lazy";
+import FeedbackList from "@/components/feedback/feedback-list";
+import { FeedbackPageSEO } from "@/components/seo/seo-wrapper";
 import type { Feedback } from "@/types/feedback";
 import { canSubmitFeedback } from "@/utils/auth-utils";
-import GuestRestrictionBanner from "../../components/common/guest-restriction-banner";
-import FeedbackDetailModal from "../../components/feedback/feedback-detail-modal-lazy";
-import FeedbackList from "../../components/feedback/feedback-list";
-import { FeedbackPageSEO } from "../../components/seo/seo-wrapper";
 
 type FeedbackPageProps = {
   className?: string;
@@ -42,10 +42,7 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
       <FeedbackPageSEO>
         <div className="min-h-screen bg-card">
           {/* Hero Section */}
-          <DarkHeroSection
-            animatedIcons={[
-              { Icon: MessageSquare, position: "top-10 left-10" },
-            ]}
+          <PageHeader
             description={t(
               "feedback.pageDescription",
               "Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions."
@@ -75,8 +72,7 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
     <FeedbackPageSEO>
       <div className={`min-h-screen bg-card ${className}`}>
         {/* Hero Section */}
-        <DarkHeroSection
-          animatedIcons={[{ Icon: MessageSquare, position: "top-10 left-10" }]}
+        <PageHeader
           description={t(
             "feedback.pageDescription",
             "Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions."
@@ -92,9 +88,9 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
                 <div className="flex-1">
                   <div className="mb-2 flex items-center gap-2">
                     <div className="flex h-5 w-5 items-center justify-center">
-                      <MessageSquare className="h-5 w-5 text-accent" />
+                      <MessageSquare className="h-5 w-5 text-primary-text" />
                     </div>
-                    <h2 className="font-bold text-foreground text-xl">
+                    <h2 className="font-semibold text-foreground text-xl">
                       {t("feedback.submitTitle", "Submit Feedback")}
                     </h2>
                   </div>

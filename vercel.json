@@ -2,7 +2,6 @@
   "git": {
     "deploymentEnabled": {
       "claude/*": false,
-      "claude/new-design": true,
       "dependabot/**": false
     }
   },

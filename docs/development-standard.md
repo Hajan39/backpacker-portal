@@ -70,7 +70,6 @@ guarantees.
 | What | Where |
 | --- | --- |
 | Hand-made elements in the interface | `tests/unit/ui-rules.limits.json` |
-| Files with old imports or `console` | `biome.jsonc`, counted in `tests/unit/dev-rules.test.ts` |
 | Unused texts | `tests/unit/unused-texts.test.ts` |
 | Coverage | `vite.config.ts` |
 

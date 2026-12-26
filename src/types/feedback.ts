@@ -1,4 +1,4 @@
-import type { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
+import type { Tables, TablesInsert, TablesUpdate } from "@/settings/supabase";
 
 // Type aliases for easier migration
 export type Feedback = Tables<"feedback">;

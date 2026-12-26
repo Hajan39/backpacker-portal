@@ -1,7 +1,7 @@
-import { Briefcase, Car, Globe, Shield, Users } from "lucide-react";
+import { Briefcase, Car, Shield, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { FeatureGrid } from "@/components/common/feature-card";
+import { PageHeader } from "@/components/common/page-header";
 import { AboutPageSEO } from "@/components/seo/seo-wrapper";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
 
@@ -10,12 +10,12 @@ const AboutPage: React.FC = () => {
 
   const features = [
     {
-      icon: <Briefcase className="h-8 w-8" />,
+      icon: <Briefcase className="size-5" />,
       title: t("about.features.jobs.title"),
       description: t("about.features.jobs.description"),
     },
     {
-      icon: <Car className="h-8 w-8" />,
+      icon: <Car className="size-5" />,
       title: t("about.features.vehicles.title"),
       description: t(
         "about.features.vehicles.buySellDescription",
@@ -23,12 +23,12 @@ const AboutPage: React.FC = () => {
       ),
     },
     {
-      icon: <Users className="h-8 w-8" />,
+      icon: <Users className="size-5" />,
       title: t("about.features.community.title"),
       description: t("about.features.community.description"),
     },
     {
-      icon: <Shield className="h-8 w-8" />,
+      icon: <Shield className="size-5" />,
       title: t("about.features.safety.title"),
       description: t(
         "about.features.safety.sourcesDescription",
@@ -41,21 +41,7 @@ const AboutPage: React.FC = () => {
     <AboutPageSEO>
       <div className="min-h-screen bg-linear-to-b from-background to-card">
         {/* Hero Section */}
-        <DarkHeroSection
-          animatedIcons={[
-            { Icon: Globe, position: "top-10 left-10" },
-            {
-              Icon: Users,
-              position: "top-20 right-20",
-              animationClass: "animate-float-delayed",
-            },
-            { Icon: Briefcase, position: "bottom-20 left-1/4" },
-            {
-              Icon: Car,
-              position: "bottom-10 right-1/4",
-              animationClass: "animate-float-delayed",
-            },
-          ]}
+        <PageHeader
           description={t("about.hero.description")}
           subtitle={t("about.hero.subtitle")}
           title={t("about.hero.title")}
@@ -67,24 +53,21 @@ const AboutPage: React.FC = () => {
           features={features}
           subtitle={t("about.mission.description")}
           title={t("about.mission.title")}
+          variant="compact"
         />
 
         {/* Story Section */}
-        <section className="bg-card py-20">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto max-w-4xl rounded-lg border border-border bg-accent-soft p-8 shadow-sm">
-              <div className="text-center">
-                <h3 className="mb-6 font-bold text-3xl text-foreground">
-                  {t("about.story.title")}
-                </h3>
-                <p className="text-foreground text-lg leading-relaxed">
-                  {t("homepage.how.who", {
-                    name: CONTACT_CONFIG.company.legalName,
-                    id: CONTACT_CONFIG.company.registrationNumber,
-                  })}
-                </p>
-              </div>
-            </div>
+        <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+          <div className="max-w-4xl rounded-xl border border-border bg-primary-soft p-5 sm:p-6">
+            <h2 className="mb-2 font-semibold text-foreground text-xl">
+              {t("about.story.title")}
+            </h2>
+            <p className="text-base text-foreground leading-relaxed">
+              {t("homepage.how.who", {
+                name: CONTACT_CONFIG.company.legalName,
+                id: CONTACT_CONFIG.company.registrationNumber,
+              })}
+            </p>
           </div>
         </section>
       </div>

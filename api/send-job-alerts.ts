@@ -75,7 +75,7 @@ function jobsHtml(jobs: JobRow[]): string {
       return `<tr><td style="padding:12px 0;border-bottom:1px solid #eee">
 <a href="${SITE}/marketplace/jobs/${j.id}?utm_source=email&utm_medium=job_alert&utm_campaign=weekly"
 style="color:#0f766e;font-weight:600;text-decoration:none;font-size:16px">${esc(j.title)}</a>
-${sub ? `<div style="color:#52645c;font-size:13px;margin-top:2px">${sub}</div>` : ""}</td></tr>`;
+${sub ? `<div style="color:#5a605c;font-size:13px;margin-top:2px">${sub}</div>` : ""}</td></tr>`;
     })
     .join("");
 }
@@ -88,7 +88,7 @@ function digestHtml(
   const more = `${search.params ? `${search.params}&amp;` : ""}utm_source=email&amp;utm_medium=job_alert&amp;utm_campaign=weekly`;
   return `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;color:#111">
 <h2 style="font-size:20px">New jobs this week</h2>
-<p style="color:#52645c">${search.label ? `Your search: ${esc(search.label)}` : "Seasonal and working-holiday jobs for travelers."}</p>
+<p style="color:#5a605c">${search.label ? `Your search: ${esc(search.label)}` : "Seasonal and working-holiday jobs for travelers."}</p>
 <table style="width:100%;border-collapse:collapse">${jobsHtml(jobs)}</table>
 <p style="margin-top:24px"><a href="${SITE}/marketplace/jobs?${more}"
 style="background:#0f766e;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">See all jobs</a></p>

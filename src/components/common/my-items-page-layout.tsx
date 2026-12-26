@@ -22,11 +22,6 @@ type MyItemsPageLayoutProps = {
   children: React.ReactNode;
   // PageLayout hero props
   heroBadge?: string;
-  heroAnimatedIcons?: Array<{
-    icon: LucideIcon;
-    position: string;
-    animation: string;
-  }>;
 };
 
 export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
@@ -43,7 +38,6 @@ export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
   emptyDescription,
   children,
   heroBadge,
-  heroAnimatedIcons,
 }) => {
   const { t } = useTranslation();
 
@@ -56,7 +50,6 @@ export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
         </Button>
       }
       description={description}
-      heroAnimatedIcons={heroAnimatedIcons}
       heroBadge={heroBadge}
       maxWidth="2xl"
       title={title}

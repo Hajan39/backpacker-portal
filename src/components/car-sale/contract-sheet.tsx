@@ -61,7 +61,7 @@ export const ContractSheet: React.FC<Props> = ({ contract, bilingual }) => {
 
   const block = (field: "defects" | "included") => (
     <section>
-      <h3 className="font-bold">{label(`form.${field}`)}</h3>
+      <h3 className="font-semibold">{label(`form.${field}`)}</h3>
       {contract[field].trim() ? (
         <p className="whitespace-pre-wrap break-words" data-field={field}>
           {contract[field]}
@@ -77,7 +77,7 @@ export const ContractSheet: React.FC<Props> = ({ contract, bilingual }) => {
 
   return (
     <article className="space-y-3 bg-card text-[13px] text-foreground leading-snug">
-      <h2 className="font-bold text-xl">{label("sheet.title")}</h2>
+      <h2 className="font-semibold text-xl">{label("sheet.title")}</h2>
       <div className="border-2 border-foreground p-2 font-semibold">
         {sentence("sheet.notice")}
       </div>
@@ -85,7 +85,7 @@ export const ContractSheet: React.FC<Props> = ({ contract, bilingual }) => {
       <div className="grid gap-3 sm:grid-cols-2 print:grid-cols-2">
         {(["seller", "buyer"] as const).map((party) => (
           <section key={party}>
-            <h3 className="font-bold">{label(`form.${party}`)}</h3>
+            <h3 className="font-semibold">{label(`form.${party}`)}</h3>
             <dl className="space-y-1">
               {PARTY.map((part) =>
                 row(`${party}${part}`, `form.${part.toLowerCase()}`)
@@ -95,13 +95,13 @@ export const ContractSheet: React.FC<Props> = ({ contract, bilingual }) => {
         ))}
       </div>
       <section>
-        <h3 className="font-bold">{label("form.vehicle")}</h3>
+        <h3 className="font-semibold">{label("form.vehicle")}</h3>
         <dl className="space-y-1">
           {VEHICLE.map((field) => row(field, `form.${field}`))}
         </dl>
       </section>
       <section>
-        <h3 className="font-bold">{label("form.sale")}</h3>
+        <h3 className="font-semibold">{label("form.sale")}</h3>
         <dl className="space-y-1">
           {SALE.map((field) => row(field, `form.${field}`))}
         </dl>
@@ -111,7 +111,7 @@ export const ContractSheet: React.FC<Props> = ({ contract, bilingual }) => {
       <div className="grid break-inside-avoid grid-cols-2 gap-6 pt-2">
         {(["seller", "buyer"] as const).map((party) => (
           <section key={party}>
-            <h3 className="font-bold">{label(`form.${party}`)}</h3>
+            <h3 className="font-semibold">{label(`form.${party}`)}</h3>
             <div className="h-10 border-input border-b" />
             <p>{label("sheet.signature")}</p>
             <div className="h-8 border-input border-b" />

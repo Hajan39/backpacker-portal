@@ -74,9 +74,8 @@ New code uses private `broadcast` channels fed by a database trigger, not
 - Import from another folder with `@/`, for example
   `import { cn } from "@/lib/utils"`. Use `./` inside the same folder.
 - `type`, not `interface`. `ref` is a normal prop, not `forwardRef`.
-- No `console.log`; Biome refuses it, and `../` and Radix imports too. Files from
-  before are listed in `biome.jsonc`; that list only gets shorter. Errors a person should look at go through
-  `src/settings/sentry.ts`.
+- No `console.log`; Biome refuses it, and `../` and Radix imports too.
+  Errors a person should look at go through `src/settings/sentry.ts`.
 - Texts come from `useTranslation`. A feature has its own file in
   `public/locales`, loaded with `useTranslation("rides")`.
 - What the browser stores has to be listed on the cookie page.

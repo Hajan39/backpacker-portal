@@ -61,7 +61,7 @@ test("a member shows one section and nothing else", async ({ browser }) => {
   expect(await shown(owner.id)).toBeNull();
 
   await page
-    .getByRole("checkbox", { name: "Work", exact: true })
+    .getByRole("switch", { name: "Work", exact: true })
     .click({ force: true });
   await expect
     .poll(async () =>

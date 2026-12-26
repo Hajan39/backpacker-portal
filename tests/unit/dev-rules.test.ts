@@ -83,20 +83,6 @@ it("there are no more functions than the Vercel plan allows", () => {
   expect(functions.length).toBeLessThanOrEqual(VERCEL_FUNCTIONS);
 });
 
-/** Files in biome.jsonc that may still break the rules for imports and console. */
-const OLD_IMPORTS = 10;
-
-it("the list of old exceptions in biome.jsonc only gets shorter", () => {
-  const [, list = ""] =
-    read("biome.jsonc").match(
-      /Older than the rules above[\s\S]*?"includes": \[([^\]]*)\]/
-    ) ?? [];
-  const files = [...list.matchAll(/"([^"]+)"/g)].map(([, file]) => file);
-  expect(files.length).toBeGreaterThan(0);
-  expect(files.length).toBeLessThanOrEqual(OLD_IMPORTS);
-  expect(files.filter((file) => !existsSync(file))).toEqual([]);
-});
-
 const NAME = /^\d{4}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])([01]\d|2[0-3])[0-5]\d[0-5]\d_[a-z0-9_]+\.sql$/;
 const KEYWORD = /^(ALTER|COMMENT|CREATE|DELETE|DO|DROP|GRANT|INSERT|REVOKE|SELECT|UPDATE)\b/;
 

@@ -5,7 +5,6 @@ import {
   type UserNotifications,
 } from "@services/settings/settings-service";
 import { Link } from "@tanstack/react-router";
-import { Bell, Cookie, Settings, Shield } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PushToggle } from "@/components/common/push-toggle";
@@ -14,7 +13,8 @@ import { SettingsPageSEO } from "@/components/seo/seo-wrapper";
 import { ShowDealsToggle } from "@/components/trust/show-deals-toggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Toggle } from "@/components/ui/toggle";
+import { NativeSelect } from "@/components/ui/native-select";
+import { Switch } from "@/components/ui/switch";
 import { AccountData } from "@/components/user/account-data";
 import { BlockedMembers } from "@/components/user/blocked-members";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -123,28 +123,6 @@ const SettingsPage: React.FC = () => {
       <SettingsPageSEO>
         <MainPageLayout
           description={t("settings.description", "Manage your preferences")}
-          heroAnimatedIcons={[
-            {
-              Icon: Settings,
-              position: "left-10 top-10",
-              animationClass: "animate-float-slow",
-            },
-            {
-              Icon: Bell,
-              position: "right-20 top-20",
-              animationClass: "animate-float-delayed",
-            },
-            {
-              Icon: Shield,
-              position: "left-20 bottom-20",
-              animationClass: "animate-float",
-            },
-            {
-              Icon: Cookie,
-              position: "right-10 bottom-10",
-              animationClass: "animate-float-slow",
-            },
-          ]}
           heroBadge={t("settings.badge", "Preferences")}
           title={t("settings.title", "Settings")}
           useHeroMode={true}
@@ -164,44 +142,22 @@ const SettingsPage: React.FC = () => {
     <SettingsPageSEO>
       <MainPageLayout
         description={t("settings.description", "Manage your preferences")}
-        heroAnimatedIcons={[
-          {
-            Icon: Settings,
-            position: "left-10 top-10",
-            animationClass: "animate-float-slow",
-          },
-          {
-            Icon: Bell,
-            position: "right-20 top-20",
-            animationClass: "animate-float-delayed",
-          },
-          {
-            Icon: Shield,
-            position: "left-20 bottom-20",
-            animationClass: "animate-float",
-          },
-          {
-            Icon: Cookie,
-            position: "right-10 bottom-10",
-            animationClass: "animate-float-slow",
-          },
-        ]}
         heroBadge={t("settings.badge", "Preferences")}
         title={t("settings.title", "Settings")}
         useHeroMode={true}
         usePageLayout={false}
       >
-        <div className="mx-auto max-w-4xl py-8">
-          <div className="space-y-8">
+        <div className="max-w-3xl pt-2">
+          <div className="space-y-4 sm:space-y-6">
             {/* Cookies & Privacy Section */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-xl">
+                <CardTitle className="text-lg">
                   {t("settings.cookies.title", "Cookies & Privacy")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <div>
                     <h3 className="font-medium text-foreground">
                       {t("settings.cookies.essential", "Essential Cookies")}
@@ -213,15 +169,18 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <Toggle
+                  <Switch
+                    aria-label={t(
+                      "settings.cookies.essential",
+                      "Essential Cookies"
+                    )}
                     checked={cookies.essential}
                     disabled
-                    label={t("settings.cookies.essential", "Essential Cookies")}
-                    onChange={() => handleCookieChange("essential")}
+                    onCheckedChange={() => handleCookieChange("essential")}
                   />
                 </div>
 
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <div>
                     <h3 className="font-medium text-foreground">
                       {t("settings.cookies.analytics", "Analytics Cookies")}
@@ -233,10 +192,13 @@ const SettingsPage: React.FC = () => {
                       )}
                     </p>
                   </div>
-                  <Toggle
+                  <Switch
+                    aria-label={t(
+                      "settings.cookies.analytics",
+                      "Analytics Cookies"
+                    )}
                     checked={cookies.analytics}
-                    label={t("settings.cookies.analytics", "Analytics Cookies")}
-                    onChange={() => handleCookieChange("analytics")}
+                    onCheckedChange={() => handleCookieChange("analytics")}
                   />
                 </div>
               </CardContent>
@@ -246,12 +208,12 @@ const SettingsPage: React.FC = () => {
             {currentUser && (
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-xl">
+                  <CardTitle className="text-lg">
                     {t("settings.notifications.title", "Notifications")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-4">
                     <div>
                       <h3 className="font-medium text-foreground">
                         {t(
@@ -266,13 +228,13 @@ const SettingsPage: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <Toggle
-                      checked={notifications.email}
-                      label={t(
+                    <Switch
+                      aria-label={t(
                         "settings.notifications.email",
                         "Email Notifications"
                       )}
-                      onChange={() => handleNotificationChange("email")}
+                      checked={notifications.email}
+                      onCheckedChange={() => handleNotificationChange("email")}
                     />
                   </div>
 
@@ -285,7 +247,7 @@ const SettingsPage: React.FC = () => {
             {currentUser && (
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-xl">
+                  <CardTitle className="text-lg">
                     {t("settings.privacy.title", "Privacy")}
                   </CardTitle>
                 </CardHeader>
@@ -300,8 +262,7 @@ const SettingsPage: React.FC = () => {
                         "Profile Visibility"
                       )}
                     </label>
-                    <select
-                      className="w-full rounded-md border border-input px-3 py-2"
+                    <NativeSelect
                       id="profileVisibility"
                       onChange={(e) => setIsPublic(e.target.value === "public")}
                       value={isPublic ? "public" : "private"}
@@ -312,7 +273,7 @@ const SettingsPage: React.FC = () => {
                       <option value="private">
                         {t("settings.privacy.private", "Private")}
                       </option>
-                    </select>
+                    </NativeSelect>
                   </div>
                   <ShowDealsToggle userId={currentUser.id} />
                   <Link

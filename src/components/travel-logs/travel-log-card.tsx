@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Calendar, ImageOff, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { TravelLog } from "@/types/travel-logs";
 import { formatDate } from "@/utils/format-date";
@@ -90,32 +91,31 @@ export function TravelLogCard({
         {showActions ? (
           <div className="flex gap-2">
             {onEdit && (
-              <button
-                className="flex-1 rounded bg-primary px-3 py-2 text-sm text-white hover:bg-primary-hover"
+              <Button
+                className="flex-1"
                 onClick={() => onEdit(log)}
                 type="button"
+                variant="outline"
               >
                 {t("common.edit", "Edit")}
-              </button>
+              </Button>
             )}
             {onDelete && (
-              <button
-                className="rounded bg-danger px-3 py-2 text-sm text-white hover:bg-danger-hover"
+              <Button
                 onClick={() => onDelete(log)}
                 type="button"
+                variant="destructive"
               >
                 {t("common.delete", "Delete")}
-              </button>
+              </Button>
             )}
           </div>
         ) : (
-          <Link
-            className="block rounded bg-primary px-4 py-2 text-center text-white hover:bg-primary-hover"
-            params={{ logId: log.id }}
-            to="/travel-logs/$logId"
-          >
-            {t("travelLogs.card.readMore", "Read More")}
-          </Link>
+          <Button asChild className="w-full" variant="outline">
+            <Link params={{ logId: log.id }} to="/travel-logs/$logId">
+              {t("travelLogs.card.readMore", "Read More")}
+            </Link>
+          </Button>
         )}
       </div>
     </Card>

@@ -7,7 +7,7 @@ import {
 } from "@services/jobs/jobs-service";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Briefcase, Calendar, DollarSign, Users } from "lucide-react";
+import { Briefcase } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -95,24 +95,6 @@ const MyJobsPage: React.FC = () => {
         emptyIcon={Briefcase}
         emptyTitle={t("jobs.my.emptyTitle", "No job offers")}
         error={isError ? t("common.error", "Something went wrong") : null}
-        heroAnimatedIcons={[
-          {
-            icon: Briefcase,
-            position: "left-10 top-10",
-            animation: "float-slow",
-          },
-          {
-            icon: DollarSign,
-            position: "right-20 top-20",
-            animation: "float-delayed",
-          },
-          { icon: Users, position: "left-20 bottom-20", animation: "float" },
-          {
-            icon: Calendar,
-            position: "right-10 bottom-10",
-            animation: "float-slow",
-          },
-        ]}
         heroBadge={t("jobs.my.badge", "Your Dashboard")}
         isEmpty={jobs.length === 0}
         isLoading={loading}

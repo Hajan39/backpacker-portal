@@ -1,7 +1,7 @@
 import { Database, Eye, Globe, Lock, Shield, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { useLegalLanguage } from "@/components/common/legal-language-note";
+import { PageHeader } from "@/components/common/page-header";
 import { PrivacyPolicyPageSEO } from "@/components/seo/seo-wrapper";
 import { isCaptchaOn } from "@/services/auth/captcha";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
@@ -177,50 +177,39 @@ const PrivacyPolicyPage: React.FC = () => {
 
   return (
     <PrivacyPolicyPageSEO>
-      <div className="min-h-screen bg-card" lang={legal.lang}>
+      <div className="min-h-screen bg-background" lang={legal.lang}>
         {/* Hero Section */}
-        <DarkHeroSection
-          animatedIcons={[
-            { Icon: Shield, position: "top-10 left-10" },
-            {
-              Icon: Lock,
-              position: "top-20 right-20",
-              animationClass: "animate-float-delayed",
-            },
-          ]}
+        <PageHeader
           badge={t("privacy.hero.badge")}
           description={t("privacy.hero.subtitle")}
           title={t("privacy.hero.title")}
         />
 
-        <div className="container mx-auto px-4 py-16">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           {legal.note}
           {/* Introduction */}
-          <div className="mx-auto mb-16 max-w-4xl">
-            <h2 className="mb-6 font-bold text-3xl text-foreground">
+          <div className="mb-10 max-w-4xl">
+            <h2 className="mb-6 font-semibold text-2xl text-foreground">
               {t("privacy.introduction.title")}
             </h2>
-            <p className="mb-4 text-lg text-muted-foreground">
+            <p className="mb-4 text-base text-muted-foreground">
               {t("privacy.introduction.description")}
-            </p>
-            <p className="text-lg text-muted-foreground">
-              {t("privacy.introduction.commitment")}
             </p>
           </div>
 
           {/* Privacy Principles */}
-          <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+          <div className="mb-10">
+            <h2 className="mb-4 font-semibold text-2xl text-foreground">
               {t("privacy.principles.title")}
             </h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {privacyPrinciples.map((principle) => (
                 <div
-                  className="rounded-lg border border-border bg-card shadow-sm"
+                  className="rounded-xl border border-border bg-card shadow-xs"
                   key={`principle-${generateId()}`}
                 >
                   <div className="p-6">
-                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft">
+                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft">
                       {principle.icon}
                     </div>
                     <h3 className="mb-3 font-semibold text-foreground text-lg">
@@ -236,18 +225,18 @@ const PrivacyPolicyPage: React.FC = () => {
           </div>
 
           {/* Data Collection */}
-          <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+          <div className="mb-10">
+            <h2 className="mb-4 font-semibold text-2xl text-foreground">
               {t("privacy.data.title")}
             </h2>
             <div className="space-y-6">
               {dataCategories.map((category) => (
                 <div
-                  className="rounded-lg border border-border bg-card shadow-sm"
+                  className="rounded-xl border border-border bg-card shadow-xs"
                   key={`category-${generateId()}`}
                 >
                   <div className="border-border border-b p-6">
-                    <h3 className="font-bold text-foreground text-xl">
+                    <h3 className="font-semibold text-foreground text-xl">
                       {category.category}
                     </h3>
                   </div>
@@ -280,8 +269,8 @@ const PrivacyPolicyPage: React.FC = () => {
           </div>
 
           {/* Data Sharing */}
-          <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+          <div className="mb-10">
+            <h2 className="mb-4 font-semibold text-2xl text-foreground">
               {t("privacy.sharing.title")}
             </h2>
             <section
@@ -331,18 +320,18 @@ const PrivacyPolicyPage: React.FC = () => {
           </div>
 
           {/* User Rights */}
-          <div className="mb-16">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+          <div className="mb-10">
+            <h2 className="mb-4 font-semibold text-2xl text-foreground">
               {t("privacy.rights.title")}
             </h2>
             <div className="grid gap-6 md:grid-cols-2">
               {userRights.map((right) => (
                 <div
-                  className="rounded-lg border border-border bg-card shadow-sm"
+                  className="rounded-xl border border-border bg-card shadow-xs"
                   key={`right-${generateId()}`}
                 >
                   <div className="p-6">
-                    <h3 className="mb-3 font-semibold text-accent text-lg">
+                    <h3 className="mb-3 font-semibold text-lg text-primary-text">
                       {right.right}
                     </h3>
                     <p className="text-muted-foreground">{right.description}</p>
@@ -354,9 +343,9 @@ const PrivacyPolicyPage: React.FC = () => {
 
           {/* Contact Information */}
           <div className="mx-auto max-w-2xl text-center">
-            <div className="rounded-lg border border-border bg-accent-soft shadow-sm">
+            <div className="rounded-lg border border-border bg-primary-soft shadow-xs">
               <div className="p-6">
-                <h3 className="mb-4 font-bold text-2xl text-foreground">
+                <h3 className="mb-4 font-semibold text-2xl text-foreground">
                   {t("privacy.contact.title")}
                 </h3>
                 <p className="mb-6 text-muted-foreground">

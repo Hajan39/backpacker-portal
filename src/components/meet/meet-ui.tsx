@@ -1,7 +1,7 @@
 import { useMessages } from "@contexts/messages/messages-context";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
-import { MessageSquare, ShieldCheck, User } from "lucide-react";
+import { MessageSquare, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -56,22 +56,6 @@ export function SafetyNote({ children }: { children: ReactNode }) {
       <ShieldCheck aria-hidden className="size-5 shrink-0" />
       <span className="min-w-0">{children}</span>
     </p>
-  );
-}
-
-export function Avatar({ picture }: { picture: string | null }) {
-  return picture ? (
-    <img
-      alt=""
-      className="size-11 shrink-0 rounded-full object-cover"
-      height={44}
-      src={picture}
-      width={44}
-    />
-  ) : (
-    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted">
-      <User aria-hidden className="size-5 text-muted-foreground" />
-    </span>
   );
 }
 

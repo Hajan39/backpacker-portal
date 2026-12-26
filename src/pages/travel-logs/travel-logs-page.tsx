@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { BookOpen, Camera, Heart, Plane, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { TravelLogsPageSEO } from "@/components/seo/seo-wrapper";
@@ -57,28 +57,6 @@ const TravelLogsPage: React.FC = () => {
             </div>
           ) : undefined
         }
-        heroAnimatedIcons={[
-          {
-            Icon: Camera,
-            position: "top-10 left-10 md:left-20",
-            animationClass: "animate-float-slow",
-          },
-          {
-            Icon: Plane,
-            position: "bottom-10 right-10 md:right-20",
-            animationClass: "animate-float-delayed",
-          },
-          {
-            Icon: Heart,
-            position: "top-20 right-10 md:right-32",
-            animationClass: "animate-float",
-          },
-          {
-            Icon: BookOpen,
-            position: "bottom-20 left-10 md:left-32",
-            animationClass: "animate-float-slow",
-          },
-        ]}
         loading={loading}
         resultsCount={logs.length}
         title={t("travelLogs.title", "Travel Stories")}

@@ -28,7 +28,8 @@ Outside `src/components/ui`:
 
 | Need | Component |
 | --- | --- |
-| One choice of up to 5, all visible | `RadioGroup` or `ToggleGroup` |
+| One choice of up to 5 in a form, all visible | `RadioGroup` |
+| Switching a view or a filter, up to 5 | `Segmented`; `Tabs` when a panel changes in place |
 | One choice of more | `NativeSelect`: phones show their own picker |
 | A choice with a search, icons or groups | `Command` in a `Popover` |
 | On or off, takes effect at once | `Switch` |
@@ -68,10 +69,10 @@ A link looks like a button through `<Button asChild><Link …/></Button>`.
 | Space | 1, 1.5, 2, 3, 4, 6, 8; between sections 12 or 16 |
 | Edge of the page | `px-4`, from `sm` `px-6`, from `lg` `px-8` |
 | Inside a card | 4 on a phone, 6 otherwise |
-| Corners | controls `md`, cards and dialogs `xl`, badges and photos of people `full` |
-| Shadow | cards `sm`, what floats above the page `lg`, nothing else |
+| Corners | controls `lg`, cards and dialogs `xl`, badges and photos of people `full` |
+| Shadow | cards and controls `xs`, a card under the pointer `md`, what floats above the page `lg`, nothing else |
 | Text | body `base` on phones in fields and messages, otherwise `sm`; notes `xs` |
-| Headings | page `2xl`, from `md` `3xl`; section `xl`; card `lg` |
+| Headings | semibold; page `2xl`, from `sm` `3xl`; section `xl`; card `lg` |
 | Icons | 4 in text and buttons, 5 alone, 12 in an empty page |
 | Width of a page | text `3xl`, form `2xl`, lists `7xl` |
 

@@ -4,11 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   Calendar,
-  Compass,
   Edit,
   Eye,
   EyeOff,
-  Globe,
   Map as MapIcon,
   MapPin,
   Trash2,
@@ -93,24 +91,6 @@ const MyTravelPlansPage: React.FC = () => {
         emptyIcon={MapIcon}
         emptyTitle={t("travel.my.emptyTitle", "No travel plans")}
         error={isError ? t("common.error", "Something went wrong") : null}
-        heroAnimatedIcons={[
-          {
-            icon: MapIcon,
-            position: "left-10 top-10",
-            animation: "float-slow",
-          },
-          {
-            icon: Compass,
-            position: "right-20 top-20",
-            animation: "float-delayed",
-          },
-          { icon: Globe, position: "left-20 bottom-20", animation: "float" },
-          {
-            icon: Calendar,
-            position: "right-10 bottom-10",
-            animation: "float-slow",
-          },
-        ]}
         heroBadge={t("travel.my.badge", "Your Journeys")}
         isEmpty={plans.length === 0}
         isLoading={loading}

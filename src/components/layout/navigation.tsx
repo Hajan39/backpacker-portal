@@ -13,10 +13,10 @@ import { canAccessCommunity } from "@/utils/auth-utils";
 import { useMainAreas } from "./main-areas";
 
 const LINK_CLASS =
-  "whitespace-nowrap rounded-full px-2 py-2 text-sm transition-colors xl:px-3";
-const ACTIVE_CLASS = "bg-muted font-semibold text-primary";
+  "whitespace-nowrap rounded-lg px-2 py-2 text-sm transition-colors xl:px-3";
+const ACTIVE_CLASS = "bg-muted font-medium text-foreground";
 const INACTIVE_CLASS =
-  "font-medium text-muted-foreground hover:bg-muted hover:text-primary";
+  "font-medium text-muted-foreground hover:bg-muted hover:text-foreground";
 
 type NavigationProps = {
   className?: string;

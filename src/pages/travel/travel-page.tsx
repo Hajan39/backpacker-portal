@@ -2,7 +2,7 @@ import { useAuth } from "@contexts/auth/auth-context";
 import { TravelService } from "@services/travel/travel-service";
 import { useQuery } from "@tanstack/react-query";
 import { Outlet, useNavigate } from "@tanstack/react-router";
-import { Calendar, Compass, Globe, Map as MapIcon, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ActiveFilter } from "@/components/common/active-filters";
@@ -359,28 +359,6 @@ const TravelPage: React.FC = () => {
         }
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
-        heroAnimatedIcons={[
-          {
-            Icon: MapIcon,
-            position: "top-10 left-10 md:left-20",
-            animationClass: "animate-float-slow",
-          },
-          {
-            Icon: Compass,
-            position: "bottom-10 right-10 md:right-20",
-            animationClass: "animate-float-delayed",
-          },
-          {
-            Icon: Globe,
-            position: "top-20 right-10 md:right-32",
-            animationClass: "animate-float",
-          },
-          {
-            Icon: Calendar,
-            position: "bottom-20 left-10 md:left-32",
-            animationClass: "animate-float-slow",
-          },
-        ]}
         loading={isLoading || myPlansLoading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}
@@ -401,7 +379,7 @@ const TravelPage: React.FC = () => {
       >
         {myFilteredPlans.length > 0 && (
           <div className="mb-6 sm:mb-12">
-            <h3 className="mb-3 font-bold text-foreground text-lg sm:mb-6 sm:text-2xl">
+            <h3 className="mb-3 font-semibold text-foreground text-lg sm:mb-6 sm:text-2xl">
               {t("travel.my.title", "My Travel Plans")}
             </h3>
             <ResultsGrid>
@@ -413,7 +391,7 @@ const TravelPage: React.FC = () => {
         )}
 
         {currentUser && publicFilteredPlans.length > 0 && (
-          <h3 className="mb-3 font-bold text-foreground text-lg sm:mb-6 sm:text-2xl">
+          <h3 className="mb-3 font-semibold text-foreground text-lg sm:mb-6 sm:text-2xl">
             {t("travel.publicPlans", "Public travel plans")}
           </h3>
         )}
@@ -452,7 +430,7 @@ const TravelPage: React.FC = () => {
         {/* Shared Plans Section */}
         {currentUser && shared.length > 0 && (
           <div className="mt-12">
-            <h3 className="mb-3 font-bold text-foreground text-lg sm:mb-6 sm:text-2xl">
+            <h3 className="mb-3 font-semibold text-foreground text-lg sm:mb-6 sm:text-2xl">
               {t("travel.shared.title", "Shared with me")}
             </h3>
             <ResultsGrid>

@@ -12,7 +12,7 @@ export function HomeAreas() {
   return (
     <section
       aria-labelledby="home-areas"
-      className="mx-auto max-w-5xl scroll-mt-20 px-4 py-8 sm:px-6"
+      className="mx-auto max-w-7xl scroll-mt-20 px-4 py-6 sm:px-6 sm:py-10 lg:px-8"
       id="areas"
     >
       <SectionHeading
@@ -20,26 +20,26 @@ export function HomeAreas() {
         id="home-areas"
         title={t("homepage.areas.title")}
       />
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {useMainAreas().map(({ id, to, Icon, label }) => (
           <li
-            className="rounded-2xl border border-border bg-card p-5 shadow-sm"
+            className="rounded-2xl border border-border bg-card p-4 pb-2 shadow-xs sm:p-5 sm:pb-3"
             key={id}
           >
-            <Link className="group flex gap-4" data-testid="area" to={to}>
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+            <Link className="group flex gap-3" data-testid="area" to={to}>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
                 <Icon aria-hidden="true" className="size-5" />
               </span>
               <span className="min-w-0">
-                <span className="block font-semibold text-foreground text-lg group-hover:text-primary group-hover:underline">
+                <span className="block font-semibold text-base text-foreground group-hover:text-primary group-hover:underline">
                   {label}
                 </span>
-                <span className="mt-1 block text-muted-foreground text-sm">
+                <span className="block text-muted-foreground text-sm">
                   {t(`homepage.areas.${id}`)}
                 </span>
               </span>
             </Link>
-            <ul className="mt-2 flex flex-wrap gap-x-4 sm:pl-15">
+            <ul className="mt-1 flex flex-wrap gap-x-4 pl-14">
               {features
                 .filter(({ area }) => area === id)
                 .map((feature) => (

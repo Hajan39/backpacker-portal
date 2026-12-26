@@ -1372,7 +1372,6 @@
       "title": "Zásady ochrany osobních údajů"
     },
     "introduction": {
-      "commitment": "BackpackerPortal (dále jen „my“) se zavazuje chránit vaše soukromí a osobní údaje. Tyto zásady ochrany osobních údajů vysvětlují, jak shromažďujeme, používáme, chráníme a sdílíme vaše informace při používání naší platformy.",
       "description": "BackpackerPortal (dále jen „my“) se zavazuje chránit vaše soukromí a osobní údaje. Tyto zásady ochrany osobních údajů vysvětlují, jak shromažďujeme, používáme, chráníme a sdílíme vaše informace při používání naší platformy.",
       "title": "Úvod"
     },
@@ -1872,7 +1871,6 @@
     "error": {
       "dismiss": "Zavřít chybu"
     },
-    "loadingSpinner": "Načítání",
     "modal": {
       "close": "Zavřít okno"
     },
@@ -1901,7 +1899,6 @@
     "warningIcon": "Ikona varování",
     "brandLogo": "Logo BackpackerPortal",
     "languageSelector": "Výběr jazyka",
-    "userAvatar": "Fotka uživatele",
     "userMenu": "Uživatelská nabídka",
     "carousel": {
       "label": "karusel",

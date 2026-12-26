@@ -171,7 +171,7 @@ header nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding-top:.85rem;pad
 header a{color:var(--link);text-decoration:none;font-weight:600}
 header a.brand{margin-right:auto}
 main{padding-top:1.75rem;padding-bottom:3rem}
-h1,h2,h3{font-family:Lora,Georgia,"Times New Roman",serif;color:var(--link);line-height:1.25}
+h1,h2,h3{color:var(--text);line-height:1.25;letter-spacing:-.02em}
 h1{font-size:clamp(1.75rem,6vw,2.4rem);margin:.5rem 0 1rem}
 h2{font-size:1.45rem;margin:2.5rem 0 .75rem;padding-top:1.25rem;border-top:1px solid var(--line)}
 h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
@@ -197,7 +197,7 @@ sup.ref a{padding:0 .1rem}
 .jobs a,.cards a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;text-decoration:none}
 .jobs a{padding:.7rem .9rem;font-weight:600;height:100%}
 .cards a{padding:1rem 1.15rem}
-.cards strong{display:block;font-family:Lora,Georgia,serif;font-size:1.15rem;margin-bottom:.25rem}
+.cards strong{display:block;font-size:1.15rem;margin-bottom:.25rem}
 .cards span{color:var(--muted);font-size:.95rem}
 .sources{font-size:.9rem}
 .note{font-size:.9rem;color:var(--muted);margin-top:2rem}

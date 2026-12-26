@@ -185,10 +185,7 @@ const WatchesPage: React.FC = () => {
         onOpenChange={(open) => !open && setChanging(null)}
         open={changing !== null}
       >
-        <DialogContent
-          aria-describedby={undefined}
-          className="max-h-[90dvh] overflow-y-auto"
-        >
+        <DialogContent aria-describedby={undefined}>
           <DialogHeader>
             <DialogTitle>{t("watches:editTitle")}</DialogTitle>
           </DialogHeader>

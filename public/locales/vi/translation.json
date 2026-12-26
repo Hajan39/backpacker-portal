@@ -1555,7 +1555,6 @@
     "error": {
       "dismiss": "Bỏ qua lỗi"
     },
-    "loadingSpinner": "Biểu tượng đang tải",
     "modal": {
       "close": "Đóng"
     },
@@ -1584,7 +1583,6 @@
     "warningIcon": "Biểu tượng cảnh báo",
     "brandLogo": "Logo BackpackerPortal",
     "languageSelector": "Chọn ngôn ngữ",
-    "userAvatar": "Ảnh đại diện người dùng",
     "userMenu": "Menu người dùng",
     "carousel": {
       "label": "băng chuyền",

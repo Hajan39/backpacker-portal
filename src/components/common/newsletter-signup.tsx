@@ -42,7 +42,7 @@ export function NewsletterSignup() {
     <section className="md:mt-10 md:border-night-line md:border-t md:pt-8">
       <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
         <div className="max-w-md">
-          <h3 className="flex items-center gap-2 font-sans font-semibold text-base text-white">
+          <h3 className="flex items-center gap-2 font-semibold text-base text-white">
             <Mail className="h-5 w-5 text-night-primary" />
             {t("newsletter.title", "Get travel job alerts")}
           </h3>

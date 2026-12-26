@@ -1369,7 +1369,6 @@
       "title": "Privacy Policy"
     },
     "introduction": {
-      "commitment": "BackpackerPortal (hereinafter 'we', 'us', 'our') is committed to protecting your privacy and personal data. This privacy policy explains how we collect, use, protect and share your information when using our platform.",
       "description": "BackpackerPortal (hereinafter 'we', 'us', 'our') is committed to protecting your privacy and personal data. This privacy policy explains how we collect, use, protect and share your information when using our platform.",
       "title": "Introduction"
     },
@@ -1869,7 +1868,6 @@
     "error": {
       "dismiss": "Dismiss error"
     },
-    "loadingSpinner": "Loading spinner",
     "modal": {
       "close": "Close modal"
     },
@@ -1898,7 +1896,6 @@
     "warningIcon": "Warning Icon",
     "brandLogo": "BackpackerPortal logo",
     "languageSelector": "Language selector",
-    "userAvatar": "User avatar",
     "userMenu": "User menu",
     "carousel": {
       "label": "carousel",

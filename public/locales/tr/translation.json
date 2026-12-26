@@ -1555,7 +1555,6 @@
     "error": {
       "dismiss": "Hata mesajını kapat"
     },
-    "loadingSpinner": "Yükleme göstergesi",
     "modal": {
       "close": "Kapat"
     },
@@ -1584,7 +1583,6 @@
     "warningIcon": "Uyarı simgesi",
     "brandLogo": "BackpackerPortal logosu",
     "languageSelector": "Dil seçici",
-    "userAvatar": "Kullanıcı avatarı",
     "userMenu": "Kullanıcı menüsü",
     "carousel": {
       "label": "döngü",

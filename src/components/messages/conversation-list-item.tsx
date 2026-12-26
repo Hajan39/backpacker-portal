@@ -1,6 +1,6 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { Avatar } from "@/components/user/avatar";
+import { MemberAvatar } from "@/components/user/member-avatar";
 import { cn } from "@/lib/utils";
 import type { Conversation } from "@/types/messages";
 import { shortTime } from "@/utils/message-time";
@@ -35,19 +35,19 @@ export const ConversationListItem: React.FC<ConversationListItemProps> = ({
       aria-current={isActive || undefined}
       className={cn(
         "focus-visible:-outline-offset-2 flex w-full touch-manipulation items-center gap-3 px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-ring",
-        isActive ? "bg-primary-soft" : "hover:bg-muted"
+        isActive ? "bg-muted" : "hover:bg-muted/60"
       )}
       data-testid="conversation"
       onClick={onClick}
       type="button"
     >
-      <Avatar className="size-12" name={participantName} photo={photo} />
+      <MemberAvatar className="size-12" name={participantName} photo={photo} />
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
           <span
             className={cn(
               "min-w-0 flex-1 truncate text-foreground",
-              isUnread ? "font-bold" : "font-medium"
+              isUnread ? "font-semibold" : "font-medium"
             )}
           >
             {participantName}
@@ -66,7 +66,7 @@ export const ConversationListItem: React.FC<ConversationListItemProps> = ({
           )}
         </span>
         {topicTitle && (
-          <span className="flex items-center gap-1 text-primary text-xs">
+          <span className="flex items-center gap-1 text-muted-foreground text-xs">
             <TopicIcon type={topic_ref_type} />
             <span className="truncate">{topicTitle}</span>
           </span>

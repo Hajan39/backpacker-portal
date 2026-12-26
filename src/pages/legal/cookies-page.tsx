@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ContentCard } from "@/components/common/content-card";
-import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { PageHeader } from "@/components/common/page-header";
 import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
 import { CookiesPageSEO } from "@/components/seo/seo-wrapper";
 import { BROWSER_STORAGE } from "@/settings/browser-storage";
@@ -26,7 +26,7 @@ const CookiesPage: React.FC = () => {
 
   const cookieTypes = [
     {
-      icon: <CheckCircle className="h-6 w-6 text-accent" />,
+      icon: <CheckCircle className="h-6 w-6 text-primary-text" />,
       title: t("cookies.types.essential.title"),
       description: t("cookies.types.essential.description"),
       examples: [
@@ -35,7 +35,7 @@ const CookiesPage: React.FC = () => {
         t("cookies.types.essential.examples.preferences"),
       ],
       duration: t("cookies.details.duration.untilCleared"),
-      color: "bg-accent-soft border-accent-line",
+      color: "bg-primary-soft border-primary-line",
       required: true,
     },
     {
@@ -72,38 +72,21 @@ const CookiesPage: React.FC = () => {
 
   return (
     <CookiesPageSEO>
-      <div className="min-h-screen bg-muted">
-        <DarkHeroSection
-          animatedIcons={[
-            {
-              Icon: Cookie,
-              position: "top-20 left-10",
-              animationClass: "animate-bounce",
-            },
-            {
-              Icon: Globe,
-              position: "top-32 right-20",
-              animationClass: "animate-pulse delay-300",
-            },
-          ]}
+      <div className="min-h-screen bg-background">
+        <PageHeader
           badge={t("cookies.hero.badge")}
-          description={
-            <>
-              <p className="text-night-muted text-xl md:text-2xl">
-                {t("cookies.hero.subtitle")}
-              </p>
-              <div className="mt-6 text-night-muted">
-                {t("cookies.hero.lastUpdated")}: {lastUpdated}
-              </div>
-            </>
-          }
+          description={t("cookies.hero.subtitle")}
           title={t("cookies.hero.title")}
-        />
+        >
+          <p className="mt-2 text-muted-foreground text-sm">
+            {t("cookies.hero.lastUpdated")}: {lastUpdated}
+          </p>
+        </PageHeader>
 
-        <div className="container mx-auto px-4 py-16">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           {/* Introduction */}
           <ContentCard
-            className="mb-16"
+            className="mb-10"
             icon={Cookie}
             maxWidth="4xl"
             title={t("cookies.introduction.title")}
@@ -117,8 +100,8 @@ const CookiesPage: React.FC = () => {
           </ContentCard>
 
           {/* Cookie Types */}
-          <div className="mx-auto mb-16 max-w-6xl">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+          <div className="mx-auto mb-10 max-w-6xl">
+            <h2 className="mb-4 font-semibold text-2xl text-foreground">
               {t("cookies.types.title")}
             </h2>
             <div className="grid gap-6 md:grid-cols-2">
@@ -136,7 +119,7 @@ const CookiesPage: React.FC = () => {
                         </Badge>
                       )}
                     </div>
-                    <h3 className="font-bold text-foreground text-xl">
+                    <h3 className="font-semibold text-foreground text-xl">
                       {type.title}
                     </h3>
                   </div>
@@ -172,7 +155,7 @@ const CookiesPage: React.FC = () => {
 
           {/* Cookie Management */}
           <ContentCard
-            className="mb-16"
+            className="mb-10"
             icon={Settings}
             maxWidth="4xl"
             separateHeader
@@ -187,7 +170,6 @@ const CookiesPage: React.FC = () => {
                   {
                     title: t("cookies.management.browser.title"),
                     content: t("cookies.management.browser.description"),
-                    variant: "amber",
                   },
                   {
                     title: t("cookies.management.platform.title"),
@@ -205,14 +187,14 @@ const CookiesPage: React.FC = () => {
           </ContentCard>
 
           {/* Detailed Cookie List */}
-          <div className="mx-auto mb-16 max-w-6xl">
-            <h2 className="mb-8 text-center font-bold text-3xl text-foreground">
+          <div className="mx-auto mb-10 max-w-6xl">
+            <h2 className="mb-4 font-semibold text-2xl text-foreground">
               {t("cookies.details.title")}
             </h2>
-            <p className="mx-auto mb-8 max-w-3xl text-center text-foreground">
+            <p className="mb-6 max-w-3xl text-foreground">
               {t("cookies.details.note")}
             </p>
-            <div className="rounded-lg border border-border bg-card shadow-sm">
+            <div className="rounded-xl border border-border bg-card shadow-xs">
               <div className="p-6">
                 <section
                   aria-label={t("cookies.details.title")}
@@ -275,7 +257,7 @@ const CookiesPage: React.FC = () => {
 
           {/* Third-Party Cookies */}
           <ContentCard
-            className="mb-16"
+            className="mb-10"
             icon={Globe}
             maxWidth="4xl"
             separateHeader
@@ -285,14 +267,14 @@ const CookiesPage: React.FC = () => {
               <p className="text-foreground">
                 {t("cookies.thirdParty.description")}
               </p>
-              <div className="rounded-lg border border-accent-line bg-accent-soft p-4">
+              <div className="rounded-lg border border-primary-line bg-primary-soft p-4">
                 <div className="flex items-start gap-3">
-                  <Info className="mt-0.5 h-5 w-5 text-accent" />
+                  <Info className="mt-0.5 h-5 w-5 text-primary-text" />
                   <div>
-                    <h4 className="mb-1 font-semibold text-accent">
+                    <h4 className="mb-1 font-semibold text-primary-text">
                       {t("cookies.thirdParty.important")}
                     </h4>
-                    <p className="text-accent text-sm">
+                    <p className="text-primary-text text-sm">
                       {t("cookies.thirdParty.warning")}
                     </p>
                   </div>
