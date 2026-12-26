@@ -724,7 +724,8 @@
       "guides": "Yola çıkmadan önce vizeler ve sezonluk işler hakkında bilgi edin."
     },
     "ai": {
-      "title": "Yapay zekâ asistanınla çalışır"
+      "title": "Yapay zekâ asistanınla çalışır",
+      "text": "Bağla, senin yerine iş ve ekipman arasın. Ücretsiz, hesap gerekmez."
     }
   },
   "jobs": {

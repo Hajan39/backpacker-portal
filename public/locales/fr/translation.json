@@ -724,7 +724,8 @@
       "guides": "Informe-toi sur les visas et le travail saisonnier avant de partir."
     },
     "ai": {
-      "title": "Fonctionne avec ton assistant IA"
+      "title": "Fonctionne avec ton assistant IA",
+      "text": "Connecte-le et il pourra chercher des jobs et du matériel pour toi. Gratuit et sans compte."
     }
   },
   "jobs": {

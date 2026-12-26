@@ -724,7 +724,8 @@
       "guides": "Lies vor der Abreise alles über Visa und Saisonarbeit."
     },
     "ai": {
-      "title": "Funktioniert mit deinem KI-Assistenten"
+      "title": "Funktioniert mit deinem KI-Assistenten",
+      "text": "Verbinde ihn und er sucht für dich nach Jobs und Ausrüstung. Kostenlos und ohne Konto."
     }
   },
   "jobs": {

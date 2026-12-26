@@ -724,7 +724,8 @@
       "guides": "Infórmate sobre visas y trabajo de temporada antes de partir."
     },
     "ai": {
-      "title": "Funciona con tu asistente de IA"
+      "title": "Funciona con tu asistente de IA",
+      "text": "Conéctalo y podrá buscar trabajo y equipo por ti. Gratis y sin cuenta."
     }
   },
   "jobs": {

@@ -724,7 +724,8 @@
       "guides": "Lees je in over visa en seizoenswerk voordat je vertrekt."
     },
     "ai": {
-      "title": "Werkt met jouw AI-assistent"
+      "title": "Werkt met jouw AI-assistent",
+      "text": "Koppel hem en hij kan voor je naar werk en spullen zoeken. Gratis en zonder account."
     }
   },
   "jobs": {

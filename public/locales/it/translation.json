@@ -724,7 +724,8 @@
       "guides": "Informati su visti e lavoro stagionale prima di partire."
     },
     "ai": {
-      "title": "Funziona con il tuo assistente IA"
+      "title": "Funziona con il tuo assistente IA",
+      "text": "Collegalo e potrà cercare lavoro e attrezzatura per te. Gratis e senza account."
     }
   },
   "jobs": {

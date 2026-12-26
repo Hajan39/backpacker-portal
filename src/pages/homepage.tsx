@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { InviteCard } from "@/components/common/invite-card";
+import { AssistantTeaser } from "@/components/home/assistant-teaser";
 import { GuidesTeaser } from "@/components/home/guides-teaser";
 import { HomeAreas } from "@/components/home/home-areas";
 import { HomeHero } from "@/components/home/home-hero";
@@ -37,6 +38,7 @@ const HomePage: React.FC = () => {
         <LatestJobs />
         <RecentJobs />
         <GuidesTeaser />
+        <AssistantTeaser />
 
         {/* Invite / referral (logged-in only). Restyled from here so the
             heading and background match the rest of the page. */}

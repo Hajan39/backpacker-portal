@@ -724,7 +724,8 @@
       "guides": "Read about visas and seasonal work before you go."
     },
     "ai": {
-      "title": "Works with your AI assistant"
+      "title": "Works with your AI assistant",
+      "text": "Connect it and it can search jobs and gear for you. Free, no account needed."
     }
   },
   "jobs": {

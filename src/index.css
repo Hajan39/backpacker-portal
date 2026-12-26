@@ -79,6 +79,12 @@ body {
 .dark .bg-page-wash {
   background: var(--background);
 }
+/* Safari saves the see-through gradients to a PDF as solid black. */
+@media print {
+  .bg-page-wash {
+    background: var(--background);
+  }
+}
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
