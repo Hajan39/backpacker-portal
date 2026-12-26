@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { anonymous, member, must, service } from "./signed-in-helpers";
 
 const filters = (country: string) => ({ country });
@@ -7,12 +8,15 @@ const filters = (country: string) => ({ country });
 const email = (label: string) =>
   `newsletter-${label}-${randomUUID()}@example.test`;
 
+// The generated database types predate the newsletter confirmation columns.
+const admin = () => service() as unknown as SupabaseClient;
+
 const subscriber = async (
   address: string,
   values: Record<string, unknown> = {}
 ) =>
   must(
-    service()
+    admin()
       .from("newsletter_subscribers")
       .insert({ email: address, ...values })
       .select("id")
@@ -21,7 +25,7 @@ const subscriber = async (
 
 const readSubscriber = async (address: string) =>
   must(
-    service()
+    admin()
       .from("newsletter_subscribers")
       .select("email, user_id, filters, confirmed_at, unsubscribed_at")
       .eq("email", address)
@@ -176,7 +180,7 @@ test("concurrent anonymous requests create only one subscription", async () => {
   ]);
 
   const rows = await must(
-    service()
+    admin()
       .from("newsletter_subscribers")
       .select("id")
       .eq("email", address)
