@@ -207,6 +207,11 @@ begin
 end;
 $$;
 
+-- A blocked member uses no rewards.
+create trigger refuse_blocked_account before insert or update or delete
+  on public.promotion_credits for each statement
+  execute function private.refuse_blocked_account();
+
 revoke all on function public.accept_invite(uuid) from public, anon;
 revoke all on function public.use_promotion_credit(uuid, uuid) from public, anon;
 revoke all on function public.settle_invites() from public, anon, authenticated;

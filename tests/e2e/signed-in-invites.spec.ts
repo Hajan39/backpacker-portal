@@ -67,10 +67,9 @@ test("an invitation rewards both, and the friend's link does it all", async ({
   expect(await problems(page)).toEqual([]);
   await page.getByRole("button", { name: "Promote for free for 3 days" }).click();
   await expect(page.getByText("Promoted until")).toBeVisible();
-  await page.goto("/marketplace/listings");
-  await expect(
-    page.getByRole("region", { name: "Promoted adverts" })
-  ).toContainText("Friend's tent");
+  // The page of the advert: the places in the list are shared with others.
+  await page.goto(`/marketplace/listings/${advert}`);
+  await expect(page.getByText("TOP · Promoted").first()).toBeVisible();
   expect(
     await must(
       anonymous()
@@ -149,6 +148,12 @@ test("nobody can reward themselves or use what is not theirs", async () => {
     );
   expect(await use(old, foreign)).toBe("23514");
   expect(await use(friend, foreign)).toBe("42501");
+  // A blocked account keeps its reward and cannot use it.
+  ask(
+    `insert into account_blocks (user_id, reason) values ('${friend.id}', 'spam')`
+  );
+  expect(await use(friend, mine)).toBe("42501");
+  ask(`delete from account_blocks where user_id = '${friend.id}'`);
   // Two clicks at once use it once.
   const both = await Promise.all([use(friend, mine), use(friend, mine)]);
   expect(both.filter((answer) => answer === undefined)).toHaveLength(1);
