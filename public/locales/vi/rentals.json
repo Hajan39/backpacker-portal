@@ -57,7 +57,6 @@
     "conditionsHint": "Đồ gồm những gì, cần giữ gìn ra sao. Ai cũng thấy phần này, nên đừng ghi địa chỉ hay số điện thoại.",
     "save": "Lưu thông tin cho mượn",
     "saved": "Đã lưu thông tin cho mượn.",
-    "vehicle": "Không thể cho mượn xe cộ tại đây, vì trang web này không thể lo về bảo hiểm và trách nhiệm pháp lý.",
     "off": "Nếu tắt, các yêu cầu đang chờ sẽ bị từ chối. Những lượt mượn đã duyệt vẫn giữ nguyên."
   },
   "blocks": {

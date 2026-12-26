@@ -1166,7 +1166,8 @@
       "loadingGallery": "Galerie wird geladen…",
       "onlySave": "Nur speichern. Verleihen kannst du danach einrichten.",
       "whatNext": "Was möchtest du damit machen?",
-      "moreVehicle": "Weitere Angaben zum Fahrzeug (freiwillig)"
+      "moreVehicle": "Weitere Angaben zum Fahrzeug (freiwillig)",
+      "onlySaveVehicle": "Nur speichern"
     },
     "my": {
       "badge": "Dein Marktplatz",

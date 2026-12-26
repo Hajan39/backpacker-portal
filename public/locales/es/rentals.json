@@ -58,7 +58,6 @@
     "conditionsHint": "Qué incluye y cómo hay que tratarlo. Lo ve todo el mundo, así que no pongas dirección ni teléfono.",
     "save": "Guardar préstamo",
     "saved": "Se ha guardado el préstamo.",
-    "vehicle": "Aquí no se pueden prestar vehículos, porque este sitio no puede ocuparse del seguro ni de la responsabilidad.",
     "off": "Si lo desactivas, las solicitudes abiertas se rechazan. Los préstamos aprobados se mantienen."
   },
   "blocks": {

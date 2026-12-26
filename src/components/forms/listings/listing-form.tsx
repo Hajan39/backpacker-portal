@@ -1,3 +1,4 @@
+import { useStore } from "@tanstack/react-form";
 import {
   Car,
   ChevronDown,
@@ -444,6 +445,11 @@ export function ListingForm({
     form.state.values.locations,
     form.setFieldValue,
   ]);
+
+  const isVehicle = useStore(
+    form.store,
+    (state) => state.values.category === "vehicle"
+  );
 
   return (
     <form
@@ -956,10 +962,12 @@ export function ListingForm({
                   },
                   {
                     sale: false,
-                    label: t(
-                      "listings.form.onlySave",
-                      "Only save it. You can set up lending afterwards."
-                    ),
+                    label: isVehicle
+                      ? t("listings.form.onlySaveVehicle", "Only save it")
+                      : t(
+                          "listings.form.onlySave",
+                          "Only save it. You can set up lending afterwards."
+                        ),
                   },
                 ].map(({ sale, label }) => (
                   <label

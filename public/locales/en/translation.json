@@ -1166,7 +1166,8 @@
       "loadingGallery": "Loading gallery…",
       "onlySave": "Only save it. You can set up lending afterwards.",
       "whatNext": "What do you want to do with it?",
-      "moreVehicle": "More about the vehicle (optional)"
+      "moreVehicle": "More about the vehicle (optional)",
+      "onlySaveVehicle": "Only save it"
     },
     "my": {
       "badge": "Your Marketplace",

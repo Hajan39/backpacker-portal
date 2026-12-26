@@ -1166,7 +1166,8 @@
       "loadingGallery": "갤러리 불러오는 중…",
       "onlySave": "저장만 하기. 대여는 나중에 설정할 수 있어요.",
       "whatNext": "이 물건을 어떻게 할까요?",
-      "moreVehicle": "차량 추가 정보 (선택)"
+      "moreVehicle": "차량 추가 정보 (선택)",
+      "onlySaveVehicle": "저장만 하기"
     },
     "my": {
       "badge": "내 마켓",

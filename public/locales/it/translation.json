@@ -1168,7 +1168,8 @@
       "loadingGallery": "Caricamento galleria…",
       "onlySave": "Solo salvarlo. Il prestito si può impostare dopo.",
       "whatNext": "Che cosa vuoi farne?",
-      "moreVehicle": "Altri dati del veicolo (facoltativi)"
+      "moreVehicle": "Altri dati del veicolo (facoltativi)",
+      "onlySaveVehicle": "Solo salvarlo"
     },
     "my": {
       "badge": "Il tuo mercato",

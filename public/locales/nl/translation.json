@@ -1166,7 +1166,8 @@
       "loadingGallery": "Galerij laden…",
       "onlySave": "Alleen bewaren. Uitlenen kun je daarna instellen.",
       "whatNext": "Wat wil je ermee doen?",
-      "moreVehicle": "Meer over het voertuig (optioneel)"
+      "moreVehicle": "Meer over het voertuig (optioneel)",
+      "onlySaveVehicle": "Alleen bewaren"
     },
     "my": {
       "badge": "Jouw marktplaats",

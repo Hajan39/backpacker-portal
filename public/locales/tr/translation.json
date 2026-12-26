@@ -1166,7 +1166,8 @@
       "loadingGallery": "Galeri yükleniyor…",
       "onlySave": "Sadece kaydet. Ödünç vermeyi sonra ayarlayabilirsin.",
       "whatNext": "Bununla ne yapmak istiyorsun?",
-      "moreVehicle": "Araç hakkında daha fazla bilgi (isteğe bağlı)"
+      "moreVehicle": "Araç hakkında daha fazla bilgi (isteğe bağlı)",
+      "onlySaveVehicle": "Sadece kaydet"
     },
     "my": {
       "badge": "Pazar Yerin",

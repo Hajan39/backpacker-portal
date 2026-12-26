@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/popover";
 import { useCitiesByCountry, useCountries } from "@/hooks/use-location-data";
 import { cn } from "@/lib/utils";
+import { countryName } from "@/utils/job-format";
 
 export type LocationData = {
   countryIso2: string;
@@ -46,7 +47,8 @@ export function LocationSelect({
   error,
   returnStructured = false,
 }: LocationSelectProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = i18n.resolvedLanguage ?? "en";
   const defaultPlaceholder =
     placeholder || t("location.selectPlaceholder", "Select location...");
   const id = useId();
@@ -75,7 +77,12 @@ export function LocationSelect({
         }
       } else if (value && "countryIso2" in value) {
         // Structured data
-        countryIso2 = value.countryIso2;
+        // A saved place has only the name of its country.
+        countryIso2 =
+          value.countryIso2 ||
+          Object.values(countries).find((c) => c.name === value.countryName)
+            ?.iso2 ||
+          null;
       }
 
       setSelectedCountryIso2(countryIso2);
@@ -97,12 +104,16 @@ export function LocationSelect({
     // Add countries
     if (countries) {
       Object.values(countries)
-        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((country) => ({
+          ...country,
+          shown: countryName(country.iso2, language),
+        }))
+        .sort((a, b) => a.shown.localeCompare(b.shown, language))
         .forEach((country) => {
           items.push({
             type: "country",
             value: country.name,
-            label: `${country.flag} ${country.name}`,
+            label: `${country.flag} ${country.shown}`,
             countryIso2: country.iso2,
             countryName: country.name,
           });
@@ -112,19 +123,19 @@ export function LocationSelect({
     // Add cities if country is selected
     if (selectedCountryIso2 && cities) {
       cities.forEach((city) => {
-        const countryName = countries?.[selectedCountryIso2]?.name || "";
+        const savedName = countries?.[selectedCountryIso2]?.name || "";
         items.push({
           type: "city",
-          value: `${city.city}, ${countryName}`,
-          label: `${city.city}, ${countryName}`,
+          value: `${city.city}, ${savedName}`,
+          label: `${city.city}, ${countryName(selectedCountryIso2, language)}`,
           countryIso2: selectedCountryIso2,
-          countryName,
+          countryName: savedName,
         });
       });
     }
 
     return items;
-  }, [countries, cities, selectedCountryIso2]);
+  }, [countries, cities, selectedCountryIso2, language]);
 
   // Filter items based on search query
   const filteredItems = useMemo(() => {
@@ -181,7 +192,7 @@ export function LocationSelect({
 
   const displayValue = (() => {
     if (!value) {
-      return placeholder;
+      return defaultPlaceholder;
     }
 
     if (typeof value === "string") {
@@ -194,12 +205,15 @@ export function LocationSelect({
     }
 
     if (value && "cityName" in value) {
-      // Always format as "City, Country" if both are available
-      if (value.cityName && value.countryName) {
-        return `${value.cityName}, ${value.countryName}`;
-      }
-      // Fallback to city or country name
-      return value.cityName || value.countryName || defaultPlaceholder;
+      const iso2 =
+        value.countryIso2 ||
+        Object.values(countries ?? {}).find((c) => c.name === value.countryName)
+          ?.iso2;
+      const country = iso2 ? countryName(iso2, language) : value.countryName;
+      return (
+        [value.cityName, country].filter(Boolean).join(", ") ||
+        defaultPlaceholder
+      );
     }
 
     return defaultPlaceholder;

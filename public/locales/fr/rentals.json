@@ -58,7 +58,6 @@
     "conditionsHint": "Ce qui va avec et comment en prendre soin. Tout le monde le voit, donc pas d'adresse ni de numéro de téléphone.",
     "save": "Enregistrer le prêt",
     "saved": "Le prêt a été enregistré.",
-    "vehicle": "Les véhicules ne peuvent pas être prêtés ici, car ce site ne peut pas s'occuper de l'assurance ni de la responsabilité.",
     "off": "Si vous le désactivez, les demandes en attente sont refusées. Les prêts acceptés restent valables."
   },
   "blocks": {

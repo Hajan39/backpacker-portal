@@ -1166,7 +1166,8 @@
       "loadingGallery": "Đang tải thư viện ảnh…",
       "onlySave": "Chỉ lưu lại. Bạn có thể thiết lập cho mượn sau.",
       "whatNext": "Bạn muốn làm gì với món này?",
-      "moreVehicle": "Thêm thông tin về xe (không bắt buộc)"
+      "moreVehicle": "Thêm thông tin về xe (không bắt buộc)",
+      "onlySaveVehicle": "Chỉ lưu lại"
     },
     "my": {
       "badge": "Chợ của bạn",

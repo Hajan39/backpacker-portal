@@ -20,6 +20,9 @@ import {
 } from "@/services/listings/listings-service";
 import type { ListingOffer } from "@/types/listings";
 
+const SIGNED = { signDisplay: "exceptZero" } as const;
+const PERCENT = { style: "percent", maximumFractionDigits: 1 } as const;
+
 type OffersListProps = {
   listingId: string;
   askingPrice?: number;
@@ -115,10 +118,9 @@ export function OffersList({
 
   const calculateDifference = (offeredPrice: number) => {
     const diff = askingPrice - offeredPrice;
-    const percent = askingPrice > 0 ? (diff / askingPrice) * 100 : 0;
     return {
       amount: diff,
-      percent: percent.toFixed(1),
+      share: askingPrice > 0 ? diff / askingPrice : 0,
     };
   };
 
@@ -160,10 +162,10 @@ export function OffersList({
         return (
           <Card data-offer-price={offer.offered_price} key={offer.id}>
             <CardHeader>
-              <div className="flex items-start justify-between">
+              <div className="flex items-start justify-between gap-2">
                 <div className="flex-1">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted">
                       <User className="h-5 w-5 text-muted-foreground" />
                     </div>
                     <div>
@@ -196,7 +198,7 @@ export function OffersList({
                   <div className="mb-1 text-muted-foreground text-sm">
                     {t("listings.offers.offeredPrice", "Offered Price")}
                   </div>
-                  <div className="flex items-baseline justify-between">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <div className="font-bold text-2xl">
                       {offer.offered_price.toLocaleString(locale)}{" "}
                       {offer.currency || currency}
@@ -208,9 +210,9 @@ export function OffersList({
                             diff.amount > 0 ? "text-danger" : "text-success"
                           }`}
                         >
-                          {diff.amount > 0 ? "-" : "+"}
-                          {Math.abs(diff.amount).toLocaleString(locale)} (
-                          {Math.abs(Number.parseFloat(diff.percent))}%)
+                          {(-diff.amount).toLocaleString(locale, SIGNED)} (
+                          {Math.abs(diff.share).toLocaleString(locale, PERCENT)}
+                          )
                         </div>
                       )}
                   </div>
@@ -230,7 +232,7 @@ export function OffersList({
 
                 {/* Actions */}
                 {isPending && (
-                  <div className="flex gap-2 pt-2">
+                  <div className="flex flex-wrap gap-2 pt-2">
                     <Button
                       className="flex-1"
                       disabled={acceptOfferMutation.isPending}

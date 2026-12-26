@@ -1166,7 +1166,8 @@
       "loadingGallery": "相册加载中…",
       "onlySave": "仅保存。之后可以再设置出借。",
       "whatNext": "你想怎么处理它？",
-      "moreVehicle": "更多车辆信息（选填）"
+      "moreVehicle": "更多车辆信息（选填）",
+      "onlySaveVehicle": "仅保存"
     },
     "my": {
       "badge": "你的市场",

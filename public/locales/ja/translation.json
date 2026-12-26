@@ -1166,7 +1166,8 @@
       "loadingGallery": "ギャラリーを読み込み中…",
       "onlySave": "保存だけする。貸し出しは後で設定できます。",
       "whatNext": "どうしますか？",
-      "moreVehicle": "車両の詳細（任意）"
+      "moreVehicle": "車両の詳細（任意）",
+      "onlySaveVehicle": "保存だけする"
     },
     "my": {
       "badge": "あなたのマーケット",

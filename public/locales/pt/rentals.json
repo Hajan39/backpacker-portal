@@ -58,7 +58,6 @@
     "conditionsHint": "O que está incluído e como deve ser tratado. Todos veem isto, por isso não escreva morada nem telefone.",
     "save": "Guardar empréstimo",
     "saved": "O empréstimo foi guardado.",
-    "vehicle": "Não é possível emprestar veículos aqui, porque este site não pode tratar do seguro nem da responsabilidade.",
     "off": "Se desativar, os pedidos abertos são recusados. Os empréstimos aprovados mantêm-se."
   },
   "blocks": {
