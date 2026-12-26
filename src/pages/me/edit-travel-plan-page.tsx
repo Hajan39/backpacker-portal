@@ -194,13 +194,6 @@ const EditTravelPlanPage: React.FC = () => {
         {t("travel.backToPlans", "Back to Travel Plans")}
       </Button>
 
-      {/* Error Display */}
-      {formError && (
-        <div className="mb-4 rounded-lg border border-danger-line bg-danger-soft p-4 text-danger">
-          {formError}
-        </div>
-      )}
-
       {/* Form */}
       <TravelPlanForm
         cancelLabel={t("common.cancel", "Cancel")}

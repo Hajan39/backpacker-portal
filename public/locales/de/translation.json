@@ -51,7 +51,8 @@
       "error": "Authentifizierung fehlgeschlagen",
       "redirecting": "Weiterleitung zur Startseite in {{seconds}} Sekunden...",
       "confirmedTitle": "Deine E-Mail ist bestätigt",
-      "confirmedHint": "Du hast den Link in einem anderen Browser geöffnet. Melde dich mit E-Mail und Passwort an."
+      "confirmedHint": "Du hast den Link in einem anderen Browser geöffnet. Melde dich mit E-Mail und Passwort an.",
+      "usedHint": "Wenn du deine E-Mail schon bestätigt hast, melde dich einfach an."
     },
     "confirmPassword": "Passwort bestätigen",
     "confirmPasswordPlaceholder": "Passwort bestätigen",
@@ -774,7 +775,7 @@
       "full": "Vollständige Beschreibung in der Originalanzeige"
     },
     "details": {
-      "postedOn": "Veröffentlicht am {{date}}",
+      "postedOn": "Veröffentlicht: {{date}}",
       "whereTitle": "Wo es ist"
     },
     "durations": {

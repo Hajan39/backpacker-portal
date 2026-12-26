@@ -51,7 +51,8 @@
       "error": "인증에 실패했어요",
       "redirecting": "{{seconds}}초 후 홈페이지로 이동해요...",
       "confirmedTitle": "이메일이 확인됐어요",
-      "confirmedHint": "다른 브라우저에서 링크를 열었어요. 이메일과 비밀번호로 로그인해 주세요."
+      "confirmedHint": "다른 브라우저에서 링크를 열었어요. 이메일과 비밀번호로 로그인해 주세요.",
+      "usedHint": "이미 이메일을 확인했다면 로그인만 하면 돼요."
     },
     "confirmPassword": "비밀번호 확인",
     "confirmPasswordPlaceholder": "비밀번호를 다시 입력하세요",

@@ -8,6 +8,7 @@ import type {
 import { getStoredRef } from "@/services/referrals/referrals-service";
 import { supabase } from "@/settings/supabase";
 import { getCaptchaToken } from "./captcha";
+import { noteGoogleStart } from "./google-start";
 
 export type AuthResult = {
   user: User | null;
@@ -65,6 +66,7 @@ export const authService = {
    * Sign in with Google OAuth
    */
   async signInWithGoogle(): Promise<OAuthResponse> {
+    noteGoogleStart();
     const result = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {

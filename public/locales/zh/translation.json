@@ -51,7 +51,8 @@
       "error": "身份验证失败",
       "redirecting": "{{seconds}} 秒后跳转到首页...",
       "confirmedTitle": "你的邮箱已确认",
-      "confirmedHint": "你在另一个浏览器中打开了链接。请用邮箱和密码登录。"
+      "confirmedHint": "你在另一个浏览器中打开了链接。请用邮箱和密码登录。",
+      "usedHint": "如果你已确认邮箱，直接登录即可。"
     },
     "confirmPassword": "确认密码",
     "confirmPasswordPlaceholder": "再次输入密码",

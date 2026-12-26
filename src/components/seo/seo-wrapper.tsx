@@ -1,5 +1,6 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { PAGE_TITLES } from "@/settings/page-titles";
 import type { BreadcrumbItem } from "./breadcrumbs";
 import { Breadcrumbs } from "./breadcrumbs";
 import { sectionName } from "./section-names";
@@ -69,8 +70,8 @@ export const JobsPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "Find Travel Jobs",
-  description = "Discover amazing travel jobs and work opportunities around the world. Perfect for backpackers and digital nomads.",
+  title = PAGE_TITLES["/marketplace/jobs"].title,
+  description = PAGE_TITLES["/marketplace/jobs"].description,
   keywords = [
     "travel jobs",
     "backpacker jobs",
@@ -99,8 +100,8 @@ export const MarketplacePageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "Backpacker Marketplace",
-  description = "Browse vehicles, gear, and equipment for sale. Find everything you need for your backpacking adventures.",
+  title = PAGE_TITLES["/marketplace/listings"].title,
+  description = PAGE_TITLES["/marketplace/listings"].description,
   keywords = [
     "marketplace",
     "travel gear",
@@ -134,8 +135,8 @@ export const CommunityPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "Travel Community",
-  description = "Connect with fellow travelers, share experiences, and find travel companions in our global community.",
+  title = PAGE_TITLES["/community"].title,
+  description = PAGE_TITLES["/community"].description,
   keywords = [
     "travel community",
     "backpackers",
@@ -163,8 +164,8 @@ export const AboutPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "About Backpacker Portal",
-  description = "Learn about our mission to connect travelers worldwide through jobs, vehicles, and community. Built by backpackers, for backpackers.",
+  title = PAGE_TITLES["/info/about"].title,
+  description = PAGE_TITLES["/info/about"].description,
   keywords = ["about us", "mission", "travel platform", "backpacker community"],
 }) => (
   <SEOWrapper
@@ -185,8 +186,8 @@ export const ContactPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "Contact Us",
-  description = "Get in touch with the Backpacker Portal team. We're here to help with any questions about jobs, vehicles, or community features.",
+  title = PAGE_TITLES["/info/contact"].title,
+  description = PAGE_TITLES["/info/contact"].description,
   keywords = ["contact", "support", "help", "customer service"],
 }) => (
   <SEOWrapper
@@ -209,8 +210,8 @@ export const FAQPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "Frequently Asked Questions",
-  description = "Find answers to common questions about Backpacker Portal, such as how to use it, safety and languages.",
+  title = PAGE_TITLES["/faq"].title,
+  description = PAGE_TITLES["/faq"].description,
   keywords = ["FAQ", "help", "support", "questions", "answers"],
 }) => (
   <SEOWrapper
@@ -231,8 +232,8 @@ export const HelpPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "Help & Support",
-  description = "Get help with using Backpacker Portal. Find guides, tutorials, and answers to common questions about jobs, vehicles, and community features.",
+  title = PAGE_TITLES["/info/help"].title,
+  description = PAGE_TITLES["/info/help"].description,
   keywords = ["help", "support", "guides", "tutorials", "how to"],
 }) => (
   <SEOWrapper
@@ -253,8 +254,8 @@ export const PrivacyPolicyPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "Privacy Policy",
-  description = "Learn about how Backpacker Portal collects, uses, and protects your personal data. Our commitment to privacy and data protection.",
+  title = PAGE_TITLES["/legal/privacy-policy"].title,
+  description = PAGE_TITLES["/legal/privacy-policy"].description,
   keywords = [
     "privacy policy",
     "data protection",
@@ -287,8 +288,8 @@ export const TermsOfServicePageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "Terms of Service",
-  description = "Read the terms and conditions for using Backpacker Portal. User obligations, prohibited activities, and platform rules.",
+  title = PAGE_TITLES["/legal/terms-of-service"].title,
+  description = PAGE_TITLES["/legal/terms-of-service"].description,
   keywords = [
     "terms of service",
     "terms and conditions",
@@ -321,8 +322,8 @@ export const CookiesPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "Cookie Policy",
-  description = "Learn about how Backpacker Portal uses cookies to improve your experience. What we store in your browser and why.",
+  title = PAGE_TITLES["/legal/cookies"].title,
+  description = PAGE_TITLES["/legal/cookies"].description,
   keywords = [
     "cookie policy",
     "cookies",
@@ -351,8 +352,8 @@ export const FeedbackPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "Community Feedback",
-  description = "Share your ideas, report bugs, and help improve Backpacker Portal. Your feedback drives our development priorities.",
+  title = PAGE_TITLES["/feedback"].title,
+  description = PAGE_TITLES["/feedback"].description,
   keywords = [
     "feedback",
     "community",
@@ -602,8 +603,8 @@ export const TravelPageSEO: React.FC<{
   keywords?: string[];
 }> = ({
   children,
-  title = "Travel Planning",
-  description = "Plan your backpacking adventures on Backpacker Portal. Create, share, and discover travel plans with other travelers.",
+  title = PAGE_TITLES["/travel"].title,
+  description = PAGE_TITLES["/travel"].description,
   keywords = [
     "travel planning",
     "backpacking",
@@ -743,7 +744,7 @@ export const TravelLogsPageSEO: React.FC<{ children: React.ReactNode }> = ({
     breadcrumbs={[
       { name: "Travel Logs", url: "/travel-logs", isCurrentPage: true },
     ]}
-    description="Explore travel stories and adventures shared by backpackers from around the world."
+    description={PAGE_TITLES["/travel-logs"].description}
     keywords={[
       "travel logs",
       "travel stories",
@@ -751,7 +752,7 @@ export const TravelLogsPageSEO: React.FC<{ children: React.ReactNode }> = ({
       "travel diary",
     ]}
     ogType="website"
-    title="Travel Logs"
+    title={PAGE_TITLES["/travel-logs"].title}
   >
     {children}
   </SEOWrapper>

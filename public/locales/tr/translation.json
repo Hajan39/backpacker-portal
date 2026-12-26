@@ -51,7 +51,8 @@
       "error": "Kimlik doğrulama başarısız",
       "redirecting": "{{seconds}} saniye içinde ana sayfaya yönlendirileceksin...",
       "confirmedTitle": "E-postan onaylandı",
-      "confirmedHint": "Bağlantıyı başka bir tarayıcıda açtın. E-posta ve şifrenle giriş yap."
+      "confirmedHint": "Bağlantıyı başka bir tarayıcıda açtın. E-posta ve şifrenle giriş yap.",
+      "usedHint": "E-postanı zaten onayladıysan giriş yapman yeterli."
     },
     "confirmPassword": "Şifreyi doğrula",
     "confirmPasswordPlaceholder": "Şifreni tekrar gir",

@@ -13,5 +13,12 @@
     "noEmit": true,
     "strictNullChecks": true
   },
-  "include": ["vite.config.ts", "scripts/build", "api/_site.ts"]
+  "include": [
+    "vite.config.ts",
+    "scripts/build",
+    "api/_jobs.ts",
+    "api/_seo.ts",
+    "api/_site.ts",
+    "src/settings/page-titles.ts"
+  ]
 }

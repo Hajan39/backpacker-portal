@@ -51,7 +51,8 @@
       "error": "認証に失敗しました",
       "redirecting": "{{seconds}}秒後にトップページへ移動します...",
       "confirmedTitle": "メールアドレスが確認されました",
-      "confirmedHint": "リンクが別のブラウザで開かれました。メールアドレスとパスワードでログインしてください。"
+      "confirmedHint": "リンクが別のブラウザで開かれました。メールアドレスとパスワードでログインしてください。",
+      "usedHint": "メールアドレスを確認済みの場合は、ログインしてください。"
     },
     "confirmPassword": "パスワード（確認）",
     "confirmPasswordPlaceholder": "パスワードを再入力",

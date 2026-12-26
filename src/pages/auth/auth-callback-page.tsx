@@ -11,6 +11,7 @@ import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { trackStep } from "@/services/analytics/steps";
 import { openEmailLink } from "@/services/auth/email-link";
+import { takeGoogleStart } from "@/services/auth/google-start";
 import { supabase } from "@/settings/supabase";
 import { getSafeNextPath } from "@/utils/auth-guards";
 
@@ -22,7 +23,7 @@ const AuthCallbackPage: React.FC = () => {
   const router = useRouter();
   const { t } = useTranslation();
   const [error, setError] = useState(false);
-  const [confirmed, setConfirmed] = useState(false);
+  const [notice, setNotice] = useState<"confirmed" | "used" | null>(null);
 
   useEffect(() => {
     // Return to the page that asked for sign-in, if any
@@ -51,7 +52,8 @@ const AuthCallbackPage: React.FC = () => {
           return;
         }
 
-        await openEmailLink();
+        const link = await openEmailLink();
+        const fromGoogle = takeGoogleStart();
 
         // The client exchanges the code in the address by itself, once.
         // This waits for it; a second exchange would always fail.
@@ -75,13 +77,19 @@ const AuthCallbackPage: React.FC = () => {
           }
           finishSignIn();
         } else {
-          // A code is given only after the address was confirmed. Without a
-          // session it was opened in another browser than the one that asked.
-          setConfirmed(params.has("code"));
-          setError(true);
-          if (!params.has("code")) {
-            setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
+          if (link) {
+            setNotice("used");
+            return;
           }
+          // A code from an e-mail is given only after the address was
+          // confirmed. Without a session it was opened in another browser than
+          // the one that asked.
+          if (params.has("code") && !fromGoogle) {
+            setNotice("confirmed");
+            return;
+          }
+          setError(true);
+          setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
         }
       } catch (error) {
         console.error("Error handling OAuth callback:", error);
@@ -93,20 +101,24 @@ const AuthCallbackPage: React.FC = () => {
     handleCallback();
   }, [navigate, router]);
 
-  if (confirmed) {
+  if (notice) {
     return (
       <div className="flex justify-center px-4 py-24">
         <SEOHead
-          description="The e-mail address is confirmed."
+          description="Link from an e-mail."
           noIndex={true}
-          title="E-mail confirmed"
+          title="Link from an e-mail"
         />
         <div className="w-full max-w-md space-y-4 text-center">
           <h1 className="font-semibold text-2xl text-foreground">
-            {t("auth.callback.confirmedTitle")}
+            {notice === "used"
+              ? t("auth.resetLinkInvalidTitle")
+              : t("auth.callback.confirmedTitle")}
           </h1>
           <p className="text-muted-foreground">
-            {t("auth.callback.confirmedHint")}
+            {notice === "used"
+              ? t("auth.callback.usedHint")
+              : t("auth.callback.confirmedHint")}
           </p>
           <Button onClick={() => requestAuth({ mode: "login" })}>
             {t("auth.signIn")}

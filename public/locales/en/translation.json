@@ -51,7 +51,8 @@
       "error": "Authentication failed",
       "redirecting": "Redirecting to homepage in {{seconds}} seconds...",
       "confirmedTitle": "Your e-mail is confirmed",
-      "confirmedHint": "You opened the link in another browser. Sign in with your e-mail and password."
+      "confirmedHint": "You opened the link in another browser. Sign in with your e-mail and password.",
+      "usedHint": "If you have already confirmed your e-mail, just sign in."
     },
     "confirmPassword": "Confirm Password",
     "confirmPasswordPlaceholder": "Confirm your password",

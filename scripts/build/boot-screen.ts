@@ -7,14 +7,24 @@
  *
  * Also writes the two other shells: app.html for every other page and
  * 404.html, which Vercel sends with status 404 for unknown addresses. Neither
- * carries what is true only of the home page.
+ * carries what is true only of the home page. Public pages get a copy of
+ * app.html with their own title in pages/.
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
+import { injectMeta } from "../../api/_seo";
 import { homeHtml, siteJsonLd, THEME_SCRIPT } from "../../api/_site";
+import { PAGE_TITLES } from "../../src/settings/page-titles";
 
 const LOCALES = "public/locales";
+const SITE = "https://www.backpackerportal.com";
 
 type HeroText = [
   headline: string,
@@ -95,6 +105,42 @@ const notFoundShell = (app: string) =>
     '<meta name="robots" content="noindex, follow">'
   );
 
+/** Pages whose title is the first line of their own file of texts. */
+const PAGES_WITH_TEXTS: Record<string, string> = {
+  "/ai": "ai",
+  "/marketplace/rentals": "rentals",
+  "/questions": "questions",
+  "/safety": "safety",
+  "/tools/budget": "budget",
+  "/tools/car-sale": "carsale",
+  "/tools/checklist": "checklist",
+};
+
+/** The file vercel.json sends for the address of a public page. */
+export const pageFile = (path: string): string =>
+  `/pages${path.replaceAll("/", "-").replace("-", "/")}.html`;
+
+/** The shell of every public page with its own title, by address. */
+export function publicPages(app: string): Record<string, string> {
+  const own = Object.entries(PAGES_WITH_TEXTS).map(([path, file]) => {
+    const { title, subtitle, intro } = JSON.parse(
+      readFileSync(join(LOCALES, "en", `${file}.json`), "utf8")
+    );
+    return [path, { title, description: subtitle ?? intro }] as const;
+  });
+  return Object.fromEntries(
+    [...Object.entries(PAGE_TITLES), ...own].map(([path, text]) => [
+      path,
+      injectMeta(app, {
+        ...text,
+        canonical: `${SITE}${path}`,
+        image: `${SITE}/images/og-card.png`,
+        ogType: "website",
+      }),
+    ])
+  );
+}
+
 export function bootScreen(): Plugin {
   return {
     name: "boot-screen",
@@ -102,13 +148,20 @@ export function bootScreen(): Plugin {
       const app = appShell(readFileSync(join(dir, "index.html"), "utf8"));
       writeFileSync(join(dir, "app.html"), app);
       writeFileSync(join(dir, "404.html"), notFoundShell(app));
+      mkdirSync(join(dir, "pages"), { recursive: true });
+      for (const [path, html] of Object.entries(publicPages(app))) {
+        writeFileSync(join(dir, pageFile(path)), html);
+      }
     },
     // `vite preview` sends every page the shell it gets on Vercel.
     configurePreviewServer(server) {
       server.middlewares.use((req, _res, next) => {
         const path = req.url?.split("?")[0] ?? "/";
         if (path !== "/" && !path.includes(".")) {
-          req.url = "/app.html";
+          const file = pageFile(path);
+          req.url = existsSync(join(server.config.build.outDir, file))
+            ? file
+            : "/app.html";
         }
         next();
       });
