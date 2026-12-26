@@ -25,7 +25,7 @@ const font = (name) =>
   data(
     "font/woff2",
     readFileSync(
-      require.resolve(`@fontsource-variable/lora/files/lora-${name}.woff2`)
+      require.resolve(`@fontsource-variable/inter/files/inter-${name}.woff2`)
     )
   );
 const logo = data(
@@ -95,12 +95,12 @@ const page = (
   css,
   body
 ) => `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:Lora;src:url(${font("latin-ext-wght-normal")});font-weight:400 700;unicode-range:U+0100-02BA,U+1E00-1E9F}
-@font-face{font-family:Lora;src:url(${font("latin-wght-normal")});font-weight:400 700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Inter;src:url(${font("latin-ext-wght-normal")});font-weight:100 900;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Inter;src:url(${font("latin-wght-normal")});font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
 *{box-sizing:border-box;margin:0}
-body{width:${width}px;height:${height}px;overflow:hidden;position:relative;font:400 38px/1.35 "Liberation Sans",Arial,sans-serif;color:#17231f;background:#f6f8f5}
-h1{font:600 92px/1.08 Lora;letter-spacing:-.015em;text-wrap:balance}
-.brand{display:flex;align-items:center;gap:20px;font:600 38px/1 Lora}
+body{width:${width}px;height:${height}px;overflow:hidden;position:relative;font:400 38px/1.35 Inter,Arial,sans-serif;color:#17231f;background:#faf9f7}
+h1{font:600 92px/1.08 Inter;letter-spacing:-.03em;text-wrap:balance}
+.brand{display:flex;align-items:center;gap:20px;font:600 38px/1 Inter}
 .brand img{width:68px;height:68px;border-radius:16px}
 .dark{background:#0f766e;color:#fff}
 .phone{position:absolute;overflow:hidden;border:14px solid #17231f;border-radius:62px;background:#fff}
@@ -130,7 +130,7 @@ const sell = ({ title, text, tags, note }) =>
     `body{padding:72px 80px;background:#fdeee4}h1{margin-top:70px;font-size:104px}
      p{margin-top:34px;font-size:42px;max-width:820px}
      .tags{position:absolute;left:80px;right:80px;top:770px;display:flex;justify-content:space-between}
-     .tag{position:relative;width:280px;height:350px;background:#c2410c;color:#fff;border-radius:26px;clip-path:polygon(24% 0,76% 0,100% 20%,100% 100%,0 100%,0 20%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:26px;padding-bottom:36px;font:600 50px/1 Lora}
+     .tag{position:relative;width:280px;height:350px;background:#c2410c;color:#fff;border-radius:26px;clip-path:polygon(24% 0,76% 0,100% 20%,100% 100%,0 100%,0 20%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:26px;padding-bottom:36px;font:600 50px/1 Inter}
      .tag:before{content:"";position:absolute;top:30px;width:34px;height:34px;border-radius:50%;background:#fdeee4}
      .tag:nth-child(1){transform:rotate(-5deg)}.tag:nth-child(2){transform:translateY(34px) rotate(2deg);background:#0f766e}.tag:nth-child(3){transform:rotate(6deg);background:#17231f}
      svg{width:140px;height:140px;fill:none;stroke:#fff;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round}`,
@@ -168,7 +168,7 @@ const guide = () =>
     `body{padding:72px 80px}h1{margin-top:56px;font-size:64px;white-space:nowrap}
      .first{margin-top:34px;font-size:38px}
      dl{margin-top:44px;border-bottom:3px solid #17231f}div.row{border-top:3px solid #17231f;padding:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}dt{grid-column:1/-1}dd b{display:block;font-size:28px;color:#4a5a54}
-     dt{font:600 42px/1.150 Lora;color:#115e59}dd{font-size:34px;line-height:1.25}
+     dt{font:600 42px/1.150 Inter;color:#115e59}dd{font-size:34px;line-height:1.25}
      .src{margin-top:28px;font-size:28px;color:#4a5a54}`,
     `<body>${brand}<h1>Buying a used car in Australia</h1>
      <p class="first">Search the PPSR before you pay. It costs AUD 2.</p><dl>${RULES.map(

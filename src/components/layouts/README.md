@@ -10,7 +10,7 @@ Unified layout component for main functional pages (marketplace, listings, commu
 
 ### Key Features
 
-- **Optional Hero Mode**: Support for dark gradient hero section (DarkHeroSection-style)
+- **Optional Hero Mode**: The shared `PageHeader` instead of a plain heading
 - **Search & Filtering**: Built-in search bar and filter panel with active filters display
 - **Flexible Header**: Configurable header with actions, create buttons, extra content
 - **Sidebar Support**: Optional sidebar for additional content
@@ -30,13 +30,8 @@ className?: string;         // Additional CSS classes
 
 #### Hero Mode (NEW)
 ```tsx
-useHeroMode?: boolean;      // Enable dark gradient hero section (default: false)
+useHeroMode?: boolean;      // Use the shared page header (default: false)
 heroBadge?: string;         // Optional badge text (e.g., "NEW", "BETA")
-heroAnimatedIcons?: Array<{
-  Icon: LucideIcon;
-  position: string;         // Tailwind positioning classes
-  animationClass?: string;  // Animation classes
-}>;
 ```
 
 #### Header Actions
@@ -108,23 +103,6 @@ import { Briefcase, MapPin, Users } from "lucide-react";
   description={t("marketplace.description")}
   useHeroMode={true}
   heroBadge="NEW"
-  heroAnimatedIcons={[
-    {
-      Icon: Briefcase,
-      position: "top-10 left-10",
-      animationClass: "animate-float-slow"
-    },
-    {
-      Icon: MapPin,
-      position: "bottom-10 right-20",
-      animationClass: "animate-float-delayed"
-    },
-    {
-      Icon: Users,
-      position: "top-20 right-10",
-      animationClass: "animate-float"
-    }
-  ]}
   usePageLayout={false}
 >
   <SectionCards sections={marketplaceSections} />
@@ -147,7 +125,7 @@ import { Briefcase, MapPin, Users } from "lucide-react";
 ### Design Patterns
 
 **Hero Mode vs Standard Header:**
-- **Hero Mode** (`useHeroMode={true}`): For presentational/landing pages with dark gradient header, animated icons, and badges. Best for marketplace index, community index.
+- **Hero Mode** (`useHeroMode={true}`): The shared page header, with a badge. Best for marketplace index, community index.
 - **Standard Header**: For functional pages with search, filters, and actions. Best for jobs listings, item listings, search results.
 
 **When to use PageLayout wrapper:**
@@ -207,7 +185,7 @@ import { Briefcase, MapPin, Users } from "lucide-react";
 ### Notes
 
 - MainPageLayout automatically handles responsive layout (max-w-7xl, px-4/sm:px-6/lg:px-8)
-- Hero mode renders DarkHeroSection above content for dramatic presentation
+- Hero mode renders PageHeader above content
 - Search bar and filters are optional - only render if callbacks provided
 - Loading state shows centered spinner with "Loading..." text
 - Error state shows red alert box with error message

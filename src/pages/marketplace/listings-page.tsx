@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import type L from "leaflet";
-import { Car, DollarSign, MapPin, Package, ShoppingBag } from "lucide-react";
+import { Package } from "lucide-react";
 import {
   lazy,
   type ReactNode,
@@ -465,28 +465,6 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
         }
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
-        heroAnimatedIcons={[
-          {
-            Icon: ShoppingBag,
-            position: "top-10 left-10 md:left-20",
-            animationClass: "animate-float-slow",
-          },
-          {
-            Icon: Car,
-            position: "bottom-10 right-10 md:right-20",
-            animationClass: "animate-float-delayed",
-          },
-          {
-            Icon: DollarSign,
-            position: "top-20 right-10 md:right-32",
-            animationClass: "animate-float",
-          },
-          {
-            Icon: MapPin,
-            position: "bottom-20 left-10 md:left-32",
-            animationClass: "animate-float-slow",
-          },
-        ]}
         loading={viewMode === "list" ? isLoading : mapLoading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}

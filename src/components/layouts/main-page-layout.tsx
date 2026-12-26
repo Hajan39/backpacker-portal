@@ -1,4 +1,3 @@
-import type { LucideIcon } from "lucide-react";
 import { Filter as FilterIcon, Plus } from "lucide-react";
 import type * as React from "react";
 import { useTranslation } from "react-i18next";
@@ -6,7 +5,7 @@ import {
   type ActiveFilter,
   ActiveFilters,
 } from "@/components/common/active-filters";
-import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { PageHeader } from "@/components/common/page-header";
 import { PageLayout } from "@/components/common/page-layout";
 import { SearchBar } from "@/components/common/search-bar";
 import { Button } from "@/components/ui/button";
@@ -23,14 +22,9 @@ export type MainPageLayoutProps = {
   usePageLayout?: boolean; // Whether to use PageLayout wrapper
   className?: string;
 
-  // Hero mode (optional dark gradient header)
+  // Hero mode (the shared page header)
   useHeroMode?: boolean;
   heroBadge?: string;
-  heroAnimatedIcons?: Array<{
-    Icon: LucideIcon;
-    position: string;
-    animationClass?: string;
-  }>;
 
   // Header actions
   createButton?: {
@@ -76,7 +70,6 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
   className = "",
   useHeroMode = false,
   heroBadge,
-  heroAnimatedIcons,
   createButton,
   searchQuery = "",
   onSearchChange,
@@ -106,13 +99,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
     <div className={useHeroMode ? "bg-page-wash" : undefined}>
       {/* Hero header - when useHeroMode is enabled */}
       {useHeroMode && (
-        <DarkHeroSection
-          animatedIcons={heroAnimatedIcons}
-          badge={heroBadge}
-          compact
-          description={description}
-          title={title}
-        />
+        <PageHeader badge={heroBadge} description={description} title={title} />
       )}
 
       <div

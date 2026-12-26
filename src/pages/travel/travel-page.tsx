@@ -2,7 +2,7 @@ import { useAuth } from "@contexts/auth/auth-context";
 import { TravelService } from "@services/travel/travel-service";
 import { useQuery } from "@tanstack/react-query";
 import { Outlet, useNavigate } from "@tanstack/react-router";
-import { Calendar, Compass, Globe, Map as MapIcon, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ActiveFilter } from "@/components/common/active-filters";
@@ -359,28 +359,6 @@ const TravelPage: React.FC = () => {
         }
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
-        heroAnimatedIcons={[
-          {
-            Icon: MapIcon,
-            position: "top-10 left-10 md:left-20",
-            animationClass: "animate-float-slow",
-          },
-          {
-            Icon: Compass,
-            position: "bottom-10 right-10 md:right-20",
-            animationClass: "animate-float-delayed",
-          },
-          {
-            Icon: Globe,
-            position: "top-20 right-10 md:right-32",
-            animationClass: "animate-float",
-          },
-          {
-            Icon: Calendar,
-            position: "bottom-20 left-10 md:left-32",
-            animationClass: "animate-float-slow",
-          },
-        ]}
         loading={isLoading || myPlansLoading}
         onClearFilters={clearFilters}
         onSearchChange={setSearchQuery}

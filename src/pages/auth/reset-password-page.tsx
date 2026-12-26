@@ -141,10 +141,7 @@ const ResetPasswordPage: React.FC = () => {
               "This password reset link no longer works. Request a new one."
             )}
           </p>
-          <Button
-            onClick={() => requestAuth({ mode: "forgot-password" })}
-            variant="amber"
-          >
+          <Button onClick={() => requestAuth({ mode: "forgot-password" })}>
             {t("auth.requestNewLink", "Request a new link")}
           </Button>
         </div>
@@ -264,12 +261,7 @@ const ResetPasswordPage: React.FC = () => {
             />
           </div>
 
-          <Button
-            className="w-full"
-            disabled={loading}
-            type="submit"
-            variant="amber"
-          >
+          <Button className="w-full" disabled={loading} type="submit">
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {t("auth.updatePassword", "Update Password")}
           </Button>

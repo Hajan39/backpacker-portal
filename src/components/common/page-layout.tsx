@@ -1,4 +1,3 @@
-import type { LucideIcon } from "lucide-react";
 import type React from "react";
 import type { ReactNode } from "react";
 
@@ -13,11 +12,6 @@ type PageLayoutProps = {
   action?: ReactNode;
   heroBadge?: string;
   /** Not drawn any more: the heading of a page is quiet. */
-  heroAnimatedIcons?: Array<{
-    icon: LucideIcon;
-    position: string;
-    animation: string;
-  }>;
 };
 
 export const PageLayout: React.FC<PageLayoutProps> = ({

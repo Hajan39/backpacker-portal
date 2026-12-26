@@ -112,6 +112,11 @@
 }
 
 @theme {
+  /* Inter covers Latin, Cyrillic and Greek letters; Thai, Chinese, Japanese and
+     Korean come from the device. */
+  --font-sans:
+    "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   /* No shades of Tailwind: a class such as text-gray-500 does nothing. */
   --color-*: initial;
 }

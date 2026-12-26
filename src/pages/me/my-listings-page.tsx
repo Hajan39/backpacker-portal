@@ -1,5 +1,5 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { DollarSign, Package, ShoppingBag, Tag, Tent } from "lucide-react";
+import { Package, Tag, Tent } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
@@ -140,20 +140,6 @@ const MyListingsPage: React.FC = () => {
       emptyIcon={Package}
       emptyTitle={t("listings.my.emptyTitle", "No listings")}
       error={error}
-      heroAnimatedIcons={[
-        {
-          icon: ShoppingBag,
-          position: "left-10 top-10",
-          animation: "float-slow",
-        },
-        { icon: Tag, position: "right-20 top-20", animation: "float-delayed" },
-        { icon: Package, position: "left-20 bottom-20", animation: "float" },
-        {
-          icon: DollarSign,
-          position: "right-10 bottom-10",
-          animation: "float-slow",
-        },
-      ]}
       heroBadge={t("listings.my.badge", "Your Marketplace")}
       isEmpty={false}
       isLoading={false}

@@ -4,8 +4,8 @@ export type FeatureCardProps = {
   icon: ReactNode;
   title: string;
   description: string;
-  iconBgColor?: string; // e.g., "bg-accent-soft", "bg-info-soft"
-  iconColor?: string; // e.g., "text-accent", "text-primary"
+  iconBgColor?: string; // e.g., "bg-primary-soft", "bg-info-soft"
+  iconColor?: string; // e.g., "text-primary-text", "text-primary"
   variant?: "default" | "compact"; // compact for smaller cards
 };
 
@@ -13,21 +13,21 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({
   icon,
   title,
   description,
-  iconBgColor = "bg-accent-soft",
-  iconColor = "text-accent",
+  iconBgColor = "bg-primary-soft",
+  iconColor = "text-primary-text",
   variant = "default",
 }) => {
-  const iconSize = variant === "compact" ? "h-12 w-12" : "h-16 w-16";
+  const iconSize = variant === "compact" ? "size-10" : "size-11";
   const titleSize = variant === "compact" ? "text-lg" : "text-xl";
 
   return (
     <div className="group rounded-xl border border-border bg-card p-4 shadow-xs sm:p-6">
       <div
-        className={`mb-4 flex ${iconSize} items-center justify-center rounded-full ${iconBgColor} ${iconColor}`}
+        className={`mb-4 flex ${iconSize} items-center justify-center rounded-lg ${iconBgColor} ${iconColor}`}
       >
         {icon}
       </div>
-      <h3 className={`mb-3 font-semibold ${titleSize} text-foreground`}>
+      <h3 className={`mb-1 font-semibold ${titleSize} text-foreground`}>
         {title}
       </h3>
       <p className="text-muted-foreground text-sm leading-relaxed">
@@ -65,22 +65,22 @@ export const FeatureGrid: React.FC<FeatureGridProps> = ({
   };
 
   return (
-    <section className="bg-card py-20">
-      <div className="container mx-auto px-4">
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div>
         {title && (
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 font-semibold text-4xl text-foreground">
+          <div className="mb-5">
+            <h2 className="mb-1 font-semibold text-2xl text-foreground">
               {title}
             </h2>
             {subtitle && (
-              <p className="mx-auto max-w-2xl text-muted-foreground text-xl">
+              <p className="max-w-2xl text-base text-muted-foreground">
                 {subtitle}
               </p>
             )}
           </div>
         )}
 
-        <div className={`grid gap-6 ${gridCols[columns]}`}>
+        <div className={`grid gap-3 sm:gap-4 ${gridCols[columns]}`}>
           {features.map((feature) => (
             <FeatureCard
               description={feature.description}

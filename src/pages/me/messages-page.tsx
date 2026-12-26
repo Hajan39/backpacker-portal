@@ -1,5 +1,4 @@
 import { useNavigate } from "@tanstack/react-router";
-import { Mail, MessageCircle, Send, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -65,24 +64,6 @@ const MessagesPage: React.FC = () => {
     <MessagesPageSEO>
       <PageLayout
         description={t("messages.seo.description")}
-        heroAnimatedIcons={[
-          {
-            icon: MessageCircle,
-            position: "left-10 top-10",
-            animation: "float-slow",
-          },
-          {
-            icon: Users,
-            position: "right-20 top-20",
-            animation: "float-delayed",
-          },
-          { icon: Send, position: "left-20 bottom-20", animation: "float" },
-          {
-            icon: Mail,
-            position: "right-10 bottom-10",
-            animation: "float-slow",
-          },
-        ]}
         heroBadge={t("messages.badge", "Your Inbox")}
         title={t("messages.seo.title")}
         useHeroMode={true}

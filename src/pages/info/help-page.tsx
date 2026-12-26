@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { DarkHeroSection } from "@/components/common/dark-hero-section";
+import { PageHeader } from "@/components/common/page-header";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { generateId } from "@/utils/utils";
 import { HelpPageSEO } from "../../components/seo/seo-wrapper";
@@ -180,30 +180,16 @@ const HelpPage: React.FC = () => {
 
   return (
     <HelpPageSEO>
-      <div className="min-h-screen bg-card">
+      <div className="min-h-screen bg-background">
         {/* Hero Section */}
-        <DarkHeroSection
-          animatedIcons={[
-            { Icon: HelpCircle, position: "top-10 left-10" },
-            {
-              Icon: BookOpen,
-              position: "top-20 right-20",
-              animationClass: "animate-float-delayed",
-            },
-            { Icon: Search, position: "bottom-20 left-1/4" },
-            {
-              Icon: MessageSquare,
-              position: "bottom-10 right-1/4",
-              animationClass: "animate-float-delayed",
-            },
-          ]}
+        <PageHeader
           description={t("help.hero.subtitle")}
           title={t("help.hero.title")}
         />
 
-        <div className="container mx-auto px-4 py-16">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           {/* Search */}
-          <div className="mx-auto mb-12 max-w-2xl">
+          <div className="mb-6 max-w-2xl">
             <div className="relative">
               <Search className="-translate-y-1/2 absolute top-1/2 left-3 h-5 w-5 transform text-muted-foreground" />
               <Input
@@ -219,16 +205,16 @@ const HelpPage: React.FC = () => {
           <HowItWorks />
 
           {/* Help Categories */}
-          <div className="mb-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mb-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {helpCategories.map((category) => (
               <button
-                className="group cursor-pointer rounded-lg border border-border bg-card p-6 text-left shadow-sm transition-all hover:border-accent-line hover:shadow-md"
+                className="group cursor-pointer rounded-xl border border-border bg-card p-6 text-left shadow-xs transition-all hover:border-primary-line"
                 key={category.id}
                 onClick={() => toggleSection(category.id)}
                 type="button"
               >
                 <div className="mb-4 flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-linear-to-br from-accent to-accent-hover text-white shadow-sm transition-all group-hover:scale-105">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary-soft text-primary-text transition-all">
                     <div className="h-6 w-6 [&>svg]:h-full [&>svg]:w-full">
                       {category.icon}
                     </div>
@@ -262,10 +248,10 @@ const HelpPage: React.FC = () => {
               return (
                 <div key={categoryId}>
                   {expandedSections[categoryId] && (
-                    <div className="rounded-lg border border-border bg-card shadow-sm">
+                    <div className="rounded-xl border border-border bg-card shadow-xs">
                       <div className="border-border border-b p-6">
                         <h2 className="flex items-center gap-3 font-semibold text-2xl text-foreground">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-linear-to-br from-accent to-accent-hover text-white shadow-sm">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-primary-text">
                             <div className="h-6 w-6 [&>svg]:h-full [&>svg]:w-full">
                               {category.icon}
                             </div>
@@ -299,14 +285,14 @@ const HelpPage: React.FC = () => {
 
           {/* Guides Section */}
           <div className="mt-16">
-            <h2 className="mb-8 text-center font-semibold text-3xl text-foreground">
+            <h2 className="mb-4 font-semibold text-2xl text-foreground">
               {t("help.guides.title")}
             </h2>
             <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
               {guides.map((guide) => (
                 // The guides are served by the server, outside the router.
                 <a
-                  className="group rounded-lg border border-border bg-card p-6 shadow-sm transition-all hover:border-accent-line hover:shadow-md"
+                  className="group rounded-xl border border-border bg-card p-6 shadow-xs transition-all hover:border-primary-line"
                   href={guide.link}
                   key={guide.link}
                 >
@@ -321,14 +307,14 @@ const HelpPage: React.FC = () => {
 
           {/* Contact Support */}
           <div className="mt-16 text-center">
-            <div className="mx-auto max-w-2xl rounded-lg border border-border bg-card p-8 shadow-sm">
+            <div className="mx-auto max-w-2xl rounded-xl border border-border bg-card p-8 shadow-xs">
               <h3 className="mb-4 font-semibold text-2xl text-foreground">
                 {t("help.contact.title")}
               </h3>
               <p className="mb-6 text-muted-foreground">
                 {t("help.contact.description")}
               </p>
-              <Button onClick={handleContactSupport} size="lg" variant="amber">
+              <Button onClick={handleContactSupport} size="lg">
                 {t("help.contact.button")}
               </Button>
             </div>

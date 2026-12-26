@@ -61,7 +61,8 @@ WCAG 2.2 AA asks for 4.5 for text and 3 for edges of controls and focus.
 
 - Calm paper and stone surfaces, thin `border` lines, quiet shadows. The colour
   comes from photos, the main button and what is selected.
-- One sans font, the one of the device, for headings too. Headings are semibold
+- One font, Inter, for headings too. It comes with the site; Thai, Chinese,
+  Japanese and Korean letters come from the device. Headings are semibold
   with tight letters. A second colour in a heading is `text-primary`.
 - The home page opens with a photo by the owner. `home-hero.tsx` and
   `scripts/build/boot-screen.ts` draw the same thing and change together.

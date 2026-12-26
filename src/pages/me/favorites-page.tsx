@@ -91,20 +91,6 @@ const FavoritesPage: React.FC = () => {
         "favorites.description",
         "Your saved listings and job offers"
       )}
-      heroAnimatedIcons={[
-        { icon: Heart, position: "left-10 top-10", animation: "float-slow" },
-        {
-          icon: Heart,
-          position: "right-20 top-20",
-          animation: "float-delayed",
-        },
-        { icon: Heart, position: "left-20 bottom-20", animation: "float" },
-        {
-          icon: Heart,
-          position: "right-10 bottom-10",
-          animation: "float-slow",
-        },
-      ]}
       heroBadge={t("favorites.badge", "Your favorites")}
       maxWidth="2xl"
       title={t("favorites.title", "Favorites")}

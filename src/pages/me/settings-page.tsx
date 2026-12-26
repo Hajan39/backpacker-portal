@@ -5,7 +5,6 @@ import {
   type UserNotifications,
 } from "@services/settings/settings-service";
 import { Link } from "@tanstack/react-router";
-import { Bell, Cookie, Settings, Shield } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PushToggle } from "@/components/common/push-toggle";
@@ -124,28 +123,6 @@ const SettingsPage: React.FC = () => {
       <SettingsPageSEO>
         <MainPageLayout
           description={t("settings.description", "Manage your preferences")}
-          heroAnimatedIcons={[
-            {
-              Icon: Settings,
-              position: "left-10 top-10",
-              animationClass: "animate-float-slow",
-            },
-            {
-              Icon: Bell,
-              position: "right-20 top-20",
-              animationClass: "animate-float-delayed",
-            },
-            {
-              Icon: Shield,
-              position: "left-20 bottom-20",
-              animationClass: "animate-float",
-            },
-            {
-              Icon: Cookie,
-              position: "right-10 bottom-10",
-              animationClass: "animate-float-slow",
-            },
-          ]}
           heroBadge={t("settings.badge", "Preferences")}
           title={t("settings.title", "Settings")}
           useHeroMode={true}
@@ -165,28 +142,6 @@ const SettingsPage: React.FC = () => {
     <SettingsPageSEO>
       <MainPageLayout
         description={t("settings.description", "Manage your preferences")}
-        heroAnimatedIcons={[
-          {
-            Icon: Settings,
-            position: "left-10 top-10",
-            animationClass: "animate-float-slow",
-          },
-          {
-            Icon: Bell,
-            position: "right-20 top-20",
-            animationClass: "animate-float-delayed",
-          },
-          {
-            Icon: Shield,
-            position: "left-20 bottom-20",
-            animationClass: "animate-float",
-          },
-          {
-            Icon: Cookie,
-            position: "right-10 bottom-10",
-            animationClass: "animate-float-slow",
-          },
-        ]}
         heroBadge={t("settings.badge", "Preferences")}
         title={t("settings.title", "Settings")}
         useHeroMode={true}
