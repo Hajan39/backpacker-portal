@@ -8,6 +8,7 @@ import { czechTime } from "./admin-texts";
 const PAGE = 50;
 const ACTIONS: Record<string, string> = {
   blocked: "Účet zablokován",
+  block_kept: "Blokace přešla na nový účet se stejnou adresou",
   unblocked: "Účet odblokován",
   role_changed: "Změna práv",
   profile_cleaned: "Vyčištěný profil",
