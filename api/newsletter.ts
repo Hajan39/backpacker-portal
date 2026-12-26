@@ -128,10 +128,14 @@ async function answerLink(
     : page("Link not found", "This link is no longer valid.", 404);
 }
 
-const reply = (body: unknown, status: number): Response =>
+const reply = (
+  body: unknown,
+  status: number,
+  headers: Record<string, string> = {}
+): Response =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...headers },
   });
 
 type Context = { waitUntil?: (work: Promise<unknown>) => void };
@@ -144,7 +148,9 @@ export default async function handler(
     return boost(req);
   }
   if (!["GET", "HEAD", "POST"].includes(req.method)) {
-    return reply({ error: "Method not allowed" }, 405);
+    return reply({ error: "Method not allowed" }, 405, {
+      Allow: "GET, HEAD, POST",
+    });
   }
   if (!(process.env.SUPABASE_SERVICE_ROLE_KEY && mailService())) {
     return reply({ error: "Not configured" }, 503);
@@ -161,8 +167,11 @@ export default async function handler(
     }
     cleanupStore();
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
-    if (!checkRateLimit(ip, "contact").allowed) {
-      return reply({ error: "Too many requests" }, 429);
+    const { allowed, retryAfter } = checkRateLimit(ip, "contact");
+    if (!allowed) {
+      return reply({ error: "Too many requests" }, 429, {
+        "Retry-After": String(retryAfter),
+      });
     }
     const body = (await req.json().catch(() => null)) as {
       email?: unknown;

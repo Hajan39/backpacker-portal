@@ -50,6 +50,7 @@ export const TravelService = {
         .select("*")
         .eq("visibility", "PUBLIC")
         .order("created_at", { ascending: false })
+        .order("id")
         .range(offset, offset + limit - 1);
 
       if (error) {

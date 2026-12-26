@@ -27,7 +27,11 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 }
 
 // Create a new router instance
-const router = createRouter({ routeTree });
+const router = createRouter({
+  routeTree,
+  // "Back" returns to the same place in a long list.
+  scrollRestoration: true,
+});
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {

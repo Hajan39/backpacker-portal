@@ -1,3 +1,4 @@
+import { fromScheduler } from "./_cron.js";
 import {
   countryName,
   escapeHtml as esc,
@@ -241,11 +242,7 @@ async function sendDigests(
 }
 
 export default async function handler(req: Request): Promise<Response> {
-  const cronSecret = process.env.CRON_SECRET;
-  const auth = req.headers.get("authorization");
-  // Fail closed: only run when CRON_SECRET is configured and matches (Vercel
-  // cron sends `Authorization: Bearer $CRON_SECRET`).
-  if (!cronSecret || auth !== `Bearer ${cronSecret}`) {
+  if (!fromScheduler(req)) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
       headers: { "Content-Type": "application/json" },

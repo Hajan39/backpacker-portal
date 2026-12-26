@@ -441,7 +441,6 @@
       "title": "피드백은 가입한 사용자만 보낼 수 있어요",
       "message": "피드백을 보내고 커뮤니티에서 소통하려면 로그인하거나 가입해야 해요."
     },
-    "searchError": "검색에 실패했어요",
     "searchPlaceholder": "피드백 검색...",
     "status": {
       "submitted": "제출됨",
@@ -1233,7 +1232,6 @@
   "messages": {
     "badge": "내 받은편지함",
     "conversation": "대화",
-    "conversations": "대화 목록",
     "filters": {
       "all": "전체",
       "direct": "1:1",
@@ -1242,9 +1240,7 @@
     },
     "inputLabel": "메시지 입력",
     "inputPlaceholder": "메시지를 작성하세요...",
-    "loading": "로딩 중...",
     "noConversations": "아직 대화가 없어요.",
-    "noMessages": "아직 메시지가 없어요.",
     "noConversationsFiltered": "이 유형의 대화가 없어요.",
     "pickConversation": "대화를 선택해 채팅을 시작하세요.",
     "restriction": {
@@ -1264,7 +1260,6 @@
     "unread": "읽지 않음"
   },
   "nav": {
-    "faq": "자주 묻는 질문",
     "jobs": "채용",
     "mobile": {
       "jobs": "채용",
@@ -1651,7 +1646,6 @@
       "legend": "레전드"
     },
     "invited": "{{count}}명 초대함",
-    "startPrompt": "첫 여행자를 초대하고 배지를 받으세요.",
     "toNext": "{{tier}}까지 {{remaining}}명 남음",
     "menu": "친구 초대"
   },

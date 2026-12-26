@@ -325,7 +325,9 @@ export async function boost(req: Request): Promise<Response> {
     return json(offer ? { available: true, ...offer } : { available: false });
   }
   if (req.method !== "POST") {
-    return json({ error: "Method not allowed" }, 405);
+    return json({ error: "Method not allowed" }, 405, {
+      Allow: "GET, HEAD, POST",
+    });
   }
   if (!(settings && process.env.SUPABASE_SERVICE_ROLE_KEY)) {
     return json({ error: "not_available" }, 503);

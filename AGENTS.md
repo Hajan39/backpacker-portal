@@ -36,7 +36,6 @@ Ultracite, Vitest 5, Playwright 1.
 | `scripts/` | Job import, backups, build steps, test database |
 | `tests/` | Unit tests of rules and server code, browser tests |
 | `docs/` | How single features and processes work |
-| `database/`, `supabase/policies/` | Old SQL. Do not run or extend it |
 
 ## Commands
 

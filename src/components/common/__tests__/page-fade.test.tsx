@@ -6,7 +6,7 @@ vi.mock("@tanstack/react-router", () => ({
   useLocation: () => ({ ...place }),
 }));
 
-import ScrollToTop from "../scroll-to-top";
+import PageFade from "../page-fade";
 
 const animate = vi.fn();
 let lessMotion = false;
@@ -27,10 +27,10 @@ afterEach(() => {
 });
 
 function visit(...paths: string[]) {
-  const { rerender } = render(<ScrollToTop />);
+  const { rerender } = render(<PageFade />);
   for (const path of paths) {
     place.pathname = path;
-    rerender(<ScrollToTop />);
+    rerender(<PageFade />);
   }
 }
 

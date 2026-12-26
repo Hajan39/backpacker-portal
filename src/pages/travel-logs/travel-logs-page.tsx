@@ -1,12 +1,13 @@
-import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { InfiniteScrollContainer } from "@/components/common/infinite-scroll-container";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { TravelLogsPageSEO } from "@/components/seo/seo-wrapper";
 import { TravelLogsList } from "@/components/travel-logs/travel-logs-list";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { getPublicTravelLogs } from "@/services/travel-logs/travel-logs-service";
 
 const TravelLogsPage: React.FC = () => {
@@ -15,20 +16,19 @@ const TravelLogsPage: React.FC = () => {
   const { currentUser } = useAuth();
 
   const {
-    data: logs = [],
+    data: logs,
     isLoading: loading,
-    error: queryError,
-  } = useQuery({
+    isError,
+    isFetchingNextPage,
+    isNextPageError,
+    hasNextPage,
+    loadMore,
+    pages,
+  } = useInfiniteQueryPagination({
     queryKey: ["travel-logs-public"],
-    queryFn: () => getPublicTravelLogs(),
+    queryFn: (pagination) => getPublicTravelLogs({ pagination }),
+    pageSize: 12,
   });
-  let error: string | null = null;
-  if (queryError) {
-    error =
-      queryError instanceof Error
-        ? queryError.message
-        : t("travelLogs.errors.loadListFailed", "Failed to load travel logs");
-  }
 
   return (
     <TravelLogsPageSEO>
@@ -37,7 +37,7 @@ const TravelLogsPage: React.FC = () => {
           "travelLogs.description",
           "Trips written up by the people who took them"
         )}
-        error={error}
+        error={isError ? t("travelLogs.errors.loadListFailed") : undefined}
         headerExtra={
           currentUser ? (
             <div className="flex gap-2">
@@ -58,19 +58,29 @@ const TravelLogsPage: React.FC = () => {
           ) : undefined
         }
         loading={loading}
-        resultsCount={logs.length}
+        resultsLabel=""
         title={t("travelLogs.title", "Travel Stories")}
         useHeroMode={true}
         usePageLayout={false}
       >
-        <TravelLogsList
-          emptyMessage={t(
-            "travelLogs.noStories",
-            "No public travel stories yet. Be the first to share!"
-          )}
-          loading={loading}
-          logs={logs}
-        />
+        <InfiniteScrollContainer
+          endMessage={null}
+          hasMore={hasNextPage}
+          isEmpty={logs.length === 0}
+          isFetchingNextPage={isFetchingNextPage}
+          isNextPageError={isNextPageError}
+          onLoadMore={loadMore}
+          pages={pages}
+        >
+          <TravelLogsList
+            emptyMessage={t(
+              "travelLogs.noStories",
+              "No public travel stories yet. Be the first to share!"
+            )}
+            loading={loading}
+            logs={logs}
+          />
+        </InfiniteScrollContainer>
       </MainPageLayout>
     </TravelLogsPageSEO>
   );

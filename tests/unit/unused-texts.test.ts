@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { unusedTexts, usedIn } from "../../scripts/build/unused-texts.mjs";
 
 /** May only go down. Look at a text before deleting it: npm run i18n:unused */
-const MOST = 7;
+const MOST = 1;
 
 it("there are no more unused texts than before", () => {
   const unused = unusedTexts();

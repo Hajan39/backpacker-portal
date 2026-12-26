@@ -6,8 +6,9 @@
  *
  * Wired via vercel.json rewrites: /marketplace/jobs/:id → /api/render?type=job&id=:id
  *
- * Fail-safe: any error (bad type, missing entity, fetch failure) falls back to
- * the unmodified shell, so a detail page never breaks because of this function.
+ * People always get the shell, so a detail page never breaks because of this
+ * function. The status tells search engines the truth: 404 for what does not
+ * exist, 503 when the database did not answer.
  */
 import {
   buildMeta,
@@ -26,6 +27,7 @@ const CACHE_HEADER = "public, s-maxage=3600, stale-while-revalidate=86400";
 // Members can make these private or delete them at any moment, and a review
 // can be taken down again.
 const MEMBER_CACHE_HEADER = "public, s-maxage=60";
+const TIMEOUT_MS = 8000;
 const MEMBER_TYPES = new Set<string>([
   "travel_log",
   "travel_plan",
@@ -38,6 +40,7 @@ const MEMBER_TYPES = new Set<string>([
 async function getShell(req: Request): Promise<string> {
   const res = await fetch(new URL("/app.html", req.url), {
     headers: { "x-prerender-shell": "1" },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   return res.text();
 }
@@ -70,6 +73,13 @@ function notFoundResponse(shell: string, status = 404): Response {
     ? shell.replace(ROBOTS_META, tag)
     : shell.replace("</head>", `${tag}</head>`);
   return htmlResponse(html, status, MEMBER_CACHE_HEADER);
+}
+
+/** The app tries on its own; a search engine comes back later. */
+function unavailableResponse(shell: string): Response {
+  const response = htmlResponse(shell, 503, "no-store");
+  response.headers.set("Retry-After", "300");
+  return response;
 }
 
 export default async function handler(req: Request): Promise<Response> {
@@ -112,9 +122,14 @@ export default async function handler(req: Request): Promise<Response> {
         apikey: supabaseKey,
         Authorization: `Bearer ${supabaseKey}`,
       },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
+    if (res.status === 400) {
+      // The address holds something that is not an id.
+      return notFoundResponse(shell);
+    }
     if (!res.ok) {
-      return htmlResponse(shell);
+      return unavailableResponse(shell);
     }
     const rows = (await res.json()) as Record<string, unknown>[];
     const entity = rows?.[0];
@@ -132,6 +147,6 @@ export default async function handler(req: Request): Promise<Response> {
       MEMBER_TYPES.has(type) ? MEMBER_CACHE_HEADER : CACHE_HEADER
     );
   } catch {
-    return htmlResponse(shell);
+    return unavailableResponse(shell);
   }
 }

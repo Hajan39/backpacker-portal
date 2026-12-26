@@ -139,7 +139,7 @@ export const JobsService = {
       let query = applyJobFilters(
         supabase
           .from("jobs")
-          .select("*")
+          .select(CARD_COLUMNS)
           .order("created_at", { ascending: false }),
         filters
       );
@@ -148,7 +148,8 @@ export const JobsService = {
       if (filters?.limit !== undefined) {
         const offset = filters.offset || 0;
         const limit = filters.limit;
-        query = query.range(offset, offset + limit - 1);
+        // An import gives a whole batch the same time.
+        query = query.order("id").range(offset, offset + limit - 1);
       }
 
       const { data, error } = await query;

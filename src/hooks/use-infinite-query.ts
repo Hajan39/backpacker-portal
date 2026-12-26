@@ -70,7 +70,7 @@ export function useInfiniteQueryPagination<
     hasNextPage,
     isFetchingNextPage,
     isLoading,
-    isError,
+    isFetchNextPageError,
     error,
     refetch,
   } = useInfiniteQuery({
@@ -112,8 +112,12 @@ export function useInfiniteQueryPagination<
     isFetchingNextPage,
     /** Whether there are more pages to load */
     hasNextPage: hasNextPage ?? false,
-    /** Whether there was an error */
-    isError,
+    /** Whether nothing could be loaded. What is on the screen stays there. */
+    isError: Boolean(error) && !data,
+    /** Whether the next page did not load */
+    isNextPageError: isFetchNextPageError,
+    /** Number of pages loaded */
+    pages: data?.pages.length ?? 0,
     /** Error object if any */
     error,
     /** Function to load the next page */

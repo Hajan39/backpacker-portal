@@ -441,7 +441,6 @@
       "title": "Opinie tylko dla zarejestrowanych",
       "message": "Aby wysyłać opinie i udzielać się w społeczności, zaloguj się lub zarejestruj."
     },
-    "searchError": "Wyszukiwanie nie powiodło się",
     "searchPlaceholder": "Szukaj w opiniach...",
     "status": {
       "submitted": "Wysłane",
@@ -1237,7 +1236,6 @@
   "messages": {
     "badge": "Twoja skrzynka",
     "conversation": "Rozmowa",
-    "conversations": "Rozmowy",
     "filters": {
       "all": "Wszystkie",
       "direct": "Prywatne",
@@ -1246,9 +1244,7 @@
     },
     "inputLabel": "Wpisz wiadomość",
     "inputPlaceholder": "Napisz wiadomość...",
-    "loading": "Ładowanie...",
     "noConversations": "Nie masz jeszcze rozmów.",
-    "noMessages": "Nie ma jeszcze wiadomości.",
     "noConversationsFiltered": "Brak rozmów tego typu.",
     "pickConversation": "Wybierz rozmowę, aby zacząć czatować.",
     "restriction": {
@@ -1268,7 +1264,6 @@
     "unread": "nieprzeczytane"
   },
   "nav": {
-    "faq": "FAQ",
     "jobs": "Oferty pracy",
     "mobile": {
       "jobs": "Praca",
@@ -1655,7 +1650,6 @@
       "legend": "Legenda"
     },
     "invited": "zaproszono: {{count}}",
-    "startPrompt": "Zaproś pierwszego podróżnika, aby zdobyć odznakę.",
     "toNext": "jeszcze {{remaining}} do {{tier}}",
     "menu": "Zaproś znajomych"
   },

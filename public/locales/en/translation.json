@@ -441,7 +441,6 @@
       "title": "Feedback is only for registered users",
       "message": "To submit feedback and interact with the community, you must sign in or register."
     },
-    "searchError": "Search failed",
     "searchPlaceholder": "Search feedback...",
     "status": {
       "submitted": "Submitted",
@@ -1233,7 +1232,6 @@
   "messages": {
     "badge": "Your Inbox",
     "conversation": "Conversation",
-    "conversations": "Conversations",
     "filters": {
       "all": "All",
       "direct": "Direct",
@@ -1242,9 +1240,7 @@
     },
     "inputLabel": "Type a message",
     "inputPlaceholder": "Write a message...",
-    "loading": "Loading...",
     "noConversations": "No conversations yet.",
-    "noMessages": "No messages yet.",
     "noConversationsFiltered": "No conversations of this type.",
     "pickConversation": "Select a conversation to start chatting.",
     "restriction": {
@@ -1264,7 +1260,6 @@
     "unread": "unread"
   },
   "nav": {
-    "faq": "FAQ",
     "jobs": "Job Offers",
     "mobile": {
       "jobs": "Jobs",
@@ -1964,7 +1959,6 @@
       "legend": "Legend"
     },
     "invited": "{{count}} invited",
-    "startPrompt": "Invite your first traveler to earn a badge.",
     "toNext": "{{remaining}} more to {{tier}}",
     "menu": "Invite friends"
   },

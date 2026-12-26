@@ -1,3 +1,4 @@
+import { fromScheduler } from "./_cron.js";
 import { escapeHtml } from "./_jobs.js";
 import { type Mail, mailService, sendMails } from "./_mail.js";
 import { mailDocument, mailLink } from "./_mail-design.js";
@@ -224,11 +225,9 @@ export async function deliver(env: Env, userId: string | null = null) {
 }
 
 export default async function handler(req: Request): Promise<Response> {
-  const cronSecret = process.env.CRON_SECRET;
-  const fromCron =
-    Boolean(cronSecret) &&
-    req.headers.get("authorization") === `Bearer ${cronSecret}`;
+  const fromCron = fromScheduler(req);
   if (!fromCron && req.method !== "POST") {
+    // Another method is only for the scheduler, and that one signs in.
     return json({ error: "Unauthorized" }, 401);
   }
   const env = readEnv();

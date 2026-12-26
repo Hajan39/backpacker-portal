@@ -140,7 +140,7 @@ export async function getPublicTravelLogs(
     // Apply pagination
     if (options?.pagination) {
       const { limit = 20, offset = 0 } = options.pagination;
-      query = query.range(offset, offset + limit - 1);
+      query = query.order("id").range(offset, offset + limit - 1);
     }
 
     const { data: logs, error } = await query;

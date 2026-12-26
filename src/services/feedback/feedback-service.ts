@@ -66,8 +66,9 @@ export class FeedbackService {
       status?: FeedbackStatus;
       sortBy?: keyof Feedback;
       sortOrder?: "asc" | "desc";
+      search?: string;
     } = {},
-    pageSize = 20
+    limit = 20
   ): Promise<Feedback[]> {
     try {
       let query = supabase
@@ -88,13 +89,19 @@ export class FeedbackService {
         query = query.eq("status", filters.status);
       }
 
+      const search = cleanSearchTerm(filters.search ?? "");
+      if (search) {
+        query = query.or(
+          `title.ilike.%${search}%,description.ilike.%${search}%`
+        );
+      }
+
       // Apply sorting
       const sortBy = filters.sortBy || "created_at";
       const sortOrder = filters.sortOrder || "desc";
       query = query.order(sortBy, { ascending: sortOrder === "asc" });
 
-      // Apply pagination
-      query = query.limit(pageSize);
+      query = query.order("id").limit(limit);
 
       const { data, error } = await query;
 
@@ -413,56 +420,6 @@ export class FeedbackService {
     }
 
     return stats;
-  }
-
-  /**
-   * Search feedback by text
-   */
-  async searchFeedback(
-    searchTerm: string,
-    filters: {
-      type?: FeedbackType;
-      category?: FeedbackCategory;
-      priority?: FeedbackPriority;
-      status?: FeedbackStatus;
-      sortBy?: keyof Feedback;
-      sortOrder?: "asc" | "desc";
-    } = {}
-  ): Promise<Feedback[]> {
-    let query = supabase.from("feedback").select("*");
-
-    // Apply filters
-    if (filters.type) {
-      query = query.eq("type", filters.type);
-    }
-    if (filters.category) {
-      query = query.eq("category", filters.category);
-    }
-    if (filters.priority) {
-      query = query.eq("priority", filters.priority);
-    }
-    if (filters.status) {
-      query = query.eq("status", filters.status);
-    }
-
-    // Apply text search
-    const search = cleanSearchTerm(searchTerm.toLowerCase());
-    if (search) {
-      query = query.or(`title.ilike.%${search}%,description.ilike.%${search}%`);
-    }
-
-    // Apply sorting
-    const sortBy = filters.sortBy || "created_at";
-    const sortOrder = filters.sortOrder || "desc";
-    query = query.order(sortBy, { ascending: sortOrder === "asc" });
-
-    const { data, error } = await query;
-
-    if (error) {
-      throw new Error(`Failed to search feedback: ${error.message}`);
-    }
-
-    return data as Feedback[];
   }
 }
 

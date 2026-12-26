@@ -42,6 +42,9 @@ function keepFresh(refresh: () => unknown): Unsubscribe {
   };
 }
 
+/** Older ones could not be opened at all, so it is generous. */
+const CONVERSATIONS_LIMIT = 300;
+
 export const MessagesService = {
   async getOrCreateConversation(
     data: CreateConversationData,
@@ -138,7 +141,7 @@ export const MessagesService = {
         .not("last_message", "is", null) // Only show conversations with at least one message
         .neq("last_message", "") // Exclude empty messages
         .order("last_message_at", { ascending: false })
-        .limit(50);
+        .limit(CONVERSATIONS_LIMIT);
 
       if (error) {
         console.error("[MessagesService] Error fetching conversations:", error);

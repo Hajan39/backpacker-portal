@@ -114,6 +114,8 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
     data: listings,
     isLoading,
     isFetchingNextPage,
+    isNextPageError,
+    pages,
     hasNextPage,
     loadMore,
     isError,
@@ -494,7 +496,9 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
             isEmpty={listings.length === 0}
             isFetchingNextPage={isFetchingNextPage}
             isLoading={isLoading}
+            isNextPageError={isNextPageError}
             onLoadMore={loadMore}
+            pages={pages}
           >
             {listings.length > 0 ? (
               <InfiniteScrollGrid>

@@ -13,9 +13,9 @@ import { ConnectionStatusBanner } from "@/components/common/connection-status-ba
 import { ErrorBoundary } from "@/components/common/error-boundary";
 import { InstallPrompt } from "@/components/common/install-prompt";
 import { NotificationsSync } from "@/components/common/notifications-sync";
+import PageFade from "@/components/common/page-fade";
 import { PhoneApp } from "@/components/common/phone-app";
 import { ReferralCapture } from "@/components/common/referral-capture";
-import ScrollToTop from "@/components/common/scroll-to-top";
 import { WriteLimitNotice } from "@/components/common/write-limit-notice";
 import Footer from "@/components/layout/footer";
 import Header from "@/components/layout/header";
@@ -64,7 +64,7 @@ export const Route = createRootRoute({
             <MessagesProvider>
               <AnalyticsProvider>
                 <SkipLink />
-                <ScrollToTop />
+                <PageFade />
                 <ConnectionStatusBanner />
                 <div className="flex min-h-dvh flex-col bg-background">
                   <Header />

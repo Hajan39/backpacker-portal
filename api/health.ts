@@ -74,7 +74,7 @@ export async function healthResponse(): Promise<Response> {
 async function mailHealth(req: Request): Promise<Response> {
   cleanupStore();
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
-  const { allowed } = checkRateLimit(ip, "health");
+  const { allowed, retryAfter } = checkRateLimit(ip, "health");
   return new Response(
     JSON.stringify(
       allowed
@@ -86,6 +86,7 @@ async function mailHealth(req: Request): Promise<Response> {
       headers: {
         "Content-Type": "application/json",
         "Cache-Control": "no-store",
+        ...(allowed ? {} : { "Retry-After": String(retryAfter) }),
       },
     }
   );

@@ -441,7 +441,6 @@
       "title": "フィードバックは登録ユーザー専用です",
       "message": "フィードバックの送信やコミュニティでの交流には、ログインまたは登録が必要です。"
     },
-    "searchError": "検索に失敗しました",
     "searchPlaceholder": "フィードバックを検索...",
     "status": {
       "submitted": "送信済み",
@@ -1233,7 +1232,6 @@
   "messages": {
     "badge": "受信トレイ",
     "conversation": "会話",
-    "conversations": "会話一覧",
     "filters": {
       "all": "すべて",
       "direct": "ダイレクト",
@@ -1242,9 +1240,7 @@
     },
     "inputLabel": "メッセージを入力",
     "inputPlaceholder": "メッセージを書く...",
-    "loading": "読み込み中...",
     "noConversations": "まだ会話はありません。",
-    "noMessages": "まだメッセージはありません。",
     "noConversationsFiltered": "この種類の会話はありません。",
     "pickConversation": "会話を選んでチャットを始めましょう。",
     "restriction": {
@@ -1264,7 +1260,6 @@
     "unread": "未読"
   },
   "nav": {
-    "faq": "よくある質問",
     "jobs": "求人",
     "mobile": {
       "jobs": "求人",
@@ -1651,7 +1646,6 @@
       "legend": "レジェンド"
     },
     "invited": "{{count}}人を招待",
-    "startPrompt": "最初の旅行者を招待してバッジを獲得しよう。",
     "toNext": "{{tier}}まであと{{remaining}}人",
     "menu": "友達を招待"
   },

@@ -494,7 +494,8 @@ async function fetchActiveListings(
   }
 
   if (range) {
-    query = query.range(range.from, range.to);
+    // The same time must not move an advert to another page.
+    query = query.order("id").range(range.from, range.to);
   }
 
   const { data, error } = await query;

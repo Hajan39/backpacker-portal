@@ -181,7 +181,7 @@ function buildMail(
 
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") {
-    return json({ error: "Method not allowed" }, 405);
+    return json({ error: "Method not allowed" }, 405, { Allow: "POST" });
   }
 
   const adminEmail = process.env.ADMIN_EMAIL;
