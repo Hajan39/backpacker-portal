@@ -140,6 +140,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/me/invite",
+      "destination": "/app.html"
+    },
+    {
       "source": "/me/jobs",
       "destination": "/app.html"
     },

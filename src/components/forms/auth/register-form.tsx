@@ -1,6 +1,7 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { Chrome } from "lucide-react";
 import { useState } from "react";
+import { InviteWelcome } from "@/components/invite/invite-welcome";
 import { useTranslation } from "@/utils/i18n-helpers";
 import { useAppForm } from "../form-context";
 import { getAuthErrorMessage } from "./auth-error-messages";
@@ -155,6 +156,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           {t("auth.signUpDescription")}
         </AuthDescription>
       </div>
+
+      <InviteWelcome />
 
       {error && (
         <div

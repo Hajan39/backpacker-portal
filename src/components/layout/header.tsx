@@ -8,6 +8,7 @@ import {
   Briefcase,
   CircleHelp,
   FileText,
+  Gift,
   Globe,
   Heart,
   Info,
@@ -351,6 +352,15 @@ const Header: React.FC = () => {
                               "My Applications"
                             )}
                           </span>
+                        </Link>
+
+                        <Link
+                          className="flex items-center space-x-2 px-4 py-2 text-foreground text-sm hover:bg-muted"
+                          onClick={() => setShowUserMenu(false)}
+                          to="/me/invite"
+                        >
+                          <Gift aria-hidden="true" className="h-4 w-4" />
+                          <span>{t("invite.menu", "Invite friends")}</span>
                         </Link>
 
                         <Link
@@ -725,6 +735,17 @@ const Header: React.FC = () => {
                   className="h-5 w-5 text-muted-foreground"
                 />
                 {t("applications.myApplications.title", "My Applications")}
+              </Link>
+              <Link
+                className={MENU_LINK_CLASS}
+                onClick={closeMenu}
+                to="/me/invite"
+              >
+                <Gift
+                  aria-hidden="true"
+                  className="h-5 w-5 text-muted-foreground"
+                />
+                {t("invite.menu", "Invite friends")}
               </Link>
               <Link
                 className={MENU_LINK_CLASS}

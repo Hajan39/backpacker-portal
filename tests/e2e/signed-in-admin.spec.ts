@@ -1,8 +1,8 @@
-import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
 import { problems } from "./accessibility";
 import {
   anonymous,
+  ask,
   appCode,
   done,
   expectClean,
@@ -14,15 +14,6 @@ import {
   service,
   signIn,
 } from "./signed-in-helpers";
-
-/** Asks the throwaway database what no member can see. */
-const ask = (sql: string) =>
-  execFileSync(
-    "docker",
-    // biome-ignore format: one command
-    ["exec", "supabase_db_e2e", "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-Atc", sql],
-    { encoding: "utf8" }
-  ).trim();
 
 const story = async (author: Member, title: string, visibility = "PUBLIC") =>
   (

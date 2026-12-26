@@ -18,6 +18,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
+import { InviteNudge } from "@/components/invite/invite-nudge";
 import type { TravelPlan } from "@/types/travel";
 import { formatDate } from "@/utils/format-date";
 import { MyTravelPlansPageSEO } from "../../components/seo/seo-wrapper";
@@ -203,6 +204,7 @@ const MyTravelPlansPage: React.FC = () => {
             </div>
           ))}
         </div>
+        <InviteNudge />
       </MyItemsPageLayout>
     </MyTravelPlansPageSEO>
   );

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
+import { InviteNudge } from "@/components/invite/invite-nudge";
 import { ListingsList } from "@/components/listings/listings-list";
 import { MyOffersList } from "@/components/listings/my-offers-list";
 import { MyRentals } from "@/components/rentals/my-rentals";
@@ -273,6 +274,9 @@ const MyListingsPage: React.FC = () => {
                 onEdit={handleEdit}
                 showActions
               />
+              {listings.some(({ status }) => status === "sold") && (
+                <InviteNudge />
+              )}
             </>
           )}
         </TabsContent>

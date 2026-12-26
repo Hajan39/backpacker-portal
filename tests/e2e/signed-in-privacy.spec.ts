@@ -134,6 +134,9 @@ test("functions for members refuse everybody else", async () => {
     admin_set_feedback: { p_id: NOBODY, p_status: "open" },
     admin_history: {},
     run_admin_schedule: {},
+    settle_invites: {},
+    accept_invite: { p_code: NOBODY },
+    use_promotion_credit: { p_credit: NOBODY, p_listing: NOBODY },
     decide_employer_check: {
       p_id: NOBODY,
       p_seen: "2026-01-01",

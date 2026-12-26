@@ -207,7 +207,7 @@ test("a paid advert is marked and priced in the reader's language", async ({
   page,
 }) => {
   await page.goto(`/marketplace/listings/${LISTING}`);
-  await expect(page.getByText("TOP · Placený inzerát")).toBeVisible();
+  await expect(page.getByText("TOP · Zvýrazněný inzerát")).toBeVisible();
   await expect(page.getByText(/^8.900.NZ\$$/)).toBeVisible();
 });
 

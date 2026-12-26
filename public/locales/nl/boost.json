@@ -7,7 +7,7 @@
   "terms": {
     "title": "Voor je betaalt",
     "start": "Het begint zodra Stripe de betaling bevestigt en stopt na {{count}} dagen. Het wordt niet verlengd.",
-    "place": "De advertentie krijgt het label betaald. De plek in de gewone resultaten blijft gelijk. In het vak passen drie advertenties; zijn het er meer, dan wisselen ze elkaar af.",
+    "place": "De advertentie krijgt het label uitgelicht. De plek in de gewone resultaten blijft gelijk. In het vak passen drie advertenties; zijn het er meer, dan wisselen ze elkaar af.",
     "end": "Verkoop je de advertentie eerder of trek je hem in, dan stopt het uitlichten en krijg je de rest niet terug.",
     "rules": "Een advertentie die de regels breekt kan worden verwijderd, ook als hij is uitgelicht.",
     "refund": "Begint het uitlichten niet, dan krijg je het hele bedrag terug.",
@@ -30,6 +30,6 @@
   "already_promoted": "Deze advertentie is al uitgelicht.",
   "payment_in_progress": "Er wordt al een betaling voor deze advertentie verwerkt.",
   "error": "Dat lukte niet. Probeer het later opnieuw.",
-  "slot": "Betaalde advertenties",
-  "slotNote": "Verkopers betalen voor deze plek."
+  "slot": "Uitgelichte advertenties",
+  "slotNote": "Verkopers betalen voor deze plek of kregen hem voor het uitnodigen van vrienden."
 }

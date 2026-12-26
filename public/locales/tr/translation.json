@@ -936,7 +936,7 @@
     "card": {
       "delete": "Sil",
       "edit": "Düzenle",
-      "featured": "Ücretli",
+      "featured": "Öne çıkan",
       "inInventory": "Envanterde",
       "noImage": "Görsel yok",
       "pendingTransfer": "Devir bekliyor",
@@ -1629,7 +1629,7 @@
   },
   "invite": {
     "title": "Arkadaşlarını davet et, ekibini büyüt",
-    "subtitle": "Bağlantını gezi planlayan birine gönder.",
+    "subtitle": "Etkin olan her kişi için bir ilana 7 gün öne çıkarma kazanırsın.",
     "linkLabel": "Davet bağlantın",
     "shareText": "Backpacker Portal'da bana katıl, seyahat işleri, ekipman ve küresel bir topluluk.",
     "shareTitle": "Backpacker Portal",
@@ -1640,7 +1640,8 @@
     },
     "invited": "{{count}} davet edildi",
     "startPrompt": "Rozet kazanmak için ilk gezginini davet et.",
-    "toNext": "{{tier}} için {{remaining}} kaldı"
+    "toNext": "{{tier}} için {{remaining}} kaldı",
+    "menu": "Arkadaş davet et"
   },
   "newsletter": {
     "title": "İş uyarıları al",
@@ -1768,7 +1769,8 @@
     "account_blocked": "Hesabın engellendi. Neden: {{reason}}. Katılmıyorsan bize yaz.",
     "account_unblocked": "Hesabının engeli kaldırıldı",
     "profile_cleaned": "Profilinin bir bölümünü kaldırdık. Neden: {{reason}}",
-    "admin_role": "Sitenin yöneticileri değişti"
+    "admin_role": "Sitenin yöneticileri değişti",
+    "invite_reward": "Davet ettiğin arkadaşın etkin oldu. {{days}} gün ücretsiz öne çıkarman var."
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",

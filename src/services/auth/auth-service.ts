@@ -5,6 +5,7 @@ import type {
   OAuthResponse,
   User,
 } from "@supabase/supabase-js";
+import { getStoredRef } from "@/services/referrals/referrals-service";
 import { supabase } from "@/settings/supabase";
 import { getCaptchaToken } from "./captcha";
 
@@ -47,6 +48,8 @@ export const authService = {
         emailRedirectTo: `${window.location.origin}/auth/callback`,
         data: {
           email_verified: false,
+          // The e-mail may be confirmed on another device.
+          invited_by: getStoredRef(),
         },
       },
     });

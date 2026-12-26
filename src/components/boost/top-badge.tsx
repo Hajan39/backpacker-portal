@@ -2,7 +2,7 @@ import { Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
-/** Says that the place is paid for. Without it the card must not be gold. */
+/** Says that the place is promoted: paid for or earned by inviting friends. Without it the card must not be gold. */
 export function TopBadge({ className }: { className?: string }) {
   const { t } = useTranslation();
   return (

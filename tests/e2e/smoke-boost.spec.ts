@@ -49,7 +49,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
     await open(page, [PAID]);
     const box = page.getByRole("region", { name: "Promoted adverts" });
-    await expect(box).toContainText("Sellers pay for this place.");
+    await expect(box).toContainText("Sellers pay for this place or got it for inviting friends.");
     await expect(box.getByTestId("vehicle-card")).toHaveCount(1);
     // The results keep their order, and the paid advert its label.
     const cards = page.getByTestId("vehicle-card");

@@ -59,6 +59,8 @@ not replace any of it.
 
 - `boost_orders` is the payment, `listing_promotions` the promotion. Only the
   server writes them. The amount, currency and length are saved in the order.
+- A promotion can also be a reward for inviting friends, see
+  [invites.md](invites.md). Then it has no order. It works without Stripe.
 - The promotion starts when Stripe, asked by our server, says that the money is
   there. The return of the seller to the site proves nothing, and a webhook is
   only a reason to ask. Repeated, late or swapped messages do no harm.

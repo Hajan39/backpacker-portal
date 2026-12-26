@@ -7,7 +7,7 @@
   "terms": {
     "title": "Prima di pagare",
     "start": "L'evidenza inizia quando Stripe conferma il pagamento e finisce dopo {{count}} giorni. Non si rinnova.",
-    "place": "L'annuncio viene segnalato come a pagamento. Il suo posto nei risultati normali non cambia. Nel riquadro ci stanno tre annunci; se sono di più, si alternano.",
+    "place": "L'annuncio viene segnalato come in evidenza. Il suo posto nei risultati normali non cambia. Nel riquadro ci stanno tre annunci; se sono di più, si alternano.",
     "end": "Se vendi o ritiri l'annuncio prima, l'evidenza finisce e il resto non viene rimborsato.",
     "rules": "Un annuncio che viola le regole può essere rimosso anche se è in evidenza.",
     "refund": "Se l'evidenza non parte, rimborsiamo l'intero importo.",
@@ -30,6 +30,6 @@
   "already_promoted": "Questo annuncio è già in evidenza.",
   "payment_in_progress": "Un pagamento per questo annuncio è già in corso.",
   "error": "Non ha funzionato. Riprova più tardi.",
-  "slot": "Annunci a pagamento",
-  "slotNote": "I venditori pagano per questo spazio."
+  "slot": "Annunci in evidenza",
+  "slotNote": "I venditori pagano per questo spazio o lo hanno ricevuto per aver invitato amici."
 }

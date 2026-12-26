@@ -939,7 +939,7 @@
     "card": {
       "delete": "Smazat",
       "edit": "Upravit",
-      "featured": "Placený inzerát",
+      "featured": "Zvýrazněný inzerát",
       "inInventory": "V inventáři",
       "noImage": "Bez obrázku",
       "pendingTransfer": "Čeká na převod",
@@ -1642,7 +1642,8 @@
         "platform": "Některé funkce mohou být zpoplatněny; v takovém případě se ceny a daně zobrazí před nákupem",
         "refunds": "Případné vrácení peněz se řídí zásadami sdělenými při nákupu a příslušnými předpisy na ochranu spotřebitele",
         "thirdparty": "Platby mohou zpracovávat poskytovatelé třetích stran; za jejich chyby neodpovídáme nad rámec toho, co ukládá zákon",
-        "title": "Platby a poplatky"
+        "title": "Platby a poplatky",
+        "invites": "Za pozvání nových členů dáváme zvýraznění inzerátu zdarma podle pravidel na stránce s pozvánkou. Odměnu nelze vyměnit za peníze ani převést, platí jeden rok a můžeme ji odebrat, když ji někdo získá falešnými účty"
       },
       "prohibited": {
         "fraud": "Podvodné jednání nebo klamání",
@@ -1936,7 +1937,7 @@
   },
   "invite": {
     "title": "Pozvi přátele, rozšiř partu",
-    "subtitle": "Pošlete odkaz někomu, kdo plánuje cestu.",
+    "subtitle": "Za každého, kdo se zapojí, dostanete 7 dní zvýraznění inzerátu.",
     "linkLabel": "Váš zvací odkaz",
     "shareText": "Sezónní a working holiday práce na Backpacker Portal.",
     "shareTitle": "Backpacker Portal",
@@ -1947,7 +1948,8 @@
     },
     "invited": "{{count}} pozváno",
     "startPrompt": "Pozvěte prvního cestovatele a získejte odznak.",
-    "toNext": "ještě {{remaining}} do {{tier}}"
+    "toNext": "ještě {{remaining}} do {{tier}}",
+    "menu": "Pozvat přátele"
   },
   "newsletter": {
     "title": "Odběr nabídek práce",
@@ -2075,7 +2077,8 @@
     "account_blocked": "Váš účet je zablokovaný. Důvod: {{reason}}. Nesouhlasíte? Napište nám.",
     "account_unblocked": "Váš účet je odblokovaný",
     "profile_cleaned": "Smazali jsme část vašeho profilu. Důvod: {{reason}}",
-    "admin_role": "Změnila se práva správců webu"
+    "admin_role": "Změnila se práva správců webu",
+    "invite_reward": "Pozvaný kamarád se zapojil. Máte {{days}} dní zvýraznění zdarma."
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",

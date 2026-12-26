@@ -7,7 +7,7 @@
   "terms": {
     "title": "Ödemeden önce",
     "start": "Stripe ödemeyi onaylayınca başlar ve {{count}} gün sonra biter. Yenilenmez.",
-    "place": "İlan ücretli olarak işaretlenir. Normal sonuçlardaki yeri değişmez. Kutuya üç ilan sığar; daha fazlası varsa sırayla gösterilir.",
+    "place": "İlan öne çıkan olarak işaretlenir. Normal sonuçlardaki yeri değişmez. Kutuya üç ilan sığar; daha fazlası varsa sırayla gösterilir.",
     "end": "İlanı daha önce satar ya da geri çekersen gösterim biter ve kalan kısım iade edilmez.",
     "rules": "Kurallara uymayan bir ilan öne çıkarılmış olsa da kaldırılabilir.",
     "refund": "Gösterim başlamazsa tutarın tamamını iade ederiz.",
@@ -30,6 +30,6 @@
   "already_promoted": "Bu ilan zaten öne çıkarılmış.",
   "payment_in_progress": "Bu ilan için bir ödeme zaten işleniyor.",
   "error": "Olmadı. Daha sonra tekrar dene.",
-  "slot": "Ücretli ilanlar",
-  "slotNote": "Bu yer için satıcılar ödeme yapar."
+  "slot": "Öne çıkan ilanlar",
+  "slotNote": "Satıcılar bu yer için ödeme yapar ya da onu arkadaş davet ederek kazanmıştır."
 }

@@ -46,6 +46,7 @@ import { Route as MeApplicationsRouteImport } from './routes/me/applications'
 import { Route as MeEmployerRouteImport } from './routes/me/employer'
 import { Route as MeExperienceRouteImport } from './routes/me/experience'
 import { Route as MeFavoritesRouteImport } from './routes/me/favorites'
+import { Route as MeInviteRouteImport } from './routes/me/invite'
 import { Route as MeJobsRouteImport } from './routes/me/jobs'
 import { Route as MeListingsRouteImport } from './routes/me/listings'
 import { Route as MeMessagesRouteImport } from './routes/me/messages'
@@ -343,6 +344,11 @@ const MeFavoritesRoute = MeFavoritesRouteImport.update({
   path: '/me/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeInviteRoute = MeInviteRouteImport.update({
+  id: '/me/invite',
+  path: '/me/invite',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MeJobsRoute = MeJobsRouteImport.update({
   id: '/me/jobs',
   path: '/me/jobs',
@@ -638,6 +644,7 @@ export interface FileRoutesByFullPath {
   '/me/employer': typeof MeEmployerRoute
   '/me/experience': typeof MeExperienceRoute
   '/me/favorites': typeof MeFavoritesRoute
+  '/me/invite': typeof MeInviteRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
   '/me/messages': typeof MeMessagesRoute
@@ -728,6 +735,7 @@ export interface FileRoutesByTo {
   '/me/employer': typeof MeEmployerRoute
   '/me/experience': typeof MeExperienceRoute
   '/me/favorites': typeof MeFavoritesRoute
+  '/me/invite': typeof MeInviteRoute
   '/me/messages': typeof MeMessagesRoute
   '/me/notifications': typeof MeNotificationsRoute
   '/me/profile': typeof MeProfileRoute
@@ -821,6 +829,7 @@ export interface FileRoutesById {
   '/me/employer': typeof MeEmployerRoute
   '/me/experience': typeof MeExperienceRoute
   '/me/favorites': typeof MeFavoritesRoute
+  '/me/invite': typeof MeInviteRoute
   '/me/jobs': typeof MeJobsRouteWithChildren
   '/me/listings': typeof MeListingsRouteWithChildren
   '/me/messages': typeof MeMessagesRoute
@@ -917,6 +926,7 @@ export interface FileRouteTypes {
     | '/me/employer'
     | '/me/experience'
     | '/me/favorites'
+    | '/me/invite'
     | '/me/jobs'
     | '/me/listings'
     | '/me/messages'
@@ -1007,6 +1017,7 @@ export interface FileRouteTypes {
     | '/me/employer'
     | '/me/experience'
     | '/me/favorites'
+    | '/me/invite'
     | '/me/messages'
     | '/me/notifications'
     | '/me/profile'
@@ -1099,6 +1110,7 @@ export interface FileRouteTypes {
     | '/me/employer'
     | '/me/experience'
     | '/me/favorites'
+    | '/me/invite'
     | '/me/jobs'
     | '/me/listings'
     | '/me/messages'
@@ -1180,6 +1192,7 @@ export interface RootRouteChildren {
   MeEmployerRoute: typeof MeEmployerRoute
   MeExperienceRoute: typeof MeExperienceRoute
   MeFavoritesRoute: typeof MeFavoritesRoute
+  MeInviteRoute: typeof MeInviteRoute
   MeJobsRoute: typeof MeJobsRouteWithChildren
   MeListingsRoute: typeof MeListingsRouteWithChildren
   MeMessagesRoute: typeof MeMessagesRoute
@@ -1540,6 +1553,13 @@ declare module '@tanstack/react-router' {
       path: '/me/favorites'
       fullPath: '/me/favorites'
       preLoaderRoute: typeof MeFavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me/invite': {
+      id: '/me/invite'
+      path: '/me/invite'
+      fullPath: '/me/invite'
+      preLoaderRoute: typeof MeInviteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/me/jobs': {
@@ -2010,6 +2030,7 @@ const rootRouteChildren: RootRouteChildren = {
   MeEmployerRoute: MeEmployerRoute,
   MeExperienceRoute: MeExperienceRoute,
   MeFavoritesRoute: MeFavoritesRoute,
+  MeInviteRoute: MeInviteRoute,
   MeJobsRoute: MeJobsRouteWithChildren,
   MeListingsRoute: MeListingsRouteWithChildren,
   MeMessagesRoute: MeMessagesRoute,

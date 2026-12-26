@@ -936,7 +936,7 @@
     "card": {
       "delete": "Verwijderen",
       "edit": "Bewerken",
-      "featured": "Betaald",
+      "featured": "Uitgelicht",
       "inInventory": "In voorraad",
       "noImage": "Geen afbeelding",
       "pendingTransfer": "Overdracht loopt",
@@ -1629,7 +1629,7 @@
   },
   "invite": {
     "title": "Nodig vrienden uit, vergroot je crew",
-    "subtitle": "Stuur je link naar iemand die een reis plant.",
+    "subtitle": "Voor iedereen die actief wordt, krijg je 7 dagen uitlichting voor een advertentie.",
     "linkLabel": "Jouw uitnodigingslink",
     "shareText": "Doe met me mee op Backpacker Portal, reisbanen, uitrusting en een wereldwijde community.",
     "shareTitle": "Backpacker Portal",
@@ -1640,7 +1640,8 @@
     },
     "invited": "{{count}} uitgenodigd",
     "startPrompt": "Nodig je eerste reiziger uit om een badge te verdienen.",
-    "toNext": "nog {{remaining}} tot {{tier}}"
+    "toNext": "nog {{remaining}} tot {{tier}}",
+    "menu": "Vrienden uitnodigen"
   },
   "newsletter": {
     "title": "Ontvang vacaturemeldingen",
@@ -1768,7 +1769,8 @@
     "account_blocked": "Je account is geblokkeerd. Reden: {{reason}}. Niet mee eens? Schrijf ons.",
     "account_unblocked": "Je account is niet meer geblokkeerd",
     "profile_cleaned": "We hebben een deel van je profiel verwijderd. Reden: {{reason}}",
-    "admin_role": "De beheerders van de site zijn gewijzigd"
+    "admin_role": "De beheerders van de site zijn gewijzigd",
+    "invite_reward": "Iemand die je hebt uitgenodigd is nu actief. Je hebt {{days}} dagen gratis uitlichting."
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",

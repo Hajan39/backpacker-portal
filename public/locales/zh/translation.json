@@ -936,7 +936,7 @@
     "card": {
       "delete": "删除",
       "edit": "编辑",
-      "featured": "付费",
+      "featured": "推广",
       "inInventory": "库存中",
       "noImage": "暂无图片",
       "pendingTransfer": "待过户",
@@ -1629,7 +1629,7 @@
   },
   "invite": {
     "title": "邀请朋友，壮大你的团队",
-    "subtitle": "把链接发给正在计划旅行的人。",
+    "subtitle": "每有一位受邀者参与，您就可获得 7 天广告推广。",
     "linkLabel": "你的邀请链接",
     "shareText": "来 Backpacker Portal 和我一起——旅行工作、装备和全球社区。",
     "shareTitle": "Backpacker Portal",
@@ -1640,7 +1640,8 @@
     },
     "invited": "已邀请 {{count}} 人",
     "startPrompt": "邀请你的第一位旅行者以获得徽章。",
-    "toNext": "再邀请 {{remaining}} 位即可达成{{tier}}"
+    "toNext": "再邀请 {{remaining}} 位即可达成{{tier}}",
+    "menu": "邀请朋友"
   },
   "newsletter": {
     "title": "获取工作提醒",
@@ -1768,7 +1769,8 @@
     "account_blocked": "你的账号已被封禁。原因：{{reason}}。如有异议，请联系我们。",
     "account_unblocked": "你的账号已解封",
     "profile_cleaned": "我们删除了你个人资料的一部分。原因：{{reason}}",
-    "admin_role": "网站管理员有变动"
+    "admin_role": "网站管理员有变动",
+    "invite_reward": "您邀请的朋友已参与。您有 {{days}} 天免费推广。"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",

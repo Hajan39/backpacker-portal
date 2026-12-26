@@ -2,7 +2,9 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { FreePromotion } from "@/components/boost/free-promotion";
 import { useBoostOffer } from "@/components/boost/use-boost-offer";
+import { usePromotionCredits } from "@/components/boost/use-promotion-credits";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
@@ -55,6 +57,9 @@ const BoostPage: React.FC = () => {
   const [agreed, setAgreed] = useState(false);
   const { offer, isLoading } = useBoostOffer();
 
+  const { credits, isLoading: creditsLoading } = usePromotionCredits();
+  const [credit] = credits;
+
   const orders = useQuery({
     queryKey: ["boost-orders", id],
     queryFn: () => currentBoostOrders(id),
@@ -87,7 +92,7 @@ const BoostPage: React.FC = () => {
   return (
     <PageLayout maxWidth="md" title={t("title")}>
       <SEOHead description={t("title")} noIndex={true} title={t("title")} />
-      {isLoading || listing.isLoading || orders.isLoading ? (
+      {isLoading || creditsLoading || listing.isLoading || orders.isLoading ? (
         <LoadingSpinner />
       ) : (
         <Card className="gap-4 p-5 text-foreground sm:p-6">
@@ -125,8 +130,17 @@ const BoostPage: React.FC = () => {
               )}
             </>
           )}
-          {!(until || offer) && <p>{t("unavailable")}</p>}
-          {!until && offer && !forSale && <p>{t("not_for_sale")}</p>}
+          {!until && credit && forSale && state !== "waiting" && (
+            <FreePromotion
+              credit={credit}
+              listing={id}
+              onDone={() => listing.refetch()}
+            />
+          )}
+          {!(until || offer || credit) && <p>{t("unavailable")}</p>}
+          {!until && (offer || credit) && !forSale && (
+            <p>{t("not_for_sale")}</p>
+          )}
           {!until && offer && forSale && state !== "waiting" && (
             <>
               <p>{t("intro", { count: offer.days })}</p>

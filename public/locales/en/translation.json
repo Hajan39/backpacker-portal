@@ -1639,7 +1639,8 @@
         "platform": "Some features may be subject to fees; where applicable, prices and taxes are shown before purchase",
         "refunds": "Refunds, if any, are handled according to the policy communicated at purchase time and applicable consumer law",
         "thirdparty": "Payments may be processed by third‑party providers; we are not liable for their errors beyond what the law mandates",
-        "title": "Payments & fees"
+        "title": "Payments & fees",
+        "invites": "We give free promotion of adverts for inviting new members, under the rules on the invitation page. The reward cannot be exchanged for money or transferred, is valid for one year and can be withdrawn if it was gained with fake accounts"
       },
       "prohibited": {
         "fraud": "Fraudulent behavior or deception",
@@ -1933,7 +1934,7 @@
   },
   "invite": {
     "title": "Invite friends, grow your crew",
-    "subtitle": "Send your link to somebody who is planning a trip.",
+    "subtitle": "For everybody who becomes active you get 7 days of promotion for an advert.",
     "linkLabel": "Your invite link",
     "shareText": "Seasonal and working-holiday jobs on Backpacker Portal.",
     "shareTitle": "Backpacker Portal",
@@ -1944,7 +1945,8 @@
     },
     "invited": "{{count}} invited",
     "startPrompt": "Invite your first traveler to earn a badge.",
-    "toNext": "{{remaining}} more to {{tier}}"
+    "toNext": "{{remaining}} more to {{tier}}",
+    "menu": "Invite friends"
   },
   "newsletter": {
     "title": "Get travel job alerts",
@@ -2072,7 +2074,8 @@
     "account_blocked": "Your account is blocked. Reason: {{reason}}. If you disagree, write to us.",
     "account_unblocked": "Your account is no longer blocked",
     "profile_cleaned": "We removed a part of your profile. Reason: {{reason}}",
-    "admin_role": "The administrators of the site have changed"
+    "admin_role": "The administrators of the site have changed",
+    "invite_reward": "A friend you invited is now active. You have {{days}} days of free promotion."
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",

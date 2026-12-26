@@ -165,6 +165,15 @@ export function makeAdmin(id: string) {
   ]);
 }
 
+/** The database of the throwaway stack, past every rule. */
+export const ask = (sql: string) =>
+  execFileSync(
+    "docker",
+    // biome-ignore format: one command
+    ["exec", "supabase_db_e2e", "psql", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-Atc", sql],
+    { encoding: "utf8" }
+  ).trim();
+
 const BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
 /** What an authenticator app shows for this key (RFC 6238). */

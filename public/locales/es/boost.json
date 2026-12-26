@@ -7,7 +7,7 @@
   "terms": {
     "title": "Antes de pagar",
     "start": "Empieza cuando Stripe confirma el pago y termina a los {{count}} días. No se renueva.",
-    "place": "El anuncio se marca como pagado. Su lugar en los resultados normales no cambia. En el recuadro caben tres anuncios; si hay más, se turnan.",
+    "place": "El anuncio se marca como destacado. Su lugar en los resultados normales no cambia. En el recuadro caben tres anuncios; si hay más, se turnan.",
     "end": "Si vendes o retiras el anuncio antes, el destacado termina y no se devuelve el resto.",
     "rules": "Un anuncio que incumple las normas puede retirarse aunque esté destacado.",
     "refund": "Si el destacado no empieza, devolvemos todo el importe.",
@@ -30,6 +30,6 @@
   "already_promoted": "Este anuncio ya está destacado.",
   "payment_in_progress": "Ya se está procesando un pago por este anuncio.",
   "error": "No ha funcionado. Inténtalo más tarde.",
-  "slot": "Anuncios pagados",
-  "slotNote": "Los vendedores pagan por este espacio."
+  "slot": "Anuncios destacados",
+  "slotNote": "Los vendedores pagan por este espacio o lo recibieron por invitar a amigos."
 }

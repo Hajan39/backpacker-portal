@@ -938,7 +938,7 @@
     "card": {
       "delete": "Eliminar",
       "edit": "Editar",
-      "featured": "Pagado",
+      "featured": "Destacado",
       "inInventory": "En inventario",
       "noImage": "Sin imagen",
       "pendingTransfer": "Transferencia pendiente",
@@ -1810,7 +1810,7 @@
   },
   "invite": {
     "title": "Invita a amigos, amplía tu grupo",
-    "subtitle": "Envía tu enlace a alguien que esté planeando un viaje.",
+    "subtitle": "Por cada persona que participe recibes 7 días de anuncio destacado.",
     "linkLabel": "Tu enlace de invitación",
     "shareText": "Únete a mí en Backpacker Portal: trabajos de viaje, equipo y una comunidad global.",
     "shareTitle": "Backpacker Portal",
@@ -1821,7 +1821,8 @@
     },
     "invited": "{{count}} invitados",
     "startPrompt": "Invita a tu primer viajero para ganar una insignia.",
-    "toNext": "{{remaining}} más para {{tier}}"
+    "toNext": "{{remaining}} más para {{tier}}",
+    "menu": "Invitar a amigos"
   },
   "newsletter": {
     "title": "Recibe alertas de trabajo",
@@ -1949,7 +1950,8 @@
     "account_blocked": "Tu cuenta está bloqueada. Motivo: {{reason}}. Si no estás de acuerdo, escríbenos.",
     "account_unblocked": "Tu cuenta ya no está bloqueada",
     "profile_cleaned": "Hemos eliminado una parte de tu perfil. Motivo: {{reason}}",
-    "admin_role": "Han cambiado los administradores del sitio"
+    "admin_role": "Han cambiado los administradores del sitio",
+    "invite_reward": "Alguien a quien invitaste ya participa. Tienes {{days}} días de anuncio destacado gratis."
   },
   "reviews": {
     "rate": "¿Qué tal con {{name}}?",
