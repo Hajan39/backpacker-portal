@@ -54,7 +54,6 @@ export type SharedTrip = {
     | "individual_costs"
     | "deposit_amount"
     | "deposit_due"
-    | "settlement_note"
     | "public_note"
   > | null;
   stops: Pick<PlanStop, "day" | "title" | "place" | "note">[];
