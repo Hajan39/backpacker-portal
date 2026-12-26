@@ -1,11 +1,17 @@
+import { MessageCircle } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Avatar } from "@/components/user/avatar";
 import { useBlockedMembers } from "@/hooks/use-blocked-members";
 import type { Conversation, Message } from "@/types/messages";
+import { areTogether } from "@/utils/message-time";
 import { ConversationHeader } from "./conversation-header";
 import { MessageBubble } from "./message-bubble";
+import { MessageComposer } from "./message-composer";
+
+const dayOf = (message?: Message) =>
+  message && new Date(message.created_at ?? Date.now()).toDateString();
 
 type ConversationViewProps = {
   conversation: Conversation | null;
@@ -15,6 +21,7 @@ type ConversationViewProps = {
   scrollContainerRef: React.RefObject<HTMLDivElement | null>;
   participantId: string;
   participantName: string;
+  participantPhoto?: string | null;
   topicTitle?: string;
   currentUserId?: string;
   messageText: string;
@@ -31,6 +38,7 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
   scrollContainerRef,
   participantId,
   participantName,
+  participantPhoto,
   topicTitle,
   currentUserId,
   messageText,
@@ -43,108 +51,87 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
 
   if (!conversation) {
     return (
-      <section className="rounded-lg border bg-card max-md:hidden md:col-span-2">
-        <div className="p-6 text-muted-foreground text-sm">
+      <section className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center text-muted-foreground max-md:hidden">
+        <MessageCircle aria-hidden="true" className="size-12 text-primary" />
+        <p>
           {t(
             "messages.pickConversation",
             "Select a conversation to start chatting."
           )}
-        </div>
+        </p>
       </section>
     );
   }
 
   return (
-    <section className="min-w-0 rounded-lg border bg-card md:col-span-2">
-      <div className="flex h-[60vh] flex-col">
-        <ConversationHeader
-          conversation={conversation}
-          onBack={onBack}
-          participantId={participantId}
-          participantName={participantName}
-          topicTitle={topicTitle}
-        />
+    <section className="flex min-w-0 flex-1 flex-col">
+      <ConversationHeader
+        conversation={conversation}
+        onBack={onBack}
+        participantId={participantId}
+        participantName={participantName}
+        photo={participantPhoto}
+        topicTitle={topicTitle}
+      />
 
-        <div
-          className="flex-1 space-y-3 overflow-auto px-4 py-3"
-          ref={scrollContainerRef}
-        >
-          {hasMoreMessages && messages.length > 0 && (
-            <div className="py-2 text-center text-muted-foreground text-xs">
-              {t("messages.scrollForMore", "Scroll up for older messages...")}
-            </div>
-          )}
-
-          {loadingMessages && messages.length === 0 && (
-            <div className="text-muted-foreground text-sm">
-              {t("messages.loading", "Loading...")}
-            </div>
-          )}
-
-          {!loadingMessages && messages.length === 0 && (
-            <div className="text-muted-foreground text-sm">
-              {t("messages.noMessages", "No messages yet.")}
-            </div>
-          )}
-
-          {messages.length > 0 && (
-            <div className="space-y-3">
-              {messages.map((m, index) => {
-                const mine = Boolean(
-                  currentUserId && m.sender_id === currentUserId
-                );
-                const prevMessage = index > 0 ? messages[index - 1] : null;
-                const prevDate = prevMessage?.created_at
-                  ? new Date(prevMessage.created_at)
-                  : null;
-                const messageDate = m.created_at
-                  ? new Date(m.created_at)
-                  : new Date();
-                const showDate = prevDate
-                  ? messageDate.toDateString() !== prevDate.toDateString()
-                  : true;
-
-                return (
-                  <MessageBubble
-                    isMine={mine}
-                    key={m.id}
-                    message={m}
-                    showDate={showDate}
-                  />
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        <footer className="border-t p-3">
-          {isBlocked ? (
-            <p className="text-muted-foreground text-sm">
-              {t("blocking.blocked")}
-            </p>
-          ) : (
-            <div className="flex items-center gap-2">
-              <Input
-                aria-label={t("messages.inputLabel", "Type a message")}
-                onChange={(e) => onMessageTextChange(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    onSend();
-                  }
-                }}
-                placeholder={t(
-                  "messages.inputPlaceholder",
-                  "Write a message..."
-                )}
-                value={messageText}
-              />
-              <Button onClick={onSend} type="button">
-                {t("messages.send", "Send")}
-              </Button>
-            </div>
-          )}
-        </footer>
+      <div
+        className="focus-visible:-outline-offset-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 focus-visible:outline-2 focus-visible:outline-ring sm:px-4"
+        ref={scrollContainerRef}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the keyboard has to be able to scroll it
+        tabIndex={0}
+      >
+        {hasMoreMessages && messages.length >= 20 && (
+          <p className="py-2 text-center text-muted-foreground text-xs">
+            {t("messages.scrollForMore", "Scroll up for older messages...")}
+          </p>
+        )}
+        {loadingMessages && messages.length === 0 && (
+          <output className="flex h-full items-center justify-center">
+            <LoadingSpinner />
+          </output>
+        )}
+        {!loadingMessages && messages.length === 0 && (
+          <div className="flex h-full flex-col items-center justify-center gap-3 text-center text-muted-foreground">
+            <Avatar
+              className="size-16 text-2xl"
+              name={participantName}
+              photo={participantPhoto}
+            />
+            <p>{t("messages.writeFirst", "Write the first message.")}</p>
+          </div>
+        )}
+        {messages.length > 0 && (
+          <ol>
+            {messages.map((message, index) => {
+              const previous = messages[index - 1];
+              return (
+                <MessageBubble
+                  isMine={message.sender_id === currentUserId}
+                  joinsNext={areTogether(message, messages[index + 1])}
+                  joinsPrevious={areTogether(previous, message)}
+                  key={message.id}
+                  message={message}
+                  showDate={dayOf(previous) !== dayOf(message)}
+                />
+              );
+            })}
+          </ol>
+        )}
       </div>
+
+      <footer className="border-border border-t p-2 sm:p-3">
+        {isBlocked ? (
+          <p className="p-2 text-muted-foreground text-sm">
+            {t("blocking.blocked")}
+          </p>
+        ) : (
+          <MessageComposer
+            onChange={onMessageTextChange}
+            onSend={onSend}
+            text={messageText}
+          />
+        )}
+      </footer>
     </section>
   );
 };

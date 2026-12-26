@@ -1251,7 +1251,10 @@
       "title": "Wiadomości"
     },
     "startFailed": "Nie udało się rozpocząć rozmowy",
-    "sendFailed": "Nie udało się wysłać wiadomości"
+    "sendFailed": "Nie udało się wysłać wiadomości",
+    "you": "Ty",
+    "writeFirst": "Napisz pierwszą wiadomość.",
+    "unread": "nieprzeczytane"
   },
   "nav": {
     "faq": "FAQ",

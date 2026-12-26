@@ -1250,7 +1250,10 @@
       "title": "Zprávy"
     },
     "startFailed": "Nepodařilo se zahájit konverzaci",
-    "sendFailed": "Zprávu se nepodařilo odeslat"
+    "sendFailed": "Zprávu se nepodařilo odeslat",
+    "you": "Vy",
+    "writeFirst": "Napište první zprávu.",
+    "unread": "nepřečteno"
   },
   "nav": {
     "faq": "Časté dotazy",

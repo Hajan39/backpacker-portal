@@ -211,6 +211,44 @@ test("a paid advert is marked and priced in the reader's language", async ({
   await expect(page.getByText(/^8.900.NZ\$$/)).toBeVisible();
 });
 
+test("the field for writing is on the screen and does not send an empty message", async ({
+  page,
+}) => {
+  await page.goto(`/me/messages?convId=${conversations[0].id}`);
+  await expect(page.getByTestId("message")).toBeVisible();
+  const field = page.getByLabel("Napište zprávu");
+  const send = page.getByRole("button", { name: "Odeslat", exact: true });
+  await expect(field).toBeInViewport({ ratio: 1 });
+  // Not under the bar at the bottom either.
+  await field.click({ trial: true });
+  await expect(send).toBeDisabled();
+  await field.fill("Ahoj");
+  await expect(send).toBeEnabled();
+  await expect(
+    page.locator("main").getByRole("link", { name: TITLE })
+  ).toHaveAttribute("href", `/marketplace/listings/${LISTING}`);
+  expect(await problems(page)).toEqual([]);
+});
+
+test("what was read on another device is not marked as unread", async ({
+  page,
+}) => {
+  const [read, unread] = conversations;
+  await page.route("**/rest/v1/conversations?*", (route) =>
+    route.fulfill({
+      json: [
+        { ...read, last_message_sender_id: OTHER, unread_by: [] },
+        { ...unread, last_message_sender_id: OTHER, unread_by: [ID] },
+      ],
+    })
+  );
+  await page.goto("/me/messages");
+  const rows = page.getByTestId("conversation");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0)).not.toContainText("nepřečteno");
+  await expect(rows.nth(1)).toContainText("nepřečteno");
+});
+
 test("a phone opens a conversation and goes back to the list", async ({
   page,
 }) => {

@@ -1247,7 +1247,10 @@
       "title": "Mesajlar"
     },
     "startFailed": "Sohbet başlatılamadı",
-    "sendFailed": "Mesaj gönderilemedi"
+    "sendFailed": "Mesaj gönderilemedi",
+    "you": "Sen",
+    "writeFirst": "İlk mesajı yaz.",
+    "unread": "okunmadı"
   },
   "nav": {
     "faq": "SSS",

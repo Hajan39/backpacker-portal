@@ -1247,7 +1247,10 @@
       "title": "메시지"
     },
     "startFailed": "대화를 시작하지 못했습니다",
-    "sendFailed": "메시지를 보내지 못했습니다"
+    "sendFailed": "메시지를 보내지 못했습니다",
+    "you": "나",
+    "writeFirst": "첫 메시지를 보내 보세요.",
+    "unread": "읽지 않음"
   },
   "nav": {
     "faq": "자주 묻는 질문",

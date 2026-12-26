@@ -14,6 +14,8 @@ import { useConversationTopics } from "@/hooks/use-conversation-topics";
 import { useConversationUrlParams } from "@/hooks/use-conversation-url-params";
 import { useInfiniteScrollMessages } from "@/hooks/use-infinite-scroll-messages";
 import { useMessageParticipants } from "@/hooks/use-message-participants";
+import { useTopOffset } from "@/hooks/use-top-offset";
+import { cn } from "@/lib/utils";
 import { MessagesService } from "@/services/messages/messages-service";
 import { canAccessMessenger } from "@/utils/auth-utils";
 
@@ -54,10 +56,7 @@ const MessagesPage: React.FC = () => {
     scrollContainerRef,
   } = useInfiniteScrollMessages(activeConversationId);
 
-  // Force re-render when location changes (even if same route)
-  useEffect(() => {
-    // This ensures the component re-renders when navigating to the same route
-  }, []);
+  const { ref: frameRef, top } = useTopOffset();
 
   // Check if user can access messages
   const canAccess = canAccessMessenger(currentUser);
@@ -208,62 +207,50 @@ const MessagesPage: React.FC = () => {
 
   return (
     <MessagesPageSEO>
-      <PageLayout
-        description={t("messages.seo.description")}
-        heroAnimatedIcons={[
-          {
-            icon: MessageCircle,
-            position: "left-10 top-10",
-            animation: "float-slow",
-          },
-          {
-            icon: Users,
-            position: "right-20 top-20",
-            animation: "float-delayed",
-          },
-          { icon: Send, position: "left-20 bottom-20", animation: "float" },
-          {
-            icon: Mail,
-            position: "right-10 bottom-10",
-            animation: "float-slow",
-          },
-        ]}
-        heroBadge={t("messages.badge", "Your Inbox")}
-        title={t("messages.seo.title")}
-        useHeroMode={true}
+      <div
+        className="mx-auto flex h-[calc(100dvh-var(--top)-var(--bottom-nav-height)-env(safe-area-inset-bottom))] min-h-96 max-w-6xl flex-col sm:px-6 md:py-6 lg:h-[calc(100dvh-var(--top))]"
+        ref={frameRef}
+        style={{ "--top": `${top}px` } as React.CSSProperties}
       >
-        <div className="mx-auto max-w-5xl md:p-4">
-          <div className="grid gap-4 md:grid-cols-3">
-            <ConversationsList
-              activeConversationId={activeConversationId}
-              conversations={conversations}
-              conversationTopics={conversationTopics}
-              currentUserId={currentUser?.id}
-              isUnread={isUnread}
-              onConversationSelect={handleConversationSelect}
-              onFilterChange={setTypeFilter}
-              participants={participants}
-              typeFilter={typeFilter}
-            />
+        <h1
+          className={cn(
+            "px-4 py-3 font-bold text-2xl text-foreground sm:px-0 md:pt-0 md:text-3xl",
+            activeConversationId && "max-md:sr-only"
+          )}
+        >
+          {t("messages.seo.title")}
+        </h1>
+        <div className="flex min-h-0 flex-1 overflow-hidden border-border bg-card max-sm:border-t sm:rounded-2xl sm:border sm:shadow-sm">
+          <ConversationsList
+            activeConversationId={activeConversationId}
+            conversations={conversations}
+            conversationTopics={conversationTopics}
+            currentUserId={currentUser?.id}
+            isUnread={isUnread}
+            onConversationSelect={handleConversationSelect}
+            onFilterChange={setTypeFilter}
+            participants={participants}
+            typeFilter={typeFilter}
+          />
 
-            <ConversationView
-              conversation={currentConv}
-              currentUserId={currentUser?.id}
-              hasMoreMessages={hasMoreMessages}
-              loadingMessages={loadingMessages}
-              messages={messages}
-              messageText={text}
-              onBack={backToList}
-              onMessageTextChange={setText}
-              onSend={handleSend}
-              participantId={otherParticipantId}
-              participantName={otherParticipantName}
-              scrollContainerRef={scrollContainerRef}
-              topicTitle={conversationTopic || undefined}
-            />
-          </div>
+          <ConversationView
+            conversation={currentConv}
+            currentUserId={currentUser?.id}
+            hasMoreMessages={hasMoreMessages}
+            loadingMessages={loadingMessages}
+            messages={messages}
+            messageText={text}
+            onBack={backToList}
+            onMessageTextChange={setText}
+            onSend={handleSend}
+            participantId={otherParticipantId}
+            participantName={otherParticipantName}
+            participantPhoto={participants[otherParticipantId]?.profile_picture}
+            scrollContainerRef={scrollContainerRef}
+            topicTitle={conversationTopic || undefined}
+          />
         </div>
-      </PageLayout>
+      </div>
     </MessagesPageSEO>
   );
 };
