@@ -1724,12 +1724,17 @@
     "application_status": "「{{title}}」への応募のステータスが更新されました",
     "email": {
       "open": "開く",
-      "reason": "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
+      "reason": "このメールは、Backpacker Portalにアカウントをお持ちの方にお送りしています。",
       "stop": "このメールの配信を停止",
       "confirm_title": "求人メールの登録を確認",
       "confirm_text": "このアドレスで週1回の求人メールの申し込みがありました。お心当たりがない場合は、何もする必要はありません。",
       "confirm_action": "確認する",
-      "confirm_done": "完了しました。新しい求人を週1回お届けします。"
+      "confirm_done": "完了しました。新しい求人を週1回お届けします。",
+      "digest_title": "今週の新着求人",
+      "digest_intro": "旅行者向けの季節の仕事とワーキングホリデーの仕事です。",
+      "digest_search": "検索条件：{{title}}",
+      "digest_all": "すべての求人を見る",
+      "digest_reason": "このメールは、Backpacker Portalで求人のお知らせに登録された方にお送りしています。"
     },
     "push": {
       "body": "新しいお知らせがあります",

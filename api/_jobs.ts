@@ -139,7 +139,7 @@ export const perkLabel = (value: string): string =>
 
 const COUNTRY_CODE = /^[A-Z]{2}$/;
 const LEADING_ARTICLE = /^the\s+/;
-const COUNTRY_NAMES = new Intl.DisplayNames(["en"], { type: "region" });
+const COUNTRY_NAMES = new Map<string, Intl.DisplayNames>();
 
 /** "AU", "australia", "New Zealand" or "the United Kingdom" → ISO code. */
 export function countryCode(value: string | null | undefined): string | null {
@@ -158,11 +158,18 @@ export function countryCode(value: string | null | undefined): string | null {
   return COUNTRIES[slug]?.code ?? null;
 }
 
-export function countryName(code: string | null | undefined): string {
+export function countryName(
+  code: string | null | undefined,
+  language = "en"
+): string {
   if (!(code && COUNTRY_CODE.test(code))) {
     return "";
   }
-  return COUNTRY_NAMES.of(code) ?? code;
+  const names =
+    COUNTRY_NAMES.get(language) ??
+    new Intl.DisplayNames([language], { type: "region" });
+  COUNTRY_NAMES.set(language, names);
+  return names.of(code) ?? code;
 }
 
 export type JobRow = {
@@ -325,7 +332,7 @@ export async function findFacets(): Promise<Facet[]> {
   return (await res.json()) as Facet[];
 }
 
-const PERIODS: Record<string, string> = {
+export const PERIODS: Record<string, string> = {
   hourly: "hour",
   daily: "day",
   weekly: "week",
@@ -344,10 +351,13 @@ export function payText(job: JobRow): string {
   return `${job.salary_currency} ${amount}${period ? ` per ${period}` : ""}`;
 }
 
-export const placeText = (job: JobRow): string => {
-  const country = countryName(job.country);
+export const placeText = (job: JobRow, language = "en"): string => {
+  const country = countryName(job.country, language);
   const location = job.location ?? "";
-  return !country || location.toLowerCase().includes(country.toLowerCase())
+  // Adverts name the country in English.
+  return [country, countryName(job.country)].some(
+    (name) => !name || location.toLowerCase().includes(name.toLowerCase())
+  )
     ? location
     : [location, country].filter(Boolean).join(", ");
 };

@@ -199,7 +199,7 @@ describe("send-job-alerts", () => {
     });
     const mail = calls.find(isMail);
     const [body] = JSON.parse(String(mail?.init?.body));
-    expect(body.subject).toBe("2 new jobs this week");
+    expect(body.subject).toBe("New jobs this week: 2");
     expect(body.headers["List-Unsubscribe-Post"]).toBe(
       "List-Unsubscribe=One-Click"
     );
@@ -230,9 +230,58 @@ describe("send-job-alerts", () => {
     const mails = calls.filter(isMail);
     expect(mails).toHaveLength(1);
     const [body] = JSON.parse(String(mails[0].init?.body));
-    expect(body.subject).toBe("1 new job this week: barista · Australia");
+    expect(body.subject).toBe(
+      "New jobs for “barista · Australia”: 1"
+    );
     expect(body.html).toContain("Barista");
     expect(body.html).not.toContain("Picker");
     expect(body.html).toContain("country=AU&amp;q=barista&amp;utm_");
+  });
+
+  it("writes in the language of the account, else of the subscription", async () => {
+    const subscriber = (id: string, language: unknown, contact: unknown) => ({
+      id,
+      email: `${id}@example.com`,
+      unsubscribe_token: id,
+      filters: { country: "NZ", perks: "accommodation" },
+      language,
+      member: contact ? { contact: { language: contact } } : null,
+    });
+    stubFetch((url) => {
+      if (url.includes("/jobs?")) {
+        return reply([
+          {
+            ...alertJob("Picker", "NZ"),
+            perks: ["accommodation"],
+            salary_amount: 25.5,
+            salary_currency: "NZD",
+            salary_frequency: "hourly",
+          },
+        ]);
+      }
+      if (url.includes("newsletter_subscribers?select")) {
+        return reply([
+          subscriber("a", "cs", null),
+          subscriber("b", "cs", "de"),
+          subscriber("c", null, null),
+          subscriber("d", "xx", null),
+        ]);
+      }
+      return reply({});
+    });
+    expect(await (await sendAlerts(request())).json()).toMatchObject({
+      sent: 4,
+    });
+    const mails = JSON.parse(String(calls.find(isMail)?.init?.body));
+    expect(mails.map((mail: { subject: string }) => mail.subject)).toEqual([
+      "Nové nabídky práce pro „S ubytováním · Nový Zéland“: 1",
+      expect.stringContaining("Neuseeland"),
+      expect.stringContaining("New Zealand"),
+      expect.stringContaining("New Zealand"),
+    ]);
+    expect(mails[0].html).toContain('<html lang="cs">');
+    expect(mails[0].html).toContain("25,5 NZD / hod.");
+    expect(mails[0].html).toContain("Zobrazit všechny nabídky");
+    expect(mails[0].html).not.toContain("{{");
   });
 });

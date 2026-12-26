@@ -131,8 +131,6 @@ export function notificationText(
 
 function mailHtml(texts: Texts, text: string, item: Notification): string {
   const stop = mailLink(escapeHtml(texts.stop), unsubscribeUrl(item));
-  const why =
-    item.kind === "job_expiring" ? "" : `${escapeHtml(texts.reason)} `;
   return mailDocument({
     language: escapeHtml(item.language),
     title: escapeHtml(text),
@@ -140,7 +138,7 @@ function mailHtml(texts: Texts, text: string, item: Notification): string {
       label: escapeHtml(texts.open),
       url: escapeHtml(SITE + item.link),
     },
-    footer: `${why}${stop}`,
+    footer: `${escapeHtml(texts.reason)} ${stop}`,
   });
 }
 

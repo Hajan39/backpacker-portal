@@ -1724,12 +1724,17 @@
     "application_status": "Deine Bewerbung für „{{title}}“ hat einen neuen Status",
     "email": {
       "open": "Öffnen",
-      "reason": "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
+      "reason": "Du bekommst diese E-Mail, weil du ein Konto auf Backpacker Portal hast.",
       "stop": "Diese E-Mails abbestellen",
       "confirm_title": "Bestätige deine Job-Mails",
       "confirm_text": "Jemand, hoffentlich du, hat für diese Adresse wöchentliche Job-Mails bestellt. Falls du es nicht warst, musst du nichts tun.",
       "confirm_action": "Bestätigen",
-      "confirm_done": "Fertig. Du bekommst einmal pro Woche neue Jobs."
+      "confirm_done": "Fertig. Du bekommst einmal pro Woche neue Jobs.",
+      "digest_title": "Neue Jobs dieser Woche",
+      "digest_intro": "Saisonjobs und Working-Holiday-Jobs für Reisende.",
+      "digest_search": "Deine Suche: {{title}}",
+      "digest_all": "Alle Jobs ansehen",
+      "digest_reason": "Du bekommst diese E-Mail, weil du auf Backpacker Portal Job-Benachrichtigungen abonniert hast."
     },
     "push": {
       "body": "Es gibt etwas Neues für dich",

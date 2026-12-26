@@ -118,7 +118,7 @@ async function answerLink(
   const response = await database(
     `newsletter_subscribers?unsubscribe_token=eq.${token}&unsubscribed_at=is.null`,
     "PATCH",
-    { confirmed_at: new Date().toISOString() }
+    { confirmed_at: new Date().toISOString(), language }
   );
   if (!response.ok) {
     return page("Something went wrong", "Please try again later.", 502);
