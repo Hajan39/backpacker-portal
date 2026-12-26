@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Calendar, Eye, ImageOff, MapPin } from "lucide-react";
+import { Calendar, ImageOff, ImagePlus, MapPin, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { BoostLink } from "@/components/boost/boost-link";
 import { TopBadge } from "@/components/boost/top-badge";
@@ -56,6 +56,7 @@ export function ListingCard({
     }
   };
   const rental = listing.rental?.active ? listing.rental : null;
+  const needsPhoto = showActions && !hasImages;
 
   return (
     <Card
@@ -70,8 +71,12 @@ export function ListingCard({
       <Link
         className="block"
         onClick={opened}
-        params={{ listingId: listing.id }}
-        to="/marketplace/listings/$listingId"
+        {...(needsPhoto
+          ? { to: "/me/listings/$id", params: { id: listing.id } }
+          : {
+              to: "/marketplace/listings/$listingId",
+              params: { listingId: listing.id },
+            })}
       >
         <div className="relative bg-muted-strong max-sm:h-full max-sm:min-h-30 sm:aspect-4/3">
           {hasImages ? (
@@ -84,20 +89,33 @@ export function ListingCard({
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-muted-foreground">
-              <ImageOff aria-hidden="true" className="h-10 w-10" />
-              <span className="text-muted-foreground text-xs max-sm:sr-only">
-                {t("listings.card.noImage")}
-              </span>
+              {needsPhoto ? (
+                <>
+                  <ImagePlus aria-hidden="true" className="size-8" />
+                  <span className="px-2 text-center font-medium text-sm">
+                    {t("listings.card.addPhoto")}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <ImageOff aria-hidden="true" className="size-8" />
+                  <span className="text-xs max-sm:sr-only">
+                    {t("listings.card.noImage")}
+                  </span>
+                </>
+              )}
             </div>
           )}
           {listing.promoted_until && (
             <TopBadge className="absolute top-2 left-2" />
           )}
-          <FavoriteButton
-            className="absolute right-1 bottom-1 sm:right-2 sm:bottom-2"
-            itemId={listing.id}
-            itemType="listing"
-          />
+          {!showActions && (
+            <FavoriteButton
+              className="absolute right-1 bottom-1 sm:right-2 sm:bottom-2"
+              itemId={listing.id}
+              itemType="listing"
+            />
+          )}
         </div>
       </Link>
 
@@ -220,36 +238,26 @@ export function ListingCard({
 
       {/* Actions */}
       {showActions && (
-        <div className="px-3 pb-3 empty:hidden max-sm:col-span-2 max-sm:pt-3 sm:px-4">
-          <BoostLink listing={listing} />
-        </div>
-      )}
-      {showActions && (
-        <div className="flex flex-wrap gap-2 border-t p-3 max-sm:col-span-2 sm:mx-4 sm:px-0 sm:pb-4">
+        <div className="flex gap-2 border-t p-3 max-sm:col-span-2">
           <Button
-            className="flex-1"
+            className="min-w-0 flex-1"
             onClick={() => onEdit?.(listing)}
             type="button"
             variant="outline"
           >
             {t("listings.card.edit")}
           </Button>
-          <Button asChild className="flex-1 max-sm:hidden" variant="outline">
-            <Link
-              params={{ listingId: listing.id }}
-              to="/marketplace/listings/$listingId"
-            >
-              <Eye aria-hidden="true" className="mr-1.5 size-4" />
-              {t("listings.card.view")}
-            </Link>
-          </Button>
+          <BoostLink className="min-w-0 flex-1" listing={listing} />
           <Button
+            aria-label={t("listings.card.delete")}
             className="text-danger hover:bg-danger-soft hover:text-danger"
             onClick={() => onDelete?.(listing)}
+            size="icon"
+            title={t("listings.card.delete")}
             type="button"
             variant="ghost"
           >
-            {t("listings.card.delete")}
+            <Trash2 aria-hidden="true" className="size-5" />
           </Button>
         </div>
       )}

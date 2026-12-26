@@ -29,9 +29,6 @@
   "src/components/banners/cookie-preferences.tsx": {
     "input": 2
   },
-  "src/components/boost/boost-link.tsx": {
-    "card": 1
-  },
   "src/components/car-sale/contract-builder.tsx": {
     "input": 1,
     "select": 1,

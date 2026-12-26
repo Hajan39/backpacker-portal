@@ -954,7 +954,7 @@
       "noImage": "ไม่มีรูป",
       "pendingTransfer": "รอโอนกรรมสิทธิ์",
       "sold": "ขายแล้ว",
-      "view": "ดู"
+      "addPhoto": "เพิ่มรูปภาพ"
     },
     "create": "สร้างประกาศ",
     "createNew": "สร้างประกาศ",
@@ -1147,8 +1147,7 @@
     "stats": {
       "forSale": "ขายอยู่",
       "inInventory": "อยู่ในคลัง",
-      "sold": "ขายแล้ว",
-      "total": "ทั้งหมด"
+      "sold": "ขายแล้ว"
     },
     "title": "ตลาด",
     "categories": {

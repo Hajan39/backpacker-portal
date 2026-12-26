@@ -954,7 +954,7 @@
       "noImage": "暂无图片",
       "pendingTransfer": "待过户",
       "sold": "已售出",
-      "view": "查看"
+      "addPhoto": "添加照片"
     },
     "create": "发布信息",
     "createNew": "发布信息",
@@ -1147,8 +1147,7 @@
     "stats": {
       "forSale": "在售",
       "inInventory": "库存中",
-      "sold": "已售出",
-      "total": "总计"
+      "sold": "已售出"
     },
     "title": "市场",
     "categories": {

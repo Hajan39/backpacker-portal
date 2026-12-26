@@ -13,7 +13,8 @@ export function TopBadge({ className }: { className?: string }) {
       )}
     >
       <Star aria-hidden="true" className="size-3.5 fill-current" />
-      TOP · {t("listings.card.featured", "Promoted")}
+      TOP
+      <span className="sr-only"> · {t("listings.card.featured")}</span>
     </span>
   );
 }

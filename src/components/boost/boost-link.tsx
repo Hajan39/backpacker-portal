@@ -2,27 +2,33 @@ import { Link } from "@tanstack/react-router";
 import { Megaphone } from "lucide-react";
 import { Suspense } from "react";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
 import type { ListingWithDetails } from "@/types/listings";
 import { useBoostOffer } from "./use-boost-offer";
 import { usePromotionCredits } from "./use-promotion-credits";
 
-function PromoteLink({ id }: { id: string }) {
+function PromoteLink({ id, className }: { id: string; className?: string }) {
   const { t } = useTranslation("boost");
   return (
-    <Link
-      className="inline-flex min-h-11 items-center gap-2 rounded-md border border-input bg-card px-4 font-medium text-foreground text-sm hover:border-primary"
-      params={{ id }}
-      to="/me/boost/$id"
-    >
-      <Megaphone aria-hidden="true" className="size-4" />
-      {t("promote")}
-    </Link>
+    <Button asChild className={className} variant="outline">
+      <Link params={{ id }} to="/me/boost/$id">
+        <Megaphone aria-hidden="true" className="mr-2 size-4" />
+        {t("promote")}
+      </Link>
+    </Button>
   );
 }
 
 /** For the owner of an advert, while promotion can be bought or was earned. */
-export function BoostLink({ listing }: { listing: ListingWithDetails }) {
-  const forSale = listing.status === "for_sale";
+export function BoostLink({
+  listing,
+  className,
+}: {
+  listing: ListingWithDetails;
+  className?: string;
+}) {
+  // One promotion at a time: the server refuses a second one.
+  const forSale = listing.status === "for_sale" && !listing.promoted_until;
   const { offer } = useBoostOffer(forSale);
   const { credits } = usePromotionCredits(forSale);
   if (!(forSale && (offer || credits.length > 0))) {
@@ -30,7 +36,7 @@ export function BoostLink({ listing }: { listing: ListingWithDetails }) {
   }
   return (
     <Suspense fallback={null}>
-      <PromoteLink id={listing.id} />
+      <PromoteLink className={className} id={listing.id} />
     </Suspense>
   );
 }

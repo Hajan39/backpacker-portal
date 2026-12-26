@@ -957,7 +957,7 @@
       "noImage": "Bez obrázku",
       "pendingTransfer": "Čeká na převod",
       "sold": "Prodáno",
-      "view": "Zobrazit"
+      "addPhoto": "Přidat fotku"
     },
     "create": "Vytvořit inzerát",
     "createNew": "Vytvořit inzerát",
@@ -1150,8 +1150,7 @@
     "stats": {
       "forSale": "Na prodej",
       "inInventory": "V inventáři",
-      "sold": "Prodáno",
-      "total": "Celkem"
+      "sold": "Prodáno"
     },
     "title": "Tržiště",
     "categories": {

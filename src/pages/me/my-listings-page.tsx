@@ -11,7 +11,7 @@ import { MyRentals } from "@/components/rentals/my-rentals";
 import { RateDeals } from "@/components/reviews/rate-deals";
 import { SEOHead } from "@/components/seo/seo-head";
 import { ConfirmDialog } from "@/components/ui/alert-dialog";
-import { Card } from "@/components/ui/card";
+import { Segmented, SegmentedItem } from "@/components/ui/segmented";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useConfirmDialog } from "@/hooks/use-dialog";
@@ -32,6 +32,9 @@ const MyListingsPage: React.FC = () => {
   const { currentUser } = useAuth();
   const search = useSearch({ from: "/me/listings" });
   const [listings, setListings] = useState<ListingWithDetails[]>([]);
+  const [chosenKind, setKind] = useState<ListingWithDetails["status"] | null>(
+    null
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const confirm = useConfirmDialog();
@@ -79,6 +82,27 @@ const MyListingsPage: React.FC = () => {
 
     loadListings();
   }, [currentUser, t, lending]);
+
+  const kinds = (
+    [
+      ["for_sale", t("listings.stats.forSale")],
+      ["owned", t("listings.stats.inInventory")],
+      ["sold", t("listings.stats.sold")],
+    ] as const
+  )
+    .map(([status, label]) => ({
+      status,
+      label,
+      count: listings.filter((listing) => listing.status === status).length,
+    }))
+    .filter(({ count }) => count > 0);
+  // The chosen kind may have lost its last advert.
+  const kind = kinds.some(({ status }) => status === chosenKind)
+    ? chosenKind
+    : null;
+  const shown = kind
+    ? listings.filter(({ status }) => status === kind)
+    : listings;
 
   const handleEdit = (listing: ListingWithDetails) => {
     navigate({
@@ -214,48 +238,33 @@ const MyListingsPage: React.FC = () => {
           {/* Content */}
           {!loading && (
             <>
-              {/* Stats */}
-              <div className="mb-4 grid grid-cols-4 gap-2 sm:mb-6 md:gap-4">
-                <Card className="gap-0 px-1 py-2 max-sm:text-center sm:p-4">
-                  <div className="break-words text-muted-foreground text-xs sm:text-sm">
-                    {t("listings.stats.total", "Total")}
-                  </div>
-                  <div className="font-semibold text-lg sm:text-2xl">
-                    {listings.length}
-                  </div>
-                </Card>
-                <Card className="gap-0 px-1 py-2 max-sm:text-center sm:p-4">
-                  <div className="break-words text-muted-foreground text-xs sm:text-sm">
-                    {t("listings.stats.inInventory", "In Inventory")}
-                  </div>
-                  <div className="font-semibold text-foreground text-lg sm:text-2xl">
-                    {listings.filter((l) => l.status === "owned").length}
-                  </div>
-                </Card>
-                <Card className="gap-0 px-1 py-2 max-sm:text-center sm:p-4">
-                  <div className="break-words text-muted-foreground text-xs sm:text-sm">
-                    {t("listings.stats.forSale", "For Sale")}
-                  </div>
-                  <div className="font-semibold text-foreground text-lg sm:text-2xl">
-                    {listings.filter((l) => l.status === "for_sale").length}
-                  </div>
-                </Card>
-                <Card className="gap-0 px-1 py-2 max-sm:text-center sm:p-4">
-                  <div className="break-words text-muted-foreground text-xs sm:text-sm">
-                    {t("listings.stats.sold", "Sold")}
-                  </div>
-                  <div className="font-semibold text-foreground text-lg sm:text-2xl">
-                    {listings.filter((l) => l.status === "sold").length}
-                  </div>
-                </Card>
-              </div>
+              {/* Worth choosing from only when there is more than one kind. */}
+              {kinds.length > 1 && (
+                <Segmented className="mb-4 overflow-x-auto">
+                  <SegmentedItem
+                    aria-pressed={!kind}
+                    onClick={() => setKind(null)}
+                  >
+                    {t("common.all")} {listings.length}
+                  </SegmentedItem>
+                  {kinds.map(({ status, label, count }) => (
+                    <SegmentedItem
+                      aria-pressed={kind === status}
+                      key={status}
+                      onClick={() => setKind(status)}
+                    >
+                      {label} {count}
+                    </SegmentedItem>
+                  ))}
+                </Segmented>
+              )}
 
               <ListingsList
                 emptyMessage={t(
                   "listings.my.empty",
                   "You don't have any listings yet. Create your first listing!"
                 )}
-                listings={listings}
+                listings={shown}
                 loading={false}
                 onDelete={handleDelete}
                 onEdit={handleEdit}

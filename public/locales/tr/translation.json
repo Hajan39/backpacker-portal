@@ -954,7 +954,7 @@
       "noImage": "Görsel yok",
       "pendingTransfer": "Devir bekliyor",
       "sold": "Satıldı",
-      "view": "Görüntüle"
+      "addPhoto": "Fotoğraf ekle"
     },
     "create": "İlan oluştur",
     "createNew": "İlan oluştur",
@@ -1147,8 +1147,7 @@
     "stats": {
       "forSale": "Satılık",
       "inInventory": "Envanterde",
-      "sold": "Satıldı",
-      "total": "Toplam"
+      "sold": "Satıldı"
     },
     "title": "Pazar",
     "categories": {

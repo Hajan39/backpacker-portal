@@ -310,3 +310,60 @@ for (const path of [
     expect(await outside(page)).toEqual([]);
   });
 }
+
+test("my adverts: a short badge, a way to add a photo, and kinds to choose from", async ({
+  page,
+}) => {
+  const advert = (end: string, status: string, promoted = false) => ({
+    id: uuid(end),
+    owner_id: ID,
+    title: TITLE,
+    description: LONG,
+    category: "vehicle",
+    condition: "good",
+    status,
+    photos: [],
+    created_at: AT,
+    listing_sales: [
+      { price: 145_000, currency: "CZK", status: "active", is_active: true },
+    ],
+    listing_locations: [],
+    listing_promotions: promoted
+      ? [{ starts_at: "2020-01-01T00:00:00Z", ends_at: "2999-01-01T00:00:00Z" }]
+      : [],
+  });
+  await page.route("**/rest/v1/listings?*", (route) =>
+    route.fulfill({
+      json: [advert("21", "for_sale", true), advert("22", "sold")],
+    })
+  );
+  await page.goto("/me/listings");
+  const cards = page.getByTestId("vehicle-card");
+  await expect(cards).toHaveCount(2);
+  const badge = cards.first().getByText(/^TOP/);
+  // One line, clear of the picture under it.
+  expect((await badge.boundingBox())?.height).toBeLessThan(30);
+  await expect(
+    cards.first().getByRole("link", { name: "Přidat fotku" })
+  ).toHaveAttribute("href", `/me/listings/${LISTING}`);
+  // Nobody saves their own advert, and what is promoted needs no promoting.
+  await expect(
+    cards.first().getByRole("link", { name: "Zvýraznit" })
+  ).toHaveCount(0);
+  await expect(cards.first().getByRole("button")).toHaveCount(2);
+  if (process.env.SCREENSHOTS) {
+    await page.screenshot({
+      path: `${process.env.SCREENSHOTS}/my-listings.png`,
+      fullPage: true,
+    });
+  }
+  await page.getByRole("button", { name: "Prodáno 1" }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(page.locator("footer")).not.toContainText("Vzhled", {
+    useInnerText: true,
+  });
+  await expect(
+    page.locator("footer").getByRole("link", { name: "Cookies" })
+  ).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+});
