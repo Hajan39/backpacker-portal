@@ -368,14 +368,6 @@ test("trip finances stay member-only unless the owner opts in to a public summar
       ?.code
   ).toBe("42501");
 
-  expect(
-    (await viewer.db.rpc("save_trip_finances", { ...draft, p_share_budget: true }))
-      .error?.code
-  ).toBe("42501");
-  await done(
-    editor.db.rpc("save_trip_finances", { ...draft, p_share_budget: true })
-  );
-
   const secret = await must(
     owner.db.rpc("create_plan_link", {
       p_plan: id,
@@ -383,6 +375,23 @@ test("trip finances stay member-only unless the owner opts in to a public summar
       p_days: 7,
     })
   );
+  const { data: privateTrip, error: privateError } = await anonymous().rpc(
+    "shared_trip",
+    { p_secret: secret }
+  );
+  if (privateError) throw privateError;
+  expect((privateTrip as { budget: unknown }).budget).toBeNull();
+
+  for (const who of [editor, viewer]) {
+    expect(
+      (await who.db.rpc("save_trip_finances", { ...draft, p_share_budget: true }))
+        .error?.code
+    ).toBe("42501");
+  }
+  await done(
+    owner.db.rpc("save_trip_finances", { ...draft, p_share_budget: true })
+  );
+
   const { data: publicTrip, error } = await anonymous().rpc("shared_trip", {
     p_secret: secret,
   });
@@ -416,6 +425,6 @@ test("trip finances stay member-only unless the owner opts in to a public summar
   await ownerPage.goto(`/travel/${id}`);
   await expect(ownerPage.getByTestId("trip-finances-form")).toBeVisible();
   await expect(ownerPage.getByLabel("Estimated total")).toHaveValue("24000");
-  await expect(ownerPage.getByLabel("Show the financial summary in the public link")).toBeChecked();
+  await expect(ownerPage.locator('input[name="share_budget"]')).toBeChecked();
   expectClean(ownerPage);
 });
