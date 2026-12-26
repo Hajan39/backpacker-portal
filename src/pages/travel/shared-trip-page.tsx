@@ -111,12 +111,6 @@ const SharedTripPage: React.FC = () => {
                   <p className="whitespace-pre-line text-sm text-foreground">{trip.budget.individual_costs}</p>
                 </div>
               )}
-              {trip.budget.settlement_note && (
-                <div>
-                  <h3 className="font-medium text-sm">{t("finance.settlement")}</h3>
-                  <p className="whitespace-pre-line text-sm text-foreground">{trip.budget.settlement_note}</p>
-                </div>
-              )}
               {trip.budget.public_note && (
                 <p className="whitespace-pre-line text-sm text-foreground">{trip.budget.public_note}</p>
               )}
