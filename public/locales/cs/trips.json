@@ -21,7 +21,7 @@
   "linkKind": "K čemu",
   "share": "Ke čtení, pro někoho, komu věříte",
   "invite": "K připojení k plánu",
-  "shareHint": "Funguje bez účtu a ukazuje název, data, cíle, poznámky a zastávky. Neukazuje ceny, odkazy u zastávek, lidi ani nouzový kontakt.",
+  "shareHint": "Funguje bez účtu a ukazuje název, data, cíle, poznámky a zastávky. Rozpočet se ukáže jen tehdy, když ho vlastník výslovně povolí. Neukazuje odkazy zastávek, lidi ani nouzový kontakt.",
   "inviteHint": "Kdo má odkaz, může se po přihlášení připojit. Pošlete ho jen těm, které myslíte.",
   "days": "Platí",
   "createLink": "Vytvořit odkaz",
@@ -43,7 +43,8 @@
     "member_role": "Změněná role",
     "member_removed": "Odebraná osoba",
     "member_joined": "Připojení přes odkaz",
-    "member_left": "Odchod z plánu"
+    "member_left": "Odchod z plánu",
+    "finance_changed": "Změněná finanční dohoda"
   },
   "contact": "Nouzový kontakt",
   "contactHint": "Vidíte ho jen vy. Nikdy této osobě nevoláme ani nepíšeme; pošlete jí odkaz, ať váš plán zná.",
