@@ -62,5 +62,26 @@
   "joinSignIn": "Sign in to see the invitation.",
   "join": "Join the plan",
   "planChanged": "This plan was changed meanwhile, so nothing was saved. Load the page again.",
-  "visibilityHint": "A public plan shows its stops, with costs and links, to everybody. The people on it are not shown."
+  "visibilityHint": "A public plan shows its stops, with costs and links, to everybody. The people on it are not shown.",
+  "finance": {
+    "title": "Budget and money agreement",
+    "currency": "Currency",
+    "estimatedTotal": "Estimated total",
+    "perPerson": "Estimated per person",
+    "splitMethod": "How costs are split",
+    "split": {
+      "equal": "Shared costs split equally",
+      "individual": "Everyone pays their own costs",
+      "agreed": "Split by individual agreement"
+    },
+    "sharedCosts": "What is shared",
+    "individualCosts": "What each person pays individually",
+    "depositAmount": "Deposit per person",
+    "depositDue": "Deposit due date",
+    "settlement": "How and when to settle up",
+    "publicNote": "Public note about costs",
+    "shareBudget": "Show the financial summary in the public link",
+    "shareHint": "The public link shows only this estimate and agreement. It never shows who has paid or who owes whom.",
+    "estimateDisclaimer": "Amounts are estimates. Payments take place outside this website."
+  }
 }
