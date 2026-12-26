@@ -49,7 +49,9 @@
     "callback": {
       "completing": "Completando inicio de sesión...",
       "error": "Autenticación fallida",
-      "redirecting": "Redirigiendo a la página principal en {{seconds}} segundos..."
+      "redirecting": "Redirigiendo a la página principal en {{seconds}} segundos...",
+      "confirmedTitle": "Tu correo está confirmado",
+      "confirmedHint": "Has abierto el enlace en otro navegador. Inicia sesión con tu correo y contraseña."
     },
     "confirmPassword": "Confirmar contraseña",
     "confirmPasswordPlaceholder": "Confirma tu contraseña",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "Ya existe una cuenta con este correo.",
       "rateLimit": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
       "weakPassword": "Esta contraseña es débil o apareció en una filtración de datos. Elige otra.",
-      "captchaFailed": "No pudimos comprobar que no eres un robot. Inténtalo de nuevo o desactiva el bloqueador de anuncios."
+      "captchaFailed": "No pudimos comprobar que no eres un robot. Inténtalo de nuevo o desactiva el bloqueador de anuncios.",
+      "samePassword": "La nueva contraseña debe ser distinta de la actual.",
+      "passwordNotChanged": "No se ha podido cambiar la contraseña. Inténtalo de nuevo."
     },
     "forgotPassword": "¿Olvidaste tu contraseña?",
     "forgotPasswordDescription": "Ingresa tu dirección de correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "Este enlace para restablecer la contraseña ya no funciona. Solicita uno nuevo.",
     "requestNewLink": "Solicitar un enlace nuevo",
     "resetPasswordTitle": "Restablecer contraseña",
-    "togglePasswordVisibility": "Mostrar contraseña"
+    "togglePasswordVisibility": "Mostrar contraseña",
+    "verificationHint": "Te hemos enviado un correo con un enlace. Si no llega nada, mira en la carpeta de spam. Si ya tienes una cuenta, inicia sesión o elige una contraseña nueva."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "Algo salió mal",
     "route": {
       "message": "Lo sentimos, se ha producido un error inesperado en esta página."
-    }
+    },
+    "loadFailed": "No se ha podido cargar. Comprueba tu conexión e inténtalo de nuevo."
   },
   "faq": {
     "future": {
@@ -758,7 +764,8 @@
         "title": "ej. Recepcionista de hotel"
       },
       "submit": "Crear oferta de trabajo",
-      "title": "Crear nueva oferta de trabajo"
+      "title": "Crear nueva oferta de trabajo",
+      "categoryRequired": "Elige una categoría."
     },
     "createNew": "Añadir oferta",
     "description": {

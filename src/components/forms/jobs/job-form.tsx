@@ -1,5 +1,7 @@
 import { Briefcase, FileText, Home, MapPin, Tag } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
 import { CurrencySelect } from "@/components/forms/currency-select";
 import { useAppForm } from "@/components/forms/form-context";
 import { Button } from "@/components/ui/button";
@@ -80,6 +82,8 @@ export function JobForm({
   error,
 }: JobFormProps) {
   const { t } = useTranslation();
+  const [categoryMissing, setCategoryMissing] = useState(false);
+  const problem = categoryMissing ? t("jobs.create.categoryRequired") : error;
 
   const defaultFormData: FormData = {
     title: "",
@@ -102,6 +106,10 @@ export function JobForm({
       ...initialValues,
     } as FormData,
     onSubmit: async ({ value }) => {
+      setCategoryMissing(!value.category);
+      if (!value.category) {
+        return;
+      }
       // The number input yields strings; "" must be stored as "no salary".
       const salaryAmount = value.salary_amount
         ? Number(value.salary_amount)
@@ -120,7 +128,7 @@ export function JobForm({
           allowEmails: true,
         }),
         category: sanitizeText(value.category, { maxLength: 1000 }),
-        duration: sanitizeText(value.duration, { maxLength: 1000 }),
+        duration: sanitizeText(value.duration, { maxLength: 1000 }) || null,
         employment_type: value.employment_type
           ? sanitizeText(value.employment_type, { maxLength: 50 })
           : null,
@@ -159,13 +167,6 @@ export function JobForm({
         void form.handleSubmit();
       }}
     >
-      {/* Error Display */}
-      {error && (
-        <div className="rounded-lg border border-danger-line bg-danger-soft p-4 text-danger">
-          {error}
-        </div>
-      )}
-
       {/* Basic Information */}
       <Card>
         <CardHeader>
@@ -491,6 +492,7 @@ export function JobForm({
       </Card>
 
       {/* Submit */}
+      {problem && <ErrorMessage message={problem} />}
       <form.Subscribe
         selector={(state) => [state.canSubmit, state.isSubmitting]}
       >

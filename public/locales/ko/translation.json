@@ -49,7 +49,9 @@
     "callback": {
       "completing": "로그인을 완료하는 중...",
       "error": "인증에 실패했어요",
-      "redirecting": "{{seconds}}초 후 홈페이지로 이동해요..."
+      "redirecting": "{{seconds}}초 후 홈페이지로 이동해요...",
+      "confirmedTitle": "이메일이 확인됐어요",
+      "confirmedHint": "다른 브라우저에서 링크를 열었어요. 이메일과 비밀번호로 로그인해 주세요."
     },
     "confirmPassword": "비밀번호 확인",
     "confirmPasswordPlaceholder": "비밀번호를 다시 입력하세요",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "이 이메일로 가입한 계정이 이미 있어요.",
       "rateLimit": "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.",
       "weakPassword": "비밀번호가 약하거나 유출된 적이 있어요. 다른 비밀번호를 선택하세요.",
-      "captchaFailed": "로봇이 아님을 확인하지 못했습니다. 다시 시도하거나 광고 차단기를 꺼 주세요."
+      "captchaFailed": "로봇이 아님을 확인하지 못했습니다. 다시 시도하거나 광고 차단기를 꺼 주세요.",
+      "samePassword": "새 비밀번호는 현재 비밀번호와 달라야 해요.",
+      "passwordNotChanged": "비밀번호를 변경하지 못했어요. 다시 시도해 주세요."
     },
     "forgotPassword": "비밀번호를 잊었나요?",
     "forgotPasswordDescription": "이메일 주소를 입력하면 비밀번호 재설정 링크를 보내 드려요.",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "이 비밀번호 재설정 링크는 더 이상 사용할 수 없어요. 새 링크를 요청하세요.",
     "requestNewLink": "새 링크 요청",
     "resetPasswordTitle": "비밀번호 재설정",
-    "togglePasswordVisibility": "비밀번호 표시"
+    "togglePasswordVisibility": "비밀번호 표시",
+    "verificationHint": "링크가 담긴 이메일을 보냈어요. 오지 않으면 스팸함을 확인해 주세요. 이미 계정이 있다면 로그인하거나 새 비밀번호를 설정해 주세요."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "문제가 발생했어요",
     "route": {
       "message": "죄송합니다. 이 페이지에서 예기치 않은 오류가 발생했습니다."
-    }
+    },
+    "loadFailed": "불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요."
   },
   "faq": {
     "future": {
@@ -758,7 +764,8 @@
         "title": "예: 호텔 리셉셔니스트"
       },
       "submit": "채용 공고 등록",
-      "title": "새 채용 공고 작성"
+      "title": "새 채용 공고 작성",
+      "categoryRequired": "카테고리를 선택해 주세요."
     },
     "createNew": "공고 추가",
     "description": {

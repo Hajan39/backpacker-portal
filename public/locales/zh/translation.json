@@ -49,7 +49,9 @@
     "callback": {
       "completing": "正在完成登录...",
       "error": "身份验证失败",
-      "redirecting": "{{seconds}} 秒后跳转到首页..."
+      "redirecting": "{{seconds}} 秒后跳转到首页...",
+      "confirmedTitle": "你的邮箱已确认",
+      "confirmedHint": "你在另一个浏览器中打开了链接。请用邮箱和密码登录。"
     },
     "confirmPassword": "确认密码",
     "confirmPasswordPlaceholder": "再次输入密码",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "该邮箱已注册过账号。",
       "rateLimit": "请求过于频繁，请稍后再试。",
       "weakPassword": "此密码强度太弱或曾在数据泄露中出现，请换一个。",
-      "captchaFailed": "无法确认你不是机器人。请重试，或关闭广告拦截器。"
+      "captchaFailed": "无法确认你不是机器人。请重试，或关闭广告拦截器。",
+      "samePassword": "新密码必须与当前密码不同。",
+      "passwordNotChanged": "无法更改密码，请重试。"
     },
     "forgotPassword": "忘记密码？",
     "forgotPasswordDescription": "输入你的邮箱，我们会发送重置密码的链接。",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "此密码重置链接已失效，请重新申请。",
     "requestNewLink": "申请新链接",
     "resetPasswordTitle": "重置密码",
-    "togglePasswordVisibility": "显示密码"
+    "togglePasswordVisibility": "显示密码",
+    "verificationHint": "我们已向你发送一封带链接的邮件。如果没有收到，请查看垃圾邮件。如果你已有账号，请登录或设置新密码。"
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "出错了",
     "route": {
       "message": "抱歉，此页面发生了意外错误。"
-    }
+    },
+    "loadFailed": "加载失败。请检查网络连接后重试。"
   },
   "faq": {
     "future": {
@@ -758,7 +764,8 @@
         "title": "例如：酒店前台"
       },
       "submit": "发布招聘信息",
-      "title": "创建新的招聘信息"
+      "title": "创建新的招聘信息",
+      "categoryRequired": "请选择类别。"
     },
     "createNew": "发布招聘",
     "description": {

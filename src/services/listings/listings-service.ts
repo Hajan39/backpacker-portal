@@ -336,10 +336,19 @@ export async function getListingWithDetails(
   return withOwnVin(toListingWithDetails(listing));
 }
 
+/** Null when there is no such listing, or not for this visitor. */
 export async function getListingWithOwner(
   listingId: string
-): Promise<ListingWithOwner> {
-  const listing = await getListingWithDetails(listingId);
+): Promise<ListingWithOwner | null> {
+  const row = await fetchOne<Parameters<typeof toListingWithDetails>[0]>(
+    "listings",
+    listingId,
+    LISTING_SELECT
+  );
+  if (!row) {
+    return null;
+  }
+  const listing = await withOwnVin(toListingWithDetails(row));
 
   // Fetch owner info (maybeSingle: returns null instead of error when not found)
   const { data: owner } = await supabase

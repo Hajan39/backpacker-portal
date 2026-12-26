@@ -12,6 +12,7 @@ import {
 } from "@/components/forms/auth/password-rules";
 import { requestAuth } from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
+import { openEmailLink } from "@/services/auth/email-link";
 import { supabase } from "@/settings/supabase";
 
 const FAILED_LINK = /[?#&](code|error|error_code)=/;
@@ -59,7 +60,14 @@ const ResetPasswordPage: React.FC = () => {
     );
 
     // The link may have been processed before this page was shown.
-    supabase.auth.getSession().then(({ data }) => accept(data.session));
+    void openEmailLink().then(async (link) => {
+      if (link && !link.ok) {
+        setLinkExpired(true);
+        return;
+      }
+      const { data } = await supabase.auth.getSession();
+      accept(data.session);
+    });
 
     return () => {
       listener.subscription.unsubscribe();
@@ -93,7 +101,7 @@ const ResetPasswordPage: React.FC = () => {
           getAuthErrorMessage(
             updateError,
             t,
-            t("auth.passwordResetError", "Failed to reset password")
+            t("auth.errors.passwordNotChanged")
           )
         );
       } else {
@@ -101,7 +109,7 @@ const ResetPasswordPage: React.FC = () => {
         setTimeout(() => navigate({ to: "/" }), 3000);
       }
     } catch {
-      setError(t("auth.passwordResetError", "Failed to reset password"));
+      setError(t("auth.errors.passwordNotChanged"));
     } finally {
       setLoading(false);
     }

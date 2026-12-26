@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
+import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { useAppForm } from "@/components/forms/form-context";
 import { PHOTO_TYPES, uploadPhoto } from "@/services/photos-service";
@@ -32,9 +34,12 @@ type ProfileFormProps = {
  * earlier would start empty and lose a photo uploaded in the meantime.
  */
 const ProfileForm: React.FC<ProfileFormProps> = (props) => {
-  const { profile } = useUser();
-  return profile ? (
-    <LoadedProfileForm {...props} profile={profile} />
+  const { profile, failed, refreshProfile } = useUser();
+  if (profile) {
+    return <LoadedProfileForm {...props} profile={profile} />;
+  }
+  return failed ? (
+    <LoadFailed onRetry={() => void refreshProfile()} />
   ) : (
     <LoadingSpinner className="mx-auto my-16" />
   );
@@ -218,12 +223,6 @@ const LoadedProfileForm: React.FC<
           {t("profile.profileDescription")}
         </p>
       </div>
-
-      {error && (
-        <div className="rounded-lg border border-danger-line bg-danger-soft p-4">
-          <p className="text-danger text-sm">{error}</p>
-        </div>
-      )}
 
       <form
         className="space-y-6"
@@ -609,6 +608,7 @@ const LoadedProfileForm: React.FC<
         </Card>
 
         {/* Form Actions */}
+        {error && <ErrorMessage message={error} />}
         <div className="sticky bottom-0 z-10 flex justify-end space-x-3 rounded-lg border-t bg-card p-4 shadow-lg md:static md:border-0 md:bg-transparent md:p-0 md:shadow-none">
           {onCancel && (
             <Button onClick={onCancel} type="button" variant="outline">

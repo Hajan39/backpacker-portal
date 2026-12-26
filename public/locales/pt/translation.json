@@ -49,7 +49,9 @@
     "callback": {
       "completing": "Concluindo o login...",
       "error": "Falha na autenticação",
-      "redirecting": "Redirecionando para a página inicial em {{seconds}} segundos..."
+      "redirecting": "Redirecionando para a página inicial em {{seconds}} segundos...",
+      "confirmedTitle": "Seu e-mail está confirmado",
+      "confirmedHint": "Você abriu o link em outro navegador. Entre com seu e-mail e senha."
     },
     "confirmPassword": "Confirmar senha",
     "confirmPasswordPlaceholder": "Confirme sua senha",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "Já existe uma conta com este e-mail.",
       "rateLimit": "Muitas solicitações. Aguarde um momento e tente novamente.",
       "weakPassword": "Esta senha é fraca ou apareceu em um vazamento de dados. Escolha outra.",
-      "captchaFailed": "Não foi possível confirmar que não é um robô. Tente novamente ou desative o bloqueador de anúncios."
+      "captchaFailed": "Não foi possível confirmar que não é um robô. Tente novamente ou desative o bloqueador de anúncios.",
+      "samePassword": "A nova senha precisa ser diferente da atual.",
+      "passwordNotChanged": "Não foi possível mudar a senha. Tente novamente."
     },
     "forgotPassword": "Esqueceu a senha?",
     "forgotPasswordDescription": "Digite seu e-mail e enviaremos um link para redefinir sua senha.",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "Este link de redefinição de senha não funciona mais. Peça um novo.",
     "requestNewLink": "Pedir um novo link",
     "resetPasswordTitle": "Redefinir senha",
-    "togglePasswordVisibility": "Mostrar senha"
+    "togglePasswordVisibility": "Mostrar senha",
+    "verificationHint": "Enviamos um e-mail com um link para você. Se nada chegar, veja a pasta de spam. Se você já tem uma conta, entre ou escolha uma nova senha."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "Algo deu errado",
     "route": {
       "message": "Desculpe, ocorreu um erro inesperado nesta página."
-    }
+    },
+    "loadFailed": "Não foi possível carregar. Verifique sua conexão e tente novamente."
   },
   "faq": {
     "future": {
@@ -758,7 +764,8 @@
         "title": "ex.: Recepcionista de hotel"
       },
       "submit": "Publicar vaga",
-      "title": "Criar nova vaga"
+      "title": "Criar nova vaga",
+      "categoryRequired": "Escolha uma categoria."
     },
     "createNew": "Adicionar vaga",
     "description": {

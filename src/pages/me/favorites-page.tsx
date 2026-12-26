@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,6 +7,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { JobCard } from "@/components/jobs/job-card";
 import { ListingCard } from "@/components/listings/listing-card";
 import { SEOHead } from "@/components/seo/seo-head";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
@@ -132,6 +134,16 @@ const FavoritesPage: React.FC = () => {
                 "Tap the heart on a listing or job offer to save it here."
               )}
             </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Button asChild>
+                <Link to="/marketplace/jobs">{t("navigation.jobs")}</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/marketplace/listings">
+                  {t("navigation.marketplace")}
+                </Link>
+              </Button>
+            </div>
           </div>
         ) : (
           <>

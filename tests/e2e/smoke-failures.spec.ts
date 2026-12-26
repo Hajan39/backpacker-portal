@@ -1,0 +1,119 @@
+import { expect, type Page, test } from "@playwright/test";
+import { CORS, mockSite } from "./smoke-helpers";
+import { signInMocked } from "./smoke-member";
+
+/* What a visitor on a phone sees when the server fails or a link is odd. */
+
+const LOAD_FAILED = "We could not load this.";
+
+const fail = (page: Page, table: string, method = "GET") =>
+  page.route(
+    (url) => url.pathname === `/rest/v1/${table}`,
+    (route) =>
+      route.request().method() === method
+        ? route.fulfill({ status: 500, headers: CORS, json: { message: "secret detail" } })
+        : route.fallback()
+  );
+
+async function open(page: Page, path: string, member = false) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(path);
+  await page.getByRole("button", { name: "Essential Only" }).click();
+  if (member) {
+    await expect(page.locator('header [data-auth="login"]')).toHaveCount(0);
+  }
+}
+
+test("a job that was not saved says so next to the button", async ({
+  page,
+}) => {
+  await mockSite(page);
+  await signInMocked(page);
+  await fail(page, "jobs", "POST");
+  await open(page, "/me/jobs/create", true);
+  await page.getByLabel("Job title").fill("Fruit picker");
+  await page.getByLabel("Company name").fill("Orchard");
+  await page.getByLabel("Location").first().fill("Nelson");
+  await page.locator("main form textarea").first().fill("Pick apples.");
+  const submit = page.locator('main form button[type="submit"]');
+  await submit.click();
+  const alert = page.locator("main form").getByRole("alert");
+  await expect(alert).toHaveText("Choose a category.");
+  await expect(alert).toBeInViewport();
+
+  await page.getByLabel("Category").click();
+  await page.getByRole("option").first().click();
+  await submit.click();
+  await expect(alert).not.toHaveText("Choose a category.");
+  await expect(alert).toBeInViewport();
+  await expect(alert).not.toContainText("secret detail");
+});
+
+test("a failing server is not a job or an item that is gone", async ({
+  page,
+}) => {
+  await mockSite(page);
+  await fail(page, "jobs");
+  await fail(page, "listings");
+  const id = "00000000-0000-4000-8000-000000000001";
+  await open(page, `/marketplace/jobs/${id}`);
+  await expect(page.getByRole("alert")).toContainText(LOAD_FAILED, {
+    timeout: 15_000,
+  });
+  await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+  await page.goto(`/marketplace/listings/${id}`);
+  await expect(page.getByRole("alert")).toContainText(LOAD_FAILED, {
+    timeout: 15_000,
+  });
+  await page.goto("/marketplace/listings");
+  await expect(page.getByText(LOAD_FAILED)).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("secret detail")).toHaveCount(0);
+});
+
+test("signing out leaves a page for members", async ({ page }) => {
+  await mockSite(page);
+  await signInMocked(page);
+  await page.route("**/auth/v1/logout**", (route) =>
+    route.fulfill({ status: 204, headers: CORS })
+  );
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/me/listings");
+  await page.getByRole("button", { name: "Essential Only" }).click();
+  await page.locator("header [aria-haspopup=menu]").last().click();
+  await page.getByRole("menuitem", { name: "Sign Out" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("the link in the e-mail works without the browser that asked", async ({
+  page,
+}) => {
+  await mockSite(page);
+  await page.route("**/auth/v1/token?grant_type=pkce", (route) =>
+    route.fulfill({ status: 400, headers: CORS, json: { code: "bad_code_verifier" } })
+  );
+  await open(page, "/auth/callback?code=00000000-0000-4000-8000-00000000000a");
+  await expect(
+    page.getByRole("heading", { name: "Your e-mail is confirmed" })
+  ).toBeVisible();
+  await page.locator("main").getByRole("button", { name: "Sign In" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+
+  let asked: unknown;
+  await page.route("**/auth/v1/verify**", (route) => {
+    if (route.request().method() === "OPTIONS") {
+      return route.fulfill({ status: 204, headers: CORS });
+    }
+    asked = route.request().postDataJSON();
+    return route.fulfill({
+      status: 403,
+      headers: CORS,
+      json: { code: "otp_expired", message: "expired" },
+    });
+  });
+  await page.goto("/auth/reset-password?token_hash=abc&type=recovery");
+  await expect(
+    page.getByRole("heading", { name: "Link expired or invalid" })
+  ).toBeVisible();
+  expect(asked).toMatchObject({ token_hash: "abc", type: "recovery" });
+  await expect(page).toHaveURL(/reset-password$/);
+});

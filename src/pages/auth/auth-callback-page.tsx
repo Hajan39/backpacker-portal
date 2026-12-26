@@ -2,9 +2,15 @@ import { useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
-import { readAuthNext, storeAuthNext } from "@/components/layout/auth-events";
+import {
+  readAuthNext,
+  requestAuth,
+  storeAuthNext,
+} from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
+import { Button } from "@/components/ui/button";
 import { trackStep } from "@/services/analytics/steps";
+import { openEmailLink } from "@/services/auth/email-link";
 import { supabase } from "@/settings/supabase";
 import { getSafeNextPath } from "@/utils/auth-guards";
 
@@ -16,6 +22,7 @@ const AuthCallbackPage: React.FC = () => {
   const router = useRouter();
   const { t } = useTranslation();
   const [error, setError] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
 
   useEffect(() => {
     // Return to the page that asked for sign-in, if any
@@ -44,6 +51,8 @@ const AuthCallbackPage: React.FC = () => {
           return;
         }
 
+        await openEmailLink();
+
         // The client exchanges the code in the address by itself, once.
         // This waits for it; a second exchange would always fail.
         const { data: sessionData, error: sessionError } =
@@ -66,9 +75,13 @@ const AuthCallbackPage: React.FC = () => {
           }
           finishSignIn();
         } else {
-          console.warn("No session found after OAuth callback");
+          // A code is given only after the address was confirmed. Without a
+          // session it was opened in another browser than the one that asked.
+          setConfirmed(params.has("code"));
           setError(true);
-          setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
+          if (!params.has("code")) {
+            setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
+          }
         }
       } catch (error) {
         console.error("Error handling OAuth callback:", error);
@@ -79,6 +92,29 @@ const AuthCallbackPage: React.FC = () => {
 
     handleCallback();
   }, [navigate, router]);
+
+  if (confirmed) {
+    return (
+      <div className="flex justify-center px-4 py-24">
+        <SEOHead
+          description="The e-mail address is confirmed."
+          noIndex={true}
+          title="E-mail confirmed"
+        />
+        <div className="w-full max-w-md space-y-4 text-center">
+          <h1 className="font-semibold text-2xl text-foreground">
+            {t("auth.callback.confirmedTitle")}
+          </h1>
+          <p className="text-muted-foreground">
+            {t("auth.callback.confirmedHint")}
+          </p>
+          <Button onClick={() => requestAuth({ mode: "login" })}>
+            {t("auth.signIn")}
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted">

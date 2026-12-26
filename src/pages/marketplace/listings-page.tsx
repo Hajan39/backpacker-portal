@@ -117,7 +117,6 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
     hasNextPage,
     loadMore,
     isError,
-    error: queryError,
   } = useInfiniteQueryPagination({
     queryKey: ["listings", mode],
     queryFn: ({ offset, limit }) =>
@@ -457,12 +456,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
         }
         createButton={createButton}
         description={description}
-        error={
-          isError
-            ? (queryError as Error)?.message ||
-              t("common.error", "Something went wrong")
-            : undefined
-        }
+        error={isError ? t("error.loadFailed") : undefined}
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
         loading={viewMode === "list" ? isLoading : mapLoading}

@@ -35,6 +35,12 @@ const KNOWN_ERRORS = [
       "We could not verify that you are not a robot. Please try again, or turn off your ad blocker.",
   },
   {
+    codes: ["same_password"],
+    pattern: /should be different from the old/i,
+    key: "auth.errors.samePassword",
+    fallback: "The new password must differ from the current one.",
+  },
+  {
     codes: ["weak_password"],
     pattern: /password should|weak password/i,
     key: "auth.errors.weakPassword",

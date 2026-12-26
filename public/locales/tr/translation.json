@@ -49,7 +49,9 @@
     "callback": {
       "completing": "Giriş tamamlanıyor...",
       "error": "Kimlik doğrulama başarısız",
-      "redirecting": "{{seconds}} saniye içinde ana sayfaya yönlendirileceksin..."
+      "redirecting": "{{seconds}} saniye içinde ana sayfaya yönlendirileceksin...",
+      "confirmedTitle": "E-postan onaylandı",
+      "confirmedHint": "Bağlantıyı başka bir tarayıcıda açtın. E-posta ve şifrenle giriş yap."
     },
     "confirmPassword": "Şifreyi doğrula",
     "confirmPasswordPlaceholder": "Şifreni tekrar gir",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "Bu e-posta ile kayıtlı bir hesap zaten var.",
       "rateLimit": "Çok fazla istek. Lütfen biraz bekleyip tekrar dene.",
       "weakPassword": "Bu şifre zayıf veya bir veri sızıntısında yer almış. Başka bir şifre seç.",
-      "captchaFailed": "Robot olmadığınızı doğrulayamadık. Tekrar deneyin veya reklam engelleyicinizi kapatın."
+      "captchaFailed": "Robot olmadığınızı doğrulayamadık. Tekrar deneyin veya reklam engelleyicinizi kapatın.",
+      "samePassword": "Yeni şifre mevcut şifreden farklı olmalı.",
+      "passwordNotChanged": "Şifre değiştirilemedi. Lütfen tekrar dene."
     },
     "forgotPassword": "Şifreni mi unuttun?",
     "forgotPasswordDescription": "E-posta adresini gir, şifreni sıfırlaman için sana bir bağlantı gönderelim.",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "Bu şifre sıfırlama bağlantısı artık çalışmıyor. Yeni bir bağlantı iste.",
     "requestNewLink": "Yeni bağlantı iste",
     "resetPasswordTitle": "Şifre sıfırlama",
-    "togglePasswordVisibility": "Şifreyi göster"
+    "togglePasswordVisibility": "Şifreyi göster",
+    "verificationHint": "Sana bağlantı içeren bir e-posta gönderdik. Bir şey gelmezse spam klasörüne bak. Zaten hesabın varsa giriş yap veya yeni bir şifre belirle."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "Bir şeyler ters gitti",
     "route": {
       "message": "Üzgünüz, bu sayfada beklenmeyen bir hata oluştu."
-    }
+    },
+    "loadFailed": "Yüklenemedi. Bağlantını kontrol edip tekrar dene."
   },
   "faq": {
     "future": {
@@ -758,7 +764,8 @@
         "title": "örn. Otel resepsiyonisti"
       },
       "submit": "İş ilanı oluştur",
-      "title": "Yeni iş ilanı oluştur"
+      "title": "Yeni iş ilanı oluştur",
+      "categoryRequired": "Bir kategori seç."
     },
     "createNew": "İlan ekle",
     "description": {

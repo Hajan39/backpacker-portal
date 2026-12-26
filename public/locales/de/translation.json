@@ -49,7 +49,9 @@
     "callback": {
       "completing": "Anmeldung wird abgeschlossen...",
       "error": "Authentifizierung fehlgeschlagen",
-      "redirecting": "Weiterleitung zur Startseite in {{seconds}} Sekunden..."
+      "redirecting": "Weiterleitung zur Startseite in {{seconds}} Sekunden...",
+      "confirmedTitle": "Deine E-Mail ist bestätigt",
+      "confirmedHint": "Du hast den Link in einem anderen Browser geöffnet. Melde dich mit E-Mail und Passwort an."
     },
     "confirmPassword": "Passwort bestätigen",
     "confirmPasswordPlaceholder": "Passwort bestätigen",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "Mit dieser E-Mail gibt es bereits ein Konto.",
       "rateLimit": "Zu viele Anfragen. Bitte warte einen Moment und versuche es erneut.",
       "weakPassword": "Dieses Passwort ist zu schwach oder aus einem Datenleck bekannt. Wähle bitte ein anderes.",
-      "captchaFailed": "Wir konnten nicht prüfen, ob du ein Mensch bist. Versuche es erneut oder schalte deinen Werbeblocker aus."
+      "captchaFailed": "Wir konnten nicht prüfen, ob du ein Mensch bist. Versuche es erneut oder schalte deinen Werbeblocker aus.",
+      "samePassword": "Das neue Passwort muss sich vom aktuellen unterscheiden.",
+      "passwordNotChanged": "Das Passwort konnte nicht geändert werden. Bitte versuche es noch einmal."
     },
     "forgotPassword": "Passwort vergessen?",
     "forgotPasswordDescription": "Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum Zurücksetzen deines Passworts.",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "Dieser Link zum Zurücksetzen funktioniert nicht mehr. Fordere einen neuen an.",
     "requestNewLink": "Neuen Link anfordern",
     "resetPasswordTitle": "Passwort zurücksetzen",
-    "togglePasswordVisibility": "Passwort anzeigen"
+    "togglePasswordVisibility": "Passwort anzeigen",
+    "verificationHint": "Wir haben dir eine E-Mail mit einem Link geschickt. Kommt nichts an, sieh im Spam-Ordner nach. Wenn du schon ein Konto hast, melde dich an oder wähle ein neues Passwort."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "Etwas ist schiefgelaufen",
     "route": {
       "message": "Entschuldige, auf dieser Seite ist ein unerwarteter Fehler aufgetreten."
-    }
+    },
+    "loadFailed": "Das konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal."
   },
   "faq": {
     "future": {
@@ -758,7 +764,8 @@
         "title": "z. B. Hotelrezeptionist"
       },
       "submit": "Stellenanzeige erstellen",
-      "title": "Neues Stellenangebot erstellen"
+      "title": "Neues Stellenangebot erstellen",
+      "categoryRequired": "Wähle eine Kategorie."
     },
     "createNew": "Angebot hinzufügen",
     "description": {

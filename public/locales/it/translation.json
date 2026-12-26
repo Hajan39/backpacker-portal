@@ -49,7 +49,9 @@
     "callback": {
       "completing": "Accesso in corso...",
       "error": "Autenticazione non riuscita",
-      "redirecting": "Reindirizzamento alla home tra {{seconds}} secondi..."
+      "redirecting": "Reindirizzamento alla home tra {{seconds}} secondi...",
+      "confirmedTitle": "La tua e-mail è confermata",
+      "confirmedHint": "Hai aperto il link in un altro browser. Accedi con e-mail e password."
     },
     "confirmPassword": "Conferma password",
     "confirmPasswordPlaceholder": "Conferma la tua password",
@@ -64,7 +66,9 @@
       "userAlreadyRegistered": "Esiste già un account con questa e-mail.",
       "rateLimit": "Troppe richieste. Attendi un momento e riprova.",
       "weakPassword": "Questa password è debole o compare in una fuga di dati. Scegline un'altra.",
-      "captchaFailed": "Non siamo riusciti a verificare che non sei un robot. Riprova o disattiva il blocco degli annunci."
+      "captchaFailed": "Non siamo riusciti a verificare che non sei un robot. Riprova o disattiva il blocco degli annunci.",
+      "samePassword": "La nuova password deve essere diversa da quella attuale.",
+      "passwordNotChanged": "Non è stato possibile cambiare la password. Riprova."
     },
     "forgotPassword": "Password dimenticata?",
     "forgotPasswordDescription": "Inserisci il tuo indirizzo e-mail e ti invieremo un link per reimpostare la password.",
@@ -110,7 +114,8 @@
     "resetLinkInvalidDescription": "Questo link di reimpostazione non funziona più. Richiedine uno nuovo.",
     "requestNewLink": "Richiedi nuovo link",
     "resetPasswordTitle": "Reimposta password",
-    "togglePasswordVisibility": "Mostra password"
+    "togglePasswordVisibility": "Mostra password",
+    "verificationHint": "Ti abbiamo inviato un'e-mail con un link. Se non arriva nulla, controlla lo spam. Se hai già un account, accedi o scegli una nuova password."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -378,7 +383,8 @@
     "somethingWentWrong": "Qualcosa è andato storto",
     "route": {
       "message": "Spiacenti, si è verificato un errore imprevisto in questa pagina."
-    }
+    },
+    "loadFailed": "Caricamento non riuscito. Controlla la connessione e riprova."
   },
   "faq": {
     "future": {
@@ -758,7 +764,8 @@
         "title": "es. Receptionist d'albergo"
       },
       "submit": "Pubblica annuncio",
-      "title": "Nuovo annuncio di lavoro"
+      "title": "Nuovo annuncio di lavoro",
+      "categoryRequired": "Scegli una categoria."
     },
     "createNew": "Aggiungi offerta",
     "description": {

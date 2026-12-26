@@ -1,5 +1,6 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { Briefcase } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
@@ -9,6 +10,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { InviteNudge } from "@/components/invite/invite-nudge";
 import { ApplicationsList } from "@/components/jobs/applications-list";
 import { SEOHead } from "@/components/seo/seo-head";
+import { Button } from "@/components/ui/button";
 import { JobsService } from "@/services/jobs/jobs-service";
 import type { ApplicationWithDetails } from "@/types/jobs";
 
@@ -97,6 +99,11 @@ const MyApplicationsPage: React.FC = () => {
         title="My Applications"
       />
       <div className="mx-auto max-w-4xl">
+        {applications?.length === 0 && (
+          <Button asChild>
+            <Link to="/marketplace/jobs">{t("jobs.error.backToList")}</Link>
+          </Button>
+        )}
         <ApplicationsList
           applications={applications}
           emptyMessage={t(

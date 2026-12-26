@@ -93,8 +93,11 @@ export const SectionCards: React.FC<SectionCardsProps> = ({
                     className="flex-1"
                     disabled={section.disabled}
                   >
-                    <Link to={section.to}>
-                      {t("common.browse", "Browse")} {section.title}
+                    <Link
+                      aria-label={`${t("common.browse")}: ${section.title}`}
+                      to={section.to}
+                    >
+                      {t("common.browse")}
                     </Link>
                   </Button>
                   {section.createTo && (
