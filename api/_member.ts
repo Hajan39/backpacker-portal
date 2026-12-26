@@ -1,4 +1,7 @@
-/** Who is asking, for functions that act with the key of the server. */
+/**
+ * Who is asking, for functions that act with the key of the server. A blocked
+ * account is nobody here.
+ */
 const TIMEOUT_MS = 15_000;
 const BEARER_RE = /^Bearer\s+(\S+)$/i;
 export const UUID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -43,8 +46,15 @@ export async function memberOf(
   if (!(id && UUID_RE.test(id))) {
     return null;
   }
-  const [user] = await rows<{ role: string }>(
-    `users?id=eq.${id}&deleted_at=is.null&select=role`
+  const [[user], blocks] = await Promise.all([
+    rows<{ role: string }>(`users?id=eq.${id}&deleted_at=is.null&select=role`),
+    // The key of the server passes the rules of the database, so ask here.
+    rows<{ until: string | null }>(
+      `account_blocks?user_id=eq.${id}&select=until`
+    ),
+  ]);
+  const blocked = blocks.some(
+    ({ until }) => !until || Date.parse(until) > Date.now()
   );
-  return user ? { id, admin: user.role === "ADMIN" } : null;
+  return user && !blocked ? { id, admin: user.role === "ADMIN" } : null;
 }

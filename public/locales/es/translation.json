@@ -1470,6 +1470,7 @@
           "alerts": "Tus búsquedas guardadas de cosas, trabajos y viajes. Solo las ves tú.",
           "loans": "El material que prestas o pides prestado: los días, el precio, tu solicitud, la nota de entrega y las fotos del estado. Solo lo ven las dos personas; los demás solo ven qué días están ocupados. Cuando eliminas tu cuenta, la otra persona conserva el registro del préstamo sin tu perfil, y tus fotos se borran.",
           "reports": "Lo que denuncias: el motivo, tus palabras y una copia de cómo estaba. Solo lo ve la moderación. Se borra un año después de la decisión; si eliminas tu cuenta, queda sin tu nombre.",
+          "moderation": "Cuando los administradores ocultan algo tuyo o bloquean tu cuenta: qué, cuándo, por qué y quién lo decidió. Guardamos el registro tres años; si eliminas la cuenta, queda sin tu nombre.",
           "trust": "Las valoraciones después de una venta o un préstamo terminados. Todos las ven, pero no quién las escribió. El número de tratos terminados solo se muestra si lo activas.",
           "employerChecks": "Lo que nos envías para mostrar que actúas en nombre de una empresa. Solo lo veis tú y la moderación; el público ve solo la fecha. Se borra cuando lo retiras o eliminas tu cuenta. De cada decisión guardamos el nombre de la empresa.",
           "trips": "Los viajes que planificas: las fechas, paradas, notas y costes que escribes, quién está en el plan y con qué rol, y quién cambió qué. Solo los ven las personas del plan, salvo que lo hagas público o crees un enlace; el enlace muestra una parte, termina solo y puedes terminarlo antes. El contacto de emergencia solo lo ves tú; pregunta a esa persona antes de añadirla. Todo se borra con el plan o con tu cuenta.",
@@ -2084,7 +2085,14 @@
     "verification_new": "Un empleador espera la comprobación",
     "verification_done": "La comprobación de {{title}} ha terminado",
     "answer_new": "Alguien respondió a tu pregunta {{title}}",
-    "answer_accepted": "Tu respuesta a {{title}} fue elegida como solución"
+    "answer_accepted": "Tu respuesta a {{title}} fue elegida como solución",
+    "content_hidden": "Hemos ocultado {{title}}. Motivo: {{reason}}. Si no estás de acuerdo, escríbenos.",
+    "content_restored": "{{title}} vuelve a estar en el sitio",
+    "content_released": "{{title}} ya no está oculto, puedes volver a publicarlo",
+    "account_blocked": "Tu cuenta está bloqueada. Motivo: {{reason}}. Si no estás de acuerdo, escríbenos.",
+    "account_unblocked": "Tu cuenta ya no está bloqueada",
+    "profile_cleaned": "Hemos eliminado una parte de tu perfil. Motivo: {{reason}}",
+    "admin_role": "Han cambiado los administradores del sitio"
   },
   "reviews": {
     "rate": "¿Qué tal con {{name}}?",
@@ -2126,5 +2134,13 @@
     "safety": "Seguridad en ruta",
     "questions": "Preguntas y respuestas",
     "stories": "Historias de viaje"
+  },
+  "blockedAccount": {
+    "forever": "Tu cuenta está bloqueada.",
+    "until": "Tu cuenta está bloqueada hasta el {{date}}.",
+    "reason": "Motivo: {{reason}}",
+    "what": "Puedes leer el sitio, pero no escribir ni publicar nada. En los ajustes puedes descargar tus datos o eliminar la cuenta.",
+    "contact": "Escríbenos",
+    "hidden": "Los administradores han ocultado esto, así que no se puede publicar. Escríbenos."
   }
 }

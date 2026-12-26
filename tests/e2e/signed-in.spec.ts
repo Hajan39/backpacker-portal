@@ -246,7 +246,7 @@ test("sells an item: offer, acceptance, both confirmations, new owner", async ({
   await makeOffer(buyerPage, listing, "90");
 
   // The bell tells the seller and leads to the offer.
-  const bell = sellerPage.getByRole("button", { name: "Notifications (1)" });
+  const bell = sellerPage.getByRole("button", { name: "Notifications 1" });
   await expect(bell).toBeVisible({ timeout: 15_000 });
   await bell.click();
   await sellerPage
@@ -328,7 +328,7 @@ test("shares a travel plan with another member", async ({ browser }) => {
 
   // The plan is private, yet the friend is told about it and can open it.
   await friendPage
-    .getByRole("button", { name: "Notifications (1)" })
+    .getByRole("button", { name: "Notifications 1" })
     .click({ timeout: 15_000 });
   await friendPage
     .getByRole("button", { name: /travel plan Iceland in June/ })

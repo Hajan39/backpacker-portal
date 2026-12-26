@@ -44,6 +44,11 @@ test("the admin sees what is left to set up, a member does not", async ({
   await page.goto("/");
   await page.getByTestId("user-menu").click();
   await page.getByRole("link", { name: "Administration" }).click();
+  await expect(page).toHaveURL(/\/admin$/);
+  await page
+    .getByRole("navigation", { name: "Administrace" })
+    .getByRole("link", { name: "Nastavení webu" })
+    .click();
   await expect(page).toHaveURL(/\/admin\/setup$/);
   await expect(page.getByTestId("setup-rules")).toContainText(
     "Chybí: povinný pull request a povinné kontroly."

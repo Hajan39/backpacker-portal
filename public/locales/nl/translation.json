@@ -1904,7 +1904,14 @@
     "verification_new": "Een werkgever wacht op controle",
     "verification_done": "De controle van {{title}} is klaar",
     "answer_new": "Iemand beantwoordde je vraag {{title}}",
-    "answer_accepted": "Je antwoord op {{title}} is als oplossing gekozen"
+    "answer_accepted": "Je antwoord op {{title}} is als oplossing gekozen",
+    "content_hidden": "We hebben {{title}} verborgen. Reden: {{reason}}. Niet mee eens? Schrijf ons.",
+    "content_restored": "{{title}} staat weer op de site",
+    "content_released": "{{title}} is niet meer verborgen, je kunt het weer publiceren",
+    "account_blocked": "Je account is geblokkeerd. Reden: {{reason}}. Niet mee eens? Schrijf ons.",
+    "account_unblocked": "Je account is niet meer geblokkeerd",
+    "profile_cleaned": "We hebben een deel van je profiel verwijderd. Reden: {{reason}}",
+    "admin_role": "De beheerders van de site zijn gewijzigd"
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",
@@ -1946,5 +1953,13 @@
     "safety": "Veilig onderweg",
     "questions": "Vragen en antwoorden",
     "stories": "Reisverhalen"
+  },
+  "blockedAccount": {
+    "forever": "Je account is geblokkeerd.",
+    "until": "Je account is geblokkeerd tot {{date}}.",
+    "reason": "Reden: {{reason}}",
+    "what": "Je kunt de site lezen, maar niets schrijven of publiceren. In de instellingen kun je je gegevens downloaden of je account verwijderen.",
+    "contact": "Schrijf ons",
+    "hidden": "De beheerders hebben dit verborgen, dus het kan niet worden gepubliceerd. Schrijf ons."
   }
 }

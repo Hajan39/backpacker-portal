@@ -62,16 +62,14 @@ export function NotificationsBell({ className = "" }: NotificationsBellProps) {
     <div className={`relative ${className}`} ref={bellRef}>
       <button
         aria-expanded={open}
-        aria-label={
-          unread.length > 0
-            ? `${t("ui.notifications.ariaLabel", "Notifications")} (${unread.length})`
-            : t("ui.notifications.ariaLabel", "Notifications")
-        }
         className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
         onClick={() => setOpen((value) => !value)}
         type="button"
       >
         <Bell aria-hidden className="h-6 w-6" />
+        <span className="sr-only">
+          {t("ui.notifications.ariaLabel", "Notifications")}{" "}
+        </span>
         {unread.length > 0 && (
           <span className="absolute top-0.5 right-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 font-bold text-white text-xs">
             {unread.length > MAX_COUNT ? `${MAX_COUNT}+` : unread.length}

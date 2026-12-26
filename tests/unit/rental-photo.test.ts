@@ -117,6 +117,16 @@ describe("api/rental-photo", () => {
     expect(fetched).toHaveBeenCalledTimes(2);
   });
 
+  it("stores nothing when a blocked member is refused by the reservation RPC", async () => {
+    fetched.mockResolvedValueOnce(
+      Response.json({ message: "account_blocked" }, { status: 403 })
+    );
+    const refused = await send(new Uint8Array(await fromPhone()));
+    expect(refused.status).toBe(403);
+    expect(await refused.json()).toEqual({ error: "account_blocked" });
+    expect(fetched).toHaveBeenCalledTimes(1);
+  });
+
   it("does not even ask for a request that makes no sense", async () => {
     expect((await send("x", { token: "" })).status).toBe(401);
     expect((await send("x", { query: "rental=1&stage=return" })).status).toBe(400);

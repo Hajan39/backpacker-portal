@@ -1904,7 +1904,14 @@
     "verification_new": "확인을 기다리는 고용주가 있어요",
     "verification_done": "{{title}} 확인이 끝났어요",
     "answer_new": "{{title}} 질문에 답변이 달렸어요",
-    "answer_accepted": "{{title}}에 쓴 답변이 해결책으로 뽑혔어요"
+    "answer_accepted": "{{title}}에 쓴 답변이 해결책으로 뽑혔어요",
+    "content_hidden": "{{title}} 게시물을 숨겼습니다. 사유: {{reason}}. 동의하지 않으면 저희에게 문의해 주세요.",
+    "content_restored": "{{title}} 게시물이 다시 표시됩니다",
+    "content_released": "{{title}} 숨김이 해제되어 다시 게시할 수 있습니다",
+    "account_blocked": "계정이 차단되었습니다. 사유: {{reason}}. 동의하지 않으면 저희에게 문의해 주세요.",
+    "account_unblocked": "계정 차단이 해제되었습니다",
+    "profile_cleaned": "프로필 일부를 삭제했습니다. 사유: {{reason}}",
+    "admin_role": "사이트 관리자가 변경되었습니다"
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",
@@ -1946,5 +1953,13 @@
     "safety": "안전한 여행",
     "questions": "질문과 답변",
     "stories": "여행 이야기"
+  },
+  "blockedAccount": {
+    "forever": "계정이 차단되었습니다.",
+    "until": "계정이 {{date}}까지 차단되었습니다.",
+    "reason": "사유: {{reason}}",
+    "what": "사이트를 읽을 수는 있지만 글을 쓰거나 게시할 수 없습니다. 설정에서 데이터를 내려받거나 계정을 삭제할 수 있습니다.",
+    "contact": "문의하기",
+    "hidden": "관리자가 숨긴 항목이라 게시할 수 없습니다. 문의해 주세요."
   }
 }

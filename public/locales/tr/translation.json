@@ -1904,7 +1904,14 @@
     "verification_new": "Bir işveren doğrulama bekliyor",
     "verification_done": "{{title}} doğrulaması tamamlandı",
     "answer_new": "{{title}} sorun cevaplandı",
-    "answer_accepted": "{{title}} için cevabın çözüm olarak seçildi"
+    "answer_accepted": "{{title}} için cevabın çözüm olarak seçildi",
+    "content_hidden": "{{title}} gizlendi. Neden: {{reason}}. Katılmıyorsan bize yaz.",
+    "content_restored": "{{title}} yeniden sitede",
+    "content_released": "{{title}} artık gizli değil, yeniden yayımlayabilirsin",
+    "account_blocked": "Hesabın engellendi. Neden: {{reason}}. Katılmıyorsan bize yaz.",
+    "account_unblocked": "Hesabının engeli kaldırıldı",
+    "profile_cleaned": "Profilinin bir bölümünü kaldırdık. Neden: {{reason}}",
+    "admin_role": "Sitenin yöneticileri değişti"
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",
@@ -1946,5 +1953,13 @@
     "safety": "Yolda güvenlik",
     "questions": "Sorular ve cevaplar",
     "stories": "Seyahat Hikayeleri"
+  },
+  "blockedAccount": {
+    "forever": "Hesabın engellendi.",
+    "until": "Hesabın {{date}} tarihine kadar engellendi.",
+    "reason": "Neden: {{reason}}",
+    "what": "Siteyi okuyabilirsin ama yazamaz veya yayımlayamazsın. Ayarlardan verilerini indirebilir veya hesabını silebilirsin.",
+    "contact": "Bize yaz",
+    "hidden": "Yöneticiler bunu gizledi, bu yüzden yayımlanamaz. Bize yaz."
   }
 }

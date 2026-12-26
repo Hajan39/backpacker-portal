@@ -108,9 +108,9 @@ test("a review is public only after approval, without its author", async ({
   await admin.goto("/admin/employer-reviews");
   const item = admin.getByTestId("moderation-item").filter({ hasText: name });
   await item
-    .getByLabel("Reason for rejection (the author reads it)")
+    .getByLabel("Důvod zamítnutí (autor ho uvidí)")
     .fill("Please leave out names.");
-  await item.getByRole("button", { name: "Reject" }).click();
+  await item.getByRole("button", { name: "Zamítnout" }).click();
   await expect(item).toHaveCount(0);
   await page.reload();
   await expect(page.getByText("Reason: Please leave out names.")).toBeVisible();
@@ -147,9 +147,9 @@ test("a review is public only after approval, without its author", async ({
 
   await admin.reload();
   await item
-    .getByLabel("Reply on the employer's behalf (published with the review)")
+    .getByLabel("Odpověď za firmu (zveřejní se s recenzí)")
     .fill("Thank you for the season.");
-  await item.getByRole("button", { name: "Approve" }).click();
+  await item.getByRole("button", { name: "Schválit" }).click();
   await expect(item).toHaveCount(0);
 
   // Now everybody reads it, without learning who wrote it.

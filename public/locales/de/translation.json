@@ -1904,7 +1904,14 @@
     "verification_new": "Ein Arbeitgeber wartet auf die Prüfung",
     "verification_done": "Die Prüfung von {{title}} ist fertig",
     "answer_new": "Jemand hat deine Frage {{title}} beantwortet",
-    "answer_accepted": "Deine Antwort auf {{title}} wurde als Lösung ausgewählt"
+    "answer_accepted": "Deine Antwort auf {{title}} wurde als Lösung ausgewählt",
+    "content_hidden": "Wir haben „{{title}}“ ausgeblendet. Grund: {{reason}}. Nicht einverstanden? Schreib uns.",
+    "content_restored": "„{{title}}“ ist wieder auf der Website",
+    "content_released": "„{{title}}“ ist nicht mehr ausgeblendet, du kannst es wieder veröffentlichen",
+    "account_blocked": "Dein Konto ist gesperrt. Grund: {{reason}}. Nicht einverstanden? Schreib uns.",
+    "account_unblocked": "Dein Konto ist nicht mehr gesperrt",
+    "profile_cleaned": "Wir haben einen Teil deines Profils entfernt. Grund: {{reason}}",
+    "admin_role": "Die Administratoren der Website haben sich geändert"
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",
@@ -1946,5 +1953,13 @@
     "safety": "Sicher unterwegs",
     "questions": "Fragen und Antworten",
     "stories": "Reisegeschichten"
+  },
+  "blockedAccount": {
+    "forever": "Dein Konto ist gesperrt.",
+    "until": "Dein Konto ist bis {{date}} gesperrt.",
+    "reason": "Grund: {{reason}}",
+    "what": "Du kannst die Website lesen, aber nichts schreiben oder veröffentlichen. In den Einstellungen kannst du deine Daten herunterladen oder das Konto löschen.",
+    "contact": "Schreib uns",
+    "hidden": "Die Administratoren haben das ausgeblendet, daher kann es nicht veröffentlicht werden. Schreib uns."
   }
 }

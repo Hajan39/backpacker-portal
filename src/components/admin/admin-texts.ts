@@ -1,0 +1,79 @@
+import type { ContentState, ContentType } from "@/services/admin/admin-service";
+
+/** Czech only: the administration is a tool for the operator of the site. */
+export const CONTENT_NAMES: Record<ContentType, string> = {
+  listing: "Inzeráty",
+  job: "Práce od členů",
+  imported_job: "Práce z jiných webů",
+  ride: "Spolujízdy",
+  story: "Příběhy",
+  plan: "Veřejné plány cest",
+  question: "Otázky",
+  answer: "Odpovědi",
+  question_comment: "Komentáře u otázek",
+  member_review: "Hodnocení členů",
+  employer_review: "Recenze zaměstnavatelů",
+  experience: "Zkušenosti v profilech",
+  feedback: "Zpětná vazba",
+  feedback_comment: "Komentáře u zpětné vazby",
+};
+
+export const STATE_NAMES: Record<ContentState, string> = {
+  all: "Vše",
+  live: "Na webu",
+  hidden: "Skryté",
+  waiting: "Čeká na schválení",
+  ended: "Ukončené",
+};
+
+export const REASONS = [
+  "Podvod nebo pokus o podvod",
+  "Nevyžádaná reklama nebo opakované příspěvky",
+  "Urážky nebo vyhrožování",
+  "Nepravdivé údaje nebo cizí fotografie",
+  "Obsah v rozporu se zákonem",
+  "Osobní údaje jiného člověka",
+];
+
+const PROBLEMS: Record<string, string> = {
+  nothing_to_hide:
+    "Věc už na webu není, takže není co skrýt. Vyřiďte nahlášení bez skrytí.",
+  reason_needed: "Napište důvod, aspoň tři znaky.",
+  handover_open:
+    "Věc se právě předává. Počkejte na konec předání, nebo zablokujte účet.",
+  ride_stays_cancelled:
+    "Spolucestující už vědí, že je jízda zrušená. Vrátit se nedá.",
+  owner_blocked: "Autor je zablokovaný. Obsah se vrátí s odblokováním účtu.",
+  not_yourself: "Vlastní účet tady měnit nemůžete.",
+  is_admin: "Správce nejde zablokovat. Nejdřív mu odeberte práva.",
+  not_trusted:
+    "Správcem se může stát jen člen s potvrzenou adresou a bez blokace.",
+  days: "Délka blokace je 1 až 365 dní.",
+};
+
+export function problemOf(error: unknown): string {
+  const { code, message = "" } = (error ?? {}) as {
+    code?: string;
+    message?: string;
+  };
+  if (code === "P0002") {
+    return "Mezitím se to změnilo. Načtěte stránku znovu.";
+  }
+  return (
+    PROBLEMS[message] ??
+    (code === "42501"
+      ? "Na tohle nemáte práva správce."
+      : "Uložení se nepovedlo. Zkuste to znovu.")
+  );
+}
+
+/** The administration is Czech whatever language the site is in. */
+export const czechDate = (value: string | null | undefined) =>
+  value
+    ? new Date(value).toLocaleDateString("cs", { dateStyle: "medium" })
+    : "nikdy";
+export const czechTime = (value: string) =>
+  new Date(value).toLocaleString("cs", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
