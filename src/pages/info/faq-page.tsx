@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FAQPageSEO } from "../../components/seo/seo-wrapper";
+import { FAQPageSEO } from "@/components/seo/seo-wrapper";
 
 const FAQPage: React.FC = () => {
   const { t } = useTranslation();

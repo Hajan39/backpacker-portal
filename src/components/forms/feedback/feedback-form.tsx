@@ -3,6 +3,7 @@ import { feedbackService } from "@services/feedback/feedback-service";
 import { Bug, MessageSquare, Plus, Settings, Star } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useAppForm } from "@/components/forms/form-context";
 import type {
   FeedbackCategory,
   FeedbackPriority,
@@ -10,7 +11,6 @@ import type {
   FeedbackType,
 } from "@/types/feedback";
 import { showError, showSuccess } from "@/utils/toast";
-import { useAppForm } from "../form-context";
 
 type FeedbackFormProps = {
   onSuccess?: () => void;

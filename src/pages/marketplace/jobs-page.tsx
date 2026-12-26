@@ -5,7 +5,6 @@ import type React from "react";
 import { Fragment, lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfiniteScrollContainer } from "@/components/common/infinite-scroll-container";
-import { Sheet } from "@/components/common/sheet";
 import { EmptyResults } from "@/components/jobs/empty-results";
 import { JobAlertForm } from "@/components/jobs/job-alert-form";
 import { JobCard } from "@/components/jobs/job-card";
@@ -19,7 +18,9 @@ import {
 import { categoryLabel } from "@/components/jobs/labels";
 import { SourceCredits } from "@/components/jobs/source-credits";
 import { AreaLinks } from "@/components/layout/area-links";
+import { JobsPageSEO } from "@/components/seo/seo-wrapper";
 import { Segmented, SegmentedItem } from "@/components/ui/segmented";
+import { Sheet } from "@/components/ui/sheet";
 import { WatchButton } from "@/components/watches/watch-button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
@@ -31,7 +32,6 @@ import { watchFromJobSearch } from "@/services/watches/watch-criteria";
 import { isFeatureEnabled } from "@/settings/features";
 import { countryName } from "@/utils/job-format";
 import { toJobFilters } from "@/utils/job-search";
-import { JobsPageSEO } from "../../components/seo/seo-wrapper";
 
 const PAGE_SIZE = 20;
 /** The email sign-up follows this many results. */

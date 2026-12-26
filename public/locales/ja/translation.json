@@ -1555,7 +1555,6 @@
     "error": {
       "dismiss": "エラーを閉じる"
     },
-    "loadingSpinner": "読み込み中の表示",
     "modal": {
       "close": "閉じる"
     },
@@ -1584,7 +1583,6 @@
     "warningIcon": "警告アイコン",
     "brandLogo": "BackpackerPortalのロゴ",
     "languageSelector": "言語の選択",
-    "userAvatar": "ユーザーのアバター",
     "userMenu": "ユーザーメニュー",
     "carousel": {
       "label": "カルーセル",

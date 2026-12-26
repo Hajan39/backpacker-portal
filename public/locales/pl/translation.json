@@ -1559,7 +1559,6 @@
     "error": {
       "dismiss": "Zamknij komunikat o błędzie"
     },
-    "loadingSpinner": "Wskaźnik ładowania",
     "modal": {
       "close": "Zamknij"
     },
@@ -1588,7 +1587,6 @@
     "warningIcon": "Ikona ostrzeżenia",
     "brandLogo": "Logo BackpackerPortal",
     "languageSelector": "Wybór języka",
-    "userAvatar": "Awatar użytkownika",
     "userMenu": "Menu użytkownika",
     "carousel": {
       "label": "karuzela",

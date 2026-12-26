@@ -19,13 +19,13 @@ import {
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { OPEN_COMMAND_PALETTE_EVENT } from "@/components/common/command-palette";
 import { openPhoneApp } from "@/components/common/phone-app";
-import { Sheet } from "@/components/common/sheet";
+import { Sheet } from "@/components/ui/sheet";
 import { useMergeGuestSavedJobs } from "@/hooks/use-favorites";
 import { cn } from "@/lib/utils";
 import { useInstallState } from "@/services/notifications/app-install";
 import { canAccessMessenger } from "@/utils/auth-utils";
-import { OPEN_COMMAND_PALETTE_EVENT } from "../common/command-palette";
 import { AuthDialog } from "./auth-dialog";
 import { GlobalSearch } from "./global-search";
 import LanguageModal, { languages } from "./language-modal";

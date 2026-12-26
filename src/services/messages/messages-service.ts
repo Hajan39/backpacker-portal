@@ -43,9 +43,6 @@ function keepFresh(refresh: () => unknown): Unsubscribe {
 }
 
 export const MessagesService = {
-  // Internal flag to track if fallback warning was logged
-  _fallbackLogged: false as boolean,
-
   async getOrCreateConversation(
     data: CreateConversationData,
     currentUser: User | null
@@ -316,14 +313,6 @@ export const MessagesService = {
 
     // If RPC function doesn't exist (404) or fails, fall back to individual updates
     if (rpcError) {
-      // Only log once per session to avoid console spam
-      if (!MessagesService._fallbackLogged) {
-        console.info(
-          "[MessagesService] Using fallback for mark_messages_read (RPC not available)"
-        );
-        MessagesService._fallbackLogged = true;
-      }
-
       // Get unread messages
       const { data: messages, error: fetchError } = await supabase
         .from("messages")

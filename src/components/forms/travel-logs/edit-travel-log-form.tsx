@@ -1,17 +1,17 @@
 import { useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { uploadPhotos } from "@/services/photos-service";
-import { updateTravelLog } from "../../../services/travel-logs/travel-logs-service";
+import { updateTravelLog } from "@/services/travel-logs/travel-logs-service";
 import type {
   TravelLog,
   TravelLogVisibility,
   UpdateTravelLogData,
-} from "../../../types/travel-logs";
-import { ErrorMessage } from "../../common/error-message";
-import { Input } from "../../ui/input";
-import { Textarea } from "../../ui/textarea";
+} from "@/types/travel-logs";
 
 const ImageGalleryUpload = lazy(() =>
   import("@/components/forms/image-gallery-upload").then((m) => ({

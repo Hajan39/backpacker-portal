@@ -1,9 +1,9 @@
 import { Bell, Check, Share, Smartphone, SquarePlus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Sheet } from "@/components/common/sheet";
 import { requestAuth } from "@/components/layout/auth-events";
 import { Button } from "@/components/ui/button";
+import { Sheet } from "@/components/ui/sheet";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
   installApp,

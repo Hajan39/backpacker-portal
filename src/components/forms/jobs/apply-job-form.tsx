@@ -3,11 +3,11 @@ import { JobsService } from "@services/jobs/jobs-service";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ErrorMessage } from "@/components/common/error-message";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import type { TablesInsert } from "@/types/database.types";
-import { ErrorMessage } from "../../common/error-message";
-import { Input } from "../../ui/input";
-import { Textarea } from "../../ui/textarea";
 
 type ApplyJobFormProps = {
   jobId: string;

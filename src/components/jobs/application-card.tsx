@@ -1,13 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { FileText, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import type {
-  ApplicationStatus,
-  ApplicationWithDetails,
-} from "../../types/jobs";
-import { Badge } from "../ui/badge";
-import { Card } from "../ui/card";
+import { Card } from "@/components/ui/card";
+import type { ApplicationStatus, ApplicationWithDetails } from "@/types/jobs";
 
 const HTTP_URL = /^https?:\/\//i;
 

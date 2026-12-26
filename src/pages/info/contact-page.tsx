@@ -16,11 +16,11 @@ import {
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/common/page-header";
+import { ContactPageSEO } from "@/components/seo/seo-wrapper";
 import { ContactService } from "@/services/contact/contact-service";
 import { CONTACT_CONFIG, getContactEmail } from "@/settings/contact-config";
 import { countryName } from "@/utils/job-format";
 import { showError, showSuccess } from "@/utils/toast";
-import { ContactPageSEO } from "../../components/seo/seo-wrapper";
 
 const ContactPage: React.FC = () => {
   const { t, i18n } = useTranslation();

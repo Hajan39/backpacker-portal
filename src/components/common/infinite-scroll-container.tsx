@@ -1,8 +1,8 @@
 import { Loader2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
 import { useInfiniteScrollTrigger } from "@/hooks/use-infinite-query";
-import { Button } from "../ui/button";
 
 type InfiniteScrollContainerProps = {
   /** Child content to render */

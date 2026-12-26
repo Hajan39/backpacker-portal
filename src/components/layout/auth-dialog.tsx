@@ -3,7 +3,7 @@ import LoginForm from "@forms/auth/login-form";
 import RegisterForm from "@forms/auth/register-form";
 import { Dialog, DialogContent } from "@ui/dialog";
 import { useTranslation } from "react-i18next";
-import { AuthDialogContext } from "../forms/auth/auth-heading";
+import { AuthDialogContext } from "@/components/forms/auth/auth-heading";
 import type { AuthMode } from "./auth-events";
 
 type AuthDialogProps = {

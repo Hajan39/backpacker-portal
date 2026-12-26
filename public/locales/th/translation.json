@@ -1555,7 +1555,6 @@
     "error": {
       "dismiss": "ปิดข้อความผิดพลาด"
     },
-    "loadingSpinner": "ตัวแสดงการโหลด",
     "modal": {
       "close": "ปิด"
     },
@@ -1584,7 +1583,6 @@
     "warningIcon": "ไอคอนคำเตือน",
     "brandLogo": "โลโก้ BackpackerPortal",
     "languageSelector": "ตัวเลือกภาษา",
-    "userAvatar": "รูปประจำตัวผู้ใช้",
     "userMenu": "เมนูผู้ใช้",
     "carousel": {
       "label": "ภาพสไลด์",

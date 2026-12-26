@@ -14,9 +14,9 @@ import { useTranslation } from "react-i18next";
 import { ContentCard } from "@/components/common/content-card";
 import { PageHeader } from "@/components/common/page-header";
 import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
+import { CookiesPageSEO } from "@/components/seo/seo-wrapper";
 import { BROWSER_STORAGE } from "@/settings/browser-storage";
 import { generateId } from "@/utils/utils";
-import { CookiesPageSEO } from "../../components/seo/seo-wrapper";
 
 const CookiesPage: React.FC = () => {
   const { t } = useTranslation();

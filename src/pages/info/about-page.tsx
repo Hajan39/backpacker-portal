@@ -2,8 +2,8 @@ import { Briefcase, Car, Shield, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { FeatureGrid } from "@/components/common/feature-card";
 import { PageHeader } from "@/components/common/page-header";
+import { AboutPageSEO } from "@/components/seo/seo-wrapper";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
-import { AboutPageSEO } from "../../components/seo/seo-wrapper";
 
 const AboutPage: React.FC = () => {
   const { t } = useTranslation();

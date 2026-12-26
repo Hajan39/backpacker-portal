@@ -7,7 +7,7 @@ Production: <https://www.backpackerportal.com>.
 
 ## Architecture
 
-- **SPA**: React 19, Vite 7, TanStack Router and Query, Tailwind v4, i18next.
+- **SPA**: React 19, Vite 8, TanStack Router and Query, Tailwind v4, i18next.
 - **Data**: the SPA talks to Supabase (Postgres, Auth, Storage, Realtime)
   directly. Row level security is the access boundary.
 - **Vercel edge functions** (`api/`): meta tags for detail pages
@@ -49,6 +49,7 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_MEASUREMENT_ID` or `VITE_GA_MEASUREMENT_ID` | Google Analytics property override. |
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
+| `VITE_DISABLED_FEATURES` | Features to switch off, such as `rides,employers`; see `src/settings/features.ts`. |
 
 `/admin/setup` shows a signed-in admin what is still missing, with the steps. It
 says only whether a value is set.
@@ -84,7 +85,7 @@ themselves.
 `SUPABASE_SERVICE_ROLE_KEY`, `IMPORT_AUTHOR_ID`, `SITE_URL`, `ADZUNA_APP_ID`,
 `ADZUNA_APP_KEY`.
 
-**Local tooling**: `ANALYZE`, `PW_CHROMIUM_PATH`, `CI`.
+**Local tooling**: `ANALYZE`, `PW_CHROMIUM_PATH`, `PW_PORT`, `MIGRATIONS_BASE`, `CI`.
 
 ## Commands
 
@@ -94,17 +95,24 @@ themselves.
 | `npm run build` | Type-check and production build into `dist/` |
 | `npm run preview` | Serve the built app |
 | `ANALYZE=1 npm run build` | Also write `node_modules/.cache/bundle-stats.html` |
-| `npx biome check .` | Lint and format check (`npm run format` fixes) |
-| `npm run tsc` / `npm run tsc:api` | Type-check `src/` / `api/` |
-| `npm run test:run` | Unit tests (Vitest) |
-| `npm run e2e:smoke` | Browser smoke tests on the build, backend mocked |
-| `npm run e2e:signed-in` | Sign-in, jobs, messages, sales and feedback on a local Supabase (`scripts/e2e/start-supabase.sh`; runs in CI) |
-| `npm run e2e` | Same as `e2e:smoke` (see `tests/e2e/README.md`) |
+| `npm run check` | Lint, format, types and unit tests |
+| `npm run lint` / `npm run format:check` | Biome (`npm run lint:fix`, `npm run format` fix) |
+| `npm run typecheck` | Type-check `src/`, `api/`, `scripts/` and `tests/e2e/` |
+| `npm test` | Unit tests (Vitest); `npm run test:watch` watches |
+| `npm run test:e2e` | Browser smoke tests on the build, backend mocked (see `tests/e2e/README.md`) |
+| `npm run verify` | All of the above with the build |
+| `npm run db:start` | Local database in Docker, without data; see [docs/development-standard.md](docs/development-standard.md) |
+| `npm run test:e2e:signed-in` | Sign-in, jobs, messages, sales and feedback on a local Supabase (`scripts/e2e/start-supabase.sh`; runs in CI) |
 
-`scripts/` has its own `package.json` per tool and is not covered by the root
-type-check.
+The importers and the backup have their own `package.json`.
+
+The rules for changing the code are in [AGENTS.md](AGENTS.md).
 
 ## Deployment
+
+The free plan of Vercel allows 100 deployments a day, previews included. Branches
+`claude/*` and `dependabot/*` therefore get no preview, see `git.deploymentEnabled`
+in `vercel.json`. To look at one of them on a phone, add its name there with `true`.
 
 - Pushing to `main` deploys to Vercel (`vercel.json`: rewrites, headers, crons).
 - Pushing a change under `supabase/migrations/**` to `main` runs

@@ -706,10 +706,10 @@ Detail nabídky je veřejný. Importované nabídky se vyřizují externím odka
 npm run dev
 
 # V druhém terminálu - spustit všechny E2E testy
-npm run e2e
+npm run test:e2e
 
 # Spustit s UI pro debugging
-npm run e2e:ui
+npm run test:e2e:ui
 
 # Spustit konkrétní test soubor
 npx playwright test tests/e2e/auth.spec.ts

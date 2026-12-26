@@ -1555,7 +1555,6 @@
     "error": {
       "dismiss": "오류 메시지 닫기"
     },
-    "loadingSpinner": "로딩 표시",
     "modal": {
       "close": "닫기"
     },
@@ -1584,7 +1583,6 @@
     "warningIcon": "경고 아이콘",
     "brandLogo": "BackpackerPortal 로고",
     "languageSelector": "언어 선택",
-    "userAvatar": "사용자 아바타",
     "userMenu": "사용자 메뉴",
     "carousel": {
       "label": "캐러셀",

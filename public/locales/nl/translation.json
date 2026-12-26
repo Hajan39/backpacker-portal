@@ -1555,7 +1555,6 @@
     "error": {
       "dismiss": "Foutmelding sluiten"
     },
-    "loadingSpinner": "Laadindicator",
     "modal": {
       "close": "Sluiten"
     },
@@ -1584,7 +1583,6 @@
     "warningIcon": "Waarschuwingspictogram",
     "brandLogo": "BackpackerPortal-logo",
     "languageSelector": "Taalkeuze",
-    "userAvatar": "Gebruikersavatar",
     "userMenu": "Gebruikersmenu",
     "carousel": {
       "label": "carrousel",

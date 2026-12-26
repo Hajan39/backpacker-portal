@@ -1,7 +1,7 @@
 // User types for profile management
 // Note: Use Tables<'users'> from database.types.ts directly
 
-import type { Tables, TablesInsert, TablesUpdate } from "../settings/supabase";
+import type { Tables, TablesInsert, TablesUpdate } from "@/settings/supabase";
 
 // Type aliases for easier migration
 export type User = Tables<"users">;

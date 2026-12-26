@@ -59,6 +59,65 @@
   },
   "overrides": [
     {
+      // docs/ui-rules.md and src/AGENTS.md
+      "includes": ["src/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": {
+              "level": "error",
+              "options": { "allow": ["error", "warn"] }
+            }
+          },
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "../**",
+                      "!**/api/_guides",
+                      "!**/public/locales/**"
+                    ],
+                    "message": "Import from another folder with @/."
+                  },
+                  {
+                    "group": ["@radix-ui/**"],
+                    "message": "Use the component from @/components/ui."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/components/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "../**",
+                      "!**/api/_guides",
+                      "!**/public/locales/**"
+                    ],
+                    "message": "Import from another folder with @/."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "includes": ["src/contexts/context-factory.tsx"],
       "linter": {
         "rules": {

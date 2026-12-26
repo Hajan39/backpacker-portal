@@ -1555,7 +1555,6 @@
     "error": {
       "dismiss": "关闭错误提示"
     },
-    "loadingSpinner": "加载动画",
     "modal": {
       "close": "关闭"
     },
@@ -1584,7 +1583,6 @@
     "warningIcon": "警告图标",
     "brandLogo": "BackpackerPortal 标志",
     "languageSelector": "语言选择",
-    "userAvatar": "用户头像",
     "userMenu": "用户菜单",
     "carousel": {
       "label": "轮播",

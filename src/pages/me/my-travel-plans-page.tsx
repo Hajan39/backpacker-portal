@@ -17,9 +17,9 @@ import { useTranslation } from "react-i18next";
 import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { InviteNudge } from "@/components/invite/invite-nudge";
+import { MyTravelPlansPageSEO } from "@/components/seo/seo-wrapper";
 import type { TravelPlan } from "@/types/travel";
 import { formatDate } from "@/utils/format-date";
-import { MyTravelPlansPageSEO } from "../../components/seo/seo-wrapper";
 
 const MyTravelPlansPage: React.FC = () => {
   const { t } = useTranslation();

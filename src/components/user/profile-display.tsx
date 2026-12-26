@@ -10,9 +10,9 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { formatDate } from "@/utils/format-date";
 import { socialLink } from "@/utils/social-link";
-import { LoadingSpinner } from "../common/loading-spinner";
 
 type ProfileDisplayProps = {
   onEdit?: () => void;

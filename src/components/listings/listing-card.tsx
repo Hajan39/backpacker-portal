@@ -3,19 +3,19 @@ import { Calendar, Eye, ImageOff, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { BoostLink } from "@/components/boost/boost-link";
 import { TopBadge } from "@/components/boost/top-badge";
+import { FavoriteButton } from "@/components/common/favorite-button";
+import { PriceDisplay } from "@/components/common/price-display";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { analyticsService } from "@/services/analytics/analytics-service";
+import type { ListingWithDetails } from "@/types/listings";
 import { type CurrencyCode, formatPrice } from "@/utils/currency";
 import {
   getListingCategoryLabel,
   getListingConditionLabel,
 } from "@/utils/listing-labels";
-import type { ListingWithDetails } from "../../types/listings";
-import { FavoriteButton } from "../common/favorite-button";
-import { PriceDisplay } from "../common/price-display";
-import { Badge } from "../ui/badge";
 
 type ListingCardProps = {
   listing: ListingWithDetails;

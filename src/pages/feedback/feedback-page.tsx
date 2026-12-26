@@ -4,13 +4,13 @@ import { Button } from "@ui/button";
 import { ChevronDown, ChevronUp, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
 import { PageHeader } from "@/components/common/page-header";
+import FeedbackDetailModal from "@/components/feedback/feedback-detail-modal-lazy";
+import FeedbackList from "@/components/feedback/feedback-list";
+import { FeedbackPageSEO } from "@/components/seo/seo-wrapper";
 import type { Feedback } from "@/types/feedback";
 import { canSubmitFeedback } from "@/utils/auth-utils";
-import GuestRestrictionBanner from "../../components/common/guest-restriction-banner";
-import FeedbackDetailModal from "../../components/feedback/feedback-detail-modal-lazy";
-import FeedbackList from "../../components/feedback/feedback-list";
-import { FeedbackPageSEO } from "../../components/seo/seo-wrapper";
 
 type FeedbackPageProps = {
   className?: string;

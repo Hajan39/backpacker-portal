@@ -15,11 +15,11 @@ import {
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { useAppForm } from "@/components/forms/form-context";
 import { PHOTO_TYPES, uploadPhoto } from "@/services/photos-service";
 import type { UserProfile } from "@/types/user";
 import { sanitizeTags, sanitizeText } from "@/utils/sanitization";
 import { showToast } from "@/utils/toast";
-import { useAppForm } from "../form-context";
 import { LocationSelect } from "./location-select";
 
 type ProfileFormProps = {

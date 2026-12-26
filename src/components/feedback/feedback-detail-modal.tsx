@@ -8,8 +8,13 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import type { FeedbackWithDetails } from "../../types/feedback";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import type { FeedbackWithDetails } from "@/types/feedback";
 
 type FeedbackDetailModalProps = {
   feedback: FeedbackWithDetails | null;

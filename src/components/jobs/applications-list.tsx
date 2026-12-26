@@ -1,9 +1,6 @@
-import type {
-  ApplicationStatus,
-  ApplicationWithDetails,
-} from "../../types/jobs";
-import { ListContainer } from "../common/list-container";
-import { ListItemSkeleton } from "../common/list-skeletons";
+import { ListContainer } from "@/components/common/list-container";
+import { ListItemSkeleton } from "@/components/common/list-skeletons";
+import type { ApplicationStatus, ApplicationWithDetails } from "@/types/jobs";
 import { ApplicationCard } from "./application-card";
 
 type ApplicationsListProps = {

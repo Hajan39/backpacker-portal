@@ -1868,7 +1868,6 @@
     "error": {
       "dismiss": "Dismiss error"
     },
-    "loadingSpinner": "Loading spinner",
     "modal": {
       "close": "Close modal"
     },
@@ -1897,7 +1896,6 @@
     "warningIcon": "Warning Icon",
     "brandLogo": "BackpackerPortal logo",
     "languageSelector": "Language selector",
-    "userAvatar": "User avatar",
     "userMenu": "User menu",
     "carousel": {
       "label": "carousel",
