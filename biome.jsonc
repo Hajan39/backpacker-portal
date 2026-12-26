@@ -21,6 +21,7 @@
       "!**/.last-run.json",
       "!src/routeTree.gen.ts",
       "!**/__tests__",
+      "!supabase/templates",
       "!public/countries-sm.json",
       "!src/assets/cities.json"
     ],
