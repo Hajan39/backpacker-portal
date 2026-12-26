@@ -956,7 +956,7 @@
       "noImage": "Pas d'image",
       "pendingTransfer": "Transfert en attente",
       "sold": "Vendu",
-      "view": "Voir"
+      "addPhoto": "Ajouter une photo"
     },
     "create": "Créer une annonce",
     "createNew": "Créer une annonce",
@@ -1149,8 +1149,7 @@
     "stats": {
       "forSale": "En vente",
       "inInventory": "En stock",
-      "sold": "Vendus",
-      "total": "Total"
+      "sold": "Vendus"
     },
     "title": "Marché",
     "categories": {

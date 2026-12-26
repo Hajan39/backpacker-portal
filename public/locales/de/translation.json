@@ -954,7 +954,7 @@
       "noImage": "Kein Bild",
       "pendingTransfer": "Übergabe offen",
       "sold": "Verkauft",
-      "view": "Ansehen"
+      "addPhoto": "Foto hinzufügen"
     },
     "create": "Angebot erstellen",
     "createNew": "Anzeige erstellen",
@@ -1147,8 +1147,7 @@
     "stats": {
       "forSale": "Zu verkaufen",
       "inInventory": "Im Bestand",
-      "sold": "Verkauft",
-      "total": "Gesamt"
+      "sold": "Verkauft"
     },
     "title": "Markt",
     "categories": {

@@ -954,7 +954,7 @@
       "noImage": "画像なし",
       "pendingTransfer": "譲渡手続き中",
       "sold": "売り切れ",
-      "view": "見る"
+      "addPhoto": "写真を追加"
     },
     "create": "出品する",
     "createNew": "出品する",
@@ -1147,8 +1147,7 @@
     "stats": {
       "forSale": "販売中",
       "inInventory": "保管中",
-      "sold": "売却済み",
-      "total": "合計"
+      "sold": "売却済み"
     },
     "title": "売買",
     "categories": {

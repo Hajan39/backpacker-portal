@@ -958,7 +958,7 @@
       "noImage": "Brak zdjęcia",
       "pendingTransfer": "Przekazanie w toku",
       "sold": "Sprzedane",
-      "view": "Zobacz"
+      "addPhoto": "Dodaj zdjęcie"
     },
     "create": "Dodaj ogłoszenie",
     "createNew": "Dodaj ogłoszenie",
@@ -1151,8 +1151,7 @@
     "stats": {
       "forSale": "Na sprzedaż",
       "inInventory": "W magazynie",
-      "sold": "Sprzedane",
-      "total": "Łącznie"
+      "sold": "Sprzedane"
     },
     "title": "Rynek",
     "categories": {

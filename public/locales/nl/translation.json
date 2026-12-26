@@ -954,7 +954,7 @@
       "noImage": "Geen afbeelding",
       "pendingTransfer": "Overdracht loopt",
       "sold": "Verkocht",
-      "view": "Bekijken"
+      "addPhoto": "Foto toevoegen"
     },
     "create": "Advertentie plaatsen",
     "createNew": "Advertentie plaatsen",
@@ -1147,8 +1147,7 @@
     "stats": {
       "forSale": "Te koop",
       "inInventory": "In voorraad",
-      "sold": "Verkocht",
-      "total": "Totaal"
+      "sold": "Verkocht"
     },
     "title": "Markt",
     "categories": {

@@ -954,7 +954,7 @@
       "noImage": "No image",
       "pendingTransfer": "Pending Transfer",
       "sold": "Sold",
-      "view": "View"
+      "addPhoto": "Add a photo"
     },
     "create": "Create Listing",
     "createNew": "Create Listing",
@@ -1147,8 +1147,7 @@
     "stats": {
       "forSale": "For Sale",
       "inInventory": "In Inventory",
-      "sold": "Sold",
-      "total": "Total"
+      "sold": "Sold"
     },
     "title": "Market",
     "categories": {

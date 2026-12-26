@@ -1,5 +1,5 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import {
   ChevronDown,
   Facebook,
@@ -13,6 +13,8 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import { NewsletterSignup } from "@/components/common/newsletter-signup";
 import { perkLabel } from "@/components/jobs/labels";
+import { isMemberPage } from "@/hooks/use-leave-member-page";
+import { cn } from "@/lib/utils";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { canAccessCommunity, canSubmitFeedback } from "@/utils/auth-utils";
 import { countryName } from "@/utils/job-format";
@@ -41,6 +43,9 @@ const Footer: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { currentUser } = useAuth();
 
+  const memberPage = useLocation({
+    select: ({ pathname }) => isMemberPage(pathname),
+  });
   const areas = useMainAreas();
   // The tabs at the bottom of a phone lead to the main parts.
   const mobileLinks = [
@@ -245,11 +250,18 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Newsletter / job alerts email capture */}
-        <NewsletterSignup />
+        {/* On a phone a member's own page ends with its content. */}
+        <div className={cn(memberPage && "max-md:hidden")}>
+          <NewsletterSignup />
+        </div>
 
         {/* Compact link row on phones */}
-        <ul className="mt-4 flex flex-wrap gap-x-4 border-night-line border-t pt-2 text-sm md:hidden">
+        <ul
+          className={cn(
+            "grid grid-cols-2 gap-x-4 text-sm md:hidden",
+            !memberPage && "mt-4 border-night-line border-t pt-2"
+          )}
+        >
           {mobileLinks.map((link) => (
             <li key={link.label}>
               <Link
@@ -264,7 +276,12 @@ const Footer: React.FC = () => {
         </ul>
 
         {/* Closed, but the links are in the page for search engines. */}
-        <details className="group mt-4 border-night-line border-t pt-2 text-sm">
+        <details
+          className={cn(
+            "group mt-4 border-night-line border-t pt-2 text-sm",
+            memberPage && "max-md:hidden"
+          )}
+        >
           <summary className="flex min-h-11 w-fit cursor-pointer items-center gap-1 text-night-muted hover:text-white">
             {t("footer.popular", "Popular job searches")}
             <ChevronDown
@@ -290,7 +307,8 @@ const Footer: React.FC = () => {
           </ul>
         </details>
 
-        <ThemePicker className="mt-6 text-night-muted" />
+        {/* On a phone it is in the menu. */}
+        <ThemePicker className="mt-6 text-night-muted max-md:hidden" />
 
         {/* Bottom Bar */}
         <div className="mt-2 text-night-muted md:mt-8 md:border-night-line md:border-t md:pt-6">
