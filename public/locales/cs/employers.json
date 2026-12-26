@@ -32,13 +32,13 @@
     "conditions": "Pracovní podmínky",
     "accommodation": "Ubytování",
     "wouldReturn": "Šli byste tam pracovat znovu",
-    "wouldReturnShare": "Znovu by tam šlo pracovat: {{yes}} z {{total}}",
+    "wouldReturnShare": "Znovu by tam pracovalo: {{yes}} z {{total}}",
     "yes": "Ano",
     "no": "Ne"
   },
   "detail": {
     "back": "Všichni zaměstnavatelé",
-    "edit": "Upravit vaši recenzi",
+    "edit": "Upravit svou recenzi",
     "notFoundTitle": "Žádné zveřejněné recenze",
     "notFoundText": "O tomto zaměstnavateli zatím není zveřejněná žádná recenze.",
     "seoDescription": "Cestovatelé popisují, jaké to bylo pracovat v podniku {{name}} ({{town}}).",

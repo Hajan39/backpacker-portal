@@ -37,7 +37,7 @@ function Facts({ member }: { member: MemberDetail }) {
       `${member.reports.total}, z toho otevřených ${member.reports.open}`,
     ],
     ["Sám nahlásil", String(member.reports_sent)],
-    ["Rozjednané obchody a půjčky", String(member.open_deals)],
+    ["Rozjednané obchody a zapůjčení", String(member.open_deals)],
   ];
   return (
     <Card className="gap-4 p-4">
