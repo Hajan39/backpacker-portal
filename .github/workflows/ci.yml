@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Migrations are compared with main.
 
       - uses: actions/setup-node@v7
         with:
@@ -30,17 +32,11 @@ jobs:
 
       - run: npm ci
 
-      - name: Biome check
-        run: npx @biomejs/biome check
-
-      - name: TypeScript check
-        run: npm run tsc
-
-      - name: TypeScript check (api)
-        run: npm run tsc:api
-
-      - name: TypeScript check (scripts)
-        run: npm run tsc:scripts
+      - name: Lint, format, types, order of migrations
+        run: npm run check:ci
+        env:
+          # A pull request is compared with main, a push with what was there before.
+          MIGRATIONS_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
 
   test:
     name: Unit Tests
@@ -60,7 +56,32 @@ jobs:
       - run: npm ci
 
       - name: Run tests
-        run: npm run test:run
+        run: npm run test:coverage
+
+  database:
+    name: Database
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+
+      - run: npm ci
+
+      # Built from the repository alone: no secrets, no data, no live project.
+      - name: Build the database from the schema and the migrations
+        run: npm run db:start
+
+      - run: npm run db:lint
+
+      - run: npm run db:test
+
+      - name: The generated types match
+        run: npm run db:types -- --check
 
   build:
     name: Build
@@ -102,4 +123,4 @@ jobs:
 
       # Builds the app with mock Supabase settings, so no secrets are needed.
       - name: Run smoke tests
-        run: npm run e2e:smoke
+        run: npm run test:e2e

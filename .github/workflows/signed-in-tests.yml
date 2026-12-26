@@ -79,7 +79,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run the tests
-        run: npm run e2e:signed-in
+        run: npm run test:e2e:signed-in
 
       - name: Database errors
         if: failure()
