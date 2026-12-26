@@ -58,7 +58,7 @@ setTimeout(function(){boot.remove()},15000)})()`;
 const TEMPLATE = `<template id="boot-template"><div id="boot-screen" class="fixed inset-0 z-60 overflow-hidden bg-page-wash">
 <div class="border-border border-b bg-card"><div class="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 md:h-16 lg:px-8"><img alt="" class="h-8 w-8 rounded-lg" height="32" src="/icons/icon.svg" width="32"><span class="whitespace-nowrap font-semibold text-base text-foreground tracking-tight sm:text-lg">Backpacker <span class="text-primary">Portal</span></span></div></div>
 <div class="mx-auto max-w-7xl pb-4 sm:px-6 sm:pt-4 lg:px-8"><div class="relative isolate overflow-hidden bg-night sm:rounded-xl">
-<img alt="" class="-z-20 absolute inset-0 size-full object-cover object-[50%_35%]" height="768" src="/images/mountains.webp" width="1024"><div class="-z-10 absolute inset-0 bg-linear-to-b from-night/80 to-night/30 sm:bg-linear-to-r sm:via-night/60 sm:to-night/0"></div>
+<img alt="" class="-z-20 absolute inset-0 size-full object-cover object-[50%_35%]" height="768" src="/images/mountains.webp" width="1024"><div class="-z-10 absolute inset-0 bg-linear-to-b from-night/80 to-night/40 xl:bg-linear-to-r xl:via-night/60 xl:to-night/0"></div>
 <div class="px-4 pt-8 pb-5 sm:px-10 sm:pt-20 sm:pb-10">
 <p aria-level="1" role="heading" class="max-w-2xl text-balance font-semibold text-3xl text-white tracking-tight sm:text-5xl"><span data-t="h"></span> <span class="text-night-accent" data-t="a"></span></p>
 <p class="mt-3 max-w-xl text-pretty text-base text-white/90 sm:text-lg" data-t="s"></p>
