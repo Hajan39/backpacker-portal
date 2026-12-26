@@ -2100,6 +2100,26 @@ export type Database = {
         Update: { name?: string; phone?: string; note?: string | null };
         Relationships: [];
       };
+      travel_plan_finances: {
+        Row: {
+          plan_id: string;
+          currency: string;
+          estimated_total: number | null;
+          estimated_per_person: number | null;
+          split_method: string;
+          shared_costs: string | null;
+          individual_costs: string | null;
+          deposit_amount: number | null;
+          deposit_due: string | null;
+          settlement_note: string | null;
+          public_note: string | null;
+          share_budget: boolean;
+          updated_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       member_experiences: {
         Row: {
           id: string;
@@ -3000,6 +3020,23 @@ export type Database = {
       };
       settle_invites: { Args: never; Returns: number };
       accept_plan_invite: { Args: { p_secret: string }; Returns: string };
+      save_trip_finances: {
+        Args: {
+          p_plan: string;
+          p_currency: string;
+          p_estimated_total?: number | null;
+          p_estimated_per_person?: number | null;
+          p_split_method?: string;
+          p_shared_costs?: string | null;
+          p_individual_costs?: string | null;
+          p_deposit_amount?: number | null;
+          p_deposit_due?: string | null;
+          p_settlement_note?: string | null;
+          p_public_note?: string | null;
+          p_share_budget?: boolean;
+        };
+        Returns: undefined;
+      };
       shared_trip: { Args: { p_secret: string }; Returns: Json };
       leave_travel_plan: { Args: { p_plan_id: string }; Returns: undefined };
       my_blocked_members: {
