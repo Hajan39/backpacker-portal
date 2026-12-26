@@ -9,7 +9,7 @@ import { bootScreen } from "./scripts/build/boot-screen";
 const REACT_VENDOR = /node_modules\/(react|react-dom|scheduler)\//;
 
 // https://vitejs.dev/config/
-export default defineConfig(({ command }) => ({
+export default defineConfig({
   define: {
     // Vercel exposes the commit under an unprefixed name; used as Sentry release.
     "import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA": JSON.stringify(
@@ -32,6 +32,37 @@ export default defineConfig(({ command }) => ({
       "**/.claude/**",
       "**/*.spec.ts",
     ],
+    coverage: {
+      provider: "v8",
+      include: [
+        "src/services/**/*.{ts,tsx}",
+        "src/utils/**/*.{ts,tsx}",
+        "api/**/*.ts",
+      ],
+      exclude: [
+        "**/*.test.ts",
+        "**/__tests__/**",
+        "api/_notification-texts.ts",
+      ],
+      reporter: ["text-summary", "json-summary"],
+      reportsDirectory: "node_modules/.cache/coverage",
+      // Just under what was measured on 26 December 2026. Only raise them.
+      thresholds: {
+        "api/**": { lines: 89, statements: 89, functions: 91, branches: 76 },
+        "src/services/**": {
+          lines: 40,
+          statements: 40,
+          functions: 39,
+          branches: 37,
+        },
+        "src/utils/**": {
+          lines: 66,
+          statements: 66,
+          functions: 66,
+          branches: 63,
+        },
+      },
+    },
   },
   plugins: [
     tailwindcss(),
@@ -42,14 +73,6 @@ export default defineConfig(({ command }) => ({
     react(),
     bootScreen(),
   ],
-  // Production only: keep console.error/warn, and leave dev output untouched.
-  esbuild:
-    command === "build"
-      ? {
-          drop: ["debugger"],
-          pure: ["console.log", "console.debug", "console.info"],
-        }
-      : {},
   resolve: {
     alias: {
       "@ui": resolve(__dirname, "src/components/ui"),
@@ -82,6 +105,10 @@ export default defineConfig(({ command }) => ({
       polyfill: false,
     },
     rollupOptions: {
+      // Leave notes for developers out of the build, keep errors and warnings.
+      treeshake: {
+        manualPureFunctions: ["console.log", "console.debug", "console.info"],
+      },
       output: {
         // Stable vendor chunks: app deploys no longer invalidate the cached
         // framework code, and the browser downloads them in parallel.
@@ -113,4 +140,4 @@ export default defineConfig(({ command }) => ({
         : [],
     },
   },
-}));
+});

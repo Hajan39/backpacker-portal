@@ -5,8 +5,9 @@ import { defineConfig, devices } from "@playwright/test";
  * No secrets and no live data, so they are deterministic and safe on any PR.
  *
  * PW_CHROMIUM_PATH: optional local override for a preinstalled browser.
+ * PW_PORT: another port, when something else runs on this one.
  */
-const PORT = 4174;
+const PORT = Number(process.env.PW_PORT ?? 4174);
 const executablePath = process.env.PW_CHROMIUM_PATH;
 
 export default defineConfig({
