@@ -41,12 +41,12 @@ select is_empty($$
       where i.indrelid = c.conrelid and i.indkey[0] = c.conkey[1])
 $$, 'every foreign key has an index');
 
--- Old tables got every right by default. The API has no way to truncate, so the
--- number is only not allowed to grow. Lower it when a migration takes some away.
-select cmp_ok((
+-- Row level security does not stop an emptying of a table.
+select is((
   select count(*)::int from information_schema.role_table_grants t
-  where t.table_schema = 'public' and t.grantee = 'anon' and t.privilege_type = 'TRUNCATE'
-), '<=', 30, 'no further table lets a guest truncate it');
+  where t.table_schema = 'public' and t.grantee in ('anon', 'authenticated')
+    and t.privilege_type in ('TRUNCATE', 'REFERENCES', 'TRIGGER')
+), 0, 'visitors cannot truncate a table, nor add triggers or foreign keys');
 
 select * from finish();
 rollback;
