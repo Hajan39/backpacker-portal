@@ -1,18 +1,29 @@
-// Writes api/_notification-texts.ts: the few translations api/notify.ts needs,
+// Writes api/_notification-texts.ts: the few translations e-mails and push need,
 // taken from the website's own files, which are too big for an edge function.
-// Run it after changing "activity" in public/locales; a unit test checks it.
+// Run it after changing "activity" or the names of jobs in public/locales; a unit test checks it.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const LOCALES = "public/locales";
 
+const prefixed = (name, texts) =>
+  Object.fromEntries(
+    Object.entries(texts).map(([key, text]) => [`${name}_${key}`, text])
+  );
+
 export function collectNotificationTexts() {
   const all = {};
   for (const language of readdirSync(LOCALES).sort()) {
-    const { activity } = JSON.parse(
+    const { activity, jobs } = JSON.parse(
       readFileSync(`${LOCALES}/${language}/translation.json`, "utf8")
     );
     const { email, push: _push, ...kinds } = activity;
-    all[language] = { ...kinds, ...email };
+    all[language] = {
+      ...kinds,
+      ...email,
+      ...prefixed("perk", jobs.perks),
+      ...prefixed("category", jobs.categories),
+      ...prefixed("per", jobs.pay.period),
+    };
   }
   return all;
 }

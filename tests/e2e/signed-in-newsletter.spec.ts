@@ -187,3 +187,35 @@ test("concurrent anonymous requests create only one subscription", async () => {
   );
   expect(rows).toHaveLength(1);
 });
+
+test("the digest finds the language of a member and of a guest", async () => {
+  const reader = await member("Newsletter reader");
+  await must(
+    reader.db
+      .from("member_contact")
+      .upsert({ user_id: reader.id, language: "de" }, { onConflict: "user_id" })
+      .select("user_id")
+  );
+  const guest = email("language");
+  await subscriber(guest, { language: "cs" });
+  await reader.db.rpc("subscribe_newsletter", { p_email: reader.email });
+
+  // The same question api/send-job-alerts.ts asks.
+  const rows = await must(
+    admin()
+      .from("newsletter_subscribers")
+      .select("email, language, member:users(contact:member_contact(language))")
+      .in("email", [guest, reader.email])
+  );
+  expect(rows).toHaveLength(2);
+  expect(rows).toEqual(
+    expect.arrayContaining([
+      { email: guest, language: "cs", member: null },
+      {
+        email: reader.email,
+        language: null,
+        member: { contact: { language: "de" } },
+      },
+    ])
+  );
+});

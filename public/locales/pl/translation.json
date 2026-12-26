@@ -1728,12 +1728,17 @@
     "application_status": "Twoja aplikacja na „{{title}}” ma nowy status",
     "email": {
       "open": "Otwórz",
-      "reason": "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
+      "reason": "Dostajesz tego e-maila, bo masz konto w Backpacker Portal.",
       "stop": "Nie wysyłaj mi tych e-maili",
       "confirm_title": "Potwierdź powiadomienia o pracy",
       "confirm_text": "Ktoś, zapewne Ty, zamówił na ten adres cotygodniowe powiadomienia o pracy. Jeśli to nie Ty, nic nie rób.",
       "confirm_action": "Potwierdź",
-      "confirm_done": "Gotowe. Nowe oferty otrzymasz raz w tygodniu."
+      "confirm_done": "Gotowe. Nowe oferty otrzymasz raz w tygodniu.",
+      "digest_title": "Nowe oferty pracy w tym tygodniu",
+      "digest_intro": "Praca sezonowa i working holiday dla podróżujących.",
+      "digest_search": "Twoje wyszukiwanie: {{title}}",
+      "digest_all": "Zobacz wszystkie oferty",
+      "digest_reason": "Dostajesz tego e-maila, bo zamawiasz oferty pracy w Backpacker Portal."
     },
     "push": {
       "body": "Jest dla ciebie coś nowego",
