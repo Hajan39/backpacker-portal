@@ -12,6 +12,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SplatRouteImport } from './routes/$splat'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as AiRouteImport } from './routes/ai'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
@@ -28,6 +29,7 @@ import { Route as AdminImportsRouteImport } from './routes/admin/imports'
 import { Route as AdminLogRouteImport } from './routes/admin/log'
 import { Route as AdminMessagesRouteImport } from './routes/admin/messages'
 import { Route as AdminReportsRouteImport } from './routes/admin/reports'
+import { Route as AdminSecurityRouteImport } from './routes/admin/security'
 import { Route as AdminSetupRouteImport } from './routes/admin/setup'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
@@ -120,6 +122,11 @@ const SplatRoute = SplatRouteImport.update({
   path: '/$splat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AiRoute = AiRouteImport.update({
   id: '/ai',
   path: '/ai',
@@ -161,59 +168,64 @@ const SavedRoute = SavedRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/admin/',
-  path: '/admin/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminBoostsRoute = AdminBoostsRouteImport.update({
-  id: '/admin/boosts',
-  path: '/admin/boosts',
-  getParentRoute: () => rootRouteImport,
+  id: '/boosts',
+  path: '/boosts',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminContentRoute = AdminContentRouteImport.update({
-  id: '/admin/content',
-  path: '/admin/content',
-  getParentRoute: () => rootRouteImport,
+  id: '/content',
+  path: '/content',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminEmployerChecksRoute = AdminEmployerChecksRouteImport.update({
-  id: '/admin/employer-checks',
-  path: '/admin/employer-checks',
-  getParentRoute: () => rootRouteImport,
+  id: '/employer-checks',
+  path: '/employer-checks',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminEmployerReviewsRoute = AdminEmployerReviewsRouteImport.update({
-  id: '/admin/employer-reviews',
-  path: '/admin/employer-reviews',
-  getParentRoute: () => rootRouteImport,
+  id: '/employer-reviews',
+  path: '/employer-reviews',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminFeedbackRoute = AdminFeedbackRouteImport.update({
-  id: '/admin/feedback',
-  path: '/admin/feedback',
-  getParentRoute: () => rootRouteImport,
+  id: '/feedback',
+  path: '/feedback',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminImportsRoute = AdminImportsRouteImport.update({
-  id: '/admin/imports',
-  path: '/admin/imports',
-  getParentRoute: () => rootRouteImport,
+  id: '/imports',
+  path: '/imports',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminLogRoute = AdminLogRouteImport.update({
-  id: '/admin/log',
-  path: '/admin/log',
-  getParentRoute: () => rootRouteImport,
+  id: '/log',
+  path: '/log',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminMessagesRoute = AdminMessagesRouteImport.update({
-  id: '/admin/messages',
-  path: '/admin/messages',
-  getParentRoute: () => rootRouteImport,
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminReportsRoute = AdminReportsRouteImport.update({
-  id: '/admin/reports',
-  path: '/admin/reports',
-  getParentRoute: () => rootRouteImport,
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminSecurityRoute = AdminSecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminSetupRoute = AdminSetupRouteImport.update({
-  id: '/admin/setup',
-  path: '/admin/setup',
-  getParentRoute: () => rootRouteImport,
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth/callback',
@@ -485,14 +497,14 @@ const LangGuidesSlugRoute = LangGuidesSlugRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminMembersIndexRoute = AdminMembersIndexRouteImport.update({
-  id: '/admin/members/',
-  path: '/admin/members/',
-  getParentRoute: () => rootRouteImport,
+  id: '/members/',
+  path: '/members/',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminMembersIdRoute = AdminMembersIdRouteImport.update({
-  id: '/admin/members/$id',
-  path: '/admin/members/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/members/$id',
+  path: '/members/$id',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const MarketplaceJobsIndexLazyRoute =
   MarketplaceJobsIndexLazyRouteImport.update({
@@ -592,6 +604,7 @@ const TravelLogsLogIdEditRoute = TravelLogsLogIdEditRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
+  '/admin': typeof AdminRouteRouteWithChildren
   '/$splat': typeof SplatRoute
   '/ai': typeof AiRoute
   '/feedback': typeof FeedbackRoute
@@ -610,6 +623,7 @@ export interface FileRoutesByFullPath {
   '/admin/log': typeof AdminLogRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/reports': typeof AdminReportsRoute
+  '/admin/security': typeof AdminSecurityRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
@@ -701,6 +715,7 @@ export interface FileRoutesByTo {
   '/admin/log': typeof AdminLogRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/reports': typeof AdminReportsRoute
+  '/admin/security': typeof AdminSecurityRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
@@ -772,6 +787,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexLazyRoute
+  '/admin': typeof AdminRouteRouteWithChildren
   '/$splat': typeof SplatRoute
   '/ai': typeof AiRoute
   '/feedback': typeof FeedbackRoute
@@ -790,6 +806,7 @@ export interface FileRoutesById {
   '/admin/log': typeof AdminLogRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/reports': typeof AdminReportsRoute
+  '/admin/security': typeof AdminSecurityRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
@@ -866,6 +883,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/$splat'
     | '/ai'
     | '/feedback'
@@ -884,6 +902,7 @@ export interface FileRouteTypes {
     | '/admin/log'
     | '/admin/messages'
     | '/admin/reports'
+    | '/admin/security'
     | '/admin/setup'
     | '/auth/callback'
     | '/auth/reset-password'
@@ -975,6 +994,7 @@ export interface FileRouteTypes {
     | '/admin/log'
     | '/admin/messages'
     | '/admin/reports'
+    | '/admin/security'
     | '/admin/setup'
     | '/auth/callback'
     | '/auth/reset-password'
@@ -1045,6 +1065,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/$splat'
     | '/ai'
     | '/feedback'
@@ -1063,6 +1084,7 @@ export interface FileRouteTypes {
     | '/admin/log'
     | '/admin/messages'
     | '/admin/reports'
+    | '/admin/security'
     | '/admin/setup'
     | '/auth/callback'
     | '/auth/reset-password'
@@ -1138,6 +1160,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexLazyRoute: typeof IndexLazyRoute
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
   SplatRoute: typeof SplatRoute
   AiRoute: typeof AiRoute
   FeedbackRoute: typeof FeedbackRoute
@@ -1147,16 +1170,6 @@ export interface RootRouteChildren {
   SavedRoute: typeof SavedRoute
   CommunityLazyRoute: typeof CommunityLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
-  AdminBoostsRoute: typeof AdminBoostsRoute
-  AdminContentRoute: typeof AdminContentRoute
-  AdminEmployerChecksRoute: typeof AdminEmployerChecksRoute
-  AdminEmployerReviewsRoute: typeof AdminEmployerReviewsRoute
-  AdminFeedbackRoute: typeof AdminFeedbackRoute
-  AdminImportsRoute: typeof AdminImportsRoute
-  AdminLogRoute: typeof AdminLogRoute
-  AdminMessagesRoute: typeof AdminMessagesRoute
-  AdminReportsRoute: typeof AdminReportsRoute
-  AdminSetupRoute: typeof AdminSetupRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   CommunityUidRoute: typeof CommunityUidRoute
@@ -1195,7 +1208,6 @@ export interface RootRouteChildren {
   TravelLogsCreateLazyRoute: typeof TravelLogsCreateLazyRoute
   UserProfileLazyRoute: typeof UserProfileLazyRoute
   UserTravelLogsLazyRoute: typeof UserTravelLogsLazyRoute
-  AdminIndexRoute: typeof AdminIndexRoute
   EmployersIndexRoute: typeof EmployersIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
   QuestionsIndexRoute: typeof QuestionsIndexRoute
@@ -1204,14 +1216,12 @@ export interface RootRouteChildren {
   TravelIndexRoute: typeof TravelIndexRoute
   TripIndexRoute: typeof TripIndexRoute
   LangGuidesSlugRoute: typeof LangGuidesSlugRoute
-  AdminMembersIdRoute: typeof AdminMembersIdRoute
   MeBoostIdRoute: typeof MeBoostIdRoute
   MeRentalsRentalIdRoute: typeof MeRentalsRentalIdRoute
   MeTravelIdRoute: typeof MeTravelIdRoute
   MeTravelCreateRoute: typeof MeTravelCreateRoute
   TravelLogsLogIdEditRoute: typeof TravelLogsLogIdEditRoute
   LangGuidesIndexRoute: typeof LangGuidesIndexRoute
-  AdminMembersIndexRoute: typeof AdminMembersIndexRoute
   MeTravelIndexRoute: typeof MeTravelIndexRoute
 }
 
@@ -1229,6 +1239,13 @@ declare module '@tanstack/react-router' {
       path: '/$splat'
       fullPath: '/$splat'
       preLoaderRoute: typeof SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai': {
@@ -1289,80 +1306,87 @@ declare module '@tanstack/react-router' {
     }
     '/admin/': {
       id: '/admin/'
-      path: '/admin'
+      path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/boosts': {
       id: '/admin/boosts'
-      path: '/admin/boosts'
+      path: '/boosts'
       fullPath: '/admin/boosts'
       preLoaderRoute: typeof AdminBoostsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/content': {
       id: '/admin/content'
-      path: '/admin/content'
+      path: '/content'
       fullPath: '/admin/content'
       preLoaderRoute: typeof AdminContentRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/employer-checks': {
       id: '/admin/employer-checks'
-      path: '/admin/employer-checks'
+      path: '/employer-checks'
       fullPath: '/admin/employer-checks'
       preLoaderRoute: typeof AdminEmployerChecksRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/employer-reviews': {
       id: '/admin/employer-reviews'
-      path: '/admin/employer-reviews'
+      path: '/employer-reviews'
       fullPath: '/admin/employer-reviews'
       preLoaderRoute: typeof AdminEmployerReviewsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/feedback': {
       id: '/admin/feedback'
-      path: '/admin/feedback'
+      path: '/feedback'
       fullPath: '/admin/feedback'
       preLoaderRoute: typeof AdminFeedbackRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/imports': {
       id: '/admin/imports'
-      path: '/admin/imports'
+      path: '/imports'
       fullPath: '/admin/imports'
       preLoaderRoute: typeof AdminImportsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/log': {
       id: '/admin/log'
-      path: '/admin/log'
+      path: '/log'
       fullPath: '/admin/log'
       preLoaderRoute: typeof AdminLogRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/messages': {
       id: '/admin/messages'
-      path: '/admin/messages'
+      path: '/messages'
       fullPath: '/admin/messages'
       preLoaderRoute: typeof AdminMessagesRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/reports': {
       id: '/admin/reports'
-      path: '/admin/reports'
+      path: '/reports'
       fullPath: '/admin/reports'
       preLoaderRoute: typeof AdminReportsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/security': {
+      id: '/admin/security'
+      path: '/security'
+      fullPath: '/admin/security'
+      preLoaderRoute: typeof AdminSecurityRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/setup': {
       id: '/admin/setup'
-      path: '/admin/setup'
+      path: '/setup'
       fullPath: '/admin/setup'
       preLoaderRoute: typeof AdminSetupRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/auth/callback': {
       id: '/auth/callback'
@@ -1723,17 +1747,17 @@ declare module '@tanstack/react-router' {
     }
     '/admin/members/': {
       id: '/admin/members/'
-      path: '/admin/members'
+      path: '/members'
       fullPath: '/admin/members/'
       preLoaderRoute: typeof AdminMembersIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/members/$id': {
       id: '/admin/members/$id'
-      path: '/admin/members/$id'
+      path: '/members/$id'
       fullPath: '/admin/members/$id'
       preLoaderRoute: typeof AdminMembersIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/marketplace/jobs/': {
       id: '/marketplace/jobs/'
@@ -1850,6 +1874,44 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteRouteChildren {
+  AdminBoostsRoute: typeof AdminBoostsRoute
+  AdminContentRoute: typeof AdminContentRoute
+  AdminEmployerChecksRoute: typeof AdminEmployerChecksRoute
+  AdminEmployerReviewsRoute: typeof AdminEmployerReviewsRoute
+  AdminFeedbackRoute: typeof AdminFeedbackRoute
+  AdminImportsRoute: typeof AdminImportsRoute
+  AdminLogRoute: typeof AdminLogRoute
+  AdminMessagesRoute: typeof AdminMessagesRoute
+  AdminReportsRoute: typeof AdminReportsRoute
+  AdminSecurityRoute: typeof AdminSecurityRoute
+  AdminSetupRoute: typeof AdminSetupRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminMembersIdRoute: typeof AdminMembersIdRoute
+  AdminMembersIndexRoute: typeof AdminMembersIndexRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminBoostsRoute: AdminBoostsRoute,
+  AdminContentRoute: AdminContentRoute,
+  AdminEmployerChecksRoute: AdminEmployerChecksRoute,
+  AdminEmployerReviewsRoute: AdminEmployerReviewsRoute,
+  AdminFeedbackRoute: AdminFeedbackRoute,
+  AdminImportsRoute: AdminImportsRoute,
+  AdminLogRoute: AdminLogRoute,
+  AdminMessagesRoute: AdminMessagesRoute,
+  AdminReportsRoute: AdminReportsRoute,
+  AdminSecurityRoute: AdminSecurityRoute,
+  AdminSetupRoute: AdminSetupRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminMembersIdRoute: AdminMembersIdRoute,
+  AdminMembersIndexRoute: AdminMembersIndexRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
 interface MarketplaceJobsRouteChildren {
   MarketplaceJobsJobIdRoute: typeof MarketplaceJobsJobIdRoute
   MarketplaceJobsIndexLazyRoute: typeof MarketplaceJobsIndexLazyRoute
@@ -1928,6 +1990,7 @@ const MeListingsRouteWithChildren = MeListingsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
   SplatRoute: SplatRoute,
   AiRoute: AiRoute,
   FeedbackRoute: FeedbackRoute,
@@ -1937,16 +2000,6 @@ const rootRouteChildren: RootRouteChildren = {
   SavedRoute: SavedRoute,
   CommunityLazyRoute: CommunityLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
-  AdminBoostsRoute: AdminBoostsRoute,
-  AdminContentRoute: AdminContentRoute,
-  AdminEmployerChecksRoute: AdminEmployerChecksRoute,
-  AdminEmployerReviewsRoute: AdminEmployerReviewsRoute,
-  AdminFeedbackRoute: AdminFeedbackRoute,
-  AdminImportsRoute: AdminImportsRoute,
-  AdminLogRoute: AdminLogRoute,
-  AdminMessagesRoute: AdminMessagesRoute,
-  AdminReportsRoute: AdminReportsRoute,
-  AdminSetupRoute: AdminSetupRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   CommunityUidRoute: CommunityUidRoute,
@@ -1985,7 +2038,6 @@ const rootRouteChildren: RootRouteChildren = {
   TravelLogsCreateLazyRoute: TravelLogsCreateLazyRoute,
   UserProfileLazyRoute: UserProfileLazyRoute,
   UserTravelLogsLazyRoute: UserTravelLogsLazyRoute,
-  AdminIndexRoute: AdminIndexRoute,
   EmployersIndexRoute: EmployersIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
   QuestionsIndexRoute: QuestionsIndexRoute,
@@ -1994,14 +2046,12 @@ const rootRouteChildren: RootRouteChildren = {
   TravelIndexRoute: TravelIndexRoute,
   TripIndexRoute: TripIndexRoute,
   LangGuidesSlugRoute: LangGuidesSlugRoute,
-  AdminMembersIdRoute: AdminMembersIdRoute,
   MeBoostIdRoute: MeBoostIdRoute,
   MeRentalsRentalIdRoute: MeRentalsRentalIdRoute,
   MeTravelIdRoute: MeTravelIdRoute,
   MeTravelCreateRoute: MeTravelCreateRoute,
   TravelLogsLogIdEditRoute: TravelLogsLogIdEditRoute,
   LangGuidesIndexRoute: LangGuidesIndexRoute,
-  AdminMembersIndexRoute: AdminMembersIndexRoute,
   MeTravelIndexRoute: MeTravelIndexRoute,
 }
 export const routeTree = rootRouteImport

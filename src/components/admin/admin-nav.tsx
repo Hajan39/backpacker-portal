@@ -16,6 +16,7 @@ const PAGES: [to: string, label: string, waiting?: Waiting][] = [
   ["/admin/boosts", "Placené inzeráty", "payments"],
   ["/admin/imports", "Importované práce"],
   ["/admin/log", "Záznam zásahů"],
+  ["/admin/security", "Zabezpečení"],
   ["/admin/setup", "Nastavení webu"],
 ];
 
@@ -53,7 +54,7 @@ export function AdminNav() {
   });
   return (
     <nav aria-label="Administrace" className="mb-6">
-      {/* Twelve links would fill the screen of a phone. */}
+      {/* Thirteen links would fill the screen of a phone. */}
       <details className="group rounded-xl border bg-card sm:hidden">
         <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 font-medium">
           {current?.[1] ?? "Administrace"}

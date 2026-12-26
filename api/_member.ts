@@ -32,6 +32,17 @@ export async function rows<T>(path: string): Promise<T[]> {
   return (await res.json()) as T[];
 }
 
+/** Read only after the sign-in server accepted the token. */
+function levelOf(token: string): unknown {
+  try {
+    return JSON.parse(
+      Buffer.from(token.split(".")[1], "base64url").toString("utf8")
+    ).aal;
+  } catch {
+    return null;
+  }
+}
+
 export async function memberOf(
   req: Request
 ): Promise<{ id: string; admin: boolean } | null> {
@@ -42,7 +53,9 @@ export async function memberOf(
   const res = await database("/auth/v1/user", {
     headers: { Authorization: `Bearer ${token}` },
   });
-  const { id } = res.ok ? ((await res.json()) as { id?: string }) : {};
+  const { id, factors = [] } = res.ok
+    ? ((await res.json()) as { id?: string; factors?: { status: string }[] })
+    : {};
   if (!(id && UUID_RE.test(id))) {
     return null;
   }
@@ -56,5 +69,11 @@ export async function memberOf(
   const blocked = blocks.some(
     ({ until }) => !until || Date.parse(until) > Date.now()
   );
-  return user && !blocked ? { id, admin: user.role === "ADMIN" } : null;
+  // As is_admin in the database: a paired app has to have confirmed this session.
+  const secondStep =
+    levelOf(token) === "aal2" ||
+    !factors.some(({ status }) => status === "verified");
+  return user && !blocked
+    ? { id, admin: user.role === "ADMIN" && secondStep }
+    : null;
 }
