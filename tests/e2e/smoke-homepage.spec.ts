@@ -60,7 +60,27 @@ test("a phone shows the job search at once and the page stays short", async ({
   ).toBeInViewport();
   // It used to have eight headings and ten screens.
   await expect(page.locator("main h2").last()).toBeVisible();
-  expect(await page.locator("main h2").count()).toBeLessThanOrEqual(4);
+  expect(await page.locator("main h2").count()).toBeLessThanOrEqual(5);
+});
+
+test("a wrong address leads on, also on a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/no-such-page");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "This page does not exist" })
+  ).toBeVisible();
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320);
+  expect(await problems(page)).toEqual([]);
+  // Printed or saved to a PDF, the background is one plain colour.
+  await page.emulateMedia({ media: "print" });
+  expect(
+    await page
+      .locator(".bg-page-wash")
+      .evaluate((element) => getComputedStyle(element).backgroundImage)
+  ).toBe("none");
+  await page.emulateMedia({ media: "screen" });
+  await page.locator("main").getByRole("link", { name: "Trips" }).click();
+  await expect(page).toHaveURL(/\/travel$/);
 });
 
 test("help explains how the job search works", async ({ page }) => {

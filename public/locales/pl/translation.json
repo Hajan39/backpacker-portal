@@ -724,7 +724,8 @@
       "guides": "Przed wyjazdem przeczytaj o wizach i pracy sezonowej."
     },
     "ai": {
-      "title": "Działa z twoim asystentem AI"
+      "title": "Działa z twoim asystentem AI",
+      "text": "Połącz go, a poszuka za Ciebie pracy i sprzętu. Za darmo i bez konta."
     }
   },
   "jobs": {

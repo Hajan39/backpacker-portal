@@ -724,7 +724,8 @@
       "guides": "Leia sobre vistos e trabalho sazonal antes de ir."
     },
     "ai": {
-      "title": "Funciona com seu assistente de IA"
+      "title": "Funciona com seu assistente de IA",
+      "text": "Liga-o e ele pode procurar trabalho e equipamento por ti. Grátis e sem conta."
     }
   },
   "jobs": {

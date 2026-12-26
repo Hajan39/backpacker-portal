@@ -724,7 +724,8 @@
       "guides": "Než vyrazíte, přečtěte si o vízech a sezónní práci."
     },
     "ai": {
-      "title": "Funguje s vaším AI asistentem"
+      "title": "Funguje s vaším AI asistentem",
+      "text": "Připojte si ho a může za vás hledat práci i vybavení. Zdarma a bez účtu."
     }
   },
   "jobs": {
