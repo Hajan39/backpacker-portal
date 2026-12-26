@@ -180,6 +180,24 @@ test("a blocked member reads, exports and leaves, nothing else", async ({
     category: "camping_gear",
     price: 50,
   });
+  const rental = await must(
+    service()
+      .from("rentals")
+      .insert({
+        listing_id: tent,
+        owner_id: bad.id,
+        borrower_id: other.id,
+        title: "Tent",
+        first_day: "2027-01-01",
+        last_day: "2027-01-02",
+        price_per_day: 50,
+        deposit: 0,
+        currency: "CZK",
+        status: "approved",
+      })
+      .select("id")
+      .single()
+  );
   const id = await story(bad, "Visible");
   await done(
     bad.db.from("users").update({ is_visible_in_community: true }).eq("id", bad.id)
@@ -204,6 +222,14 @@ test("a blocked member reads, exports and leaves, nothing else", async ({
   expect(await seenByGuests("listings", tent)).toBe(0);
   expect(await seenByGuests("travel_logs", id)).toBe(0);
   const { db } = bad;
+  expect(
+    await message(
+      db.rpc("reserve_rental_photo", {
+        p_rental: rental.id,
+        p_stage: "handover",
+      })
+    )
+  ).toBe("account_blocked");
   const refused: [string, PromiseLike<{ error: unknown }>][] = [
     ["listing", db.from("listings").update({ status: "for_sale" }).eq("id", tent)],
     ["delete", db.from("listings").delete().eq("id", tent)],

@@ -94,6 +94,51 @@ as $$
                  where b.user_id = p_user and (b.until is null or b.until > now()));
 $$;
 
+-- The rental-photo API uploads with the service key after reserving a name.
+-- Storage policies therefore cannot enforce account blocks on that path; check
+-- the caller inside the reservation RPC before creating a private upload slot.
+create or replace function public.reserve_rental_photo(p_rental uuid, p_stage text) returns text
+language plpgsql security definer set search_path to '' as $
+declare
+  me uuid := auth.uid();
+  state text;
+  start text := p_rental || '/' || p_stage || '-' || me || '-';
+  made text;
+begin
+  if me is null then
+    raise exception 'Sign in first' using errcode = '42501';
+  end if;
+  if private.is_account_blocked(me) then
+    raise exception 'account_blocked' using errcode = '42501';
+  end if;
+  select r.status into state from public.rentals r
+  where r.id = p_rental and me in (r.owner_id, r.borrower_id) for update;
+  if state is null then
+    raise exception 'rental_not_found' using errcode = '42501';
+  end if;
+  if not coalesce(state = any (case p_stage
+      when 'handover' then array['approved', 'active']
+      when 'return' then array['active', 'returned'] end), false) then
+    raise exception 'rental_state' using errcode = '23514';
+  end if;
+  perform public.count_write(me::text, 'rental_photos', 60, 120);
+  delete from private.rental_photo_slots s where s.created_at < now() - interval '10 minutes';
+  if (select count(*) from (
+        select o.name from storage.objects o
+        where o.bucket_id = 'rental-photos' and o.name like start || '%'
+        union
+        select s.name from private.rental_photo_slots s where s.name like start || '%'
+      ) taken) >= 10 then
+    raise exception 'rental_limit' using errcode = '23514';
+  end if;
+  made := start || gen_random_uuid() || '.jpg';
+  insert into private.rental_photo_slots (name) values (made);
+  return made;
+end;
+$;
+revoke all on function public.reserve_rental_photo(uuid, text) from public, anon, authenticated;
+grant execute on function public.reserve_rental_photo(uuid, text) to authenticated;
+
 -- A blocked member reads, exports and deletes what is theirs and can write to
 -- us. Nothing else is accepted, whichever way it comes.
 create function private.refuse_blocked_account() returns trigger
