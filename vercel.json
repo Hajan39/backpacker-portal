@@ -1,4 +1,11 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "claude/*": false,
+      "claude/new-design": true,
+      "dependabot/**": false
+    }
+  },
   "redirects": [
     {
       "source": "/images/backpacker.webp",
