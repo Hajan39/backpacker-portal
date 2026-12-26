@@ -22,7 +22,6 @@ table and in the list in the first of them.
 | Function | Who | Takes | Gives or does | Rule | Result |
 | --- | --- | --- | --- | --- | --- |
 | `private.is_for_rent` | everybody | A listing id | Yes/no: offered for rent and not deleted | Public information | OK |
-| `private.is_group_public` | everybody | A group id | Yes/no | Public information | OK |
 | `private.offered_for_rent` | everybody | – | Ids of listings that are offered | Public information | OK |
 | `private.rental_photo` | everybody | File name, action | Yes/no | Owner or borrower of the rental named in the path; deleting only own files, not while the thing is out | Adding removed: only `api/rental-photo` |
 | `approved_employer_reviews` | everybody | – | Approved reviews; the author only when they chose to be named | Status is approved | OK |
@@ -38,9 +37,6 @@ table and in the list in the first of them.
 | `member_trust` | everybody | A member id | Month of joining, whether the e-mail is confirmed, ratings; the number of deals only when the member shows it | Same as the profile | OK |
 | `rental_busy_days` | everybody | A listing id | Taken days, without who or why | Listing is offered | OK |
 | `subscribe_newsletter` | everybody | E-mail, language, filter | That an e-mail is on its way. Only the owner of the account learns that they subscribe already | Double opt-in | OK |
-| `private.can_manage_group_members` | members | A group id | Yes/no about the caller | `auth.uid()` | OK |
-| `private.is_group_admin` | members | A group id | Yes/no about the caller | `auth.uid()` | OK |
-| `private.is_group_member` | members | A group id | Yes/no about the caller | `auth.uid()` | OK |
 | `accept_offer` | members | Offer, price, currency | Accepts the offer | Caller is the seller, or the buyer accepting a counter-offer; the price is the one they saw | OK |
 | `advance_rental` | members | Rental, new state | Handover, return, completion | Caller is the right side for the step | OK |
 | `answer_rental` | members | Rental, the terms seen | Approves or declines | Caller owns the thing; terms unchanged | OK |

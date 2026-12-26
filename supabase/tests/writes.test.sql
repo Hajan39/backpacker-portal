@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
-select plan(12);
+select plan(11);
 
 insert into auth.users (id, email, email_confirmed_at) values
   ('00000000-0000-4000-8000-000000000001', 'owner@example.test', now()),
@@ -13,8 +13,6 @@ insert into public.users (id, email, name) values
   on conflict (id) do nothing;
 update public.users set is_visible_in_community = false
   where id = '00000000-0000-4000-8000-000000000002';
-insert into public.groups (id, name, owner_id, is_public) values
-  ('00000000-0000-4000-8000-0000000000a1', 'Group', '00000000-0000-4000-8000-000000000002', true);
 insert into public.travel_plans (id, owner_id, title) values
   ('00000000-0000-4000-8000-0000000000b1', '00000000-0000-4000-8000-000000000001', 'Trip');
 
@@ -38,10 +36,6 @@ select throws_ok(
 select lives_ok(
   $$update public.jobs set description = repeat('a', 5000) where id = '00000000-0000-4000-8000-0000000000d1'$$,
   'a long advert is fine');
-select throws_ok(
-  $$insert into public.group_members (group_id, user_id, role)
-    values ('00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-000000000001', 'ADMIN')$$,
-  '42501', null, 'nobody makes themselves an administrator of a group');
 insert into public.member_blocks (blocker_id, blocked_id)
   values ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002');
 select results_eq('select id, name from public.my_blocked_members()',
