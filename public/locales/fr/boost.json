@@ -19,6 +19,7 @@
   "test": "C'est un essai. Rien n'est débité et toi seul verras la mise en avant.",
   "active": "Mise en avant jusqu'au {{date}}.",
   "waiting": "Nous attendons que Stripe confirme le paiement. La page se met à jour toute seule.",
+  "checkNow": "Vérifier le paiement",
   "cancelled": "Tu n'as pas payé et rien n'a été débité.",
   "failed": "Le paiement n'a pas abouti.",
   "refunded": "L'argent a été remboursé.",

@@ -24,7 +24,10 @@ Webhook in Stripe: `https://www.backpackerportal.com/api/boost` with the events
 `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
 `checkout.session.async_payment_failed`, `checkout.session.expired`,
 `charge.refunded`, `charge.dispute.created` and `charge.dispute.closed`.
-Test mode and live mode each have their own webhook and secret.
+Test mode and live mode each have their own webhook and secret. The address has
+to contain `www`: the one without it redirects, and Stripe does not follow that.
+If Stripe shows the answer 400, `STRIPE_WEBHOOK_SECRET` belongs to another
+webhook. After changing it in Vercel, deploy again.
 
 ## Trial
 
@@ -63,6 +66,9 @@ not replace any of it.
 - A full refund and a dispute end the promotion. A partial refund does not.
 - Paid but not promoted (another amount, or the advert was no longer on sale):
   `/admin/boosts` lists it under "Needs attention" and the money goes back.
+- The page the seller comes back to also asks our server, and that asks Stripe.
+  So the promotion starts even without a message. Refunds and disputes still
+  depend on the messages.
 - "Compare with Stripe" on the same page repairs an order whose message never
   came.
 

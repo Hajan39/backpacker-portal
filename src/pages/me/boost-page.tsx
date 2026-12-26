@@ -11,7 +11,8 @@ import { Card } from "@/components/ui/card";
 import { formatDay } from "@/pages/tools/format";
 import {
   type BoostOrder,
-  boostOrdersOf,
+  checkBoostOrder,
+  currentBoostOrders,
   priceOf,
   startBoost,
 } from "@/services/boost/boost-service";
@@ -22,7 +23,9 @@ const LINK = "font-medium text-primary underline underline-offset-2";
 const TERMS = ["start", "place", "end", "rules", "refund", "stripe"];
 const REFUSALS = ["not_for_sale", "already_promoted", "payment_in_progress"];
 const POLL_MS = 3000;
-const MAX_POLLS = 40;
+// After a minute it is not worth hurrying, but the page goes on asking.
+const QUICK_POLLS = 20;
+const SLOW_POLL_MS = 30_000;
 
 /** The page never says "promoted" by itself: it waits for the server. */
 function stateText(
@@ -55,18 +58,22 @@ const BoostPage: React.FC = () => {
 
   const orders = useQuery({
     queryKey: ["boost-orders", id],
-    queryFn: () => boostOrdersOf(id),
-    refetchInterval: ({ state }) =>
-      back === "paid" &&
-      state.data?.[0]?.payment === "pending" &&
-      state.dataUpdateCount < MAX_POLLS
-        ? POLL_MS
-        : false,
+    queryFn: () => currentBoostOrders(id),
+    refetchInterval: ({ state: { data, dataUpdateCount } }) => {
+      if (stateText(data?.[0], back) !== "waiting") {
+        return false;
+      }
+      return dataUpdateCount < QUICK_POLLS ? POLL_MS : SLOW_POLL_MS;
+    },
   });
   const newest = orders.data?.[0];
   const listing = useQuery({
     queryKey: ["boost-listing", id, newest?.payment],
     queryFn: () => getListingWithDetails(id),
+  });
+  const ask = useMutation({
+    mutationFn: checkBoostOrder,
+    onSuccess: () => orders.refetch(),
   });
   const pay = useMutation({
     mutationFn: () => startBoost(id),
@@ -98,6 +105,22 @@ const BoostPage: React.FC = () => {
               <p className="rounded-xl bg-warning-soft p-4">{t(state)}</p>
             )}
           </div>
+          {!until && state === "waiting" && newest && (
+            <>
+              <Button
+                loading={ask.isPending}
+                onClick={() => ask.mutate(newest.id)}
+                variant="outline"
+              >
+                {t("checkNow")}
+              </Button>
+              {ask.isError && (
+                <p className="text-danger" role="alert">
+                  {t("error")}
+                </p>
+              )}
+            </>
+          )}
           {!(until || offer) && <p>{t("unavailable")}</p>}
           {!until && offer && !forSale && <p>{t("not_for_sale")}</p>}
           {!until && offer && forSale && state !== "waiting" && (

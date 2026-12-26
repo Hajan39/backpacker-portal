@@ -19,6 +19,7 @@
   "test": "Bu bir deneme. Para çekilmez ve gösterimi yalnızca sen görürsün.",
   "active": "{{date}} tarihine kadar öne çıkarıldı.",
   "waiting": "Stripe'ın ödemeyi onaylamasını bekliyoruz. Sayfa kendiliğinden yenilenir.",
+  "checkNow": "Ödemeyi kontrol et",
   "cancelled": "Ödeme yapmadın, para çekilmedi.",
   "failed": "Ödeme gerçekleşmedi.",
   "refunded": "Para iade edildi.",

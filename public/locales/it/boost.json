@@ -19,6 +19,7 @@
   "test": "Questa è una prova. Non viene addebitato nulla e solo tu vedrai l'evidenza.",
   "active": "In evidenza fino al {{date}}.",
   "waiting": "Aspettiamo che Stripe confermi il pagamento. La pagina si aggiorna da sola.",
+  "checkNow": "Controlla il pagamento",
   "cancelled": "Non hai pagato e non è stato addebitato nulla.",
   "failed": "Il pagamento non è andato a buon fine.",
   "refunded": "Il denaro è stato rimborsato.",

@@ -19,6 +19,7 @@
   "test": "This is a trial. No money is taken and only you will see the promotion.",
   "active": "Promoted until {{date}}.",
   "waiting": "We are waiting for Stripe to confirm the payment. This page updates by itself.",
+  "checkNow": "Check the payment",
   "cancelled": "You did not pay and nothing was charged.",
   "failed": "The payment did not go through.",
   "refunded": "The money was returned.",
