@@ -4,13 +4,13 @@ import {
   JOB_COLUMNS,
   type JobQuery,
   type JobRow,
+  PERIODS,
   parseJobQuery,
-  payText,
-  perkLabel,
   placeText,
 } from "./_jobs.js";
 import { type Mail, mailService, sendMails } from "./_mail.js";
 import { mailDocument, mailLink, mailParagraph } from "./_mail-design.js";
+import { notificationTexts, type Texts } from "./_notification-texts.js";
 
 export const config = {
   runtime: "edge",
@@ -33,7 +33,11 @@ type SubRow = {
   email: string;
   unsubscribe_token: string;
   filters: Record<string, string> | null;
+  language: string | null;
+  member: { contact: { language: string } | null } | null;
 };
+
+const PLACEHOLDER = /\{\{(\w+)\}\}/g;
 
 const contains = (haystack: string, needle: string): boolean =>
   haystack.toLowerCase().includes(needle.toLowerCase());
@@ -53,23 +57,38 @@ export function matches(job: JobRow, query: JobQuery): boolean {
   );
 }
 
-/** "ski & winter · Canada", or "" for the general digest. */
-function describe(query: JobQuery): string {
+/** "lyže a zima · Kanada", or "" for the general digest. */
+function describe(query: JobQuery, language: string, texts: Texts): string {
   return [
     query.q,
-    query.category,
-    ...(query.perks ?? []).map((p) => perkLabel(p).toLowerCase()),
+    query.category && (texts[`category_${query.category}`] ?? query.category),
+    ...(query.perks ?? []).map((perk) => texts[`perk_${perk}`] ?? perk),
     query.location,
-    countryName(query.country),
+    countryName(query.country, language),
   ]
     .filter(Boolean)
     .join(" · ");
 }
 
-function jobsHtml(jobs: JobRow[]): string {
+function pay(job: JobRow, language: string, texts: Texts): string {
+  if (!(job.salary_amount && job.salary_currency)) {
+    return "";
+  }
+  const amount = new Intl.NumberFormat(language, {
+    maximumFractionDigits: 2,
+  }).format(job.salary_amount);
+  const period = texts[`per_${PERIODS[job.salary_frequency ?? ""]}`];
+  return `${amount} ${job.salary_currency}${period ? ` / ${period}` : ""}`;
+}
+
+function jobsHtml(jobs: JobRow[], language: string, texts: Texts): string {
   return jobs
     .map((j) => {
-      const sub = [j.company ?? "", placeText(j), payText(j)]
+      const sub = [
+        j.company ?? "",
+        placeText(j, language),
+        pay(j, language, texts),
+      ]
         .filter(Boolean)
         .map(esc)
         .join(" · ");
@@ -81,23 +100,48 @@ ${sub ? `<div style="color:#5a605c;font-size:14px;line-height:1.5;margin-top:4px
     .join("");
 }
 
-function digestHtml(
-  jobs: JobRow[],
-  token: string,
-  search: { label: string; params: string }
-): string {
-  const more = `${search.params ? `${search.params}&amp;` : ""}utm_source=email&amp;utm_medium=job_alert&amp;utm_campaign=weekly`;
-  return mailDocument({
-    language: "en",
-    title: "New jobs this week",
-    preview: jobs.map((job) => esc(job.title)).join(", "),
-    body: `${mailParagraph(search.label ? `Your search: ${esc(search.label)}` : "Seasonal and working-holiday jobs for travelers.")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${jobsHtml(jobs)}</table>`,
-    action: {
-      label: "See all jobs",
-      url: `${SITE}/marketplace/jobs?${more}`,
-    },
-    footer: `You get this because you subscribed to Backpacker Portal job alerts. ${mailLink("Unsubscribe", `${SITE}/api/unsubscribe?token=${token}`)}`,
-  });
+const fill = (text: string, values: Record<string, string>): string =>
+  text.replace(PLACEHOLDER, (_, name: string) => values[name] ?? "");
+
+/** The language of the account, else the one the address was confirmed in. */
+function languageOf(s: SubRow): string {
+  const language = s.member?.contact?.language ?? s.language ?? "";
+  return Object.hasOwn(notificationTexts, language) ? language : "en";
+}
+
+/** The subscriber's digest, or null when nothing new matches. */
+function digest(s: SubRow, jobs: JobRow[]): Mail | null {
+  const params = new URLSearchParams(s.filters ?? {});
+  const query = parseJobQuery(params);
+  const language = languageOf(s);
+  const texts = notificationTexts[language];
+  const label = describe(query, language, texts);
+  const found = label ? jobs.filter((j) => matches(j, query)) : jobs;
+  if (found.length === 0) {
+    return null;
+  }
+  const shown = found.slice(0, MAX_JOBS);
+  const search = params.size > 0 ? `${esc(params.toString())}&amp;` : "";
+  const unsubscribeUrl = `${SITE}/api/unsubscribe?token=${s.unsubscribe_token}`;
+  const total = String(found.length);
+  return {
+    to: s.email,
+    subject: label
+      ? fill(texts.job_match, { title: label, total })
+      : `${texts.digest_title}: ${total}`,
+    html: mailDocument({
+      language,
+      title: esc(texts.digest_title),
+      preview: shown.map((job) => esc(job.title)).join(", "),
+      body: `${mailParagraph(esc(label ? fill(texts.digest_search, { title: label }) : texts.digest_intro))}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${jobsHtml(shown, language, texts)}</table>`,
+      action: {
+        label: esc(texts.digest_all),
+        url: `${SITE}/marketplace/jobs?${search}utm_source=email&amp;utm_medium=job_alert&amp;utm_campaign=weekly`,
+      },
+      footer: `${esc(texts.digest_reason)} ${mailLink(esc(texts.stop), unsubscribeUrl)}`,
+    }),
+    unsubscribeUrl,
+  };
 }
 
 async function supabaseRequest(
@@ -141,27 +185,6 @@ async function sendDigests(
     nothingNew: 0,
   };
 
-  /** The subscriber's digest, or null when nothing new matches. */
-  const digest = (s: SubRow): Mail | null => {
-    const params = new URLSearchParams(s.filters ?? {});
-    const query = parseJobQuery(params);
-    const label = describe(query);
-    const found = label ? jobs.filter((j) => matches(j, query)) : jobs;
-    if (found.length === 0) {
-      return null;
-    }
-    const noun = found.length === 1 ? "job" : "jobs";
-    return {
-      to: s.email,
-      subject: `${found.length} new ${noun} this week${label ? `: ${label}` : ""}`,
-      html: digestHtml(found.slice(0, MAX_JOBS), s.unsubscribe_token, {
-        label,
-        params: esc(params.toString()),
-      }),
-      unsubscribeUrl: `${SITE}/api/unsubscribe?token=${s.unsubscribe_token}`,
-    };
-  };
-
   const record = async (s: SubRow) => {
     try {
       await supabaseRequest(
@@ -186,7 +209,7 @@ async function sendDigests(
 
   const sendLot = async (lot: SubRow[]) => {
     const ready = lot.flatMap((s) => {
-      const mail = digest(s);
+      const mail = digest(s, jobs);
       return mail ? [{ s, mail }] : [];
     });
     const accepted = await sendMails(ready.map(({ mail }) => mail));
@@ -202,7 +225,7 @@ async function sendDigests(
   for (;;) {
     const after = lastId ? `&id=gt.${encodeURIComponent(lastId)}` : "";
     const res = await supabaseRequest(
-      `${table}?select=id,email,unsubscribe_token,filters&unsubscribed_at=is.null&confirmed_at=not.is.null&or=(last_alert_sent_at.is.null,last_alert_sent_at.lt.${cutoff})&order=id.asc&limit=${PAGE_SIZE}${after}`,
+      `${table}?select=id,email,unsubscribe_token,filters,language,member:users(contact:member_contact(language))&unsubscribed_at=is.null&confirmed_at=not.is.null&or=(last_alert_sent_at.is.null,last_alert_sent_at.lt.${cutoff})&order=id.asc&limit=${PAGE_SIZE}${after}`,
       env.serviceRoleKey
     );
     const page = (await res.json()) as SubRow[];

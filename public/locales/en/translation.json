@@ -2044,12 +2044,17 @@
     "application_status": "Your application for {{title}} has a new status",
     "email": {
       "open": "Open",
-      "reason": "You get this because someone reacted to you on Backpacker Portal.",
+      "reason": "You get this because you have an account on Backpacker Portal.",
       "stop": "Stop these emails",
       "confirm_title": "Confirm your job alerts",
       "confirm_text": "Somebody, hopefully you, asked for weekly job alerts for this address. If it was not you, do nothing.",
       "confirm_action": "Confirm",
-      "confirm_done": "Done. You will get new jobs once a week."
+      "confirm_done": "Done. You will get new jobs once a week.",
+      "digest_title": "New jobs this week",
+      "digest_intro": "Seasonal and working holiday jobs for travellers.",
+      "digest_search": "Your search: {{title}}",
+      "digest_all": "See all jobs",
+      "digest_reason": "You get this because you signed up for job alerts on Backpacker Portal."
     },
     "push": {
       "body": "There is something new for you",

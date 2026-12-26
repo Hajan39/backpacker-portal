@@ -2202,6 +2202,7 @@ export type Database = {
           email: string;
           filters: Json | null;
           id: string;
+          language: string | null;
           last_alert_sent_at: string | null;
           source: string | null;
           unsubscribe_token: string;
@@ -2216,6 +2217,7 @@ export type Database = {
           email: string;
           filters?: Json | null;
           id?: string;
+          language?: string | null;
           last_alert_sent_at?: string | null;
           source?: string | null;
           unsubscribe_token?: string;
@@ -2229,6 +2231,7 @@ export type Database = {
           email?: string;
           filters?: Json | null;
           id?: string;
+          language?: string | null;
           last_alert_sent_at?: string | null;
           source?: string | null;
           unsubscribe_token?: string;

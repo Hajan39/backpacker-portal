@@ -1731,12 +1731,17 @@
     "application_status": "Je sollicitatie voor ‘{{title}}’ heeft een nieuwe status",
     "email": {
       "open": "Openen",
-      "reason": "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
+      "reason": "Je krijgt deze e-mail omdat je een account hebt op Backpacker Portal.",
       "stop": "Deze e-mails niet meer ontvangen",
       "confirm_title": "Bevestig je vacaturemails",
       "confirm_text": "Iemand, hopelijk jij, heeft wekelijkse vacaturemails voor dit adres aangevraagd. Was jij dat niet, dan hoef je niets te doen.",
       "confirm_action": "Bevestigen",
-      "confirm_done": "Klaar. Je krijgt één keer per week nieuwe vacatures."
+      "confirm_done": "Klaar. Je krijgt één keer per week nieuwe vacatures.",
+      "digest_title": "Nieuwe vacatures van deze week",
+      "digest_intro": "Seizoenswerk en working holiday-banen voor reizigers.",
+      "digest_search": "Je zoekopdracht: {{title}}",
+      "digest_all": "Alle vacatures bekijken",
+      "digest_reason": "Je krijgt deze e-mail omdat je je op Backpacker Portal hebt aangemeld voor vacatures."
     },
     "push": {
       "body": "Er is iets nieuws voor je",

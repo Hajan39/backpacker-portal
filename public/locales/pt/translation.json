@@ -1733,12 +1733,17 @@
     "application_status": "Sua candidatura para “{{title}}” tem um novo status",
     "email": {
       "open": "Abrir",
-      "reason": "Você recebeu este e-mail porque alguém interagiu com você no Backpacker Portal.",
+      "reason": "Você recebeu este e-mail porque tem uma conta no Backpacker Portal.",
       "stop": "Parar de receber esses e-mails",
       "confirm_title": "Confirme os seus alertas de emprego",
       "confirm_text": "Alguém, esperamos que você, pediu alertas semanais de emprego para este endereço. Se não foi você, não faça nada.",
       "confirm_action": "Confirmar",
-      "confirm_done": "Pronto. Você receberá novas vagas uma vez por semana."
+      "confirm_done": "Pronto. Você receberá novas vagas uma vez por semana.",
+      "digest_title": "Novas vagas desta semana",
+      "digest_intro": "Trabalhos de temporada e working holiday para viajantes.",
+      "digest_search": "Sua busca: {{title}}",
+      "digest_all": "Ver todas as vagas",
+      "digest_reason": "Você recebeu este e-mail porque assinou os alertas de vagas no Backpacker Portal."
     },
     "push": {
       "body": "Tem novidade para você",

@@ -1731,12 +1731,17 @@
     "application_status": "你对“{{title}}”的申请状态有更新",
     "email": {
       "open": "打开",
-      "reason": "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
+      "reason": "你收到这封邮件，是因为你在 Backpacker Portal 上有账号。",
       "stop": "不再接收此类邮件",
       "confirm_title": "确认订阅职位提醒",
       "confirm_text": "有人（希望是你）为此邮箱订阅了每周职位提醒。如果不是你，无需任何操作。",
       "confirm_action": "确认",
-      "confirm_done": "完成。你将每周收到一次新职位。"
+      "confirm_done": "完成。你将每周收到一次新职位。",
+      "digest_title": "本周新职位",
+      "digest_intro": "适合旅行者的季节性工作和打工度假工作。",
+      "digest_search": "你的搜索：{{title}}",
+      "digest_all": "查看所有职位",
+      "digest_reason": "你收到这封邮件，是因为你在 Backpacker Portal 上订阅了职位提醒。"
     },
     "push": {
       "body": "有新动态等你查看",

@@ -2047,12 +2047,17 @@
     "application_status": "Vaše odpověď na {{title}} má nový stav",
     "email": {
       "open": "Otevřít",
-      "reason": "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
+      "reason": "Tento e-mail vám přišel, protože máte účet na Backpacker Portalu.",
       "stop": "Už mi tyto e-maily neposílejte",
       "confirm_title": "Potvrďte odběr nabídek práce",
       "confirm_text": "Někdo, snad vy, si na tuto adresu objednal týdenní přehled nabídek práce. Pokud jste to nebyli vy, nic nedělejte.",
       "confirm_action": "Potvrdit",
-      "confirm_done": "Hotovo. Nové nabídky dostanete jednou týdně."
+      "confirm_done": "Hotovo. Nové nabídky dostanete jednou týdně.",
+      "digest_title": "Nové nabídky práce tento týden",
+      "digest_intro": "Sezónní práce a working holiday pro cestovatele.",
+      "digest_search": "Vaše hledání: {{title}}",
+      "digest_all": "Zobrazit všechny nabídky",
+      "digest_reason": "Tento e-mail vám přišel, protože jste se na Backpacker Portalu přihlásili k odběru nabídek práce."
     },
     "push": {
       "body": "Je tu pro vás něco nového",
