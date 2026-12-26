@@ -55,6 +55,8 @@ async function loadProfile(userId: string): Promise<UserProfile | null> {
   return row as UserProfile;
 }
 
+const firstProfiles = new Map<string, Promise<UserProfile>>();
+
 export const UserService = {
   /**
    * Create user profile
@@ -88,12 +90,21 @@ export const UserService = {
     }
   },
 
-  /** What every member starts with, from what the sign-in service knows. */
+  /**
+   * What every member starts with, from what the sign-in service knows. Signing
+   * in and the page both ask for it, so the row is made once for them together.
+   */
   createFirstProfile({
+    id,
     email,
     user_metadata: known = {},
   }: User): Promise<UserProfile> {
-    return UserService.createProfile({
+    const started = firstProfiles.get(id);
+    if (started) {
+      return started;
+    }
+    const creating = UserService.createProfile({
+      id,
       email: email || "",
       name: known.full_name || "",
       display_name: known.full_name || "",
@@ -115,6 +126,10 @@ export const UserService = {
       is_visible_in_community: true,
       role: "USER",
     });
+    firstProfiles.set(id, creating);
+    // After a failure the next attempt starts again.
+    creating.catch(() => firstProfiles.delete(id));
+    return creating;
   },
 
   /**
