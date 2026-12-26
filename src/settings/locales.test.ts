@@ -98,3 +98,26 @@ describe.each(languages)("the texts in %s", (language) => {
     }
   });
 });
+
+/** Words that slipped into the Czech texts before, with what to write instead. */
+const NOT_CZECH: [wrong: RegExp, right: string][] = [
+  [/poblízku/i, "poblíž"],
+  [/(?<!b)lokac[eí]/i, "místo"],
+  [/travel log/i, "cestovatelský příběh"],
+  [/\btagy?\b/i, "štítek"],
+  [/backpackerům/i, "cestovatelům"],
+  [/(?<![\w@.{])email/i, "e-mail"],
+  [/^(Zadejte|Potvrďte|Napište) (váš|vaše|vaši)\b/, "svůj, své, svou"],
+];
+
+it("Czech texts do without words nobody says", () => {
+  for (const file of files) {
+    for (const [key, text] of read("cs", file)) {
+      for (const [wrong, right] of NOT_CZECH) {
+        expect(wrong.test(text), `${file} ${key}: write "${right}"`).toBe(
+          false
+        );
+      }
+    }
+  }
+});

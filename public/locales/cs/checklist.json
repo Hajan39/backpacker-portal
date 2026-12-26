@@ -30,7 +30,7 @@
   "toGuide": "Průvodce: {{country}}",
   "items": {
     "passport": "Zkontrolujte, že pas platí po celou dobu pobytu, a přečtěte si na oficiální stránce, co se po něm požaduje.",
-    "visa_AU": "O pracovně-prázdninové vízum žádejte mimo Austrálii. První vízum subclass 462 stojí {{amount}} a je pro věk {{min}} až {{max}} let; některé pasy místo něj používají subclass 417.",
+    "visa_AU": "O working holiday vízum žádejte mimo Austrálii. První vízum subclass 462 stojí {{amount}} a je pro věk {{min}} až {{max}} let; některé pasy místo něj používají subclass 417.",
     "visa_NZ": "Čeští občané žádají o Czech Working Holiday Visa: od {{amount}}, pro řadu žadatelů navíc odvod {{levy}}, věk {{min}} až {{max}} let. Jiná občanství mají vlastní program.",
     "visa_CA": "Vytvořte si profil v programu International Experience Canada a počkejte na pozvánku, která není zaručená.",
     "visa_GB": "Youth Mobility Scheme je jen pro vyjmenovaná občanství (čeští občané na ni nedosáhnou): {{amount}} a zdravotní příplatek obvykle {{surcharge}} ročně.",
