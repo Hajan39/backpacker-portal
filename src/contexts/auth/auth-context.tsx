@@ -304,11 +304,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
 
         // Set Sentry user context pro error tracking
-        SentryUtils.setUser({
-          id: user.id,
-          email: user.email || undefined,
-          username: user.user_metadata?.full_name || undefined,
-        });
+        // The number is enough to find whom an error troubles.
+        SentryUtils.setUser({ id: user.id });
 
         // Add breadcrumb pro login
         SentryUtils.addBreadcrumb({
