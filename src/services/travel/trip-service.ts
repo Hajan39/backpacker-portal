@@ -7,6 +7,21 @@ export type PlanMember = Tables<"travel_plan_members">;
 export type PlanChange = Tables<"travel_plan_changes">;
 export type PlanLink = Omit<Tables<"travel_plan_links">, "token_hash">;
 export type TripContact = Tables<"trip_contacts">;
+export type TripFinances = Tables<"travel_plan_finances">;
+export type TripFinancesDraft = Pick<
+  TripFinances,
+  | "currency"
+  | "estimated_total"
+  | "estimated_per_person"
+  | "split_method"
+  | "shared_costs"
+  | "individual_costs"
+  | "deposit_amount"
+  | "deposit_due"
+  | "settlement_note"
+  | "public_note"
+  | "share_budget"
+>;
 export type MemberRole = "editor" | "viewer";
 export type LinkKind = "invite" | "share";
 
@@ -29,6 +44,19 @@ export type SharedTrip = {
   notes: string | null;
   expires_at: string;
   changed_at: string;
+  budget: Pick<
+    TripFinances,
+    | "currency"
+    | "estimated_total"
+    | "estimated_per_person"
+    | "split_method"
+    | "shared_costs"
+    | "individual_costs"
+    | "deposit_amount"
+    | "deposit_due"
+    | "settlement_note"
+    | "public_note"
+  > | null;
   stops: Pick<PlanStop, "day" | "title" | "place" | "note">[];
 };
 
@@ -197,6 +225,44 @@ export async function sharedTrip(secret: string): Promise<SharedTrip | null> {
     throw error;
   }
   return data as SharedTrip | null;
+}
+
+/** Only plan members can read the financial agreement (RLS enforced). */
+export async function planFinances(
+  planId: string
+): Promise<TripFinances | null> {
+  const { data, error } = await supabase
+    .from("travel_plan_finances")
+    .select("*")
+    .eq("plan_id", planId)
+    .maybeSingle();
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
+export async function saveTripFinances(
+  planId: string,
+  draft: TripFinancesDraft
+): Promise<void> {
+  const { error } = await supabase.rpc("save_trip_finances", {
+    p_plan: planId,
+    p_currency: draft.currency,
+    p_estimated_total: draft.estimated_total,
+    p_estimated_per_person: draft.estimated_per_person,
+    p_split_method: draft.split_method,
+    p_shared_costs: draft.shared_costs,
+    p_individual_costs: draft.individual_costs,
+    p_deposit_amount: draft.deposit_amount,
+    p_deposit_due: draft.deposit_due,
+    p_settlement_note: draft.settlement_note,
+    p_public_note: draft.public_note,
+    p_share_budget: draft.share_budget,
+  });
+  if (error) {
+    throw error;
+  }
 }
 
 export async function tripContact(planId: string): Promise<TripContact | null> {
