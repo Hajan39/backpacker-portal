@@ -1,5 +1,6 @@
 /*
- * All colours of the site: trail green, warm clay and what they mean.
+ * All colours of the site: calm paper and stone, trail green for what
+ * matters, a little clay, and what they mean.
  * Components use the names (bg-card, text-muted-foreground, border-danger-line)
  * and never a shade, so light and dark cannot drift apart. docs/design-system.md
  * lists the pairs with their contrast; tests/unit/theme.test.ts measures them.
@@ -8,16 +9,16 @@
 :root {
   color-scheme: light;
   /* Surfaces */
-  --background: #f6f8f5;
+  --background: #faf9f7;
   --card: #ffffff;
-  --muted: #eef3ef;
-  --muted-strong: #dde6e0;
+  --muted: #f3f2ef;
+  --muted-strong: #e8e6e1;
   /* Text */
-  --foreground: #17231f;
-  --muted-foreground: #52645c;
+  --foreground: #1a1f1d;
+  --muted-foreground: #5a605c;
   /* Lines: decoration, edges of fields (3:1), focus */
-  --border: #d8e2dc;
-  --input: #73877e;
+  --border: #e6e4df;
+  --input: #858a85;
   --ring: #0f766e;
   /* Evergreen: links, main buttons */
   --primary: #0f766e;
@@ -64,31 +65,31 @@
   --info-soft: #e4edfd;
   --info-line: #b3cbf7;
   /* Always dark, in both modes: the footer and heroes with a photo */
-  --night: #17231f;
-  --night-soft: #24352f;
-  --night-line: #3b5048;
-  --night-muted: #b5c6be;
+  --night: #1a1f1d;
+  --night-soft: #262c29;
+  --night-line: #3a423e;
+  --night-muted: #b9c1bd;
   --night-primary: #74d8ca;
   --night-accent: #f7b58f;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #0d1715;
-  --card: #14231f;
-  --muted: #1b2d28;
-  --muted-strong: #294039;
-  --foreground: #e8f1ed;
-  --muted-foreground: #a8bbb3;
-  --border: #294039;
-  --input: #6b8479;
+  --background: #101211;
+  --card: #181b1a;
+  --muted: #212524;
+  --muted-strong: #2e3331;
+  --foreground: #eef0ee;
+  --muted-foreground: #a9b0ac;
+  --border: #2c3130;
+  --input: #767e7a;
   --ring: #5fd3c4;
   /* Dark enough for white text; links and focus use the lighter one. */
   --primary: #0f766e;
   --primary-hover: #115e59;
   --primary-text: #74d8ca;
-  --primary-soft: #173b36;
-  --primary-line: #2a6d64;
+  --primary-soft: #17332f;
+  --primary-line: #275c55;
   --accent: #b83c0a;
   --accent-hover: #9a3412;
   --accent-text: #f7b58f;

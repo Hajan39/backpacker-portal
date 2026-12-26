@@ -30,17 +30,17 @@ WCAG 2.2 AA asks for 4.5 for text and 3 for edges of controls and focus.
 
 | Front | Back | Light | Dark |
 | --- | --- | --- | --- |
-| foreground | background | 15.2 | 15.9 |
-| foreground | card | 16.2 | 14.1 |
-| muted-foreground | background | 5.9 | 9.1 |
-| muted-foreground | card | 6.3 | 8.1 |
-| muted-foreground | muted-strong | 4.9 | 5.5 |
-| primary-text | background | 7.1 | 10.8 |
-| primary-text | card | 7.6 | 9.6 |
-| primary-text | primary-soft | 6.5 | 7.2 |
+| foreground | background | 15.9 | 16.4 |
+| foreground | card | 16.7 | 15.1 |
+| muted-foreground | background | 6.1 | 8.5 |
+| muted-foreground | card | 6.4 | 7.8 |
+| muted-foreground | muted-strong | 5.2 | 5.8 |
+| primary-text | background | 7.2 | 11.1 |
+| primary-text | card | 7.6 | 10.3 |
+| primary-text | primary-soft | 6.5 | 8.0 |
 | primary-foreground | primary | 5.5 | 5.5 |
 | primary-foreground | primary-hover | 7.6 | 7.6 |
-| accent-text | card | 7.3 | 9.3 |
+| accent-text | card | 7.3 | 9.9 |
 | accent-text | accent-soft | 6.4 | 8.3 |
 | accent-foreground | accent | 5.2 | 5.7 |
 | success-text | success-soft | 6.3 | 8.8 |
@@ -48,14 +48,23 @@ WCAG 2.2 AA asks for 4.5 for text and 3 for edges of controls and focus.
 | danger-text | danger-soft | 6.6 | 8.5 |
 | info-text | info-soft | 7.4 | 8.4 |
 | night-muted | night | 9.1 | 9.1 |
-| night-primary | night | 9.6 | 9.6 |
-| night-accent | night-soft | 7.4 | 7.4 |
-| input | card | 3.8 | 4.0 |
-| input | background | 3.6 | 4.5 |
-| ring | card | 5.5 | 9.0 |
-| ring | background | 5.1 | 10.1 |
+| night-primary | night | 9.9 | 9.9 |
+| night-accent | night-soft | 8.1 | 8.1 |
+| input | card | 3.5 | 4.2 |
+| input | background | 3.3 | 4.5 |
+| ring | card | 5.5 | 9.6 |
+| ring | background | 5.2 | 10.4 |
 
 `border` is decoration only and has no required contrast.
+
+## Look
+
+- Calm paper and stone surfaces, thin `border` lines, quiet shadows. The colour
+  comes from photos, the main button and what is selected.
+- One sans font, the one of the device, for headings too. Headings are semibold
+  with tight letters. A second colour in a heading is `text-primary`.
+- The home page opens with a photo by the owner. `home-hero.tsx` and
+  `scripts/build/boot-screen.ts` draw the same thing and change together.
 
 ## Fixed colours
 

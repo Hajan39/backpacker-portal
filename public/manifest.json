@@ -4,7 +4,7 @@
   "description": "Seasonal and working-holiday jobs for people who work while they travel.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f8f5",
+  "background_color": "#faf9f7",
   "theme_color": "#0f766e",
   "scope": "/",
   "lang": "en",

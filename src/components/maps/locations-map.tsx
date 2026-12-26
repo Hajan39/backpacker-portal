@@ -155,7 +155,7 @@ export function LocationsMap({
           // Primary location gets blue color, others get gray
           const backgroundColor = location.isPrimary
             ? "var(--primary)"
-            : "#52645c";
+            : "#5a605c";
           const customIcon = L.divIcon({
             className: "custom-numbered-marker",
             html: `

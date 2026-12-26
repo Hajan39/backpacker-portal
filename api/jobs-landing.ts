@@ -181,7 +181,7 @@ a{color:var(--link)}a:focus-visible{outline:3px solid var(--link);outline-offset
 header{background:var(--surface);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 header a{text-decoration:none;font-weight:600;color:var(--link);padding:12px 0}header nav{display:flex;gap:20px}
-h1{font:700 clamp(28px,5vw,40px)/1.15 Lora,Georgia,serif;letter-spacing:-.01em;margin:36px 0 10px;text-wrap:balance}
+h1{font-weight:600;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.025em;margin:36px 0 10px;text-wrap:balance}
 .intro{color:var(--muted);font-size:18px;margin:0 0 18px;max-width:62ch}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;min-height:44px;background:#0f766e;color:#fff;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:600}

@@ -3,17 +3,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  "inline-flex items-center rounded-full border px-2.5 py-0.5 font-medium text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
   {
     variants: {
       variant: {
-        default:
-          "border-transparent bg-primary text-primary-foreground hover:bg-primary-hover",
-        secondary:
-          "border-transparent bg-accent text-accent-foreground hover:bg-accent-hover",
-        destructive:
-          "border-transparent bg-danger text-danger-foreground hover:bg-danger-hover",
-        outline: "text-foreground",
+        default: "border-transparent bg-primary-soft text-primary",
+        secondary: "border-transparent bg-accent-soft text-accent",
+        destructive: "border-transparent bg-danger-soft text-danger",
+        outline: "border-transparent bg-muted text-muted-foreground",
       },
     },
     defaultVariants: {
