@@ -135,7 +135,7 @@ begin
   insert into private.rental_photo_slots (name) values (made);
   return made;
 end;
-$;
+$$;
 revoke all on function public.reserve_rental_photo(uuid, text) from public, anon, authenticated;
 grant execute on function public.reserve_rental_photo(uuid, text) to authenticated;
 
