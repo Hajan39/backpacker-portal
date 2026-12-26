@@ -60,7 +60,7 @@ table and in the list in the first of them.
 | `accept_plan_invite`, `plan_invite` | members | Secret of an invitation | Joins the plan in the role of the invitation; shows its title, owner and role | 244 random bits, only a hash stored, ends, revocable; not between members who blocked each other | OK |
 | `create_plan_link`, `revoke_plan_link`, `set_plan_member` | members | Plan, person, role, days | Links and people of a plan | Only the owner; at most 10 links and 50 people | OK |
 | `save_plan_stop`, `move_plan_stop`, `delete_plan_stop` | members | Plan, stop, the version read | Stops of a plan | Owner or editor; refused when the stop changed meanwhile | OK |
-| `shared_trip` | everybody | Secret of a read-only link | Title, dates, destinations, notes, stops, name of the owner | Same kind of secret; no costs, links, people or emergency contact ; nothing when the plan is hidden or its owner blocked | OK |
+| `shared_trip` | everybody | Secret of a read-only link | Title, dates, destinations, notes, stops, name of the owner | Same kind of secret; no costs, links, people or emergency contact; nothing when the plan is hidden or its owner blocked | OK |
 | `accept_answer`, `vote_answer` | members | Question, answer | Marks the answer | Only who asked, never one's own answer; one vote per member, none from an account of today | OK |
 | `save_question`, `save_answer`, `save_question_comment`, `delete_question_post` | members | Texts, ids | Writes, changes or deletes own posts | `auth.uid()`; limits per hour and day, links, repeated texts; not between members who blocked each other | OK |
 | `delete_my_account` | members | – | Deletes the caller | `auth.uid()`; no open rental | OK |
