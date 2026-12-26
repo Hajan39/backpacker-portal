@@ -139,3 +139,40 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.shared_trip(text) from public, anon, authenticated;
 grant execute on function public.shared_trip(text) to anon, authenticated;
+
+
+-- Include the owner's financial agreement in their personal data export.
+CREATE OR REPLACE FUNCTION private.export_more(me uuid)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+  select jsonb_build_object(
+    'profile_visibility', (select to_jsonb(v) from public.profile_visibility v
+                           where v.user_id = me),
+    -- Without the evidence, which belongs to somebody else.
+    'reports', (select jsonb_agg(jsonb_build_object(
+        'about', r.target_type, 'link', r.link, 'reason', r.reason,
+        'details', r.details, 'created_at', r.created_at))
+      from public.reports r where r.reporter_id = me),
+    'employer_checks', (select jsonb_agg(to_jsonb(v) - 'name_key' - 'town_key')
+      from public.employer_verifications v where v.member_id = me),
+    'travel_plan_stops', (select jsonb_agg(to_jsonb(s)) from public.travel_plan_stops s
+      join public.travel_plans p on p.id = s.plan_id where p.owner_id = me),
+    'travel_plan_finances', (select jsonb_agg(to_jsonb(f)) from public.travel_plan_finances f
+      join public.travel_plans p on p.id = f.plan_id where p.owner_id = me),
+    'travel_plans_joined', (select jsonb_agg(jsonb_build_object(
+        'plan_id', m.plan_id, 'role', m.role, 'joined_at', m.joined_at))
+      from public.travel_plan_members m where m.user_id = me),
+    'travel_plan_changes', (select jsonb_agg(jsonb_build_object(
+        'plan_id', c.plan_id, 'action', c.action, 'subject', c.subject,
+        'created_at', c.created_at))
+      from public.travel_plan_changes c where c.actor_id = me),
+    'travel_plan_links', (select jsonb_agg(to_jsonb(l) - 'token_hash')
+      from public.travel_plan_links l
+      join public.travel_plans p on p.id = l.plan_id where p.owner_id = me),
+    'trip_contacts', (select jsonb_agg(to_jsonb(c)) from public.trip_contacts c
+      join public.travel_plans p on p.id = c.plan_id where p.owner_id = me)
+  );
+$function$;
