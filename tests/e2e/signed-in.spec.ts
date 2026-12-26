@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
 import {
+  anonymous,
   type Member,
   newMember,
   openPage,
@@ -918,6 +919,15 @@ test("keeps members to what is theirs, and lets them edit it", async ({
     author.db.rpc("subscribe_newsletter", { p_email: email });
   expect((await subscribe(address)).data).toBe("confirm");
   expect((await subscribe(author.email)).data).toBe("subscribed");
+  // Guests and other members get one answer, whatever the address did before.
+  const guest = anonymous();
+  for (const db of [guest, other.db]) {
+    for (const email of [address, author.email, `${randomUUID()}@example.test`]) {
+      const answer = await db.rpc("subscribe_newsletter", { p_email: email });
+      expect([answer.data, answer.error]).toEqual(["confirm", null]);
+    }
+  }
+  expect((await subscribe(author.email)).data).toBe("already");
   const { data: named } = await author.db
     .from("users")
     .select("name")

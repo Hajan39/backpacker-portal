@@ -899,7 +899,6 @@
       "privacy": "Chính sách quyền riêng tư",
       "success": "Bạn đã đăng ký. Chúng tôi gửi email mỗi tuần một lần.",
       "already": "Địa chỉ này đã đăng ký rồi.",
-      "updated": "Địa chỉ này đang nhận email hằng tuần. Để đổi bộ lọc, hãy hủy đăng ký bằng liên kết trong email rồi đăng ký lại tại đây.",
       "invalid": "Nhập địa chỉ email hợp lệ.",
       "error": "Không thành công. Vui lòng thử lại."
     },
@@ -1651,7 +1650,7 @@
     "already": "Bạn đã đăng ký rồi.",
     "error": "Nhập email hợp lệ và thử lại.",
     "subscribedWeekly": "Bạn đã đăng ký. Thông báo việc làm được gửi hằng tuần.",
-    "confirm": "Sắp xong. Hãy mở email chúng tôi đã gửi và xác nhận địa chỉ."
+    "confirm": "Nếu địa chỉ này chưa đăng ký, chúng tôi đã gửi một email có liên kết. Hãy mở và xác nhận."
   },
   "install": {
     "title": "Cài đặt Backpacker Portal",

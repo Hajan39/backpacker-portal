@@ -902,7 +902,6 @@
       "privacy": "Zásady ochrany osobních údajů",
       "success": "Jste přihlášeni. Píšeme jednou týdně.",
       "already": "Tato adresa už odběr má.",
-      "updated": "Tato adresa už týdenní e-mail dostává. Chcete-li změnit filtry, odhlaste se odkazem v e-mailu a přihlaste se tady znovu.",
       "invalid": "Zadejte platnou e-mailovou adresu.",
       "error": "Nepovedlo se to. Zkuste to prosím znovu."
     },
@@ -1958,7 +1957,7 @@
     "already": "Tato adresa už je k odběru přihlášená.",
     "error": "Zadejte platný e-mail a zkuste to znovu.",
     "subscribedWeekly": "Odběr je aktivní. Upozornění na práci posíláme jednou týdně.",
-    "confirm": "Už jen krok. Otevřete e-mail, který jsme vám poslali, a potvrďte adresu."
+    "confirm": "Pokud tahle adresa odběr ještě nemá, poslali jsme na ni e-mail s odkazem. Otevřete ho a potvrďte."
   },
   "install": {
     "title": "Nainstalujte si Backpacker Portal",

@@ -899,7 +899,6 @@
       "privacy": "Privacybeleid",
       "success": "Je bent aangemeld. We mailen één keer per week.",
       "already": "Dit adres is al aangemeld.",
-      "updated": "Dit adres ontvangt de wekelijkse e-mail al. Wil je de filters wijzigen, meld je dan af via de link in de e-mail en meld je hier opnieuw aan.",
       "invalid": "Voer een geldig e-mailadres in.",
       "error": "Dat is niet gelukt. Probeer het opnieuw."
     },
@@ -1651,7 +1650,7 @@
     "already": "Je bent al aangemeld.",
     "error": "Voer een geldig e-mailadres in en probeer opnieuw.",
     "subscribedWeekly": "Je bent aangemeld. Vacaturemeldingen worden wekelijks verstuurd.",
-    "confirm": "Bijna klaar. Open de e-mail die we je stuurden en bevestig je adres."
+    "confirm": "Als dit adres nog niet is aangemeld, hebben we een e-mail met een link gestuurd. Open hem en bevestig."
   },
   "install": {
     "title": "Installeer Backpacker Portal",

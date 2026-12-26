@@ -12,7 +12,10 @@ export const config = {
 /**
  * Confirmation of a newsletter address, so that nobody can sign up others.
  *
- *   POST { email, language }   send the confirmation, at most once a day
+ *   POST { email, language }   send the confirmation, at most once a day. The
+ *                              answer is the same for every address and comes
+ *                              before the work, so neither it nor its time
+ *                              tells whether somebody subscribes.
  *   GET  ?token=…&lang=…       a page with a button; mail scanners follow links
  *   POST ?token=…&lang=…       the button
  *
@@ -56,17 +59,17 @@ const confirmUrl = (token: string, language: string): string =>
 async function sendConfirmation(
   email: string,
   language: string
-): Promise<boolean> {
+): Promise<void> {
   const claim = await database("rpc/claim_newsletter_confirmation", "POST", {
     p_email: email,
   });
   if (!claim.ok) {
-    return false;
+    throw new Error(`Database: it returned ${claim.status}`);
   }
   const token = (await claim.json()) as string | null;
   if (!token) {
-    // Unknown, confirmed or asked today. The caller is not told which.
-    return true;
+    // Unknown, confirmed or asked today.
+    return;
   }
   const texts = notificationTexts[language];
   const sent = await sendMail({
@@ -83,9 +86,8 @@ async function sendConfirmation(
       "PATCH",
       { confirm_sent_at: null }
     );
-    return false;
+    throw new Error("The confirmation e-mail was not sent");
   }
-  return true;
 }
 
 async function answerLink(
@@ -125,7 +127,12 @@ const reply = (body: unknown, status: number): Response =>
     headers: { "Content-Type": "application/json" },
   });
 
-export default async function handler(req: Request): Promise<Response> {
+type Context = { waitUntil?: (work: Promise<unknown>) => void };
+
+export default async function handler(
+  req: Request,
+  context?: Context
+): Promise<Response> {
   if (new URL(req.url).searchParams.get("do") === "boost") {
     return boost(req);
   }
@@ -157,11 +164,16 @@ export default async function handler(req: Request): Promise<Response> {
     if (typeof body?.email !== "string") {
       return reply({ error: "An email is required" }, 400);
     }
-    const ok = await sendConfirmation(
+    const work = sendConfirmation(
       body.email.trim().toLowerCase(),
       languageOf(body.language)
-    );
-    return reply({ ok }, ok ? 200 : 502);
+    ).catch((error) => console.error("Newsletter confirmation failed:", error));
+    if (context?.waitUntil) {
+      context.waitUntil(work);
+    } else {
+      await work;
+    }
+    return reply({ ok: true }, 200);
   } catch (error) {
     console.error("Newsletter confirmation failed:", error);
     return reply({ error: "Something went wrong" }, 500);

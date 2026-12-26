@@ -899,7 +899,6 @@
       "privacy": "Privacy Policy",
       "success": "You're subscribed. We email once a week.",
       "already": "This address is already subscribed.",
-      "updated": "This address already gets the weekly email. To change its filters, unsubscribe using the link in the email and sign up again here.",
       "invalid": "Enter a valid email address.",
       "error": "That didn't work. Please try again."
     },
@@ -1955,7 +1954,7 @@
     "already": "You're already subscribed.",
     "error": "Please enter a valid email and try again.",
     "subscribedWeekly": "You're subscribed. Job alerts are sent weekly.",
-    "confirm": "Almost done. Open the e-mail we sent you and confirm your address."
+    "confirm": "If this address is not subscribed yet, we sent it an e-mail with a link. Open it and confirm."
   },
   "install": {
     "title": "Install Backpacker Portal",

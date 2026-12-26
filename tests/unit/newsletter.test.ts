@@ -6,14 +6,13 @@ const URL_ = "https://www.backpackerportal.com/api/newsletter";
 const fetchMock = vi.fn();
 let ip = 0;
 
-const ask = () =>
-  handler(
-    new Request(URL_, {
-      method: "POST",
-      headers: { "x-forwarded-for": `10.0.0.${++ip}` },
-      body: JSON.stringify({ email: " A@Example.test", language: "cs" }),
-    })
-  );
+const request = () =>
+  new Request(URL_, {
+    method: "POST",
+    headers: { "x-forwarded-for": `10.0.0.${++ip}` },
+    body: JSON.stringify({ email: " A@Example.test", language: "cs" }),
+  });
+const ask = () => handler(request());
 
 describe("newsletter confirmation", () => {
   beforeEach(() => {
@@ -59,10 +58,35 @@ describe("newsletter confirmation", () => {
       .mockResolvedValueOnce(Response.json(TOKEN))
       .mockResolvedValueOnce(new Response("{}", { status: 500 }))
       .mockResolvedValueOnce(Response.json([]));
-    expect((await ask()).status).toBe(502);
+    vi.spyOn(console, "error").mockReturnValue(undefined);
+    expect((await ask()).status).toBe(200);
     expect(JSON.parse(fetchMock.mock.calls[2][1].body)).toEqual({
       confirm_sent_at: null,
     });
+  });
+
+  it("answers every address alike, before anything is known", async () => {
+    vi.spyOn(console, "error").mockReturnValue(undefined);
+    const answers: [number, string][] = [];
+    for (const first of [
+      Response.json(TOKEN),
+      Response.json(null),
+      new Response("", { status: 500 }),
+    ]) {
+      let asked = () => undefined as undefined;
+      const held = new Promise<Response>((resolve) => {
+        asked = () => resolve(first) as undefined;
+      });
+      fetchMock.mockReturnValueOnce(held).mockResolvedValue(Response.json([]));
+      const work: Promise<unknown>[] = [];
+      const response = await handler(request(), {
+        waitUntil: (promise) => work.push(promise),
+      });
+      answers.push([response.status, await response.text()]);
+      asked();
+      await Promise.all(work);
+    }
+    expect(new Set(answers.map(String)).size).toBe(1);
   });
 
   it("changes nothing until the button is pressed", async () => {

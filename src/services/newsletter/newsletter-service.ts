@@ -4,7 +4,7 @@ import type { Json } from "@/types/database.types";
 
 export type SubscribeResult =
   | "subscribed"
-  /** Waits for the link in the confirmation e-mail. */
+  /** Told about every address but the own one, whatever we know about it. */
   | "confirm"
   | "already"
   | "error";
@@ -24,9 +24,8 @@ function toResult(data: string | null): SubscribeResult {
 
 /**
  * Store an email for job alerts / newsletter. Works for anonymous visitors.
- * Duplicate emails are treated as success ("already"); an address that had
- * unsubscribed is subscribed again. Never throws.
- * Anybody can type any address, so its owner confirms it by e-mail.
+ * Never throws. Anybody can type any address, so its owner confirms it by
+ * e-mail, and only a member who types their own confirmed address learns more.
  */
 export async function subscribeToNewsletter(
   email: string,
