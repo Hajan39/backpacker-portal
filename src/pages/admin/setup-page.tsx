@@ -1,6 +1,7 @@
 /**
- * What the owner still has to set up. The server looks at its settings (api/_setup.ts) and never sends a value; the rest is read from
- * the public repository.
+ * What the owner still has to set up. The server looks at its settings
+ * (api/_setup.ts) and never sends a value; the rest is read from the public
+ * repository.
  */
 import { useQuery } from "@tanstack/react-query";
 import {
