@@ -110,6 +110,10 @@ The rules for changing the code are in [AGENTS.md](AGENTS.md).
 
 ## Deployment
 
+The free plan of Vercel allows 100 deployments a day, previews included. Branches
+`claude/*` and `dependabot/*` therefore get no preview, see `git.deploymentEnabled`
+in `vercel.json`. To look at one of them on a phone, add its name there with `true`.
+
 - Pushing to `main` deploys to Vercel (`vercel.json`: rewrites, headers, crons).
 - Pushing a change under `supabase/migrations/**` to `main` runs
   `db-migrate.yml`. Each migration and its entry in `_migrations.applied` commit
