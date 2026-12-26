@@ -5,7 +5,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { SafetyNote } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
-import { formatDay } from "@/pages/tools/format";
+import { formatDay, formatMoney } from "@/pages/tools/format";
 import { sharedTrip } from "@/services/travel/trip-service";
 
 /** What somebody without an account sees behind a read-only link. */
@@ -62,6 +62,66 @@ const SharedTripPage: React.FC = () => {
             <p className="wrap-anywhere whitespace-pre-line text-foreground">
               {trip.notes}
             </p>
+          )}
+          {trip.budget && (
+            <section
+              className="space-y-3 rounded-xl border border-border bg-card p-4"
+              data-testid="shared-budget"
+            >
+              <h2 className="font-semibold text-foreground">{t("finance.title")}</h2>
+              <dl className="space-y-1 text-sm">
+                {trip.budget.estimated_total !== null && (
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <dt>{t("finance.estimatedTotal")}</dt>
+                    <dd className="font-medium">
+                      {formatMoney(Number(trip.budget.estimated_total), trip.budget.currency, locale)}
+                    </dd>
+                  </div>
+                )}
+                {trip.budget.estimated_per_person !== null && (
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <dt>{t("finance.perPerson")}</dt>
+                    <dd className="font-medium">
+                      {formatMoney(Number(trip.budget.estimated_per_person), trip.budget.currency, locale)}
+                    </dd>
+                  </div>
+                )}
+                {trip.budget.deposit_amount !== null && (
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <dt>{t("finance.depositAmount")}</dt>
+                    <dd>
+                      {formatMoney(Number(trip.budget.deposit_amount), trip.budget.currency, locale)}
+                      {trip.budget.deposit_due ? ` · ${day(trip.budget.deposit_due)}` : ""}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              <p className="text-sm text-muted-foreground">
+                {t(`finance.split.${trip.budget.split_method}`)}
+              </p>
+              {trip.budget.shared_costs && (
+                <div>
+                  <h3 className="font-medium text-sm">{t("finance.sharedCosts")}</h3>
+                  <p className="whitespace-pre-line text-sm text-foreground">{trip.budget.shared_costs}</p>
+                </div>
+              )}
+              {trip.budget.individual_costs && (
+                <div>
+                  <h3 className="font-medium text-sm">{t("finance.individualCosts")}</h3>
+                  <p className="whitespace-pre-line text-sm text-foreground">{trip.budget.individual_costs}</p>
+                </div>
+              )}
+              {trip.budget.settlement_note && (
+                <div>
+                  <h3 className="font-medium text-sm">{t("finance.settlement")}</h3>
+                  <p className="whitespace-pre-line text-sm text-foreground">{trip.budget.settlement_note}</p>
+                </div>
+              )}
+              {trip.budget.public_note && (
+                <p className="whitespace-pre-line text-sm text-foreground">{trip.budget.public_note}</p>
+              )}
+              <p className="text-xs text-muted-foreground">{t("finance.estimateDisclaimer")}</p>
+            </section>
           )}
           <ol className="space-y-3">
             {trip.stops.map((stop, index) => (
