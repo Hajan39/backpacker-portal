@@ -118,7 +118,6 @@
   "common": {
     "accepting": "Akceptowanie...",
     "add": "Dodaj",
-    "adding": "Dodawanie...",
     "all": "Wszystko",
     "apply": "Zastosuj",
     "authRequired": "Wymagane logowanie",
@@ -144,7 +143,6 @@
     "loginRequired": "Zaloguj się, aby zobaczyć swoje ogłoszenia",
     "noItemsFound": "Nic nie znaleziono",
     "noListingsFound": "Nie znaleziono ogłoszeń",
-    "noResults": "Nic nie znaleziono",
     "notifications": {
       "loadError": "Nie udało się wczytać powiadomień.",
       "markAsReadError": "Nie udało się oznaczyć powiadomień jako przeczytanych.",
@@ -157,7 +155,6 @@
     "otherParty": "Druga strona",
     "rejecting": "Odrzucanie...",
     "results": "Wyświetlane pozycje: {{count}}",
-    "sending": "Wysyłanie...",
     "submitting": "Wysyłanie...",
     "remove": "Usuń",
     "retry": "Spróbuj ponownie",
@@ -171,7 +168,6 @@
     "success": "Sukces",
     "you": "Ty",
     "tryAgain": "Spróbuj ponownie",
-    "clear": "Wyczyść",
     "unknown": "Nieznane",
     "loadMore": "Załaduj więcej",
     "endOfList": "To już koniec listy",
@@ -322,7 +318,6 @@
           "security": "Cookies bezpieczeństwa",
           "session": "Sesyjne cookies do logowania"
         },
-        "required": "Wymagane",
         "title": "Niezbędne pliki cookie"
       },
       "examples": "Przykłady:",
@@ -415,8 +410,6 @@
       "ui-ux": "UI/UX"
     },
     "category": "Kategoria",
-    "communityDescription": "Pomóż kształtować przyszłość BackpackerPortal",
-    "communityFeedback": "Opinie społeczności",
     "description": "Opis",
     "descriptionPlaceholder": "Szczegółowy opis opinii, a przy zgłoszeniu błędu także kroki do jego odtworzenia",
     "details": "Szczegóły opinii",
@@ -479,31 +472,6 @@
     "statusLabel": "Status",
     "visibility": "Inni członkowie widzą Twoją opinię i mogą na nią głosować. Zgłoszenia bezpieczeństwa pozostają prywatne."
   },
-  "fileUpload": {
-    "authRequiredMessage": "Zaloguj się, aby przesyłać pliki",
-    "clearAll": "Wyczyść wszystko",
-    "dropZoneSubtitle": "Obsługiwane",
-    "dropZoneTitle": "Upuść pliki tutaj lub kliknij, aby wybrać",
-    "fileCategory": {
-      "other": "Inne"
-    },
-    "invalidFiles": "nieprawidłowe pliki",
-    "malwareScanEnabled": "Skanowanie antywirusowe włączone",
-    "maxFiles": "Maks. liczba plików",
-    "maxSize": "Maks. rozmiar",
-    "noValidFiles": "Brak prawidłowych plików",
-    "noValidFilesMessage": "Wybierz prawidłowe pliki do przesłania",
-    "selectedFiles": "Wybrane pliki",
-    "unknownError": "Nieznany błąd",
-    "upload": "Prześlij",
-    "uploaded": "Przesłano",
-    "uploadFailed": "Przesyłanie nie powiodło się",
-    "uploading": "Przesyłanie...",
-    "uploadSuccess": "Przesłano pomyślnie",
-    "uploadSuccessMessage": "Przesłane pliki: {{count}}",
-    "validFiles": "prawidłowe pliki",
-    "authRequired": "Wymagane logowanie"
-  },
   "footer": {
     "about": {
       "aboutUs": "O nas",
@@ -536,32 +504,6 @@
     "popular": "Popularne wyszukiwania pracy"
   },
   "gdpr": {
-    "dataRequest": {
-      "correction": "Popraw moje dane",
-      "description": "Opis",
-      "descriptionPlaceholder": "Opisz swój wniosek...",
-      "portability": "Przenoszenie danych",
-      "selectType": "Wybierz rodzaj wniosku",
-      "submit": "Wyślij wniosek",
-      "type": "Rodzaj wniosku",
-      "withdrawal": "Wycofaj zgodę",
-      "title": "Wniosek dotyczący danych"
-    },
-    "privacySettings": {
-      "analyticsDescription": "Pomagają nam zrozumieć, jak korzystasz z naszej strony",
-      "communications": "Komunikacja",
-      "communicationsDescription": "Otrzymuj aktualności i powiadomienia",
-      "cookiePreferences": "Preferencje cookies",
-      "dataActions": "Operacje na danych",
-      "deleteData": "Usuń moje dane",
-      "exportData": "Eksportuj moje dane",
-      "requestData": "Poproś o zmianę danych",
-      "save": "Zapisz ustawienia",
-      "thirdParty": "Usługi podmiotów trzecich",
-      "thirdPartyDescription": "Zezwól na działanie usług podmiotów trzecich",
-      "title": "Ustawienia prywatności",
-      "analytics": "Analityczne pliki cookie"
-    },
     "cookieBanner": {
       "acceptAll": "Zaakceptuj wszystkie",
       "acceptEssential": "Tylko niezbędne",
@@ -729,7 +671,6 @@
     }
   },
   "jobs": {
-    "accommodation": "Zakwaterowanie",
     "actions": {
       "apply": "Aplikuj teraz",
       "messageAuthor": "Napisz do autora",
@@ -765,9 +706,6 @@
       "title": "Aplikuj o pracę",
       "submitting": "Wysyłanie..."
     },
-    "author": {
-      "anonymous": "Anonim"
-    },
     "categories": {
       "agriculture": "Rolnictwo",
       "construction": "Budownictwo",
@@ -794,7 +732,6 @@
         "frequency": "Częstotliwość",
         "location": "Lokalizacja",
         "locationSalary": "Lokalizacja i wynagrodzenie",
-        "salary": "Wynagrodzenie",
         "salaryAmount": "Kwota wynagrodzenia",
         "tags": "Tagi",
         "tagsHelp": "Dodaj pasujące tagi, aby łatwiej było znaleźć Twoją ofertę",
@@ -877,7 +814,6 @@
       "youAreHere": "Jesteś tutaj",
       "geoUnsupported": "Lokalizacja nie jest dostępna na tym urządzeniu."
     },
-    "moreTags": "Więcej tagów",
     "my": {
       "badge": "Twój panel",
       "description": "Zarządzaj swoimi ofertami pracy i aplikacjami",
@@ -893,20 +829,10 @@
       "extended": "Ogłoszenie zostało przedłużone",
       "actForBusiness": "Pokaż, że działasz w imieniu firmy"
     },
-    "noJobsDescription": "Zmień wyszukiwanie lub filtry",
-    "noJobsFound": "Nie znaleziono ofert",
     "noResults": {
       "title": "Nie znaleziono ofert pracy",
       "remove": "Usuń „{{label}}”"
     },
-    "performance": {
-      "info": "Informacje o wydajności"
-    },
-    "postedBy": "Dodane przez",
-    "search": {
-      "label": "Szukaj"
-    },
-    "searchPlaceholder": "Szukaj w ofertach...",
     "resultsTotal_one": "{{formattedCount}} oferta pracy",
     "resultsTotal_few": "{{formattedCount}} oferty pracy",
     "resultsTotal_many": "{{formattedCount}} ofert pracy",
@@ -976,7 +902,6 @@
       "consent": "Zapisując się, zgadzasz się na otrzymywanie tego cotygodniowego e-maila. W każdej chwili możesz zrezygnować z subskrypcji.",
       "privacy": "Polityka prywatności",
       "success": "Subskrypcja aktywna. Piszemy raz w tygodniu.",
-      "successUnfiltered": "Subskrypcja aktywna. Filtrowanie nie jest jeszcze dostępne, więc cotygodniowy e-mail będzie zawierał wszystkie nowe oferty.",
       "already": "Ten adres ma już subskrypcję.",
       "updated": "Na ten adres już trafia cotygodniowy e-mail. Aby zmienić filtry, zrezygnuj przez link w e-mailu i zapisz się tutaj ponownie.",
       "invalid": "Wpisz prawidłowy adres e-mail.",
@@ -985,8 +910,6 @@
     "detail": {
       "apply": "Aplikuj",
       "safety": "Nigdy nie płać za dostanie pracy i nie wysyłaj pieniędzy ani kopii dokumentów tożsamości, zanim nie wiesz, kim jest pracodawca.",
-      "report": "Zgłoś tę ofertę",
-      "reportSubject": "Zgłoszenie oferty pracy",
       "guide": "Poradnik working holiday: {{country}}",
       "more": "Podobne oferty",
       "expired": "Ta oferta jest już nieaktualna."
@@ -1119,18 +1042,7 @@
       "location": "Lokalizacja",
       "maxPrice": "Cena do",
       "minPrice": "Cena od",
-      "anyCondition": "Dowolny stan",
-      "priceRange": "Zakres cen",
-      "min": "Od",
-      "max": "Do",
-      "anyCurrency": "Dowolna waluta",
-      "locationPlaceholder": "Miasto lub kraj...",
-      "locationExample": "np. Praga",
-      "vehicleFilters": "Filtry pojazdów",
-      "makeExample": "np. Toyota, Ford...",
-      "modelExample": "np. Camry, F-150...",
-      "yearRange": "Rocznik",
-      "apply": "Zastosuj filtry"
+      "locationExample": "np. Praga"
     },
     "form": {
       "addLocation": "Dodaj lokalizację",
@@ -1275,7 +1187,6 @@
       "tab": "Wypożyczanie",
       "buy": "Kup",
       "rent": "Wypożycz",
-      "forRent": "Do wypożyczenia",
       "perDay": "{{price}} za dzień",
       "free": "Wypożyczenie za darmo",
       "open": "Ta rzecz jest wypożyczona lub komuś obiecana. Najpierw zakończ lub anuluj to wypożyczenie.",
@@ -1314,7 +1225,6 @@
     }
   },
   "messages": {
-    "ariaLabel": "Wpisz wiadomość",
     "badge": "Twoja skrzynka",
     "conversation": "Rozmowa",
     "conversations": "Rozmowy",
@@ -1331,7 +1241,6 @@
     "noMessages": "Nie ma jeszcze wiadomości.",
     "noConversationsFiltered": "Brak rozmów tego typu.",
     "pickConversation": "Wybierz rozmowę, aby zacząć czatować.",
-    "placeholder": "Wpisz wiadomość...",
     "restriction": {
       "message": "Zaloguj się, aby zobaczyć wiadomości",
       "title": "Dostęp ograniczony"
@@ -1346,13 +1255,8 @@
     "sendFailed": "Nie udało się wysłać wiadomości"
   },
   "nav": {
-    "community": "Społeczność",
-    "communityDesc": "Poznaj podróżników",
     "faq": "FAQ",
     "jobs": "Oferty pracy",
-    "jobsDesc": "Praca w podróży na całym świecie",
-    "vehicles": "Pojazdy",
-    "vehiclesDesc": "Kupuj i sprzedawaj pojazdy",
     "mobile": {
       "jobs": "Praca",
       "guides": "Poradniki",
@@ -1380,34 +1284,6 @@
     "more": "Więcej",
     "guestNote": "Szukanie i zapisywanie ofert bez konta."
   },
-  "offline": {
-    "draftMessages": "Pisać szkice wiadomości (zapisywane lokalnie)",
-    "features": "Offline możesz:",
-    "message": "Sprawdź połączenie z internetem i spróbuj ponownie.",
-    "retry": "Spróbuj ponownie",
-    "title": "Jesteś offline",
-    "viewCached": "Przeglądać wcześniej wczytane strony",
-    "viewProfile": "Zobaczyć swój profil"
-  },
-  "performance": {
-    "metrics": {
-      "lastUpdate": "Ostatnia aktualizacja",
-      "memory": "Pamięć",
-      "renderTime": "Czas renderowania",
-      "domNodes": "Węzły DOM"
-    },
-    "monitor": {
-      "title": "Monitor wydajności"
-    },
-    "status": {
-      "critical": "Krytyczny",
-      "warning": "Ostrzeżenie",
-      "good": "Dobry"
-    },
-    "suggestions": {
-      "title": "Sugestie optymalizacji"
-    }
-  },
   "profile": {
     "addInterest": "Dodaj zainteresowanie",
     "addLanguage": "Dodaj język",
@@ -1416,7 +1292,6 @@
     "bioPlaceholder": "Opowiedz o sobie i swoich podróżniczych marzeniach...",
     "createProfile": "Utwórz profil",
     "createProfilePrompt": "Utwórz profil, żeby inni wiedzieli, kto do nich pisze.",
-    "createSuccess": "Profil utworzony",
     "dateOfBirth": "Data urodzenia",
     "displayName": "Nazwa wyświetlana",
     "displayNamePlaceholder": "Tak będą Cię widzieć inni",
@@ -1513,28 +1388,20 @@
     },
     "create": {
       "add": "Dodaj",
-      "cancel": "Anuluj",
       "create": "Utwórz plan",
-      "creating": "Tworzenie...",
       "destinationPlaceholder": "Dodaj cel podróży...",
       "destinations": "Cele podróży",
       "duration": "Czas trwania",
       "endDate": "Data końcowa",
-      "errors": {
-        "failed": "Nie udało się utworzyć planu podróży. Spróbuj ponownie.",
-        "invalidDates": "Data początkowa musi być wcześniejsza niż końcowa"
-      },
       "itinerary": "Plan trasy",
       "notes": "Notatki i szczegóły",
       "notesLabel": "Dodatkowe notatki",
       "notesPlaceholder": "Opisz wyjazd, specjalne wymagania lub inne szczegóły...",
-      "participantPlaceholder": "Dodaj e-mail uczestnika...",
       "participants": "Uczestnicy",
       "startDate": "Data początkowa",
       "titlePlaceholder": "np. Z plecakiem po Europie 2024",
       "tripTitle": "Tytuł wyjazdu",
       "visibility": "Widoczność i udostępnianie",
-      "visibilityLabel": "Kto może zobaczyć ten plan?",
       "basicInfo": "Podstawowe informacje",
       "endBeforeStart": "Data końcowa nie może być wcześniejsza niż początkowa.",
       "error": "Nie udało się utworzyć planu podróży. Spróbuj ponownie.",
@@ -1575,7 +1442,6 @@
       "description": "Zmień filtry lub utwórz swój pierwszy plan podróży",
       "title": "Nie znaleziono planów podróży"
     },
-    "participants": "uczestnicy",
     "private": "Prywatny",
     "public": "Publiczny",
     "results": "Wyświetlane plany podróży: {{count}}",
@@ -1586,7 +1452,6 @@
       "title": "Udostępnione mi",
       "badge": "Udostępniony"
     },
-    "title": "Planowanie podróży",
     "visibility": {
       "private": "Prywatny",
       "privateDesc": "Ten plan widzisz tylko Ty i zaproszeni uczestnicy",
@@ -1610,7 +1475,6 @@
       "notFound": "Nie znaleziono planu.",
       "description": "Szczegóły i plan wyjazdu",
       "basics": "Podstawy",
-      "saveItinerary": "Zapisz plan wyjazdu",
       "noItems": "Brak pozycji."
     },
     "participantSearch": {
@@ -1684,10 +1548,6 @@
     "noLogs": "Nie znaleziono relacji z podróży"
   },
   "ui": {
-    "drawer": {
-      "close": "Zamknij panel",
-      "closeMenu": "Zamknij menu"
-    },
     "error": {
       "dismiss": "Zamknij komunikat o błędzie"
     },
@@ -1705,11 +1565,7 @@
     "notifications": {
       "ariaLabel": "Powiadomienia",
       "list": "Lista powiadomień",
-      "markAllAsRead": "Oznacz wszystkie jako przeczytane",
-      "title": "Powiadomienia"
-    },
-    "tagsInput": {
-      "removeTag": "Usuń tag"
+      "markAllAsRead": "Oznacz wszystkie jako przeczytane"
     },
     "share": {
       "copied": "Link skopiowany",
@@ -1733,7 +1589,6 @@
       "next": "Następny slajd"
     },
     "image": {
-      "loadError": "Nie udało się wczytać obrazu",
       "add": "Dodaj zdjęcie",
       "preview": "Podgląd {{number}}"
     }

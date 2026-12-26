@@ -118,7 +118,6 @@
   "common": {
     "accepting": "Accepteren...",
     "add": "Toevoegen",
-    "adding": "Toevoegen...",
     "all": "Alle",
     "apply": "Toepassen",
     "authRequired": "Inloggen vereist",
@@ -144,7 +143,6 @@
     "loginRequired": "Log in om je advertenties te bekijken",
     "noItemsFound": "Geen items gevonden",
     "noListingsFound": "Geen advertenties gevonden",
-    "noResults": "Geen items gevonden",
     "notifications": {
       "loadError": "Meldingen laden mislukt.",
       "markAsReadError": "Meldingen konden niet als gelezen worden gemarkeerd.",
@@ -157,7 +155,6 @@
     "otherParty": "Andere partij",
     "rejecting": "Afwijzen...",
     "results": "{{count}} items weergegeven",
-    "sending": "Versturen...",
     "submitting": "Versturen...",
     "remove": "Verwijderen",
     "retry": "Opnieuw proberen",
@@ -171,7 +168,6 @@
     "success": "Geslaagd",
     "you": "Jij",
     "tryAgain": "Probeer het opnieuw",
-    "clear": "Wissen",
     "unknown": "Onbekend",
     "loadMore": "Meer laden",
     "endOfList": "Je bent aan het einde van de lijst",
@@ -322,7 +318,6 @@
           "security": "Beveiligingscookies",
           "session": "Sessiecookies voor het inloggen"
         },
-        "required": "Vereist",
         "title": "Essentiële cookies"
       },
       "examples": "Voorbeelden:",
@@ -415,8 +410,6 @@
       "ui-ux": "UI/UX"
     },
     "category": "Categorie",
-    "communityDescription": "Denk mee over de toekomst van BackpackerPortal",
-    "communityFeedback": "Feedback van de community",
     "description": "Beschrijving",
     "descriptionPlaceholder": "Beschrijf je feedback in detail, bij een bug ook de stappen om die te reproduceren",
     "details": "Feedbackdetails",
@@ -479,31 +472,6 @@
     "statusLabel": "Status",
     "visibility": "Andere leden kunnen je feedback zien en erop stemmen. Beveiligingsmeldingen blijven privé."
   },
-  "fileUpload": {
-    "authRequiredMessage": "Log in om bestanden te uploaden",
-    "clearAll": "Alles wissen",
-    "dropZoneSubtitle": "Ondersteunt",
-    "dropZoneTitle": "Sleep bestanden hierheen of klik om te bladeren",
-    "fileCategory": {
-      "other": "Overig"
-    },
-    "invalidFiles": "ongeldige bestanden",
-    "malwareScanEnabled": "Malwarescan ingeschakeld",
-    "maxFiles": "Max. bestanden",
-    "maxSize": "Max. grootte",
-    "noValidFiles": "Geen geldige bestanden",
-    "noValidFilesMessage": "Selecteer geldige bestanden om te uploaden",
-    "selectedFiles": "Geselecteerde bestanden",
-    "unknownError": "Onbekende fout",
-    "upload": "Uploaden",
-    "uploaded": "Geüpload",
-    "uploadFailed": "Uploaden mislukt",
-    "uploading": "Uploaden...",
-    "uploadSuccess": "Upload geslaagd",
-    "uploadSuccessMessage": "{{count}} bestand(en) geüpload",
-    "validFiles": "geldige bestanden",
-    "authRequired": "Inloggen vereist"
-  },
   "footer": {
     "about": {
       "aboutUs": "Over ons",
@@ -536,32 +504,6 @@
     "popular": "Populaire zoekopdrachten"
   },
   "gdpr": {
-    "dataRequest": {
-      "correction": "Mijn gegevens corrigeren",
-      "description": "Beschrijving",
-      "descriptionPlaceholder": "Beschrijf je verzoek...",
-      "portability": "Gegevensoverdraagbaarheid",
-      "selectType": "Kies het type verzoek",
-      "submit": "Verzoek indienen",
-      "type": "Type verzoek",
-      "withdrawal": "Toestemming intrekken",
-      "title": "Gegevensverzoek"
-    },
-    "privacySettings": {
-      "analyticsDescription": "Help ons te begrijpen hoe je onze website gebruikt",
-      "communications": "Communicatie",
-      "communicationsDescription": "Updates en meldingen ontvangen",
-      "cookiePreferences": "Cookievoorkeuren",
-      "dataActions": "Gegevensacties",
-      "deleteData": "Mijn gegevens verwijderen",
-      "exportData": "Mijn gegevens exporteren",
-      "requestData": "Gegevenswijziging aanvragen",
-      "save": "Instellingen opslaan",
-      "thirdParty": "Diensten van derden",
-      "thirdPartyDescription": "Diensten van derden laten werken",
-      "title": "Privacyinstellingen",
-      "analytics": "Analytische cookies"
-    },
     "cookieBanner": {
       "acceptAll": "Alles accepteren",
       "acceptEssential": "Alleen essentiële",
@@ -729,7 +671,6 @@
     }
   },
   "jobs": {
-    "accommodation": "Accommodatie",
     "actions": {
       "apply": "Nu solliciteren",
       "messageAuthor": "Plaatser een bericht sturen",
@@ -765,9 +706,6 @@
       "title": "Solliciteren",
       "submitting": "Versturen..."
     },
-    "author": {
-      "anonymous": "Anoniem"
-    },
     "categories": {
       "agriculture": "Landbouw",
       "construction": "Bouw",
@@ -794,7 +732,6 @@
         "frequency": "Frequentie",
         "location": "Locatie",
         "locationSalary": "Locatie & salaris",
-        "salary": "Salaris",
         "salaryAmount": "Salarisbedrag",
         "tags": "Tags",
         "tagsHelp": "Voeg passende tags toe zodat anderen je vacature vinden",
@@ -877,7 +814,6 @@
       "youAreHere": "Je bent hier",
       "geoUnsupported": "Locatie is niet beschikbaar op dit apparaat."
     },
-    "moreTags": "Meer tags",
     "my": {
       "badge": "Jouw dashboard",
       "description": "Beheer je vacatures en sollicitaties",
@@ -893,20 +829,10 @@
       "extended": "Je advertentie is verlengd",
       "actForBusiness": "Laat zien dat je namens een bedrijf handelt"
     },
-    "noJobsDescription": "Pas je zoekopdracht of filters aan",
-    "noJobsFound": "Geen banen gevonden",
     "noResults": {
       "title": "Geen vacatures gevonden",
       "remove": "“{{label}}” verwijderen"
     },
-    "performance": {
-      "info": "Prestatie-informatie"
-    },
-    "postedBy": "Geplaatst door",
-    "search": {
-      "label": "Zoeken"
-    },
-    "searchPlaceholder": "Zoeken in vacatures...",
     "resultsTotal_one": "{{formattedCount}} vacature",
     "resultsTotal_other": "{{formattedCount}} vacatures",
     "viewList": "Lijst",
@@ -972,7 +898,6 @@
       "consent": "Door je aan te melden ga je akkoord met deze wekelijkse e-mail. Je kunt je altijd afmelden.",
       "privacy": "Privacybeleid",
       "success": "Je bent aangemeld. We mailen één keer per week.",
-      "successUnfiltered": "Je bent aangemeld. Filteren is nog niet mogelijk, dus de wekelijkse e-mail bevat alle nieuwe banen.",
       "already": "Dit adres is al aangemeld.",
       "updated": "Dit adres ontvangt de wekelijkse e-mail al. Wil je de filters wijzigen, meld je dan af via de link in de e-mail en meld je hier opnieuw aan.",
       "invalid": "Voer een geldig e-mailadres in.",
@@ -981,8 +906,6 @@
     "detail": {
       "apply": "Solliciteren",
       "safety": "Betaal nooit om een baan te krijgen en stuur geen geld of kopieën van je ID voordat je weet wie de werkgever is.",
-      "report": "Deze baan melden",
-      "reportSubject": "Melding over vacature",
       "guide": "Working-holidaygids: {{country}}",
       "more": "Meer banen zoals deze",
       "expired": "Deze vacature is niet meer open."
@@ -1115,18 +1038,7 @@
       "location": "Locatie",
       "maxPrice": "Max. prijs",
       "minPrice": "Min. prijs",
-      "anyCondition": "Elke staat",
-      "priceRange": "Prijsklasse",
-      "min": "Min.",
-      "max": "Max.",
-      "anyCurrency": "Elke valuta",
-      "locationPlaceholder": "Stad of land...",
-      "locationExample": "bijv. Praag",
-      "vehicleFilters": "Voertuigfilters",
-      "makeExample": "bijv. Toyota, Ford...",
-      "modelExample": "bijv. Camry, F-150...",
-      "yearRange": "Bouwjaar",
-      "apply": "Filters toepassen"
+      "locationExample": "bijv. Praag"
     },
     "form": {
       "addLocation": "Locatie toevoegen",
@@ -1271,7 +1183,6 @@
       "tab": "Uitlenen",
       "buy": "Kopen",
       "rent": "Lenen",
-      "forRent": "Te leen",
       "perDay": "{{price}} per dag",
       "free": "Gratis te leen",
       "open": "Dit ding is uitgeleend of aan iemand beloofd. Rond die lening eerst af of annuleer haar.",
@@ -1310,7 +1221,6 @@
     }
   },
   "messages": {
-    "ariaLabel": "Typ een bericht",
     "badge": "Jouw inbox",
     "conversation": "Gesprek",
     "conversations": "Gesprekken",
@@ -1327,7 +1237,6 @@
     "noMessages": "Nog geen berichten.",
     "noConversationsFiltered": "Geen gesprekken van dit type.",
     "pickConversation": "Kies een gesprek om te chatten.",
-    "placeholder": "Typ een bericht...",
     "restriction": {
       "message": "Je moet ingelogd zijn om berichten te bekijken",
       "title": "Beperkte toegang"
@@ -1342,13 +1251,8 @@
     "sendFailed": "Bericht verzenden mislukt"
   },
   "nav": {
-    "community": "Community",
-    "communityDesc": "Kom in contact met reizigers",
     "faq": "FAQ",
     "jobs": "Vacatures",
-    "jobsDesc": "Vind wereldwijd reisbanen",
-    "vehicles": "Voertuigen",
-    "vehiclesDesc": "Voertuigen kopen en verkopen",
     "mobile": {
       "jobs": "Banen",
       "guides": "Gidsen",
@@ -1376,34 +1280,6 @@
     "more": "Meer",
     "guestNote": "Je hebt geen account nodig om banen te zoeken of op te slaan."
   },
-  "offline": {
-    "draftMessages": "Conceptberichten schrijven (lokaal opgeslagen)",
-    "features": "Offline kun je:",
-    "message": "Check je internetverbinding en probeer het opnieuw.",
-    "retry": "Opnieuw proberen",
-    "title": "Je bent offline",
-    "viewCached": "Eerder geladen pagina's bekijken",
-    "viewProfile": "Je profiel bekijken"
-  },
-  "performance": {
-    "metrics": {
-      "lastUpdate": "Laatste update",
-      "memory": "Geheugen",
-      "renderTime": "Rendertijd",
-      "domNodes": "DOM-nodes"
-    },
-    "monitor": {
-      "title": "Prestatiemonitor"
-    },
-    "status": {
-      "critical": "Kritiek",
-      "warning": "Waarschuwing",
-      "good": "Goed"
-    },
-    "suggestions": {
-      "title": "Suggesties voor optimalisatie"
-    }
-  },
   "profile": {
     "addInterest": "Interesse toevoegen",
     "addLanguage": "Taal toevoegen",
@@ -1412,7 +1288,6 @@
     "bioPlaceholder": "Vertel ons over jezelf en je reisdromen...",
     "createProfile": "Profiel aanmaken",
     "createProfilePrompt": "Maak een profiel, dan weten anderen wie hun schrijft.",
-    "createSuccess": "Profiel aangemaakt",
     "dateOfBirth": "Geboortedatum",
     "displayName": "Weergavenaam",
     "displayNamePlaceholder": "Zo zien anderen je",
@@ -1509,28 +1384,20 @@
     },
     "create": {
       "add": "Toevoegen",
-      "cancel": "Annuleren",
       "create": "Plan maken",
-      "creating": "Aanmaken...",
       "destinationPlaceholder": "Bestemming toevoegen...",
       "destinations": "Bestemmingen",
       "duration": "Duur",
       "endDate": "Einddatum",
-      "errors": {
-        "failed": "Reisplan aanmaken mislukt. Probeer het opnieuw.",
-        "invalidDates": "De startdatum moet vóór de einddatum liggen"
-      },
       "itinerary": "Reisschema",
       "notes": "Notities & details",
       "notesLabel": "Extra notities",
       "notesPlaceholder": "Beschrijf je reis, speciale wensen of andere details...",
-      "participantPlaceholder": "E-mailadres van deelnemer toevoegen...",
       "participants": "Deelnemers",
       "startDate": "Startdatum",
       "titlePlaceholder": "bijv. Backpacken door Europa 2024",
       "tripTitle": "Titel van de reis",
       "visibility": "Zichtbaarheid & delen",
-      "visibilityLabel": "Wie mag dit plan zien?",
       "basicInfo": "Basisgegevens",
       "endBeforeStart": "De einddatum mag niet vóór de startdatum liggen.",
       "error": "Het reisplan kon niet worden aangemaakt. Probeer het opnieuw.",
@@ -1571,7 +1438,6 @@
       "description": "Pas je filters aan of maak je eerste reisplan",
       "title": "Geen reisplannen gevonden"
     },
-    "participants": "deelnemers",
     "private": "Privé",
     "public": "Openbaar",
     "results": "Reisplannen: {{count}}",
@@ -1582,7 +1448,6 @@
       "title": "Met mij gedeeld",
       "badge": "Gedeeld"
     },
-    "title": "Reisplanning",
     "visibility": {
       "private": "Privé",
       "privateDesc": "Alleen jij en uitgenodigde deelnemers kunnen dit plan zien",
@@ -1606,7 +1471,6 @@
       "notFound": "Plan niet gevonden.",
       "description": "Reisdetails en reisschema",
       "basics": "Basisgegevens",
-      "saveItinerary": "Reisschema opslaan",
       "noItems": "Geen items."
     },
     "participantSearch": {
@@ -1680,10 +1544,6 @@
     "noLogs": "Geen reisverhalen gevonden"
   },
   "ui": {
-    "drawer": {
-      "close": "Paneel sluiten",
-      "closeMenu": "Menu sluiten"
-    },
     "error": {
       "dismiss": "Foutmelding sluiten"
     },
@@ -1701,11 +1561,7 @@
     "notifications": {
       "ariaLabel": "Meldingen",
       "list": "Lijst met meldingen",
-      "markAllAsRead": "Alles als gelezen markeren",
-      "title": "Meldingen"
-    },
-    "tagsInput": {
-      "removeTag": "Tag verwijderen"
+      "markAllAsRead": "Alles als gelezen markeren"
     },
     "share": {
       "copied": "Link gekopieerd",
@@ -1729,7 +1585,6 @@
       "next": "Volgende dia"
     },
     "image": {
-      "loadError": "Afbeelding laden mislukt",
       "add": "Afbeelding toevoegen",
       "preview": "Voorbeeld {{number}}"
     }

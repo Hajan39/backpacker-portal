@@ -118,7 +118,6 @@
   "common": {
     "accepting": "承諾中...",
     "add": "追加",
-    "adding": "追加中...",
     "all": "すべて",
     "apply": "適用",
     "authRequired": "認証が必要です",
@@ -144,7 +143,6 @@
     "loginRequired": "出品を確認するにはログインしてください",
     "noItemsFound": "項目が見つかりません",
     "noListingsFound": "出品が見つかりません",
-    "noResults": "項目が見つかりません",
     "notifications": {
       "loadError": "通知を読み込めませんでした。",
       "markAsReadError": "通知を既読にできませんでした。",
@@ -157,7 +155,6 @@
     "otherParty": "相手方",
     "rejecting": "拒否しています...",
     "results": "{{count}}件を表示中",
-    "sending": "送信中...",
     "submitting": "送信中...",
     "remove": "削除",
     "retry": "再試行",
@@ -171,7 +168,6 @@
     "success": "成功",
     "you": "あなた",
     "tryAgain": "もう一度お試しください",
-    "clear": "クリア",
     "unknown": "不明",
     "loadMore": "さらに読み込む",
     "endOfList": "リストの最後まで表示しました",
@@ -322,7 +318,6 @@
           "security": "セキュリティCookie",
           "session": "ログイン用のセッションCookie"
         },
-        "required": "必須",
         "title": "必須Cookie"
       },
       "examples": "例：",
@@ -415,8 +410,6 @@
       "ui-ux": "UI/UX"
     },
     "category": "カテゴリー",
-    "communityDescription": "BackpackerPortalの未来を一緒につくりましょう",
-    "communityFeedback": "みんなのフィードバック",
     "description": "説明",
     "descriptionPlaceholder": "フィードバックの詳細を入力してください。不具合の場合は再現手順もご記入ください",
     "details": "フィードバックの詳細",
@@ -479,31 +472,6 @@
     "statusLabel": "ステータス",
     "visibility": "フィードバックは他のメンバーにも表示され、投票できます。セキュリティに関する報告は非公開です。"
   },
-  "fileUpload": {
-    "authRequiredMessage": "ファイルをアップロードするにはログインしてください",
-    "clearAll": "すべて削除",
-    "dropZoneSubtitle": "対応形式",
-    "dropZoneTitle": "ファイルをドロップ、またはクリックして選択",
-    "fileCategory": {
-      "other": "その他"
-    },
-    "invalidFiles": "件の無効なファイル",
-    "malwareScanEnabled": "マルウェアスキャン有効",
-    "maxFiles": "最大ファイル数",
-    "maxSize": "最大サイズ",
-    "noValidFiles": "有効なファイルがありません",
-    "noValidFilesMessage": "アップロードできるファイルを選択してください",
-    "selectedFiles": "選択中のファイル",
-    "unknownError": "不明なエラー",
-    "upload": "アップロード",
-    "uploaded": "アップロード済み",
-    "uploadFailed": "アップロードに失敗しました",
-    "uploading": "アップロード中...",
-    "uploadSuccess": "アップロード完了",
-    "uploadSuccessMessage": "{{count}}件のファイルをアップロードしました",
-    "validFiles": "件の有効なファイル",
-    "authRequired": "認証が必要です"
-  },
   "footer": {
     "about": {
       "aboutUs": "私たちについて",
@@ -536,32 +504,6 @@
     "popular": "人気の求人検索"
   },
   "gdpr": {
-    "dataRequest": {
-      "correction": "データを訂正する",
-      "description": "説明",
-      "descriptionPlaceholder": "リクエストの内容をご記入ください...",
-      "portability": "データポータビリティ",
-      "selectType": "リクエストの種類を選択",
-      "submit": "リクエストを送信",
-      "type": "リクエストの種類",
-      "withdrawal": "同意を撤回",
-      "title": "データに関するリクエスト"
-    },
-    "privacySettings": {
-      "analyticsDescription": "サイトの利用状況の把握に役立ちます",
-      "communications": "お知らせ",
-      "communicationsDescription": "最新情報や通知を受け取る",
-      "cookiePreferences": "Cookieの設定",
-      "dataActions": "データの操作",
-      "deleteData": "データを削除",
-      "exportData": "データをエクスポート",
-      "requestData": "データの変更をリクエスト",
-      "save": "設定を保存",
-      "thirdParty": "第三者サービス",
-      "thirdPartyDescription": "第三者サービスの動作を許可する",
-      "title": "プライバシー設定",
-      "analytics": "分析Cookie"
-    },
     "cookieBanner": {
       "acceptAll": "すべて受け入れる",
       "acceptEssential": "必須のみ",
@@ -729,7 +671,6 @@
     }
   },
   "jobs": {
-    "accommodation": "宿泊施設",
     "actions": {
       "apply": "今すぐ応募",
       "messageAuthor": "投稿者にメッセージ",
@@ -765,9 +706,6 @@
       "title": "求人に応募",
       "submitting": "送信中..."
     },
-    "author": {
-      "anonymous": "匿名"
-    },
     "categories": {
       "agriculture": "農業",
       "construction": "建設",
@@ -794,7 +732,6 @@
         "frequency": "支払い単位",
         "location": "勤務地",
         "locationSalary": "勤務地と給与",
-        "salary": "給与",
         "salaryAmount": "給与額",
         "tags": "タグ",
         "tagsHelp": "求人が見つかりやすくなるように、関連するタグを追加してください",
@@ -877,7 +814,6 @@
       "youAreHere": "現在地",
       "geoUnsupported": "この端末では位置情報を利用できません。"
     },
-    "moreTags": "他のタグ",
     "my": {
       "badge": "ダッシュボード",
       "description": "求人と応募を管理します",
@@ -893,20 +829,10 @@
       "extended": "求人を延長しました",
       "actForBusiness": "事業者の担当者であることを示す"
     },
-    "noJobsDescription": "検索語や絞り込み条件を変えてみてください",
-    "noJobsFound": "求人が見つかりません",
     "noResults": {
       "title": "求人が見つかりません",
       "remove": "「{{label}}」を解除"
     },
-    "performance": {
-      "info": "パフォーマンス情報"
-    },
-    "postedBy": "投稿者",
-    "search": {
-      "label": "検索"
-    },
-    "searchPlaceholder": "求人を検索...",
     "resultsTotal_one": "{{formattedCount}}件の求人",
     "resultsTotal_other": "{{formattedCount}}件の求人",
     "viewList": "リスト",
@@ -972,7 +898,6 @@
       "consent": "登録すると、この週1回のメールの受信に同意したことになります。配信はいつでも停止できます。",
       "privacy": "プライバシーポリシー",
       "success": "登録しました。週に1回メールをお送りします。",
-      "successUnfiltered": "登録しました。絞り込みはまだ利用できないため、週1回のメールにはすべての新着求人が含まれます。",
       "already": "このアドレスはすでに登録されています。",
       "updated": "このアドレスにはすでに週1回のメールをお送りしています。条件を変更するには、メール内のリンクから配信を停止して、ここで再度登録してください。",
       "invalid": "有効なメールアドレスを入力してください。",
@@ -981,8 +906,6 @@
     "detail": {
       "apply": "応募する",
       "safety": "仕事を得るためにお金を払わないでください。雇用主がどんな相手かわかるまでは、送金したり身分証のコピーを送ったりしないでください。",
-      "report": "この求人を報告",
-      "reportSubject": "求人の報告",
       "guide": "ワーキングホリデーガイド：{{country}}",
       "more": "似た求人をもっと見る",
       "expired": "この求人の募集は終了しました。"
@@ -1115,18 +1038,7 @@
       "location": "場所",
       "maxPrice": "上限価格",
       "minPrice": "下限価格",
-      "anyCondition": "すべての状態",
-      "priceRange": "価格帯",
-      "min": "最小",
-      "max": "最大",
-      "anyCurrency": "すべての通貨",
-      "locationPlaceholder": "都市または国...",
-      "locationExample": "例：プラハ",
-      "vehicleFilters": "車両の絞り込み",
-      "makeExample": "例：Toyota、Ford...",
-      "modelExample": "例：Camry、F-150...",
-      "yearRange": "年式の範囲",
-      "apply": "絞り込みを適用"
+      "locationExample": "例：プラハ"
     },
     "form": {
       "addLocation": "場所を追加",
@@ -1271,7 +1183,6 @@
       "tab": "貸し出し",
       "buy": "購入",
       "rent": "借りる",
-      "forRent": "貸出あり",
       "perDay": "1日{{price}}",
       "free": "無料で借りられます",
       "open": "この物は誰かに貸出中か、貸す約束があります。先にその貸し借りを完了するかキャンセルしてください。",
@@ -1310,7 +1221,6 @@
     }
   },
   "messages": {
-    "ariaLabel": "メッセージを入力",
     "badge": "受信トレイ",
     "conversation": "会話",
     "conversations": "会話一覧",
@@ -1327,7 +1237,6 @@
     "noMessages": "まだメッセージはありません。",
     "noConversationsFiltered": "この種類の会話はありません。",
     "pickConversation": "会話を選んでチャットを始めましょう。",
-    "placeholder": "メッセージを入力...",
     "restriction": {
       "message": "メッセージを利用するにはログインが必要です",
       "title": "アクセスが制限されています"
@@ -1342,13 +1251,8 @@
     "sendFailed": "メッセージを送信できませんでした"
   },
   "nav": {
-    "community": "コミュニティ",
-    "communityDesc": "旅行者とつながる",
     "faq": "よくある質問",
     "jobs": "求人",
-    "jobsDesc": "世界中の旅先の仕事を探す",
-    "vehicles": "車両",
-    "vehiclesDesc": "車両を売買する",
     "mobile": {
       "jobs": "求人",
       "guides": "ガイド",
@@ -1376,34 +1280,6 @@
     "more": "その他",
     "guestNote": "求人の検索や保存にアカウントは不要です。"
   },
-  "offline": {
-    "draftMessages": "メッセージの下書き（端末に保存）",
-    "features": "オフラインでもできること：",
-    "message": "インターネット接続を確認して、もう一度お試しください。",
-    "retry": "再試行",
-    "title": "オフラインです",
-    "viewCached": "以前に読み込んだページを見る",
-    "viewProfile": "自分のプロフィールを見る"
-  },
-  "performance": {
-    "metrics": {
-      "lastUpdate": "最終更新",
-      "memory": "メモリ",
-      "renderTime": "描画時間",
-      "domNodes": "DOMノード"
-    },
-    "monitor": {
-      "title": "パフォーマンスモニター"
-    },
-    "status": {
-      "critical": "深刻",
-      "warning": "警告",
-      "good": "良好"
-    },
-    "suggestions": {
-      "title": "最適化の提案"
-    }
-  },
   "profile": {
     "addInterest": "興味を追加",
     "addLanguage": "言語を追加",
@@ -1412,7 +1288,6 @@
     "bioPlaceholder": "あなた自身や旅の夢について教えてください...",
     "createProfile": "プロフィールを作成",
     "createProfilePrompt": "誰からの連絡かわかるように、プロフィールを作成してください。",
-    "createSuccess": "プロフィールを作成しました",
     "dateOfBirth": "生年月日",
     "displayName": "表示名",
     "displayNamePlaceholder": "他の人に表示される名前",
@@ -1509,28 +1384,20 @@
     },
     "create": {
       "add": "追加",
-      "cancel": "キャンセル",
       "create": "プランを作成",
-      "creating": "作成中...",
       "destinationPlaceholder": "目的地を追加...",
       "destinations": "目的地",
       "duration": "期間",
       "endDate": "終了日",
-      "errors": {
-        "failed": "旅行プランを作成できませんでした。もう一度お試しください。",
-        "invalidDates": "開始日は終了日より前にしてください"
-      },
       "itinerary": "旅程",
       "notes": "メモと詳細",
       "notesLabel": "その他のメモ",
       "notesPlaceholder": "旅の内容、特別な希望など、詳しく書いてください...",
-      "participantPlaceholder": "参加者のメールアドレスを追加...",
       "participants": "参加者",
       "startDate": "開始日",
       "titlePlaceholder": "例：ヨーロッパ バックパック旅行 2024",
       "tripTitle": "旅行のタイトル",
       "visibility": "公開範囲と共有",
-      "visibilityLabel": "このプランを誰に公開しますか？",
       "basicInfo": "基本情報",
       "endBeforeStart": "終了日は開始日より前にできません。",
       "error": "旅行プランを作成できませんでした。もう一度お試しください。",
@@ -1571,7 +1438,6 @@
       "description": "絞り込み条件を変えるか、最初の旅行プランを作成してみましょう",
       "title": "旅行プランが見つかりません"
     },
-    "participants": "人が参加",
     "private": "非公開",
     "public": "公開",
     "results": "{{count}}件の旅行プランを表示中",
@@ -1582,7 +1448,6 @@
       "title": "自分に共有されたプラン",
       "badge": "共有"
     },
-    "title": "旅行プラン",
     "visibility": {
       "private": "非公開",
       "privateDesc": "このプランを見られるのは、あなたと招待した参加者だけです",
@@ -1606,7 +1471,6 @@
       "notFound": "プランが見つかりません。",
       "description": "旅の詳細と行程",
       "basics": "基本情報",
-      "saveItinerary": "行程を保存",
       "noItems": "項目はありません。"
     },
     "participantSearch": {
@@ -1680,10 +1544,6 @@
     "noLogs": "旅行記が見つかりません"
   },
   "ui": {
-    "drawer": {
-      "close": "ドロワーを閉じる",
-      "closeMenu": "メニューを閉じる"
-    },
     "error": {
       "dismiss": "エラーを閉じる"
     },
@@ -1701,11 +1561,7 @@
     "notifications": {
       "ariaLabel": "通知",
       "list": "通知一覧",
-      "markAllAsRead": "すべて既読にする",
-      "title": "通知"
-    },
-    "tagsInput": {
-      "removeTag": "タグを削除"
+      "markAllAsRead": "すべて既読にする"
     },
     "share": {
       "copied": "リンクをコピーしました",
@@ -1729,7 +1585,6 @@
       "next": "次のスライド"
     },
     "image": {
-      "loadError": "画像を読み込めませんでした",
       "add": "画像を追加",
       "preview": "プレビュー {{number}}"
     }

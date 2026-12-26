@@ -118,7 +118,6 @@
   "common": {
     "accepting": "กำลังตอบรับ...",
     "add": "เพิ่ม",
-    "adding": "กำลังเพิ่ม...",
     "all": "ทั้งหมด",
     "apply": "นำไปใช้",
     "authRequired": "ต้องยืนยันตัวตน",
@@ -144,7 +143,6 @@
     "loginRequired": "โปรดเข้าสู่ระบบเพื่อดูประกาศของคุณ",
     "noItemsFound": "ไม่พบรายการ",
     "noListingsFound": "ไม่พบประกาศ",
-    "noResults": "ไม่พบรายการ",
     "notifications": {
       "loadError": "โหลดการแจ้งเตือนไม่สำเร็จ",
       "markAsReadError": "ทำเครื่องหมายว่าอ่านแล้วไม่สำเร็จ",
@@ -157,7 +155,6 @@
     "otherParty": "อีกฝ่าย",
     "rejecting": "กำลังปฏิเสธ...",
     "results": "แสดง {{count}} รายการ",
-    "sending": "กำลังส่ง...",
     "submitting": "กำลังส่ง...",
     "remove": "ลบ",
     "retry": "ลองอีกครั้ง",
@@ -171,7 +168,6 @@
     "success": "สำเร็จ",
     "you": "คุณ",
     "tryAgain": "โปรดลองอีกครั้ง",
-    "clear": "ล้าง",
     "unknown": "ไม่ทราบ",
     "loadMore": "โหลดเพิ่มเติม",
     "endOfList": "คุณมาถึงท้ายรายการแล้ว",
@@ -322,7 +318,6 @@
           "security": "คุกกี้เพื่อความปลอดภัย",
           "session": "คุกกี้เซสชันสำหรับเข้าสู่ระบบ"
         },
-        "required": "จำเป็น",
         "title": "คุกกี้ที่จำเป็น"
       },
       "examples": "ตัวอย่าง:",
@@ -415,8 +410,6 @@
       "ui-ux": "UI/UX"
     },
     "category": "หมวดหมู่",
-    "communityDescription": "ร่วมกำหนดอนาคตของ BackpackerPortal",
-    "communityFeedback": "ความคิดเห็นจากชุมชน",
     "description": "รายละเอียด",
     "descriptionPlaceholder": "อธิบายความคิดเห็นโดยละเอียด หากเป็นการแจ้งบั๊ก ให้ระบุขั้นตอนที่ทำให้เกิดปัญหาด้วย",
     "details": "รายละเอียดความคิดเห็น",
@@ -479,31 +472,6 @@
     "statusLabel": "สถานะ",
     "visibility": "สมาชิกคนอื่นเห็นและโหวตความคิดเห็นของคุณได้ ส่วนรายงานด้านความปลอดภัยจะเป็นส่วนตัว"
   },
-  "fileUpload": {
-    "authRequiredMessage": "โปรดเข้าสู่ระบบเพื่ออัปโหลดไฟล์",
-    "clearAll": "ล้างทั้งหมด",
-    "dropZoneSubtitle": "รองรับ",
-    "dropZoneTitle": "ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือก",
-    "fileCategory": {
-      "other": "อื่นๆ"
-    },
-    "invalidFiles": "ไฟล์ที่ใช้ไม่ได้",
-    "malwareScanEnabled": "เปิดการสแกนมัลแวร์อยู่",
-    "maxFiles": "จำนวนไฟล์สูงสุด",
-    "maxSize": "ขนาดสูงสุด",
-    "noValidFiles": "ไม่มีไฟล์ที่ใช้ได้",
-    "noValidFilesMessage": "โปรดเลือกไฟล์ที่ใช้ได้เพื่ออัปโหลด",
-    "selectedFiles": "ไฟล์ที่เลือก",
-    "unknownError": "ข้อผิดพลาดที่ไม่ทราบสาเหตุ",
-    "upload": "อัปโหลด",
-    "uploaded": "อัปโหลดแล้ว",
-    "uploadFailed": "อัปโหลดไม่สำเร็จ",
-    "uploading": "กำลังอัปโหลด...",
-    "uploadSuccess": "อัปโหลดสำเร็จ",
-    "uploadSuccessMessage": "อัปโหลดสำเร็จ {{count}} ไฟล์",
-    "validFiles": "ไฟล์ที่ใช้ได้",
-    "authRequired": "ต้องยืนยันตัวตน"
-  },
   "footer": {
     "about": {
       "aboutUs": "เกี่ยวกับเรา",
@@ -536,32 +504,6 @@
     "popular": "การค้นหางานยอดนิยม"
   },
   "gdpr": {
-    "dataRequest": {
-      "correction": "แก้ไขข้อมูลของฉัน",
-      "description": "รายละเอียด",
-      "descriptionPlaceholder": "โปรดอธิบายคำขอของคุณ...",
-      "portability": "การโอนย้ายข้อมูล",
-      "selectType": "เลือกประเภทคำขอ",
-      "submit": "ส่งคำขอ",
-      "type": "ประเภทคำขอ",
-      "withdrawal": "ถอนความยินยอม",
-      "title": "คำขอเกี่ยวกับข้อมูล"
-    },
-    "privacySettings": {
-      "analyticsDescription": "ช่วยให้เราเข้าใจว่าคุณใช้เว็บไซต์อย่างไร",
-      "communications": "การสื่อสาร",
-      "communicationsDescription": "รับข่าวอัปเดตและการแจ้งเตือน",
-      "cookiePreferences": "การตั้งค่าคุกกี้",
-      "dataActions": "จัดการข้อมูล",
-      "deleteData": "ลบข้อมูลของฉัน",
-      "exportData": "ส่งออกข้อมูลของฉัน",
-      "requestData": "ขอแก้ไขข้อมูล",
-      "save": "บันทึกการตั้งค่า",
-      "thirdParty": "บริการของบุคคลที่สาม",
-      "thirdPartyDescription": "อนุญาตให้บริการของบุคคลที่สามทำงาน",
-      "title": "การตั้งค่าความเป็นส่วนตัว",
-      "analytics": "คุกกี้เพื่อการวิเคราะห์"
-    },
     "cookieBanner": {
       "acceptAll": "ยอมรับทั้งหมด",
       "acceptEssential": "เฉพาะที่จำเป็น",
@@ -729,7 +671,6 @@
     }
   },
   "jobs": {
-    "accommodation": "ที่พัก",
     "actions": {
       "apply": "สมัครเลย",
       "messageAuthor": "ส่งข้อความหาผู้ลงประกาศ",
@@ -765,9 +706,6 @@
       "title": "สมัครงาน",
       "submitting": "กำลังส่ง..."
     },
-    "author": {
-      "anonymous": "ไม่ระบุตัวตน"
-    },
     "categories": {
       "agriculture": "เกษตรกรรม",
       "construction": "ก่อสร้าง",
@@ -794,7 +732,6 @@
         "frequency": "รอบการจ่าย",
         "location": "สถานที่",
         "locationSalary": "สถานที่และค่าจ้าง",
-        "salary": "ค่าจ้าง",
         "salaryAmount": "จำนวนค่าจ้าง",
         "tags": "แท็ก",
         "tagsHelp": "เพิ่มแท็กที่เกี่ยวข้องเพื่อให้คนอื่นเจอประกาศงานของคุณ",
@@ -877,7 +814,6 @@
       "youAreHere": "คุณอยู่ที่นี่",
       "geoUnsupported": "อุปกรณ์นี้ใช้ตำแหน่งที่ตั้งไม่ได้"
     },
-    "moreTags": "แท็กเพิ่มเติม",
     "my": {
       "badge": "แดชบอร์ดของคุณ",
       "description": "จัดการประกาศงานและใบสมัคร",
@@ -893,20 +829,10 @@
       "extended": "ขยายเวลาประกาศแล้ว",
       "actForBusiness": "แสดงว่าคุณดำเนินการแทนธุรกิจ"
     },
-    "noJobsDescription": "ลองปรับคำค้นหาหรือตัวกรอง",
-    "noJobsFound": "ไม่พบงาน",
     "noResults": {
       "title": "ไม่พบประกาศงาน",
       "remove": "ลบ “{{label}}”"
     },
-    "performance": {
-      "info": "ข้อมูลประสิทธิภาพ"
-    },
-    "postedBy": "ลงประกาศโดย",
-    "search": {
-      "label": "ค้นหา"
-    },
-    "searchPlaceholder": "ค้นหาในประกาศ...",
     "resultsTotal_one": "ประกาศงาน {{formattedCount}} รายการ",
     "resultsTotal_other": "ประกาศงาน {{formattedCount}} รายการ",
     "viewList": "รายการ",
@@ -972,7 +898,6 @@
       "consent": "การสมัครถือว่าคุณยินยอมรับอีเมลรายสัปดาห์นี้ ยกเลิกได้ทุกเมื่อ",
       "privacy": "นโยบายความเป็นส่วนตัว",
       "success": "สมัครแล้ว เราจะส่งอีเมลสัปดาห์ละครั้ง",
-      "successUnfiltered": "สมัครแล้ว ตอนนี้ยังกรองงานไม่ได้ อีเมลรายสัปดาห์จึงจะมีงานใหม่ทั้งหมด",
       "already": "อีเมลนี้สมัครไว้แล้ว",
       "updated": "อีเมลนี้รับอีเมลรายสัปดาห์อยู่แล้ว หากต้องการเปลี่ยนตัวกรอง ให้ยกเลิกรับด้วยลิงก์ในอีเมลแล้วสมัครใหม่ที่นี่",
       "invalid": "กรอกอีเมลที่ถูกต้อง",
@@ -981,8 +906,6 @@
     "detail": {
       "apply": "สมัคร",
       "safety": "อย่าจ่ายเงินเพื่อให้ได้งาน และอย่าส่งเงินหรือสำเนาบัตรประจำตัวก่อนรู้ว่านายจ้างคือใคร",
-      "report": "รายงานงานนี้",
-      "reportSubject": "รายงานประกาศงาน",
       "guide": "คู่มือ working holiday: {{country}}",
       "more": "งานที่คล้ายกัน",
       "expired": "งานนี้ปิดรับสมัครแล้ว"
@@ -1115,18 +1038,7 @@
       "location": "สถานที่",
       "maxPrice": "ราคาสูงสุด",
       "minPrice": "ราคาต่ำสุด",
-      "anyCondition": "ทุกสภาพ",
-      "priceRange": "ช่วงราคา",
-      "min": "ต่ำสุด",
-      "max": "สูงสุด",
-      "anyCurrency": "ทุกสกุลเงิน",
-      "locationPlaceholder": "เมืองหรือประเทศ...",
-      "locationExample": "เช่น ปราก",
-      "vehicleFilters": "ตัวกรองยานพาหนะ",
-      "makeExample": "เช่น Toyota, Ford...",
-      "modelExample": "เช่น Camry, F-150...",
-      "yearRange": "ช่วงปี",
-      "apply": "ใช้ตัวกรอง"
+      "locationExample": "เช่น ปราก"
     },
     "form": {
       "addLocation": "เพิ่มสถานที่",
@@ -1271,7 +1183,6 @@
       "tab": "การให้ยืม",
       "buy": "ซื้อ",
       "rent": "ยืม",
-      "forRent": "มีให้ยืม",
       "perDay": "{{price}} ต่อวัน",
       "free": "ยืมฟรี",
       "open": "ของนี้ถูกยืมอยู่หรือรับปากให้คนอื่นแล้ว โปรดจบหรือยกเลิกการยืมนั้นก่อน",
@@ -1310,7 +1221,6 @@
     }
   },
   "messages": {
-    "ariaLabel": "พิมพ์ข้อความ",
     "badge": "กล่องข้อความของคุณ",
     "conversation": "การสนทนา",
     "conversations": "การสนทนา",
@@ -1327,7 +1237,6 @@
     "noMessages": "ยังไม่มีข้อความ",
     "noConversationsFiltered": "ไม่มีการสนทนาประเภทนี้",
     "pickConversation": "เลือกการสนทนาเพื่อเริ่มแชต",
-    "placeholder": "พิมพ์ข้อความ...",
     "restriction": {
       "message": "ต้องเข้าสู่ระบบก่อนจึงจะดูข้อความได้",
       "title": "จำกัดการเข้าถึง"
@@ -1342,13 +1251,8 @@
     "sendFailed": "ส่งข้อความไม่สำเร็จ"
   },
   "nav": {
-    "community": "ชุมชน",
-    "communityDesc": "ติดต่อกับนักเดินทาง",
     "faq": "คำถามที่พบบ่อย",
     "jobs": "ประกาศงาน",
-    "jobsDesc": "หางานสายเที่ยวทั่วโลก",
-    "vehicles": "ยานพาหนะ",
-    "vehiclesDesc": "ซื้อและขายรถ",
     "mobile": {
       "jobs": "งาน",
       "guides": "คู่มือ",
@@ -1376,34 +1280,6 @@
     "more": "เพิ่มเติม",
     "guestNote": "ค้นหาและบันทึกงานได้โดยไม่ต้องมีบัญชี"
   },
-  "offline": {
-    "draftMessages": "ร่างข้อความ (บันทึกในเครื่อง)",
-    "features": "ขณะออฟไลน์ คุณสามารถ:",
-    "message": "โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
-    "retry": "ลองอีกครั้ง",
-    "title": "คุณออฟไลน์อยู่",
-    "viewCached": "ดูหน้าที่เคยโหลดไว้",
-    "viewProfile": "ดูโปรไฟล์ของคุณ"
-  },
-  "performance": {
-    "metrics": {
-      "lastUpdate": "อัปเดตล่าสุด",
-      "memory": "หน่วยความจำ",
-      "renderTime": "เวลาเรนเดอร์",
-      "domNodes": "โหนด DOM"
-    },
-    "monitor": {
-      "title": "ตัวตรวจวัดประสิทธิภาพ"
-    },
-    "status": {
-      "critical": "วิกฤต",
-      "warning": "คำเตือน",
-      "good": "ดี"
-    },
-    "suggestions": {
-      "title": "คำแนะนำในการปรับแต่ง"
-    }
-  },
   "profile": {
     "addInterest": "เพิ่มความสนใจ",
     "addLanguage": "เพิ่มภาษา",
@@ -1412,7 +1288,6 @@
     "bioPlaceholder": "เล่าเรื่องตัวคุณและความฝันในการเดินทาง...",
     "createProfile": "สร้างโปรไฟล์",
     "createProfilePrompt": "สร้างโปรไฟล์ให้คนอื่นรู้ว่าใครเขียนมา",
-    "createSuccess": "สร้างโปรไฟล์แล้ว",
     "dateOfBirth": "วันเกิด",
     "displayName": "ชื่อที่แสดง",
     "displayNamePlaceholder": "ชื่อที่คนอื่นจะเห็น",
@@ -1509,28 +1384,20 @@
     },
     "create": {
       "add": "เพิ่ม",
-      "cancel": "ยกเลิก",
       "create": "สร้างแผน",
-      "creating": "กำลังสร้าง...",
       "destinationPlaceholder": "เพิ่มจุดหมาย...",
       "destinations": "จุดหมาย",
       "duration": "ระยะเวลา",
       "endDate": "วันสิ้นสุด",
-      "errors": {
-        "failed": "สร้างแผนเที่ยวไม่สำเร็จ โปรดลองอีกครั้ง",
-        "invalidDates": "วันเริ่มต้นต้องอยู่ก่อนวันสิ้นสุด"
-      },
       "itinerary": "กำหนดการเดินทาง",
       "notes": "บันทึกและรายละเอียด",
       "notesLabel": "บันทึกเพิ่มเติม",
       "notesPlaceholder": "เล่าเกี่ยวกับทริป ข้อกำหนดพิเศษ หรือรายละเอียดอื่นๆ...",
-      "participantPlaceholder": "เพิ่มอีเมลผู้ร่วมทริป...",
       "participants": "ผู้ร่วมทริป",
       "startDate": "วันเริ่มต้น",
       "titlePlaceholder": "เช่น แบ็คแพ็คเที่ยวยุโรป 2024",
       "tripTitle": "ชื่อทริป",
       "visibility": "การมองเห็นและการแชร์",
-      "visibilityLabel": "ใครเห็นแผนนี้ได้บ้าง?",
       "basicInfo": "ข้อมูลพื้นฐาน",
       "endBeforeStart": "วันสิ้นสุดต้องไม่อยู่ก่อนวันเริ่มต้น",
       "error": "สร้างแผนเที่ยวไม่ได้ โปรดลองอีกครั้ง",
@@ -1571,7 +1438,6 @@
       "description": "ลองปรับตัวกรองหรือสร้างแผนเที่ยวแรกของคุณ",
       "title": "ไม่พบแผนเที่ยว"
     },
-    "participants": "ผู้ร่วมทริป",
     "private": "ส่วนตัว",
     "public": "สาธารณะ",
     "results": "แสดง {{count}} แผนเที่ยว",
@@ -1582,7 +1448,6 @@
       "title": "แชร์กับฉัน",
       "badge": "แชร์แล้ว"
     },
-    "title": "วางแผนการเดินทาง",
     "visibility": {
       "private": "ส่วนตัว",
       "privateDesc": "มีแค่คุณและผู้ร่วมทริปที่ได้รับเชิญที่เห็นแผนนี้",
@@ -1606,7 +1471,6 @@
       "notFound": "ไม่พบแผน",
       "description": "รายละเอียดและกำหนดการเดินทาง",
       "basics": "ข้อมูลพื้นฐาน",
-      "saveItinerary": "บันทึกกำหนดการ",
       "noItems": "ไม่มีรายการ"
     },
     "participantSearch": {
@@ -1680,10 +1544,6 @@
     "noLogs": "ไม่พบบันทึกการเดินทาง"
   },
   "ui": {
-    "drawer": {
-      "close": "ปิดแผงด้านข้าง",
-      "closeMenu": "ปิดเมนู"
-    },
     "error": {
       "dismiss": "ปิดข้อความผิดพลาด"
     },
@@ -1701,11 +1561,7 @@
     "notifications": {
       "ariaLabel": "การแจ้งเตือน",
       "list": "รายการการแจ้งเตือน",
-      "markAllAsRead": "อ่านแล้วทั้งหมด",
-      "title": "การแจ้งเตือน"
-    },
-    "tagsInput": {
-      "removeTag": "ลบแท็ก"
+      "markAllAsRead": "อ่านแล้วทั้งหมด"
     },
     "share": {
       "copied": "คัดลอกลิงก์แล้ว",
@@ -1729,7 +1585,6 @@
       "next": "สไลด์ถัดไป"
     },
     "image": {
-      "loadError": "โหลดรูปภาพไม่สำเร็จ",
       "add": "เพิ่มรูปภาพ",
       "preview": "ตัวอย่าง {{number}}"
     }

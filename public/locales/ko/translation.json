@@ -118,7 +118,6 @@
   "common": {
     "accepting": "수락하는 중...",
     "add": "추가",
-    "adding": "추가하는 중...",
     "all": "전체",
     "apply": "적용",
     "authRequired": "인증 필요",
@@ -144,7 +143,6 @@
     "loginRequired": "내 등록 상품을 보려면 로그인하세요",
     "noItemsFound": "항목이 없어요",
     "noListingsFound": "등록 상품이 없어요",
-    "noResults": "항목이 없어요",
     "notifications": {
       "loadError": "알림을 불러오지 못했어요.",
       "markAsReadError": "알림을 읽음으로 표시하지 못했어요.",
@@ -157,7 +155,6 @@
     "otherParty": "상대방",
     "rejecting": "거절하는 중...",
     "results": "{{count}}개 항목 표시 중",
-    "sending": "보내는 중...",
     "submitting": "제출하는 중...",
     "remove": "제거",
     "retry": "다시 시도",
@@ -171,7 +168,6 @@
     "success": "성공",
     "you": "나",
     "tryAgain": "다시 시도해 주세요",
-    "clear": "지우기",
     "unknown": "알 수 없음",
     "loadMore": "더 보기",
     "endOfList": "목록의 끝입니다",
@@ -322,7 +318,6 @@
           "security": "보안 쿠키",
           "session": "로그인용 세션 쿠키"
         },
-        "required": "필수",
         "title": "필수 쿠키"
       },
       "examples": "예:",
@@ -415,8 +410,6 @@
       "ui-ux": "UI/UX"
     },
     "category": "카테고리",
-    "communityDescription": "BackpackerPortal의 미래를 함께 만들어 주세요",
-    "communityFeedback": "커뮤니티 피드백",
     "description": "설명",
     "descriptionPlaceholder": "피드백 내용을 자세히 적어 주세요. 버그 신고라면 재현 방법도 함께 적어 주세요",
     "details": "피드백 세부 정보",
@@ -479,31 +472,6 @@
     "statusLabel": "상태",
     "visibility": "다른 회원이 피드백을 보고 투표할 수 있어요. 보안 신고는 비공개로 유지돼요."
   },
-  "fileUpload": {
-    "authRequiredMessage": "파일을 업로드하려면 로그인하세요",
-    "clearAll": "모두 지우기",
-    "dropZoneSubtitle": "지원 형식",
-    "dropZoneTitle": "파일을 끌어다 놓거나 클릭해서 선택하세요",
-    "fileCategory": {
-      "other": "기타"
-    },
-    "invalidFiles": "개의 잘못된 파일",
-    "malwareScanEnabled": "악성 코드 검사 사용 중",
-    "maxFiles": "최대 파일 수",
-    "maxSize": "최대 크기",
-    "noValidFiles": "유효한 파일 없음",
-    "noValidFilesMessage": "업로드할 수 있는 파일을 선택하세요",
-    "selectedFiles": "선택한 파일",
-    "unknownError": "알 수 없는 오류",
-    "upload": "업로드",
-    "uploaded": "업로드됨",
-    "uploadFailed": "업로드 실패",
-    "uploading": "업로드하는 중...",
-    "uploadSuccess": "업로드 완료",
-    "uploadSuccessMessage": "파일 {{count}}개를 업로드했어요",
-    "validFiles": "개의 유효한 파일",
-    "authRequired": "인증이 필요해요"
-  },
   "footer": {
     "about": {
       "aboutUs": "회사 소개",
@@ -536,32 +504,6 @@
     "popular": "인기 일자리 검색"
   },
   "gdpr": {
-    "dataRequest": {
-      "correction": "내 데이터 정정",
-      "description": "설명",
-      "descriptionPlaceholder": "요청 내용을 적어 주세요...",
-      "portability": "데이터 이동",
-      "selectType": "요청 유형 선택",
-      "submit": "요청 제출",
-      "type": "요청 유형",
-      "withdrawal": "동의 철회",
-      "title": "데이터 요청"
-    },
-    "privacySettings": {
-      "analyticsDescription": "웹사이트 이용 방식을 파악하는 데 도움이 돼요",
-      "communications": "소식 및 알림",
-      "communicationsDescription": "업데이트와 알림 받기",
-      "cookiePreferences": "쿠키 설정",
-      "dataActions": "데이터 관리",
-      "deleteData": "내 데이터 삭제",
-      "exportData": "내 데이터 내보내기",
-      "requestData": "데이터 변경 요청",
-      "save": "설정 저장",
-      "thirdParty": "제3자 서비스",
-      "thirdPartyDescription": "제3자 서비스의 작동 허용",
-      "title": "개인정보 설정",
-      "analytics": "분석 쿠키"
-    },
     "cookieBanner": {
       "acceptAll": "모두 수락",
       "acceptEssential": "필수만 허용",
@@ -729,7 +671,6 @@
     }
   },
   "jobs": {
-    "accommodation": "숙소",
     "actions": {
       "apply": "지금 지원하기",
       "messageAuthor": "작성자에게 메시지",
@@ -765,9 +706,6 @@
       "title": "일자리 지원",
       "submitting": "제출하는 중..."
     },
-    "author": {
-      "anonymous": "익명"
-    },
     "categories": {
       "agriculture": "농업",
       "construction": "건설",
@@ -794,7 +732,6 @@
         "frequency": "급여 단위",
         "location": "근무지",
         "locationSalary": "근무지 및 급여",
-        "salary": "급여",
         "salaryAmount": "급여액",
         "tags": "태그",
         "tagsHelp": "다른 사람이 공고를 잘 찾을 수 있도록 관련 태그를 추가하세요",
@@ -877,7 +814,6 @@
       "youAreHere": "현재 위치",
       "geoUnsupported": "이 기기에서는 위치를 사용할 수 없어요."
     },
-    "moreTags": "태그 더 보기",
     "my": {
       "badge": "내 대시보드",
       "description": "채용 공고와 지원서를 관리하세요",
@@ -893,20 +829,10 @@
       "extended": "공고가 연장되었습니다",
       "actForBusiness": "업체를 대표한다는 것을 보여 주세요"
     },
-    "noJobsDescription": "검색어나 필터를 바꿔 보세요",
-    "noJobsFound": "일자리가 없어요",
     "noResults": {
       "title": "채용 공고가 없어요",
       "remove": "“{{label}}” 제거"
     },
-    "performance": {
-      "info": "성능 정보"
-    },
-    "postedBy": "게시자",
-    "search": {
-      "label": "검색"
-    },
-    "searchPlaceholder": "공고 검색...",
     "resultsTotal_one": "채용 공고 {{formattedCount}}개",
     "resultsTotal_other": "채용 공고 {{formattedCount}}개",
     "viewList": "목록",
@@ -972,7 +898,6 @@
       "consent": "신청하면 이 주간 이메일 수신에 동의하게 돼요. 언제든지 수신을 거부할 수 있어요.",
       "privacy": "개인정보 처리방침",
       "success": "구독했어요. 일주일에 한 번 이메일을 보내 드려요.",
-      "successUnfiltered": "구독했어요. 아직 필터링을 지원하지 않아 주간 이메일에는 모든 새 일자리가 담겨요.",
       "already": "이미 구독 중인 주소예요.",
       "updated": "이 주소는 이미 주간 이메일을 받고 있어요. 필터를 바꾸려면 이메일의 링크로 수신을 거부한 뒤 여기에서 다시 신청하세요.",
       "invalid": "올바른 이메일 주소를 입력하세요.",
@@ -981,8 +906,6 @@
     "detail": {
       "apply": "지원하기",
       "safety": "일자리를 얻으려고 돈을 내지 마세요. 고용주가 누구인지 알기 전에는 돈이나 신분증 사본을 보내지 마세요.",
-      "report": "이 일자리 신고",
-      "reportSubject": "일자리 신고",
       "guide": "워킹홀리데이 가이드: {{country}}",
       "more": "비슷한 일자리 더 보기",
       "expired": "마감된 일자리입니다."
@@ -1115,18 +1038,7 @@
       "location": "위치",
       "maxPrice": "최고 가격",
       "minPrice": "최저 가격",
-      "anyCondition": "모든 상태",
-      "priceRange": "가격 범위",
-      "min": "최소",
-      "max": "최대",
-      "anyCurrency": "모든 통화",
-      "locationPlaceholder": "도시 또는 국가...",
-      "locationExample": "예: 프라하",
-      "vehicleFilters": "차량 필터",
-      "makeExample": "예: Toyota, Ford...",
-      "modelExample": "예: Camry, F-150...",
-      "yearRange": "연식 범위",
-      "apply": "필터 적용"
+      "locationExample": "예: 프라하"
     },
     "form": {
       "addLocation": "위치 추가",
@@ -1271,7 +1183,6 @@
       "tab": "빌려주기",
       "buy": "구매",
       "rent": "빌리기",
-      "forRent": "대여 가능",
       "perDay": "하루 {{price}}",
       "free": "무료 대여",
       "open": "누군가에게 빌려줬거나 빌려주기로 한 물건이에요. 먼저 그 대여를 완료하거나 취소하세요.",
@@ -1310,7 +1221,6 @@
     }
   },
   "messages": {
-    "ariaLabel": "메시지 입력",
     "badge": "내 받은편지함",
     "conversation": "대화",
     "conversations": "대화 목록",
@@ -1327,7 +1237,6 @@
     "noMessages": "아직 메시지가 없어요.",
     "noConversationsFiltered": "이 유형의 대화가 없어요.",
     "pickConversation": "대화를 선택해 채팅을 시작하세요.",
-    "placeholder": "메시지를 입력하세요...",
     "restriction": {
       "message": "메시지를 이용하려면 로그인해야 해요",
       "title": "접근 제한"
@@ -1342,13 +1251,8 @@
     "sendFailed": "메시지를 보내지 못했습니다"
   },
   "nav": {
-    "community": "커뮤니티",
-    "communityDesc": "여행자들과 교류하기",
     "faq": "자주 묻는 질문",
     "jobs": "채용",
-    "jobsDesc": "전 세계 여행 일자리 찾기",
-    "vehicles": "차량",
-    "vehiclesDesc": "차량 사고팔기",
     "mobile": {
       "jobs": "채용",
       "guides": "가이드",
@@ -1376,34 +1280,6 @@
     "more": "더보기",
     "guestNote": "계정 없이도 일자리를 검색하고 저장할 수 있어요."
   },
-  "offline": {
-    "draftMessages": "메시지 임시 저장(기기에 저장)",
-    "features": "오프라인에서도 할 수 있는 것:",
-    "message": "인터넷 연결을 확인하고 다시 시도해 주세요.",
-    "retry": "다시 시도",
-    "title": "오프라인 상태입니다",
-    "viewCached": "이전에 불러온 페이지 보기",
-    "viewProfile": "내 프로필 보기"
-  },
-  "performance": {
-    "metrics": {
-      "lastUpdate": "마지막 업데이트",
-      "memory": "메모리",
-      "renderTime": "렌더링 시간",
-      "domNodes": "DOM 노드"
-    },
-    "monitor": {
-      "title": "성능 모니터"
-    },
-    "status": {
-      "critical": "심각",
-      "warning": "경고",
-      "good": "양호"
-    },
-    "suggestions": {
-      "title": "최적화 제안"
-    }
-  },
   "profile": {
     "addInterest": "관심사 추가",
     "addLanguage": "언어 추가",
@@ -1412,7 +1288,6 @@
     "bioPlaceholder": "자신과 여행의 꿈에 대해 들려주세요...",
     "createProfile": "프로필 만들기",
     "createProfilePrompt": "누가 연락하는지 알 수 있게 프로필을 만들어 주세요.",
-    "createSuccess": "프로필을 만들었어요",
     "dateOfBirth": "생년월일",
     "displayName": "표시 이름",
     "displayNamePlaceholder": "다른 사람에게 보이는 이름",
@@ -1509,28 +1384,20 @@
     },
     "create": {
       "add": "추가",
-      "cancel": "취소",
       "create": "계획 만들기",
-      "creating": "만드는 중...",
       "destinationPlaceholder": "목적지 추가...",
       "destinations": "목적지",
       "duration": "기간",
       "endDate": "종료일",
-      "errors": {
-        "failed": "여행 계획을 만들지 못했어요. 다시 시도해 주세요.",
-        "invalidDates": "시작일은 종료일보다 앞서야 해요"
-      },
       "itinerary": "일정",
       "notes": "메모 및 세부 정보",
       "notesLabel": "추가 메모",
       "notesPlaceholder": "여행 내용, 특별 요청 사항 등을 적어 주세요...",
-      "participantPlaceholder": "참가자 이메일 추가...",
       "participants": "참가자",
       "startDate": "시작일",
       "titlePlaceholder": "예: 유럽 배낭여행 2024",
       "tripTitle": "여행 제목",
       "visibility": "공개 범위 및 공유",
-      "visibilityLabel": "이 계획을 누가 볼 수 있나요?",
       "basicInfo": "기본 정보",
       "endBeforeStart": "종료일은 시작일보다 빠를 수 없어요.",
       "error": "여행 계획을 만들지 못했어요. 다시 시도해 주세요.",
@@ -1571,7 +1438,6 @@
       "description": "필터를 바꾸거나 첫 여행 계획을 만들어 보세요",
       "title": "여행 계획이 없어요"
     },
-    "participants": "명 참가",
     "private": "비공개",
     "public": "공개",
     "results": "여행 계획 {{count}}개 표시 중",
@@ -1582,7 +1448,6 @@
       "title": "나에게 공유된 계획",
       "badge": "공유됨"
     },
-    "title": "여행 계획",
     "visibility": {
       "private": "비공개",
       "privateDesc": "나와 초대한 참가자만 이 계획을 볼 수 있어요",
@@ -1606,7 +1471,6 @@
       "notFound": "계획을 찾을 수 없습니다.",
       "description": "여행 상세 정보와 일정",
       "basics": "기본 정보",
-      "saveItinerary": "일정 저장",
       "noItems": "항목이 없습니다."
     },
     "participantSearch": {
@@ -1680,10 +1544,6 @@
     "noLogs": "여행기를 찾을 수 없습니다"
   },
   "ui": {
-    "drawer": {
-      "close": "서랍 메뉴 닫기",
-      "closeMenu": "메뉴 닫기"
-    },
     "error": {
       "dismiss": "오류 메시지 닫기"
     },
@@ -1701,11 +1561,7 @@
     "notifications": {
       "ariaLabel": "알림",
       "list": "알림 목록",
-      "markAllAsRead": "모두 읽음으로 표시",
-      "title": "알림"
-    },
-    "tagsInput": {
-      "removeTag": "태그 삭제"
+      "markAllAsRead": "모두 읽음으로 표시"
     },
     "share": {
       "copied": "링크를 복사했어요",
@@ -1729,7 +1585,6 @@
       "next": "다음 슬라이드"
     },
     "image": {
-      "loadError": "이미지를 불러오지 못했습니다",
       "add": "이미지 추가",
       "preview": "미리보기 {{number}}"
     }
