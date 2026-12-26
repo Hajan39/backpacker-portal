@@ -17,7 +17,7 @@ const NotificationsPage: React.FC = () => {
       <SEOHead
         description="Your notifications."
         noIndex={true}
-        title="Notifications"
+        title={t("common.notifications.title", "Notifications")}
       />
       <div className="space-y-4">
         <PushToggle className="rounded-lg bg-card p-4 shadow" />

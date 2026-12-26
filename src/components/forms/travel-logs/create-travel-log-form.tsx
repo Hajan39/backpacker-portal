@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -8,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { uploadPhotos } from "@/services/photos-service";
 import { createTravelLog } from "@/services/travel-logs/travel-logs-service";
+import { refresh } from "@/settings/refresh";
 import type {
   CreateTravelLogData,
   TravelLogVisibility,
@@ -30,6 +32,7 @@ export function CreateTravelLogForm({
   onCancel,
 }: CreateTravelLogFormProps) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { t } = useTranslation();
   const { currentUser } = useAuth();
   const [loading, setLoading] = useState(false);
@@ -80,6 +83,7 @@ export function CreateTravelLogForm({
           ...(await uploadPhotos(photoFiles, currentUser.id)),
         ],
       });
+      refresh(queryClient, "stories");
 
       onSuccess?.();
     } catch (err) {

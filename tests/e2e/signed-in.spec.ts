@@ -844,6 +844,10 @@ test("keeps members to what is theirs, and lets them edit it", async ({
   await expect(page).toHaveURL(/\/me\/travel$/);
   await otherPage.goto(`/travel/${plan.id}`);
   await otherPage.getByRole("button", { name: "Leave this plan" }).click();
+  await otherPage
+    .getByRole("dialog")
+    .getByRole("button", { name: "Leave this plan" })
+    .click();
   await expect(otherPage).toHaveURL(/\/travel$/);
   const { data: plans } = await author.db
     .from("travel_plans")

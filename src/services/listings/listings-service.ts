@@ -336,6 +336,23 @@ export async function getListingWithDetails(
   return withOwnVin(toListingWithDetails(listing));
 }
 
+/** The listings the visitor may see, in any order. */
+export async function getListingsByIds(
+  ids: string[]
+): Promise<ListingWithDetails[]> {
+  if (ids.length === 0) {
+    return [];
+  }
+  const { data, error } = await supabase
+    .from("listings")
+    .select(LISTING_SELECT)
+    .in("id", ids);
+  if (error) {
+    throw new Error(`Failed to fetch listings: ${error.message}`);
+  }
+  return data.map((row) => toListingWithDetails(row));
+}
+
 /** Null when there is no such listing, or not for this visitor. */
 export async function getListingWithOwner(
   listingId: string

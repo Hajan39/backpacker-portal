@@ -1,5 +1,4 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { useJobs } from "@contexts/jobs/jobs-context";
 import { useUser } from "@contexts/user/user-context";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
@@ -10,6 +9,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { JobForm } from "@/components/forms/jobs/job-form";
 import { CreateJobPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
+import { useJobChanges } from "@/hooks/use-job-changes";
 import type { CreateJobData, UpdateJobData } from "@/types/jobs";
 
 const CreateJobPage: React.FC = () => {
@@ -17,7 +17,7 @@ const CreateJobPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser, isSessionReady } = useAuth();
   const { profile } = useUser();
-  const { createJob, loading } = useJobs();
+  const { createJob, loading } = useJobChanges();
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleSubmit = useCallback(

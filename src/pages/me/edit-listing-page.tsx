@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -26,6 +26,7 @@ import {
   updateListing,
 } from "@/services/listings/listings-service";
 import { isFeatureEnabled } from "@/settings/features";
+import { refresh } from "@/settings/refresh";
 import type { CreateListingData } from "@/types/listings";
 import { getListingStatusLabel } from "@/utils/listing-labels";
 import { rentalRefusal } from "@/utils/rental-refusal";
@@ -33,6 +34,7 @@ import { rentalRefusal } from "@/utils/rental-refusal";
 const EditListingPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { currentUser } = useAuth();
   const { id } = useParams({ from: "/me/listings/$id" });
   const [error, setError] = useState<string | null>(null);
@@ -79,6 +81,7 @@ const EditListingPage: React.FC = () => {
     };
 
     await updateListing(id, updateData);
+    refresh(queryClient, "listings");
 
     // Handle sale status change
     const isForSale = data.status === "for_sale";
@@ -101,7 +104,7 @@ const EditListingPage: React.FC = () => {
       });
     }
 
-    // Navigate back to my listings
+    refresh(queryClient, "listings");
     navigate({ to: "/me/listings" });
   };
 
@@ -112,6 +115,7 @@ const EditListingPage: React.FC = () => {
   const confirmDelete = async () => {
     try {
       await deleteListing(id);
+      refresh(queryClient, "listings");
       navigate({ to: "/me/listings" });
     } catch (err) {
       console.error("Error deleting listing:", err);
@@ -140,7 +144,7 @@ const EditListingPage: React.FC = () => {
         <Card>
           <CardContent>
             <div className="rounded-lg bg-danger-soft p-4 text-danger">
-              {loadError.message}
+              {t("error.loadFailed")}
             </div>
           </CardContent>
         </Card>
@@ -185,7 +189,7 @@ const EditListingPage: React.FC = () => {
       <SEOHead
         description="Edit your marketplace listing."
         noIndex={true}
-        title="Edit Listing"
+        title={t("listings.edit.title", "Edit Listing")}
       />
       {/* Back Button */}
       <Button
@@ -216,7 +220,10 @@ const EditListingPage: React.FC = () => {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-danger-soft p-4 text-danger">
+        <div
+          className="mb-4 rounded-lg bg-danger-soft p-4 text-danger"
+          role="alert"
+        >
           {error}
         </div>
       )}

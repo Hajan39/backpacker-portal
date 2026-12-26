@@ -1,6 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { MemberAvatar } from "@/components/user/member-avatar";
 import { useBlockedMembers } from "@/hooks/use-blocked-members";
@@ -18,6 +19,8 @@ type ConversationViewProps = {
   messages: Message[];
   loadingMessages: boolean;
   hasMoreMessages: boolean;
+  failed: boolean;
+  onRetry: () => void;
   scrollContainerRef: React.RefObject<HTMLDivElement | null>;
   participantId: string;
   participantName: string;
@@ -35,6 +38,8 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
   messages,
   loadingMessages,
   hasMoreMessages,
+  failed,
+  onRetry,
   scrollContainerRef,
   participantId,
   participantName,
@@ -90,7 +95,8 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
             <LoadingSpinner />
           </output>
         )}
-        {!loadingMessages && messages.length === 0 && (
+        {failed && <LoadFailed onRetry={onRetry} />}
+        {!(loadingMessages || failed) && messages.length === 0 && (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-center text-muted-foreground">
             <MemberAvatar
               className="size-16 text-2xl"

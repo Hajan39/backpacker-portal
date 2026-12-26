@@ -19,7 +19,7 @@ const ProfilePage: React.FC = () => {
       <SEOHead
         description="Manage your profile."
         noIndex={true}
-        title="Edit Profile"
+        title={t("navigation.profile", "Profile")}
       />
       <ProfileForm />
     </PageLayout>

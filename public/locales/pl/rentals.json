@@ -114,7 +114,8 @@
     "completeText": "To ostatecznie kończy wypożyczenie.",
     "changeDays": "Zmień dni",
     "changeHint": "Cena i dni zostaną sprawdzone ponownie. Właściciel dostanie powiadomienie.",
-    "unpaid": "Przez tę stronę nie przechodzą żadne płatności. Cenę i kaucję rozliczacie osobiście."
+    "unpaid": "Przez tę stronę nie przechodzą żadne płatności. Cenę i kaucję rozliczacie osobiście.",
+    "declineQuestion": "Czy na pewno chcesz odrzucić tę prośbę?"
   },
   "photos": {
     "title": "Zdjęcia stanu",

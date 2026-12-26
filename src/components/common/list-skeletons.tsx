@@ -39,25 +39,3 @@ export function ListItemSkeleton({
     />
   );
 }
-
-/**
- * Compact card skeleton for smaller items
- */
-export function CompactCardSkeleton({
-  className = "",
-}: {
-  className?: string;
-}): ReactNode {
-  return (
-    <div
-      className={`animate-pulse overflow-hidden rounded-lg bg-card shadow ${className}`}
-    >
-      <div className="space-y-3 p-4">
-        <div className="h-5 w-2/3 rounded bg-muted-strong" />
-        <div className="h-4 w-1/2 rounded bg-muted-strong" />
-        <div className="h-3 w-3/4 rounded bg-muted-strong" />
-        <div className="h-6 w-1/4 rounded bg-muted-strong" />
-      </div>
-    </div>
-  );
-}

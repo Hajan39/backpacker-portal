@@ -21,7 +21,7 @@ const CreateTravelLogPage: React.FC = () => {
       <SEOHead
         description="Write a new travel story."
         noIndex={true}
-        title="Create Travel Log"
+        title={t("travelLogs.shareYourStory", "Share Your Travel Story")}
       />
       <Card className="gap-0 p-4 sm:p-6">
         <CreateTravelLogForm

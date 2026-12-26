@@ -279,6 +279,10 @@ test("links let people read or join until they end", async ({ browser }) => {
 
   // They leave; with the invitation ended there is no way back.
   await friendPage.getByRole("button", { name: "Leave this plan" }).click();
+  await friendPage
+    .getByRole("dialog")
+    .getByRole("button", { name: "Leave this plan" })
+    .click();
   await expect(friendPage).toHaveURL(/\/travel$/);
   await page.getByRole("button", { name: "End this link" }).click();
   await expect(page.getByTestId("plan-link")).toHaveCount(0);

@@ -288,6 +288,75 @@ test("a phone opens a conversation and goes back to the list", async ({
   await expect(list.first()).toBeVisible();
 });
 
+test("an unsent message stays with the person it was written to", async ({
+  page,
+}) => {
+  const [first, second] = conversations;
+  await page.goto(`/me/messages?convId=${first.id}`);
+  const field = page.getByLabel("Napište zprávu");
+  await field.fill("Jen pro tebe");
+  await page.getByRole("button", { name: "Zpět" }).click();
+  const list = page.getByTestId("conversation");
+  await list.nth(1).click();
+  await expect(page).toHaveURL(new RegExp(second.id));
+  await expect(field).toHaveValue("");
+  await page.goBack();
+  await list.nth(0).click();
+  await expect(field).toHaveValue("Jen pro tebe");
+});
+
+test("messages that did not load are not an empty list", async ({ page }) => {
+  let broken = true;
+  await page.route("**/rest/v1/conversations?*", (route) =>
+    broken
+      ? route.fulfill({ status: 403, json: { message: "403" } })
+      : route.fallback()
+  );
+  await page.goto("/me/messages");
+  const retry = page.getByRole("alert").getByRole("button");
+  await expect(retry).toBeVisible();
+  await expect(page.getByText("Zatím žádné konverzace")).toHaveCount(0);
+  broken = false;
+  await retry.click();
+  await expect(page.getByTestId("conversation")).toHaveCount(2);
+});
+
+test("settings that did not load cannot be overwritten", async ({ page }) => {
+  await page.route("**/rest/v1/user_settings?*", (route) =>
+    route.fulfill({ status: 500, json: { message: "no" } })
+  );
+  await page.goto("/me/settings");
+  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Uložit/ })).toHaveCount(0);
+});
+
+test("somebody invited to a trip is asked before leaving it", async ({
+  page,
+}) => {
+  await mockPlan(page);
+  let left = false;
+  await page.route("**/rpc/leave_travel_plan", (route) => {
+    left = true;
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto(`/travel/${PLAN}`);
+  await page.getByRole("button", { name: "Opustit plán" }).click();
+  const question = page.getByRole("dialog");
+  await expect(question).toContainText("Opravdu chcete plán opustit?");
+  expect(left).toBe(false);
+  await question.getByRole("button", { name: "Opustit plán" }).click();
+  await expect(page).toHaveURL(/\/travel$/);
+  expect(left).toBe(true);
+});
+
+test("an applicant is not rejected by one tap", async ({ page }) => {
+  await page.goto(`/me/jobs/${JOB}`);
+  await page.getByRole("button", { name: "Odmítnout" }).click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "Opravdu chcete uchazeče odmítnout?"
+  );
+});
+
 // German has the longest words of the sixteen languages.
 for (const path of [
   "/me/listings",

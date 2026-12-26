@@ -112,7 +112,8 @@
     "completeText": "Isto termina o empréstimo definitivamente.",
     "changeDays": "Alterar os dias",
     "changeHint": "O preço e os dias são verificados de novo. O proprietário é avisado.",
-    "unpaid": "Não são feitos pagamentos através deste site. O preço e a caução são tratados em mão."
+    "unpaid": "Não são feitos pagamentos através deste site. O preço e a caução são tratados em mão.",
+    "declineQuestion": "Quer recusar este pedido?"
   },
   "photos": {
     "title": "Fotos do estado",

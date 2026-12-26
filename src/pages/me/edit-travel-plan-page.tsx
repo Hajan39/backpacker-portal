@@ -19,6 +19,7 @@ import {
 import { SEOHead } from "@/components/seo/seo-head";
 import { Card, CardContent } from "@/components/ui/card";
 import { Route } from "@/routes/me/travel/$id";
+import { refresh } from "@/settings/refresh";
 import type {
   CreateTravelPlanData,
   TravelPlan,
@@ -80,7 +81,7 @@ const EditTravelPlanPage: React.FC = () => {
       );
       setPlan(updated);
       queryClient.setQueryData(["travel-plan", planId], updated);
-      void queryClient.invalidateQueries({ queryKey: ["trip", planId] });
+      refresh(queryClient, "trips");
       navigate({ to: "/me/travel" });
     } catch (err) {
       console.error(err);
@@ -182,7 +183,7 @@ const EditTravelPlanPage: React.FC = () => {
       <SEOHead
         description="Edit your travel plan."
         noIndex={true}
-        title="Edit Travel Plan"
+        title={t("travel.edit.title", "Edit Travel Plan")}
       />
       {/* Back Button */}
       <Button

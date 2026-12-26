@@ -112,7 +112,8 @@
     "completeText": "Così il prestito si chiude definitivamente.",
     "changeDays": "Cambia i giorni",
     "changeHint": "Il prezzo e i giorni vengono ricontrollati. Il proprietario riceve un avviso.",
-    "unpaid": "Nessun pagamento passa da questo sito. Il prezzo e la cauzione si regolano di persona."
+    "unpaid": "Nessun pagamento passa da questo sito. Il prezzo e la cauzione si regolano di persona.",
+    "declineQuestion": "Vuoi rifiutare questa richiesta?"
   },
   "photos": {
     "title": "Foto dello stato",

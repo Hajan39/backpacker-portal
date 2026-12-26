@@ -1,15 +1,9 @@
 import { useUser } from "@contexts/user/user-context";
 import { Button } from "@ui/button";
-import {
-  Facebook,
-  Instagram,
-  Linkedin,
-  MapPin,
-  Pencil,
-  User,
-} from "lucide-react";
+import { Facebook, Instagram, Linkedin, MapPin, Pencil } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { formatDate } from "@/utils/format-date";
 import { socialLink } from "@/utils/social-link";
@@ -24,7 +18,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
   showEditButton = true,
 }) => {
   const { t } = useTranslation();
-  const { profile, loading } = useUser();
+  const { profile, loading, refreshProfile } = useUser();
 
   if (loading) {
     return (
@@ -35,20 +29,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
   }
 
   if (!profile) {
-    return (
-      <div className="py-12 text-center">
-        <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-primary-soft">
-          <User className="h-12 w-12 text-muted-foreground" />
-        </div>
-        <h3 className="mb-2 font-medium text-lg text-primary">
-          {t("profile.noProfile")}
-        </h3>
-        <p className="mb-4 text-primary">{t("profile.createProfilePrompt")}</p>
-        {showEditButton && onEdit && (
-          <Button onClick={onEdit}>{t("profile.createProfile")}</Button>
-        )}
-      </div>
-    );
+    return <LoadFailed onRetry={() => void refreshProfile()} />;
   }
 
   const getExperienceColor = (experience: string) => {

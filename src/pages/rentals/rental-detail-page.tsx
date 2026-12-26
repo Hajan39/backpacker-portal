@@ -88,6 +88,7 @@ function AnswerRequest({ rental }: { rental: Rental }) {
   const { t } = useTranslation("rentals");
   const { busy, error, run } = useRentalChange();
   const [note, setNote] = useState("");
+  const [declining, setDeclining] = useState(false);
   return (
     <section className={cardClass}>
       <Field hint={t("detail.handoverHint")} label={t("detail.handover")}>
@@ -109,12 +110,21 @@ function AnswerRequest({ rental }: { rental: Rental }) {
         </Button>
         <Button
           disabled={busy}
-          onClick={() => void run(() => answerRental(rental, false))}
+          onClick={() => setDeclining(true)}
           variant="outline"
         >
           {t("detail.decline")}
         </Button>
       </div>
+      <ConfirmDialog
+        cancelLabel={t("translation:common.back")}
+        confirmLabel={t("detail.decline")}
+        onConfirm={() => void run(() => answerRental(rental, false))}
+        onOpenChange={setDeclining}
+        open={declining}
+        title={t("detail.declineQuestion")}
+        variant="destructive"
+      />
     </section>
   );
 }

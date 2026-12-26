@@ -394,43 +394,8 @@ export const CreateJobPageSEO: React.FC<{
     breadcrumbs={[
       { name: "Jobs", url: "/marketplace/jobs", isCurrentPage: false },
       {
-        name: "Create Job",
+        name: title,
         url: "/me/jobs/create",
-        isCurrentPage: true,
-      },
-    ]}
-    description={description}
-    keywords={keywords}
-    ogType="website"
-    title={title}
-  >
-    {children}
-  </SEOWrapper>
-);
-
-export const CreateVehiclePageSEO: React.FC<{
-  children: React.ReactNode;
-  title?: string;
-  description?: string;
-  keywords?: string[];
-}> = ({
-  children,
-  title = "Create Vehicle Listing",
-  description = "List your vehicle for sale on Backpacker Portal. Connect with travelers looking for transportation.",
-  keywords = [
-    "create vehicle",
-    "sell vehicle",
-    "vehicle listing",
-    "travel vehicle",
-    "camper van",
-  ],
-}) => (
-  <SEOWrapper
-    breadcrumbs={[
-      { name: "Vehicles", url: "/marketplace/vehicles", isCurrentPage: false },
-      {
-        name: "Create Vehicle",
-        url: "/marketplace/vehicles/create",
         isCurrentPage: true,
       },
     ]}
@@ -648,7 +613,7 @@ export const CreateTravelPlanPageSEO: React.FC<{
     breadcrumbs={[
       { name: "Travel", url: "/travel", isCurrentPage: false },
       {
-        name: "Create Plan",
+        name: title,
         url: "/me/travel/create",
         isCurrentPage: true,
       },
@@ -827,21 +792,6 @@ export const TravelPlanDetailSEO: React.FC<{
     noIndex={noIndex}
     ogType="article"
     title={title}
-  >
-    {children}
-  </SEOWrapper>
-);
-
-export const MyListingsSEO: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => (
-  <SEOWrapper
-    breadcrumbs={[
-      { name: "My Listings", url: "/me/listings", isCurrentPage: true },
-    ]}
-    description="Manage your marketplace listings and offers."
-    noIndex
-    title="My Listings"
   >
     {children}
   </SEOWrapper>

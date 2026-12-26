@@ -38,7 +38,6 @@
     "myApplications": {
       "description": "すべての応募状況をまとめて確認できます",
       "empty": "まだ求人に応募していません。求人を探して始めましょう！",
-      "error": "応募情報を読み込めませんでした。もう一度お試しください。",
       "loginRequired": "応募を確認するにはログインが必要です",
       "title": "自分の応募"
     }
@@ -156,7 +155,6 @@
       "title": "通知"
     },
     "offline": "インターネット接続がありません",
-    "ok": "OK",
     "optional": "任意",
     "otherParty": "相手方",
     "rejecting": "拒否しています...",
@@ -796,11 +794,7 @@
       "goneHint": "募集が埋まったか、期限が切れた可能性があります。ほかにも多くの求人があります。"
     },
     "errors": {
-      "insufficientPermissions": "権限が不足しています：",
-      "invalidData": "無効なデータです",
       "jobNotFound": "求人が見つかりません",
-      "noPermission": "この操作を行う権限がありません",
-      "unexpectedError": "予期しないエラーが発生しました",
       "createFailed": "求人を作成できませんでした。もう一度お試しください。",
       "updateFailed": "求人を保存できませんでした。もう一度お試しください。",
       "deleteFailed": "求人を削除できませんでした。もう一度お試しください。"
@@ -853,7 +847,9 @@
       "accept": "承認",
       "withdraw": "応募を取り下げる",
       "viewResume": "履歴書を見る",
-      "appliedOn": "応募日：{{date}}"
+      "appliedOn": "応募日：{{date}}",
+      "withdrawQuestion": "この応募を取り下げますか？",
+      "rejectQuestion": "この応募者を不採用にしますか？"
     },
     "perks": {
       "accommodation": "宿泊施設あり",
@@ -1000,7 +996,8 @@
       "rejectedOffer": "提示額",
       "makeNewOffer": "新しくオファーする",
       "signInToOffer": "ログインしてオファー",
-      "title": "出品の詳細"
+      "title": "出品の詳細",
+      "photo": "写真 {{number}}"
     },
     "makeOffer": "オファーする",
     "makeOfferDescription": "出品者にオファーを送ります。出品者に通知が届き、承諾または拒否できます。",
@@ -1295,8 +1292,6 @@
     "basicInfo": "基本情報",
     "bio": "自己紹介",
     "bioPlaceholder": "あなた自身や旅の夢について教えてください...",
-    "createProfile": "プロフィールを作成",
-    "createProfilePrompt": "誰からの連絡かわかるように、プロフィールを作成してください。",
     "dateOfBirth": "生年月日",
     "displayName": "表示名",
     "displayNamePlaceholder": "他の人に表示される名前",
@@ -1324,7 +1319,6 @@
     "nationalityPlaceholder": "あなたの国籍",
     "noInterests": "興味はまだ追加されていません",
     "noLanguages": "言語はまだ追加されていません",
-    "noProfile": "プロフィールがまだありません",
     "privacy": "プライバシー設定",
     "private": "非公開",
     "profileDescription": "自己紹介、行き先、探しているものを書いてください。",
@@ -1367,7 +1361,6 @@
     "saveError": "設定を保存できませんでした。もう一度お試しください。",
     "saveSuccess": "設定を保存しました！",
     "title": "設定",
-    "loadError": "設定を読み込めませんでした。初期設定を使用します。",
     "account": {
       "title": "あなたのデータ",
       "export": "データをダウンロード",
@@ -1414,7 +1407,6 @@
       "loginRequired": "旅行プランを作成するにはログインが必要です"
     },
     "createNew": "プランを作成",
-    "days": "日間",
     "delete": {
       "error": "旅行プランを削除できませんでした。もう一度お試しください。",
       "confirm": "この旅行プランを削除してもよろしいですか？"
@@ -1488,7 +1480,9 @@
       "empty": "参加者はまだいません",
       "remove": "削除"
     },
-    "leave": "このプランから抜ける"
+    "leave": "このプランから抜ける",
+    "dayCount_other": "{{count}}日間",
+    "leaveQuestion": "このプランから抜けますか？"
   },
   "travelLogs": {
     "backToMyLogs": "自分の旅行記に戻る",

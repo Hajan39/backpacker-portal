@@ -26,6 +26,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { createOffer, updateOffer } from "@/services/listings/listings-service";
+import { refresh } from "@/settings/refresh";
 import type { ListingOffer, ListingWithDetails } from "@/types/listings";
 import { getAllCurrencies, getPopularCurrencies } from "@/utils/currency";
 
@@ -106,10 +107,7 @@ export function MakeOfferDialog({
           ),
         }
       );
-
-      queryClient.invalidateQueries({ queryKey: ["listing", listing.id] });
-      queryClient.invalidateQueries({ queryKey: ["offers", listing.id] });
-      queryClient.invalidateQueries({ queryKey: ["my-offer", listing.id] });
+      refresh(queryClient, "listings");
       onOpenChange(false);
 
       // Reset form
@@ -185,7 +183,7 @@ export function MakeOfferDialog({
                 value={offeredPrice}
               />
               <Select onValueChange={setCurrency} value={currency}>
-                <SelectTrigger>
+                <SelectTrigger aria-label={t("listings.form.currency")}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="max-h-80">

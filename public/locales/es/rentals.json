@@ -112,7 +112,8 @@
     "completeText": "Esto cierra el préstamo definitivamente.",
     "changeDays": "Cambiar los días",
     "changeHint": "El precio y los días se vuelven a comprobar. Se avisa al propietario.",
-    "unpaid": "No se hacen pagos a través de este sitio. El precio y la fianza se pagan en persona."
+    "unpaid": "No se hacen pagos a través de este sitio. El precio y la fianza se pagan en persona.",
+    "declineQuestion": "¿Quieres rechazar esta solicitud?"
   },
   "photos": {
     "title": "Fotos del estado",

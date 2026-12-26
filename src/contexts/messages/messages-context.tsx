@@ -14,12 +14,22 @@ import type { Conversation, CreateConversationData } from "@/types/messages";
 
 type MessagesContextType = {
   conversations: Conversation[];
+  conversationsState: "loading" | "failed" | "ready";
+  reloadConversations: () => void;
   activeConversationId: string | null;
   setActiveConversationId: (id: string | null) => void;
   unreadCount: number;
   openOrStartConversation: (data: CreateConversationData) => Promise<string>;
   isUnread: (conversationId: string) => boolean;
 };
+
+const NO_CONVERSATIONS: Conversation[] = [];
+/** What is on the screen stays there when a later reading fails. */
+const CONVERSATIONS_STATE = {
+  pending: "loading",
+  error: "failed",
+  success: "ready",
+} as const;
 
 const MessagesContext = createContext<MessagesContextType | undefined>(
   undefined
@@ -39,42 +49,32 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const storageKey = currentUser ? `bp_lastRead_${currentUser.id}` : "";
 
-  // Use React Query to cache conversations - only when session is validated
-  const { data: conversations = [] } = useQuery<Conversation[]>({
+  const {
+    data: conversations = NO_CONVERSATIONS,
+    status,
+    refetch,
+  } = useQuery({
     queryKey: ["conversations", currentUser?.id],
-    queryFn: () => {
-      // This will be populated by subscriptions
-      return [];
-    },
+    queryFn: () =>
+      currentUser ? MessagesService.loadConversations(currentUser) : [],
     enabled: isSessionReady && !!currentUser,
-    staleTime: Number.POSITIVE_INFINITY, // Subscriptions handle updates
-    gcTime: Number.POSITIVE_INFINITY, // Keep in cache
+    staleTime: Number.POSITIVE_INFINITY, // The subscription says when to read
+    gcTime: Number.POSITIVE_INFINITY,
   });
+  const reloadConversations = useCallback(() => void refetch(), [refetch]);
+  const conversationsState = CONVERSATIONS_STATE[status];
 
-  // Set up Supabase subscription to update React Query cache - only when session is validated
   useEffect(() => {
     if (!(isSessionReady && currentUser)) {
-      queryClient.setQueryData(["conversations"], []);
       setActiveConversationId(null);
       setLastReadAtByConversationId({});
       return;
     }
-
-    // Subscription callback that updates React Query cache
-    const updateConversations = (newConversations: Conversation[]) => {
-      queryClient.setQueryData(
-        ["conversations", currentUser.id],
-        newConversations
-      );
-    };
-
-    const unsub = MessagesService.subscribeConversations(
-      currentUser,
-      updateConversations
-    );
-    return () => {
-      unsub();
-    };
+    return MessagesService.subscribeConversations(currentUser, () => {
+      void queryClient.invalidateQueries({
+        queryKey: ["conversations", currentUser.id],
+      });
+    });
   }, [currentUser, isSessionReady, queryClient]);
 
   // Load last-read map from localStorage on user change
@@ -198,8 +198,6 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       }
       return MessagesService.getOrCreateConversation(data, currentUser);
     },
-    // No query invalidation here: the list is filled by the realtime
-    // subscription, and refetching would replace it with an empty one.
     onSuccess: (conv) => {
       setActiveConversationId(conv.id);
     },
@@ -216,6 +214,8 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   const value = useMemo(
     () => ({
       conversations,
+      conversationsState,
+      reloadConversations,
       activeConversationId,
       setActiveConversationId,
       unreadCount,
@@ -224,6 +224,8 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     }),
     [
       conversations,
+      conversationsState,
+      reloadConversations,
       activeConversationId,
       unreadCount,
       openOrStartConversation,
@@ -235,6 +237,10 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   if (!currentUser) {
     const minimalValue = {
       conversations: [],
+      conversationsState: "ready" as const,
+      reloadConversations: () => {
+        // A guest has none.
+      },
       activeConversationId: null,
       setActiveConversationId: () => null,
       unreadCount: 0,

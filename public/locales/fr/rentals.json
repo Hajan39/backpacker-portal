@@ -112,7 +112,8 @@
     "completeText": "Cela met définitivement fin au prêt.",
     "changeDays": "Modifier les jours",
     "changeHint": "Le prix et les jours sont à nouveau vérifiés. Le propriétaire est prévenu.",
-    "unpaid": "Aucun paiement ne passe par ce site. Vous réglez le prix et la caution en main propre."
+    "unpaid": "Aucun paiement ne passe par ce site. Vous réglez le prix et la caution en main propre.",
+    "declineQuestion": "Refuser cette demande ?"
   },
   "photos": {
     "title": "Photos de l'état",

@@ -10,8 +10,11 @@ type ApplicationsListProps = {
   showJob?: boolean;
   showApplicant?: boolean;
   showActions?: boolean;
-  onUpdateStatus?: (applicationId: string, status: ApplicationStatus) => void;
-  onWithdraw?: (applicationId: string) => void;
+  onUpdateStatus?: (
+    applicationId: string,
+    status: ApplicationStatus
+  ) => Promise<void>;
+  onWithdraw?: (applicationId: string) => Promise<void>;
 };
 
 export function ApplicationsList({

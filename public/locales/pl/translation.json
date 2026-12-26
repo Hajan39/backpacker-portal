@@ -38,7 +38,6 @@
     "myApplications": {
       "description": "Śledź wszystkie swoje aplikacje o pracę w jednym miejscu",
       "empty": "Nie masz jeszcze żadnych aplikacji. Przejrzyj oferty pracy, aby zacząć!",
-      "error": "Nie udało się wczytać aplikacji. Spróbuj ponownie.",
       "loginRequired": "Zaloguj się, aby zobaczyć swoje aplikacje",
       "title": "Moje aplikacje"
     }
@@ -156,7 +155,6 @@
       "title": "Powiadomienia"
     },
     "offline": "Brak połączenia z internetem",
-    "ok": "OK",
     "optional": "opcjonalnie",
     "otherParty": "Druga strona",
     "rejecting": "Odrzucanie...",
@@ -796,11 +794,7 @@
       "goneHint": "Prawdopodobnie ktoś już ją dostał albo wygasła. Czeka wiele innych ofert."
     },
     "errors": {
-      "insufficientPermissions": "Niewystarczające uprawnienia:",
-      "invalidData": "Nieprawidłowe dane",
       "jobNotFound": "Nie znaleziono oferty pracy",
-      "noPermission": "Nie masz uprawnień do tej czynności",
-      "unexpectedError": "Wystąpił nieoczekiwany błąd",
       "createFailed": "Nie udało się utworzyć oferty. Spróbuj ponownie.",
       "updateFailed": "Nie udało się zapisać oferty. Spróbuj ponownie.",
       "deleteFailed": "Nie udało się usunąć oferty. Spróbuj ponownie."
@@ -855,7 +849,9 @@
       "accept": "Przyjmij",
       "withdraw": "Wycofaj zgłoszenie",
       "viewResume": "Zobacz CV",
-      "appliedOn": "Wysłano {{date}}"
+      "appliedOn": "Wysłano {{date}}",
+      "withdrawQuestion": "Czy na pewno chcesz wycofać to zgłoszenie?",
+      "rejectQuestion": "Czy na pewno chcesz odrzucić tę osobę?"
     },
     "perks": {
       "accommodation": "Z zakwaterowaniem",
@@ -1004,7 +1000,8 @@
       "rejectedOffer": "Zaoferowano",
       "makeNewOffer": "Złóż nową ofertę",
       "signInToOffer": "Zaloguj się, aby złożyć ofertę",
-      "title": "Szczegóły ogłoszenia"
+      "title": "Szczegóły ogłoszenia",
+      "photo": "Zdjęcie {{number}}"
     },
     "makeOffer": "Złóż ofertę",
     "makeOfferDescription": "Wyślij ofertę sprzedającemu. Dostanie powiadomienie i może ją przyjąć lub odrzucić.",
@@ -1299,8 +1296,6 @@
     "basicInfo": "Podstawowe informacje",
     "bio": "O mnie",
     "bioPlaceholder": "Opowiedz o sobie i swoich podróżniczych marzeniach...",
-    "createProfile": "Utwórz profil",
-    "createProfilePrompt": "Utwórz profil, żeby inni wiedzieli, kto do nich pisze.",
     "dateOfBirth": "Data urodzenia",
     "displayName": "Nazwa wyświetlana",
     "displayNamePlaceholder": "Tak będą Cię widzieć inni",
@@ -1328,7 +1323,6 @@
     "nationalityPlaceholder": "Twoja narodowość",
     "noInterests": "Nie dodano jeszcze zainteresowań",
     "noLanguages": "Nie dodano jeszcze języków",
-    "noProfile": "Nie masz jeszcze profilu",
     "privacy": "Ustawienia prywatności",
     "private": "Prywatny",
     "profileDescription": "Napisz, kim jesteś, dokąd jedziesz i czego szukasz.",
@@ -1371,7 +1365,6 @@
     "saveError": "Nie udało się zapisać ustawień. Spróbuj ponownie.",
     "saveSuccess": "Ustawienia zapisane!",
     "title": "Ustawienia",
-    "loadError": "Nie udało się wczytać ustawień. Używane są domyślne.",
     "account": {
       "title": "Twoje dane",
       "export": "Pobierz moje dane",
@@ -1418,7 +1411,6 @@
       "loginRequired": "Aby utworzyć plan podróży, zaloguj się"
     },
     "createNew": "Utwórz plan",
-    "days": "dni",
     "delete": {
       "error": "Nie udało się usunąć planu podróży. Spróbuj ponownie.",
       "confirm": "Na pewno usunąć ten plan podróży?"
@@ -1492,7 +1484,12 @@
       "empty": "Brak uczestników",
       "remove": "Usuń"
     },
-    "leave": "Opuść plan"
+    "leave": "Opuść plan",
+    "dayCount_one": "{{count}} dzień",
+    "dayCount_few": "{{count}} dni",
+    "dayCount_many": "{{count}} dni",
+    "dayCount_other": "{{count}} dnia",
+    "leaveQuestion": "Czy na pewno chcesz opuścić ten plan?"
   },
   "travelLogs": {
     "backToMyLogs": "Wróć do moich dzienników",

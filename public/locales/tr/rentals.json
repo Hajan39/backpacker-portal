@@ -112,7 +112,8 @@
     "completeText": "Bu, ödünç işlemini kesin olarak bitirir.",
     "changeDays": "Günleri değiştir",
     "changeHint": "Ücret ve günler yeniden kontrol edilir. Eşya sahibine haber verilir.",
-    "unpaid": "Bu site üzerinden ödeme yapılmaz. Ücreti ve depozitoyu elden halledersiniz."
+    "unpaid": "Bu site üzerinden ödeme yapılmaz. Ücreti ve depozitoyu elden halledersiniz.",
+    "declineQuestion": "Bu talebi reddetmek istiyor musunuz?"
   },
   "photos": {
     "title": "Durum fotoğrafları",

@@ -50,23 +50,3 @@ export const showError = (title: string, message?: string) => {
     toast.error(title);
   }
 };
-
-export const showWarning = (title: string, message?: string) => {
-  if (message) {
-    toast.warning(title, { description: message });
-  } else {
-    toast.warning(title);
-  }
-};
-
-export const showInfo = (title: string, message?: string) => {
-  if (message) {
-    toast.info(title, { description: message });
-  } else {
-    toast.info(title);
-  }
-};
-
-export const removeToast = (id: string | number) => {
-  toast.dismiss(id);
-};

@@ -2,18 +2,13 @@ import { UserService } from "@services/user/user-service";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, type ReactNode, useCallback, useContext } from "react";
 import { useAuth } from "@/contexts/auth/auth-context";
-import type {
-  CreateUserProfileData,
-  UpdateUserProfileData,
-  UserProfile,
-} from "@/types/user";
+import type { UpdateUserProfileData, UserProfile } from "@/types/user";
 
 type UserContextType = {
   profile: UserProfile | null;
   loading: boolean;
   /** The profile could not be read; it may well exist. */
   failed: boolean;
-  createProfile: (data: CreateUserProfileData) => Promise<void>;
   updateProfile: (data: UpdateUserProfileData) => Promise<void>;
   refreshProfile: () => Promise<void>;
 };
@@ -48,37 +43,15 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
       if (!currentUser) {
         return null;
       }
-      try {
-        return await UserService.getProfile(currentUser.id);
-      } catch (error) {
-        // If profile doesn't exist, return null instead of throwing
-        if (error instanceof Error && error.message.includes("not found")) {
-          return null;
-        }
-        throw error;
-      }
+      // Normally made when signing in, which can fail.
+      return (
+        (await UserService.getProfile(currentUser.id)) ??
+        (await UserService.createFirstProfile(currentUser))
+      );
     },
     // Only run query when session is ready AND user is authenticated
     enabled: isSessionReady && !!currentUser,
     staleTime: 1000 * 60 * 5, // 5 minutes
-  });
-
-  // Create profile mutation
-  const createProfileMutation = useMutation({
-    mutationFn: async ({
-      data,
-    }: {
-      user: NonNullable<typeof currentUser>;
-      data: CreateUserProfileData;
-    }) => UserService.createProfile(data),
-    onSuccess: (newProfile) => {
-      // Update cache with new profile
-      queryClient.setQueryData(["user-profile", currentUser?.id], newProfile);
-      queryClient.invalidateQueries({ queryKey: ["user-profile"] });
-    },
-    onError: (error) => {
-      console.error("Failed to create user profile:", error);
-    },
   });
 
   // Update profile mutation
@@ -107,16 +80,6 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     await refetchProfile();
   }, [refetchProfile]);
 
-  const createProfile = useCallback(
-    async (data: CreateUserProfileData): Promise<void> => {
-      if (!currentUser?.email) {
-        throw new Error("No authenticated user found");
-      }
-      await createProfileMutation.mutateAsync({ user: currentUser, data });
-    },
-    [currentUser, createProfileMutation]
-  );
-
   const updateProfile = useCallback(
     async (data: UpdateUserProfileData): Promise<void> => {
       if (!currentUser) {
@@ -131,16 +94,12 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
   );
 
   // Derive loading state
-  const loading =
-    profileLoading ||
-    createProfileMutation.isPending ||
-    updateProfileMutation.isPending;
+  const loading = profileLoading || updateProfileMutation.isPending;
 
   const value: UserContextType = {
     profile,
     loading,
     failed,
-    createProfile,
     updateProfile,
     refreshProfile,
   };

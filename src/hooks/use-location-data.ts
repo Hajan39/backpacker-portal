@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import {
   type City,
   type Country,
-  getCities,
   getCitiesByCountry,
   getCountries,
 } from "@/assets/location-data";
@@ -23,22 +22,6 @@ export function useCountries() {
   }, []);
 
   return { countries, loading, error };
-}
-
-// Hook for all cities (loads once, use sparingly)
-export function useCities() {
-  const [cities, setCities] = useState<Record<string, City[]> | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
-
-  useEffect(() => {
-    getCities()
-      .then(setCities)
-      .catch(setError)
-      .finally(() => setLoading(false));
-  }, []);
-
-  return { cities, loading, error };
 }
 
 // Hook for cities by country (loads only when country is selected)

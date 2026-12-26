@@ -83,7 +83,6 @@ export default defineConfig({
       "@seo": resolve(__dirname, "src/components/seo"),
       "@feedback": resolve(__dirname, "src/components/feedback"),
       "@jobs": resolve(__dirname, "src/components/jobs"),
-      "@vehicles": resolve(__dirname, "src/components/vehicles"),
       "@hooks": resolve(__dirname, "src/hooks"),
       "@lib": resolve(__dirname, "src/lib"),
       "@services": resolve(__dirname, "src/services"),

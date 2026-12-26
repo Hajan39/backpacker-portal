@@ -26,6 +26,7 @@ import type {
   TravelPlan,
   UpdateTravelPlanData,
 } from "@/types/travel";
+import { tripDays } from "@/utils/trip-days";
 
 type FormData = {
   title: string;
@@ -37,6 +38,8 @@ type FormData = {
   participant_ids: string[];
   itinerary: TravelItineraryItem[];
 };
+
+const NO_STOP = { date: "", title: "", note: "", location: "" };
 
 type TravelPlanFormProps = {
   initialValues?: Partial<FormData>;
@@ -82,12 +85,16 @@ export function TravelPlanForm({
   const { t } = useTranslation();
   const [dateError, setDateError] = useState<string | null>(null);
   const [destinationInput, setDestinationInput] = useState("");
-  const [itineraryItem, setItineraryItem] = useState({
-    date: "",
-    title: "",
-    note: "",
-    location: "",
-  });
+  const [itineraryItem, setItineraryItem] = useState(NO_STOP);
+  const typedStop: TravelItineraryItem | null = itineraryItem.title.trim()
+    ? {
+        id: crypto.randomUUID(),
+        date: itineraryItem.date || undefined,
+        title: itineraryItem.title,
+        note: itineraryItem.note || undefined,
+        location: itineraryItem.location || undefined,
+      }
+    : null;
 
   const defaultFormData: FormData = {
     title: "",
@@ -133,7 +140,10 @@ export function TravelPlanForm({
         visibility: value.visibility,
         ...(!editing && {
           participant_ids: value.participant_ids,
-          itinerary: value.itinerary,
+          // Including one that was typed but not added with the button.
+          itinerary: typedStop
+            ? [...value.itinerary, typedStop]
+            : value.itinerary,
         }),
       } as
         | Omit<
@@ -149,19 +159,7 @@ export function TravelPlanForm({
   // Redraw on every change; form.state alone does not.
   const values = useStore(form.store, (state) => state.values);
 
-  const getDuration = () => {
-    const startDate = values.start_date;
-    const endDate = values.end_date;
-    if (!(startDate && endDate)) {
-      return "";
-    }
-
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    const diffTime = Math.abs(end.getTime() - start.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return `${diffDays} ${t("travel.days", "days")}`;
-  };
+  const days = tripDays(values.start_date, values.end_date);
 
   return (
     <form
@@ -237,7 +235,8 @@ export function TravelPlanForm({
             <div className="flex items-center gap-2 text-primary text-sm">
               <Calendar className="h-4 w-4" />
               <span>
-                {t("travel.create.duration", "Duration")}: {getDuration()}
+                {t("travel.create.duration", "Duration")}:{" "}
+                {days ? t("travel.dayCount", { count: days }) : ""}
               </span>
             </div>
           )}
@@ -257,6 +256,7 @@ export function TravelPlanForm({
         <CardContent className="space-y-4">
           <div className="flex gap-2">
             <Input
+              aria-label={t("travel.create.destinationPlaceholder")}
               onChange={(e) => setDestinationInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && destinationInput.trim()) {
@@ -343,6 +343,7 @@ export function TravelPlanForm({
             <div className="space-y-2">
               <div className="grid grid-cols-1 gap-2 md:grid-cols-4">
                 <Input
+                  aria-label={t("travel.itinerary.date", "Date")}
                   onChange={(e) =>
                     setItineraryItem({ ...itineraryItem, date: e.target.value })
                   }
@@ -351,6 +352,7 @@ export function TravelPlanForm({
                   value={itineraryItem.date}
                 />
                 <Input
+                  aria-label={t("travel.itinerary.titlePlaceholder")}
                   onChange={(e) =>
                     setItineraryItem({
                       ...itineraryItem,
@@ -364,6 +366,7 @@ export function TravelPlanForm({
                   value={itineraryItem.title}
                 />
                 <Input
+                  aria-label={t("travel.itinerary.location", "Location")}
                   onChange={(e) =>
                     setItineraryItem({
                       ...itineraryItem,
@@ -376,22 +379,12 @@ export function TravelPlanForm({
                 <Button
                   className="flex items-center gap-2"
                   onClick={() => {
-                    if (itineraryItem.title.trim()) {
-                      const current = values.itinerary || [];
-                      const newItem: TravelItineraryItem = {
-                        id: Math.random().toString(36).slice(2),
-                        date: itineraryItem.date || undefined,
-                        title: itineraryItem.title,
-                        note: itineraryItem.note || undefined,
-                        location: itineraryItem.location || undefined,
-                      };
-                      form.setFieldValue("itinerary", [...current, newItem]);
-                      setItineraryItem({
-                        date: "",
-                        title: "",
-                        note: "",
-                        location: "",
-                      });
+                    if (typedStop) {
+                      form.setFieldValue("itinerary", [
+                        ...(values.itinerary ?? []),
+                        typedStop,
+                      ]);
+                      setItineraryItem(NO_STOP);
                     }
                   }}
                   type="button"
@@ -403,6 +396,7 @@ export function TravelPlanForm({
               </div>
               {itineraryItem.title && (
                 <Input
+                  aria-label={t("travel.itinerary.note", "Note (optional)")}
                   onChange={(e) =>
                     setItineraryItem({ ...itineraryItem, note: e.target.value })
                   }

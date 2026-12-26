@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { FileText, User } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import type { ApplicationStatus, ApplicationWithDetails } from "@/types/jobs";
 
 const HTTP_URL = /^https?:\/\//i;
@@ -13,8 +15,11 @@ type ApplicationCardProps = {
   showJob?: boolean;
   showApplicant?: boolean;
   showActions?: boolean;
-  onUpdateStatus?: (applicationId: string, status: ApplicationStatus) => void;
-  onWithdraw?: (applicationId: string) => void;
+  onUpdateStatus?: (
+    applicationId: string,
+    status: ApplicationStatus
+  ) => Promise<void>;
+  onWithdraw?: (applicationId: string) => Promise<void>;
 };
 
 export function ApplicationCard({
@@ -26,6 +31,13 @@ export function ApplicationCard({
   onWithdraw,
 }: ApplicationCardProps) {
   const { t, i18n } = useTranslation();
+  const [asking, setAsking] = useState<"reject" | "withdraw" | null>(null);
+  const [busy, setBusy] = useState(false);
+  const run = async (action: () => Promise<void> | undefined) => {
+    setBusy(true);
+    await action();
+    setBusy(false);
+  };
   const statusColors: Record<ApplicationStatus, string> = {
     PENDING: "bg-warning-soft text-warning",
     ACCEPTED: "bg-success-soft text-success",
@@ -108,7 +120,7 @@ export function ApplicationCard({
           <p className="mb-1 font-medium text-foreground text-sm">
             {t("jobs.apply.coverLetter", "Cover Letter")}
           </p>
-          <p className="line-clamp-3 text-muted-foreground text-sm">
+          <p className="wrap-anywhere whitespace-pre-line text-muted-foreground text-sm">
             {application.cover_letter}
           </p>
         </div>
@@ -145,18 +157,22 @@ export function ApplicationCard({
       {/* Actions */}
       {canAct && (
         <div className="mt-3 flex gap-2 border-t pt-3">
-          {application.status === "PENDING" && onUpdateStatus && (
+          {onUpdateStatus && (
             <>
               <Button
                 className="flex-1"
-                onClick={() => onUpdateStatus(application.id, "ACCEPTED")}
+                disabled={busy}
+                onClick={() =>
+                  void run(() => onUpdateStatus(application.id, "ACCEPTED"))
+                }
                 type="button"
               >
                 {t("jobs.application.accept", "Accept")}
               </Button>
               <Button
                 className="flex-1"
-                onClick={() => onUpdateStatus(application.id, "REJECTED")}
+                disabled={busy}
+                onClick={() => setAsking("reject")}
                 type="button"
                 variant="outline"
               >
@@ -165,10 +181,11 @@ export function ApplicationCard({
             </>
           )}
 
-          {application.status === "PENDING" && onWithdraw && (
+          {onWithdraw && (
             <Button
               className="flex-1"
-              onClick={() => onWithdraw(application.id)}
+              disabled={busy}
+              onClick={() => setAsking("withdraw")}
               type="button"
               variant="outline"
             >
@@ -177,6 +194,28 @@ export function ApplicationCard({
           )}
         </div>
       )}
+      <ConfirmDialog
+        confirmLabel={
+          asking === "withdraw"
+            ? t("jobs.application.withdraw")
+            : t("listings.offers.reject")
+        }
+        onConfirm={() =>
+          void run(() =>
+            asking === "withdraw"
+              ? onWithdraw?.(application.id)
+              : onUpdateStatus?.(application.id, "REJECTED")
+          )
+        }
+        onOpenChange={(open) => !open && setAsking(null)}
+        open={asking !== null}
+        title={
+          asking === "withdraw"
+            ? t("jobs.application.withdrawQuestion")
+            : t("jobs.application.rejectQuestion")
+        }
+        variant="destructive"
+      />
     </Card>
   );
 }

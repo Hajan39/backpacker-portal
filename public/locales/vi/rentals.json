@@ -111,7 +111,8 @@
     "completeText": "Lượt mượn sẽ kết thúc hẳn.",
     "changeDays": "Đổi ngày",
     "changeHint": "Giá và ngày sẽ được kiểm tra lại. Chủ đồ sẽ được thông báo.",
-    "unpaid": "Không có thanh toán nào qua trang web này. Hai bên tự trả tiền thuê và tiền cọc trực tiếp."
+    "unpaid": "Không có thanh toán nào qua trang web này. Hai bên tự trả tiền thuê và tiền cọc trực tiếp.",
+    "declineQuestion": "Bạn có muốn từ chối yêu cầu này không?"
   },
   "photos": {
     "title": "Ảnh tình trạng đồ",

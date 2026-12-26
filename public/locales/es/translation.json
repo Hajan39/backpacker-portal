@@ -38,7 +38,6 @@
     "myApplications": {
       "description": "Sigue todas tus solicitudes de trabajo en un solo lugar",
       "empty": "Aún no has postulado a ningún trabajo. ¡Explora las ofertas para empezar!",
-      "error": "No se pudieron cargar las solicitudes. Inténtalo de nuevo.",
       "loginRequired": "Debes iniciar sesión para ver tus solicitudes",
       "title": "Mis solicitudes"
     }
@@ -156,7 +155,6 @@
       "title": "Notificaciones"
     },
     "offline": "Sin conexión a internet",
-    "ok": "Aceptar",
     "optional": "opcional",
     "otherParty": "La otra parte",
     "rejecting": "Rechazando...",
@@ -796,11 +794,7 @@
       "goneHint": "Probablemente ya se haya cubierto o haya caducado. Hay muchas otras vacantes."
     },
     "errors": {
-      "insufficientPermissions": "Permisos insuficientes:",
-      "invalidData": "Datos no válidos",
       "jobNotFound": "Oferta de trabajo no encontrada",
-      "noPermission": "No tienes permiso para esta acción",
-      "unexpectedError": "Ha ocurrido un error inesperado",
       "createFailed": "No se pudo crear la oferta de trabajo. Inténtalo de nuevo.",
       "updateFailed": "No se pudo guardar la oferta de trabajo. Inténtalo de nuevo.",
       "deleteFailed": "No se pudo eliminar la oferta de trabajo. Inténtalo de nuevo."
@@ -854,7 +848,9 @@
       "accept": "Aceptar",
       "withdraw": "Retirar candidatura",
       "viewResume": "Ver currículum",
-      "appliedOn": "Enviada el {{date}}"
+      "appliedOn": "Enviada el {{date}}",
+      "withdrawQuestion": "¿Quieres retirar esta solicitud?",
+      "rejectQuestion": "¿Quieres rechazar a esta persona?"
     },
     "perks": {
       "accommodation": "Con alojamiento",
@@ -1002,7 +998,8 @@
       "rejectedOffer": "Ofertado",
       "makeNewOffer": "Hacer nueva oferta",
       "signInToOffer": "Inicia sesión para hacer una oferta",
-      "title": "Detalles del anuncio"
+      "title": "Detalles del anuncio",
+      "photo": "Foto {{number}}"
     },
     "makeOffer": "Hacer una oferta",
     "makeOfferDescription": "Envía tu oferta al vendedor. Recibirá una notificación y podrá aceptarla o rechazarla.",
@@ -1475,8 +1472,6 @@
     "basicInfo": "Información básica",
     "bio": "Sobre mí",
     "bioPlaceholder": "Cuéntanos sobre ti y tus sueños de viaje...",
-    "createProfile": "Crear perfil",
-    "createProfilePrompt": "Crea un perfil para que los demás sepan quién les escribe.",
     "dateOfBirth": "Fecha de nacimiento",
     "displayName": "Nombre visible",
     "displayNamePlaceholder": "Cómo te verán los demás",
@@ -1504,7 +1499,6 @@
     "nationalityPlaceholder": "Tu nacionalidad",
     "noInterests": "Aún no has añadido intereses",
     "noLanguages": "Aún no has añadido idiomas",
-    "noProfile": "Aún no tienes perfil",
     "privacy": "Configuración de privacidad",
     "private": "Privado",
     "profileDescription": "Di quién eres, adónde vas y qué buscas.",
@@ -1547,7 +1541,6 @@
     "saveError": "No se pudo guardar la configuración. Inténtalo de nuevo.",
     "saveSuccess": "¡Configuración guardada correctamente!",
     "title": "Configuración",
-    "loadError": "No se pudo cargar la configuración. Se usan los valores predeterminados.",
     "account": {
       "title": "Tus datos",
       "export": "Descargar mis datos",
@@ -1594,7 +1587,6 @@
       "loginRequired": "Debes iniciar sesión para crear un plan de viaje"
     },
     "createNew": "Crear plan",
-    "days": "días",
     "delete": {
       "error": "No se pudo eliminar el plan de viaje. Inténtalo de nuevo.",
       "confirm": "¿Seguro que quieres eliminar este plan de viaje?"
@@ -1668,7 +1660,10 @@
       "empty": "Aún no hay participantes",
       "remove": "Quitar"
     },
-    "leave": "Salir del plan"
+    "leave": "Salir del plan",
+    "dayCount_one": "{{count}} día",
+    "dayCount_other": "{{count}} días",
+    "leaveQuestion": "¿Quieres dejar este plan?"
   },
   "travelLogs": {
     "backToMyLogs": "Volver a mis historias",

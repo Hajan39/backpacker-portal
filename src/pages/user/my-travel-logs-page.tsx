@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
 import { TravelLogsList } from "@/components/travel-logs/travel-logs-list";
-import { ConfirmDialog } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useConfirmDialog } from "@/hooks/use-dialog";
 import {
@@ -60,7 +60,7 @@ const MyTravelLogsPage: React.FC = () => {
         "Are you sure you want to delete this travel log? This action cannot be undone."
       ),
       variant: "destructive",
-      confirmText: t("common.delete", "Delete"),
+      confirmLabel: t("common.delete", "Delete"),
       onConfirm: async () => {
         try {
           await deleteTravelLog(log.id);
@@ -110,7 +110,7 @@ const MyTravelLogsPage: React.FC = () => {
       <SEOHead
         description="Manage your travel stories."
         noIndex={true}
-        title="My Travel Logs"
+        title={t("travelLogs.myTravelStories", "My Travel Stories")}
       />
       {error && (
         <div className="mb-4 rounded-lg bg-danger-soft p-4 text-danger">

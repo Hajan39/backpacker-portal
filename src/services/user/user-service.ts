@@ -1,3 +1,4 @@
+import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/settings/supabase";
 import type {
   CreateUserProfileData,
@@ -85,6 +86,35 @@ export const UserService = {
       console.error("Error creating user profile:", error);
       throw error;
     }
+  },
+
+  /** What every member starts with, from what the sign-in service knows. */
+  createFirstProfile({
+    email,
+    user_metadata: known = {},
+  }: User): Promise<UserProfile> {
+    return UserService.createProfile({
+      email: email || "",
+      name: known.full_name || "",
+      display_name: known.full_name || "",
+      first_name: known.first_name || "",
+      last_name: known.last_name || "",
+      bio: known.bio || "",
+      location: known.location || "",
+      nationality: known.nationality || "",
+      // A date column: "" would make the database reject the whole row.
+      date_of_birth: known.date_of_birth || null,
+      profile_picture: known.avatar_url || "",
+      profile_data: {
+        languages: [],
+        interests: [],
+        socialMedia: {},
+        preferences: {},
+      },
+      travel_experience: "beginner",
+      is_visible_in_community: true,
+      role: "USER",
+    });
   },
 
   /**

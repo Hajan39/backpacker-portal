@@ -38,7 +38,6 @@
     "myApplications": {
       "description": "Suis toutes tes candidatures au même endroit",
       "empty": "Tu n'as encore postulé à aucun job. Parcours les offres pour commencer !",
-      "error": "Impossible de charger les candidatures. Réessaie.",
       "loginRequired": "Connecte-toi pour voir tes candidatures",
       "title": "Mes candidatures"
     }
@@ -156,7 +155,6 @@
       "title": "Notifications"
     },
     "offline": "Pas de connexion internet",
-    "ok": "OK",
     "optional": "optionnel",
     "otherParty": "Autre partie",
     "rejecting": "Refus en cours...",
@@ -796,11 +794,7 @@
       "goneHint": "Le poste a sans doute été pourvu ou l'offre a expiré. Il y a plein d'autres opportunités."
     },
     "errors": {
-      "insufficientPermissions": "Autorisations insuffisantes :",
-      "invalidData": "Données non valides",
       "jobNotFound": "Offre d'emploi introuvable",
-      "noPermission": "Tu n'as pas l'autorisation d'effectuer cette action",
-      "unexpectedError": "Une erreur inattendue s'est produite",
       "createFailed": "Impossible de créer l'offre. Réessaie.",
       "updateFailed": "Impossible d'enregistrer l'offre. Réessaie.",
       "deleteFailed": "Impossible de supprimer l'offre. Réessaie."
@@ -854,7 +848,9 @@
       "accept": "Accepter",
       "withdraw": "Retirer la candidature",
       "viewResume": "Voir le CV",
-      "appliedOn": "Candidature envoyée le {{date}}"
+      "appliedOn": "Candidature envoyée le {{date}}",
+      "withdrawQuestion": "Retirer cette candidature ?",
+      "rejectQuestion": "Refuser cette personne ?"
     },
     "perks": {
       "accommodation": "Avec logement",
@@ -1002,7 +998,8 @@
       "rejectedOffer": "Proposé",
       "makeNewOffer": "Faire une nouvelle offre",
       "signInToOffer": "Connecte-toi pour faire une offre",
-      "title": "Détails de l'annonce"
+      "title": "Détails de l'annonce",
+      "photo": "Photo {{number}}"
     },
     "makeOffer": "Faire une offre",
     "makeOfferDescription": "Envoie ton offre au vendeur. Il sera averti et pourra l'accepter ou la refuser.",
@@ -1297,8 +1294,6 @@
     "basicInfo": "Informations de base",
     "bio": "À propos de moi",
     "bioPlaceholder": "Parle-nous de toi et de tes rêves de voyage...",
-    "createProfile": "Créer un profil",
-    "createProfilePrompt": "Crée un profil pour que les autres sachent qui leur écrit.",
     "dateOfBirth": "Date de naissance",
     "displayName": "Nom affiché",
     "displayNamePlaceholder": "Comment les autres te verront",
@@ -1326,7 +1321,6 @@
     "nationalityPlaceholder": "Ta nationalité",
     "noInterests": "Aucun centre d'intérêt ajouté",
     "noLanguages": "Aucune langue ajoutée",
-    "noProfile": "Pas encore de profil",
     "privacy": "Confidentialité",
     "private": "Privé",
     "profileDescription": "Dis qui tu es, où tu vas et ce que tu cherches.",
@@ -1369,7 +1363,6 @@
     "saveError": "Impossible d'enregistrer les paramètres. Réessaie.",
     "saveSuccess": "Paramètres enregistrés !",
     "title": "Paramètres",
-    "loadError": "Impossible de charger les paramètres. Valeurs par défaut utilisées.",
     "account": {
       "title": "Tes données",
       "export": "Télécharger mes données",
@@ -1416,7 +1409,6 @@
       "loginRequired": "Connecte-toi pour créer un plan de voyage"
     },
     "createNew": "Créer un plan",
-    "days": "jours",
     "delete": {
       "error": "Impossible de supprimer le plan de voyage. Réessaie.",
       "confirm": "Veux-tu vraiment supprimer ce plan de voyage ?"
@@ -1490,7 +1482,10 @@
       "empty": "Pas encore de participants",
       "remove": "Retirer"
     },
-    "leave": "Quitter ce voyage"
+    "leave": "Quitter ce voyage",
+    "dayCount_one": "{{count}} jour",
+    "dayCount_other": "{{count}} jours",
+    "leaveQuestion": "Quitter ce plan ?"
   },
   "travelLogs": {
     "backToMyLogs": "Retour à mes journaux",

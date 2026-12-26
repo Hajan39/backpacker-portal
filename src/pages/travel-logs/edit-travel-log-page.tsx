@@ -101,7 +101,7 @@ const EditTravelLogPage: React.FC = () => {
       <SEOHead
         description="Edit your travel story."
         noIndex={true}
-        title="Edit Travel Log"
+        title={t("travelLogs.edit.title", "Edit Travel Log")}
       />
       <Button
         className="-mt-3 -ml-4 mb-2 flex items-center gap-2"

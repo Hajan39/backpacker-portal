@@ -48,20 +48,6 @@ export async function requireAuth(context: GuardContext = {}) {
 }
 
 /**
- * Auth guard that allows access only for unauthenticated users
- * Useful for login/register pages
- */
-export async function requireGuest() {
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
-  if (session) {
-    throw redirect({ to: "/me/profile" });
-  }
-}
-
-/**
  * Auth guard for admin-only routes
  * Redirects to homepage if user is not an admin
  */
