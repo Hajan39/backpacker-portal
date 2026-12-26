@@ -19,6 +19,7 @@
   "test": "Esto es una prueba. No se cobra nada y solo tú verás el destacado.",
   "active": "Destacado hasta el {{date}}.",
   "waiting": "Esperamos a que Stripe confirme el pago. La página se actualiza sola.",
+  "checkNow": "Comprobar el pago",
   "cancelled": "No has pagado y no se ha cobrado nada.",
   "failed": "El pago no se ha realizado.",
   "refunded": "El dinero se ha devuelto.",

@@ -19,6 +19,7 @@
   "test": "Toto je zkouška. Žádné peníze se nestrhnou a zvýraznění uvidíte jen vy.",
   "active": "Zvýrazněno do {{date}}.",
   "waiting": "Čekáme, až Stripe potvrdí platbu. Stránka se obnoví sama.",
+  "checkNow": "Zkontrolovat platbu",
   "cancelled": "Nezaplatili jste a nic se nestrhlo.",
   "failed": "Platba neprošla.",
   "refunded": "Peníze jsme vrátili.",

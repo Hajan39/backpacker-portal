@@ -193,6 +193,30 @@ test("only a confirmed payment promotes, and a refund ends it", async () => {
   expect(await promotions(listing)).toEqual([]);
 });
 
+test("the buyer learns the result even if Stripe sends no message", async () => {
+  const [seller, stranger] = [await member("Seller"), await member("Other")];
+  const listing = await tent(seller);
+  const session = sessionOf((await (await buy(seller, listing)).json()).url);
+  session.state = "paid";
+  const askAs = async (who: Member) => {
+    const { data } = await who.db.auth.getSession();
+    return boost(
+      new Request(SITE, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${data.session?.access_token}` },
+        body: JSON.stringify({ order: session.order }),
+      })
+    );
+  };
+  expect((await askAs(stranger)).status).toBe(403);
+  expect(await promotions(listing)).toEqual([]);
+  const answers = await Promise.all([askAs(seller), askAs(seller)]);
+  for (const answer of answers) {
+    expect(await answer.json()).toEqual({ payment: "paid" });
+  }
+  expect(await promotions(listing)).toHaveLength(1);
+});
+
 test("nobody writes orders or promotions, or reads those of others", async () => {
   const [seller, stranger] = [await member("Seller"), await member("Other")];
   const listing = await tent(seller);

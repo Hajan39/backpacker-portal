@@ -19,6 +19,7 @@
   "test": "Đây là bản thử. Không có khoản tiền nào bị trừ và chỉ bạn thấy tin được quảng bá.",
   "active": "Được quảng bá đến {{date}}.",
   "waiting": "Đang chờ Stripe xác nhận thanh toán. Trang sẽ tự cập nhật.",
+  "checkNow": "Kiểm tra thanh toán",
   "cancelled": "Bạn chưa thanh toán và không bị trừ tiền.",
   "failed": "Thanh toán không thành công.",
   "refunded": "Đã hoàn tiền.",

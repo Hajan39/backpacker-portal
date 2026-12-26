@@ -6,6 +6,7 @@ import {
   stripeSettings,
 } from "./_boost-settings.js";
 import { database, memberOf, rows, UUID_RE } from "./_member.js";
+import { checkRateLimit } from "./_rate-limit.js";
 import { SITE } from "./_site.js";
 
 /**
@@ -13,12 +14,12 @@ import { SITE } from "./_site.js";
  *
  *   GET                         what is on offer now, if anything
  *   POST { listing, agreed }    the owner of the advert goes to pay
- *   POST { order }              a moderator compares an order with Stripe
+ *   POST { order }              the buyer or a moderator asks how an order is
  *   POST with Stripe-Signature  Stripe says that something happened
  *
  * A message from Stripe is only a reason to look: what counts is what Stripe
  * answers when asked about the order. So a message that comes twice, late or
- * in the wrong order does no harm, and the check by a moderator is the same
+ * in the wrong order does no harm, and the question of a member is the same
  * code. Setup and the conditions for taking money: docs/boost.md.
  */
 
@@ -47,6 +48,8 @@ const MONEY_STAYS = new Set([
 
 type Order = {
   id: string;
+  owner_id: string | null;
+  payment: Payment;
   listing_id: string | null;
   title: string;
   days: number;
@@ -65,12 +68,20 @@ type Payment =
   | "refunded"
   | "disputed";
 
-const json = (body: object, status = 200) =>
+/** Stripe may know more than we do; the rest reaches us in messages. */
+const OPEN = new Set<Payment>(["pending", "processing"]);
+
+const json = (
+  body: object,
+  status = 200,
+  headers: Record<string, string> = {}
+) =>
   new Response(JSON.stringify(body), {
     status,
     headers: {
       "Content-Type": "application/json",
       "Cache-Control": "no-store",
+      ...headers,
     },
   });
 
@@ -207,6 +218,8 @@ async function webhook(
       Stripe.createSubtleCryptoProvider()
     );
   } catch {
+    // Most often the secret of another webhook, see docs/boost.md.
+    console.error("Boost: a message whose signature does not match");
     return json({ error: "bad_signature" }, 400);
   }
   if (!EVENTS.has(event.type) || event.livemode !== settings.live) {
@@ -337,10 +350,19 @@ export async function boost(req: Request): Promise<Response> {
       body = {};
     }
     if (typeof body.order === "string" && UUID_RE.test(body.order)) {
-      if (!member.admin) {
-        return json({ error: "Forbidden" }, 403);
+      const { allowed, retryAfter } = checkRateLimit(member.id, "boost");
+      if (!allowed) {
+        return json({ error: "too_many" }, 429, {
+          "Retry-After": `${retryAfter}`,
+        });
       }
       const order = await orderBy("id", body.order);
+      if (!(member.admin || (order && order.owner_id === member.id))) {
+        return json({ error: "Forbidden" }, 403);
+      }
+      if (order && !(member.admin || OPEN.has(order.payment))) {
+        return json({ payment: order.payment });
+      }
       return order?.session_id && order.live === settings.live
         ? json({ payment: await settle(settings, order, order.session_id) })
         : json({ error: "nothing_to_check" }, 409);

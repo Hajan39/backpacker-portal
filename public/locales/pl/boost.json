@@ -19,6 +19,7 @@
   "test": "To jest próba. Nic nie zostanie pobrane, a wyróżnienie zobaczysz tylko ty.",
   "active": "Wyróżnione do {{date}}.",
   "waiting": "Czekamy, aż Stripe potwierdzi płatność. Strona odświeży się sama.",
+  "checkNow": "Sprawdź płatność",
   "cancelled": "Płatność nie została wykonana i nic nie pobrano.",
   "failed": "Płatność nie przeszła.",
   "refunded": "Pieniądze zostały zwrócone.",

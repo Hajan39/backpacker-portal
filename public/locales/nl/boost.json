@@ -19,6 +19,7 @@
   "test": "Dit is een proef. Er wordt niets afgeschreven en alleen jij ziet het resultaat.",
   "active": "Uitgelicht tot {{date}}.",
   "waiting": "We wachten tot Stripe de betaling bevestigt. Deze pagina ververst vanzelf.",
+  "checkNow": "Betaling controleren",
   "cancelled": "Je hebt niet betaald en er is niets afgeschreven.",
   "failed": "De betaling is niet gelukt.",
   "refunded": "Het geld is teruggestort.",

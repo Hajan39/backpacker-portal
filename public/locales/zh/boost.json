@@ -19,6 +19,7 @@
   "test": "这是测试，不会扣款，推广只有您自己能看到。",
   "active": "推广至 {{date}}。",
   "waiting": "正在等待 Stripe 确认付款，页面会自动更新。",
+  "checkNow": "检查付款",
   "cancelled": "您没有付款，也没有扣款。",
   "failed": "付款未成功。",
   "refunded": "款项已退回。",

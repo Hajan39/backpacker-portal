@@ -8,6 +8,7 @@ const WINDOW_MS = 60_000; // 1 minute window
 const MAX_REQUESTS: Record<string, number> = {
   contact: 3, // 3 contact form submissions per IP per minute
   notify: 20, // one member's offers, messages and applications per minute
+  boost: 40, // questions of one member about their payments per minute
   default: 10,
 };
 

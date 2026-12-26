@@ -19,6 +19,7 @@
   "test": "Das ist ein Test. Es wird kein Geld abgebucht, und nur du siehst die Hervorhebung.",
   "active": "Hervorgehoben bis {{date}}.",
   "waiting": "Wir warten, bis Stripe die Zahlung bestätigt. Die Seite aktualisiert sich selbst.",
+  "checkNow": "Zahlung prüfen",
   "cancelled": "Du hast nicht bezahlt, es wurde nichts abgebucht.",
   "failed": "Die Zahlung hat nicht geklappt.",
   "refunded": "Das Geld wurde erstattet.",

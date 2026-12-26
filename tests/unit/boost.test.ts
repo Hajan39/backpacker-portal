@@ -9,6 +9,8 @@ const MEMBER = "00000000-0000-4000-8000-0000000000aa";
 const ORDER = {
   id: "00000000-0000-4000-8000-0000000000c1",
   listing_id: LISTING,
+  owner_id: MEMBER,
+  payment: "pending",
   title: "Tent",
   days: 7,
   amount: 9900,
@@ -230,6 +232,27 @@ it("sells nothing without a member, their consent and their own advert", async (
   ).toEqual({ error: "failed" });
 });
 
+it("asks Stripe about an order for its buyer, and for nobody else", async () => {
+  const answer = await ask({ order: ORDER.id });
+  expect(await answer.json()).toEqual({ payment: "paid" });
+  expect(settled()).toHaveLength(1);
+
+  calls = [];
+  ORDER.owner_id = "00000000-0000-4000-8000-0000000000bb";
+  expect((await ask({ order: ORDER.id })).status).toBe(403);
+  expect(calls.some(({ url }) => url.includes("stripe"))).toBe(false);
+  expect(settled()).toEqual([]);
+  ORDER.owner_id = MEMBER;
+});
+
+it("does not ask Stripe about a payment that is decided", async () => {
+  ORDER.payment = "refunded";
+  const answer = await ask({ order: ORDER.id });
+  ORDER.payment = "pending";
+  expect(await answer.json()).toEqual({ payment: "refunded" });
+  expect(calls.some(({ url }) => url.includes("stripe"))).toBe(false);
+});
+
 it("believes only a signed message", async () => {
   const { payload, signature } = PAID();
   for (const [body, header] of [
@@ -335,10 +358,12 @@ it("asks Stripe to send again when something fails", async () => {
   expect(settled()).toEqual([]);
 });
 
-it("lets only a moderator compare an order", async () => {
+it("lets a moderator compare the order of somebody else", async () => {
+  ORDER.owner_id = "00000000-0000-4000-8000-0000000000bb";
   expect((await ask({ order: ORDER.id })).status).toBe(403);
   role = "ADMIN";
   expect(await (await ask({ order: ORDER.id })).json()).toEqual({
     payment: "paid",
   });
+  ORDER.owner_id = MEMBER;
 });
