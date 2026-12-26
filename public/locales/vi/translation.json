@@ -1247,7 +1247,10 @@
       "title": "Tin nhắn"
     },
     "startFailed": "Không thể bắt đầu cuộc trò chuyện",
-    "sendFailed": "Không gửi được tin nhắn"
+    "sendFailed": "Không gửi được tin nhắn",
+    "you": "Bạn",
+    "writeFirst": "Hãy viết tin nhắn đầu tiên.",
+    "unread": "chưa đọc"
   },
   "nav": {
     "faq": "Câu hỏi thường gặp",

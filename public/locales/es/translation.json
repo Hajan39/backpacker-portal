@@ -1249,7 +1249,10 @@
       "title": "Mensajes"
     },
     "startFailed": "No se pudo iniciar la conversación",
-    "sendFailed": "No se pudo enviar el mensaje"
+    "sendFailed": "No se pudo enviar el mensaje",
+    "you": "Tú",
+    "writeFirst": "Escribe el primer mensaje.",
+    "unread": "sin leer"
   },
   "nav": {
     "faq": "Preguntas frecuentes",

@@ -145,15 +145,13 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
         return false;
       }
 
-      // Primary check: use unread_by from database if available
-      // This is the most reliable source as it's updated by the server
-      if (conv.unread_by && Array.isArray(conv.unread_by)) {
-        const isInUnreadBy = conv.unread_by.includes(currentUser.id);
-        if (isInUnreadBy) {
-          return true;
-        }
-        // If user is not in unread_by, they've read all messages
-        // But we still check localStorage as a fallback for edge cases
+      // The open conversation is being read right now.
+      if (conversationId === activeConversationId) {
+        return false;
+      }
+      // The database knows it for every device of the member.
+      if (Array.isArray(conv.unread_by)) {
+        return conv.unread_by.includes(currentUser.id);
       }
 
       // Fallback: use localStorage timestamp comparison
@@ -176,7 +174,12 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       // Debug logging for unread calculation
       return result;
     },
-    [conversations, currentUser, lastReadAtByConversationId]
+    [
+      conversations,
+      currentUser,
+      lastReadAtByConversationId,
+      activeConversationId,
+    ]
   );
 
   const unreadCount = useMemo(() => {
