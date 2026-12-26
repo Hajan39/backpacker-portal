@@ -1,0 +1,23 @@
+{
+  "title": "Tu resumen",
+  "mine": "Lo que tienes aquí",
+  "showAll": "Ver todo",
+  "offersMade": "Mis ofertas a vendedores",
+  "offerJob": "Ofrecer un trabajo",
+  "empty": "Cuando solicites un trabajo, publiques un anuncio, hagas una oferta o planees un viaje, lo verás aquí.",
+  "incomplete": "No se han podido cargar algunas de tus cosas.",
+  "todo": {
+    "title": "Pendiente de ti",
+    "nothing": "Ahora mismo no tienes nada pendiente.",
+    "more": "Más",
+    "messages": "Mensajes sin leer",
+    "handover": "Confirma la entrega",
+    "rental": "Te toca a ti en un préstamo",
+    "offers": "Nuevas ofertas de compradores",
+    "counter": "El vendedor propone otro precio",
+    "applicants": "Nuevas solicitudes de trabajo",
+    "seats": "Solicitudes de plaza",
+    "ending": "Tu oferta de trabajo caduca pronto",
+    "rate": "Valora cómo ha ido"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Genel bakışın",
+  "mine": "Burada neyin var",
+  "showAll": "Tümünü göster",
+  "offersMade": "Satıcılara verdiğim teklifler",
+  "offerJob": "İş ilanı ver",
+  "empty": "Bir işe başvurduğunda, ilan verdiğinde, teklif yaptığında veya gezi planladığında burada görünür.",
+  "incomplete": "Bazı bilgilerin yüklenemedi.",
+  "todo": {
+    "title": "Seni bekleyenler",
+    "nothing": "Şu anda seni bekleyen bir şey yok.",
+    "more": "Diğer",
+    "messages": "Okunmamış mesajlar",
+    "handover": "Teslimi onayla",
+    "rental": "Ödünç işleminde sıra sende",
+    "offers": "Alıcılardan yeni teklifler",
+    "counter": "Satıcı başka bir fiyat öneriyor",
+    "applicants": "Yeni iş başvuruları",
+    "seats": "Koltuk istekleri",
+    "ending": "İş ilanının süresi yakında doluyor",
+    "rate": "Nasıl geçtiğini değerlendir"
+  }
+}

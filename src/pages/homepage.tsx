@@ -4,16 +4,21 @@ import { AssistantTeaser } from "@/components/home/assistant-teaser";
 import { GuidesTeaser } from "@/components/home/guides-teaser";
 import { HomeAreas } from "@/components/home/home-areas";
 import { HomeHero } from "@/components/home/home-hero";
+import { JobSearchForm } from "@/components/home/job-search-form";
 import { LatestJobs } from "@/components/home/latest-jobs";
+import { MemberBoard } from "@/components/home/member-board";
 import { SignupCta } from "@/components/home/signup-cta";
 import { RecentJobs } from "@/components/jobs/recent-jobs";
 import { requestAuth } from "@/components/layout/auth-events";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { hasStoredSession } from "@/utils/boot-screen";
 import { SEOWrapper } from "../components/seo/seo-wrapper";
 
 const HomePage: React.FC = () => {
   const { t } = useTranslation();
-  const { currentUser } = useAuth();
+  const { currentUser, loading } = useAuth();
+  // Until the session is read, somebody who was signed in still counts.
+  const isMember = Boolean(currentUser) || (loading && hasStoredSession());
 
   return (
     <SEOWrapper
@@ -33,10 +38,24 @@ const HomePage: React.FC = () => {
       title={t("homepage.seo.title")}
     >
       <div className="bg-page-wash pb-6">
-        <HomeHero />
-        <HomeAreas />
-        <LatestJobs />
-        <RecentJobs />
+        {isMember ? (
+          <>
+            <MemberBoard />
+            <div className="px-4 sm:px-6">
+              <JobSearchForm />
+            </div>
+            <LatestJobs />
+            <RecentJobs />
+            <HomeAreas />
+          </>
+        ) : (
+          <>
+            <HomeHero />
+            <HomeAreas />
+            <LatestJobs />
+            <RecentJobs />
+          </>
+        )}
         <GuidesTeaser />
         <AssistantTeaser />
 
@@ -46,7 +65,7 @@ const HomePage: React.FC = () => {
           <InviteCard />
         </div>
 
-        {!currentUser && (
+        {!isMember && (
           <SignupCta onRegister={() => requestAuth({ mode: "register" })} />
         )}
       </div>

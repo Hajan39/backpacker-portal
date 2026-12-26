@@ -2,7 +2,8 @@
  * Paints the home page's headline and search box straight from the HTML,
  * before any JavaScript bundle has arrived. React replaces it on mount (see
  * src/utils/boot-screen.ts). The search form works on its own if the bundles
- * are slow.
+ * are slow. Somebody signed in gets an overview there instead, so for them only
+ * the header is painted.
  *
  * Also writes the two other shells: app.html for every other page and
  * 404.html, which Vercel sends with status 404 for unknown addresses. Neither
@@ -49,7 +50,9 @@ var boot=document.getElementById("boot-template").content.firstElementChild.clon
 ["h","a","s"].forEach(function(k,i){boot.querySelector("[data-t="+k+"]").textContent=t[i]});
 boot.querySelector("input").placeholder=t[3];boot.querySelector("input").setAttribute("aria-label",t[3]);
 boot.querySelector("button").textContent=t[4];
-document.documentElement.lang=lang;document.body.appendChild(boot);
+document.documentElement.lang=lang;
+try{if(localStorage.getItem("backpacker-portal-auth"))boot.lastElementChild.remove()}catch(e){}
+document.body.appendChild(boot);
 setTimeout(function(){boot.remove()},15000)})()`;
 
 const TEMPLATE = `<template id="boot-template"><div id="boot-screen" class="fixed inset-0 z-60 overflow-hidden bg-page-wash">

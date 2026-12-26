@@ -1,0 +1,23 @@
+{
+  "title": "O seu resumo",
+  "mine": "O que tem aqui",
+  "showAll": "Mostrar tudo",
+  "offersMade": "As minhas ofertas a vendedores",
+  "offerJob": "Oferecer um trabalho",
+  "empty": "Quando se candidatar, publicar um anúncio, fizer uma oferta ou planear uma viagem, aparece aqui.",
+  "incomplete": "Não foi possível carregar algumas das suas coisas.",
+  "todo": {
+    "title": "À sua espera",
+    "nothing": "De momento não há nada à sua espera.",
+    "more": "Mais",
+    "messages": "Mensagens por ler",
+    "handover": "Confirme a entrega",
+    "rental": "Empréstimo: é a sua vez",
+    "offers": "Novas ofertas de compradores",
+    "counter": "O vendedor propõe outro preço",
+    "applicants": "Novas candidaturas",
+    "seats": "Pedidos de lugar",
+    "ending": "A sua oferta de trabalho expira em breve",
+    "rate": "Avalie como correu"
+  }
+}

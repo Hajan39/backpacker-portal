@@ -1,0 +1,23 @@
+{
+  "title": "Deine Übersicht",
+  "mine": "Was du hier hast",
+  "showAll": "Alle anzeigen",
+  "offersMade": "Meine Angebote an Verkäufer",
+  "offerJob": "Job anbieten",
+  "empty": "Sobald du dich bewirbst, etwas inserierst, ein Angebot machst oder eine Reise planst, steht es hier.",
+  "incomplete": "Einige deiner Einträge konnten nicht geladen werden.",
+  "todo": {
+    "title": "Wartet auf dich",
+    "nothing": "Im Moment wartet nichts auf dich.",
+    "more": "Weitere",
+    "messages": "Ungelesene Nachrichten",
+    "handover": "Bestätige die Übergabe",
+    "rental": "Beim Verleih bist du dran",
+    "offers": "Neue Angebote von Käufern",
+    "counter": "Der Verkäufer schlägt einen anderen Preis vor",
+    "applicants": "Neue Bewerbungen",
+    "seats": "Anfragen für einen Sitzplatz",
+    "ending": "Dein Jobangebot läuft bald ab",
+    "rate": "Bewerte, wie es lief"
+  }
+}

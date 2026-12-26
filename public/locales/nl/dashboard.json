@@ -1,0 +1,23 @@
+{
+  "title": "Je overzicht",
+  "mine": "Wat je hier hebt",
+  "showAll": "Alles tonen",
+  "offersMade": "Mijn biedingen",
+  "offerJob": "Werk aanbieden",
+  "empty": "Zodra je solliciteert, iets te koop zet, een bod doet of een reis plant, zie je het hier.",
+  "incomplete": "Sommige van je gegevens konden niet worden geladen.",
+  "todo": {
+    "title": "Wacht op jou",
+    "nothing": "Er wacht nu niets op je.",
+    "more": "Meer",
+    "messages": "Ongelezen berichten",
+    "handover": "Bevestig de overdracht",
+    "rental": "Uitlenen: jij bent aan zet",
+    "offers": "Nieuwe biedingen van kopers",
+    "counter": "De verkoper stelt een andere prijs voor",
+    "applicants": "Nieuwe sollicitaties",
+    "seats": "Aanvragen voor een plek",
+    "ending": "Je vacature verloopt binnenkort",
+    "rate": "Beoordeel hoe het ging"
+  }
+}

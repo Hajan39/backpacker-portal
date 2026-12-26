@@ -1,0 +1,23 @@
+{
+  "title": "Tổng quan của bạn",
+  "mine": "Những gì bạn có ở đây",
+  "showAll": "Xem tất cả",
+  "offersMade": "Đề nghị mua của tôi",
+  "offerJob": "Đăng việc làm",
+  "empty": "Khi bạn ứng tuyển, đăng bán, trả giá hoặc lên kế hoạch chuyến đi, mọi thứ sẽ hiện ở đây.",
+  "incomplete": "Không tải được một số mục của bạn.",
+  "todo": {
+    "title": "Đang chờ bạn",
+    "nothing": "Hiện không có gì đang chờ bạn.",
+    "more": "Thêm",
+    "messages": "Tin nhắn chưa đọc",
+    "handover": "Xác nhận bàn giao",
+    "rental": "Việc cho mượn đang chờ bạn",
+    "offers": "Đề nghị mới từ người mua",
+    "counter": "Người bán đề xuất giá khác",
+    "applicants": "Đơn ứng tuyển mới",
+    "seats": "Yêu cầu chỗ ngồi",
+    "ending": "Tin tuyển dụng của bạn sắp hết hạn",
+    "rate": "Đánh giá giao dịch"
+  }
+}
