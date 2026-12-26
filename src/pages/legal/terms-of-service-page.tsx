@@ -30,250 +30,152 @@ const TermsOfServicePage: React.FC = () => {
   const sections = [
     {
       icon: <Info className="h-6 w-6 text-primary" />,
-      title: t("terms.sections.acceptance.title", "Acceptance of terms"),
+      title: t("terms.sections.operator.title"),
       content: [
-        t(
-          "terms.sections.acceptance.usage",
-          "By using BackpackerPortal you agree to these terms"
-        ),
-        t(
-          "terms.sections.acceptance.age",
-          "You must be over 18 years old or have parental consent"
-        ),
-        t(
-          "terms.sections.acceptance.legal",
-          "You must have the right to enter into legal obligations"
-        ),
-        t(
-          "terms.sections.acceptance.changes",
-          "You agree that terms may be changed"
-        ),
+        t("terms.sections.operator.who", {
+          name: CONTACT_CONFIG.company.legalName,
+          id: CONTACT_CONFIG.company.registrationNumber,
+          address: contact.address.full,
+        }),
+        t("terms.sections.operator.contact", { email: contact.email.legal }),
+        t("terms.sections.operator.role"),
+        t("terms.sections.operator.sellers"),
+        t("terms.sections.operator.order"),
+      ],
+    },
+    {
+      icon: <Info className="h-6 w-6 text-primary" />,
+      title: t("terms.sections.acceptance.title"),
+      content: [
+        t("terms.sections.acceptance.usage"),
+        t("terms.sections.acceptance.age"),
+        t("terms.sections.acceptance.legal"),
+        t("terms.sections.acceptance.changes"),
       ],
     },
     {
       icon: <UserCheck className="h-6 w-6 text-primary" />,
-      title: t("terms.sections.userObligations.title", "User obligations"),
+      title: t("terms.sections.userObligations.title"),
       content: [
-        t(
-          "terms.sections.userObligations.truthful",
-          "Provide truthful and accurate information"
-        ),
-        t(
-          "terms.sections.userObligations.respectful",
-          "Behave respectfully to other users"
-        ),
-        t(
-          "terms.sections.userObligations.legal",
-          "Do not violate laws or third-party rights"
-        ),
-        t(
-          "terms.sections.userObligations.security",
-          "Protect your login credentials"
-        ),
-        t(
-          "terms.sections.userObligations.content",
-          "Do not send inappropriate or illegal content"
-        ),
+        t("terms.sections.userObligations.truthful"),
+        t("terms.sections.userObligations.respectful"),
+        t("terms.sections.userObligations.legal"),
+        t("terms.sections.userObligations.security"),
+        t("terms.sections.userObligations.content"),
       ],
     },
     {
       icon: <Shield className="h-6 w-6 text-primary" />,
-      title: t("terms.sections.prohibited.title", "Prohibited activities"),
+      title: t("terms.sections.prohibited.title"),
       content: [
-        t(
-          "terms.sections.prohibited.spam",
-          "Spamming or harassing other users"
-        ),
-        t(
-          "terms.sections.prohibited.fraud",
-          "Fraudulent behavior or deception"
-        ),
-        t(
-          "terms.sections.prohibited.illegal",
-          "Offering illegal services or goods"
-        ),
-        t(
-          "terms.sections.prohibited.hacking",
-          "Attempts to gain unauthorized access to the system"
-        ),
-        t(
-          "terms.sections.prohibited.violence",
-          "Violence, hatred or discrimination"
-        ),
+        t("terms.sections.prohibited.spam"),
+        t("terms.sections.prohibited.fraud"),
+        t("terms.sections.prohibited.illegal"),
+        t("terms.sections.prohibited.hacking"),
+        t("terms.sections.prohibited.violence"),
       ],
     },
     {
       icon: <CheckCircle className="h-6 w-6 text-primary" />,
-      title: t("terms.sections.allowed.title", "Allowed activities"),
+      title: t("terms.sections.allowed.title"),
       content: [
-        t("terms.sections.allowed.jobs", "Finding and offering jobs"),
-        t("terms.sections.allowed.vehicleSales", "Buying and selling vehicles"),
-        t(
-          "terms.sections.allowed.gearLending",
-          "Lending and borrowing gear. The agreement is between the two members only; we are not a party to it, and no payment, deposit or insurance goes through us"
-        ),
-        t(
-          "terms.sections.allowed.community",
-          "Connecting with the traveler community"
-        ),
-        t(
-          "terms.sections.allowed.communication",
-          "Communication with other users"
-        ),
-        t("terms.sections.allowed.feedback", "Providing feedback"),
+        t("terms.sections.allowed.jobs"),
+        t("terms.sections.allowed.vehicleSales"),
+        t("terms.sections.allowed.gearLending"),
+        t("terms.sections.allowed.community"),
+        t("terms.sections.allowed.communication"),
+        t("terms.sections.allowed.feedback"),
       ],
     },
     {
       icon: <AlertTriangle className="h-6 w-6 text-primary" />,
-      title: t("terms.sections.disclaimer.title", "Disclaimer"),
+      title: t("terms.sections.disclaimer.title"),
       content: [
-        t(
-          "terms.sections.disclaimer.service",
-          "We provide services 'as is' without warranty"
-        ),
-        t(
-          "terms.sections.disclaimer.accuracy",
-          "We do not guarantee the accuracy of information from users"
-        ),
-        t(
-          "terms.sections.disclaimer.thirdParty",
-          "We are not responsible for third-party actions"
-        ),
-        t(
-          "terms.sections.disclaimer.damages",
-          "We are not liable for indirect damages"
-        ),
+        t("terms.sections.disclaimer.service"),
+        t("terms.sections.disclaimer.accuracy"),
+        t("terms.sections.disclaimer.thirdParty"),
+        t("terms.sections.disclaimer.limits"),
       ],
     },
     {
       icon: <XCircle className="h-6 w-6 text-primary" />,
-      title: t("terms.sections.termination.title", "Account termination"),
+      title: t("terms.sections.termination.title"),
       content: [
-        t(
-          "terms.sections.termination.violation",
-          "We may terminate your account for violations of these terms"
-        ),
-        t(
-          "terms.sections.termination.inactive",
-          "Inactive accounts may be deactivated"
-        ),
+        t("terms.sections.termination.yourself"),
+        t("terms.sections.termination.violation"),
         t(
           "terms.sections.termination.requestByEmail",
           "You can request account deletion by email to {{email}}",
           { email: CONTACT_CONFIG.email.privacy }
         ),
-        t(
-          "terms.sections.termination.data",
-          "Your data will be deleted within 30 days"
-        ),
+        t("terms.sections.termination.data"),
       ],
     },
     {
       icon: <Shield className="h-6 w-6 text-primary" />,
-      title: t("terms.sections.ugc.title", "User-generated content & license"),
+      title: t("terms.sections.ugc.title"),
       content: [
-        t(
-          "terms.sections.ugc.ownership",
-          "You retain ownership of content you post; by posting you grant us a non-exclusive, worldwide, royalty-free license to host, store, reproduce, and display it for the purpose of operating and improving the service"
-        ),
-        t(
-          "terms.sections.ugc.rights",
-          "You represent you have all rights to the content you submit and that it does not infringe third-party rights"
-        ),
-        t(
-          "terms.sections.ugc.removal",
-          "We may remove content that violates these Terms or applicable law"
-        ),
+        t("terms.sections.ugc.ownership"),
+        t("terms.sections.ugc.rights"),
+        t("terms.sections.ugc.removal"),
+      ],
+    },
+    {
+      icon: <Shield className="h-6 w-6 text-primary" />,
+      title: t("terms.sections.moderation.title"),
+      content: (
+        ["report", "decision", "reason", "appeal", "danger"] as const
+      ).map((name) => t(`terms.sections.moderation.${name}`)),
+    },
+    {
+      icon: <FileText className="h-6 w-6 text-primary" />,
+      title: t("terms.sections.payments.title"),
+      content: [
+        t("terms.sections.payments.platform"),
+        t("terms.sections.payments.refunds"),
+        t("terms.sections.payments.thirdparty"),
+        t("terms.sections.payments.invites"),
       ],
     },
     {
       icon: <FileText className="h-6 w-6 text-primary" />,
-      title: t("terms.sections.payments.title", "Payments & fees"),
+      title: t("terms.sections.consumers.title"),
       content: [
-        t(
-          "terms.sections.payments.platform",
-          "Some features may be subject to fees; where applicable, prices and taxes are shown before purchase"
-        ),
-        t(
-          "terms.sections.payments.refunds",
-          "Refunds, if any, are handled according to the policy communicated at purchase time and applicable consumer law"
-        ),
-        t(
-          "terms.sections.payments.thirdparty",
-          "Payments may be processed by third‑party providers; we are not liable for their errors beyond what the law mandates"
-        ),
-        t(
-          "terms.sections.payments.invites",
-          "We give free promotion of adverts for inviting new members, under the rules on the invitation page. The reward cannot be exchanged for money or transferred, is valid for one year and can be withdrawn if it was gained with fake accounts"
-        ),
+        t("terms.sections.consumers.price"),
+        t("terms.sections.consumers.withdrawal"),
+        t("terms.sections.consumers.complaints", {
+          email: contact.email.support,
+        }),
+        t("terms.sections.consumers.adr"),
       ],
     },
     {
       icon: <Megaphone className="h-6 w-6 text-primary" />,
-      title: t(
-        "terms.sections.advertising.title",
-        "Advertising for other websites"
-      ),
+      title: t("terms.sections.advertising.title"),
       content: [
-        t(
-          "terms.sections.advertising.offer",
-          "Companies and individuals can arrange advertising with a link to their own website. The place, the time and the price are agreed in writing beforehand"
-        ),
-        t(
-          "terms.sections.advertising.label",
-          "Every such advertisement is marked with the word “Advertisement” and does not change the order of adverts, jobs or other results"
-        ),
-        t(
-          "terms.sections.advertising.content",
-          "The advertiser is responsible for the advertisement and for the page it leads to. The page has to be lawful and match what the advertisement promises"
-        ),
-        t(
-          "terms.sections.advertising.refused",
-          "In particular, we do not accept advertising for unlawful goods and services, gambling, loans, jobs that applicants have to pay for, or misleading offers"
-        ),
-        t(
-          "terms.sections.advertising.removal",
-          "We can refuse or take down an advertisement that breaks these terms or the law"
-        ),
-        t(
-          "terms.sections.advertising.privacy",
-          "We do not give advertisers personal data of members and do not put outside tracking codes into advertisements"
-        ),
+        t("terms.sections.advertising.offer"),
+        t("terms.sections.advertising.label"),
+        t("terms.sections.advertising.content"),
+        t("terms.sections.advertising.refused"),
+        t("terms.sections.advertising.removal"),
+        t("terms.sections.advertising.privacy"),
       ],
     },
     {
       icon: <Info className="h-6 w-6 text-primary" />,
-      title: t(
-        "terms.sections.governingLaw.title",
-        "Governing law & jurisdiction"
-      ),
+      title: t("terms.sections.governingLaw.title"),
       content: [
-        t(
-          "terms.sections.governingLaw.law",
-          "These Terms are governed by the laws of the Czech Republic, without regard to conflict of law principles"
-        ),
-        t(
-          "terms.sections.governingLaw.courts",
-          "Any disputes will be resolved by the competent courts of the Czech Republic unless mandatory consumer laws grant you different rights"
-        ),
+        t("terms.sections.governingLaw.law"),
+        t("terms.sections.governingLaw.courts"),
       ],
     },
     {
       icon: <CheckCircle className="h-6 w-6 text-primary" />,
-      title: t("terms.sections.misc.title", "Miscellaneous"),
+      title: t("terms.sections.misc.title"),
       content: [
-        t(
-          "terms.sections.misc.severability",
-          "If any provision is found invalid or unenforceable, the remaining provisions remain in full force and effect"
-        ),
-        t(
-          "terms.sections.misc.assignment",
-          "You may not assign these Terms without our consent; we may assign them in connection with a merger, acquisition, or sale of assets"
-        ),
-        t(
-          "terms.sections.misc.changes",
-          "We will notify you of material changes to these Terms in advance; continued use after the effective date constitutes acceptance"
-        ),
+        t("terms.sections.misc.severability"),
+        t("terms.sections.misc.assignment"),
+        t("terms.sections.misc.changes"),
       ],
     },
   ];
@@ -281,12 +183,12 @@ const TermsOfServicePage: React.FC = () => {
   const contactInfo = [
     {
       icon: <Mail className="h-5 w-5 text-primary" />,
-      title: t("terms.contact.email.title", "Email"),
+      title: t("terms.contact.email.title"),
       value: contact.email.legal,
     },
     {
       icon: <Phone className="h-5 w-5 text-primary" />,
-      title: t("terms.contact.phone.title", "Phone"),
+      title: t("terms.contact.phone.title"),
       value: contact.phone.main,
     },
   ];
@@ -296,15 +198,12 @@ const TermsOfServicePage: React.FC = () => {
       <div className="bg-background" lang={legal.lang}>
         {/* Hero Section */}
         <PageHeader
-          badge={t("terms.hero.badge", "Terms of use")}
-          description={t(
-            "terms.hero.subtitle",
-            "Read the rules and terms of use for BackpackerPortal"
-          )}
-          title={t("terms.hero.title", "Terms of use")}
+          badge={t("terms.hero.badge")}
+          description={t("terms.hero.subtitle")}
+          title={t("terms.hero.title")}
         >
           <p className="mt-2 text-muted-foreground text-sm">
-            {t("terms.hero.lastUpdated", "Last update")}: {lastUpdated}
+            {t("terms.hero.lastUpdated")}: {lastUpdated}
           </p>
         </PageHeader>
 
@@ -315,19 +214,13 @@ const TermsOfServicePage: React.FC = () => {
             className="mb-10"
             icon={FileText}
             maxWidth="4xl"
-            title={t("terms.introduction.title", "Introduction")}
+            title={t("terms.introduction.title")}
           >
             <p className="mb-4 text-muted-foreground">
-              {t(
-                "terms.introduction.description",
-                "These terms of use (hereinafter referred to as 'Terms') regulate your use of the BackpackerPortal platform and all related services. By using our services, you agree to these terms."
-              )}
+              {t("terms.introduction.description")}
             </p>
             <p className="text-muted-foreground">
-              {t(
-                "terms.introduction.important",
-                "Important: These Terms constitute a legally binding agreement between you and BackpackerPortal. Please read them carefully before using our services."
-              )}
+              {t("terms.introduction.important")}
             </p>
           </ContentCard>
 
@@ -364,78 +257,42 @@ const TermsOfServicePage: React.FC = () => {
             icon={FileText}
             maxWidth="4xl"
             separateHeader
-            title={t(
-              "terms.intellectualProperty.title",
-              "Intellectual Property"
-            )}
+            title={t("terms.intellectualProperty.title")}
           >
             <div className="space-y-4">
               <p className="text-foreground">
-                {t(
-                  "terms.intellectualProperty.description",
-                  "All texts, images, logos, design and software on BackpackerPortal are protected by copyright and other intellectual property rights."
-                )}
+                {t("terms.intellectualProperty.description")}
               </p>
               <TwoColumnInfoGrid
                 boxes={[
                   {
-                    title: t(
-                      "terms.intellectualProperty.youKeep.title",
-                      "What you keep"
-                    ),
+                    title: t("terms.intellectualProperty.youKeep.title"),
                     content: (
                       <ul className="space-y-1">
                         <li>
-                          •{" "}
-                          {t(
-                            "terms.intellectualProperty.youKeep.content",
-                            "Content you create"
-                          )}
+                          • {t("terms.intellectualProperty.youKeep.content")}
                         </li>
                         <li>
-                          •{" "}
-                          {t(
-                            "terms.intellectualProperty.youKeep.photos",
-                            "Your photos and videos"
-                          )}
+                          • {t("terms.intellectualProperty.youKeep.photos")}
                         </li>
                         <li>
-                          •{" "}
-                          {t(
-                            "terms.intellectualProperty.youKeep.profile",
-                            "Your profile and information"
-                          )}
+                          • {t("terms.intellectualProperty.youKeep.profile")}
                         </li>
                       </ul>
                     ),
                   },
                   {
-                    title: t(
-                      "terms.intellectualProperty.weKeep.title",
-                      "What we keep"
-                    ),
+                    title: t("terms.intellectualProperty.weKeep.title"),
                     content: (
                       <ul className="space-y-1">
                         <li>
-                          •{" "}
-                          {t(
-                            "terms.intellectualProperty.weKeep.platform",
-                            "The platform and software"
-                          )}
+                          • {t("terms.intellectualProperty.weKeep.platform")}
                         </li>
                         <li>
-                          •{" "}
-                          {t(
-                            "terms.intellectualProperty.weKeep.branding",
-                            "The brand and design"
-                          )}
+                          • {t("terms.intellectualProperty.weKeep.branding")}
                         </li>
                         <li>
-                          •{" "}
-                          {t(
-                            "terms.intellectualProperty.weKeep.analytics",
-                            "Analytical data"
-                          )}
+                          • {t("terms.intellectualProperty.weKeep.analytics")}
                         </li>
                       </ul>
                     ),
@@ -452,51 +309,18 @@ const TermsOfServicePage: React.FC = () => {
             icon={AlertTriangle}
             maxWidth="4xl"
             separateHeader
-            title={t("terms.liability.title", "Limitation of Liability")}
+            title={t("terms.liability.title")}
           >
             <div className="space-y-4">
               <p className="text-foreground">
-                {t(
-                  "terms.liability.description",
-                  "BackpackerPortal is not liable for damages resulting from the use of our services, including but not limited to:"
-                )}
+                {t("terms.liability.description")}
               </p>
               <ul className="space-y-2 text-foreground">
-                <li>
-                  •{" "}
-                  {t(
-                    "terms.liability.items.technical",
-                    "Technical issues or service interruptions"
-                  )}
-                </li>
-                <li>
-                  •{" "}
-                  {t(
-                    "terms.liability.items.userContent",
-                    "Content created by other users"
-                  )}
-                </li>
-                <li>
-                  •{" "}
-                  {t(
-                    "terms.liability.items.thirdParty",
-                    "Actions of third parties or partners"
-                  )}
-                </li>
-                <li>
-                  •{" "}
-                  {t(
-                    "terms.liability.items.dataLoss",
-                    "Loss or damage to data"
-                  )}
-                </li>
-                <li>
-                  •{" "}
-                  {t(
-                    "terms.liability.items.indirect",
-                    "Indirect or consequential damages"
-                  )}
-                </li>
+                <li>• {t("terms.liability.items.technical")}</li>
+                <li>• {t("terms.liability.items.userContent")}</li>
+                <li>• {t("terms.liability.items.thirdParty")}</li>
+                <li>• {t("terms.liability.items.dataLoss")}</li>
+                <li>• {t("terms.liability.items.indirect")}</li>
               </ul>
             </div>
           </ContentCard>
@@ -506,13 +330,10 @@ const TermsOfServicePage: React.FC = () => {
             className="mt-16"
             maxWidth="4xl"
             separateHeader
-            title={t("terms.contact.title", "Contact for legal questions")}
+            title={t("terms.contact.title")}
           >
             <p className="mb-6 text-foreground">
-              {t(
-                "terms.contact.description",
-                "If you have any questions regarding these terms of use or need legal advice, please do not hesitate to contact us:"
-              )}
+              {t("terms.contact.description")}
             </p>
             <div className="grid gap-6 md:grid-cols-2">
               {contactInfo.map((info) => (
@@ -536,13 +357,10 @@ const TermsOfServicePage: React.FC = () => {
           <ContentCard className="mt-16" maxWidth="4xl">
             <div className="text-center">
               <h3 className="mb-3 font-semibold text-foreground text-lg">
-                {t("terms.updates.title", "Terms updates")}
+                {t("terms.updates.title")}
               </h3>
               <p className="text-muted-foreground">
-                {t(
-                  "terms.updates.description",
-                  "We may update these terms from time to time. We will inform you about significant changes by email or on the platform. By continuing to use the services, you agree to the updated terms."
-                )}
+                {t("terms.updates.description")}
               </p>
             </div>
           </ContentCard>

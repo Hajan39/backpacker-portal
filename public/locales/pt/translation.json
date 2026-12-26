@@ -115,7 +115,8 @@
     "requestNewLink": "Pedir um novo link",
     "resetPasswordTitle": "Redefinir senha",
     "togglePasswordVisibility": "Mostrar senha",
-    "verificationHint": "Enviamos um e-mail com um link para você. Se nada chegar, veja a pasta de spam. Se você já tem uma conta, entre ou escolha uma nova senha."
+    "verificationHint": "Enviamos um e-mail com um link para você. Se nada chegar, veja a pasta de spam. Se você já tem uma conta, entre ou escolha uma nova senha.",
+    "accountNote": "Ao criar uma conta, você aceita os termos. Usamos seus dados para manter a conta."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "Sobre o que você quer falar?",
       "successMessage": "Obrigado por entrar em contato! Responderemos em 24 a 48 horas.",
       "title": "Escreva para nós",
-      "errorMessage": "Não foi possível enviar a mensagem. Tente novamente ou escreva para nós por e-mail."
+      "errorMessage": "Não foi possível enviar a mensagem. Tente novamente ou escreva para nós por e-mail.",
+      "dataNote": "Usamos o que você escreve aqui só para responder."
     },
     "hero": {
       "badge": "Contato",
@@ -286,7 +288,7 @@
     },
     "introduction": {
       "description": "Cookies são pequenos arquivos de texto armazenados no seu navegador quando você visita sites. Eles nos ajudam a oferecer uma experiência melhor e a aprimorar nossos serviços.",
-      "importance": "Os cookies são importantes para o bom funcionamento do BackpackerPortal e nos ajudam a personalizar o conteúdo de acordo com suas necessidades.",
+      "importance": "Guardamos no seu navegador o que o site precisa para funcionar. As estatísticas de visitas só entram com o seu consentimento.",
       "title": "O que são cookies?"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "Política de privacidade",
       "terms": "Termos de serviço",
       "title": "Informações legais",
-      "inEnglish": "Este documento não está disponível em português. Você está vendo a versão em inglês."
+      "inEnglish": "Este documento não está disponível em português. Você está vendo a versão em inglês.",
+      "operator": "Responsável pelo site"
     },
     "madeWith": "Feito com",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "Só essenciais",
       "customize": "Personalizar",
       "privacyPolicy": "Política de privacidade",
-      "shortDescription": "Usamos cookies para melhorar sua experiência.",
+      "shortDescription": "Com o seu consentimento, contamos visitas com o Google Analytics. O site funciona sem isso.",
       "dismiss": "Fechar aviso de cookies",
       "preferences": "Preferências de cookies",
       "save": "Salvar preferências",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "Informe um link para seu currículo ou portfólio online (Google Drive, Dropbox, site pessoal etc.)",
       "submit": "Enviar candidatura",
       "title": "Candidatar-se à vaga",
-      "submitting": "Enviando..."
+      "submitting": "Enviando...",
+      "dataNote": "Quem publicou a vaga recebe sua carta, o link do currículo, seu perfil e seu e-mail."
     },
     "categories": {
       "agriculture": "Agricultura",
@@ -905,7 +909,6 @@
       "email": "Seu e-mail",
       "submit": "Quero receber",
       "consent": "Ao se inscrever, você concorda em receber este e-mail semanal. Você pode cancelar a inscrição quando quiser.",
-      "privacy": "Política de privacidade",
       "success": "Inscrição feita. Enviamos um e-mail por semana.",
       "already": "Este endereço já está inscrito.",
       "invalid": "Digite um e-mail válido.",

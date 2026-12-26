@@ -114,6 +114,9 @@ it silently and do not rewrite unrelated code.
 - Follow [docs/ui-rules.md](docs/ui-rules.md) for anything visible: Tailwind and
   shadcn/ui from `src/components/ui`, no hand-made buttons, fields, cards or
   dialogs. The counts of exceptions in old code may only go down.
+- Follow [docs/legal-rules.md](docs/legal-rules.md) for a form that asks for
+  personal data, a new outside service, cookies, e-mails, payments, the footer,
+  the privacy policy and the terms.
 - For database changes check the order of migrations, constraints, indexes, RLS
   policies, grants, security and `search_path` of functions, and the way back.
 - For uploads check the real content, not the file name or the type the browser

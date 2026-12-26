@@ -115,7 +115,8 @@
     "requestNewLink": "Poproś o nowy link",
     "resetPasswordTitle": "Reset hasła",
     "togglePasswordVisibility": "Pokaż hasło",
-    "verificationHint": "Wysłaliśmy ci e-mail z linkiem. Jeśli nic nie przyjdzie, zajrzyj do spamu. Jeśli masz już konto, zaloguj się albo ustaw nowe hasło."
+    "verificationHint": "Wysłaliśmy ci e-mail z linkiem. Jeśli nic nie przyjdzie, zajrzyj do spamu. Jeśli masz już konto, zaloguj się albo ustaw nowe hasło.",
+    "accountNote": "Zakładając konto, akceptujesz regulamin. Twoich danych używamy do prowadzenia konta."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "O czym chcesz porozmawiać?",
       "successMessage": "Dziękujemy za kontakt! Odpowiemy w ciągu 24-48 godzin.",
       "title": "Napisz do nas",
-      "errorMessage": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz do nas e-mail."
+      "errorMessage": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz do nas e-mail.",
+      "dataNote": "Tego, co tu napiszesz, użyjemy tylko do odpowiedzi."
     },
     "hero": {
       "badge": "Kontakt",
@@ -286,7 +288,7 @@
     },
     "introduction": {
       "description": "Pliki cookie to małe pliki tekstowe zapisywane w przeglądarce podczas odwiedzania stron. Pomagają nam zapewnić wygodniejsze korzystanie z serwisu i ulepszać nasze usługi.",
-      "importance": "Pliki cookie są ważne dla prawidłowego działania BackpackerPortal i pomagają dopasowywać treści do Twoich potrzeb.",
+      "importance": "W Twojej przeglądarce zapisujemy to, czego strona potrzebuje do działania. Statystyki odwiedzin dochodzą tylko za Twoją zgodą.",
       "title": "Czym są pliki cookie?"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "Polityka prywatności",
       "terms": "Regulamin",
       "title": "Informacje prawne",
-      "inEnglish": "Tego dokumentu nie ma po polsku. Widzisz wersję angielską."
+      "inEnglish": "Tego dokumentu nie ma po polsku. Widzisz wersję angielską.",
+      "operator": "Operator strony"
     },
     "madeWith": "Stworzone z",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "Tylko niezbędne",
       "customize": "Dostosuj",
       "privacyPolicy": "Polityka prywatności",
-      "shortDescription": "Używamy plików cookie, aby ułatwić Ci korzystanie ze strony.",
+      "shortDescription": "Za Twoją zgodą liczymy odwiedziny w Google Analytics. Strona działa też bez tego.",
       "dismiss": "Zamknij baner cookies",
       "preferences": "Preferencje cookies",
       "save": "Zapisz preferencje",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "Podaj link do CV lub portfolio online (Google Drive, Dropbox, własna strona itp.)",
       "submit": "Wyślij aplikację",
       "title": "Aplikuj o pracę",
-      "submitting": "Wysyłanie..."
+      "submitting": "Wysyłanie...",
+      "dataNote": "Osoba, która dodała ofertę, dostaje Twój list, link do CV, profil i adres e-mail."
     },
     "categories": {
       "agriculture": "Rolnictwo",
@@ -907,7 +911,6 @@
       "email": "Twój e-mail",
       "submit": "Wyślij mi",
       "consent": "Zapisując się, zgadzasz się na otrzymywanie tego cotygodniowego e-maila. W każdej chwili możesz zrezygnować z subskrypcji.",
-      "privacy": "Polityka prywatności",
       "success": "Subskrypcja aktywna. Piszemy raz w tygodniu.",
       "already": "Ten adres ma już subskrypcję.",
       "invalid": "Wpisz prawidłowy adres e-mail.",

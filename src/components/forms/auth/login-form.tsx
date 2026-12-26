@@ -3,6 +3,7 @@ import { useAuthThrottling } from "@hooks/use-auth-throttling";
 import { Chrome } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { DataNote } from "@/components/common/data-note";
 import { useAppForm } from "@/components/forms/form-context";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthDescription, AuthTitle } from "./auth-heading";
@@ -233,6 +234,11 @@ const LoginForm: React.FC<LoginFormProps> = ({
         <Chrome className="mr-2 h-5 w-5" />
         {t("auth.signInWithGoogle")}
       </form.CancelButton>
+
+      {/* The first sign-in with Google creates the account. */}
+      <DataNote className="text-center" withTerms>
+        {t("auth.accountNote")}
+      </DataNote>
 
       <div className="text-center">
         <form.Button

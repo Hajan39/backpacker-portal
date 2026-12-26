@@ -1,6 +1,7 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { Chrome } from "lucide-react";
 import { useState } from "react";
+import { DataNote } from "@/components/common/data-note";
 import { useAppForm } from "@/components/forms/form-context";
 import { InviteWelcome } from "@/components/invite/invite-welcome";
 import { useTranslation } from "@/utils/i18n-helpers";
@@ -248,6 +249,10 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <Chrome className="mr-2 h-5 w-5" />
         {t("auth.signInWithGoogle")}
       </form.CancelButton>
+
+      <DataNote className="text-center" withTerms>
+        {t("auth.accountNote")}
+      </DataNote>
 
       <div className="text-center">
         <form.Button

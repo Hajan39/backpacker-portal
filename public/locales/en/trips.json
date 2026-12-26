@@ -13,7 +13,6 @@
   "limit": "This is too much for now. Please try again later.",
   "failed": "That did not work. Please try again.",
   "role": "Role",
-  "owner": "Owner",
   "viewer": "Reads",
   "editor": "Edits stops",
   "roleHint": "Whoever edits can change the stops. The title, dates, people and links stay with the owner.",

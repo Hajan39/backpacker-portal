@@ -115,7 +115,8 @@
     "requestNewLink": "Richiedi nuovo link",
     "resetPasswordTitle": "Reimposta password",
     "togglePasswordVisibility": "Mostra password",
-    "verificationHint": "Ti abbiamo inviato un'e-mail con un link. Se non arriva nulla, controlla lo spam. Se hai già un account, accedi o scegli una nuova password."
+    "verificationHint": "Ti abbiamo inviato un'e-mail con un link. Se non arriva nulla, controlla lo spam. Se hai già un account, accedi o scegli una nuova password.",
+    "accountNote": "Creando un account accetti i termini. Usiamo i tuoi dati per gestire l'account."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "Di cosa vuoi parlare?",
       "successMessage": "Grazie per averci contattato! Risponderemo entro 24-48 ore.",
       "title": "Scrivici",
-      "errorMessage": "Impossibile inviare il messaggio. Riprova o scrivici un’e-mail."
+      "errorMessage": "Impossibile inviare il messaggio. Riprova o scrivici un’e-mail.",
+      "dataNote": "Usiamo quello che scrivi qui solo per risponderti."
     },
     "hero": {
       "badge": "Contatti",
@@ -286,7 +288,7 @@
     },
     "introduction": {
       "description": "I cookie sono piccoli file di testo salvati nel tuo browser quando visiti i siti web. Ci aiutano a offrirti un'esperienza migliore e a migliorare i nostri servizi.",
-      "importance": "I cookie sono importanti per il corretto funzionamento di BackpackerPortal e ci aiutano a personalizzare i contenuti in base alle tue esigenze.",
+      "importance": "Nel tuo browser salviamo ciò che serve al sito per funzionare. Le statistiche delle visite si aggiungono solo con il tuo consenso.",
       "title": "Cosa sono i cookie?"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "Informativa sulla privacy",
       "terms": "Termini di servizio",
       "title": "Note legali",
-      "inEnglish": "Questo documento non è disponibile in italiano. Stai vedendo la versione inglese."
+      "inEnglish": "Questo documento non è disponibile in italiano. Stai vedendo la versione inglese.",
+      "operator": "Gestore"
     },
     "madeWith": "Fatto con",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "Solo essenziali",
       "customize": "Personalizza",
       "privacyPolicy": "Informativa sulla privacy",
-      "shortDescription": "Usiamo i cookie per migliorare la tua esperienza.",
+      "shortDescription": "Con il tuo consenso contiamo le visite con Google Analytics. Il sito funziona anche senza.",
       "dismiss": "Chiudi il banner dei cookie",
       "preferences": "Preferenze cookie",
       "save": "Salva preferenze",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "Inserisci un link al tuo CV o portfolio online (Google Drive, Dropbox, sito personale ecc.)",
       "submit": "Invia candidatura",
       "title": "Candidati al lavoro",
-      "submitting": "Invio..."
+      "submitting": "Invio...",
+      "dataNote": "Chi ha pubblicato il lavoro riceve la tua lettera, il link al CV, il tuo profilo e il tuo indirizzo e-mail."
     },
     "categories": {
       "agriculture": "Agricoltura",
@@ -905,7 +909,6 @@
       "email": "La tua e-mail",
       "submit": "Avvisami",
       "consent": "Iscrivendoti accetti di ricevere questa e-mail settimanale. Puoi annullare l'iscrizione in qualsiasi momento.",
-      "privacy": "Informativa sulla privacy",
       "success": "Iscrizione completata. Inviamo un'e-mail a settimana.",
       "already": "Questo indirizzo è già iscritto.",
       "invalid": "Inserisci un indirizzo e-mail valido.",

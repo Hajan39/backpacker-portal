@@ -269,11 +269,14 @@ export const setupItems = (
   },
   {
     id: "lawyer",
-    title: "Kontrola podmínek půjčování právníkem",
+    title: "Kontrola podmínek a ochrany údajů",
     ...byIssue(state.issues, 35),
-    why: "Podmínky půjčování a zásady soukromí zatím žádný právník nečetl.",
+    why: "Podmínky a zásady soukromí zatím žádný právník nečetl. Se službami, které zpracovávají údaje členů, musíte mít uzavřenou smlouvu o zpracování.",
     steps: [
       "Pošlete právníkovi českou a anglickou verzi podmínek a zásad soukromí.",
+      "Ověřte, že máte přijaté podmínky zpracování osobních údajů u Supabase, Vercelu, Resendu, Sentry a Google Analytics.",
+      "Ověřte přesné znění zápisu v živnostenském rejstříku a zda jste plátce DPH. Obojí patří na stránku s kontaktem.",
+      "Smažte v administraci zprávy z kontaktního formuláře starší než tři roky.",
       "Změny zapište do úkolu #35.",
       "Až budou na webu, úkol uzavřete. Tady se pak odškrtne sám.",
     ],

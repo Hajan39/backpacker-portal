@@ -13,7 +13,6 @@
   "limit": "Dit is nu te veel. Probeer het later opnieuw.",
   "failed": "Dat lukte niet. Probeer het opnieuw.",
   "role": "Rol",
-  "owner": "Eigenaar",
   "viewer": "Leest",
   "editor": "Bewerkt stops",
   "roleHint": "Wie bewerkt kan de stops wijzigen. Titel, data, mensen en links blijven bij de eigenaar.",

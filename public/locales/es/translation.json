@@ -115,7 +115,8 @@
     "requestNewLink": "Solicitar un enlace nuevo",
     "resetPasswordTitle": "Restablecer contraseña",
     "togglePasswordVisibility": "Mostrar contraseña",
-    "verificationHint": "Te hemos enviado un correo con un enlace. Si no llega nada, mira en la carpeta de spam. Si ya tienes una cuenta, inicia sesión o elige una contraseña nueva."
+    "verificationHint": "Te hemos enviado un correo con un enlace. Si no llega nada, mira en la carpeta de spam. Si ya tienes una cuenta, inicia sesión o elige una contraseña nueva.",
+    "accountNote": "Al crear una cuenta aceptas las condiciones. Usamos tus datos para gestionar la cuenta."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "¿De qué quieres hablar?",
       "successMessage": "¡Gracias por escribirnos! Responderemos en un plazo de 24 a 48 horas.",
       "title": "Escríbenos",
-      "errorMessage": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbenos por correo."
+      "errorMessage": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbenos por correo.",
+      "dataNote": "Lo que escribas aquí lo usamos solo para responderte."
     },
     "hero": {
       "badge": "Contacto",
@@ -286,7 +288,7 @@
     },
     "introduction": {
       "description": "Las cookies son pequeños archivos de texto que se guardan en tu navegador cuando visitas sitios web. Nos ayudan a ofrecer una mejor experiencia y a mejorar nuestros servicios.",
-      "importance": "Las cookies son importantes para el buen funcionamiento de BackpackerPortal y nos ayudan a personalizar el contenido según tus necesidades.",
+      "importance": "Guardamos en tu navegador lo que el sitio necesita para funcionar. Las estadísticas de visitas se añaden solo con tu consentimiento.",
       "title": "¿Qué son las cookies?"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "Política de privacidad",
       "terms": "Términos de servicio",
       "title": "Información legal",
-      "inEnglish": "Este documento no está disponible en español. Ves la versión en inglés."
+      "inEnglish": "Este documento no está disponible en español. Ves la versión en inglés.",
+      "operator": "Titular del sitio"
     },
     "madeWith": "Hecho con",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "Solo esenciales",
       "customize": "Personalizar",
       "privacyPolicy": "Política de privacidad",
-      "shortDescription": "Usamos cookies para mejorar tu experiencia.",
+      "shortDescription": "Con tu consentimiento contamos las visitas con Google Analytics. El sitio funciona sin ello.",
       "dismiss": "Cerrar el aviso de cookies",
       "preferences": "Preferencias de cookies",
       "save": "Guardar preferencias",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "Proporciona un enlace a tu currículum o portafolio en línea (Google Drive, Dropbox, sitio web personal, etc.)",
       "submit": "Enviar solicitud",
       "title": "Postular al trabajo",
-      "submitting": "Enviando..."
+      "submitting": "Enviando...",
+      "dataNote": "Quien publicó el trabajo recibe tu carta, el enlace a tu CV, tu perfil y tu correo electrónico."
     },
     "categories": {
       "agriculture": "Agricultura",
@@ -905,7 +909,6 @@
       "email": "Tu correo",
       "submit": "Enviármelos",
       "consent": "Al suscribirte aceptas recibir este correo semanal. Puedes darte de baja en cualquier momento.",
-      "privacy": "Política de privacidad",
       "success": "Ya estás suscrito. Enviamos un correo por semana.",
       "already": "Esta dirección ya está suscrita.",
       "invalid": "Introduce un correo válido.",
@@ -1340,7 +1343,7 @@
           "pages": "Páginas visitadas",
           "preferences": "Preferencias y configuraciones"
         },
-        "purpose": "Para mejorar nuestros servicios, personalizar tu experiencia y analizar el uso de la plataforma",
+        "purpose": "Para ver qué funciona y qué busca la gente, y para que el sitio sea seguro",
         "title": "Datos de uso"
       },
       "road": {
@@ -1365,7 +1368,7 @@
     },
     "introduction": {
       "title": "Introducción",
-      "description": "BackpackerPortal (en adelante, «nosotros») se compromete a proteger tu privacidad y tus datos personales. Esta política de privacidad explica cómo recopilamos, usamos, protegemos y compartimos tu información cuando usas nuestra plataforma."
+      "description": "Esta página explica quién usa tus datos personales en BackpackerPortal, para qué, durante cuánto tiempo, quién más los recibe y qué puedes hacer al respecto."
     },
     "principles": {
       "dataRetention": {
@@ -1373,8 +1376,8 @@
         "title": "Retención de datos"
       },
       "globalCompliance": {
-        "description": "Cumplimos con GDPR, CCPA y otras leyes aplicables de protección de datos en todo el mundo.",
-        "title": "Cumplimiento global"
+        "description": "Seguimos el RGPD y la legislación checa, y damos los mismos derechos a todos, vivan donde vivan.",
+        "title": "Las mismas reglas para todos"
       },
       "minimalData": {
         "description": "Solo recopilamos datos que son necesarios para proporcionar nuestros servicios.",
@@ -1419,14 +1422,23 @@
         "description": "Tienes derecho a restringir el procesamiento de tus datos personales en ciertas circunstancias.",
         "title": "Derecho de restricción"
       },
-      "title": "Tus derechos"
+      "title": "Tus derechos",
+      "how": "Puedes descargar tus datos y eliminar tu cuenta en Ajustes. Para lo demás escribe a {{email}}; respondemos en un mes y es gratis.",
+      "withdraw": {
+        "title": "Derecho a retirar el consentimiento",
+        "description": "Lo que aceptaste puedes rechazarlo en cualquier momento, con la misma facilidad."
+      },
+      "complaint": {
+        "title": "Derecho a reclamar",
+        "description": "Puedes reclamar ante la Oficina checa de Protección de Datos Personales (Pplk. Sochora 27, 170 00 Praha 7, uoou.gov.cz) o ante la autoridad del país donde vives."
+      }
     },
     "sharing": {
       "analytics": {
-        "data": "Datos de uso anonimizados",
-        "purpose": "Para analizar el uso de la plataforma y mejorar los servicios",
-        "safeguards": "Anonimización de datos, políticas de privacidad",
-        "title": "Socios de análisis"
+        "data": "Páginas visitadas, lugar aproximado, dispositivo y navegador bajo un número aleatorio",
+        "purpose": "Contar visitas para saber qué usa la gente",
+        "safeguards": "Solo con tu consentimiento, funciones publicitarias desactivadas",
+        "title": "Google Analytics"
       },
       "legal": {
         "data": "Información personal según lo requerido por la ley",
@@ -1435,10 +1447,10 @@
         "title": "Requisitos legales"
       },
       "serviceProviders": {
-        "data": "Información personal, datos de uso",
-        "purpose": "Para proporcionar y mantener nuestros servicios",
-        "safeguards": "Acuerdos contractuales, acuerdos de procesamiento de datos",
-        "title": "Proveedores de servicios"
+        "data": "Lo que introduces en el sitio, dirección IP",
+        "purpose": "Base de datos, acceso, archivos y funcionamiento del sitio",
+        "safeguards": "Condiciones de tratamiento de datos, conexión cifrada",
+        "title": "Supabase y Vercel"
       },
       "table": {
         "data": "Datos compartidos",
@@ -1458,12 +1470,66 @@
         "purpose": "Para poder restaurar el sitio si los datos se pierden o se dañan",
         "data": "Una copia cifrada diaria de la base de datos, las cuentas y las fotos subidas",
         "safeguards": "Se cifra antes de enviarla y se guarda en un almacenamiento privado. Vercel guarda la copia, pero no tiene la clave para leerla. Solo la usamos para restaurar."
+      },
+      "email": {
+        "title": "Resend",
+        "purpose": "Envío de correos",
+        "data": "Dirección de correo y texto del mensaje",
+        "safeguards": "Condiciones de tratamiento de datos"
+      },
+      "errors": {
+        "title": "Sentry",
+        "purpose": "Encontrar errores en el sitio",
+        "data": "Descripción del error, dirección de la página, navegador, número de tu cuenta. Sin nombre, correo ni mensajes",
+        "safeguards": "Lo que sigue a # en una dirección se elimina antes del envío"
+      },
+      "maps": {
+        "title": "OpenStreetMap",
+        "purpose": "Imágenes del mapa, cuando abres uno",
+        "data": "Dirección IP y la parte del mapa que miras",
+        "safeguards": "No se envía nada sobre tu cuenta"
+      },
+      "members": {
+        "title": "Otros miembros",
+        "purpose": "Lo que publicas o les envías",
+        "data": "Los anuncios y un perfil público los ve todo el mundo. Cuando te presentas a un trabajo, quien lo publicó recibe también tu correo",
+        "safeguards": "Tú decides qué publicas"
       }
     },
     "hero": {
       "badge": "Política de privacidad",
       "subtitle": "Cómo protegemos tus datos personales",
       "title": "Política de privacidad"
+    },
+    "lastUpdated": "Última actualización",
+    "controller": {
+      "title": "Quién es responsable",
+      "text": "El responsable del tratamiento de tus datos personales es {{name}}, número de empresa {{id}}, {{address}}, que gestiona BackpackerPortal. Escribe a {{email}}."
+    },
+    "basis": {
+      "title": "Qué nos permite usar los datos",
+      "contract": "El contrato que aceptas al crear una cuenta (artículo 6.1.b del RGPD): tu cuenta y todo lo que haces con ella, como anuncios, candidaturas, mensajes, viajes compartidos, préstamos y planes de viaje.",
+      "consent": "Tu consentimiento (artículo 6.1.a del RGPD): estadísticas de visitas, avisos de trabajo por correo y notificaciones en tu dispositivo. Puedes retirarlo cuando quieras: las estadísticas en la página de Cookies, los avisos con el enlace de cada correo y las notificaciones en Ajustes. Lo hecho hasta entonces sigue siendo lícito.",
+      "interest": "Nuestro interés legítimo en un sitio que funcione y sea seguro (artículo 6.1.f del RGPD): protección contra abusos, informes de errores, moderación, copias de seguridad, mapas y respuestas a lo que nos escribes. Puedes oponerte.",
+      "law": "Obligaciones que nos impone la ley (artículo 6.1.c del RGPD): avisos de contenido ilícito, solicitudes de las autoridades y registros de pagos.",
+      "required": "Una cuenta necesita una dirección de correo. Lo demás depende de ti; sin ello algunas partes del sitio no te funcionarán."
+    },
+    "keeping": {
+      "title": "Cuánto tiempo guardamos los datos",
+      "account": "Tu cuenta y lo que has añadido: hasta que la elimines. Puedes hacerlo en Ajustes. Lo que queda después y durante cuánto tiempo se indica arriba en cada tipo de datos.",
+      "alerts": "Avisos de trabajo: hasta que te des de baja. Después conservamos la dirección solo para saber que no debemos escribirte; si nos lo pides, la borramos.",
+      "contact": "Lo que nos escribes: hasta que se resuelva y mientras pudiera surgir una disputa, como máximo tres años.",
+      "statistics": "Estadísticas de visitas: las cookies de Google Analytics duran dos años, o hasta que retires el consentimiento."
+    },
+    "transfers": {
+      "title": "Fuera de la Unión Europea",
+      "text": "Algunas empresas de la tabla son de Estados Unidos y pueden tratar datos allí. Se apoyan en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo de la Comisión Europea. Escríbenos si quieres saber más sobre alguna."
+    },
+    "more": {
+      "title": "Conviene saber",
+      "automated": "Ninguna máquina toma decisiones sobre ti con efectos jurídicos o de importancia similar.",
+      "others": "Si introduces datos de otra persona, como un contacto de emergencia, avísala antes.",
+      "changes": "Cuando esta página cambie en algo que te afecte, avisaremos a los miembros por correo o en el sitio."
     }
   },
   "profile": {

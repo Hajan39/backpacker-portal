@@ -115,7 +115,8 @@
     "requestNewLink": "새 링크 요청",
     "resetPasswordTitle": "비밀번호 재설정",
     "togglePasswordVisibility": "비밀번호 표시",
-    "verificationHint": "링크가 담긴 이메일을 보냈어요. 오지 않으면 스팸함을 확인해 주세요. 이미 계정이 있다면 로그인하거나 새 비밀번호를 설정해 주세요."
+    "verificationHint": "링크가 담긴 이메일을 보냈어요. 오지 않으면 스팸함을 확인해 주세요. 이미 계정이 있다면 로그인하거나 새 비밀번호를 설정해 주세요.",
+    "accountNote": "계정을 만들면 약관에 동의하게 돼요. 데이터는 계정을 운영하는 데 사용해요."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "어떤 내용을 문의하시나요?",
       "successMessage": "문의해 주셔서 감사해요! 24~48시간 안에 답변드릴게요.",
       "title": "문의하기",
-      "errorMessage": "메시지를 보내지 못했어요. 다시 시도하거나 이메일로 연락해 주세요."
+      "errorMessage": "메시지를 보내지 못했어요. 다시 시도하거나 이메일로 연락해 주세요.",
+      "dataNote": "여기에 쓴 내용은 답변하는 데만 사용해요."
     },
     "hero": {
       "badge": "문의",
@@ -286,7 +288,7 @@
     },
     "introduction": {
       "description": "쿠키는 웹사이트를 방문할 때 브라우저에 저장되는 작은 텍스트 파일이에요. 더 나은 사용 경험을 제공하고 서비스를 개선하는 데 도움이 돼요.",
-      "importance": "쿠키는 BackpackerPortal이 제대로 작동하는 데 중요하며, 필요에 맞는 콘텐츠를 제공하는 데 도움이 돼요.",
+      "importance": "사이트 작동에 필요한 것을 브라우저에 저장해요. 방문 통계는 동의했을 때만 추가돼요.",
       "title": "쿠키란 무엇인가요?"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "개인정보 처리방침",
       "terms": "이용약관",
       "title": "법적 고지",
-      "inEnglish": "이 문서는 한국어로 제공되지 않아요. 영어 버전을 표시하고 있어요."
+      "inEnglish": "이 문서는 한국어로 제공되지 않아요. 영어 버전을 표시하고 있어요.",
+      "operator": "운영자"
     },
     "madeWith": "정성을 담아",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "필수만 허용",
       "customize": "맞춤 설정",
       "privacyPolicy": "개인정보 처리방침",
-      "shortDescription": "더 나은 사용 경험을 위해 쿠키를 사용해요.",
+      "shortDescription": "동의하면 Google Analytics로 방문 수를 세요. 동의하지 않아도 사이트는 작동해요.",
       "dismiss": "쿠키 배너 닫기",
       "preferences": "쿠키 설정",
       "save": "설정 저장",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "온라인 이력서나 포트폴리오 링크를 입력하세요(Google Drive, Dropbox, 개인 웹사이트 등)",
       "submit": "지원서 제출",
       "title": "일자리 지원",
-      "submitting": "제출하는 중..."
+      "submitting": "제출하는 중...",
+      "dataNote": "일자리를 올린 사람이 지원 편지, 이력서 링크, 프로필, 이메일 주소를 받아요."
     },
     "categories": {
       "agriculture": "농업",
@@ -903,7 +907,6 @@
       "email": "이메일",
       "submit": "이메일로 받기",
       "consent": "신청하면 이 주간 이메일 수신에 동의하게 돼요. 언제든지 수신을 거부할 수 있어요.",
-      "privacy": "개인정보 처리방침",
       "success": "구독했어요. 일주일에 한 번 이메일을 보내 드려요.",
       "already": "이미 구독 중인 주소예요.",
       "invalid": "올바른 이메일 주소를 입력하세요.",

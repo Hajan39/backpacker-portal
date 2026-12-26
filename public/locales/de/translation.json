@@ -115,7 +115,8 @@
     "requestNewLink": "Neuen Link anfordern",
     "resetPasswordTitle": "Passwort zurücksetzen",
     "togglePasswordVisibility": "Passwort anzeigen",
-    "verificationHint": "Wir haben dir eine E-Mail mit einem Link geschickt. Kommt nichts an, sieh im Spam-Ordner nach. Wenn du schon ein Konto hast, melde dich an oder wähle ein neues Passwort."
+    "verificationHint": "Wir haben dir eine E-Mail mit einem Link geschickt. Kommt nichts an, sieh im Spam-Ordner nach. Wenn du schon ein Konto hast, melde dich an oder wähle ein neues Passwort.",
+    "accountNote": "Mit dem Konto nimmst du die Bedingungen an. Deine Daten nutzen wir, um das Konto zu führen."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "Worum geht es?",
       "successMessage": "Danke für deine Nachricht! Wir antworten innerhalb von 24-48 Stunden.",
       "title": "Schreib uns",
-      "errorMessage": "Die Nachricht konnte nicht gesendet werden. Versuche es erneut oder schreib uns eine E-Mail."
+      "errorMessage": "Die Nachricht konnte nicht gesendet werden. Versuche es erneut oder schreib uns eine E-Mail.",
+      "dataNote": "Was du hier schreibst, nutzen wir nur für die Antwort."
     },
     "hero": {
       "badge": "Kontakt",
@@ -286,7 +288,7 @@
     },
     "introduction": {
       "description": "Cookies sind kleine Textdateien, die beim Besuch von Websites in deinem Browser gespeichert werden. Sie helfen uns, das Nutzererlebnis und unsere Dienste zu verbessern.",
-      "importance": "Cookies sind wichtig, damit BackpackerPortal richtig funktioniert, und helfen uns, Inhalte an deine Bedürfnisse anzupassen.",
+      "importance": "In deinem Browser speichern wir, was die Seite zum Funktionieren braucht. Die Besuchsstatistik kommt nur mit deiner Einwilligung dazu.",
       "title": "Was sind Cookies?"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "Datenschutz",
       "terms": "Nutzungsbedingungen",
       "title": "Rechtliches",
-      "inEnglish": "Dieses Dokument gibt es nicht auf Deutsch. Du siehst die englische Fassung."
+      "inEnglish": "Dieses Dokument gibt es nicht auf Deutsch. Du siehst die englische Fassung.",
+      "operator": "Betreiber"
     },
     "madeWith": "Gemacht mit",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "Nur essenzielle",
       "customize": "Anpassen",
       "privacyPolicy": "Datenschutzerklärung",
-      "shortDescription": "Wir nutzen Cookies, um dein Erlebnis zu verbessern.",
+      "shortDescription": "Mit deiner Einwilligung zählen wir Besuche mit Google Analytics. Die Seite funktioniert auch ohne.",
       "dismiss": "Cookie-Banner schließen",
       "preferences": "Cookie-Einstellungen",
       "save": "Auswahl speichern",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "Gib einen Link zu deinem Online-Lebenslauf oder Portfolio an (Google Drive, Dropbox, eigene Website usw.)",
       "submit": "Bewerbung senden",
       "title": "Auf Job bewerben",
-      "submitting": "Wird gesendet..."
+      "submitting": "Wird gesendet...",
+      "dataNote": "Wer den Job veröffentlicht hat, bekommt dein Anschreiben, den Link zum Lebenslauf, dein Profil und deine E-Mail-Adresse."
     },
     "categories": {
       "agriculture": "Landwirtschaft",
@@ -903,7 +907,6 @@
       "email": "Deine E-Mail",
       "submit": "Per E-Mail erhalten",
       "consent": "Mit der Anmeldung stimmst du zu, diese wöchentliche E-Mail zu erhalten. Du kannst dich jederzeit abmelden.",
-      "privacy": "Datenschutzerklärung",
       "success": "Du bist angemeldet. Wir schicken dir einmal pro Woche eine E-Mail.",
       "already": "Diese Adresse ist bereits angemeldet.",
       "invalid": "Gib eine gültige E-Mail-Adresse ein.",

@@ -115,7 +115,8 @@
     "requestNewLink": "Nieuwe link aanvragen",
     "resetPasswordTitle": "Wachtwoord resetten",
     "togglePasswordVisibility": "Wachtwoord tonen",
-    "verificationHint": "We hebben je een e-mail met een link gestuurd. Komt er niets aan, kijk dan in je spammap. Heb je al een account, log dan in of kies een nieuw wachtwoord."
+    "verificationHint": "We hebben je een e-mail met een link gestuurd. Komt er niets aan, kijk dan in je spammap. Heb je al een account, log dan in of kies een nieuw wachtwoord.",
+    "accountNote": "Met een account ga je akkoord met de voorwaarden. We gebruiken je gegevens om het account te beheren."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "Waar wil je het over hebben?",
       "successMessage": "Bedankt voor je bericht! We reageren binnen 24-48 uur.",
       "title": "Schrijf ons",
-      "errorMessage": "Het bericht kon niet worden verzonden. Probeer het opnieuw of stuur ons een e-mail."
+      "errorMessage": "Het bericht kon niet worden verzonden. Probeer het opnieuw of stuur ons een e-mail.",
+      "dataNote": "Wat je hier schrijft, gebruiken we alleen om je te antwoorden."
     },
     "hero": {
       "badge": "Contact",
@@ -286,7 +288,7 @@
     },
     "introduction": {
       "description": "Cookies zijn kleine tekstbestanden die in je browser worden opgeslagen als je websites bezoekt. Ze helpen ons de gebruikerservaring en onze diensten te verbeteren.",
-      "importance": "Cookies zijn belangrijk voor de goede werking van BackpackerPortal en helpen ons de inhoud op jouw behoeften af te stemmen.",
+      "importance": "In je browser bewaren we wat de site nodig heeft om te werken. Bezoekstatistieken komen er alleen bij met je toestemming.",
       "title": "Wat zijn cookies?"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "Privacybeleid",
       "terms": "Gebruiksvoorwaarden",
       "title": "Juridische informatie",
-      "inEnglish": "Dit document is er niet in het Nederlands. Je ziet de Engelse versie."
+      "inEnglish": "Dit document is er niet in het Nederlands. Je ziet de Engelse versie.",
+      "operator": "Beheerder van de site"
     },
     "madeWith": "Gemaakt met",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "Alleen essentiële",
       "customize": "Aanpassen",
       "privacyPolicy": "Privacybeleid",
-      "shortDescription": "We gebruiken cookies om je ervaring te verbeteren.",
+      "shortDescription": "Met je toestemming tellen we bezoeken met Google Analytics. De site werkt ook zonder.",
       "dismiss": "Cookiebanner sluiten",
       "preferences": "Cookievoorkeuren",
       "save": "Voorkeuren opslaan",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "Geef een link naar je online cv of portfolio (Google Drive, Dropbox, eigen website, enz.)",
       "submit": "Sollicitatie versturen",
       "title": "Solliciteren",
-      "submitting": "Versturen..."
+      "submitting": "Versturen...",
+      "dataNote": "Wie de baan heeft geplaatst, krijgt je brief, de link naar je cv, je profiel en je e-mailadres."
     },
     "categories": {
       "agriculture": "Landbouw",
@@ -903,7 +907,6 @@
       "email": "Je e-mailadres",
       "submit": "Mail me",
       "consent": "Door je aan te melden ga je akkoord met deze wekelijkse e-mail. Je kunt je altijd afmelden.",
-      "privacy": "Privacybeleid",
       "success": "Je bent aangemeld. We mailen één keer per week.",
       "already": "Dit adres is al aangemeld.",
       "invalid": "Voer een geldig e-mailadres in.",

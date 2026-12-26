@@ -13,7 +13,6 @@
   "limit": "Teď je toho moc. Zkuste to prosím později.",
   "failed": "Nepovedlo se to. Zkuste to prosím znovu.",
   "role": "Role",
-  "owner": "Vlastník",
   "viewer": "Čte",
   "editor": "Upravuje zastávky",
   "roleHint": "Kdo upravuje, může měnit zastávky. Název, data, lidé a odkazy zůstávají vlastníkovi.",

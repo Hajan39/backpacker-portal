@@ -13,7 +13,6 @@
   "limit": "Hiện như vậy là quá nhiều. Vui lòng thử lại sau.",
   "failed": "Không thành công. Vui lòng thử lại.",
   "role": "Vai trò",
-  "owner": "Chủ kế hoạch",
   "viewer": "Đọc",
   "editor": "Sửa điểm dừng",
   "roleHint": "Người sửa có thể thay đổi điểm dừng. Tiêu đề, ngày, người tham gia và liên kết thuộc về chủ kế hoạch.",

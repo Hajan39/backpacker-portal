@@ -115,7 +115,8 @@
     "requestNewLink": "Yêu cầu liên kết mới",
     "resetPasswordTitle": "Đặt lại mật khẩu",
     "togglePasswordVisibility": "Hiện mật khẩu",
-    "verificationHint": "Chúng tôi đã gửi cho bạn một email có liên kết. Nếu không nhận được, hãy xem thư mục spam. Nếu bạn đã có tài khoản, hãy đăng nhập hoặc chọn mật khẩu mới."
+    "verificationHint": "Chúng tôi đã gửi cho bạn một email có liên kết. Nếu không nhận được, hãy xem thư mục spam. Nếu bạn đã có tài khoản, hãy đăng nhập hoặc chọn mật khẩu mới.",
+    "accountNote": "Khi tạo tài khoản, bạn chấp nhận điều khoản. Chúng tôi dùng dữ liệu của bạn để vận hành tài khoản."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "Bạn muốn trao đổi về điều gì?",
       "successMessage": "Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong vòng 24-48 giờ.",
       "title": "Viết cho chúng tôi",
-      "errorMessage": "Không gửi được tin nhắn. Hãy thử lại hoặc gửi email cho chúng tôi."
+      "errorMessage": "Không gửi được tin nhắn. Hãy thử lại hoặc gửi email cho chúng tôi.",
+      "dataNote": "Chúng tôi chỉ dùng những gì bạn viết ở đây để trả lời bạn."
     },
     "hero": {
       "badge": "Liên hệ",
@@ -286,7 +288,7 @@
     },
     "introduction": {
       "description": "Cookie là những tệp văn bản nhỏ được lưu trong trình duyệt khi bạn truy cập trang web. Chúng giúp chúng tôi mang lại trải nghiệm tốt hơn và cải thiện dịch vụ.",
-      "importance": "Cookie quan trọng đối với hoạt động bình thường của BackpackerPortal và giúp chúng tôi cá nhân hóa nội dung theo nhu cầu của bạn.",
+      "importance": "Chúng tôi lưu trong trình duyệt của bạn những gì trang web cần để hoạt động. Thống kê truy cập chỉ được thêm khi bạn đồng ý.",
       "title": "Cookie là gì?"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "Chính sách quyền riêng tư",
       "terms": "Điều khoản dịch vụ",
       "title": "Thông tin pháp lý",
-      "inEnglish": "Tài liệu này không có bản tiếng Việt. Bạn đang xem bản tiếng Anh."
+      "inEnglish": "Tài liệu này không có bản tiếng Việt. Bạn đang xem bản tiếng Anh.",
+      "operator": "Đơn vị vận hành"
     },
     "madeWith": "Được tạo bằng",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "Chỉ cookie thiết yếu",
       "customize": "Tùy chỉnh",
       "privacyPolicy": "Chính sách quyền riêng tư",
-      "shortDescription": "Chúng tôi dùng cookie để cải thiện trải nghiệm của bạn.",
+      "shortDescription": "Nếu bạn đồng ý, chúng tôi đếm lượt truy cập bằng Google Analytics. Trang web vẫn hoạt động khi không có nó.",
       "dismiss": "Đóng thông báo cookie",
       "preferences": "Tùy chọn cookie",
       "save": "Lưu tùy chọn",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "Cung cấp liên kết đến CV trực tuyến hoặc hồ sơ năng lực (Google Drive, Dropbox, trang web cá nhân, v.v.)",
       "submit": "Gửi đơn",
       "title": "Ứng tuyển",
-      "submitting": "Đang gửi..."
+      "submitting": "Đang gửi...",
+      "dataNote": "Người đăng việc sẽ nhận thư, liên kết CV, hồ sơ và địa chỉ email của bạn."
     },
     "categories": {
       "agriculture": "Nông nghiệp",
@@ -903,7 +907,6 @@
       "email": "Email của bạn",
       "submit": "Gửi cho tôi",
       "consent": "Khi đăng ký, bạn đồng ý nhận email hằng tuần này. Bạn có thể hủy đăng ký bất cứ lúc nào.",
-      "privacy": "Chính sách quyền riêng tư",
       "success": "Bạn đã đăng ký. Chúng tôi gửi email mỗi tuần một lần.",
       "already": "Địa chỉ này đã đăng ký rồi.",
       "invalid": "Nhập địa chỉ email hợp lệ.",
