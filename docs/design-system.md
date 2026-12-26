@@ -1,5 +1,7 @@
 # Design system
 
+Colours and logo. Components, sizes and layout are in [ui-rules.md](ui-rules.md).
+
 One set of colours with a meaning, defined in `src/theme.css` for light and dark
 mode. Components use the names, never a shade such as `green-700`, so the two
 modes cannot drift apart. `tests/unit/theme.test.ts` fails when a shade appears
