@@ -71,6 +71,8 @@ test("posts a job, another member saves it, applies and writes", async ({
     await selects.nth(i).click();
     await employerPage.getByRole("option").first().click();
   }
+  await employerPage.getByLabel("Category").click();
+  await employerPage.getByRole("option").first().click();
   await employerPage.locator('main form button[type="submit"]').click();
   await expect(employerPage).toHaveURL(/\/me\/jobs$/);
   await expect(employerPage.getByText(title).first()).toBeVisible();
