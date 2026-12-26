@@ -9,7 +9,7 @@ import {
   Compass,
   Home,
   MessageCircle,
-  Truck,
+  ShoppingBag,
   Users,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -20,15 +20,15 @@ const NotFoundPage: React.FC = () => {
 
   const popularPages = [
     {
-      title: t("nav.jobs", "Job Offers"),
+      title: t("nav.mobile.jobs", "Jobs"),
       path: "/marketplace/jobs",
       icon: <Briefcase className="h-5 w-5" />,
       description: t("nav.jobsDesc", "Find travel jobs worldwide"),
     },
     {
-      title: t("nav.vehicles", "Vehicles"),
+      title: t("nav.mobile.market", "Market"),
       path: "/marketplace/listings",
-      icon: <Truck className="h-5 w-5" />,
+      icon: <ShoppingBag className="h-5 w-5" />,
       description: t("nav.vehiclesDesc", "Buy and sell vehicles"),
     },
     {

@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { countryFlag } from "@/utils/job-format";
+import { jobPlace } from "@/utils/job-format";
 import { recentJobs } from "@/utils/recent-jobs";
 
 /** Jobs opened in this browser. Renders nothing for first-time visitors. */
 export function RecentJobs() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [jobs] = useState(() => recentJobs.read());
 
   if (jobs.length === 0) {
@@ -36,7 +36,7 @@ export function RecentJobs() {
                 {job.title}
               </span>
               <span className="mt-1 block truncate text-muted-foreground text-xs">
-                {countryFlag(job.country)} {job.location || job.company}
+                {jobPlace(job, i18n.language) || job.company}
               </span>
             </Link>
           </li>

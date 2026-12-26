@@ -424,7 +424,7 @@
     "noFeedback": "Aucun retour trouvé",
     "noFeedbackDescription": "Modifie ta recherche ou tes filtres",
     "pageDescription": "Aide-nous à améliorer BackpackerPortal en partageant tes idées, en signalant des bugs ou en posant des questions. Tes retours guident nos priorités de développement.",
-    "pageTitle": "Retours de la communauté",
+    "pageTitle": "Avis",
     "priorities": {
       "critical": "Critique",
       "high": "Haute",
@@ -1373,7 +1373,7 @@
     "settings": "Paramètres",
     "vehicles": "Véhicules",
     "favorites": "Favoris",
-    "saved": "Enregistrés",
+    "saved": "Offres enregistrées",
     "more": "Plus",
     "guestNote": "Pas besoin de compte pour chercher ou enregistrer des offres."
   },
@@ -1622,7 +1622,7 @@
     "backToMyLogs": "Retour à mes journaux",
     "backToStories": "Retour aux récits",
     "card": {
-      "noPhoto": "📝 Pas de photo",
+      "noPhoto": "Pas de photo",
       "readMore": "Lire la suite"
     },
     "create": "Créer un journal de voyage",
@@ -1658,8 +1658,8 @@
     "form": {
       "location": "Lieu",
       "locationPlaceholder": "ex. Reykjavik, Islande",
-      "private": "🔒 Privé (Visible uniquement par toi)",
-      "public": "🌍 Public (Visible par tous)",
+      "private": "Privé (Visible uniquement par toi)",
+      "public": "Public (Visible par tous)",
       "story": "Récit",
       "storyPlaceholder": "Raconte-nous ton expérience...",
       "title": "Titre",
@@ -1675,8 +1675,8 @@
     "shareYourStory": "Partage ton récit de voyage",
     "title": "Récits de voyage",
     "visibility": {
-      "private": "🔒 Privé",
-      "public": "🌍 Public"
+      "private": "Privé",
+      "public": "Public"
     },
     "noLogs": "Aucun récit de voyage trouvé"
   },
@@ -1786,7 +1786,7 @@
     },
     "invited": "{{count}} invités",
     "startPrompt": "Invite ton premier voyageur pour gagner un badge.",
-    "toNext": "encore {{remaining}} pour {{tier}} {{emoji}}"
+    "toNext": "encore {{remaining}} pour {{tier}}"
   },
   "newsletter": {
     "title": "Recevoir les alertes emploi",
@@ -1841,6 +1841,10 @@
     "allJobs": "Toutes les offres pour “{{q}}”"
   },
   "reactions": {
+    "like": "J'aime",
+    "love": "J'adore",
+    "funny": "Drôle",
+    "wish": "Je veux y aller",
     "loginToReact": "Connecte-toi pour réagir"
   },
   "activity": {
@@ -1933,12 +1937,12 @@
     "system": "Automatique"
   },
   "areaLinks": {
-    "nearby": "Qui est à proximité",
-    "rides": "Trajets partagés",
+    "nearby": "Qui est dans le coin",
+    "rides": "Covoiturage",
     "employers": "Avis sur les employeurs",
     "budget": "Calculateur de budget",
     "checklist": "Avant de partir",
-    "carsale": "Vendre une voiture",
+    "carsale": "Vendre ou acheter une voiture",
     "watches": "Recherches enregistrées",
     "rentals": "Matériel à emprunter",
     "safety": "En sécurité sur la route",

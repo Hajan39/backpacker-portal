@@ -75,18 +75,18 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
 
   const getTypeIcon = (type: FeedbackType) => {
     if (type === "bug") {
-      return <Bug className="h-5 w-5" />;
+      return <Bug className="h-5 w-5 shrink-0" />;
     }
     if (type === "feature") {
-      return <Star className="h-5 w-5" />;
+      return <Star className="h-5 w-5 shrink-0" />;
     }
     if (type === "improvement") {
-      return <Settings className="h-5 w-5" />;
+      return <Settings className="h-5 w-5 shrink-0" />;
     }
     if (type === "question") {
-      return <MessageSquare className="h-5 w-5" />;
+      return <MessageSquare className="h-5 w-5 shrink-0" />;
     }
-    return <Plus className="h-5 w-5" />;
+    return <Plus className="h-5 w-5 shrink-0" />;
   };
 
   const getTypeLabel = (type: FeedbackType) => {
@@ -212,7 +212,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
                   type="button"
                 >
                   {getTypeIcon(type)}
-                  <span className="font-medium text-sm">
+                  <span className="wrap-anywhere min-w-0 hyphens-auto font-medium text-sm">
                     {getTypeLabel(type)}
                   </span>
                 </button>

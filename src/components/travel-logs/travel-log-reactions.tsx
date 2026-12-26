@@ -1,3 +1,4 @@
+import { Globe, Heart, Laugh, type LucideIcon, ThumbsUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -8,6 +9,14 @@ import {
   ReactionsService,
   type UserReactions,
 } from "@/services/travel-logs/reactions-service";
+
+/** The database keeps the signs; people see icons, the same on every device. */
+const REACTIONS: Record<ReactionEmoji, { Icon: LucideIcon; key: string }> = {
+  "👍": { Icon: ThumbsUp, key: "like" },
+  "❤️": { Icon: Heart, key: "love" },
+  "😄": { Icon: Laugh, key: "funny" },
+  "🌍": { Icon: Globe, key: "wish" },
+};
 
 type TravelLogReactionsProps = {
   logId: string;
@@ -89,10 +98,13 @@ export function TravelLogReactions({
       {REACTION_EMOJIS.map((emoji) => {
         const count = counts[emoji];
         const reacted = userReactions.has(emoji);
+        const { Icon, key } = REACTIONS[emoji];
+        const label = t(`reactions.${key}`, key);
         return (
           <button
-            aria-label={`${emoji} ${count}`}
-            className={`flex items-center gap-1.5 rounded-full border px-3 py-2 text-sm transition-colors ${
+            aria-label={`${label} (${count})`}
+            aria-pressed={reacted}
+            className={`flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm transition-colors ${
               reacted
                 ? "border-primary-line bg-primary-soft text-primary"
                 : "border-border bg-card text-muted-foreground hover:border-input hover:bg-muted"
@@ -100,9 +112,10 @@ export function TravelLogReactions({
             disabled={!currentUser || loading === emoji}
             key={emoji}
             onClick={() => handleToggle(emoji)}
+            title={label}
             type="button"
           >
-            <span>{emoji}</span>
+            <Icon aria-hidden="true" className="size-4" />
             {count > 0 && <span className="font-medium">{count}</span>}
           </button>
         );

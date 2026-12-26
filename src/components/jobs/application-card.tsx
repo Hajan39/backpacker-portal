@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { User } from "lucide-react";
+import { FileText, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type {
   ApplicationStatus,
@@ -115,12 +115,13 @@ export function ApplicationCard({
       {application.resume_url && HTTP_URL.test(application.resume_url) && (
         <div className="mb-3">
           <a
-            className="text-primary text-sm hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 text-primary text-sm hover:underline"
             href={application.resume_url}
             rel="noopener noreferrer"
             target="_blank"
           >
-            📄 {t("jobs.application.viewResume", "View résumé")}
+            <FileText aria-hidden="true" className="size-4 shrink-0" />
+            {t("jobs.application.viewResume", "View résumé")}
           </a>
         </div>
       )}

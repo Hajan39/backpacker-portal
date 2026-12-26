@@ -6,7 +6,7 @@ import { useDebouncedText } from "@/hooks/use-job-search";
 import { cn } from "@/lib/utils";
 import type { JobFacets, JobPerk } from "@/types/jobs";
 import { JOB_CATEGORIES, JOB_DURATIONS } from "@/utils/constants";
-import { COMMON_COUNTRIES, countryFlag, countryName } from "@/utils/job-format";
+import { COMMON_COUNTRIES, countryName } from "@/utils/job-format";
 import type { JobSearch } from "@/utils/job-search";
 
 /** The perk chips, most used first. */
@@ -122,7 +122,7 @@ export function CountrySelect({
       <option value="">{t("jobs.browse.anyCountry", "All countries")}</option>
       {options.map((option) => (
         <option key={option.code} value={option.code}>
-          {`${countryFlag(option.code)} ${option.name}`}
+          {option.name}
           {option.count === undefined ? "" : ` (${option.count})`}
         </option>
       ))}

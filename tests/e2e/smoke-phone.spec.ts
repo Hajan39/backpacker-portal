@@ -235,3 +235,26 @@ test("a phone opens a conversation and goes back to the list", async ({
   await page.goBack();
   await expect(list.first()).toBeVisible();
 });
+
+// German has the longest words of the sixteen languages.
+for (const path of [
+  "/me/listings",
+  "/me/listings/create",
+  "/me/jobs/create",
+  "/me/profile",
+  "/feedback",
+]) {
+  test(`${path} fits the narrowest phone in German`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.addInitScript(() => localStorage.setItem("i18nextLng", "de"));
+    await page.route("**/rpc/get_my_profile*", (route) =>
+      route.fulfill({ json: [{ ...other, id: ID, role: "USER" }] })
+    );
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(
+      page.locator("main button:visible").first()
+    ).toBeVisible();
+    expect(await outside(page)).toEqual([]);
+  });
+}

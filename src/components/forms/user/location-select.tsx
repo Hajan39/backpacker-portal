@@ -113,7 +113,7 @@ export function LocationSelect({
           items.push({
             type: "country",
             value: country.name,
-            label: `${country.flag} ${country.shown}`,
+            label: country.shown,
             countryIso2: country.iso2,
             countryName: country.name,
           });

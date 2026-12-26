@@ -424,7 +424,7 @@
     "noFeedback": "Không tìm thấy phản hồi nào",
     "noFeedbackDescription": "Thử điều chỉnh từ khóa hoặc bộ lọc",
     "pageDescription": "Giúp chúng tôi cải thiện BackpackerPortal bằng cách chia sẻ ý tưởng, báo lỗi hoặc đặt câu hỏi. Phản hồi của bạn quyết định ưu tiên phát triển.",
-    "pageTitle": "Phản hồi từ cộng đồng",
+    "pageTitle": "Phản hồi",
     "priorities": {
       "critical": "Khẩn cấp",
       "high": "Cao",
@@ -1343,7 +1343,7 @@
   "nav": {
     "community": "Cộng đồng",
     "communityDesc": "Kết nối với lữ khách",
-    "faq": "Hỏi đáp",
+    "faq": "Câu hỏi thường gặp",
     "jobs": "Việc làm",
     "jobsDesc": "Tìm việc làm du lịch khắp thế giới",
     "vehicles": "Xe cộ",
@@ -1371,7 +1371,7 @@
     "settings": "Cài đặt",
     "vehicles": "Xe cộ",
     "favorites": "Yêu thích",
-    "saved": "Đã lưu",
+    "saved": "Việc đã lưu",
     "more": "Thêm",
     "guestNote": "Không cần tài khoản để tìm hay lưu việc làm."
   },
@@ -1620,7 +1620,7 @@
     "backToMyLogs": "Quay lại nhật ký của tôi",
     "backToStories": "Quay lại các câu chuyện",
     "card": {
-      "noPhoto": "📝 Không có ảnh",
+      "noPhoto": "Không có ảnh",
       "readMore": "Đọc thêm"
     },
     "create": "Viết nhật ký du lịch",
@@ -1656,8 +1656,8 @@
     "form": {
       "location": "Địa điểm",
       "locationPlaceholder": "vd: Reykjavik, Iceland",
-      "private": "🔒 Riêng tư (Chỉ bạn thấy)",
-      "public": "🌍 Công khai (Mọi người đều thấy)",
+      "private": "Riêng tư (Chỉ bạn thấy)",
+      "public": "Công khai (Mọi người đều thấy)",
       "story": "Câu chuyện",
       "storyPlaceholder": "Kể về trải nghiệm của bạn...",
       "title": "Tiêu đề",
@@ -1673,8 +1673,8 @@
     "shareYourStory": "Chia sẻ câu chuyện du lịch của bạn",
     "title": "Câu chuyện du lịch",
     "visibility": {
-      "private": "🔒 Riêng tư",
-      "public": "🌍 Công khai"
+      "private": "Riêng tư",
+      "public": "Công khai"
     },
     "noLogs": "Không tìm thấy nhật ký du lịch"
   },
@@ -1784,7 +1784,7 @@
     },
     "invited": "đã mời {{count}}",
     "startPrompt": "Mời lữ khách đầu tiên để nhận huy hiệu.",
-    "toNext": "còn {{remaining}} để đạt {{tier}} {{emoji}}"
+    "toNext": "còn {{remaining}} để đạt {{tier}}"
   },
   "newsletter": {
     "title": "Nhận thông báo việc làm",
@@ -1839,6 +1839,10 @@
     "allJobs": "Tất cả việc làm khớp “{{q}}”"
   },
   "reactions": {
+    "like": "Thích",
+    "love": "Yêu thích",
+    "funny": "Vui",
+    "wish": "Tôi muốn đến đó",
     "loginToReact": "Đăng nhập để bày tỏ cảm xúc"
   },
   "activity": {
@@ -1931,12 +1935,12 @@
     "system": "Tự động"
   },
   "areaLinks": {
-    "nearby": "Ai ở gần",
+    "nearby": "Ai đang ở gần",
     "rides": "Đi chung xe",
     "employers": "Đánh giá nhà tuyển dụng",
-    "budget": "Tính ngân sách",
+    "budget": "Máy tính ngân sách",
     "checklist": "Trước khi đi",
-    "carsale": "Bán xe",
+    "carsale": "Bán hoặc mua ô tô",
     "watches": "Tìm kiếm đã lưu",
     "rentals": "Đồ cho mượn",
     "safety": "An toàn trên đường",

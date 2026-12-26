@@ -424,7 +424,7 @@
     "noFeedback": "피드백이 없어요",
     "noFeedbackDescription": "검색어나 필터를 바꿔 보세요",
     "pageDescription": "아이디어를 나누고, 버그를 신고하고, 질문하면서 BackpackerPortal 개선을 도와주세요. 여러분의 피드백이 개발 우선순위를 정해요.",
-    "pageTitle": "커뮤니티 피드백",
+    "pageTitle": "피드백",
     "priorities": {
       "critical": "긴급",
       "high": "높음",
@@ -1371,7 +1371,7 @@
     "settings": "설정",
     "vehicles": "차량",
     "favorites": "즐겨찾기",
-    "saved": "저장",
+    "saved": "저장한 일자리",
     "more": "더보기",
     "guestNote": "계정 없이도 일자리를 검색하고 저장할 수 있어요."
   },
@@ -1620,7 +1620,7 @@
     "backToMyLogs": "내 여행 일지로 돌아가기",
     "backToStories": "이야기 목록으로",
     "card": {
-      "noPhoto": "📝 사진 없음",
+      "noPhoto": "사진 없음",
       "readMore": "더 읽기"
     },
     "create": "여행 일지 작성",
@@ -1656,8 +1656,8 @@
     "form": {
       "location": "장소",
       "locationPlaceholder": "예: 아이슬란드 레이캬비크",
-      "private": "🔒 비공개(나만 볼 수 있음)",
-      "public": "🌍 공개(누구나 볼 수 있음)",
+      "private": "비공개(나만 볼 수 있음)",
+      "public": "공개(누구나 볼 수 있음)",
       "story": "이야기",
       "storyPlaceholder": "경험을 들려주세요...",
       "title": "제목",
@@ -1673,8 +1673,8 @@
     "shareYourStory": "여행 이야기 공유하기",
     "title": "여행 이야기",
     "visibility": {
-      "private": "🔒 비공개",
-      "public": "🌍 공개"
+      "private": "비공개",
+      "public": "공개"
     },
     "noLogs": "여행기를 찾을 수 없습니다"
   },
@@ -1784,7 +1784,7 @@
     },
     "invited": "{{count}}명 초대함",
     "startPrompt": "첫 여행자를 초대하고 배지를 받으세요.",
-    "toNext": "{{tier}}까지 {{remaining}}명 남음 {{emoji}}"
+    "toNext": "{{tier}}까지 {{remaining}}명 남음"
   },
   "newsletter": {
     "title": "채용 알림 받기",
@@ -1839,6 +1839,10 @@
     "allJobs": "“{{q}}” 검색 결과의 모든 일자리"
   },
   "reactions": {
+    "like": "좋아요",
+    "love": "최고예요",
+    "funny": "재미있어요",
+    "wish": "가 보고 싶어요",
     "loginToReact": "반응하려면 로그인하세요"
   },
   "activity": {
@@ -1931,12 +1935,12 @@
     "system": "자동"
   },
   "areaLinks": {
-    "nearby": "근처에 있는 사람",
-    "rides": "카풀",
+    "nearby": "근처에 누가 있을까",
+    "rides": "동승",
     "employers": "고용주 후기",
     "budget": "예산 계산기",
     "checklist": "출발 전에",
-    "carsale": "자동차 판매",
+    "carsale": "자동차 사고팔기",
     "watches": "저장한 검색",
     "rentals": "빌릴 수 있는 여행용품",
     "safety": "안전한 여행",

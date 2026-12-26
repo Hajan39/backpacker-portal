@@ -424,7 +424,7 @@
     "noFeedback": "Nebyla nalezena žádná zpětná vazba",
     "noFeedbackDescription": "Zkuste upravit vyhledávání nebo filtry",
     "pageDescription": "Pomozte nám vylepšit BackpackerPortal sdílením vašich nápadů, hlášením chyb nebo kladením otázek. Vaše zpětná vazba řídí naše vývojové priority.",
-    "pageTitle": "Komunitní zpětná vazba",
+    "pageTitle": "Zpětná vazba",
     "priorities": {
       "critical": "Kritická",
       "high": "Vysoká",
@@ -519,7 +519,7 @@
     "forTravelers": "pro cestovatele",
     "legal": {
       "cookies": "Cookies",
-      "privacy": "Ochrana osobních údajů",
+      "privacy": "Zásady ochrany osobních údajů",
       "terms": "Podmínky použití",
       "title": "Právní informace",
       "inEnglish": "Tento dokument je zobrazen v angličtině."
@@ -566,7 +566,7 @@
       "acceptAll": "Přijmout vše",
       "acceptEssential": "Pouze nezbytné",
       "customize": "Přizpůsobit",
-      "privacyPolicy": "Ochrana soukromí",
+      "privacyPolicy": "Zásady ochrany osobních údajů",
       "shortDescription": "Cookies nám pomáhají zlepšovat váš zážitek.",
       "dismiss": "Zavřít lištu cookies",
       "preferences": "Nastavení cookies",
@@ -1346,7 +1346,7 @@
   "nav": {
     "community": "Komunita",
     "communityDesc": "Spoj se s cestovateli",
-    "faq": "FAQ",
+    "faq": "Časté dotazy",
     "jobs": "Pracovní nabídky",
     "jobsDesc": "Najděte práci po celém světě",
     "vehicles": "Vozidla",
@@ -1374,7 +1374,7 @@
     "settings": "Nastavení",
     "vehicles": "Vozidla",
     "favorites": "Oblíbené",
-    "saved": "Uložené",
+    "saved": "Uložené nabídky",
     "more": "Více",
     "guestNote": "Hledat a ukládat nabídky můžete i bez účtu."
   },
@@ -1481,9 +1481,9 @@
       }
     },
     "hero": {
-      "badge": "Ochrana soukromí",
+      "badge": "Zásady ochrany osobních údajů",
       "subtitle": "Jak chráníme vaše osobní údaje",
-      "title": "Zásady ochrany soukromí"
+      "title": "Zásady ochrany osobních údajů"
     },
     "introduction": {
       "commitment": "BackpackerPortal (dále jen 'my', 'nás', 'naše') se zavazuje chránit vaše soukromí a osobní údaje. Tato politika ochrany osobních údajů vysvětluje, jak shromažďujeme, používáme, chráníme a sdílíme vaše informace při používání naší platformy.",
@@ -1926,7 +1926,7 @@
     "backToMyLogs": "Zpět na mé příběhy",
     "backToStories": "Zpět na příběhy",
     "card": {
-      "noPhoto": "📝 Bez fotky",
+      "noPhoto": "Bez fotky",
       "readMore": "Číst více"
     },
     "create": "Vytvořit",
@@ -1979,8 +1979,8 @@
     "shareYourStory": "Sdílejte svůj cestovatelský příběh",
     "title": "Cestovatelské příběhy",
     "visibility": {
-      "private": "🔒 Soukromé",
-      "public": "🌍 Veřejné"
+      "private": "Soukromé",
+      "public": "Veřejné"
     },
     "noLogs": "Žádné cestopisy nenalezeny"
   },
@@ -2060,7 +2060,7 @@
     "myTravel": "Mé cestovní plány",
     "favorites": "Oblíbené",
     "messages": "Zprávy",
-    "notifications": "Oznámení",
+    "notifications": "Notifikace",
     "settings": "Nastavení",
     "logout": "Odhlásit se",
     "signIn": "Přihlásit se",
@@ -2090,7 +2090,7 @@
     },
     "invited": "{{count}} pozváno",
     "startPrompt": "Pozvěte prvního cestovatele a získejte odznak.",
-    "toNext": "ještě {{remaining}} do {{tier}} {{emoji}}"
+    "toNext": "ještě {{remaining}} do {{tier}}"
   },
   "newsletter": {
     "title": "Odběr nabídek práce",
@@ -2145,6 +2145,10 @@
     "allJobs": "Všechny nabídky pro „{{q}}“"
   },
   "reactions": {
+    "like": "Líbí se mi",
+    "love": "Srdce",
+    "funny": "Pobavilo mě",
+    "wish": "Chci tam taky",
     "loginToReact": "Přihlaste se pro reakci"
   },
   "activity": {
@@ -2239,10 +2243,10 @@
   "areaLinks": {
     "nearby": "Kdo je poblízku",
     "rides": "Spolujízda",
-    "employers": "Zkušenosti se zaměstnavateli",
+    "employers": "Recenze zaměstnavatelů",
     "budget": "Kalkulačka rozpočtu",
     "checklist": "Před odjezdem",
-    "carsale": "Prodej auta",
+    "carsale": "Prodej a koupě auta",
     "watches": "Uložená hledání",
     "rentals": "Vybavení k zapůjčení",
     "safety": "Bezpečně na cestě",

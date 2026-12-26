@@ -424,7 +424,7 @@
     "noFeedback": "Kein Feedback gefunden",
     "noFeedbackDescription": "Passe deine Suche oder Filter an",
     "pageDescription": "Hilf uns, BackpackerPortal zu verbessern: Teile Ideen, melde Fehler oder stell Fragen. Dein Feedback bestimmt unsere Prioritäten in der Entwicklung.",
-    "pageTitle": "Community Feedback",
+    "pageTitle": "Feedback",
     "priorities": {
       "critical": "Kritisch",
       "high": "Hoch",
@@ -1371,7 +1371,7 @@
     "settings": "Einstellungen",
     "vehicles": "Fahrzeuge",
     "favorites": "Favoriten",
-    "saved": "Gespeichert",
+    "saved": "Gespeicherte Jobs",
     "more": "Mehr",
     "guestNote": "Zum Suchen und Speichern von Jobs brauchst du kein Konto."
   },
@@ -1620,7 +1620,7 @@
     "backToMyLogs": "Zurück zu meinen Reisetagebüchern",
     "backToStories": "Zurück zu Geschichten",
     "card": {
-      "noPhoto": "📝 Kein Foto",
+      "noPhoto": "Kein Foto",
       "readMore": "Weiterlesen"
     },
     "create": "Reisetagebuch erstellen",
@@ -1656,8 +1656,8 @@
     "form": {
       "location": "Standort",
       "locationPlaceholder": "z.B. Reykjavik, Island",
-      "private": "🔒 Privat (Nur für dich sichtbar)",
-      "public": "🌍 Öffentlich (Für alle sichtbar)",
+      "private": "Privat (Nur für dich sichtbar)",
+      "public": "Öffentlich (Für alle sichtbar)",
       "story": "Geschichte",
       "storyPlaceholder": "Erzähle uns von deiner Erfahrung...",
       "title": "Titel",
@@ -1673,8 +1673,8 @@
     "shareYourStory": "Teile deine Reisegeschichte",
     "title": "Reisegeschichten",
     "visibility": {
-      "private": "🔒 Privat",
-      "public": "🌍 Öffentlich"
+      "private": "Privat",
+      "public": "Öffentlich"
     },
     "noLogs": "Keine Reiseberichte gefunden"
   },
@@ -1784,7 +1784,7 @@
     },
     "invited": "{{count}} eingeladen",
     "startPrompt": "Lade deinen ersten Reisenden ein und verdiene ein Abzeichen.",
-    "toNext": "noch {{remaining}} bis {{tier}} {{emoji}}"
+    "toNext": "noch {{remaining}} bis {{tier}}"
   },
   "newsletter": {
     "title": "Job-Benachrichtigungen erhalten",
@@ -1839,6 +1839,10 @@
     "allJobs": "Alle Jobs zu „{{q}}“"
   },
   "reactions": {
+    "like": "Gefällt mir",
+    "love": "Herz",
+    "funny": "Lustig",
+    "wish": "Da will ich hin",
     "loginToReact": "Zum Reagieren anmelden"
   },
   "activity": {
@@ -1933,10 +1937,10 @@
   "areaLinks": {
     "nearby": "Wer ist in der Nähe",
     "rides": "Mitfahrten",
-    "employers": "Arbeitgeber im Test",
+    "employers": "Arbeitgeber im Urteil",
     "budget": "Budgetrechner",
     "checklist": "Vor der Abreise",
-    "carsale": "Auto verkaufen",
+    "carsale": "Auto verkaufen oder kaufen",
     "watches": "Gespeicherte Suchen",
     "rentals": "Ausrüstung zum Ausleihen",
     "safety": "Sicher unterwegs",

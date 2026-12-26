@@ -61,6 +61,6 @@
     "beforeTax": "Před zdaněním: daň z příjmu pro tento případ neodhadujeme. Čistý příjem bude nižší.",
     "NZ": "Odhad: daň z příjmu po pásmech od {{low}} do {{high}} a k tomu odvod ACC {{levy}}. Počítá se se správným daňovým kódem a bez dalších příjmů ve stejném daňovém roce."
   },
-  "toChecklist": "Seznam před odjezdem",
+  "toChecklist": "Před odjezdem",
   "toGuide": "Průvodce: {{country}}"
 }

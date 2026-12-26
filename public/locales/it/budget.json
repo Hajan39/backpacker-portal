@@ -61,6 +61,6 @@
     "beforeTax": "Al lordo delle imposte: in questo caso non stimiamo l’imposta. Il netto sarà più basso.",
     "NZ": "Stima: imposta sul reddito a scaglioni dal {{low}} al {{high}} più il contributo ACC del {{levy}}. Presuppone il codice d'imposta (tax code) corretto e nessun altro reddito nello stesso anno fiscale."
   },
-  "toChecklist": "Lista prima della partenza",
+  "toChecklist": "Prima di partire",
   "toGuide": "Guida: {{country}}"
 }

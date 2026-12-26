@@ -424,7 +424,7 @@
     "noFeedback": "フィードバックが見つかりません",
     "noFeedbackDescription": "検索語や絞り込み条件を変えてみてください",
     "pageDescription": "アイデア、不具合の報告、質問を寄せて、BackpackerPortalの改善にご協力ください。皆さまの声が開発の優先順位を決めます。",
-    "pageTitle": "みんなのフィードバック",
+    "pageTitle": "フィードバック",
     "priorities": {
       "critical": "緊急",
       "high": "高",
@@ -1371,7 +1371,7 @@
     "settings": "設定",
     "vehicles": "車両",
     "favorites": "お気に入り",
-    "saved": "保存済み",
+    "saved": "保存した求人",
     "more": "その他",
     "guestNote": "求人の検索や保存にアカウントは不要です。"
   },
@@ -1620,7 +1620,7 @@
     "backToMyLogs": "自分の旅行記に戻る",
     "backToStories": "ストーリー一覧に戻る",
     "card": {
-      "noPhoto": "📝 写真なし",
+      "noPhoto": "写真なし",
       "readMore": "もっと読む"
     },
     "create": "旅行記を作成",
@@ -1656,8 +1656,8 @@
     "form": {
       "location": "場所",
       "locationPlaceholder": "例：アイスランド、レイキャビク",
-      "private": "🔒 非公開（自分だけが閲覧できます）",
-      "public": "🌍 公開（誰でも閲覧できます）",
+      "private": "非公開（自分だけが閲覧できます）",
+      "public": "公開（誰でも閲覧できます）",
       "story": "ストーリー",
       "storyPlaceholder": "あなたの体験を教えてください...",
       "title": "タイトル",
@@ -1673,8 +1673,8 @@
     "shareYourStory": "旅の物語を共有",
     "title": "旅の物語",
     "visibility": {
-      "private": "🔒 非公開",
-      "public": "🌍 公開"
+      "private": "非公開",
+      "public": "公開"
     },
     "noLogs": "旅行記が見つかりません"
   },
@@ -1784,7 +1784,7 @@
     },
     "invited": "{{count}}人を招待",
     "startPrompt": "最初の旅行者を招待してバッジを獲得しよう。",
-    "toNext": "{{tier}}まであと{{remaining}}人 {{emoji}}"
+    "toNext": "{{tier}}まであと{{remaining}}人"
   },
   "newsletter": {
     "title": "求人アラートを受け取る",
@@ -1839,6 +1839,10 @@
     "allJobs": "「{{q}}」に一致するすべての求人"
   },
   "reactions": {
+    "like": "いいね",
+    "love": "大好き",
+    "funny": "面白い",
+    "wish": "行ってみたい",
     "loginToReact": "ログインしてリアクション"
   },
   "activity": {
@@ -1933,10 +1937,10 @@
   "areaLinks": {
     "nearby": "近くにいる人",
     "rides": "相乗り",
-    "employers": "雇用主の評判",
-    "budget": "予算の計算",
-    "checklist": "出発の前に",
-    "carsale": "車を売る",
+    "employers": "雇用主のレビュー",
+    "budget": "予算計算ツール",
+    "checklist": "出発前の準備",
+    "carsale": "車の売買",
     "watches": "保存した検索",
     "rentals": "借りられる旅行用品",
     "safety": "旅の安全",

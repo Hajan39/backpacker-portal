@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { BlockButton } from "@/components/user/block-button";
 import type { Conversation } from "@/types/messages";
+import { TopicIcon } from "./topic-icon";
 
 type ConversationHeaderProps = {
   conversation: Conversation;
@@ -42,10 +43,7 @@ export const ConversationHeader: React.FC<ConversationHeaderProps> = ({
       </div>
       {topicTitle && (
         <div className="mt-1 flex items-center gap-1 text-muted-foreground text-xs">
-          <span>
-            {conversation.topic_ref_type === "LISTING" && "📦"}
-            {conversation.topic_ref_type === "JOB" && "💼"}
-          </span>
+          <TopicIcon type={conversation.topic_ref_type} />
           <span className="truncate">{topicTitle}</span>
         </div>
       )}

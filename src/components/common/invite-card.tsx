@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { UserPlus } from "lucide-react";
+import { Award, UserPlus } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ShareButton } from "@/components/common/share-button";
@@ -104,7 +104,8 @@ function ReferralProgress({ count }: { count: number }) {
     <div className="mt-4 space-y-1">
       {current ? (
         <p className="font-semibold text-primary text-sm">
-          {current.emoji} {tierLabel(current)} ·{" "}
+          <Award aria-hidden="true" className="mr-1 inline size-4" />
+          {tierLabel(current)} ·{" "}
           {t("invite.invited", "{{count}} invited", { count })}
         </p>
       ) : (
@@ -117,10 +118,9 @@ function ReferralProgress({ count }: { count: number }) {
       )}
       {next && (
         <p className="text-muted-foreground text-xs">
-          {t("invite.toNext", "{{remaining}} more to {{tier}} {{emoji}}", {
+          {t("invite.toNext", "{{remaining}} more to {{tier}}", {
             remaining,
             tier: tierLabel(next),
-            emoji: next.emoji,
           })}
         </p>
       )}

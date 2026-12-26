@@ -424,7 +424,7 @@
     "noFeedback": "Nenhum feedback encontrado",
     "noFeedbackDescription": "Tente ajustar a pesquisa ou os filtros",
     "pageDescription": "Ajude-nos a melhorar o BackpackerPortal compartilhando ideias, relatando erros ou fazendo perguntas. Seu feedback orienta nossas prioridades de desenvolvimento.",
-    "pageTitle": "Feedback da comunidade",
+    "pageTitle": "Feedback",
     "priorities": {
       "critical": "Crítica",
       "high": "Alta",
@@ -1373,7 +1373,7 @@
     "settings": "Configurações",
     "vehicles": "Veículos",
     "favorites": "Favoritos",
-    "saved": "Salvos",
+    "saved": "Vagas salvas",
     "more": "Mais",
     "guestNote": "Não precisa de conta para buscar ou salvar vagas."
   },
@@ -1622,7 +1622,7 @@
     "backToMyLogs": "Voltar aos meus diários",
     "backToStories": "Voltar às histórias",
     "card": {
-      "noPhoto": "📝 Sem foto",
+      "noPhoto": "Sem foto",
       "readMore": "Ler mais"
     },
     "create": "Criar diário de viagem",
@@ -1658,8 +1658,8 @@
     "form": {
       "location": "Localização",
       "locationPlaceholder": "ex.: Reykjavik, Islândia",
-      "private": "🔒 Privado (visível só para você)",
-      "public": "🌍 Público (visível para todos)",
+      "private": "Privado (visível só para você)",
+      "public": "Público (visível para todos)",
       "story": "História",
       "storyPlaceholder": "Conte sobre sua experiência...",
       "title": "Título",
@@ -1675,8 +1675,8 @@
     "shareYourStory": "Compartilhe sua história de viagem",
     "title": "Histórias de viagem",
     "visibility": {
-      "private": "🔒 Privado",
-      "public": "🌍 Público"
+      "private": "Privado",
+      "public": "Público"
     },
     "noLogs": "Nenhum relato de viagem encontrado"
   },
@@ -1786,7 +1786,7 @@
     },
     "invited": "{{count}} convidados",
     "startPrompt": "Convide seu primeiro viajante para ganhar um selo.",
-    "toNext": "mais {{remaining}} para {{tier}} {{emoji}}"
+    "toNext": "mais {{remaining}} para {{tier}}"
   },
   "newsletter": {
     "title": "Receber alertas de vagas",
@@ -1841,6 +1841,10 @@
     "allJobs": "Todas as vagas que correspondem a “{{q}}”"
   },
   "reactions": {
+    "like": "Gostei",
+    "love": "Amei",
+    "funny": "Engraçado",
+    "wish": "Quero ir lá",
     "loginToReact": "Entre para reagir"
   },
   "activity": {
@@ -1935,10 +1939,10 @@
   "areaLinks": {
     "nearby": "Quem está por perto",
     "rides": "Boleias partilhadas",
-    "employers": "Avaliações de empregadores",
+    "employers": "Empregadores avaliados",
     "budget": "Calculadora de orçamento",
-    "checklist": "Antes de partir",
-    "carsale": "Vender um carro",
+    "checklist": "Antes de ir",
+    "carsale": "Vender ou comprar um carro",
     "watches": "Buscas salvas",
     "rentals": "Equipamento para pedir emprestado",
     "safety": "Segurança na estrada",

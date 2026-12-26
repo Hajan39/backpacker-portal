@@ -424,7 +424,7 @@
     "noFeedback": "No se encontraron comentarios",
     "noFeedbackDescription": "Prueba a ajustar la búsqueda o los filtros",
     "pageDescription": "Ayúdanos a mejorar BackpackerPortal compartiendo tus ideas, informando de errores o haciendo preguntas. Tus comentarios marcan nuestras prioridades de desarrollo.",
-    "pageTitle": "Comentarios de la comunidad",
+    "pageTitle": "Comentarios",
     "priorities": {
       "critical": "Crítica",
       "high": "Alta",
@@ -1373,7 +1373,7 @@
     "settings": "Configuración",
     "vehicles": "Vehículos",
     "favorites": "Favoritos",
-    "saved": "Guardados",
+    "saved": "Trabajos guardados",
     "more": "Más",
     "guestNote": "No necesitas cuenta para buscar o guardar trabajos."
   },
@@ -1800,7 +1800,7 @@
     "backToMyLogs": "Volver a mis historias",
     "backToStories": "Volver a historias",
     "card": {
-      "noPhoto": "📝 Sin foto",
+      "noPhoto": "Sin foto",
       "readMore": "Leer más"
     },
     "create": "Crear diario de viaje",
@@ -1836,8 +1836,8 @@
     "form": {
       "location": "Ubicación",
       "locationPlaceholder": "ej., Barcelona, España",
-      "private": "🔒 Privado (Solo visible para ti)",
-      "public": "🌍 Público (Visible para todos)",
+      "private": "Privado (Solo visible para ti)",
+      "public": "Público (Visible para todos)",
       "story": "Historia",
       "storyPlaceholder": "Cuéntanos sobre tu experiencia...",
       "title": "Título",
@@ -1853,8 +1853,8 @@
     "shareYourStory": "Comparte tu historia de viaje",
     "title": "Historias de viaje",
     "visibility": {
-      "private": "🔒 Privado",
-      "public": "🌍 Público"
+      "private": "Privado",
+      "public": "Público"
     },
     "noLogs": "No se encontraron relatos de viaje"
   },
@@ -1964,7 +1964,7 @@
     },
     "invited": "{{count}} invitados",
     "startPrompt": "Invita a tu primer viajero para ganar una insignia.",
-    "toNext": "{{remaining}} más para {{tier}} {{emoji}}"
+    "toNext": "{{remaining}} más para {{tier}}"
   },
   "newsletter": {
     "title": "Recibe alertas de trabajo",
@@ -2019,6 +2019,10 @@
     "allJobs": "Todos los trabajos que coinciden con “{{q}}”"
   },
   "reactions": {
+    "like": "Me gusta",
+    "love": "Me encanta",
+    "funny": "Divertido",
+    "wish": "Quiero ir",
     "loginToReact": "Inicia sesión para reaccionar"
   },
   "activity": {
@@ -2113,10 +2117,10 @@
   "areaLinks": {
     "nearby": "Quién está cerca",
     "rides": "Viajes compartidos",
-    "employers": "Opiniones de empleadores",
+    "employers": "Opiniones sobre empleadores",
     "budget": "Calculadora de presupuesto",
-    "checklist": "Antes de salir",
-    "carsale": "Vender un coche",
+    "checklist": "Antes de irte",
+    "carsale": "Vender o comprar un coche",
     "watches": "Búsquedas guardadas",
     "rentals": "Material para pedir prestado",
     "safety": "Seguridad en ruta",

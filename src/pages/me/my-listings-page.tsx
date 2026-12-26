@@ -169,8 +169,11 @@ const MyListingsPage: React.FC = () => {
         <TabsList
           className={`mb-6 grid h-auto w-full ${lending ? "grid-cols-3" : "grid-cols-2"}`}
         >
-          <TabsTrigger className="relative" value="listings">
-            <Package className="mr-2 h-4 w-4" />
+          <TabsTrigger
+            className="relative min-h-11 whitespace-normal px-1 text-xs leading-tight sm:px-3 sm:text-sm"
+            value="listings"
+          >
+            <Package className="mr-2 hidden h-4 w-4 sm:block" />
             {t("listings.tabs.myListings", "My Listings")}
             {/* Badge for offers received on my listings */}
             {unreadAsSeller > 0 && (
@@ -179,8 +182,11 @@ const MyListingsPage: React.FC = () => {
               </span>
             )}
           </TabsTrigger>
-          <TabsTrigger className="relative" value="offers">
-            <Tag className="mr-2 h-4 w-4" />
+          <TabsTrigger
+            className="relative min-h-11 whitespace-normal px-1 text-xs leading-tight sm:px-3 sm:text-sm"
+            value="offers"
+          >
+            <Tag className="mr-2 hidden h-4 w-4 sm:block" />
             {t("listings.tabs.myOffers", "My Offers")}
             {/* Badge for my offers that were answered */}
             {unreadAsBuyer > 0 && (
@@ -190,8 +196,11 @@ const MyListingsPage: React.FC = () => {
             )}
           </TabsTrigger>
           {lending && (
-            <TabsTrigger className="relative" value="rentals">
-              <Tent className="mr-2 h-4 w-4" />
+            <TabsTrigger
+              className="relative min-h-11 whitespace-normal px-1 text-xs leading-tight sm:px-3 sm:text-sm"
+              value="rentals"
+            >
+              <Tent className="mr-2 hidden h-4 w-4 sm:block" />
               {t("listings.rental.tab", "Lending")}
               {rentalNews > 0 && (
                 <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-bold text-white text-xs">

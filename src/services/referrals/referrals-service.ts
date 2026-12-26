@@ -104,9 +104,9 @@ export function buildInviteUrl(userId: string): string {
 
 /** Status tiers earned by inviting travelers (presentation-only gamification). */
 export const REFERRAL_TIERS = [
-  { key: "scout", emoji: "🧭", min: 1 },
-  { key: "ambassador", emoji: "🎖️", min: 3 },
-  { key: "legend", emoji: "🏆", min: 10 },
+  { key: "scout", min: 1 },
+  { key: "ambassador", min: 3 },
+  { key: "legend", min: 10 },
 ] as const;
 
 export type ReferralTier = (typeof REFERRAL_TIERS)[number];

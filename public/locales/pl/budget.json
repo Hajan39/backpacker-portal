@@ -61,6 +61,6 @@
     "beforeTax": "Przed opodatkowaniem: w tym przypadku nie szacujemy podatku. Kwota na rękę będzie niższa.",
     "NZ": "Szacunek: podatek dochodowy według progów od {{low}} do {{high}} oraz składka ACC {{levy}}. Przy założeniu właściwego kodu podatkowego i braku innych dochodów w tym samym roku podatkowym."
   },
-  "toChecklist": "Lista przed wyjazdem",
+  "toChecklist": "Przed wyjazdem",
   "toGuide": "Przewodnik: {{country}}"
 }

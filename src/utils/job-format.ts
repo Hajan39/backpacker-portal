@@ -2,8 +2,6 @@ const DAY_MS = 86_400_000;
 const DAYS_PER_WEEK = 7;
 const DAYS_PER_MONTH = 30;
 const DAYS_PER_YEAR = 365;
-const COUNTRY_CODE = /^[A-Z]{2}$/;
-const REGIONAL_INDICATOR_OFFSET = 127_397;
 
 /** Countries offered when the facet counts are unavailable. */
 export const COMMON_COUNTRIES = [
@@ -15,15 +13,6 @@ export const COMMON_COUNTRIES = [
   "ZA",
   "IE",
 ] as const;
-
-export function countryFlag(code: string | null | undefined): string {
-  if (!(code && COUNTRY_CODE.test(code))) {
-    return "";
-  }
-  return String.fromCodePoint(
-    ...[...code].map((char) => char.charCodeAt(0) + REGIONAL_INDICATOR_OFFSET)
-  );
-}
 
 export function countryName(code: string, locale: string): string {
   try {
@@ -44,6 +33,46 @@ function relativeParts(days: number): [number, Intl.RelativeTimeFormatUnit] {
     return [Math.floor(days / DAYS_PER_MONTH), "month"];
   }
   return [Math.floor(days / DAYS_PER_YEAR), "year"];
+}
+
+/** How advertisers write a country when it is not its full name. */
+const SHORT_NAMES: Record<string, RegExp> = {
+  AU: /\b(AU|Aus|NSW|QLD|VIC|TAS|WA|NT)\b/,
+  CA: /\bCAN?\b/,
+  GB: /\b(UK|GB|England|Scotland|Wales|Northern Ireland)\b/,
+  NZ: /\b(NZ|Aotearoa)\b/,
+  US: /\b(USA?|U\.S\.)/,
+};
+
+const LANGUAGES = "cs de en es fr it ja ko nl pl pt ru th tr vi zh".split(" ");
+const allNames = new Map<string, string[]>();
+/** What the country is called in the languages of the site. */
+function namesOf(country: string): string[] {
+  const names =
+    allNames.get(country) ??
+    LANGUAGES.map((language) => countryName(country, language).toLowerCase());
+  allNames.set(country, names);
+  return names;
+}
+
+/** Where the work is, with the country unless the place already names it. */
+export function jobPlace(
+  job: { location?: string | null; country?: string | null },
+  locale: string
+): string {
+  const { location, country } = job;
+  if (!country) {
+    return location ?? "";
+  }
+  const name = countryName(country, locale);
+  if (!location) {
+    return name;
+  }
+  const lower = location.toLowerCase();
+  const named =
+    namesOf(country).some((known) => lower.includes(known)) ||
+    SHORT_NAMES[country]?.test(location);
+  return named ? location : `${location}, ${name}`;
 }
 
 /** "today", "3 days ago" in the given language; null for unusable dates. */

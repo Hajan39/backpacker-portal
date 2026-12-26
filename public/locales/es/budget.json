@@ -61,6 +61,6 @@
     "beforeTax": "Antes de impuestos: en este caso no estimamos el impuesto. Cobrarás menos en neto.",
     "NZ": "Estimación: impuesto sobre la renta por tramos del {{low}} al {{high}} más la cuota ACC del {{levy}}. Supone el código fiscal correcto y ningún otro ingreso en el mismo año fiscal."
   },
-  "toChecklist": "Lista antes del viaje",
+  "toChecklist": "Antes de irte",
   "toGuide": "Guía: {{country}}"
 }

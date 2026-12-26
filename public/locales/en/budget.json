@@ -61,6 +61,6 @@
     "beforeTax": "Before tax: we do not estimate income tax for this case. Your take-home pay will be lower.",
     "NZ": "Estimate: income tax by slices from {{low}} to {{high}} plus the ACC levy of {{levy}}. It assumes the right tax code and no other income in the same tax year."
   },
-  "toChecklist": "Checklist before you go",
+  "toChecklist": "Before you go",
   "toGuide": "Guide: {{country}}"
 }

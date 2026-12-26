@@ -1,3 +1,4 @@
+import { Briefcase, type LucideIcon, ShoppingBag, User } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -17,23 +18,23 @@ export const ConversationFilters: React.FC<ConversationFiltersProps> = ({
   const filters: Array<{
     type: ConversationType;
     label: string;
-    icon?: string;
+    Icon?: LucideIcon;
   }> = [
     { type: "ALL", label: t("messages.filters.all", "All") },
     {
       type: "LISTING",
       label: t("messages.filters.listings", "Listings"),
-      icon: "📦",
+      Icon: ShoppingBag,
     },
-    { type: "JOB", label: t("messages.filters.jobs", "Jobs"), icon: "💼" },
-    { type: "USER", label: t("messages.filters.direct", "Direct"), icon: "👤" },
+    { type: "JOB", label: t("messages.filters.jobs", "Jobs"), Icon: Briefcase },
+    { type: "USER", label: t("messages.filters.direct", "Direct"), Icon: User },
   ];
 
   return (
     <div className="mb-3 flex flex-wrap gap-2">
       {filters.map((filter) => (
         <button
-          className={`min-h-10 rounded-full border px-3 py-1 text-sm transition-colors ${
+          className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors ${
             activeFilter === filter.type
               ? "border-primary bg-primary text-white"
               : "border-input text-foreground hover:border-primary hover:bg-primary-soft"
@@ -42,7 +43,7 @@ export const ConversationFilters: React.FC<ConversationFiltersProps> = ({
           onClick={() => onFilterChange(filter.type)}
           type="button"
         >
-          {filter.icon && `${filter.icon} `}
+          {filter.Icon && <filter.Icon aria-hidden="true" className="size-4" />}
           {filter.label}
         </button>
       ))}

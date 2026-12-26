@@ -1,11 +1,6 @@
 import { BookOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import {
-  countryFlag,
-  countryName,
-  GUIDE_SLUGS,
-  guideHref,
-} from "@/utils/job-format";
+import { countryName, GUIDE_SLUGS, guideHref } from "@/utils/job-format";
 
 const COUNTRIES = ["NZ", "CA", "AU", "GB"];
 
@@ -39,7 +34,6 @@ export function GuidesTeaser() {
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-input px-4 font-medium text-foreground text-sm hover:border-primary"
                 href={guideHref(GUIDE_SLUGS[code])}
               >
-                <span aria-hidden="true">{countryFlag(code)}</span>
                 {countryName(code, i18n.language)}
               </a>
             </li>

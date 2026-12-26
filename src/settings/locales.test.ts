@@ -64,3 +64,37 @@ describe.each(files)("%s", (file) => {
     }
   });
 });
+
+/** A link is called like the page it leads to. */
+const SAME_NAMES = [
+  ["translation", "areaLinks.employers", "employers", "list.title"],
+  ["translation", "areaLinks.checklist", "checklist", "title"],
+  ["translation", "areaLinks.carsale", "carsale", "title"],
+  ["translation", "areaLinks.safety", "safety", "title"],
+  ["translation", "areaLinks.questions", "questions", "title"],
+  ["translation", "areaLinks.nearby", "nearby", "title"],
+  ["translation", "areaLinks.rides", "rides", "title"],
+  ["translation", "areaLinks.budget", "budget", "title"],
+  ["translation", "navigation.saved", "translation", "jobs.saved.title"],
+  ["translation", "navigation.feedback", "translation", "feedback.pageTitle"],
+  ["translation", "nav.faq", "translation", "faq.page.heading"],
+];
+// Everything outside of plain text except the star of ratings.
+const EMOJI = /(?!\u2605)[\u2600-\u27BF\uFE0F\u{1F000}-\u{1FAFF}]/u;
+
+describe.each(languages)("the texts in %s", (language) => {
+  it("name links like their pages", () => {
+    for (const [file, key, pageFile, pageKey] of SAME_NAMES) {
+      expect(read(language, `${file}.json`).get(key), key).toBe(
+        read(language, `${pageFile}.json`).get(pageKey)
+      );
+    }
+  });
+  it("have icons beside them, not emojis in them", () => {
+    for (const file of files) {
+      for (const [key, text] of read(language, file)) {
+        expect(EMOJI.test(text), `${file} ${key}`).toBe(false);
+      }
+    }
+  });
+});

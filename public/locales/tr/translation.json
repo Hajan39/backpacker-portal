@@ -424,7 +424,7 @@
     "noFeedback": "Geri bildirim bulunamadı",
     "noFeedbackDescription": "Aramayı veya filtreleri değiştirmeyi dene",
     "pageDescription": "Fikirlerini paylaşarak, hata bildirerek veya soru sorarak BackpackerPortal'ı geliştirmemize yardım et. Geri bildirimin geliştirme önceliklerimizi belirler.",
-    "pageTitle": "Topluluk Geri Bildirimi",
+    "pageTitle": "Geri bildirim",
     "priorities": {
       "critical": "Kritik",
       "high": "Yüksek",
@@ -1371,7 +1371,7 @@
     "settings": "Ayarlar",
     "vehicles": "Araçlar",
     "favorites": "Favoriler",
-    "saved": "Kayıtlı",
+    "saved": "Kaydedilen işler",
     "more": "Daha fazla",
     "guestNote": "İş aramak ve kaydetmek için hesap gerekmez."
   },
@@ -1620,7 +1620,7 @@
     "backToMyLogs": "Seyahat günlüklerime dön",
     "backToStories": "Hikayelere dön",
     "card": {
-      "noPhoto": "📝 Fotoğraf yok",
+      "noPhoto": "Fotoğraf yok",
       "readMore": "Devamını oku"
     },
     "create": "Seyahat günlüğü oluştur",
@@ -1656,8 +1656,8 @@
     "form": {
       "location": "Konum",
       "locationPlaceholder": "örn. Reykjavik, İzlanda",
-      "private": "🔒 Gizli (yalnızca sen görürsün)",
-      "public": "🌍 Herkese açık (herkes görür)",
+      "private": "Gizli (yalnızca sen görürsün)",
+      "public": "Herkese açık (herkes görür)",
       "story": "Hikaye",
       "storyPlaceholder": "Deneyimini anlat...",
       "title": "Başlık",
@@ -1673,8 +1673,8 @@
     "shareYourStory": "Seyahat hikayeni paylaş",
     "title": "Seyahat Hikayeleri",
     "visibility": {
-      "private": "🔒 Gizli",
-      "public": "🌍 Herkese açık"
+      "private": "Gizli",
+      "public": "Herkese açık"
     },
     "noLogs": "Seyahat günlüğü bulunamadı"
   },
@@ -1784,7 +1784,7 @@
     },
     "invited": "{{count}} davet edildi",
     "startPrompt": "Rozet kazanmak için ilk gezginini davet et.",
-    "toNext": "{{tier}} için {{remaining}} kaldı {{emoji}}"
+    "toNext": "{{tier}} için {{remaining}} kaldı"
   },
   "newsletter": {
     "title": "İş uyarıları al",
@@ -1839,6 +1839,10 @@
     "allJobs": "“{{q}}” ile eşleşen tüm işler"
   },
   "reactions": {
+    "like": "Beğendim",
+    "love": "Bayıldım",
+    "funny": "Komik",
+    "wish": "Oraya gitmek istiyorum",
     "loginToReact": "Tepki vermek için giriş yap"
   },
   "activity": {
@@ -1931,12 +1935,12 @@
     "system": "Otomatik"
   },
   "areaLinks": {
-    "nearby": "Yakında kim var",
+    "nearby": "Yakınlarda kim var",
     "rides": "Ortak yolculuk",
-    "employers": "İşveren yorumları",
+    "employers": "İşveren değerlendirmeleri",
     "budget": "Bütçe hesaplayıcı",
     "checklist": "Yola çıkmadan önce",
-    "carsale": "Araba satışı",
+    "carsale": "Araba satışı ve alımı",
     "watches": "Kayıtlı aramalar",
     "rentals": "Ödünç alınabilecek ekipman",
     "safety": "Yolda güvenlik",

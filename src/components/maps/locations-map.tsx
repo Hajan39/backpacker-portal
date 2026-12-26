@@ -1,4 +1,5 @@
 import L from "leaflet";
+import { MapPin } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
@@ -194,7 +195,10 @@ export function LocationsMap({
                 <div className="p-2">
                   <div className="font-semibold text-sm">
                     {location.isPrimary && (
-                      <span className="mr-1 text-primary">📍</span>
+                      <MapPin
+                        aria-hidden="true"
+                        className="mr-1 inline size-4 text-primary"
+                      />
                     )}
                     {location.cityName || t("maps.unknownCity", "Unknown City")}
                   </div>

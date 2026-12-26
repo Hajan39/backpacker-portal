@@ -424,7 +424,7 @@
     "noFeedback": "Nie znaleziono opinii",
     "noFeedbackDescription": "Zmień wyszukiwanie lub filtry",
     "pageDescription": "Pomóż nam ulepszać BackpackerPortal: podziel się pomysłami, zgłaszaj błędy lub zadawaj pytania. Twoje opinie wyznaczają priorytety rozwoju.",
-    "pageTitle": "Opinie społeczności",
+    "pageTitle": "Opinie",
     "priorities": {
       "critical": "Krytyczny",
       "high": "Wysoki",
@@ -1375,7 +1375,7 @@
     "settings": "Ustawienia",
     "vehicles": "Pojazdy",
     "favorites": "Ulubione",
-    "saved": "Zapisane",
+    "saved": "Zapisane oferty",
     "more": "Więcej",
     "guestNote": "Szukanie i zapisywanie ofert bez konta."
   },
@@ -1624,7 +1624,7 @@
     "backToMyLogs": "Wróć do moich dzienników",
     "backToStories": "Wróć do historii",
     "card": {
-      "noPhoto": "📝 Brak zdjęcia",
+      "noPhoto": "Brak zdjęcia",
       "readMore": "Czytaj więcej"
     },
     "create": "Utwórz dziennik podróży",
@@ -1660,8 +1660,8 @@
     "form": {
       "location": "Lokalizacja",
       "locationPlaceholder": "np. Reykjavík, Islandia",
-      "private": "🔒 Prywatne (widoczne tylko dla Ciebie)",
-      "public": "🌍 Publiczne (widoczne dla wszystkich)",
+      "private": "Prywatne (widoczne tylko dla Ciebie)",
+      "public": "Publiczne (widoczne dla wszystkich)",
       "story": "Historia",
       "storyPlaceholder": "Opowiedz o swoich wrażeniach...",
       "title": "Tytuł",
@@ -1677,8 +1677,8 @@
     "shareYourStory": "Podziel się historią z podróży",
     "title": "Historie podróży",
     "visibility": {
-      "private": "🔒 Prywatne",
-      "public": "🌍 Publiczne"
+      "private": "Prywatne",
+      "public": "Publiczne"
     },
     "noLogs": "Nie znaleziono relacji z podróży"
   },
@@ -1788,7 +1788,7 @@
     },
     "invited": "zaproszono: {{count}}",
     "startPrompt": "Zaproś pierwszego podróżnika, aby zdobyć odznakę.",
-    "toNext": "jeszcze {{remaining}} do {{tier}} {{emoji}}"
+    "toNext": "jeszcze {{remaining}} do {{tier}}"
   },
   "newsletter": {
     "title": "Otrzymuj powiadomienia o pracy",
@@ -1843,6 +1843,10 @@
     "allJobs": "Wszystkie oferty pasujące do „{{q}}”"
   },
   "reactions": {
+    "like": "Lubię to",
+    "love": "Super",
+    "funny": "Zabawne",
+    "wish": "Chcę tam pojechać",
     "loginToReact": "Zaloguj się, aby zareagować"
   },
   "activity": {
@@ -1940,7 +1944,7 @@
     "employers": "Opinie o pracodawcach",
     "budget": "Kalkulator budżetu",
     "checklist": "Przed wyjazdem",
-    "carsale": "Sprzedaż auta",
+    "carsale": "Sprzedaż i kupno samochodu",
     "watches": "Zapisane wyszukiwania",
     "rentals": "Sprzęt do wypożyczenia",
     "safety": "Bezpiecznie w drodze",
