@@ -125,7 +125,6 @@ language sql stable security definer set search_path = '' as $$
         'individual_costs', f.individual_costs,
         'deposit_amount', f.deposit_amount,
         'deposit_due', f.deposit_due,
-        'settlement_note', f.settlement_note,
         'public_note', f.public_note
       ) else null end
       from public.travel_plan_finances f where f.plan_id = p.id
