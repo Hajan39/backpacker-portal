@@ -51,7 +51,8 @@
       "error": "Falha na autenticação",
       "redirecting": "Redirecionando para a página inicial em {{seconds}} segundos...",
       "confirmedTitle": "Seu e-mail está confirmado",
-      "confirmedHint": "Você abriu o link em outro navegador. Entre com seu e-mail e senha."
+      "confirmedHint": "Você abriu o link em outro navegador. Entre com seu e-mail e senha.",
+      "usedHint": "Se você já confirmou seu e-mail, basta entrar."
     },
     "confirmPassword": "Confirmar senha",
     "confirmPasswordPlaceholder": "Confirme sua senha",
@@ -774,7 +775,7 @@
       "full": "Descrição completa no anúncio original"
     },
     "details": {
-      "postedOn": "Publicada em {{date}}",
+      "postedOn": "Publicada: {{date}}",
       "whereTitle": "Onde fica"
     },
     "durations": {

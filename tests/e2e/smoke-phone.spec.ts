@@ -230,6 +230,20 @@ test("the field for writing is on the screen and does not send an empty message"
   expect(await problems(page)).toEqual([]);
 });
 
+test("the question about cookies does not cover the field for writing", async ({
+  page,
+}) => {
+  await page.goto(`/me/messages?convId=${conversations[0].id}`);
+  const banner = page.locator("[data-cookie-banner]");
+  await expect(banner).toBeVisible();
+  await page.getByLabel("Napište zprávu").click({ trial: true });
+  const top = await page
+    .locator("[data-message-composer]")
+    .evaluate((form) => form.getBoundingClientRect().top);
+  const box = await banner.boundingBox();
+  expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(top);
+});
+
 test("what was read on another device is not marked as unread", async ({
   page,
 }) => {

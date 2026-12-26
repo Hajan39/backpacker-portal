@@ -241,12 +241,12 @@ body {
 /* App shell: height of the mobile bottom navigation (without safe area) */
 :root {
   --bottom-nav-height: 3.75rem;
-  /* Extra room taken by a page's own bottom bar (the job "Apply" bar). */
+  /* Extra room taken by a page's own bottom bar: apply for a job, write a message. */
   --apply-bar-height: 0px;
 }
 
 @media (max-width: 1023px) {
-  :root:has([data-apply-bar]) {
+  :root:has([data-apply-bar], [data-message-composer]) {
     --apply-bar-height: 4.25rem;
   }
 

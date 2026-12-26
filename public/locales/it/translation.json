@@ -51,7 +51,8 @@
       "error": "Autenticazione non riuscita",
       "redirecting": "Reindirizzamento alla home tra {{seconds}} secondi...",
       "confirmedTitle": "La tua e-mail è confermata",
-      "confirmedHint": "Hai aperto il link in un altro browser. Accedi con e-mail e password."
+      "confirmedHint": "Hai aperto il link in un altro browser. Accedi con e-mail e password.",
+      "usedHint": "Se hai già confermato la tua e-mail, ti basta accedere."
     },
     "confirmPassword": "Conferma password",
     "confirmPasswordPlaceholder": "Conferma la tua password",

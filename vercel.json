@@ -75,7 +75,7 @@
     },
     {
       "source": "/community",
-      "destination": "/app.html"
+      "destination": "/pages/community.html"
     },
     {
       "source": "/employers",
@@ -83,35 +83,35 @@
     },
     {
       "source": "/faq",
-      "destination": "/app.html"
+      "destination": "/pages/faq.html"
     },
     {
       "source": "/feedback",
-      "destination": "/app.html"
+      "destination": "/pages/feedback.html"
     },
     {
       "source": "/info/about",
-      "destination": "/app.html"
+      "destination": "/pages/info-about.html"
     },
     {
       "source": "/info/contact",
-      "destination": "/app.html"
+      "destination": "/pages/info-contact.html"
     },
     {
       "source": "/info/help",
-      "destination": "/app.html"
+      "destination": "/pages/info-help.html"
     },
     {
       "source": "/legal/cookies",
-      "destination": "/app.html"
+      "destination": "/pages/legal-cookies.html"
     },
     {
       "source": "/legal/privacy-policy",
-      "destination": "/app.html"
+      "destination": "/pages/legal-privacy-policy.html"
     },
     {
       "source": "/legal/terms-of-service",
-      "destination": "/app.html"
+      "destination": "/pages/legal-terms-of-service.html"
     },
     {
       "source": "/marketplace",
@@ -119,15 +119,15 @@
     },
     {
       "source": "/marketplace/jobs",
-      "destination": "/app.html"
+      "destination": "/pages/marketplace-jobs.html"
     },
     {
       "source": "/marketplace/listings",
-      "destination": "/app.html"
+      "destination": "/pages/marketplace-listings.html"
     },
     {
       "source": "/marketplace/rentals",
-      "destination": "/app.html"
+      "destination": "/pages/marketplace-rentals.html"
     },
     {
       "source": "/me/applications",
@@ -211,15 +211,15 @@
     },
     {
       "source": "/tools/budget",
-      "destination": "/app.html"
+      "destination": "/pages/tools-budget.html"
     },
     {
       "source": "/tools/car-sale",
-      "destination": "/app.html"
+      "destination": "/pages/tools-car-sale.html"
     },
     {
       "source": "/tools/checklist",
-      "destination": "/app.html"
+      "destination": "/pages/tools-checklist.html"
     },
     {
       "source": "/api/boost",
@@ -243,15 +243,15 @@
     },
     {
       "source": "/ai",
-      "destination": "/app.html"
+      "destination": "/pages/ai.html"
     },
     {
       "source": "/safety",
-      "destination": "/app.html"
+      "destination": "/pages/safety.html"
     },
     {
       "source": "/questions",
-      "destination": "/app.html"
+      "destination": "/pages/questions.html"
     },
     {
       "source": "/questions/ask",
@@ -271,11 +271,11 @@
     },
     {
       "source": "/travel",
-      "destination": "/app.html"
+      "destination": "/pages/travel.html"
     },
     {
       "source": "/travel-logs",
-      "destination": "/app.html"
+      "destination": "/pages/travel-logs.html"
     },
     {
       "source": "/travel-logs/create",

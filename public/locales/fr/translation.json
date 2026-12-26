@@ -51,7 +51,8 @@
       "error": "Échec de l'authentification",
       "redirecting": "Redirection vers l'accueil dans {{seconds}} secondes...",
       "confirmedTitle": "Ton e-mail est confirmé",
-      "confirmedHint": "Tu as ouvert le lien dans un autre navigateur. Connecte-toi avec ton e-mail et ton mot de passe."
+      "confirmedHint": "Tu as ouvert le lien dans un autre navigateur. Connecte-toi avec ton e-mail et ton mot de passe.",
+      "usedHint": "Si tu as déjà confirmé ton e-mail, il suffit de te connecter."
     },
     "confirmPassword": "Confirmer le mot de passe",
     "confirmPasswordPlaceholder": "Confirme ton mot de passe",

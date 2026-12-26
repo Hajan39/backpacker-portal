@@ -124,7 +124,10 @@ test("the HTML itself says who runs the site, once per page", async ({
 
   const other = await (await request.get("/info/about")).text();
   expect(other).toContain('"@type":"Organization"');
-  expect(other).not.toContain('rel="canonical"');
+  expect(other).toContain("<title>About us | Backpacker Portal</title>");
+  expect(other).toContain("https://www.backpackerportal.com/info/about");
+  const member = await (await request.get("/me/listings")).text();
+  expect(member).not.toContain('rel="canonical"');
   expect(other).not.toContain("<h1");
   expect(await (await request.get("/404.html")).text()).toContain("noindex");
 

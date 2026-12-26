@@ -51,7 +51,8 @@
       "error": "Autenticación fallida",
       "redirecting": "Redirigiendo a la página principal en {{seconds}} segundos...",
       "confirmedTitle": "Tu correo está confirmado",
-      "confirmedHint": "Has abierto el enlace en otro navegador. Inicia sesión con tu correo y contraseña."
+      "confirmedHint": "Has abierto el enlace en otro navegador. Inicia sesión con tu correo y contraseña.",
+      "usedHint": "Si ya has confirmado tu correo, solo tienes que iniciar sesión."
     },
     "confirmPassword": "Confirmar contraseña",
     "confirmPasswordPlaceholder": "Confirma tu contraseña",

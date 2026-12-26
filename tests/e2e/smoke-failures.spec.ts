@@ -43,8 +43,8 @@ test("a job that was not saved says so next to the button", async ({
 
   await page.getByLabel("Category").click();
   await page.getByRole("option").first().click();
+  await expect(alert).toHaveCount(0);
   await submit.click();
-  await expect(alert).not.toHaveText("Choose a category.");
   await expect(alert).toBeInViewport();
   await expect(alert).not.toContainText("secret detail");
 });
@@ -116,4 +116,27 @@ test("the link in the e-mail works without the browser that asked", async ({
   ).toBeVisible();
   expect(asked).toMatchObject({ token_hash: "abc", type: "recovery" });
   await expect(page).toHaveURL(/reset-password$/);
+});
+
+test("a used link and a failed Google sign-in are not a confirmed address", async ({
+  page,
+}) => {
+  await mockSite(page);
+  await page.route("**/auth/v1/verify**", (route) =>
+    route.fulfill({ status: 403, headers: CORS, json: { code: "otp_expired" } })
+  );
+  await page.route("**/auth/v1/token?grant_type=pkce", (route) =>
+    route.fulfill({ status: 400, headers: CORS, json: { code: "bad_code" } })
+  );
+  await open(page, "/auth/callback?token_hash=abc&type=email");
+  await expect(
+    page.getByRole("heading", { name: "Link expired or invalid" })
+  ).toBeVisible();
+  await expect(page.getByText("just sign in")).toBeVisible();
+
+  await page.evaluate(() =>
+    sessionStorage.setItem("google-sign-in-started", "1")
+  );
+  await page.goto("/auth/callback?code=00000000-0000-4000-8000-00000000000b");
+  await expect(page.getByText("Authentication failed")).toBeVisible();
 });

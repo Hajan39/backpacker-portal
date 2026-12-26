@@ -51,7 +51,8 @@
       "error": "Xác thực không thành công",
       "redirecting": "Sẽ chuyển về trang chủ sau {{seconds}} giây...",
       "confirmedTitle": "Email của bạn đã được xác nhận",
-      "confirmedHint": "Bạn đã mở liên kết trong một trình duyệt khác. Hãy đăng nhập bằng email và mật khẩu."
+      "confirmedHint": "Bạn đã mở liên kết trong một trình duyệt khác. Hãy đăng nhập bằng email và mật khẩu.",
+      "usedHint": "Nếu bạn đã xác nhận email, chỉ cần đăng nhập."
     },
     "confirmPassword": "Xác nhận mật khẩu",
     "confirmPasswordPlaceholder": "Nhập lại mật khẩu",
@@ -774,7 +775,7 @@
       "full": "Mô tả đầy đủ ở tin gốc"
     },
     "details": {
-      "postedOn": "Đăng ngày {{date}}",
+      "postedOn": "Đã đăng: {{date}}",
       "whereTitle": "Nơi làm việc"
     },
     "durations": {

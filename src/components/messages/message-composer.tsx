@@ -18,6 +18,7 @@ export function MessageComposer({
   return (
     <form
       className="flex items-end gap-2"
+      data-message-composer
       onSubmit={(event) => {
         event.preventDefault();
         onSend();

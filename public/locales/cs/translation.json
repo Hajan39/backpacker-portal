@@ -51,7 +51,8 @@
       "error": "Přihlášení selhalo",
       "redirecting": "Za {{seconds}} s vás přesměrujeme na hlavní stránku.",
       "confirmedTitle": "Váš e-mail je potvrzený",
-      "confirmedHint": "Odkaz jste otevřeli v jiném prohlížeči. Přihlaste se svým e-mailem a heslem."
+      "confirmedHint": "Odkaz jste otevřeli v jiném prohlížeči. Přihlaste se svým e-mailem a heslem.",
+      "usedHint": "Pokud už máte e-mail potvrzený, stačí se přihlásit."
     },
     "confirmPassword": "Potvrdit heslo",
     "confirmPasswordPlaceholder": "Potvrďte své heslo",

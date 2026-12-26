@@ -51,7 +51,8 @@
       "error": "Verificatie mislukt",
       "redirecting": "Je wordt over {{seconds}} seconden doorgestuurd naar de homepage...",
       "confirmedTitle": "Je e-mailadres is bevestigd",
-      "confirmedHint": "Je hebt de link in een andere browser geopend. Log in met je e-mailadres en wachtwoord."
+      "confirmedHint": "Je hebt de link in een andere browser geopend. Log in met je e-mailadres en wachtwoord.",
+      "usedHint": "Heb je je e-mailadres al bevestigd, log dan gewoon in."
     },
     "confirmPassword": "Bevestig wachtwoord",
     "confirmPasswordPlaceholder": "Bevestig je wachtwoord",
@@ -774,7 +775,7 @@
       "full": "Volledige omschrijving in de originele vacature"
     },
     "details": {
-      "postedOn": "Geplaatst op {{date}}",
+      "postedOn": "Geplaatst: {{date}}",
       "whereTitle": "Waar het is"
     },
     "durations": {

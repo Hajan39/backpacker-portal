@@ -51,7 +51,8 @@
       "error": "Uwierzytelnianie nie powiodło się",
       "redirecting": "Przekierowanie na stronę główną za {{seconds}} s...",
       "confirmedTitle": "Twój e-mail jest potwierdzony",
-      "confirmedHint": "Link został otwarty w innej przeglądarce. Zaloguj się e-mailem i hasłem."
+      "confirmedHint": "Link został otwarty w innej przeglądarce. Zaloguj się e-mailem i hasłem.",
+      "usedHint": "Jeśli twój e-mail jest już potwierdzony, wystarczy się zalogować."
     },
     "confirmPassword": "Potwierdź hasło",
     "confirmPasswordPlaceholder": "Potwierdź swoje hasło",
