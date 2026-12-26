@@ -20,8 +20,8 @@ import { PlanHistory } from "@/components/travel/plan-history";
 import { PlanLinks } from "@/components/travel/plan-links";
 import { PlanPeople } from "@/components/travel/plan-people";
 import { PlanStops } from "@/components/travel/plan-stops";
-import { TripFinances } from "@/components/travel/trip-finances";
 import { TripContactForm } from "@/components/travel/trip-contact-form";
+import { TripFinancesSection } from "@/components/travel/trip-finances";
 import { planMembers } from "@/services/travel/trip-service";
 import { isFeatureEnabled } from "@/settings/features";
 
@@ -214,10 +214,7 @@ const TravelPlanDetailPage: React.FC = () => {
 
           {isMember && (
             <Section title={tt("finance.title")}>
-              <TripFinances
-                canEdit={isOwner}
-                planId={plan.id}
-              />
+              <TripFinancesSection canEdit={isOwner} planId={plan.id} />
             </Section>
           )}
 
