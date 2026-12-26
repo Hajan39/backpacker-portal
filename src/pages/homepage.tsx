@@ -11,9 +11,9 @@ import { InviteCard } from "@/components/invite/invite-card";
 import { InviteWelcome } from "@/components/invite/invite-welcome";
 import { RecentJobs } from "@/components/jobs/recent-jobs";
 import { requestAuth } from "@/components/layout/auth-events";
+import { SEOWrapper } from "@/components/seo/seo-wrapper";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { hasStoredSession } from "@/utils/boot-screen";
-import { SEOWrapper } from "../components/seo/seo-wrapper";
 
 const HomePage: React.FC = () => {
   const { t } = useTranslation();

@@ -2,10 +2,10 @@ import { Database, Eye, Globe, Lock, Shield, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { useLegalLanguage } from "@/components/common/legal-language-note";
+import { PrivacyPolicyPageSEO } from "@/components/seo/seo-wrapper";
 import { isCaptchaOn } from "@/services/auth/captcha";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
-import { PrivacyPolicyPageSEO } from "../../components/seo/seo-wrapper";
 
 const PrivacyPolicyPage: React.FC = () => {
   const { t, i18n } = useTranslation();

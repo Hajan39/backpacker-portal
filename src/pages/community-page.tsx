@@ -14,16 +14,16 @@ import { useTranslation } from "react-i18next";
 import type { ActiveFilter } from "@/components/common/active-filters";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
+import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
 import {
   InfiniteScrollContainer,
   InfiniteScrollGrid,
 } from "@/components/common/infinite-scroll-container";
 import { ListFilterInput } from "@/components/common/list-filter-input";
+import { MainPageLayout } from "@/components/layouts/main-page-layout";
+import { CommunityPageSEO } from "@/components/seo/seo-wrapper";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
 import { canAccessCommunity } from "@/utils/auth-utils";
-import GuestRestrictionBanner from "../components/common/guest-restriction-banner";
-import { MainPageLayout } from "../components/layouts/main-page-layout";
-import { CommunityPageSEO } from "../components/seo/seo-wrapper";
 
 type CommunityFilters = {
   location?: string;

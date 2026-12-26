@@ -14,13 +14,13 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
+import { MyJobsPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { isFeatureEnabled } from "@/settings/features";
 import type { Job } from "@/types/jobs";
 import { formatDate } from "@/utils/format-date";
 import { isJobExpired } from "@/utils/job-expiry";
-import { MyJobsPageSEO } from "../../components/seo/seo-wrapper";
 
 const MyJobsPage: React.FC = () => {
   const { t } = useTranslation();

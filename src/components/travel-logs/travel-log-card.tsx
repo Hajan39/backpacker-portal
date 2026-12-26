@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Calendar, ImageOff, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import type { TravelLog } from "@/types/travel-logs";
 import { formatDate } from "@/utils/format-date";
-import type { TravelLog } from "../../types/travel-logs";
-import { Badge } from "../ui/badge";
-import { Card } from "../ui/card";
 
 type TravelLogCardProps = {
   log: TravelLog;

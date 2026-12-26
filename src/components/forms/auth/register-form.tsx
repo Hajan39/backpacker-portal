@@ -1,9 +1,9 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { Chrome } from "lucide-react";
 import { useState } from "react";
+import { useAppForm } from "@/components/forms/form-context";
 import { InviteWelcome } from "@/components/invite/invite-welcome";
 import { useTranslation } from "@/utils/i18n-helpers";
-import { useAppForm } from "../form-context";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthDescription, AuthTitle } from "./auth-heading";
 import { CaptchaSlot } from "./captcha-slot";

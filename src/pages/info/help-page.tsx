@@ -16,8 +16,8 @@ import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DarkHeroSection } from "@/components/common/dark-hero-section";
 import { HowItWorks } from "@/components/home/how-it-works";
+import { HelpPageSEO } from "@/components/seo/seo-wrapper";
 import { generateId } from "@/utils/utils";
-import { HelpPageSEO } from "../../components/seo/seo-wrapper";
 
 const HelpPage: React.FC = () => {
   const { t } = useTranslation();

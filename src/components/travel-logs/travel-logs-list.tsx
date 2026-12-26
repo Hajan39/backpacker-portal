@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import type { TravelLog } from "../../types/travel-logs";
-import { ListContainer } from "../common/list-container";
-import { ListItemSkeleton } from "../common/list-skeletons";
+import { ListContainer } from "@/components/common/list-container";
+import { ListItemSkeleton } from "@/components/common/list-skeletons";
+import type { TravelLog } from "@/types/travel-logs";
 import { TravelLogCard } from "./travel-log-card";
 
 type TravelLogsListProps = {
