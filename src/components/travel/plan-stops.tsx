@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Field, fieldClass } from "@/components/meet/meet-ui";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { NativeSelect } from "@/components/ui/native-select";
 import { formatDay, formatMoney } from "@/pages/tools/format";
 import {
   costTotals,
@@ -133,8 +134,7 @@ function StopForm({
           />
         </Field>
         <Field label={t("currency")}>
-          <select
-            className={fieldClass}
+          <NativeSelect
             onChange={(event) => set({ currency: event.target.value })}
             value={draft.currency}
           >
@@ -143,7 +143,7 @@ function StopForm({
                 {code}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
       </div>
       <Field label={tr("travel.itinerary.note")}>

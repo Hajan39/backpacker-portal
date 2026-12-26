@@ -8,6 +8,7 @@ import { CountrySelect, PerkChips } from "@/components/jobs/job-filters";
 import { categoryLabel } from "@/components/jobs/labels";
 import { Field, fieldClass } from "@/components/meet/meet-ui";
 import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   MAX_NAME,
   toWatchCriteria,
@@ -264,8 +265,7 @@ export function WatchForm({ ownerId, watch, full, onSaved }: WatchFormProps) {
       <div className="grid gap-4 sm:grid-cols-2">
         {!watch && (
           <Field label={t("form.kind")}>
-            <select
-              className={fieldClass}
+            <NativeSelect
               onChange={(event) => {
                 setKind(event.target.value as WatchKind);
                 // A category or a place means something else elsewhere.
@@ -278,7 +278,7 @@ export function WatchForm({ ownerId, watch, full, onSaved }: WatchFormProps) {
                   {t(`kinds.${value}`)}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
         )}
         <Field label={t("form.name")}>

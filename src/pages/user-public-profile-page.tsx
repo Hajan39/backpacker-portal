@@ -157,7 +157,7 @@ const UserPublicProfilePage: React.FC = () => {
         <div className="space-y-6">
           {/* Header Card */}
           <Card>
-            <CardContent className="pt-6">
+            <CardContent>
               <div className="flex flex-col gap-6 md:flex-row md:items-start">
                 {/* Profile Picture */}
                 <div className="flex-shrink-0">

@@ -1,9 +1,10 @@
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
-import { Field, fieldClass, SafetyNote } from "@/components/meet/meet-ui";
+import { Field, SafetyNote } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Card } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import { lastCountry, rememberCountry } from "@/pages/tools/checklist";
 import {
   COUNTRY_CODES,
@@ -35,8 +36,7 @@ const SafetyPage: React.FC = () => {
       <div className="space-y-6">
         <SafetyNote>{t("noWatch")}</SafetyNote>
         <Field label={t("country")}>
-          <select
-            className={fieldClass}
+          <NativeSelect
             onChange={(event) => {
               const next = event.target.value as CountryCode;
               rememberCountry(next);
@@ -49,7 +49,7 @@ const SafetyPage: React.FC = () => {
                 {countryName(code, locale)}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
 
         <Card className="gap-4 p-5">

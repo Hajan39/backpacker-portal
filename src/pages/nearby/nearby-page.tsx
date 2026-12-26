@@ -19,6 +19,7 @@ import {
 } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
 import { ReportButton } from "@/components/trust/report-button";
+import { NativeSelect } from "@/components/ui/native-select";
 import { MemberAvatar } from "@/components/user/member-avatar";
 import {
   deleteStay,
@@ -93,8 +94,7 @@ function StayForm({
         />
       </Field>
       <Field label={t("country")}>
-        <select
-          className={fieldClass}
+        <NativeSelect
           defaultValue={stay?.country_code ?? ""}
           name="country"
           required
@@ -107,7 +107,7 @@ function StayForm({
               {name}
             </option>
           ))}
-        </select>
+        </NativeSelect>
       </Field>
       <Field label={t("from")}>
         <input

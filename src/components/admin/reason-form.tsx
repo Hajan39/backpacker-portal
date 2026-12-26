@@ -1,5 +1,6 @@
 import { type ReactNode, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/native-select";
 import { problemOf, REASONS } from "./admin-texts";
 
 type ReasonFormProps = {
@@ -41,8 +42,7 @@ export function ReasonForm({
     >
       <label className="block text-sm" htmlFor={`${id}-pick`}>
         <span className="font-medium">Častý důvod</span>
-        <select
-          className={`${fieldClass} h-11`}
+        <NativeSelect
           id={`${id}-pick`}
           onChange={(event) =>
             event.target.value && setReason(event.target.value)
@@ -53,7 +53,7 @@ export function ReasonForm({
           {REASONS.map((text) => (
             <option key={text}>{text}</option>
           ))}
-        </select>
+        </NativeSelect>
       </label>
       <label className="block text-sm" htmlFor={`${id}-text`}>
         <span className="font-medium">Důvod (dotyčný člen ho uvidí)</span>

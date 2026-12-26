@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { isFeatureEnabled } from "@/settings/features";
 import {
   GROUPS,
@@ -121,8 +122,7 @@ const ChecklistPage: React.FC = () => {
               >
                 {t("country")}
               </label>
-              <select
-                className="h-11 w-full rounded-md border border-input bg-card px-3 text-base"
+              <NativeSelect
                 id="checklist-country"
                 onChange={(e) => {
                   const next = e.target.value as CountryCode;
@@ -139,7 +139,7 @@ const ChecklistPage: React.FC = () => {
                     {countryName(code, locale)}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </div>
             <div className="min-w-0">
               <label

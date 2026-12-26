@@ -4,6 +4,7 @@ import { CONTENT_NAMES, STATE_NAMES } from "@/components/admin/admin-texts";
 import { ContentList } from "@/components/admin/content-list";
 import { fieldClass } from "@/components/admin/reason-form";
 import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   CONTENT_STATES,
   CONTENT_TYPES,
@@ -35,8 +36,7 @@ const ContentPage: React.FC<ContentPageProps> = ({ type, onType }) => {
         >
           <label className="block text-sm">
             <span className="font-medium">Druh</span>
-            <select
-              className={`${fieldClass} h-11`}
+            <NativeSelect
               onChange={(event) => onType(event.target.value as ContentType)}
               value={type}
             >
@@ -45,7 +45,7 @@ const ContentPage: React.FC<ContentPageProps> = ({ type, onType }) => {
                   {CONTENT_NAMES[value]}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </label>
           <label className="block min-w-0 grow text-sm sm:max-w-sm">
             <span className="font-medium">Hledat v textu</span>

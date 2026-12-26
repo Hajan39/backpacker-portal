@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
+import { PageHeader } from "@/components/common/page-header";
 import { FAQPageSEO } from "@/components/seo/seo-wrapper";
+import { Card } from "@/components/ui/card";
 
 const FAQPage: React.FC = () => {
   const { t } = useTranslation();
@@ -14,30 +16,22 @@ const FAQPage: React.FC = () => {
 
   return (
     <FAQPageSEO>
-      <div className="bg-muted py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-12 text-center">
-            <h1 className="mb-4 font-semibold text-4xl text-foreground md:text-5xl">
-              {t("faq.page.heading", "FAQ")}
-            </h1>
-            <p className="mx-auto max-w-3xl text-muted-foreground text-xl">
-              {t("faq.page.subtitle")}
-            </p>
-          </div>
-
-          <div className="mb-8 grid gap-6 md:grid-cols-2">
+      <div>
+        <PageHeader
+          description={t("faq.page.subtitle")}
+          title={t("faq.page.heading")}
+        />
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="grid gap-3 sm:gap-6 md:grid-cols-2">
             {items.map(([question, answer]) => (
-              <div
-                className="rounded-lg border border-border bg-card p-6 shadow-sm"
-                key={question}
-              >
-                <h2 className="mb-3 font-semibold text-foreground text-lg">
+              <Card className="gap-2 px-4 sm:px-6" key={question}>
+                <h2 className="font-semibold text-foreground text-lg">
                   {question}
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
                   {answer}
                 </p>
-              </div>
+              </Card>
             ))}
           </div>
         </div>

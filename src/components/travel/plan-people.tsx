@@ -2,8 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { fieldClass } from "@/components/meet/meet-ui";
 import { PlanParticipants } from "@/components/travel/plan-participants";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   type MemberRole,
   planMembers,
@@ -47,9 +47,9 @@ export function PlanPeople({
         actions={(id) => (
           <>
             {isOwner ? (
-              <select
+              <NativeSelect
                 aria-label={t("role")}
-                className={`${fieldClass} w-auto`}
+                className="w-auto shrink-0"
                 disabled={change.isPending}
                 onChange={(event) =>
                   change.mutate({ id, role: event.target.value as MemberRole })
@@ -58,7 +58,7 @@ export function PlanPeople({
               >
                 <option value="viewer">{t("viewer")}</option>
                 <option value="editor">{t("editor")}</option>
-              </select>
+              </NativeSelect>
             ) : (
               <span className="text-foreground">
                 {t(roleOf(id) ?? "viewer")}

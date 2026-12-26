@@ -97,7 +97,7 @@ const cardClass =
 const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { t } = useTranslation();
   return (
-    <div className="min-h-screen bg-page-wash pt-1 pb-12 sm:pt-4">
+    <div className="bg-page-wash pt-1 pb-12 sm:pt-4">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link
           className="mb-4 inline-flex min-h-11 items-center gap-1.5 font-medium text-muted-foreground text-sm hover:text-primary"

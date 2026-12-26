@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Field, fieldClass } from "@/components/meet/meet-ui";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import { localToday } from "@/services/rentals/rental-days";
 import {
   blockDays,
@@ -104,8 +105,7 @@ function OfferForm({
             t("offer.priceHint")
           )}
           <Field label={t("offer.currency")}>
-            <select
-              className={fieldClass}
+            <NativeSelect
               defaultValue={offer?.currency ?? listing.sale?.currency ?? "EUR"}
               name="currency"
             >
@@ -114,7 +114,7 @@ function OfferForm({
                   {code} – {names.of(code)}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
           <div className="sm:col-span-2">
             {number(

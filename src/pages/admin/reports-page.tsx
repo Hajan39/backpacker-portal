@@ -8,6 +8,7 @@ import { PhotoPicker } from "@/components/admin/photo-picker";
 import { ReasonForm } from "@/components/admin/reason-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   decideReport,
   listReports,
@@ -278,9 +279,8 @@ const ReportsPage: React.FC = () => {
             {STATUSES[value]}
           </Button>
         ))}
-        <select
+        <NativeSelect
           aria-label="Co bylo nahlášeno"
-          className="h-11 rounded-md border border-input bg-card px-3 text-base sm:text-sm"
           onChange={(event) => setType(event.target.value as ReportTarget | "")}
           value={type}
         >
@@ -290,7 +290,7 @@ const ReportsPage: React.FC = () => {
               {TARGETS[value]}
             </option>
           ))}
-        </select>
+        </NativeSelect>
       </div>
       {isPending && <p>Načítám...</p>}
       {isError && (

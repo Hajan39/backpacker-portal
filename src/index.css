@@ -238,8 +238,14 @@ body {
   }
 }
 
+/* While something loads, the footer waits below the screen and does not jump. */
+#main-content:has([aria-busy="true"], .animate-spin, .animate-pulse) {
+  min-height: 100dvh;
+}
+
 /* App shell: height of the mobile bottom navigation (without safe area) */
 :root {
+  accent-color: var(--primary);
   --bottom-nav-height: 3.75rem;
   /* Extra room taken by a page's own bottom bar: apply for a job, write a message. */
   --apply-bar-height: 0px;

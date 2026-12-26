@@ -7,7 +7,7 @@ import {
 } from "@services/jobs/jobs-service";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Briefcase } from "lucide-react";
+import { Briefcase, Trash2 } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -16,6 +16,7 @@ import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { MyJobsPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { isFeatureEnabled } from "@/settings/features";
 import type { Job } from "@/types/jobs";
@@ -113,10 +114,7 @@ const MyJobsPage: React.FC = () => {
         )}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {jobs.map((job) => (
-            <div
-              className="rounded-lg border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
-              key={job.id}
-            >
+            <Card className="gap-0 px-4 sm:px-6" key={job.id}>
               <div className="mb-1 font-medium text-lg">{job.title}</div>
               <div className="text-muted-foreground text-sm">
                 {job.company} • {job.location}
@@ -134,35 +132,35 @@ const MyJobsPage: React.FC = () => {
                       })}
                 </p>
               )}
-              <div className="mt-3 flex flex-wrap items-center gap-3">
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button asChild className="flex-1" variant="outline">
+                  <Link params={{ id: job.id }} to="/me/jobs/$id">
+                    {t("common.edit", "Edit")}
+                  </Link>
+                </Button>
                 {job.valid_until && (
                   <Button
                     disabled={extend.isPending}
                     onClick={() => extend.mutate(job.id)}
-                    size="sm"
                     type="button"
                     variant="outline"
                   >
                     {t("jobs.my.extend", { days: DEFAULT_VALIDITY_DAYS })}
                   </Button>
                 )}
-                <Link
-                  className="inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm text-white hover:bg-primary-hover"
-                  params={{ id: job.id }}
-                  to="/me/jobs/$id"
-                >
-                  {t("common.edit", "Edit")}
-                </Link>
                 <Button
+                  aria-label={t("common.delete", "Delete")}
+                  className="text-danger hover:bg-danger-soft hover:text-danger"
                   onClick={() => setJobToDelete(job)}
-                  size="sm"
+                  size="icon"
+                  title={t("common.delete", "Delete")}
                   type="button"
-                  variant="outline"
+                  variant="ghost"
                 >
-                  {t("common.delete", "Delete")}
+                  <Trash2 aria-hidden="true" className="size-5" />
                 </Button>
               </div>
-            </div>
+            </Card>
           ))}
         </div>
       </MyItemsPageLayout>

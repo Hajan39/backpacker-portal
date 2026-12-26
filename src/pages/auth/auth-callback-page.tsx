@@ -129,7 +129,7 @@ const AuthCallbackPage: React.FC = () => {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
+    <div className="flex justify-center px-4 py-24">
       <SEOHead
         description="Authentication in progress."
         noIndex={true}

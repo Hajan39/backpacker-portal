@@ -57,7 +57,7 @@ function RateDeal({ deal, userId }: { deal: Deal; userId: string }) {
 
   return (
     <Card>
-      <CardContent className="space-y-3 pt-6">
+      <CardContent className="space-y-3">
         <fieldset>
           <legend className="font-semibold text-foreground">
             {t("reviews.rate", {

@@ -114,7 +114,7 @@ const EditTravelPlanPage: React.FC = () => {
     return (
       <PageLayout title={t("travel.edit.title", "Edit Travel Plan")}>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent>
             <ErrorMessage
               message={t("travel.edit.loadError", "Failed to load travel plan")}
             />
@@ -128,7 +128,7 @@ const EditTravelPlanPage: React.FC = () => {
     return (
       <PageLayout title={t("travel.edit.title", "Edit Travel Plan")}>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent>
             <ErrorMessage
               message={t("travel.edit.notFound", "Travel plan not found.")}
             />
@@ -142,7 +142,7 @@ const EditTravelPlanPage: React.FC = () => {
     return (
       <PageLayout title={t("travel.edit.title", "Edit Travel Plan")}>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent>
             <ErrorMessage
               message={t(
                 "travel.edit.loginRequired",
@@ -159,7 +159,7 @@ const EditTravelPlanPage: React.FC = () => {
     return (
       <PageLayout title={t("travel.edit.title", "Edit Travel Plan")}>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent>
             <ErrorMessage
               message={t(
                 "travel.edit.notOwner",
@@ -186,7 +186,7 @@ const EditTravelPlanPage: React.FC = () => {
       />
       {/* Back Button */}
       <Button
-        className="mb-6 flex items-center gap-2"
+        className="-mt-3 -ml-4 mb-2 flex items-center gap-2"
         onClick={() => navigate({ to: "/me/travel" })}
         variant="ghost"
       >

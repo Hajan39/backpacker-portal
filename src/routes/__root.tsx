@@ -66,11 +66,11 @@ export const Route = createRootRoute({
                 <SkipLink />
                 <ScrollToTop />
                 <ConnectionStatusBanner />
-                <div className="min-h-screen bg-background">
+                <div className="flex min-h-dvh flex-col bg-background">
                   <Header />
                   <BlockedNotice />
                   <main
-                    className="outline-none"
+                    className="flex-1 outline-none"
                     id="main-content"
                     tabIndex={-1}
                   >

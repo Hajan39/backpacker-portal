@@ -40,7 +40,7 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
   if (!canSubmit) {
     return (
       <FeedbackPageSEO>
-        <div className="min-h-screen bg-card">
+        <div>
           {/* Hero Section */}
           <PageHeader
             description={t(
@@ -70,7 +70,7 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
 
   return (
     <FeedbackPageSEO>
-      <div className={`min-h-screen bg-card ${className}`}>
+      <div className={className}>
         {/* Hero Section */}
         <PageHeader
           description={t(
@@ -80,16 +80,14 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
           title={t("feedback.pageTitle", "Feedback")}
         />
 
-        <div className="mx-auto max-w-7xl px-4 py-8">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
           {/* Submit Form */}
-          <div className="mb-8 rounded-lg border border-border bg-card shadow-sm">
-            <div className="border-border border-b p-6 pb-3">
+          <div className="mb-6 rounded-xl border border-border bg-card shadow-xs">
+            <div className="p-4 sm:px-6">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  <div className="mb-2 flex items-center gap-2">
-                    <div className="flex h-5 w-5 items-center justify-center">
-                      <MessageSquare className="h-5 w-5 text-primary-text" />
-                    </div>
+                  <div className="flex min-h-9 items-center gap-2">
+                    <MessageSquare className="size-5 shrink-0 text-primary-text" />
                     <h2 className="font-semibold text-foreground text-xl">
                       {t("feedback.submitTitle", "Submit Feedback")}
                     </h2>
@@ -114,17 +112,9 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
                   )}
                 </Button>
               </div>
-              {showForm && (
-                <p className="text-muted-foreground text-sm">
-                  {t(
-                    "feedback.submitDescription",
-                    "Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions."
-                  )}
-                </p>
-              )}
             </div>
             {showForm && (
-              <div className="p-6">
+              <div className="px-4 pb-4 sm:px-6 sm:pb-6">
                 <FeedbackForm
                   onCancel={() => setShowForm(false)}
                   onSuccess={handleSubmitSuccess}

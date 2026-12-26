@@ -14,6 +14,7 @@ import { requestAuth } from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useCountries } from "@/hooks/use-location-data";
@@ -135,15 +136,20 @@ const EmployersPage: React.FC = () => {
   };
 
   return (
-    <PageLayout description={t("list.subtitle")} title={t("list.title")}>
+    <PageLayout
+      action={
+        // The empty page has the same button in the middle.
+        (filtered || data?.length !== 0) && (
+          <Button onClick={write}>{t("list.write")}</Button>
+        )
+      }
+      description={t("list.subtitle")}
+      title={t("list.title")}
+      useHeroMode={true}
+    >
       <SEOHead description={t("list.subtitle")} title={t("list.title")} />
-      <div className="mb-6">
-        <Button onClick={write} type="button" variant="primary">
-          {t("list.write")}
-        </Button>
-      </div>
       {isSessionReady && currentUser && <MyReviews userId={currentUser.id} />}
-      <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4 max-sm:[&>*:first-child]:col-span-2 max-sm:[&>*:last-child]:col-span-2">
         <FilterInput
           id="employer-search"
           label={t("list.searchLabel")}
@@ -169,13 +175,12 @@ const EmployersPage: React.FC = () => {
         />
         <div>
           <label
-            className="mb-2 block font-medium text-foreground text-sm"
+            className="mb-1 block font-medium text-foreground text-sm"
             htmlFor="employer-sort"
           >
             {t("list.sort")}
           </label>
-          <select
-            className="h-11 w-full rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
+          <NativeSelect
             id="employer-sort"
             onChange={(e) =>
               setSort(e.target.value === "rating" ? "rating" : "newest")
@@ -184,7 +189,7 @@ const EmployersPage: React.FC = () => {
           >
             <option value="newest">{t("list.sortNewest")}</option>
             <option value="rating">{t("list.sortRating")}</option>
-          </select>
+          </NativeSelect>
         </div>
       </div>
       {renderList()}

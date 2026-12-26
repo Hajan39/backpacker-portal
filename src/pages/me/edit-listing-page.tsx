@@ -138,7 +138,7 @@ const EditListingPage: React.FC = () => {
     return (
       <PageLayout title={t("listings.edit.title", "Edit Listing")}>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent>
             <div className="rounded-lg bg-danger-soft p-4 text-danger">
               {loadError.message}
             </div>
@@ -152,7 +152,7 @@ const EditListingPage: React.FC = () => {
     return (
       <PageLayout title={t("listings.edit.title", "Edit Listing")}>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent>
             <p className="text-center text-muted-foreground">
               {t("listings.detail.notFound", "Listing not found")}
             </p>
@@ -167,7 +167,7 @@ const EditListingPage: React.FC = () => {
     return (
       <PageLayout title={t("listings.edit.title", "Edit Listing")}>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent>
             <p className="text-center text-muted-foreground">
               {t(
                 "listings.edit.notOwner",

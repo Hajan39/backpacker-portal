@@ -8,6 +8,7 @@ import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
   type CheckStatus,
@@ -91,8 +92,7 @@ function CheckForm({
             </Field>
           ))}
           <Field label={t("list.country")}>
-            <select
-              className={fieldClass}
+            <NativeSelect
               onChange={(event) => set({ country: event.target.value })}
               required
               value={draft.country}
@@ -105,7 +105,7 @@ function CheckForm({
                     {countryName(code, i18n.language)}
                   </option>
                 ))}
-            </select>
+            </NativeSelect>
           </Field>
         </div>
         <Field hint={t("check.noteHint")} label={t("check.note")}>

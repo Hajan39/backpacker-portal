@@ -72,7 +72,7 @@ const CookiesPage: React.FC = () => {
 
   return (
     <CookiesPageSEO>
-      <div className="min-h-screen bg-background">
+      <div className="bg-background">
         <PageHeader
           badge={t("cookies.hero.badge")}
           description={t("cookies.hero.subtitle")}

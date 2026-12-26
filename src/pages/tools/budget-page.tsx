@@ -5,6 +5,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import { isFeatureEnabled } from "@/settings/features";
 import {
   type Amount,
@@ -33,9 +34,6 @@ import {
 } from "./facts";
 import { countryName, formatDay, formatMoney, formatPercent } from "./format";
 import { Sources } from "./sources";
-
-const SELECT =
-  "h-11 w-full rounded-md border border-input bg-card px-3 text-base";
 
 const parse = (text: string, max: number): Amount => {
   const value = Number(text.trim().replace(",", "."));
@@ -215,8 +213,7 @@ const BudgetPage: React.FC = () => {
               >
                 {t("fields.country")}
               </label>
-              <select
-                className={SELECT}
+              <NativeSelect
                 id="budget-country"
                 // Amounts are in one country's currency: start them afresh.
                 onChange={(e) =>
@@ -233,7 +230,7 @@ const BudgetPage: React.FC = () => {
                     {countryName(code, locale)}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </div>
             {regions.length > 0 && (
               <div className="min-w-0">
@@ -243,8 +240,7 @@ const BudgetPage: React.FC = () => {
                 >
                   {t(`region.${country}`)}
                 </label>
-                <select
-                  className={SELECT}
+                <NativeSelect
                   id="budget-region"
                   onChange={(e) =>
                     update((previous) => ({
@@ -263,7 +259,7 @@ const BudgetPage: React.FC = () => {
                       {name}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </div>
             )}
             {field("weeks")}

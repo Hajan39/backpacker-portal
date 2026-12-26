@@ -86,16 +86,12 @@ function Lists({ userId }: { userId: string }) {
 
   return (
     <div className="space-y-8">
-      <Button asChild>
-        <Link to="/rides/new">{t("offer")}</Link>
-      </Button>
-
       <section className="space-y-4">
         <h2 className="font-semibold text-foreground text-xl">
           {t("upcoming")}
         </h2>
         <form
-          className="grid gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-4 sm:items-end"
+          className="grid grid-cols-2 items-end gap-3 sm:grid-cols-4"
           onSubmit={submit}
         >
           <Field label={t("fromTown")}>
@@ -141,29 +137,25 @@ function Lists({ userId }: { userId: string }) {
         </State>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="font-semibold text-foreground text-xl">{t("mine")}</h2>
-        <State query={offered}>
-          {offered.data?.length === 0 ? (
-            <p className="text-muted-foreground">{t("noneMine")}</p>
-          ) : (
+      {(offered.isError || (offered.data?.length ?? 0) > 0) && (
+        <section className="space-y-3">
+          <h2 className="font-semibold text-foreground text-xl">{t("mine")}</h2>
+          <State query={offered}>
             <ul className="space-y-3">
               {offered.data?.map((ride) => (
                 <RideCard key={ride.id} ride={ride} />
               ))}
             </ul>
-          )}
-        </State>
-      </section>
+          </State>
+        </section>
+      )}
 
-      <section className="space-y-3">
-        <h2 className="font-semibold text-foreground text-xl">
-          {t("myRequests")}
-        </h2>
-        <State query={asked}>
-          {asked.data?.every((request) => !request.rides) ? (
-            <p className="text-muted-foreground">{t("noRequests")}</p>
-          ) : (
+      {(asked.isError || asked.data?.some((request) => request.rides)) && (
+        <section className="space-y-3">
+          <h2 className="font-semibold text-foreground text-xl">
+            {t("myRequests")}
+          </h2>
+          <State query={asked}>
             <ul className="space-y-3">
               {asked.data?.map(
                 (request) =>
@@ -177,9 +169,9 @@ function Lists({ userId }: { userId: string }) {
                   )
               )}
             </ul>
-          )}
-        </State>
-      </section>
+          </State>
+        </section>
+      )}
     </div>
   );
 }
@@ -202,7 +194,18 @@ const RidesPage: React.FC = () => {
   }
 
   return (
-    <PageLayout description={t("subtitle")} title={t("title")}>
+    <PageLayout
+      action={
+        currentUser && (
+          <Button asChild>
+            <Link to="/rides/new">{t("offer")}</Link>
+          </Button>
+        )
+      }
+      description={t("subtitle")}
+      title={t("title")}
+      useHeroMode={true}
+    >
       <SEOHead description={t("subtitle")} title={t("title")} />
       <div className="mx-auto max-w-3xl space-y-6">
         <SafetyNote>{t("safety")}</SafetyNote>

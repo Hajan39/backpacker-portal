@@ -166,9 +166,10 @@ const WatchesPage: React.FC = () => {
         title={t("watches:title")}
       />
       <div className="space-y-6">
+        {list}
         {ownerId && (
           <Card>
-            <CardContent className="space-y-2 pt-6">
+            <CardContent className="space-y-2">
               <h2 className="font-semibold text-foreground text-lg">
                 {t("watches:form.title")}
               </h2>
@@ -179,7 +180,6 @@ const WatchesPage: React.FC = () => {
             </CardContent>
           </Card>
         )}
-        {list}
       </div>
       <Dialog
         onOpenChange={(open) => !open && setChanging(null)}

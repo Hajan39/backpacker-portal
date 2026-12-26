@@ -39,7 +39,7 @@ export function MemberTrustCard({ userId }: { userId: string }) {
   const since = new Date(`${data.member_since}T12:00:00Z`);
   return (
     <Card data-testid="member-trust">
-      <CardContent className="space-y-4 pt-6">
+      <CardContent className="space-y-4">
         <h2 className="font-semibold text-foreground text-lg">
           {t("trust:trust.title")}
         </h2>
