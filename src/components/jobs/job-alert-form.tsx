@@ -30,18 +30,9 @@ function describe(t: TFunction, search: JobSearch, locale: string): string {
     .join(" · ");
 }
 
-function doneMessage(
-  t: TFunction,
-  status: SubscribeResult,
-  filtered: boolean
-): string {
+function doneMessage(t: TFunction, status: SubscribeResult): string {
   if (status === "already") {
-    return filtered
-      ? t(
-          "jobs.alert.updated",
-          "This address already gets the weekly email. To change its filters, unsubscribe using the link in the email and sign up again here."
-        )
-      : t("jobs.alert.already", "This address is already subscribed.");
+    return t("jobs.alert.already", "This address is already subscribed.");
   }
   if (status === "confirm") {
     return t("newsletter.confirm");
@@ -109,7 +100,7 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
       {done ? (
         <output className="mt-3 flex items-start gap-2 font-medium text-sm text-success">
           <CheckCircle2 aria-hidden="true" className="size-5 shrink-0" />
-          {doneMessage(t, status, Boolean(what))}
+          {doneMessage(t, status)}
         </output>
       ) : (
         <form

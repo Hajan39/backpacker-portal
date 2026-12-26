@@ -511,6 +511,42 @@ test("a block waits for the address of a deleted account", async ({
   ).toBe("0");
 });
 
+test("a link to a trip shows what it should, until it ends", async () => {
+  const owner = await member("Owner");
+  const { id } = await must(
+    owner.db
+      .from("travel_plans")
+      .insert({ owner_id: owner.id, title: "South", notes: "Friday" })
+      .select("id")
+      .single()
+  );
+  const secret = await must(
+    owner.db.rpc("create_plan_link", { p_plan: id, p_kind: "share", p_days: 7 })
+  );
+  const read = async (key: unknown) =>
+    (await anonymous().rpc("shared_trip", { p_secret: key })).data;
+  const seen = await read(secret);
+  // No numbers of accounts, no money, no people.
+  expect(Object.keys(seen).sort()).toEqual([
+    "by",
+    "changed_at",
+    "destinations",
+    "end_date",
+    "expires_at",
+    "notes",
+    "start_date",
+    "stops",
+    "title",
+  ]);
+  for (const wrong of [id, "", null, `${secret}0`, String(secret).toUpperCase()]) {
+    expect(await read(wrong)).toBeNull();
+  }
+  ask(
+    `update travel_plan_links set expires_at = now() - interval '1 minute' where plan_id = '${id}'`
+  );
+  expect(await read(secret)).toBeNull();
+});
+
 test("a photo is deleted for good, and only the one chosen", async ({
   browser,
 }) => {

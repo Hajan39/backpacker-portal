@@ -901,7 +901,6 @@
       "privacy": "Política de privacidad",
       "success": "Ya estás suscrito. Enviamos un correo por semana.",
       "already": "Esta dirección ya está suscrita.",
-      "updated": "Esta dirección ya recibe el correo semanal. Para cambiar sus filtros, date de baja con el enlace del correo y vuelve a suscribirte aquí.",
       "invalid": "Introduce un correo válido.",
       "error": "No ha funcionado. Inténtalo de nuevo."
     },
@@ -1832,7 +1831,7 @@
     "already": "Ya estás suscrito.",
     "error": "Introduce un correo válido e inténtalo de nuevo.",
     "subscribedWeekly": "Ya estás suscrito. Las alertas de trabajo se envían cada semana.",
-    "confirm": "Casi listo. Abre el correo que te enviamos y confirma tu dirección."
+    "confirm": "Si esta dirección aún no está suscrita, le hemos enviado un correo con un enlace. Ábrelo y confirma."
   },
   "install": {
     "title": "Instala Backpacker Portal",

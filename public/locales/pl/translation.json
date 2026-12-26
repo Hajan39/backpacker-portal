@@ -903,7 +903,6 @@
       "privacy": "Polityka prywatności",
       "success": "Subskrypcja aktywna. Piszemy raz w tygodniu.",
       "already": "Ten adres ma już subskrypcję.",
-      "updated": "Na ten adres już trafia cotygodniowy e-mail. Aby zmienić filtry, zrezygnuj przez link w e-mailu i zapisz się tutaj ponownie.",
       "invalid": "Wpisz prawidłowy adres e-mail.",
       "error": "Nie udało się. Spróbuj ponownie."
     },
@@ -1655,7 +1654,7 @@
     "already": "Subskrypcja jest już aktywna.",
     "error": "Podaj prawidłowy e-mail i spróbuj ponownie.",
     "subscribedWeekly": "Subskrypcja aktywna. Oferty pracy wysyłamy co tydzień.",
-    "confirm": "Prawie gotowe. Otwórz wysłaną przez nas wiadomość i potwierdź adres."
+    "confirm": "Jeśli ten adres nie jest jeszcze zapisany, wysłaliśmy na niego e-mail z linkiem. Otwórz go i potwierdź."
   },
   "install": {
     "title": "Zainstaluj Backpacker Portal",
