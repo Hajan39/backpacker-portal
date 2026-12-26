@@ -127,12 +127,18 @@ const SharedTripPage: React.FC = () => {
               )}
               {trip.budget.individual_costs && (
                 <div>
-                  <h3 className="font-medium text-sm">{t("finance.individualCosts")}</h3>
-                  <p className="whitespace-pre-line text-sm text-foreground">{trip.budget.individual_costs}</p>
+                  <h3 className="font-medium text-sm">
+                    {t("finance.individualCosts")}
+                  </h3>
+                  <p className="whitespace-pre-line text-foreground text-sm">
+                    {trip.budget.individual_costs}
+                  </p>
                 </div>
               )}
               {trip.budget.public_note && (
-                <p className="whitespace-pre-line text-sm text-foreground">{trip.budget.public_note}</p>
+                <p className="whitespace-pre-line text-foreground text-sm">
+                  {trip.budget.public_note}
+                </p>
               )}
               <p className="text-muted-foreground text-xs">
                 {t("finance.estimateDisclaimer")}
