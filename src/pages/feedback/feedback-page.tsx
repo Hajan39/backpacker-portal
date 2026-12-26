@@ -98,14 +98,6 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
                       {t("feedback.submitTitle", "Submit Feedback")}
                     </h2>
                   </div>
-                  {showForm && (
-                    <p className="text-muted-foreground text-sm">
-                      {t(
-                        "feedback.submitDescription",
-                        "Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions."
-                      )}
-                    </p>
-                  )}
                 </div>
                 <Button
                   className="flex shrink-0 items-center gap-2"
@@ -126,6 +118,14 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
                   )}
                 </Button>
               </div>
+              {showForm && (
+                <p className="text-muted-foreground text-sm">
+                  {t(
+                    "feedback.submitDescription",
+                    "Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions."
+                  )}
+                </p>
+              )}
             </div>
             {showForm && (
               <div className="p-6">

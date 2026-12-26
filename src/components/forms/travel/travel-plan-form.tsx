@@ -323,7 +323,7 @@ export function TravelPlanForm({
                   <span>{destination}</span>
                   <button
                     aria-label={`${t("common.remove", "Remove")} ${destination}`}
-                    className="text-primary hover:text-primary/80"
+                    className="-my-1 -mr-1 flex size-8 items-center justify-center text-primary hover:text-primary/80"
                     onClick={() => {
                       const current = values.destinations || [];
                       form.setFieldValue(

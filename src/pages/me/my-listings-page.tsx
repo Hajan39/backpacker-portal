@@ -218,7 +218,7 @@ const MyListingsPage: React.FC = () => {
           {!loading && (
             <>
               {/* Stats */}
-              <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-4">
+              <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
                 <div className="rounded-lg bg-card p-4 shadow">
                   <div className="text-muted-foreground text-sm">
                     {t("listings.stats.total", "Total")}

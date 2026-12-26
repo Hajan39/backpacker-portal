@@ -1,4 +1,5 @@
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Message } from "@/types/messages";
 
 type MessageBubbleProps = {
@@ -12,6 +13,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
   isMine,
   showDate = false,
 }) => {
+  const { i18n } = useTranslation();
   const messageDate = message.created_at
     ? new Date(message.created_at)
     : new Date();
@@ -20,7 +22,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
     <div>
       {showDate && (
         <div className="my-3 text-center text-muted-foreground text-xs">
-          {messageDate.toLocaleDateString(undefined, {
+          {messageDate.toLocaleDateString(i18n.resolvedLanguage, {
             weekday: "short",
             year: "numeric",
             month: "short",
@@ -47,7 +49,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
                 : "text-left text-muted-foreground"
             }`}
           >
-            {messageDate.toLocaleTimeString(undefined, {
+            {messageDate.toLocaleTimeString(i18n.resolvedLanguage, {
               hour: "2-digit",
               minute: "2-digit",
             })}

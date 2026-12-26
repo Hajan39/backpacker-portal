@@ -28,12 +28,12 @@ export const ConversationListItem: React.FC<ConversationListItemProps> = ({
     onClick={onClick}
     type="button"
   >
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between gap-2">
       <div className="truncate font-medium text-foreground text-sm">
         {participantName}
       </div>
       {isUnread && (
-        <span className="inline-flex h-2 w-2 rounded-full bg-primary" />
+        <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-primary" />
       )}
     </div>
     {topicTitle && (

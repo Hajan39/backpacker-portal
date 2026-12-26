@@ -15,6 +15,7 @@ import {
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BoostLink } from "@/components/boost/boost-link";
+import { TopBadge } from "@/components/boost/top-badge";
 import { CarSaleLink } from "@/components/car-sale/car-sale-link";
 import { readPrefill } from "@/components/car-sale/contract";
 import { PageLayout } from "@/components/common/page-layout";
@@ -264,25 +265,20 @@ const ListingDetailPage: React.FC = () => {
               </div>
             )}
             {listing.promoted_until && (
-              <Badge className="absolute top-4 right-4 bg-accent text-accent-foreground">
-                {t("listings.card.featured", "Promoted")}
-              </Badge>
+              <TopBadge className="absolute top-4 left-4" />
             )}
           </div>
 
           <div className="p-4 sm:p-6">
             {/* Header */}
-            <div className="mb-6 flex items-start justify-between">
-              <div className="min-w-0 flex-1">
-                <h1 className="mb-3 font-bold text-3xl text-foreground">
-                  {listing.title}
-                </h1>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline">
                     {getListingCategoryLabel(t, listing.category)}
                   </Badge>
                   {listing.condition && (
-                    <Badge variant="secondary">
+                    <Badge variant="outline">
                       {getListingConditionLabel(t, listing.condition)}
                     </Badge>
                   )}
@@ -293,7 +289,7 @@ const ListingDetailPage: React.FC = () => {
                   </Badge>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <ShareButton
                   contentType="listing"
                   id={listing.id}
@@ -317,15 +313,15 @@ const ListingDetailPage: React.FC = () => {
 
             {/* Price */}
             {isForSale && listing.sale && (
-              <div className="mb-6 rounded-lg bg-info-soft p-4">
+              <div className="mb-6 rounded-lg bg-muted p-4">
                 <div className="mb-1 text-muted-foreground text-sm">
                   {t("listings.detail.price", "Price")}
                 </div>
                 <PriceDisplay
                   amount={listing.sale.price}
-                  className="text-4xl text-primary"
+                  className="font-semibold text-3xl text-primary"
                   currency={listing.sale.currency as CurrencyCode}
-                  variant="native"
+                  locale={i18n.language}
                 />
               </div>
             )}
@@ -465,7 +461,7 @@ const ListingDetailPage: React.FC = () => {
                       </span>
                       <div className="mt-2 flex flex-wrap gap-2">
                         {listing.vehicle_details.equipment.map((item) => (
-                          <Badge key={item} variant="secondary">
+                          <Badge key={item} variant="outline">
                             {item}
                           </Badge>
                         ))}

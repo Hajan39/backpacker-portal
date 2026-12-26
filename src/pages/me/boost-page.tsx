@@ -8,7 +8,6 @@ import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { formatDay } from "@/pages/tools/format";
 import {
   type BoostOrder,
   checkBoostOrder,
@@ -98,7 +97,12 @@ const BoostPage: React.FC = () => {
           <div aria-live="polite" className="space-y-2">
             {until && (
               <p className="rounded-xl bg-success-soft p-4">
-                {t("active", { date: formatDay(until, i18n.resolvedLanguage) })}
+                {t("active", {
+                  date: new Date(until).toLocaleDateString(
+                    i18n.resolvedLanguage,
+                    { dateStyle: "long" }
+                  ),
+                })}
               </p>
             )}
             {!until && state && (

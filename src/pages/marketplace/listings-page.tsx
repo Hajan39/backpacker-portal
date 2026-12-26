@@ -87,7 +87,7 @@ type ListingsPageProps = {
 };
 
 const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
-  const { t } = useTranslation(
+  const { t, i18n } = useTranslation(
     mode === "rent" ? ["translation", "rentals"] : "translation"
   );
   const forRent = mode === "rent";
@@ -199,7 +199,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
         {
           label: t("listings.filters.minPrice", "Min Price"),
           value: filters.min_price
-            ? `${filters.min_price.toLocaleString()} ${filters.currency ?? "CZK"}`
+            ? `${filters.min_price.toLocaleString(i18n.language)} ${filters.currency ?? "CZK"}`
             : undefined,
           onRemove: () =>
             setFilters((prev) => {
@@ -210,7 +210,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
         {
           label: t("listings.filters.maxPrice", "Max Price"),
           value: filters.max_price
-            ? `${filters.max_price.toLocaleString()} ${filters.currency ?? "CZK"}`
+            ? `${filters.max_price.toLocaleString(i18n.language)} ${filters.currency ?? "CZK"}`
             : undefined,
           onRemove: () =>
             setFilters((prev) => {
@@ -231,7 +231,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
             }),
         },
       ],
-      [filters, searchQuery, t, categoryValue, conditionValue]
+      [filters, searchQuery, t, categoryValue, conditionValue, i18n.language]
     )
   );
 

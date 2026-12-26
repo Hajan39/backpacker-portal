@@ -20,6 +20,7 @@ type ConversationViewProps = {
   messageText: string;
   onMessageTextChange: (text: string) => void;
   onSend: () => void;
+  onBack: () => void;
 };
 
 export const ConversationView: React.FC<ConversationViewProps> = ({
@@ -35,13 +36,14 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
   messageText,
   onMessageTextChange,
   onSend,
+  onBack,
 }) => {
   const { t } = useTranslation();
   const isBlocked = useBlockedMembers().some(({ id }) => id === participantId);
 
   if (!conversation) {
     return (
-      <section className="rounded-lg border bg-card md:col-span-2">
+      <section className="rounded-lg border bg-card max-md:hidden md:col-span-2">
         <div className="p-6 text-muted-foreground text-sm">
           {t(
             "messages.pickConversation",
@@ -53,10 +55,11 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
   }
 
   return (
-    <section className="rounded-lg border bg-card md:col-span-2">
+    <section className="min-w-0 rounded-lg border bg-card md:col-span-2">
       <div className="flex h-[60vh] flex-col">
         <ConversationHeader
           conversation={conversation}
+          onBack={onBack}
           participantId={participantId}
           participantName={participantName}
           topicTitle={topicTitle}

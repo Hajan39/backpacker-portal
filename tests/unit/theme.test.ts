@@ -44,6 +44,9 @@ const TEXT = [
     [`${kind}-foreground`, kind],
     [`${kind}-foreground`, `${kind}-hover`],
   ]),
+  ["gold-foreground", "gold"],
+  ["foreground", "gold-soft"],
+  ["muted-foreground", "gold-soft"],
   ...["night", "night-soft"].flatMap((s) => [
     ["night-muted", s],
     ["night-primary", s],

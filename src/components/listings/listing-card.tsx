@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Calendar, Eye, ImageOff, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { BoostLink } from "@/components/boost/boost-link";
+import { TopBadge } from "@/components/boost/top-badge";
+import { cn } from "@/lib/utils";
 import { analyticsService } from "@/services/analytics/analytics-service";
 import { type CurrencyCode, formatPrice } from "@/utils/currency";
 import {
@@ -55,7 +57,10 @@ export function ListingCard({
 
   return (
     <div
-      className="overflow-hidden rounded-lg bg-card shadow transition-shadow hover:shadow-lg"
+      className={cn(
+        "overflow-hidden rounded-lg bg-card shadow transition-shadow hover:shadow-lg",
+        listing.promoted_until && "ring-2 ring-gold-line"
+      )}
       data-testid="vehicle-card"
     >
       {/* Image */}
@@ -83,9 +88,7 @@ export function ListingCard({
             </div>
           )}
           {listing.promoted_until && (
-            <Badge className="absolute top-2 right-2 bg-accent text-accent-foreground">
-              {t("listings.card.featured")}
-            </Badge>
+            <TopBadge className="absolute top-2 left-2" />
           )}
           <FavoriteButton
             className="absolute right-2 bottom-2"
@@ -113,7 +116,7 @@ export function ListingCard({
         <div className="mb-2 flex items-center gap-2">
           <Badge variant="outline">{categoryLabel}</Badge>
           {listing.condition && (
-            <Badge variant="secondary">
+            <Badge variant="outline">
               {getListingConditionLabel(t, listing.condition)}
             </Badge>
           )}
@@ -143,7 +146,7 @@ export function ListingCard({
         </p>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t pt-3">
           <div>
             {sale && listing.status === "for_sale" && (
               <PriceDisplay
@@ -183,7 +186,7 @@ export function ListingCard({
 
           {location && (
             <div className="flex items-center gap-1 text-muted-foreground text-sm">
-              <MapPin className="h-4 w-4" />
+              <MapPin aria-hidden="true" className="h-4 w-4 shrink-0" />
               <span>
                 {[location.city, location.country].filter(Boolean).join(", ")}
               </span>
@@ -220,14 +223,14 @@ export function ListingCard({
         {showActions && (
           <div className="mt-3 flex gap-2 border-t pt-3">
             <button
-              className="flex-1 rounded bg-primary-soft px-3 py-1.5 font-medium text-primary text-sm transition-colors hover:bg-primary-soft"
+              className="min-h-11 flex-1 rounded bg-primary-soft px-3 py-1.5 font-medium text-primary text-sm transition-colors hover:bg-primary-soft"
               onClick={() => onEdit?.(listing)}
               type="button"
             >
               {t("listings.card.edit")}
             </button>
             <Link
-              className="flex-1 rounded bg-muted px-3 py-1.5 text-center font-medium text-foreground text-sm transition-colors hover:bg-muted-strong"
+              className="flex min-h-11 flex-1 items-center justify-center rounded bg-muted px-3 py-1.5 font-medium text-foreground text-sm transition-colors hover:bg-muted-strong"
               params={{ listingId: listing.id }}
               to="/marketplace/listings/$listingId"
             >
@@ -235,7 +238,7 @@ export function ListingCard({
               {t("listings.card.view")}
             </Link>
             <button
-              className="rounded bg-danger-soft px-3 py-1.5 font-medium text-danger text-sm transition-colors hover:bg-danger-soft"
+              className="min-h-11 rounded bg-danger-soft px-3 py-1.5 font-medium text-danger text-sm transition-colors hover:bg-danger-soft"
               onClick={() => onDelete?.(listing)}
               type="button"
             >

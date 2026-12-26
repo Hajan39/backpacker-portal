@@ -14,6 +14,7 @@ or a pair below gets too little contrast.
 | `border`, `input`, `ring` | decorative lines, edges of fields, focus |
 | `primary` | evergreen: links, main buttons, what is selected |
 | `accent` | clay: a highlight, not a second main colour |
+| `gold` | paid adverts, and nothing else |
 | `success`, `warning`, `danger`, `info` | states |
 
 A coloured name has the same variants everywhere: `bg-X` with

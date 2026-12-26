@@ -412,6 +412,7 @@ function TagsInput({
     }
   };
 
+  const { t } = useTranslation();
   const handleRemoveTag = (tagToRemove: string) => {
     const newTags =
       field.state.value?.filter((tag) => tag !== tagToRemove) ?? [];
@@ -457,7 +458,8 @@ function TagsInput({
             >
               {tag}
               <button
-                className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-primary-line text-primary hover:bg-primary-line"
+                aria-label={`${t("common.remove", "Remove")}: ${tag}`}
+                className="-my-1 -mr-1 inline-flex size-8 items-center justify-center rounded-full text-base text-primary hover:bg-primary-line"
                 onClick={() => handleRemoveTag(tag)}
                 type="button"
               >

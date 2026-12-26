@@ -20,7 +20,7 @@ function Box({ listings }: { listings: ListingWithDetails[] }) {
   return (
     <section
       aria-labelledby="promoted-listings"
-      className="mb-8 rounded-2xl border border-accent-line bg-accent-soft p-4"
+      className="mb-8 rounded-2xl border border-gold-line bg-gold-soft p-4"
     >
       <h2
         className="font-semibold text-foreground text-lg"
