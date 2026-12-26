@@ -43,11 +43,6 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   const [activeConversationId, setActiveConversationId] = useState<
     string | null
   >(null);
-  const [lastReadAtByConversationId, setLastReadAtByConversationId] = useState<
-    Record<string, number>
-  >({});
-
-  const storageKey = currentUser ? `bp_lastRead_${currentUser.id}` : "";
 
   const {
     data: conversations = NO_CONVERSATIONS,
@@ -67,7 +62,6 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   useEffect(() => {
     if (!(isSessionReady && currentUser)) {
       setActiveConversationId(null);
-      setLastReadAtByConversationId({});
       return;
     }
     return MessagesService.subscribeConversations(currentUser, () => {
@@ -76,36 +70,6 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
       });
     });
   }, [currentUser, isSessionReady, queryClient]);
-
-  // Load last-read map from localStorage on user change
-  useEffect(() => {
-    if (!currentUser) {
-      setLastReadAtByConversationId({});
-      return;
-    }
-    try {
-      const raw = localStorage.getItem(storageKey);
-      setLastReadAtByConversationId(raw ? JSON.parse(raw) : {});
-    } catch {
-      setLastReadAtByConversationId({});
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser, storageKey]);
-
-  // Persist last-read map
-  useEffect(() => {
-    if (!currentUser) {
-      return;
-    }
-    try {
-      localStorage.setItem(
-        storageKey,
-        JSON.stringify(lastReadAtByConversationId)
-      );
-    } catch {
-      // ignore
-    }
-  }, [lastReadAtByConversationId, currentUser, storageKey]);
 
   // Also when a message arrives while the conversation is open.
   const activeIsUnread = conversations.some(
@@ -120,13 +84,6 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
     if (!(activeConversationId && currentUser)) {
       return;
     }
-    // Update localStorage for immediate UI feedback
-    setLastReadAtByConversationId((prev) => ({
-      ...prev,
-      [activeConversationId]: Date.now(),
-    }));
-
-    // Persist to database
     MessagesService.markAsRead(activeConversationId, currentUser).catch(
       (error) => {
         console.error("Failed to mark messages as read:", error);
@@ -135,51 +92,16 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [activeConversationId, currentUser, activeIsUnread]);
 
   const isUnread = useCallback(
-    (conversationId: string): boolean => {
-      if (!currentUser) {
-        return false;
-      }
-
-      const conv = conversations.find((c) => c.id === conversationId);
-      if (!conv) {
-        return false;
-      }
-
+    (conversationId: string): boolean =>
       // The open conversation is being read right now.
-      if (conversationId === activeConversationId) {
-        return false;
-      }
+      conversationId !== activeConversationId &&
       // The database knows it for every device of the member.
-      if (Array.isArray(conv.unread_by)) {
-        return conv.unread_by.includes(currentUser.id);
-      }
-
-      // Fallback: use localStorage timestamp comparison
-      // This handles cases where unread_by might not be set yet or for backwards compatibility
-      const lastMsgMs = conv.last_message_at
-        ? new Date(conv.last_message_at).getTime()
-        : 0;
-      const lastReadMs = lastReadAtByConversationId[conversationId] ?? 0;
-      // Unread only for the recipient: if last message exists, is newer than last-read, and sender != current user
-      const isRecipient =
-        currentUser &&
-        conv.last_message_sender_id &&
-        conv.last_message_sender_id !== currentUser.id;
-
-      const result =
-        Boolean(conv.last_message) &&
-        lastMsgMs > lastReadMs &&
-        Boolean(isRecipient);
-
-      // Debug logging for unread calculation
-      return result;
-    },
-    [
-      conversations,
-      currentUser,
-      lastReadAtByConversationId,
-      activeConversationId,
-    ]
+      conversations.some(
+        (c) =>
+          c.id === conversationId &&
+          c.unread_by?.includes(currentUser?.id ?? "")
+      ),
+    [conversations, currentUser, activeConversationId]
   );
 
   const unreadCount = useMemo(() => {
