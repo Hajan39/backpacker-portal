@@ -215,7 +215,7 @@ const TravelPlanDetailPage: React.FC = () => {
           {isMember && (
             <Section title={tt("finance.title")}>
               <TripFinances
-                canEdit={isOwner || role === "editor"}
+                canEdit={isOwner}
                 planId={plan.id}
               />
             </Section>
