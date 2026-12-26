@@ -2216,6 +2216,7 @@
     "content_hidden": "Skryli jsme {{title}}. Důvod: {{reason}}. Nesouhlasíte? Napište nám.",
     "content_restored": "{{title}} je zase na webu",
     "content_released": "{{title}} už není skryté a můžete to znovu zveřejnit",
+    "photos_removed": "Smazali jsme fotky u {{title}}. Důvod: {{reason}}. Nesouhlasíte? Napište nám.",
     "account_blocked": "Váš účet je zablokovaný. Důvod: {{reason}}. Nesouhlasíte? Napište nám.",
     "account_unblocked": "Váš účet je odblokovaný",
     "profile_cleaned": "Smazali jsme část vašeho profilu. Důvod: {{reason}}",

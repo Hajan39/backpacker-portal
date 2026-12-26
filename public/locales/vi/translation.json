@@ -1909,6 +1909,7 @@
     "content_hidden": "Chúng tôi đã ẩn {{title}}. Lý do: {{reason}}. Nếu bạn không đồng ý, hãy viết cho chúng tôi.",
     "content_restored": "{{title}} đã trở lại trang web",
     "content_released": "{{title}} không còn bị ẩn, bạn có thể đăng lại",
+    "photos_removed": "Chúng tôi đã xóa ảnh của {{title}}. Lý do: {{reason}}. Nếu bạn không đồng ý, hãy viết cho chúng tôi.",
     "account_blocked": "Tài khoản của bạn bị khóa. Lý do: {{reason}}. Nếu bạn không đồng ý, hãy viết cho chúng tôi.",
     "account_unblocked": "Tài khoản của bạn đã được mở khóa",
     "profile_cleaned": "Chúng tôi đã xóa một phần hồ sơ của bạn. Lý do: {{reason}}",

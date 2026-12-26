@@ -51,6 +51,8 @@ export const notificationTexts: Record<string, Texts> = {
       "Skryli jsme {{title}}. Důvod: {{reason}}. Nesouhlasíte? Napište nám.",
     content_restored: "{{title}} je zase na webu",
     content_released: "{{title}} už není skryté a můžete to znovu zveřejnit",
+    photos_removed:
+      "Smazali jsme fotky u {{title}}. Důvod: {{reason}}. Nesouhlasíte? Napište nám.",
     account_blocked:
       "Váš účet je zablokovaný. Důvod: {{reason}}. Nesouhlasíte? Napište nám.",
     account_unblocked: "Váš účet je odblokovaný",
@@ -122,6 +124,8 @@ export const notificationTexts: Record<string, Texts> = {
     content_restored: "„{{title}}“ ist wieder auf der Website",
     content_released:
       "„{{title}}“ ist nicht mehr ausgeblendet, du kannst es wieder veröffentlichen",
+    photos_removed:
+      "Wir haben Fotos bei „{{title}}“ gelöscht. Grund: {{reason}}. Nicht einverstanden? Schreib uns.",
     account_blocked:
       "Dein Konto ist gesperrt. Grund: {{reason}}. Nicht einverstanden? Schreib uns.",
     account_unblocked: "Dein Konto ist nicht mehr gesperrt",
@@ -188,6 +192,8 @@ export const notificationTexts: Record<string, Texts> = {
       "We hid {{title}}. Reason: {{reason}}. If you disagree, write to us.",
     content_restored: "{{title}} is back on the site",
     content_released: "{{title}} is no longer hidden, you can publish it again",
+    photos_removed:
+      "We deleted photos of {{title}}. Reason: {{reason}}. If you disagree, write to us.",
     account_blocked:
       "Your account is blocked. Reason: {{reason}}. If you disagree, write to us.",
     account_unblocked: "Your account is no longer blocked",
@@ -253,6 +259,8 @@ export const notificationTexts: Record<string, Texts> = {
       "Hemos ocultado {{title}}. Motivo: {{reason}}. Si no estás de acuerdo, escríbenos.",
     content_restored: "{{title}} vuelve a estar en el sitio",
     content_released: "{{title}} ya no está oculto, puedes volver a publicarlo",
+    photos_removed:
+      "Hemos eliminado fotos de {{title}}. Motivo: {{reason}}. Si no estás de acuerdo, escríbenos.",
     account_blocked:
       "Tu cuenta está bloqueada. Motivo: {{reason}}. Si no estás de acuerdo, escríbenos.",
     account_unblocked: "Tu cuenta ya no está bloqueada",
@@ -323,6 +331,8 @@ export const notificationTexts: Record<string, Texts> = {
       "Nous avons masqué {{title}}. Motif : {{reason}}. Pas d'accord ? Écris-nous.",
     content_restored: "{{title}} est de retour sur le site",
     content_released: "{{title}} n'est plus masqué, tu peux le republier",
+    photos_removed:
+      "Nous avons supprimé des photos de {{title}}. Motif : {{reason}}. Pas d'accord ? Écris-nous.",
     account_blocked:
       "Ton compte est bloqué. Motif : {{reason}}. Pas d'accord ? Écris-nous.",
     account_unblocked: "Ton compte n'est plus bloqué",
@@ -397,6 +407,8 @@ export const notificationTexts: Record<string, Texts> = {
       "Abbiamo nascosto {{title}}. Motivo: {{reason}}. Se non sei d'accordo, scrivici.",
     content_restored: "{{title}} è di nuovo sul sito",
     content_released: "{{title}} non è più nascosto, puoi pubblicarlo di nuovo",
+    photos_removed:
+      "Abbiamo eliminato delle foto di {{title}}. Motivo: {{reason}}. Se non sei d'accordo, scrivici.",
     account_blocked:
       "Il tuo account è bloccato. Motivo: {{reason}}. Se non sei d'accordo, scrivici.",
     account_unblocked: "Il tuo account non è più bloccato",
@@ -466,6 +478,8 @@ export const notificationTexts: Record<string, Texts> = {
     content_restored: "「{{title}}」がサイトに再び表示されました",
     content_released:
       "「{{title}}」の非表示が解除されました。もう一度公開できます",
+    photos_removed:
+      "「{{title}}」の写真を削除しました。理由：{{reason}}。異議がある場合はご連絡ください。",
     account_blocked:
       "アカウントが停止されています。理由：{{reason}}。異議がある場合はご連絡ください。",
     account_unblocked: "アカウントの停止が解除されました",
@@ -531,6 +545,8 @@ export const notificationTexts: Record<string, Texts> = {
       "{{title}} 게시물을 숨겼습니다. 사유: {{reason}}. 동의하지 않으면 저희에게 문의해 주세요.",
     content_restored: "{{title}} 게시물이 다시 표시됩니다",
     content_released: "{{title}} 숨김이 해제되어 다시 게시할 수 있습니다",
+    photos_removed:
+      "{{title}} 게시물의 사진을 삭제했습니다. 사유: {{reason}}. 동의하지 않으면 저희에게 문의해 주세요.",
     account_blocked:
       "계정이 차단되었습니다. 사유: {{reason}}. 동의하지 않으면 저희에게 문의해 주세요.",
     account_unblocked: "계정 차단이 해제되었습니다",
@@ -599,6 +615,8 @@ export const notificationTexts: Record<string, Texts> = {
     content_restored: "{{title}} staat weer op de site",
     content_released:
       "{{title}} is niet meer verborgen, je kunt het weer publiceren",
+    photos_removed:
+      "We hebben foto's van {{title}} verwijderd. Reden: {{reason}}. Niet mee eens? Schrijf ons.",
     account_blocked:
       "Je account is geblokkeerd. Reden: {{reason}}. Niet mee eens? Schrijf ons.",
     account_unblocked: "Je account is niet meer geblokkeerd",
@@ -671,6 +689,8 @@ export const notificationTexts: Record<string, Texts> = {
     content_restored: "{{title}} znów jest na stronie",
     content_released:
       "{{title}} nie jest już ukryte, możesz opublikować to ponownie",
+    photos_removed:
+      "Usunęliśmy zdjęcia: {{title}}. Powód: {{reason}}. Nie zgadzasz się? Napisz do nas.",
     account_blocked:
       "Twoje konto jest zablokowane. Powód: {{reason}}. Nie zgadzasz się? Napisz do nas.",
     account_unblocked: "Twoje konto nie jest już zablokowane",
@@ -737,6 +757,8 @@ export const notificationTexts: Record<string, Texts> = {
       "Ocultámos {{title}}. Motivo: {{reason}}. Se não concordas, escreve-nos.",
     content_restored: "{{title}} está de volta ao site",
     content_released: "{{title}} já não está oculto, podes voltar a publicá-lo",
+    photos_removed:
+      "Eliminámos fotos de {{title}}. Motivo: {{reason}}. Se não concordas, escreve-nos.",
     account_blocked:
       "A tua conta está bloqueada. Motivo: {{reason}}. Se não concordas, escreve-nos.",
     account_unblocked: "A tua conta já não está bloqueada",
@@ -804,6 +826,8 @@ export const notificationTexts: Record<string, Texts> = {
     content_restored: "«{{title}}» снова на сайте",
     content_released:
       "«{{title}}» больше не скрыто, вы можете опубликовать это снова",
+    photos_removed:
+      "Мы удалили фотографии: «{{title}}». Причина: {{reason}}. Не согласны? Напишите нам.",
     account_blocked:
       "Ваш аккаунт заблокирован. Причина: {{reason}}. Не согласны? Напишите нам.",
     account_unblocked: "Ваш аккаунт разблокирован",
@@ -867,6 +891,8 @@ export const notificationTexts: Record<string, Texts> = {
       "เราซ่อน {{title}} แล้ว เหตุผล: {{reason}} หากไม่เห็นด้วย เขียนถึงเราได้",
     content_restored: "{{title}} กลับมาแสดงบนเว็บไซต์แล้ว",
     content_released: "{{title}} ไม่ถูกซ่อนแล้ว คุณเผยแพร่ใหม่ได้",
+    photos_removed:
+      "เราลบรูปภาพของ {{title}} แล้ว เหตุผล: {{reason}} หากไม่เห็นด้วย เขียนถึงเราได้",
     account_blocked: "บัญชีของคุณถูกระงับ เหตุผล: {{reason}} หากไม่เห็นด้วย เขียนถึงเราได้",
     account_unblocked: "บัญชีของคุณไม่ถูกระงับแล้ว",
     profile_cleaned: "เราลบบางส่วนของโปรไฟล์คุณ เหตุผล: {{reason}}",
@@ -930,6 +956,8 @@ export const notificationTexts: Record<string, Texts> = {
       "{{title}} gizlendi. Neden: {{reason}}. Katılmıyorsan bize yaz.",
     content_restored: "{{title}} yeniden sitede",
     content_released: "{{title}} artık gizli değil, yeniden yayımlayabilirsin",
+    photos_removed:
+      "{{title}} fotoğrafları silindi. Neden: {{reason}}. Katılmıyorsan bize yaz.",
     account_blocked:
       "Hesabın engellendi. Neden: {{reason}}. Katılmıyorsan bize yaz.",
     account_unblocked: "Hesabının engeli kaldırıldı",
@@ -996,6 +1024,8 @@ export const notificationTexts: Record<string, Texts> = {
       "Chúng tôi đã ẩn {{title}}. Lý do: {{reason}}. Nếu bạn không đồng ý, hãy viết cho chúng tôi.",
     content_restored: "{{title}} đã trở lại trang web",
     content_released: "{{title}} không còn bị ẩn, bạn có thể đăng lại",
+    photos_removed:
+      "Chúng tôi đã xóa ảnh của {{title}}. Lý do: {{reason}}. Nếu bạn không đồng ý, hãy viết cho chúng tôi.",
     account_blocked:
       "Tài khoản của bạn bị khóa. Lý do: {{reason}}. Nếu bạn không đồng ý, hãy viết cho chúng tôi.",
     account_unblocked: "Tài khoản của bạn đã được mở khóa",
@@ -1060,6 +1090,8 @@ export const notificationTexts: Record<string, Texts> = {
       "我们隐藏了“{{title}}”。原因：{{reason}}。如有异议，请联系我们。",
     content_restored: "“{{title}}”已恢复显示",
     content_released: "“{{title}}”已取消隐藏，你可以重新发布",
+    photos_removed:
+      "我们删除了“{{title}}”的照片。原因：{{reason}}。如有异议，请联系我们。",
     account_blocked:
       "你的账号已被封禁。原因：{{reason}}。如有异议，请联系我们。",
     account_unblocked: "你的账号已解封",

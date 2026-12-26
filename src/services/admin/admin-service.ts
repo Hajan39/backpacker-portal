@@ -166,6 +166,38 @@ export async function restoreContent(type: string, id: string) {
   deliverNotifications();
 }
 
+/** The database says which files; the storage asks it again for each. */
+async function deleteFiles() {
+  const files = result(await supabase.rpc("admin_photos_to_delete"));
+  for (const bucket of new Set(files.map((file) => file.bucket))) {
+    const names = files
+      .filter((file) => file.bucket === bucket)
+      .map(({ name }) => name);
+    const { data, error } = await supabase.storage.from(bucket).remove(names);
+    if (error || data.length < names.length) {
+      throw new Error("files_left");
+    }
+  }
+}
+
+export async function removePhotos(
+  type: string,
+  id: string,
+  photos: string[],
+  reason: string
+) {
+  check(
+    await supabase.rpc("admin_remove_photos", {
+      p_type: type,
+      p_id: id,
+      p_photos: photos,
+      p_reason: reason,
+    })
+  );
+  deliverNotifications();
+  await deleteFiles();
+}
+
 export async function blockMember(
   id: string,
   block: { reason: string; days?: number; note: string; hideContent: boolean }
@@ -217,6 +249,9 @@ export async function cleanProfile(
     })
   );
   deliverNotifications();
+  if (parts.includes("picture")) {
+    await deleteFiles();
+  }
 }
 
 export const getMessages = async (status: string, page: number) =>

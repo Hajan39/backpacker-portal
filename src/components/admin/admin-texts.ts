@@ -48,6 +48,8 @@ const PROBLEMS: Record<string, string> = {
   is_admin: "Správce nejde zablokovat. Nejdřív mu odeberte práva.",
   not_trusted:
     "Správcem se může stát jen člen s potvrzenou adresou a bez blokace.",
+  files_left:
+    "Fotky zmizely z webu, ale soubory se smazat nepovedlo. Smažou se s příštím mazáním fotek.",
   days: "Délka blokace je 1 až 365 dní.",
 };
 

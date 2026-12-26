@@ -73,6 +73,7 @@ const answers: Record<string, unknown> = {
       link: "/travel-logs/1",
       reason: null,
       total: 1,
+      photos: ["https://example.com/1.jpg", "https://example.com/2.jpg"],
     },
   ],
   admin_messages: [
@@ -169,6 +170,34 @@ for (const [path, title, text] of pages) {
     expect(await problems(page)).toEqual([]);
   });
 }
+
+test("photos are chosen before they are deleted", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page, "ADMIN");
+  let body: unknown;
+  await page.route("**/rpc/admin_remove_photos", (route) => {
+    body = route.request().postDataJSON();
+    return route.fulfill({ status: 204 });
+  });
+  await page.route("**/rpc/admin_photos_to_delete", (route) =>
+    route.fulfill({ json: [{ bucket: "profiles", name: "a/1.jpg" }] })
+  );
+  // The storage deleted nothing, so nobody is told that it did.
+  await page.route("**/storage/v1/object/profiles", (route) =>
+    route.fulfill({ json: [] })
+  );
+  await page.goto("/admin/content?type=listing");
+  await page.getByRole("button", { name: "Smazat fotky" }).click();
+  await page.getByLabel("Častý důvod").selectOption({ index: 1 });
+  const send = page.getByRole("button", { name: "Smazat vybrané fotky" });
+  await expect(send).toBeDisabled();
+  await page.getByRole("checkbox", { name: "Fotka 2" }).check();
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320);
+  expect(await problems(page)).toEqual([]);
+  await send.click();
+  await expect(page.getByText("soubory se smazat nepovedlo")).toBeVisible();
+  expect(body).toMatchObject({ p_photos: ["https://example.com/2.jpg"] });
+});
 
 test("a member is sent away from the administration", async ({ page }) => {
   await open(page, "USER");

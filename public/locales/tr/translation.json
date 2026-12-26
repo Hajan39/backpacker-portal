@@ -1909,6 +1909,7 @@
     "content_hidden": "{{title}} gizlendi. Neden: {{reason}}. Katılmıyorsan bize yaz.",
     "content_restored": "{{title}} yeniden sitede",
     "content_released": "{{title}} artık gizli değil, yeniden yayımlayabilirsin",
+    "photos_removed": "{{title}} fotoğrafları silindi. Neden: {{reason}}. Katılmıyorsan bize yaz.",
     "account_blocked": "Hesabın engellendi. Neden: {{reason}}. Katılmıyorsan bize yaz.",
     "account_unblocked": "Hesabının engeli kaldırıldı",
     "profile_cleaned": "Profilinin bir bölümünü kaldırdık. Neden: {{reason}}",

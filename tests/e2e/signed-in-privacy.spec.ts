@@ -121,6 +121,13 @@ test("functions for members refuse everybody else", async () => {
       p_parts: ["bio"],
       p_reason: "because",
     },
+    admin_remove_photos: {
+      p_type: "story",
+      p_id: NOBODY,
+      p_photos: ["x"],
+      p_reason: "because",
+    },
+    admin_photos_to_delete: {},
     admin_messages: {},
     admin_set_message: { p_id: NOBODY, p_status: "read" },
     admin_feedback: {},

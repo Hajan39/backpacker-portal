@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AdminPage } from "@/components/admin/admin-page";
 import { czechTime, problemOf } from "@/components/admin/admin-texts";
+import { PhotoPicker } from "@/components/admin/photo-picker";
 import { ReasonForm } from "@/components/admin/reason-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -151,7 +152,11 @@ function ReportItem({ report }: { report: Report }) {
                 {EVIDENCE[name] ?? name}
               </dt>
               <dd className="wrap-anywhere whitespace-pre-line">
-                {Array.isArray(value) ? value.join("\n") : String(value)}
+                {name === "photos" && Array.isArray(value) ? (
+                  <PhotoPicker photos={value.map(String)} />
+                ) : (
+                  [value].flat().join("\n")
+                )}
               </dd>
             </div>
           ))}

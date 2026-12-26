@@ -10,10 +10,12 @@ import {
   type ContentType,
   findContent,
   hideContent,
+  removePhotos,
   restoreContent,
 } from "@/services/admin/admin-service";
 import { ListState, Pager } from "./admin-page";
 import { czechTime, problemOf, STATE_NAMES } from "./admin-texts";
+import { PhotoPicker } from "./photo-picker";
 import { ReasonForm } from "./reason-form";
 
 const PAGE = 25;
@@ -26,7 +28,9 @@ const LOOK: Record<string, string> = {
 
 function Item({ item, type }: { item: ContentItem; type: ContentType }) {
   const queryClient = useQueryClient();
-  const [asking, setAsking] = useState(false);
+  const [asking, setAsking] = useState<"hide" | "photos" | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
+  const photos = item.photos ?? [];
   const reload = () => {
     for (const key of ["admin-content", "admin-overview", "admin-member"]) {
       queryClient.invalidateQueries({ queryKey: [key] });
@@ -35,6 +39,12 @@ function Item({ item, type }: { item: ContentItem; type: ContentType }) {
   const hide = useMutation({
     mutationFn: (reason: string) => hideContent(type, item.id, reason),
     onSuccess: reload,
+  });
+  const remove = useMutation({
+    mutationFn: (reason: string) => removePhotos(type, item.id, picked, reason),
+    // Also after a failure: the photos may be off the site already.
+    onSettled: reload,
+    onSuccess: () => setAsking(null),
   });
   const restore = useMutation({
     mutationFn: () => restoreContent(type, item.id),
@@ -80,11 +90,32 @@ function Item({ item, type }: { item: ContentItem; type: ContentType }) {
           {problemOf(restore.error)}
         </p>
       )}
-      {asking ? (
+      {photos.length > 0 && (
+        <PhotoPicker
+          onChange={asking === "photos" ? setPicked : undefined}
+          photos={photos}
+          picked={picked}
+        />
+      )}
+      {asking === "photos" && (
+        <ReasonForm
+          action="Smazat vybrané fotky"
+          disabled={picked.length === 0}
+          error={remove.error}
+          onCancel={() => setAsking(null)}
+          onSubmit={(reason) => remove.mutate(reason)}
+          pending={remove.isPending}
+        >
+          <p className="text-sm">
+            Vyberte fotky nahoře. Smažou se z webu i z úložiště a vrátit nejdou.
+          </p>
+        </ReasonForm>
+      )}
+      {asking === "hide" && (
         <ReasonForm
           action="Skrýt"
           error={hide.error}
-          onCancel={() => setAsking(false)}
+          onCancel={() => setAsking(null)}
           onSubmit={(reason) => hide.mutate(reason)}
           pending={hide.isPending}
         >
@@ -94,15 +125,29 @@ function Item({ item, type }: { item: ContentItem; type: ContentType }) {
             </p>
           )}
         </ReasonForm>
-      ) : (
+      )}
+      {asking === null && (
         <div className="flex flex-wrap items-center gap-2">
           {item.state !== "hidden" && (
             <Button
-              onClick={() => setAsking(true)}
+              onClick={() => setAsking("hide")}
               type="button"
               variant="destructive"
             >
               Skrýt
+            </Button>
+          )}
+          {photos.length > 0 && (
+            <Button
+              onClick={() => {
+                remove.reset();
+                setPicked(photos.length === 1 ? photos : []);
+                setAsking("photos");
+              }}
+              type="button"
+              variant="outline"
+            >
+              Smazat fotky
             </Button>
           )}
           {item.state === "hidden" && type !== "ride" && (

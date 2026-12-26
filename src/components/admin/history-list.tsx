@@ -12,6 +12,7 @@ const ACTIONS: Record<string, string> = {
   role_changed: "Změna práv",
   profile_cleaned: "Vyčištěný profil",
   hidden: "Skryto",
+  photos_removed: "Smazané fotky",
   restored: "Vráceno na web",
   report_open: "Nahlášení znovu otevřeno",
   report_escalated: "Nahlášení odloženo k rozhodnutí",

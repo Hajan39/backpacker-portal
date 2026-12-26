@@ -1909,6 +1909,7 @@
     "content_hidden": "{{title}} 게시물을 숨겼습니다. 사유: {{reason}}. 동의하지 않으면 저희에게 문의해 주세요.",
     "content_restored": "{{title}} 게시물이 다시 표시됩니다",
     "content_released": "{{title}} 숨김이 해제되어 다시 게시할 수 있습니다",
+    "photos_removed": "{{title}} 게시물의 사진을 삭제했습니다. 사유: {{reason}}. 동의하지 않으면 저희에게 문의해 주세요.",
     "account_blocked": "계정이 차단되었습니다. 사유: {{reason}}. 동의하지 않으면 저희에게 문의해 주세요.",
     "account_unblocked": "계정 차단이 해제되었습니다",
     "profile_cleaned": "프로필 일부를 삭제했습니다. 사유: {{reason}}",
