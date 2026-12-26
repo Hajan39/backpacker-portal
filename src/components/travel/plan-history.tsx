@@ -59,7 +59,8 @@ export function PlanHistory({ planId }: { planId: string }) {
               {nameOf(change.actor_id)}
             </span>
             <br />
-            {t(`did.${change.action}`)}: {change.subject}
+            {t(`did.${change.action}`)}
+            {change.subject && `: ${change.subject}`}
             {change.fields.length > 0 &&
               ` (${change.fields.map((field) => t(FIELDS[field] ?? field)).join(", ")})`}
           </li>

@@ -21,7 +21,7 @@
   "linkKind": "Wofür",
   "share": "Zum Lesen, für jemanden, dem du vertraust",
   "invite": "Zum Mitmachen",
-  "shareHint": "Funktioniert ohne Konto und zeigt Titel, Daten, Ziele, Notizen und Stopps. Kosten, Links der Stopps, Personen und der Notfallkontakt fehlen.",
+  "shareHint": "Funktioniert ohne Konto und zeigt Titel, Daten, Ziele, Notizen und Stopps. Kosten, Links der Stopps, Personen und der Notfallkontakt fehlen. Budget und Mitfahrten zeigt er nur, wenn du es dort einschaltest.",
   "inviteHint": "Wer den Link hat, kann nach der Anmeldung mitmachen. Schick ihn nur den Leuten, die du meinst.",
   "days": "Gültig für",
   "createLink": "Link erstellen",
@@ -43,7 +43,10 @@
     "member_role": "Rolle geändert",
     "member_removed": "Person entfernt",
     "member_joined": "Über Link beigetreten",
-    "member_left": "Plan verlassen"
+    "member_left": "Plan verlassen",
+    "budget_changed": "Budget geändert",
+    "ride_added": "Mitfahrt hinzugefügt",
+    "ride_removed": "Mitfahrt entfernt"
   },
   "contact": "Notfallkontakt",
   "contactHint": "Nur du siehst ihn. Wir rufen diese Person nie an und schreiben ihr nicht; teile einen Link mit ihr, damit sie deinen Plan kennt.",
@@ -62,5 +65,38 @@
   "joinSignIn": "Melde dich an, um die Einladung zu sehen.",
   "join": "Beim Plan mitmachen",
   "planChanged": "Der Plan wurde inzwischen geändert, deshalb wurde nichts gespeichert. Lade die Seite neu.",
-  "visibilityHint": "Ein öffentlicher Plan zeigt allen seine Stopps mit Kosten und Links. Die Personen darin sind nicht zu sehen."
+  "visibilityHint": "Ein öffentlicher Plan zeigt allen seine Stopps mit Kosten und Links. Die Personen darin sind nicht zu sehen.",
+  "budget": {
+    "title": "Reisebudget",
+    "hint": "Klärt das Geld, bevor ihr losfahrt.",
+    "none": "Es gibt noch kein Budget. Schreiben kann es, wem der Plan gehört.",
+    "add": "Budget schreiben",
+    "total": "Gesamt für alle",
+    "perPerson": "Pro Person",
+    "split": "Wie ihr teilt",
+    "equal": "Zu gleichen Teilen",
+    "own": "Jede Person zahlt selbst",
+    "agreed": "Nach Absprache",
+    "sharedCosts": "Was ihr zusammen zahlt",
+    "ownCosts": "Was jede Person selbst zahlt",
+    "deposit": "Anzahlung",
+    "depositDue": "Anzahlung bis",
+    "settling": "Wie ihr abrechnet",
+    "settlingHint": "Das sehen nur die Personen im Plan. Ein Link zeigt es nie.",
+    "note": "Notiz",
+    "inLinks": "Budget in Leselinks zeigen",
+    "inLinksHint": "Wer den Link hat, sieht hier alles außer der Abrechnung.",
+    "badAmount": "Gib einen Betrag ein, zum Beispiel 1200 oder 49,90.",
+    "estimate": "Eine Schätzung aus dem Plan. Über diese Seite wird nichts bezahlt."
+  },
+  "ride": {
+    "add": "Mitfahrt hinzufügen",
+    "none": "Noch keine Mitfahrt. Füge eine hinzu, dann sehen alle im Plan Zeit und Preis.",
+    "added": "Im Plan",
+    "remove": "Aus dem Plan nehmen: {{route}}",
+    "gone": "Diese Mitfahrt ist nicht mehr verfügbar.",
+    "over": "Diese Mitfahrt ist vorbei.",
+    "inLinks": "In Leselinks zeigen",
+    "pay": "Die Bezahlung klärt ihr direkt mit der Person am Steuer."
+  }
 }

@@ -21,7 +21,7 @@
   "linkKind": "Waarvoor",
   "share": "Om te lezen, voor iemand die je vertrouwt",
   "invite": "Om mee te doen",
-  "shareHint": "Werkt zonder account en toont titel, data, bestemmingen, notities en stops. Geen kosten, links van stops, mensen of noodcontact.",
+  "shareHint": "Werkt zonder account en toont titel, data, bestemmingen, notities en stops. Geen kosten, links van stops, mensen of noodcontact. Het budget en de ritten staan er alleen in als je dat daar aanzet.",
   "inviteHint": "Wie de link heeft, kan na het inloggen meedoen. Stuur hem alleen naar de mensen die je bedoelt.",
   "days": "Geldig",
   "createLink": "Link maken",
@@ -43,7 +43,10 @@
     "member_role": "Rol gewijzigd",
     "member_removed": "Persoon verwijderd",
     "member_joined": "Via een link erbij gekomen",
-    "member_left": "Plan verlaten"
+    "member_left": "Plan verlaten",
+    "budget_changed": "Budget gewijzigd",
+    "ride_added": "Rit toegevoegd",
+    "ride_removed": "Rit verwijderd"
   },
   "contact": "Noodcontact",
   "contactHint": "Alleen jij ziet dit. We bellen of schrijven deze persoon nooit; deel een link zodat die je plan kent.",
@@ -62,5 +65,38 @@
   "joinSignIn": "Log in om de uitnodiging te zien.",
   "join": "Meedoen",
   "planChanged": "Het plan is intussen gewijzigd, dus er is niets opgeslagen. Laad de pagina opnieuw.",
-  "visibilityHint": "Een openbaar plan toont iedereen de stops, met kosten en links. De mensen erin zijn niet te zien."
+  "visibilityHint": "Een openbaar plan toont iedereen de stops, met kosten en links. De mensen erin zijn niet te zien.",
+  "budget": {
+    "title": "Reisbudget",
+    "hint": "Spreek over het geld voordat jullie vertrekken.",
+    "none": "De eigenaar heeft nog geen budget geschreven.",
+    "add": "Budget schrijven",
+    "total": "Totaal voor iedereen",
+    "perPerson": "Per persoon",
+    "split": "Hoe jullie delen",
+    "equal": "Gelijk verdeeld",
+    "own": "Iedereen betaalt voor zichzelf",
+    "agreed": "Zoals afgesproken",
+    "sharedCosts": "Wat jullie samen betalen",
+    "ownCosts": "Wat iedereen zelf betaalt",
+    "deposit": "Aanbetaling",
+    "depositDue": "Aanbetaling vóór",
+    "settling": "Hoe jullie afrekenen",
+    "settlingHint": "Alleen de mensen in het plan zien dit. Een link toont het nooit.",
+    "note": "Notitie",
+    "inLinks": "Budget tonen in leeslinks",
+    "inLinksHint": "Wie de link heeft, ziet alles behalve hoe jullie afrekenen.",
+    "badAmount": "Vul een bedrag in, bijvoorbeeld 1200 of 49,90.",
+    "estimate": "Een schatting van de eigenaar van het plan. Via deze site wordt niets betaald."
+  },
+  "ride": {
+    "add": "Rit toevoegen",
+    "none": "Nog geen ritten. Voeg er een toe en iedereen in het plan ziet de tijd en de prijs.",
+    "added": "In het plan",
+    "remove": "Uit het plan halen: {{route}}",
+    "gone": "Deze rit is niet meer beschikbaar.",
+    "over": "Deze rit is voorbij.",
+    "inLinks": "Tonen in leeslinks",
+    "pay": "Spreek de betaling rechtstreeks af met wie er rijdt."
+  }
 }

@@ -21,7 +21,7 @@
   "linkKind": "A cosa serve",
   "share": "Per leggere, per una persona di fiducia",
   "invite": "Per unirsi al piano",
-  "shareHint": "Funziona senza account e mostra titolo, date, destinazioni, note e tappe. Non mostra costi, link delle tappe, persone o contatto di emergenza.",
+  "shareHint": "Funziona senza account e mostra titolo, date, destinazioni, note e tappe. Non mostra costi, link delle tappe, persone o contatto di emergenza. Il budget e i passaggi compaiono solo se lo attivi per loro.",
   "inviteHint": "Chi ha il link può unirsi dopo l'accesso. Invialo solo a chi vuoi tu.",
   "days": "Valido per",
   "createLink": "Crea un link",
@@ -43,7 +43,10 @@
     "member_role": "Ruolo cambiato",
     "member_removed": "Persona rimossa",
     "member_joined": "Entrata con un link",
-    "member_left": "Uscita dal piano"
+    "member_left": "Uscita dal piano",
+    "budget_changed": "Budget cambiato",
+    "ride_added": "Passaggio aggiunto",
+    "ride_removed": "Passaggio tolto"
   },
   "contact": "Contatto di emergenza",
   "contactHint": "Lo vedi solo tu. Non chiamiamo e non scriviamo mai a questa persona; condividi un link con lei perché conosca il tuo piano.",
@@ -62,5 +65,38 @@
   "joinSignIn": "Accedi per vedere l'invito.",
   "join": "Unisciti al piano",
   "planChanged": "Nel frattempo il piano è cambiato, quindi non è stato salvato nulla. Ricarica la pagina.",
-  "visibilityHint": "Un piano pubblico mostra a tutti le tappe, con costi e link. Le persone non si vedono."
+  "visibilityHint": "Un piano pubblico mostra a tutti le tappe, con costi e link. Le persone non si vedono.",
+  "budget": {
+    "title": "Budget del viaggio",
+    "hint": "Parlate di soldi prima di partire.",
+    "none": "Non c'è ancora un budget. Lo scrive il proprietario del piano.",
+    "add": "Scrivi un budget",
+    "total": "Totale per tutti",
+    "perPerson": "A persona",
+    "split": "Come dividete",
+    "equal": "In parti uguali",
+    "own": "Ognuno paga per sé",
+    "agreed": "Come concordato",
+    "sharedCosts": "Cosa pagate insieme",
+    "ownCosts": "Cosa paga ognuno da solo",
+    "deposit": "Acconto",
+    "depositDue": "Acconto entro il",
+    "settling": "Come fate i conti",
+    "settlingHint": "Lo vedono solo le persone nel piano. Un link non lo mostra mai.",
+    "note": "Nota",
+    "inLinks": "Mostra il budget nei link di lettura",
+    "inLinksHint": "Chi ha il link vede tutto tranne come fate i conti.",
+    "badAmount": "Inserisci un importo, per esempio 1200 o 49,90.",
+    "estimate": "Una stima del proprietario del piano. Nessun pagamento passa da questo sito."
+  },
+  "ride": {
+    "add": "Aggiungi un passaggio",
+    "none": "Ancora nessun passaggio. Aggiungine uno e tutti nel piano vedranno orario e prezzo.",
+    "added": "Nel piano",
+    "remove": "Togli dal piano: {{route}}",
+    "gone": "Questo passaggio non è più disponibile.",
+    "over": "Questo passaggio è già partito.",
+    "inLinks": "Mostra nei link di lettura",
+    "pay": "Accordati sul pagamento direttamente con chi guida."
+  }
 }

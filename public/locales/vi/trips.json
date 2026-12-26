@@ -21,7 +21,7 @@
   "linkKind": "Dùng để",
   "share": "Đọc, cho người bạn tin tưởng",
   "invite": "Tham gia kế hoạch",
-  "shareHint": "Dùng được không cần tài khoản, hiển thị tiêu đề, ngày, điểm đến, ghi chú và điểm dừng. Không hiển thị chi phí, liên kết của điểm dừng, người tham gia hay liên hệ khẩn cấp.",
+  "shareHint": "Dùng được không cần tài khoản, hiển thị tiêu đề, ngày, điểm đến, ghi chú và điểm dừng. Không hiển thị chi phí, liên kết của điểm dừng, người tham gia hay liên hệ khẩn cấp. Ngân sách và chuyến đi chung chỉ hiển thị khi bạn bật cho từng mục.",
   "inviteHint": "Ai có liên kết đều có thể tham gia sau khi đăng nhập. Chỉ gửi cho đúng người.",
   "days": "Có hiệu lực",
   "createLink": "Tạo liên kết",
@@ -43,7 +43,10 @@
     "member_role": "Đã đổi vai trò",
     "member_removed": "Đã xóa người",
     "member_joined": "Tham gia qua liên kết",
-    "member_left": "Đã rời kế hoạch"
+    "member_left": "Đã rời kế hoạch",
+    "budget_changed": "Đã đổi ngân sách",
+    "ride_added": "Đã thêm chuyến đi chung",
+    "ride_removed": "Đã bỏ chuyến đi chung"
   },
   "contact": "Liên hệ khẩn cấp",
   "contactHint": "Chỉ bạn thấy. Chúng tôi không bao giờ gọi hay viết cho người này; hãy chia sẻ liên kết để họ biết kế hoạch của bạn.",
@@ -62,5 +65,38 @@
   "joinSignIn": "Đăng nhập để xem lời mời.",
   "join": "Tham gia kế hoạch",
   "planChanged": "Kế hoạch đã thay đổi trong lúc đó nên chưa lưu gì. Hãy tải lại trang.",
-  "visibilityHint": "Kế hoạch công khai cho mọi người thấy điểm dừng cùng chi phí và liên kết. Người tham gia không hiển thị."
+  "visibilityHint": "Kế hoạch công khai cho mọi người thấy điểm dừng cùng chi phí và liên kết. Người tham gia không hiển thị.",
+  "budget": {
+    "title": "Ngân sách chuyến đi",
+    "hint": "Hãy thống nhất chuyện tiền bạc trước khi lên đường.",
+    "none": "Chủ kế hoạch chưa viết ngân sách.",
+    "add": "Viết ngân sách",
+    "total": "Tổng cho mọi người",
+    "perPerson": "Mỗi người",
+    "split": "Cách chia",
+    "equal": "Chia đều",
+    "own": "Ai trả phần người nấy",
+    "agreed": "Theo thỏa thuận",
+    "sharedCosts": "Khoản trả chung",
+    "ownCosts": "Khoản mỗi người tự trả",
+    "deposit": "Tiền đặt cọc",
+    "depositDue": "Đặt cọc trước ngày",
+    "settling": "Cách thanh toán với nhau",
+    "settlingHint": "Chỉ người trong kế hoạch thấy phần này. Liên kết không bao giờ hiển thị.",
+    "note": "Ghi chú",
+    "inLinks": "Hiển thị ngân sách trong liên kết để đọc",
+    "inLinksHint": "Ai có liên kết sẽ thấy mọi thứ, trừ cách các bạn thanh toán với nhau.",
+    "badAmount": "Nhập số tiền, ví dụ 1200 hoặc 49,90.",
+    "estimate": "Ước tính của chủ kế hoạch. Không có thanh toán nào qua trang web này."
+  },
+  "ride": {
+    "add": "Thêm chuyến đi chung",
+    "none": "Chưa có chuyến đi chung nào. Thêm một chuyến để mọi người trong kế hoạch thấy giờ và giá.",
+    "added": "Đã có trong kế hoạch",
+    "remove": "Bỏ khỏi kế hoạch: {{route}}",
+    "gone": "Chuyến đi chung này không còn nữa.",
+    "over": "Chuyến đi chung này đã qua.",
+    "inLinks": "Hiển thị trong liên kết để đọc",
+    "pay": "Hãy thỏa thuận việc trả tiền trực tiếp với người lái."
+  }
 }

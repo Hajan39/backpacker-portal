@@ -3043,6 +3043,63 @@ export type Database = {
           },
         ];
       };
+      travel_plan_budgets: {
+        Row: {
+          currency: string;
+          deposit: number | null;
+          deposit_due: string | null;
+          in_links: boolean;
+          note: string | null;
+          own_costs: string | null;
+          per_person: number | null;
+          plan_id: string;
+          settling: string | null;
+          shared_costs: string | null;
+          split: string;
+          total: number | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          currency: string;
+          deposit?: number | null;
+          deposit_due?: string | null;
+          in_links?: boolean;
+          note?: string | null;
+          own_costs?: string | null;
+          per_person?: number | null;
+          plan_id: string;
+          settling?: string | null;
+          shared_costs?: string | null;
+          split: string;
+          total?: number | null;
+          updated_at?: string;
+        };
+        Update: {
+          currency?: string;
+          deposit?: number | null;
+          deposit_due?: string | null;
+          in_links?: boolean;
+          note?: string | null;
+          own_costs?: string | null;
+          per_person?: number | null;
+          plan_id?: string;
+          settling?: string | null;
+          shared_costs?: string | null;
+          split?: string;
+          total?: number | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "travel_plan_budgets_plan_id_fkey";
+            columns: ["plan_id"];
+            isOneToOne: true;
+            referencedRelation: "travel_plans";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       travel_plan_changes: {
         Row: {
           action: string;
@@ -3161,6 +3218,43 @@ export type Database = {
             columns: ["user_id"];
             isOneToOne: false;
             referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      travel_plan_rides: {
+        Row: {
+          added_at: string;
+          in_links: boolean;
+          plan_id: string;
+          ride_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added_at?: string;
+          in_links?: boolean;
+          plan_id: string;
+          ride_id: string;
+        };
+        Update: {
+          added_at?: string;
+          in_links?: boolean;
+          plan_id?: string;
+          ride_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "travel_plan_rides_plan_id_fkey";
+            columns: ["plan_id"];
+            isOneToOne: false;
+            referencedRelation: "travel_plans";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "travel_plan_rides_ride_id_fkey";
+            columns: ["ride_id"];
+            isOneToOne: false;
+            referencedRelation: "rides";
             referencedColumns: ["id"];
           },
         ];
@@ -4436,6 +4530,24 @@ export type Database = {
         };
         Returns: string;
       };
+      save_plan_budget: {
+        Args: {
+          p_currency: string;
+          p_deposit?: number;
+          p_deposit_due?: string;
+          p_in_links?: boolean;
+          p_note?: string;
+          p_own_costs?: string;
+          p_per_person?: number;
+          p_plan: string;
+          p_seen: string;
+          p_settling?: string;
+          p_shared_costs?: string;
+          p_split: string;
+          p_total?: number;
+        };
+        Returns: undefined;
+      };
       save_plan_stop: {
         Args: {
           p_cost?: number;
@@ -4509,6 +4621,10 @@ export type Database = {
       };
       set_plan_member: {
         Args: { p_plan: string; p_role: string; p_user: string };
+        Returns: undefined;
+      };
+      set_plan_ride: {
+        Args: { p_in_links: boolean; p_plan: string; p_ride: string };
         Returns: undefined;
       };
       set_rental_handover: {

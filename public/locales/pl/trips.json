@@ -21,7 +21,7 @@
   "linkKind": "Do czego",
   "share": "Do czytania, dla zaufanej osoby",
   "invite": "Do dołączenia do planu",
-  "shareHint": "Działa bez konta i pokazuje tytuł, daty, cele, notatki i przystanki. Nie pokazuje kosztów, linków przystanków, osób ani kontaktu alarmowego.",
+  "shareHint": "Działa bez konta i pokazuje tytuł, daty, cele, notatki i przystanki. Nie pokazuje kosztów, linków przystanków, osób ani kontaktu alarmowego. Budżet i przejazdy pokazuje tylko wtedy, gdy to przy nich włączysz.",
   "inviteHint": "Kto ma link, może dołączyć po zalogowaniu. Wyślij go tylko tym, których masz na myśli.",
   "days": "Ważny przez",
   "createLink": "Utwórz link",
@@ -43,7 +43,10 @@
     "member_role": "Zmieniona rola",
     "member_removed": "Usunięta osoba",
     "member_joined": "Dołączenie przez link",
-    "member_left": "Opuszczenie planu"
+    "member_left": "Opuszczenie planu",
+    "budget_changed": "Zmieniony budżet",
+    "ride_added": "Dodany przejazd",
+    "ride_removed": "Usunięty przejazd"
   },
   "contact": "Kontakt alarmowy",
   "contactHint": "Widzisz go tylko ty. Nigdy nie dzwonimy ani nie piszemy do tej osoby; wyślij jej link, żeby znała twój plan.",
@@ -62,5 +65,38 @@
   "joinSignIn": "Zaloguj się, aby zobaczyć zaproszenie.",
   "join": "Dołącz do planu",
   "planChanged": "Plan w międzyczasie się zmienił, więc nic nie zapisano. Wczytaj stronę ponownie.",
-  "visibilityHint": "Publiczny plan pokazuje wszystkim przystanki z kosztami i linkami. Osób w nim nie widać."
+  "visibilityHint": "Publiczny plan pokazuje wszystkim przystanki z kosztami i linkami. Osób w nim nie widać.",
+  "budget": {
+    "title": "Budżet podróży",
+    "hint": "Ustalcie sprawy pieniędzy, zanim wyruszycie.",
+    "none": "Nie ma jeszcze budżetu. Pisze go właściciel planu.",
+    "add": "Napisz budżet",
+    "total": "Razem za wszystkich",
+    "perPerson": "Na osobę",
+    "split": "Jak dzielicie koszty",
+    "equal": "Po równo",
+    "own": "Każdy płaci za siebie",
+    "agreed": "Według umowy",
+    "sharedCosts": "Co płacicie wspólnie",
+    "ownCosts": "Co każdy płaci sam",
+    "deposit": "Zaliczka",
+    "depositDue": "Zaliczka do",
+    "settling": "Jak się rozliczacie",
+    "settlingHint": "Widzą to tylko osoby w planie. Link nigdy tego nie pokazuje.",
+    "note": "Notatka",
+    "inLinks": "Pokaż budżet w linkach do czytania",
+    "inLinksHint": "Kto ma link, widzi wszystko oprócz tego, jak się rozliczacie.",
+    "badAmount": "Wpisz kwotę, na przykład 1200 lub 49,90.",
+    "estimate": "Szacunek właściciela planu. Przez tę stronę nic się nie płaci."
+  },
+  "ride": {
+    "add": "Dodaj przejazd",
+    "none": "Nie ma jeszcze przejazdów. Dodaj jeden, a wszyscy w planie zobaczą godzinę i cenę.",
+    "added": "W planie",
+    "remove": "Usuń z planu: {{route}}",
+    "gone": "Ten przejazd nie jest już dostępny.",
+    "over": "Ten przejazd już się odbył.",
+    "inLinks": "Pokaż w linkach do czytania",
+    "pay": "Płatność ustal bezpośrednio z osobą za kierownicą."
+  }
 }

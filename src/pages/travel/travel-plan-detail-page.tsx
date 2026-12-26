@@ -17,9 +17,11 @@ import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { SafetyNote } from "@/components/meet/meet-ui";
 import { TravelPlanDetailSEO } from "@/components/seo/seo-wrapper";
+import { PlanBudget } from "@/components/travel/plan-budget";
 import { PlanHistory } from "@/components/travel/plan-history";
 import { PlanLinks } from "@/components/travel/plan-links";
 import { PlanPeople } from "@/components/travel/plan-people";
+import { PlanRides } from "@/components/travel/plan-rides";
 import { PlanStops } from "@/components/travel/plan-stops";
 import { TripContactForm } from "@/components/travel/trip-contact-form";
 import { planMembers } from "@/services/travel/trip-service";
@@ -41,7 +43,7 @@ const TravelPlanDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { openOrStartConversation } = useMessages();
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation(["translation", "rides"]);
   const { t: tt } = useTranslation("trips");
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [confirmingLeave, setConfirmingLeave] = useState(false);
@@ -227,6 +229,22 @@ const TravelPlanDetailPage: React.FC = () => {
               planId={plan.id}
             />
           </Section>
+
+          {isMember && isFeatureEnabled("rides") && (
+            <Section title={t("rides:title")}>
+              <PlanRides
+                canEdit={isOwner}
+                planId={plan.id}
+                startDate={plan.start_date}
+              />
+            </Section>
+          )}
+
+          {isMember && (
+            <Section title={tt("budget.title")}>
+              <PlanBudget canEdit={isOwner} planId={plan.id} />
+            </Section>
+          )}
 
           {isMember && (
             <Section title={tt("people")}>
