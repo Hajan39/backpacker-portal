@@ -317,7 +317,8 @@ test("a link shows nothing once the trip or its owner is gone", async () => {
   };
 
   const [hidden, ofBlocked, ofLeaving] = await Promise.all(
-    [owner, blocked, leaving].map((who) => plan(who))
+    // A moderator can hide only what is public.
+    [owner, blocked, leaving].map((who) => plan(who, { visibility: "PUBLIC" }))
   );
   const [first, second, third] = await Promise.all([
     linkTo(owner, hidden),
