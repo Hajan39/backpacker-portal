@@ -19,17 +19,19 @@ export function notificationText(
   { kind, params }: MemberNotification,
   locale?: string
 ): string {
-  const { title, price, currency, total, reason } = (params ?? {}) as {
+  const { title, price, currency, total, reason, days } = (params ?? {}) as {
     title?: string;
     price?: number;
     currency?: string;
     total?: number;
     reason?: string;
+    days?: number;
   };
   return t(`activity.${kind}` as "activity.offer_new", {
     title: title ?? "",
     total: total ?? "",
     reason: reason ?? "",
+    days: days ?? "",
     price: price === undefined ? "" : formatPrice(price, currency, locale),
     interpolation: { escapeValue: false },
   });

@@ -35,6 +35,7 @@ type Notification = {
     currency?: string;
     total?: number;
     reason?: string;
+    days?: number;
   };
   link: string;
   /** Null when the member switched e-mails off. */
@@ -120,6 +121,7 @@ export function notificationText(
     price,
     total: String(params.total ?? ""),
     reason: params.reason ?? "",
+    days: String(params.days ?? ""),
   };
   return texts[kind]
     .replace(PLACEHOLDER, (_, name: string) => values[name] ?? "")
