@@ -178,3 +178,12 @@ describe("new migrations", () => {
     expect(brokenIn("20261227120000_a.sql", examples.join("\n"), "")).toEqual([]);
   });
 });
+
+describe("workflows", () => {
+  it("give a secret to a step, never to all of them", () => {
+    const shared = globSync(".github/workflows/*.yml").filter((file) =>
+      /^env:\n(?:(?: .*)?\n)*? .*secrets\./m.test(read(file))
+    );
+    expect(shared).toEqual([]);
+  });
+});
