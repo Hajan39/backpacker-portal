@@ -21,7 +21,7 @@
   "linkKind": "What for",
   "share": "To read, for somebody you trust",
   "invite": "To join the plan",
-  "shareHint": "Works without an account and shows the title, dates, destinations, notes and stops. It does not show costs, links of the stops, people or the emergency contact.",
+  "shareHint": "Works without an account and shows the title, dates, destinations, notes and stops. The budget appears only if the owner explicitly allows it. Stop links, people and the emergency contact stay private.",
   "inviteHint": "Whoever has the link can join after signing in. Send it only to the people you mean.",
   "days": "Valid for",
   "createLink": "Create a link",
@@ -43,7 +43,8 @@
     "member_role": "Role changed",
     "member_removed": "Person removed",
     "member_joined": "Joined by a link",
-    "member_left": "Left the plan"
+    "member_left": "Left the plan",
+    "finance_changed": "Financial agreement changed"
   },
   "contact": "Emergency contact",
   "contactHint": "Only you see it. We never call or write to this person; share a link with them so they know your plan.",
