@@ -43,7 +43,7 @@ function Box({ listings }: { listings: ListingWithDetails[] }) {
 }
 
 /**
- * Paid places, apart from the results and never without a label. They follow
+ * Paid or earned places, apart from the results and never without a label. They follow
  * the same filters; the order of the results does not know about them.
  */
 export function PromotedListings({ filters }: { filters: ListingFilters }) {

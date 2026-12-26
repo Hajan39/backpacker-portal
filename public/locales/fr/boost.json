@@ -7,7 +7,7 @@
   "terms": {
     "title": "Avant de payer",
     "start": "La mise en avant commence quand Stripe confirme le paiement et se termine après {{count}} jours. Elle ne se renouvelle pas.",
-    "place": "L'annonce est signalée comme payée. Sa place dans les résultats normaux ne change pas. Le cadre contient trois annonces ; s'il y en a plus, elles alternent.",
+    "place": "L'annonce est signalée comme mise en avant. Sa place dans les résultats normaux ne change pas. Le cadre contient trois annonces ; s'il y en a plus, elles alternent.",
     "end": "Si tu vends ou retires l'annonce avant, la mise en avant s'arrête et le reste n'est pas remboursé.",
     "rules": "Une annonce contraire aux règles peut être retirée même si elle est mise en avant.",
     "refund": "Si la mise en avant ne démarre pas, nous remboursons tout.",
@@ -30,6 +30,6 @@
   "already_promoted": "Cette annonce est déjà mise en avant.",
   "payment_in_progress": "Un paiement pour cette annonce est déjà en cours.",
   "error": "Ça n'a pas marché. Réessaie plus tard.",
-  "slot": "Annonces payées",
-  "slotNote": "Les vendeurs paient pour cette place."
+  "slot": "Annonces mises en avant",
+  "slotNote": "Les vendeurs paient pour cette place ou l'ont reçue pour avoir invité des amis."
 }

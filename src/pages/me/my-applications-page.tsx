@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { PageLayout } from "@/components/common/page-layout";
+import { InviteNudge } from "@/components/invite/invite-nudge";
 import { ApplicationsList } from "@/components/jobs/applications-list";
 import { SEOHead } from "@/components/seo/seo-head";
 import { JobsService } from "@/services/jobs/jobs-service";
@@ -126,6 +127,9 @@ const MyApplicationsPage: React.FC = () => {
           showApplicant={false}
           showJob={true}
         />
+        {applications?.some(({ status }) => status === "ACCEPTED") && (
+          <InviteNudge />
+        )}
       </div>
     </PageLayout>
   );

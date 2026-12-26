@@ -940,7 +940,7 @@
     "card": {
       "delete": "Usuń",
       "edit": "Edytuj",
-      "featured": "Płatne",
+      "featured": "Wyróżnione",
       "inInventory": "W magazynie",
       "noImage": "Brak zdjęcia",
       "pendingTransfer": "Przekazanie w toku",
@@ -1636,7 +1636,7 @@
   },
   "invite": {
     "title": "Zaproś znajomych, powiększ ekipę",
-    "subtitle": "Wyślij link komuś, kto planuje podróż.",
+    "subtitle": "Za każdą osobę, która zacznie działać, dostaniesz 7 dni wyróżnienia ogłoszenia.",
     "linkLabel": "Twój link z zaproszeniem",
     "shareText": "Dołącz do mnie na Backpacker Portal, praca w podróży, sprzęt i globalna społeczność.",
     "shareTitle": "Backpacker Portal",
@@ -1647,7 +1647,8 @@
     },
     "invited": "zaproszono: {{count}}",
     "startPrompt": "Zaproś pierwszego podróżnika, aby zdobyć odznakę.",
-    "toNext": "jeszcze {{remaining}} do {{tier}}"
+    "toNext": "jeszcze {{remaining}} do {{tier}}",
+    "menu": "Zaproś znajomych"
   },
   "newsletter": {
     "title": "Otrzymuj powiadomienia o pracy",
@@ -1775,7 +1776,8 @@
     "account_blocked": "Twoje konto jest zablokowane. Powód: {{reason}}. Nie zgadzasz się? Napisz do nas.",
     "account_unblocked": "Twoje konto nie jest już zablokowane",
     "profile_cleaned": "Usunęliśmy część Twojego profilu. Powód: {{reason}}",
-    "admin_role": "Zmienili się administratorzy strony"
+    "admin_role": "Zmienili się administratorzy strony",
+    "invite_reward": "Zaproszona przez ciebie osoba zaczęła działać. Masz {{days}} dni darmowego wyróżnienia."
   },
   "reviews": {
     "rate": "Jak poszło z {{name}}?",

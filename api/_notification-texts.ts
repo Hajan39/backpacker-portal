@@ -58,6 +58,8 @@ export const notificationTexts: Record<string, Texts> = {
     account_unblocked: "Váš účet je odblokovaný",
     profile_cleaned: "Smazali jsme část vašeho profilu. Důvod: {{reason}}",
     admin_role: "Změnila se práva správců webu",
+    invite_reward:
+      "Pozvaný kamarád se zapojil. Máte {{days}} dní zvýraznění zdarma.",
     open: "Otevřít",
     reason:
       "Tento e-mail vám přišel, protože na vás někdo na Backpacker Portalu reagoval.",
@@ -132,6 +134,8 @@ export const notificationTexts: Record<string, Texts> = {
     profile_cleaned:
       "Wir haben einen Teil deines Profils entfernt. Grund: {{reason}}",
     admin_role: "Die Administratoren der Website haben sich geändert",
+    invite_reward:
+      "Jemand, den du eingeladen hast, ist jetzt aktiv. Du hast {{days}} Tage kostenlose Hervorhebung.",
     open: "Öffnen",
     reason:
       "Du bekommst diese E-Mail, weil jemand auf Backpacker Portal auf dich reagiert hat.",
@@ -199,6 +203,8 @@ export const notificationTexts: Record<string, Texts> = {
     account_unblocked: "Your account is no longer blocked",
     profile_cleaned: "We removed a part of your profile. Reason: {{reason}}",
     admin_role: "The administrators of the site have changed",
+    invite_reward:
+      "A friend you invited is now active. You have {{days}} days of free promotion.",
     open: "Open",
     reason: "You get this because someone reacted to you on Backpacker Portal.",
     stop: "Stop these emails",
@@ -267,6 +273,8 @@ export const notificationTexts: Record<string, Texts> = {
     profile_cleaned:
       "Hemos eliminado una parte de tu perfil. Motivo: {{reason}}",
     admin_role: "Han cambiado los administradores del sitio",
+    invite_reward:
+      "Alguien a quien invitaste ya participa. Tienes {{days}} días de anuncio destacado gratis.",
     open: "Abrir",
     reason:
       "Recibes este correo porque alguien te ha respondido en Backpacker Portal.",
@@ -339,6 +347,8 @@ export const notificationTexts: Record<string, Texts> = {
     profile_cleaned:
       "Nous avons supprimé une partie de ton profil. Motif : {{reason}}",
     admin_role: "Les administrateurs du site ont changé",
+    invite_reward:
+      "Une personne que tu as invitée participe. Tu as {{days}} jours de mise en avant gratuite.",
     open: "Ouvrir",
     reason:
       "Tu reçois cet e-mail parce que quelqu'un t'a répondu sur Backpacker Portal.",
@@ -415,6 +425,8 @@ export const notificationTexts: Record<string, Texts> = {
     profile_cleaned:
       "Abbiamo rimosso una parte del tuo profilo. Motivo: {{reason}}",
     admin_role: "Gli amministratori del sito sono cambiati",
+    invite_reward:
+      "Una persona che hai invitato ora partecipa. Hai {{days}} giorni in evidenza gratis.",
     open: "Apri",
     reason:
       "Ricevi questa e-mail perché qualcuno ti ha risposto su Backpacker Portal.",
@@ -485,6 +497,8 @@ export const notificationTexts: Record<string, Texts> = {
     account_unblocked: "アカウントの停止が解除されました",
     profile_cleaned: "プロフィールの一部を削除しました。理由：{{reason}}",
     admin_role: "サイトの管理者が変更されました",
+    invite_reward:
+      "招待した友達が参加しました。広告を{{days}}日間無料で目立たせることができます。",
     open: "開く",
     reason:
       "このメールは、Backpacker Portalであなたに反応があったためお送りしています。",
@@ -552,6 +566,8 @@ export const notificationTexts: Record<string, Texts> = {
     account_unblocked: "계정 차단이 해제되었습니다",
     profile_cleaned: "프로필 일부를 삭제했습니다. 사유: {{reason}}",
     admin_role: "사이트 관리자가 변경되었습니다",
+    invite_reward:
+      "초대한 친구가 활동을 시작했어요. 무료 홍보 {{days}}일이 생겼어요.",
     open: "열기",
     reason:
       "Backpacker Portal에서 누군가 회원님에게 반응해서 보내드리는 메일이에요.",
@@ -623,6 +639,8 @@ export const notificationTexts: Record<string, Texts> = {
     profile_cleaned:
       "We hebben een deel van je profiel verwijderd. Reden: {{reason}}",
     admin_role: "De beheerders van de site zijn gewijzigd",
+    invite_reward:
+      "Iemand die je hebt uitgenodigd is nu actief. Je hebt {{days}} dagen gratis uitlichting.",
     open: "Openen",
     reason:
       "Je krijgt deze e-mail omdat iemand op je heeft gereageerd op Backpacker Portal.",
@@ -696,6 +714,8 @@ export const notificationTexts: Record<string, Texts> = {
     account_unblocked: "Twoje konto nie jest już zablokowane",
     profile_cleaned: "Usunęliśmy część Twojego profilu. Powód: {{reason}}",
     admin_role: "Zmienili się administratorzy strony",
+    invite_reward:
+      "Zaproszona przez ciebie osoba zaczęła działać. Masz {{days}} dni darmowego wyróżnienia.",
     open: "Otwórz",
     reason:
       "Dostajesz tego e-maila, bo ktoś zareagował na twoją aktywność w Backpacker Portal.",
@@ -764,6 +784,8 @@ export const notificationTexts: Record<string, Texts> = {
     account_unblocked: "A tua conta já não está bloqueada",
     profile_cleaned: "Removemos uma parte do teu perfil. Motivo: {{reason}}",
     admin_role: "Os administradores do site mudaram",
+    invite_reward:
+      "Uma pessoa que você convidou já participa. Você tem {{days}} dias de destaque grátis.",
     open: "Abrir",
     reason:
       "Você recebeu este e-mail porque alguém interagiu com você no Backpacker Portal.",
@@ -833,6 +855,8 @@ export const notificationTexts: Record<string, Texts> = {
     account_unblocked: "Ваш аккаунт разблокирован",
     profile_cleaned: "Мы удалили часть вашего профиля. Причина: {{reason}}",
     admin_role: "Изменился состав администраторов сайта",
+    invite_reward:
+      "Приглашённый друг начал участвовать. У тебя {{days}} дн. бесплатного продвижения.",
     open: "Открыть",
     reason:
       "Ты получаешь это письмо, потому что кто-то откликнулся тебе на Backpacker Portal.",
@@ -897,6 +921,7 @@ export const notificationTexts: Record<string, Texts> = {
     account_unblocked: "บัญชีของคุณไม่ถูกระงับแล้ว",
     profile_cleaned: "เราลบบางส่วนของโปรไฟล์คุณ เหตุผล: {{reason}}",
     admin_role: "มีการเปลี่ยนแปลงผู้ดูแลเว็บไซต์",
+    invite_reward: "เพื่อนที่คุณชวนเริ่มใช้งานแล้ว คุณมีโปรโมตฟรี {{days}} วัน",
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะมีคนตอบสนองต่อคุณบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
@@ -963,6 +988,8 @@ export const notificationTexts: Record<string, Texts> = {
     account_unblocked: "Hesabının engeli kaldırıldı",
     profile_cleaned: "Profilinin bir bölümünü kaldırdık. Neden: {{reason}}",
     admin_role: "Sitenin yöneticileri değişti",
+    invite_reward:
+      "Davet ettiğin arkadaşın etkin oldu. {{days}} gün ücretsiz öne çıkarman var.",
     open: "Aç",
     reason:
       "Bu e-postayı, Backpacker Portal'da biri sana tepki verdiği için alıyorsun.",
@@ -1032,6 +1059,8 @@ export const notificationTexts: Record<string, Texts> = {
     profile_cleaned:
       "Chúng tôi đã xóa một phần hồ sơ của bạn. Lý do: {{reason}}",
     admin_role: "Quản trị viên của trang web đã thay đổi",
+    invite_reward:
+      "Người bạn mời đã tham gia. Bạn có {{days}} ngày quảng bá miễn phí.",
     open: "Mở",
     reason:
       "Bạn nhận được email này vì có người đã phản hồi bạn trên Backpacker Portal.",
@@ -1097,6 +1126,7 @@ export const notificationTexts: Record<string, Texts> = {
     account_unblocked: "你的账号已解封",
     profile_cleaned: "我们删除了你个人资料的一部分。原因：{{reason}}",
     admin_role: "网站管理员有变动",
+    invite_reward: "您邀请的朋友已参与。您有 {{days}} 天免费推广。",
     open: "打开",
     reason: "你收到这封邮件，是因为有人在 Backpacker Portal 上回应了你。",
     stop: "不再接收此类邮件",

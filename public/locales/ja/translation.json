@@ -936,7 +936,7 @@
     "card": {
       "delete": "削除",
       "edit": "編集",
-      "featured": "有料",
+      "featured": "注目",
       "inInventory": "保管中",
       "noImage": "画像なし",
       "pendingTransfer": "譲渡手続き中",
@@ -1632,7 +1632,7 @@
   },
   "invite": {
     "title": "友達を招待して仲間を増やそう",
-    "subtitle": "旅を計画している人にリンクを送ってください。",
+    "subtitle": "招待した人が参加するたびに、広告を7日間目立たせることができます。",
     "linkLabel": "あなたの招待リンク",
     "shareText": "Backpacker Portal に参加しよう — 旅の仕事、装備、そして世界中のコミュニティ。",
     "shareTitle": "Backpacker Portal",
@@ -1643,7 +1643,8 @@
     },
     "invited": "{{count}}人を招待",
     "startPrompt": "最初の旅行者を招待してバッジを獲得しよう。",
-    "toNext": "{{tier}}まであと{{remaining}}人"
+    "toNext": "{{tier}}まであと{{remaining}}人",
+    "menu": "友達を招待"
   },
   "newsletter": {
     "title": "求人アラートを受け取る",
@@ -1771,7 +1772,8 @@
     "account_blocked": "アカウントが停止されています。理由：{{reason}}。異議がある場合はご連絡ください。",
     "account_unblocked": "アカウントの停止が解除されました",
     "profile_cleaned": "プロフィールの一部を削除しました。理由：{{reason}}",
-    "admin_role": "サイトの管理者が変更されました"
+    "admin_role": "サイトの管理者が変更されました",
+    "invite_reward": "招待した友達が参加しました。広告を{{days}}日間無料で目立たせることができます。"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",

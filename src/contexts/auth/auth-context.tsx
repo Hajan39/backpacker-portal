@@ -157,6 +157,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         // Import dynamically to avoid circular dependency
         const { UserService } = await import("@/services/user/user-service");
 
+        const reportInvite = async () => {
+          const { acceptInvite } = await import(
+            "@/services/referrals/referrals-service"
+          );
+          await acceptInvite(user);
+        };
+
         // Check if profile already exists
         const existingProfile = await UserService.getProfile(user.id);
 
@@ -185,6 +192,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           queryClient.invalidateQueries({
             queryKey: ["user-profile", user.id],
           });
+          await reportInvite();
 
           return;
         }
@@ -220,16 +228,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         // The block of a deleted account waits for its address.
         queryClient.invalidateQueries({ queryKey: ["my-block", user.id] });
 
-        // Record referral attribution for this new user (best-effort,
-        // must never block or fail signup).
-        try {
-          const { recordReferralForNewUser } = await import(
-            "@/services/referrals/referrals-service"
-          );
-          await recordReferralForNewUser(user.id);
-        } catch {
-          // ignore — attribution is best-effort
-        }
+        await reportInvite();
       } catch (error) {
         console.error("Error ensuring user profile:", error);
         // Don't throw error - allow authentication to continue even if profile creation fails

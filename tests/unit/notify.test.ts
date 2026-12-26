@@ -104,6 +104,14 @@ describe("api/notify", () => {
     expect(mail.subject).toBe("New jobs for “Farm work”: 3");
   });
 
+  it("says how many free days an invitation brought", async () => {
+    const reward = { ...item, kind: "invite_reward", language: "en" };
+    serve([{ ...reward, params: { days: 7 }, link: "/me/invite" }]);
+    await cron();
+    const [mail] = JSON.parse(calls("api.resend.com")[0][1].body);
+    expect(mail.subject).toContain("7 days of free promotion");
+  });
+
   it("delivers the rest when looking for jobs fails", async () => {
     jobSearches = null;
     serve([item]);

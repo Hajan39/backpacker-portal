@@ -63,28 +63,33 @@ function clearStoredRef(): void {
   }
 }
 
+const NEW_ACCOUNT_MS = 1000 * 60 * 60 * 24 * 14;
+
 /**
- * Record attribution for a freshly-created user. Best-effort and never throws:
- * a failure must not affect signup. Cleared after one attempt so an invalid
- * code can't retry forever.
+ * Tells the server who invited a new member. The code is in this browser, or
+ * in the account when the e-mail was confirmed on another device. The server
+ * decides whether it counts. Never throws: signing in must not depend on it.
  */
-export async function recordReferralForNewUser(
-  newUserId: string
-): Promise<void> {
-  const code = getStoredRef();
-  if (!code || code === newUserId) {
+export async function acceptInvite(user: {
+  created_at: string;
+  user_metadata?: { invited_by?: unknown };
+}): Promise<void> {
+  const code = getStoredRef() ?? user.user_metadata?.invited_by;
+  if (typeof code !== "string" || !UUID_RE.test(code)) {
+    return;
+  }
+  if (Date.now() - Date.parse(user.created_at) > NEW_ACCOUNT_MS) {
+    clearStoredRef();
     return;
   }
   try {
-    await supabase.from("referrals").insert({
-      referrer_id: code,
-      referred_user_id: newUserId,
-      code,
-    });
+    const { error } = await supabase.rpc("accept_invite", { p_code: code });
+    // Kept when the server could not be reached; the next sign-in tries again.
+    if (!error) {
+      clearStoredRef();
+    }
   } catch {
-    // FK/permission/network error — attribution is best-effort.
-  } finally {
-    clearStoredRef();
+    // Offline.
   }
 }
 
@@ -143,11 +148,29 @@ export async function getReferralCountRpc(userId: string): Promise<number> {
   return error || typeof data !== "number" ? 0 : data;
 }
 
-/** How many people this user has successfully invited. */
-export async function getMyReferralCount(userId: string): Promise<number> {
-  const { count, error } = await supabase
+export type InviteCounts = { joined: number; counted: number };
+
+/** Who signed up through my link, and how many of them did something. */
+export async function getMyInvites(userId: string): Promise<InviteCounts> {
+  const { data, error } = await supabase
     .from("referrals")
-    .select("*", { count: "exact", head: true })
+    .select("qualified_at")
     .eq("referrer_id", userId);
-  return error ? 0 : (count ?? 0);
+  if (error) {
+    throw error;
+  }
+  return {
+    joined: data.length,
+    counted: data.filter(({ qualified_at }) => qualified_at).length,
+  };
+}
+
+/** The first name of who sent the link; null when their profile is hidden. */
+export async function getInviterName(code: string): Promise<string | null> {
+  const { data, error } = await supabase.rpc("get_user_profile", {
+    p_user_id: code,
+  });
+  const [profile] = error ? [] : data;
+  const name = profile?.display_name || profile?.name;
+  return name?.trim().split(" ")[0] || null;
 }

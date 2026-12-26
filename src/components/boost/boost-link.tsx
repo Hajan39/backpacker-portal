@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import type { ListingWithDetails } from "@/types/listings";
 import { useBoostOffer } from "./use-boost-offer";
+import { usePromotionCredits } from "./use-promotion-credits";
 
 function PromoteLink({ id }: { id: string }) {
   const { t } = useTranslation("boost");
@@ -19,11 +20,12 @@ function PromoteLink({ id }: { id: string }) {
   );
 }
 
-/** For the owner of an advert, and only while promotion can be bought. */
+/** For the owner of an advert, while promotion can be bought or was earned. */
 export function BoostLink({ listing }: { listing: ListingWithDetails }) {
   const forSale = listing.status === "for_sale";
   const { offer } = useBoostOffer(forSale);
-  if (!(forSale && offer)) {
+  const { credits } = usePromotionCredits(forSale);
+  if (!(forSale && (offer || credits.length > 0))) {
     return null;
   }
   return (

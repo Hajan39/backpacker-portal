@@ -226,7 +226,7 @@ export type MapBounds = {
 export type ListingQueryOptions = {
   /** What members lend instead of what they sell. */
   forRent?: boolean;
-  /** Only adverts whose sellers paid for promotion. */
+  /** Only promoted adverts. */
   promoted?: boolean;
   filters?: ListingFilters;
   sort?: {

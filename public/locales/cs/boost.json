@@ -7,7 +7,7 @@
   "terms": {
     "title": "Než zaplatíte",
     "start": "Zvýraznění začne, jakmile Stripe potvrdí platbu, a skončí po {{count}} dnech. Samo se neprodlužuje.",
-    "place": "Inzerát bude označený jako placený. Jeho místo v běžných výsledcích se nezmění. Do rámečku se vejdou tři inzeráty, při větším počtu se střídají.",
+    "place": "Inzerát bude označený jako zvýrazněný. Jeho místo v běžných výsledcích se nezmění. Do rámečku se vejdou tři inzeráty, při větším počtu se střídají.",
     "end": "Když inzerát prodáte nebo stáhnete dřív, zvýraznění skončí a zbytek se nevrací.",
     "rules": "Inzerát, který porušuje pravidla, můžeme stáhnout, i když je zvýrazněný.",
     "refund": "Pokud zvýraznění nezačne, vrátíme celou částku.",
@@ -30,6 +30,6 @@
   "already_promoted": "Tento inzerát už zvýrazněný je.",
   "payment_in_progress": "Platba za tento inzerát se už zpracovává.",
   "error": "To se nepovedlo. Zkuste to prosím později.",
-  "slot": "Placené inzeráty",
-  "slotNote": "Za toto místo prodejci platí."
+  "slot": "Zvýrazněné inzeráty",
+  "slotNote": "Prodejci za toto místo platí, nebo ho dostali za pozvání přátel."
 }

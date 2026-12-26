@@ -7,7 +7,7 @@
   "terms": {
     "title": "Bevor du zahlst",
     "start": "Die Hervorhebung beginnt, sobald Stripe die Zahlung bestätigt, und endet nach {{count}} Tagen. Sie verlängert sich nicht.",
-    "place": "Die Anzeige wird als bezahlt gekennzeichnet. Ihr Platz in den normalen Ergebnissen bleibt gleich. Im Kasten ist Platz für drei Anzeigen; sind es mehr, wechseln sie sich ab.",
+    "place": "Die Anzeige wird als hervorgehoben gekennzeichnet. Ihr Platz in den normalen Ergebnissen bleibt gleich. Im Kasten ist Platz für drei Anzeigen; sind es mehr, wechseln sie sich ab.",
     "end": "Wenn du die Anzeige früher verkaufst oder zurückziehst, endet die Hervorhebung, und der Rest wird nicht erstattet.",
     "rules": "Eine Anzeige, die gegen die Regeln verstößt, kann auch dann entfernt werden, wenn sie hervorgehoben ist.",
     "refund": "Startet die Hervorhebung nicht, erstatten wir den ganzen Betrag.",
@@ -30,6 +30,6 @@
   "already_promoted": "Diese Anzeige ist schon hervorgehoben.",
   "payment_in_progress": "Eine Zahlung für diese Anzeige wird schon bearbeitet.",
   "error": "Das hat nicht geklappt. Versuch es später noch einmal.",
-  "slot": "Bezahlte Anzeigen",
-  "slotNote": "Für diesen Platz zahlen die Verkäufer."
+  "slot": "Hervorgehobene Anzeigen",
+  "slotNote": "Verkäufer zahlen für diesen Platz oder haben ihn für das Einladen von Freunden bekommen."
 }

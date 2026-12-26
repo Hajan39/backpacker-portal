@@ -938,7 +938,7 @@
     "card": {
       "delete": "Elimina",
       "edit": "Modifica",
-      "featured": "A pagamento",
+      "featured": "In evidenza",
       "inInventory": "In inventario",
       "noImage": "Nessuna immagine",
       "pendingTransfer": "Trasferimento in attesa",
@@ -1634,7 +1634,7 @@
   },
   "invite": {
     "title": "Invita amici, allarga il gruppo",
-    "subtitle": "Manda il tuo link a chi sta preparando un viaggio.",
+    "subtitle": "Per ogni persona che partecipa ricevi 7 giorni in evidenza per un annuncio.",
     "linkLabel": "Il tuo link d'invito",
     "shareText": "Unisciti a me su Backpacker Portal: lavori di viaggio, attrezzatura e una community globale.",
     "shareTitle": "Backpacker Portal",
@@ -1645,7 +1645,8 @@
     },
     "invited": "{{count}} invitati",
     "startPrompt": "Invita il tuo primo viaggiatore per ottenere un badge.",
-    "toNext": "ancora {{remaining}} per {{tier}}"
+    "toNext": "ancora {{remaining}} per {{tier}}",
+    "menu": "Invita gli amici"
   },
   "newsletter": {
     "title": "Ricevi avvisi di lavoro",
@@ -1773,7 +1774,8 @@
     "account_blocked": "Il tuo account è bloccato. Motivo: {{reason}}. Se non sei d'accordo, scrivici.",
     "account_unblocked": "Il tuo account non è più bloccato",
     "profile_cleaned": "Abbiamo rimosso una parte del tuo profilo. Motivo: {{reason}}",
-    "admin_role": "Gli amministratori del sito sono cambiati"
+    "admin_role": "Gli amministratori del sito sono cambiati",
+    "invite_reward": "Una persona che hai invitato ora partecipa. Hai {{days}} giorni in evidenza gratis."
   },
   "reviews": {
     "rate": "Com’è andata con {{name}}?",

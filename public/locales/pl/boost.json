@@ -7,7 +7,7 @@
   "terms": {
     "title": "Zanim zapłacisz",
     "start": "Wyróżnienie zaczyna się, gdy Stripe potwierdzi płatność, i kończy po {{count}} dniach. Nie odnawia się.",
-    "place": "Ogłoszenie będzie oznaczone jako płatne. Jego miejsce w zwykłych wynikach się nie zmieni. W ramce mieszczą się trzy ogłoszenia; gdy jest ich więcej, pojawiają się na zmianę.",
+    "place": "Ogłoszenie będzie oznaczone jako wyróżnione. Jego miejsce w zwykłych wynikach się nie zmieni. W ramce mieszczą się trzy ogłoszenia; gdy jest ich więcej, pojawiają się na zmianę.",
     "end": "Jeśli wcześniej sprzedasz lub wycofasz ogłoszenie, wyróżnienie się kończy, a reszty nie zwracamy.",
     "rules": "Ogłoszenie, które łamie zasady, może zostać usunięte, nawet jeśli jest wyróżnione.",
     "refund": "Jeśli wyróżnienie się nie zacznie, zwrócimy całą kwotę.",
@@ -30,6 +30,6 @@
   "already_promoted": "To ogłoszenie jest już wyróżnione.",
   "payment_in_progress": "Płatność za to ogłoszenie jest już przetwarzana.",
   "error": "Nie udało się. Spróbuj później.",
-  "slot": "Płatne ogłoszenia",
-  "slotNote": "Za to miejsce płacą sprzedawcy."
+  "slot": "Wyróżnione ogłoszenia",
+  "slotNote": "Sprzedawcy płacą za to miejsce albo dostali je za zaproszenie znajomych."
 }

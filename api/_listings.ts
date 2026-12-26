@@ -158,7 +158,9 @@ export function listingMarkdown(listing: PublicListing): string {
     price,
     listing.place,
     listing.category,
-    listing.isSponsored ? "promoted (paid)" : null,
+    listing.isSponsored
+      ? "promoted (paid or earned by inviting friends)"
+      : null,
     listing.published ? `published ${listing.published}` : null,
   ]
     .filter((v): v is string => Boolean(v))

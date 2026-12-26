@@ -936,7 +936,7 @@
     "card": {
       "delete": "Xóa",
       "edit": "Chỉnh sửa",
-      "featured": "Trả phí",
+      "featured": "Được quảng bá",
       "inInventory": "Trong kho",
       "noImage": "Không có ảnh",
       "pendingTransfer": "Chờ chuyển giao",
@@ -1632,7 +1632,7 @@
   },
   "invite": {
     "title": "Mời bạn bè, mở rộng nhóm",
-    "subtitle": "Gửi liên kết cho người đang lên kế hoạch cho chuyến đi.",
+    "subtitle": "Mỗi người tham gia mang lại cho bạn 7 ngày quảng bá tin.",
     "linkLabel": "Liên kết mời của bạn",
     "shareText": "Tham gia cùng tôi trên Backpacker Portal, việc làm du lịch, thiết bị và cộng đồng toàn cầu.",
     "shareTitle": "Backpacker Portal",
@@ -1643,7 +1643,8 @@
     },
     "invited": "đã mời {{count}}",
     "startPrompt": "Mời lữ khách đầu tiên để nhận huy hiệu.",
-    "toNext": "còn {{remaining}} để đạt {{tier}}"
+    "toNext": "còn {{remaining}} để đạt {{tier}}",
+    "menu": "Mời bạn bè"
   },
   "newsletter": {
     "title": "Nhận thông báo việc làm",
@@ -1771,7 +1772,8 @@
     "account_blocked": "Tài khoản của bạn bị khóa. Lý do: {{reason}}. Nếu bạn không đồng ý, hãy viết cho chúng tôi.",
     "account_unblocked": "Tài khoản của bạn đã được mở khóa",
     "profile_cleaned": "Chúng tôi đã xóa một phần hồ sơ của bạn. Lý do: {{reason}}",
-    "admin_role": "Quản trị viên của trang web đã thay đổi"
+    "admin_role": "Quản trị viên của trang web đã thay đổi",
+    "invite_reward": "Người bạn mời đã tham gia. Bạn có {{days}} ngày quảng bá miễn phí."
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",

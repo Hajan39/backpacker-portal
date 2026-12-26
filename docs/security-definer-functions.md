@@ -29,6 +29,8 @@ table and in the list in the first of them.
 | `approved_employers` | everybody | – | Employers with approved reviews | Status is approved | OK |
 | `employer_for_job` | everybody | Name, town, country | The public employer page that fits | Status is approved | OK |
 | `get_referral_count` | everybody | A member id | A number | The profile is visible to the caller | **Fixed**: answered for hidden and deleted members too |
+| `accept_invite` | signed in | Id of the inviter, optional | Whether the invitation counts | Own new account with a confirmed e-mail, once; the inviter exists and is not blocked | OK |
+| `use_promotion_credit` | signed in | A reward and an advert | Until when it is promoted | Both belong to the caller; the advert is for sale and not promoted | OK |
 | `get_user_profile` | everybody | A member id | Public part of a profile, never the e-mail | Visible, own, or `private.deals_with` | **Fixed**: see below |
 | `get_user_rating` | everybody | A member id | Average and number of reviews | Same as the profile | **Fixed**: see below |
 | `member_reviews` | everybody | A member id | Ratings: stars, words, date, sale or loan; never the author or the deal | Same as the profile; verified and not taken down | OK |
@@ -118,7 +120,7 @@ table and in the list in the first of them.
 ## Not callable from outside
 
 For the server (service role) or for other functions only:
-`private.check_rental`, `private.keep_vin_private`, `private.may_post`, `private.new_account`, `private.said_before`, `private.as_day`, `private.link_of`, `private.lock_plan`, `private.plan_change`, `private.take_itinerary`, `private.tell_plan_member`, `private.may_alert`, `private.export_more`, `private.export_my_data_base`, `private.finished_deal`, `private.report_target`, `private.sees_member`, `private.take_down`, `private.deals_with`, `private.decline_waiting`, `private.drop_rental`, `private.free_rest`, `private.log_rental`, `private.member_can_deal`, `private.tell_about_rental`, `claim_newsletter_confirmation`, `claim_notifications`, `count_write`, `handle_new_user`, `import_job`, `listing_params`, `listing_watch_matches`, `members_blocked`, `notify_member`, `remind_expiring_jobs`, `report_jobs_to_watches`, `run_rental_schedule`, `stop_notification_emails`.
+`private.check_rental`, `private.keep_vin_private`, `private.may_post`, `private.new_account`, `private.said_before`, `private.as_day`, `private.link_of`, `private.lock_plan`, `private.plan_change`, `private.take_itinerary`, `private.tell_plan_member`, `private.may_alert`, `private.export_more`, `private.export_my_data_base`, `private.finished_deal`, `private.report_target`, `private.sees_member`, `private.take_down`, `private.deals_with`, `private.decline_waiting`, `private.drop_rental`, `private.free_rest`, `private.log_rental`, `private.member_can_deal`, `private.tell_about_rental`, `claim_newsletter_confirmation`, `claim_notifications`, `count_write`, `handle_new_user`, `import_job`, `listing_params`, `listing_watch_matches`, `members_blocked`, `notify_member`, `remind_expiring_jobs`, `report_jobs_to_watches`, `run_rental_schedule`, `settle_invites`, `stop_notification_emails`.
 
 Used by policies, so the API roles may run them, but the schema `private` is not
 part of the API; they return the ids of the plans of the caller:

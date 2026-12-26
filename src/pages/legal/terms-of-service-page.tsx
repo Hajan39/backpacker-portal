@@ -24,7 +24,7 @@ const TermsOfServicePage: React.FC = () => {
   const legal = useLegalLanguage("terms");
   const contact = getLocalizedContactInfo(i18n.language);
 
-  const lastUpdated = "2026-12-24";
+  const lastUpdated = "2026-12-26";
 
   const sections = [
     {
@@ -200,6 +200,10 @@ const TermsOfServicePage: React.FC = () => {
         t(
           "terms.sections.payments.thirdparty",
           "Payments may be processed by third‑party providers; we are not liable for their errors beyond what the law mandates"
+        ),
+        t(
+          "terms.sections.payments.invites",
+          "We give free promotion of adverts for inviting new members, under the rules on the invitation page. The reward cannot be exchanged for money or transferred, is valid for one year and can be withdrawn if it was gained with fake accounts"
         ),
       ],
     },

@@ -968,27 +968,30 @@ export type Database = {
       };
       listing_promotions: {
         Row: {
+          credit_id: string | null;
           ends_at: string;
           id: string;
           listing_id: string;
           live: boolean;
-          order_id: string;
+          order_id: string | null;
           starts_at: string;
         };
         Insert: {
+          credit_id?: string | null;
           ends_at: string;
           id?: string;
           listing_id: string;
           live: boolean;
-          order_id: string;
+          order_id?: string | null;
           starts_at: string;
         };
         Update: {
+          credit_id?: string | null;
           ends_at?: string;
           id?: string;
           listing_id?: string;
           live?: boolean;
-          order_id?: string;
+          order_id?: string | null;
           starts_at?: string;
         };
         Relationships: [
@@ -2181,6 +2184,57 @@ export type Database = {
           },
         ];
       };
+      promotion_credits: {
+        Row: {
+          created_at: string;
+          days: number;
+          expires_at: string;
+          id: string;
+          listing_id: string | null;
+          member_id: string;
+          reason: string;
+          referral_id: string | null;
+          used_at: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          days: number;
+          expires_at?: string;
+          id?: string;
+          listing_id?: string | null;
+          member_id: string;
+          reason: string;
+          referral_id?: string | null;
+          used_at?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          days?: number;
+          expires_at?: string;
+          id?: string;
+          listing_id?: string | null;
+          member_id?: string;
+          reason?: string;
+          referral_id?: string | null;
+          used_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "promotion_credits_listing_id_fkey";
+            columns: ["listing_id"];
+            isOneToOne: false;
+            referencedRelation: "listings";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "promotion_credits_member_id_fkey";
+            columns: ["member_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       referrals: {
         Row: {
           id: string;
@@ -2188,6 +2242,8 @@ export type Database = {
           referred_user_id: string;
           code: string | null;
           created_at: string;
+          qualified_at: string | null;
+          rewarded: boolean;
         };
         Insert: {
           id?: string;
@@ -2195,6 +2251,8 @@ export type Database = {
           referred_user_id: string;
           code?: string | null;
           created_at?: string;
+          qualified_at?: string | null;
+          rewarded?: boolean;
         };
         Update: {
           id?: string;
@@ -2202,6 +2260,8 @@ export type Database = {
           referred_user_id?: string;
           code?: string | null;
           created_at?: string;
+          qualified_at?: string | null;
+          rewarded?: boolean;
         };
         Relationships: [
           {
@@ -2933,6 +2993,12 @@ export type Database = {
           role: string;
         }[];
       };
+      accept_invite: { Args: { p_code?: string }; Returns: boolean };
+      use_promotion_credit: {
+        Args: { p_credit: string; p_listing: string };
+        Returns: string;
+      };
+      settle_invites: { Args: never; Returns: number };
       accept_plan_invite: { Args: { p_secret: string }; Returns: string };
       shared_trip: { Args: { p_secret: string }; Returns: Json };
       leave_travel_plan: { Args: { p_plan_id: string }; Returns: undefined };

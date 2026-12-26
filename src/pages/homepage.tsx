@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { InviteCard } from "@/components/common/invite-card";
 import { AssistantTeaser } from "@/components/home/assistant-teaser";
 import { GuidesTeaser } from "@/components/home/guides-teaser";
 import { HomeAreas } from "@/components/home/home-areas";
@@ -8,6 +7,8 @@ import { JobSearchForm } from "@/components/home/job-search-form";
 import { LatestJobs } from "@/components/home/latest-jobs";
 import { MemberBoard } from "@/components/home/member-board";
 import { SignupCta } from "@/components/home/signup-cta";
+import { InviteCard } from "@/components/invite/invite-card";
+import { InviteWelcome } from "@/components/invite/invite-welcome";
 import { RecentJobs } from "@/components/jobs/recent-jobs";
 import { requestAuth } from "@/components/layout/auth-events";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -53,6 +54,9 @@ const HomePage: React.FC = () => {
           </>
         ) : (
           <>
+            <div className="mx-auto max-w-5xl px-4 pt-4 empty:hidden sm:px-6">
+              <InviteWelcome />
+            </div>
             <HomeHero />
             <HomeAreas />
             <LatestJobs />
@@ -64,11 +68,7 @@ const HomePage: React.FC = () => {
           <AssistantTeaser />
         </div>
 
-        {/* Invite / referral (logged-in only). Restyled from here so the
-            heading and background match the rest of the page. */}
-        <div className="[&>section]:bg-transparent [&_.font-heading]:font-sans">
-          <InviteCard />
-        </div>
+        <InviteCard />
 
         {!isMember && (
           <SignupCta onRegister={() => requestAuth({ mode: "register" })} />

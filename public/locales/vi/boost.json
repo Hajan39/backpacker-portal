@@ -7,7 +7,7 @@
   "terms": {
     "title": "Trước khi thanh toán",
     "start": "Bắt đầu khi Stripe xác nhận thanh toán và kết thúc sau {{count}} ngày. Không tự gia hạn.",
-    "place": "Tin được ghi rõ là tin trả phí. Vị trí trong kết quả thường không đổi. Khung chứa được ba tin; nếu nhiều hơn, các tin thay phiên nhau.",
+    "place": "Tin được ghi rõ là tin quảng bá. Vị trí trong kết quả thường không đổi. Khung chứa được ba tin; nếu nhiều hơn, các tin thay phiên nhau.",
     "end": "Nếu bạn bán hoặc gỡ tin sớm hơn, việc quảng bá kết thúc và phần còn lại không được hoàn tiền.",
     "rules": "Tin vi phạm quy định có thể bị gỡ dù đang được quảng bá.",
     "refund": "Nếu việc quảng bá không bắt đầu, chúng tôi hoàn lại toàn bộ số tiền.",
@@ -30,6 +30,6 @@
   "already_promoted": "Tin này đang được quảng bá.",
   "payment_in_progress": "Khoản thanh toán cho tin này đang được xử lý.",
   "error": "Không thành công. Vui lòng thử lại sau.",
-  "slot": "Tin trả phí",
-  "slotNote": "Người bán trả tiền cho vị trí này."
+  "slot": "Tin được quảng bá",
+  "slotNote": "Người bán trả tiền cho vị trí này hoặc nhận được nhờ mời bạn bè."
 }
