@@ -128,7 +128,7 @@ export function JobForm({
           allowEmails: true,
         }),
         category: sanitizeText(value.category, { maxLength: 1000 }),
-        duration: sanitizeText(value.duration, { maxLength: 1000 }) || null,
+        duration: sanitizeText(value.duration, { maxLength: 1000 }),
         employment_type: value.employment_type
           ? sanitizeText(value.employment_type, { maxLength: 50 })
           : null,

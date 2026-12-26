@@ -44,7 +44,17 @@ test("a job that was not saved says so next to the button", async ({
   await page.getByLabel("Category").click();
   await page.getByRole("option").first().click();
   await expect(alert).toHaveCount(0);
-  await submit.click();
+  const [sent] = await Promise.all([
+    page.waitForRequest(
+      (request) =>
+        request.method() === "POST" &&
+        new URL(request.url()).pathname === "/rest/v1/jobs"
+    ),
+    submit.click(),
+  ]);
+  // The database refuses a job whose length is null.
+  const [job] = [sent.postDataJSON()].flat();
+  expect(job.duration).toBe("");
   await expect(alert).toBeInViewport();
   await expect(alert).not.toContainText("secret detail");
 });
