@@ -1,6 +1,7 @@
 import { boost } from "./_boost.js";
 import { escapeHtml } from "./_jobs.js";
 import { mailService, sendMail } from "./_mail.js";
+import { mailDocument, mailParagraph } from "./_mail-design.js";
 import { notificationTexts } from "./_notification-texts.js";
 import { page } from "./_page.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
@@ -75,9 +76,15 @@ async function sendConfirmation(
   const sent = await sendMail({
     to: email,
     subject: texts.confirm_title,
-    html: `<div lang="${language}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;color:#111">
-<p style="font-size:18px;line-height:1.5">${escapeHtml(texts.confirm_text)}</p>
-<p style="margin:24px 0"><a href="${SITE}${escapeHtml(confirmUrl(token, language))}" style="background:#0f766e;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">${escapeHtml(texts.confirm_action)}</a></p></div>`,
+    html: mailDocument({
+      language,
+      title: escapeHtml(texts.confirm_title),
+      body: mailParagraph(escapeHtml(texts.confirm_text)),
+      action: {
+        label: escapeHtml(texts.confirm_action),
+        url: SITE + escapeHtml(confirmUrl(token, language)),
+      },
+    }),
   });
   if (!sent) {
     // Let the next attempt try again today.

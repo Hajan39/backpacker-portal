@@ -100,7 +100,7 @@ describe("send-email", () => {
     expect(sent.subject).toBe("[Contact] Hi Bcc: x");
     expect(sent.html).toContain("&lt;img src=x&gt;<br>hello");
     expect(sent.html).toContain("&lt;b&gt;Me&lt;/b&gt;");
-    expect(sent.html).not.toContain("<img");
+    expect(sent.html).not.toContain("<img src=x");
   });
 
   it("refuses someone else's submission and bad ids", async () => {

@@ -10,6 +10,7 @@ import {
   placeText,
 } from "./_jobs.js";
 import { type Mail, mailService, sendMails } from "./_mail.js";
+import { mailDocument, mailLink, mailParagraph } from "./_mail-design.js";
 
 export const config = {
   runtime: "edge",
@@ -72,10 +73,10 @@ function jobsHtml(jobs: JobRow[]): string {
         .filter(Boolean)
         .map(esc)
         .join(" · ");
-      return `<tr><td style="padding:12px 0;border-bottom:1px solid #eee">
+      return `<tr><td style="padding:14px 0;border-top:1px solid #e6e4df">
 <a href="${SITE}/marketplace/jobs/${j.id}?utm_source=email&utm_medium=job_alert&utm_campaign=weekly"
-style="color:#0f766e;font-weight:600;text-decoration:none;font-size:16px">${esc(j.title)}</a>
-${sub ? `<div style="color:#5a605c;font-size:13px;margin-top:2px">${sub}</div>` : ""}</td></tr>`;
+style="color:#115e59;font-weight:600;text-decoration:none;font-size:16px">${esc(j.title)}</a>
+${sub ? `<div style="color:#5a605c;font-size:14px;line-height:1.5;margin-top:4px">${sub}</div>` : ""}</td></tr>`;
     })
     .join("");
 }
@@ -86,15 +87,17 @@ function digestHtml(
   search: { label: string; params: string }
 ): string {
   const more = `${search.params ? `${search.params}&amp;` : ""}utm_source=email&amp;utm_medium=job_alert&amp;utm_campaign=weekly`;
-  return `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;color:#111">
-<h2 style="font-size:20px">New jobs this week</h2>
-<p style="color:#5a605c">${search.label ? `Your search: ${esc(search.label)}` : "Seasonal and working-holiday jobs for travelers."}</p>
-<table style="width:100%;border-collapse:collapse">${jobsHtml(jobs)}</table>
-<p style="margin-top:24px"><a href="${SITE}/marketplace/jobs?${more}"
-style="background:#0f766e;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">See all jobs</a></p>
-<hr style="border:none;border-top:1px solid #eee;margin:28px 0">
-<p style="color:#6b6b6b;font-size:12px">You get this because you subscribed to Backpacker Portal job alerts.
-<a href="${SITE}/api/unsubscribe?token=${token}" style="color:#6b6b6b">Unsubscribe</a>.</p></div>`;
+  return mailDocument({
+    language: "en",
+    title: "New jobs this week",
+    preview: jobs.map((job) => esc(job.title)).join(", "),
+    body: `${mailParagraph(search.label ? `Your search: ${esc(search.label)}` : "Seasonal and working-holiday jobs for travelers.")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${jobsHtml(jobs)}</table>`,
+    action: {
+      label: "See all jobs",
+      url: `${SITE}/marketplace/jobs?${more}`,
+    },
+    footer: `You get this because you subscribed to Backpacker Portal job alerts. ${mailLink("Unsubscribe", `${SITE}/api/unsubscribe?token=${token}`)}`,
+  });
 }
 
 async function supabaseRequest(
