@@ -1,52 +1,30 @@
-import { useEffect, useState } from "react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { MessagesService } from "@/services/messages/messages-service";
 import type { Conversation } from "@/types/messages";
 
-/**
- * Hook for loading conversation topics (listing titles, job titles)
- */
-export function useConversationTopics(conversations: Conversation[]) {
-  const [topics, setTopics] = useState<Record<string, string>>({});
+const NONE: Record<string, string> = {};
 
-  useEffect(() => {
-    const loadAllTopics = async () => {
-      const newTopics: Record<string, string> = {};
+/** Titles of the adverts and jobs that conversations are about, by their id. */
+export function useConversationTopics(
+  conversations: Pick<Conversation, "topic_ref_type" | "topic_ref_id">[]
+): Record<string, string> {
+  const idsOf = (type: string) =>
+    [
+      ...new Set(
+        conversations.flatMap(({ topic_ref_type, topic_ref_id }) =>
+          topic_ref_type === type && topic_ref_id ? [topic_ref_id] : []
+        )
+      ),
+    ].sort();
+  const listings = idsOf("LISTING");
+  const jobs = idsOf("JOB");
 
-      for (const conv of conversations) {
-        if (!conv.topic_ref_type) {
-          continue;
-        }
-        if (!conv.topic_ref_id) {
-          continue;
-        }
-
-        try {
-          if (conv.topic_ref_type === "LISTING") {
-            const { getListingWithOwner } = await import(
-              "@/services/listings/listings-service"
-            );
-            const listing = await getListingWithOwner(conv.topic_ref_id);
-            if (listing?.title) {
-              newTopics[conv.id] = listing.title;
-            }
-          } else if (conv.topic_ref_type === "JOB") {
-            const { JobsService } = await import(
-              "@/services/jobs/jobs-service"
-            );
-            const job = await JobsService.getJobById(conv.topic_ref_id);
-            if (job?.title) {
-              newTopics[conv.id] = job.title;
-            }
-          }
-        } catch (err) {
-          console.error("Failed to load topic for conversation:", conv.id, err);
-        }
-      }
-
-      setTopics(newTopics);
-    };
-
-    void loadAllTopics();
-  }, [conversations]);
-
-  return topics;
+  const { data } = useQuery({
+    queryKey: ["conversation-topics", listings, jobs],
+    queryFn: () => MessagesService.loadTopicTitles(listings, jobs),
+    enabled: listings.length + jobs.length > 0,
+    placeholderData: keepPreviousData,
+    staleTime: 5 * 60_000,
+  });
+  return data ?? NONE;
 }

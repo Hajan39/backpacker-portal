@@ -38,7 +38,6 @@
     "myApplications": {
       "description": "Volg al je sollicitaties op één plek",
       "empty": "Je hebt nog nergens gesolliciteerd. Bekijk de vacatures om te beginnen!",
-      "error": "Sollicitaties laden mislukt. Probeer het opnieuw.",
       "loginRequired": "Je moet ingelogd zijn om je sollicitaties te bekijken",
       "title": "Mijn sollicitaties"
     }
@@ -156,7 +155,6 @@
       "title": "Meldingen"
     },
     "offline": "Geen internetverbinding",
-    "ok": "OK",
     "optional": "optioneel",
     "otherParty": "Andere partij",
     "rejecting": "Afwijzen...",
@@ -796,11 +794,7 @@
       "goneHint": "De plek is waarschijnlijk vervuld of de vacature is verlopen. Er zijn genoeg andere banen."
     },
     "errors": {
-      "insufficientPermissions": "Onvoldoende rechten:",
-      "invalidData": "Ongeldige gegevens",
       "jobNotFound": "Vacature niet gevonden",
-      "noPermission": "Je hebt geen toestemming voor deze actie",
-      "unexpectedError": "Er is een onverwachte fout opgetreden",
       "createFailed": "De vacature kon niet worden aangemaakt. Probeer het opnieuw.",
       "updateFailed": "De vacature kon niet worden opgeslagen. Probeer het opnieuw.",
       "deleteFailed": "De vacature kon niet worden verwijderd. Probeer het opnieuw."
@@ -853,7 +847,9 @@
       "accept": "Accepteren",
       "withdraw": "Sollicitatie intrekken",
       "viewResume": "Cv bekijken",
-      "appliedOn": "Gesolliciteerd op {{date}}"
+      "appliedOn": "Gesolliciteerd op {{date}}",
+      "withdrawQuestion": "Wil je deze sollicitatie intrekken?",
+      "rejectQuestion": "Wil je deze sollicitant afwijzen?"
     },
     "perks": {
       "accommodation": "Met accommodatie",
@@ -1000,7 +996,8 @@
       "rejectedOffer": "Geboden",
       "makeNewOffer": "Nieuw bod doen",
       "signInToOffer": "Log in om een bod te doen",
-      "title": "Advertentiedetails"
+      "title": "Advertentiedetails",
+      "photo": "Foto {{number}}"
     },
     "makeOffer": "Bod doen",
     "makeOfferDescription": "Stuur je bod naar de verkoper. Die krijgt een melding en kan het accepteren of afwijzen.",
@@ -1295,8 +1292,6 @@
     "basicInfo": "Basisgegevens",
     "bio": "Over mij",
     "bioPlaceholder": "Vertel ons over jezelf en je reisdromen...",
-    "createProfile": "Profiel aanmaken",
-    "createProfilePrompt": "Maak een profiel, dan weten anderen wie hun schrijft.",
     "dateOfBirth": "Geboortedatum",
     "displayName": "Weergavenaam",
     "displayNamePlaceholder": "Zo zien anderen je",
@@ -1324,7 +1319,6 @@
     "nationalityPlaceholder": "Je nationaliteit",
     "noInterests": "Nog geen interesses toegevoegd",
     "noLanguages": "Nog geen talen toegevoegd",
-    "noProfile": "Nog geen profiel",
     "privacy": "Privacyinstellingen",
     "private": "Privé",
     "profileDescription": "Schrijf wie je bent, waar je heen gaat en wat je zoekt.",
@@ -1367,7 +1361,6 @@
     "saveError": "Instellingen opslaan mislukt. Probeer het opnieuw.",
     "saveSuccess": "Instellingen opgeslagen!",
     "title": "Instellingen",
-    "loadError": "Instellingen laden mislukt. Standaardwaarden worden gebruikt.",
     "account": {
       "title": "Je gegevens",
       "export": "Mijn gegevens downloaden",
@@ -1414,7 +1407,6 @@
       "loginRequired": "Je moet ingelogd zijn om een reisplan te maken"
     },
     "createNew": "Plan maken",
-    "days": "dagen",
     "delete": {
       "error": "Reisplan verwijderen mislukt. Probeer het opnieuw.",
       "confirm": "Weet je zeker dat je dit reisplan wilt verwijderen?"
@@ -1488,7 +1480,10 @@
       "empty": "Nog geen deelnemers",
       "remove": "Verwijderen"
     },
-    "leave": "Plan verlaten"
+    "leave": "Plan verlaten",
+    "dayCount_one": "{{count}} dag",
+    "dayCount_other": "{{count}} dagen",
+    "leaveQuestion": "Wil je dit plan verlaten?"
   },
   "travelLogs": {
     "backToMyLogs": "Terug naar mijn reisverslagen",

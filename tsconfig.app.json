@@ -29,7 +29,6 @@
       "@seo/*": ["./src/components/seo/*"],
       "@feedback/*": ["./src/components/feedback/*"],
       "@jobs/*": ["./src/components/jobs/*"],
-      "@vehicles/*": ["./src/components/vehicles/*"],
       "@hooks/*": ["./src/hooks/*"],
       "@lib/*": ["./src/lib/*"],
       "@services/*": ["./src/services/*"],

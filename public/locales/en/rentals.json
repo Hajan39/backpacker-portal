@@ -112,7 +112,8 @@
     "completeText": "This ends the loan for good.",
     "changeDays": "Change the days",
     "changeHint": "The price and the days are checked again. The owner is told.",
-    "unpaid": "No payment goes through this site. You settle the price and the deposit in person."
+    "unpaid": "No payment goes through this site. You settle the price and the deposit in person.",
+    "declineQuestion": "Decline this request?"
   },
   "photos": {
     "title": "Photos of the condition",

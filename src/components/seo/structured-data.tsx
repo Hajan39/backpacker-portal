@@ -114,67 +114,6 @@ export type VehicleStructuredDataProps = {
   vehicleCondition?: "NewCondition" | "UsedCondition" | "DamagedCondition";
 };
 
-export const VehicleStructuredData: React.FC<VehicleStructuredDataProps> = ({
-  brand,
-  model,
-  year,
-  mileage,
-  price,
-  currency = "EUR",
-  sellerName,
-  location,
-  description,
-  images = [],
-  vehicleCondition = "UsedCondition",
-}) => {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Car",
-    brand: {
-      "@type": "Brand",
-      name: brand,
-    },
-    model,
-    vehicleModelDate: year.toString(),
-    mileageFromOdometer: mileage
-      ? {
-          "@type": "QuantitativeValue",
-          value: mileage,
-          unitCode: "SMI", // Statute mile
-        }
-      : undefined,
-    offers: {
-      "@type": "Offer",
-      price,
-      priceCurrency: currency,
-      availability: "https://schema.org/InStock",
-      seller: {
-        "@type": "Person",
-        name: sellerName,
-      },
-    },
-    description,
-    vehicleCondition: `https://schema.org/${vehicleCondition}`,
-    location: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: location,
-      },
-    },
-    ...(images.length > 0 && { image: images }),
-  };
-
-  // Remove undefined properties
-  const cleanStructuredData = JSON.parse(JSON.stringify(structuredData));
-
-  return (
-    <script type="application/ld+json">
-      {JSON.stringify(cleanStructuredData)}
-    </script>
-  );
-};
-
 // BreadcrumbList Schema.org structured data
 export type BreadcrumbItem = {
   name: string;

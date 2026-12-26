@@ -15,6 +15,12 @@ export const sectionName = (t: TFunction, name: string): string | undefined =>
     "My Travel Plans": t("navigation.myTravelPlans", "My Travel Plans"),
     "My Jobs": t("commandPalette.myJobs", "My job offers"),
     "My Listings": t("navigation.myListings", "My Listings"),
+    "Create Job Offer": t("jobs.create.title", "Create Job Offer"),
+    "Edit Job Offer": t("jobs.edit.title", "Edit Job Offer"),
+    "Create Travel Plan": t(
+      "travel.create.pageTitle",
+      "Create New Travel Plan"
+    ),
     Messages: t("navigation.messages", "Messages"),
     Profile: t("navigation.profile", "Profile"),
     Settings: t("navigation.settings", "Settings"),

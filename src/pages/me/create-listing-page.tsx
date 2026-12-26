@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -8,10 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { createListing } from "@/services/listings/listings-service";
+import { refresh } from "@/settings/refresh";
 
 const CreateListingPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { currentUser } = useAuth();
   const forRent = useSearch({ from: "/me/listings/create" }).for === "rent";
 
@@ -23,6 +26,7 @@ const CreateListingPage: React.FC = () => {
     }
 
     const newListing = await createListing(data, currentUser.id);
+    refresh(queryClient, "listings");
 
     // Navigate to the new listing
     navigate({
@@ -53,7 +57,7 @@ const CreateListingPage: React.FC = () => {
       <SEOHead
         description="Create a new marketplace listing."
         noIndex={true}
-        title="Create Listing"
+        title={t("listings.createNewTitle", "Create New Listing")}
       />
       {/* Back Button */}
       <Button

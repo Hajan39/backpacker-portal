@@ -1,30 +1,33 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Briefcase } from "lucide-react";
 import type React from "react";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
+import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { InviteNudge } from "@/components/invite/invite-nudge";
 import { ApplicationsList } from "@/components/jobs/applications-list";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { JobsService } from "@/services/jobs/jobs-service";
+import { refresh } from "@/settings/refresh";
 import type { ApplicationWithDetails } from "@/types/jobs";
+import { showError } from "@/utils/toast";
 
 const MyApplicationsPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
-  const [refreshKey, setRefreshKey] = useState(0);
+  const queryClient = useQueryClient();
 
   const {
     data: applications = [],
     isLoading,
     isError,
+    refetch,
   } = useQuery<ApplicationWithDetails[], Error>({
-    queryKey: ["my-applications", currentUser?.id, refreshKey],
+    queryKey: ["my-applications", currentUser?.id],
     queryFn: () => {
       if (!currentUser) {
         return Promise.resolve([]);
@@ -41,10 +44,10 @@ const MyApplicationsPage: React.FC = () => {
 
     try {
       await JobsService.withdrawApplication(applicationId, currentUser);
-      // Trigger refetch
-      setRefreshKey((prev) => prev + 1);
+      refresh(queryClient, "applications");
     } catch (err) {
       console.error("Failed to withdraw application:", err);
+      showError(t("listings.counter.failed"));
     }
   };
 
@@ -70,14 +73,7 @@ const MyApplicationsPage: React.FC = () => {
       <PageLayout
         title={t("applications.myApplications.title", "My Applications")}
       >
-        <EmptyState
-          description={t(
-            "applications.myApplications.error",
-            "Failed to load applications. Please try again."
-          )}
-          icon={Briefcase}
-          title={t("common.error", "Error")}
-        />
+        <LoadFailed onRetry={() => void refetch()} />
       </PageLayout>
     );
   }
@@ -96,7 +92,7 @@ const MyApplicationsPage: React.FC = () => {
       <SEOHead
         description="Track your job applications."
         noIndex={true}
-        title="My Applications"
+        title={t("applications.myApplications.title", "My Applications")}
       />
       <div className="mx-auto max-w-4xl">
         {applications?.length === 0 && (

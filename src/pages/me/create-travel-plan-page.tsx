@@ -1,4 +1,5 @@
 import { useAuth } from "@contexts/auth/auth-context";
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -8,6 +9,7 @@ import { TravelPlanForm } from "@/components/forms/travel/travel-plan-form";
 import { CreateTravelPlanPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
 import { TravelService } from "@/services/travel/travel-service";
+import { refresh } from "@/settings/refresh";
 import type {
   CreateTravelPlanData,
   UpdateTravelPlanData,
@@ -17,6 +19,7 @@ const CreateTravelPlanPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser, isSessionReady } = useAuth();
   const { t } = useTranslation();
+  const queryClient = useQueryClient();
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
@@ -60,6 +63,7 @@ const CreateTravelPlanPage: React.FC = () => {
     setFormError(null);
     try {
       const created = await TravelService.createPlan(planData, currentUser);
+      refresh(queryClient, "trips");
 
       // Navigate to the created plan
       navigate({

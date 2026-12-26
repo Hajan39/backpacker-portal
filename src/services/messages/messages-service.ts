@@ -117,41 +117,50 @@ export const MessagesService = {
     return newConv as Conversation;
   },
 
-  /**
-   * Subscribe to conversations for a user using Supabase Realtime
-   */
-  subscribeConversations(
-    currentUser: User | null,
-    onChange: (conversations: Conversation[]) => void
-  ): Unsubscribe {
-    requireAuthentication(currentUser);
-    if (!currentUser) {
-      // Return a no-op unsubscribe function for unauthenticated users
-      return () => {
-        // no-op
-      };
+  /** The conversations of a member that have at least one message. */
+  async loadConversations(currentUser: User): Promise<Conversation[]> {
+    const { data, error } = await supabase
+      .from("conversations")
+      .select("*")
+      .contains("participant_ids", [currentUser.id])
+      .not("last_message", "is", null)
+      .neq("last_message", "")
+      .order("last_message_at", { ascending: false })
+      .limit(CONVERSATIONS_LIMIT);
+    if (error) {
+      throw new Error(`Failed to load conversations: ${error.message}`);
     }
+    return data as Conversation[];
+  },
 
-    // Initial fetch
-    const fetchConversations = async () => {
-      const { data, error } = await supabase
-        .from("conversations")
-        .select("*")
-        .contains("participant_ids", [currentUser.id])
-        .not("last_message", "is", null) // Only show conversations with at least one message
-        .neq("last_message", "") // Exclude empty messages
-        .order("last_message_at", { ascending: false })
-        .limit(CONVERSATIONS_LIMIT);
-
-      if (error) {
-        console.error("[MessagesService] Error fetching conversations:", error);
-      } else if (data) {
-        onChange(data as Conversation[]);
+  /** Titles of adverts and jobs by their id. */
+  async loadTopicTitles(
+    listingIds: string[],
+    jobIds: string[]
+  ): Promise<Record<string, string>> {
+    const titles = async (table: "listings" | "jobs", ids: string[]) => {
+      if (ids.length === 0) {
+        return [];
       }
+      const { data, error } = await supabase
+        .from(table)
+        .select("id, title")
+        .in("id", ids);
+      if (error) {
+        throw new Error(`Failed to load titles: ${error.message}`);
+      }
+      return data;
     };
+    const found = await Promise.all([
+      titles("listings", listingIds),
+      titles("jobs", jobIds),
+    ]);
+    return Object.fromEntries(found.flat().map(({ id, title }) => [id, title]));
+  },
 
-    fetchConversations();
-    const stopRefreshing = keepFresh(fetchConversations);
+  /** Tells when the conversations of a member should be read again. */
+  subscribeConversations(currentUser: User, onChange: () => void): Unsubscribe {
+    const stopRefreshing = keepFresh(onChange);
 
     // Set up realtime subscription. Row-level security limits the events to
     // the member's own conversations; "contains" is not a realtime filter.
@@ -164,10 +173,7 @@ export const MessagesService = {
           schema: "public",
           table: "conversations",
         },
-        () => {
-          // Refetch conversations on any change
-          fetchConversations();
-        }
+        onChange
       )
       .subscribe();
 
@@ -178,9 +184,6 @@ export const MessagesService = {
     };
   },
 
-  /**
-   * Subscribe to messages in a conversation using Supabase Realtime
-   */
   /**
    * Load initial messages (most recent) for a conversation
    */
@@ -193,8 +196,7 @@ export const MessagesService = {
       .limit(limit);
 
     if (error) {
-      console.error("[MessagesService] Failed to load messages:", error);
-      return [];
+      throw new Error(`Failed to load messages: ${error.message}`);
     }
 
     // Reverse to show oldest first (but we fetched newest first for pagination)
@@ -218,8 +220,7 @@ export const MessagesService = {
       .limit(limit);
 
     if (error) {
-      console.error("[MessagesService] Failed to load older messages:", error);
-      return [];
+      throw new Error(`Failed to load older messages: ${error.message}`);
     }
 
     return (data as Message[]).reverse();
@@ -227,12 +228,22 @@ export const MessagesService = {
 
   subscribeMessages(
     conversationId: string,
-    onChange: (messages: Message[]) => void
+    onChange: (messages: Message[]) => void,
+    onError: () => void
   ): Unsubscribe {
-    // Initial fetch - load recent messages
+    let stopped = false;
     const fetchMessages = async () => {
-      const messages = await MessagesService.loadMessages(conversationId, 20);
-      onChange(messages);
+      try {
+        const messages = await MessagesService.loadMessages(conversationId, 20);
+        if (!stopped) {
+          onChange(messages);
+        }
+      } catch (error) {
+        console.error("[MessagesService]", error);
+        if (!stopped) {
+          onError();
+        }
+      }
     };
 
     fetchMessages();
@@ -258,6 +269,7 @@ export const MessagesService = {
 
     // Return unsubscribe function
     return () => {
+      stopped = true;
       stopRefreshing();
       supabase.removeChannel(channel);
     };

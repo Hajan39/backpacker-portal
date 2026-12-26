@@ -114,7 +114,8 @@
     "completeText": "Zapůjčení tím definitivně skončí.",
     "changeDays": "Změnit dny",
     "changeHint": "Cena i dny se ověří znovu a majitel dostane zprávu.",
-    "unpaid": "Přes tento web se nic neplatí. Cenu i kauci si vyřídíte osobně."
+    "unpaid": "Přes tento web se nic neplatí. Cenu i kauci si vyřídíte osobně.",
+    "declineQuestion": "Opravdu chcete žádost odmítnout?"
   },
   "photos": {
     "title": "Fotky stavu",

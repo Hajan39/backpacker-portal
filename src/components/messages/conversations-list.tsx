@@ -1,6 +1,8 @@
 import { Inbox } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
+import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { cn } from "@/lib/utils";
 import type { Conversation } from "@/types/messages";
 import type { UserProfile } from "@/types/user";
@@ -14,6 +16,8 @@ type ConversationsListProps = {
   participants: Record<string, UserProfile | null>;
   conversationTopics: Record<string, string>;
   currentUserId?: string;
+  state: "loading" | "failed" | "ready";
+  onRetry: () => void;
   isUnread: (conversationId: string) => boolean;
   onFilterChange: (filter: "ALL" | "LISTING" | "JOB" | "USER") => void;
   onConversationSelect: (conversationId: string) => void;
@@ -26,6 +30,8 @@ export const ConversationsList: React.FC<ConversationsListProps> = ({
   participants,
   conversationTopics,
   currentUserId,
+  state,
+  onRetry,
   isUnread,
   onFilterChange,
   onConversationSelect,
@@ -52,7 +58,15 @@ export const ConversationsList: React.FC<ConversationsListProps> = ({
           onFilterChange={onFilterChange}
         />
       )}
-      {filteredConversations.length === 0 ? (
+      {state === "loading" && (
+        <output className="flex flex-1 items-center justify-center p-8">
+          <LoadingSpinner />
+        </output>
+      )}
+      {state === "failed" && (
+        <LoadFailed className="flex-1 p-4" onRetry={onRetry} />
+      )}
+      {state === "ready" && filteredConversations.length === 0 && (
         <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center text-muted-foreground">
           <Inbox aria-hidden="true" className="size-12 text-primary" />
           <p>
@@ -64,7 +78,8 @@ export const ConversationsList: React.FC<ConversationsListProps> = ({
                 )}
           </p>
         </div>
-      ) : (
+      )}
+      {filteredConversations.length > 0 && (
         <ul className="min-h-0 flex-1 divide-y divide-border overflow-y-auto">
           {filteredConversations.map((c) => {
             const otherId =
@@ -84,7 +99,7 @@ export const ConversationsList: React.FC<ConversationsListProps> = ({
                     t("messages.conversation")
                   }
                   photo={other?.profile_picture}
-                  topicTitle={conversationTopics[c.id]}
+                  topicTitle={conversationTopics[c.topic_ref_id ?? ""]}
                 />
               </li>
             );

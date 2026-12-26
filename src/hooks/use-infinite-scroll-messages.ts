@@ -24,11 +24,18 @@ export function useInfiniteScrollMessages(conversationId: string | null) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const isLoadingRef = useRef(false);
+  const openRef = useRef(conversationId);
 
   // Subscribe to messages (realtime + initial load)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: attempt tries it again
   useEffect(() => {
+    openRef.current = conversationId;
+    isLoadingRef.current = false;
+    setFailed(false);
     if (!conversationId) {
       setMessages([]);
       setHasMore(true);
@@ -38,17 +45,25 @@ export function useInfiniteScrollMessages(conversationId: string | null) {
     setLoading(true);
     setMessages([]);
     let isInitialLoad = true;
-    const unsub = MessagesService.subscribeMessages(conversationId, (msgs) => {
-      setMessages((prev) => mergeMessages(prev, msgs));
-      setLoading(false);
-      if (isInitialLoad) {
-        isInitialLoad = false;
-        setHasMore(msgs.length >= 20); // If we got 20, there might be more
+    const unsub = MessagesService.subscribeMessages(
+      conversationId,
+      (msgs) => {
+        setMessages((prev) => mergeMessages(prev, msgs));
+        setLoading(false);
+        setFailed(false);
+        if (isInitialLoad) {
+          isInitialLoad = false;
+          setHasMore(msgs.length >= 20); // If we got 20, there might be more
+        }
+      },
+      () => {
+        setLoading(false);
+        setFailed(isInitialLoad);
       }
-    });
+    );
 
     return () => unsub();
-  }, [conversationId]);
+  }, [conversationId, attempt]);
 
   // Load older messages
   const loadMore = useCallback(async () => {
@@ -74,19 +89,24 @@ export function useInfiniteScrollMessages(conversationId: string | null) {
         oldestMessage.created_at,
         20
       );
+      if (openRef.current !== conversationId) {
+        return; // Another conversation was opened in the meantime.
+      }
 
       if (olderMessages.length === 0) {
         setHasMore(false);
       } else {
         // Prepend older messages
-        setMessages((prev) => [...olderMessages, ...prev]);
+        setMessages((prev) => mergeMessages(prev, olderMessages));
         setHasMore(olderMessages.length >= 20);
       }
     } catch (err) {
       console.error("Failed to load older messages:", err);
     } finally {
-      setLoading(false);
-      isLoadingRef.current = false;
+      if (openRef.current === conversationId) {
+        setLoading(false);
+        isLoadingRef.current = false;
+      }
     }
   }, [conversationId, messages, hasMore]);
 
@@ -140,6 +160,8 @@ export function useInfiniteScrollMessages(conversationId: string | null) {
     messages,
     loading,
     hasMore,
+    failed,
+    retry: () => setAttempt((count) => count + 1),
     scrollContainerRef,
     loadMore,
   };

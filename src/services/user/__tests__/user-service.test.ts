@@ -123,6 +123,26 @@ describe("UserService.createProfile", () => {
   });
 });
 
+describe("UserService.createFirstProfile", () => {
+  const user = { id: "user-1", email: "alice@example.com" } as any;
+
+  it("makes one row for everybody who asks, and tries again after a failure", async () => {
+    mockInsert.mockImplementationOnce((): any => ({
+      error: { message: "Insert failed" },
+    }));
+    await expect(UserService.createFirstProfile(user)).rejects.toThrow();
+    expect(mockInsert).toHaveBeenCalledTimes(1);
+
+    mockRpc.mockResolvedValue({ data: [mockProfile], error: null });
+    const made = await Promise.all([
+      UserService.createFirstProfile(user),
+      UserService.createFirstProfile(user),
+    ]);
+    expect(made).toEqual([mockProfile, mockProfile]);
+    expect(mockInsert).toHaveBeenCalledTimes(2);
+  });
+});
+
 // =====================================================
 // getProfile
 // =====================================================

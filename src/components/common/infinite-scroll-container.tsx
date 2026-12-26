@@ -189,16 +189,3 @@ export function InfiniteScrollGrid({
     </div>
   );
 }
-
-/**
- * List layout wrapper for infinite scroll items
- */
-export function InfiniteScrollList({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return <div className={`space-y-3 ${className}`}>{children}</div>;
-}

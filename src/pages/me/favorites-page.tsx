@@ -15,9 +15,13 @@ import {
   FavoritesService,
 } from "@/services/favorites/favorites-service";
 import { JobsService } from "@/services/jobs/jobs-service";
-import { getListingWithDetails } from "@/services/listings/listings-service";
+import { getListingsByIds } from "@/services/listings/listings-service";
 import type { Job } from "@/types/jobs";
 import type { ListingWithDetails } from "@/types/listings";
+
+/** The database gives them in any order; people expect the last saved first. */
+const inOrder = <T extends { id: string }>(items: T[], ids: string[]): T[] =>
+  ids.flatMap((id) => items.find((item) => item.id === id) ?? []);
 
 const FavoritesPage: React.FC = () => {
   const { t } = useTranslation();
@@ -54,18 +58,12 @@ const FavoritesPage: React.FC = () => {
           .map((f) => f.item_id);
 
         const [listings, jobs] = await Promise.all([
-          Promise.all(
-            listingIds.map((id) => getListingWithDetails(id).catch(() => null))
-          ),
-          Promise.all(
-            jobIds.map((id) => JobsService.getJobById(id).catch(() => null))
-          ),
+          getListingsByIds(listingIds),
+          JobsService.getJobsByIds(jobIds),
         ]);
 
-        setFavoriteListings(
-          listings.filter((l): l is ListingWithDetails => l !== null)
-        );
-        setFavoriteJobs(jobs.filter((j): j is Job => j !== null));
+        setFavoriteListings(inOrder(listings, listingIds));
+        setFavoriteJobs(inOrder(jobs, jobIds));
       } catch (err) {
         console.error(err);
         setError(t("favorites.loadError", "Failed to load favorites"));
@@ -101,7 +99,7 @@ const FavoritesPage: React.FC = () => {
       <SEOHead
         description="Your saved jobs and listings."
         noIndex={true}
-        title="Favorites"
+        title={t("favorites.title", "Favorites")}
       />
       {/* Loading */}
       {loading && (
@@ -115,7 +113,10 @@ const FavoritesPage: React.FC = () => {
 
       {/* Error */}
       {!loading && error && (
-        <div className="mb-4 rounded-lg border border-danger-line bg-danger-soft p-4 text-danger">
+        <div
+          className="mb-4 rounded-lg border border-danger-line bg-danger-soft p-4 text-danger"
+          role="alert"
+        >
           {error}
         </div>
       )}

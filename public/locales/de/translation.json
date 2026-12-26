@@ -38,7 +38,6 @@
     "myApplications": {
       "description": "Behalte alle deine Bewerbungen an einem Ort im Blick",
       "empty": "Du hast dich noch auf keine Jobs beworben. Stöbere in den Stellenangeboten und leg los!",
-      "error": "Bewerbungen konnten nicht geladen werden. Bitte versuche es erneut.",
       "loginRequired": "Du musst angemeldet sein, um deine Bewerbungen zu sehen",
       "title": "Meine Bewerbungen"
     }
@@ -156,7 +155,6 @@
       "title": "Benachrichtigungen"
     },
     "offline": "Keine Internetverbindung",
-    "ok": "OK",
     "optional": "optional",
     "otherParty": "Gegenseite",
     "rejecting": "Wird abgelehnt...",
@@ -796,11 +794,7 @@
       "goneHint": "Wahrscheinlich ist er schon vergeben oder abgelaufen. Es gibt viele andere Stellen."
     },
     "errors": {
-      "insufficientPermissions": "Unzureichende Berechtigungen:",
-      "invalidData": "Ungültige Daten",
       "jobNotFound": "Stellenanzeige nicht gefunden",
-      "noPermission": "Du hast keine Berechtigung für diese Aktion",
-      "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten",
       "createFailed": "Stellenanzeige konnte nicht erstellt werden. Bitte versuche es erneut.",
       "updateFailed": "Stellenanzeige konnte nicht gespeichert werden. Bitte versuche es erneut.",
       "deleteFailed": "Stellenanzeige konnte nicht gelöscht werden. Bitte versuche es erneut."
@@ -853,7 +847,9 @@
       "accept": "Annehmen",
       "withdraw": "Bewerbung zurückziehen",
       "viewResume": "Lebenslauf ansehen",
-      "appliedOn": "Beworben am {{date}}"
+      "appliedOn": "Beworben am {{date}}",
+      "withdrawQuestion": "Möchtest du die Bewerbung wirklich zurückziehen?",
+      "rejectQuestion": "Möchtest du diese Bewerbung wirklich ablehnen?"
     },
     "perks": {
       "accommodation": "Mit Unterkunft",
@@ -1000,7 +996,8 @@
       "rejectedOffer": "Geboten",
       "makeNewOffer": "Neues Angebot machen",
       "signInToOffer": "Anmelden, um ein Angebot zu machen",
-      "title": "Anzeigendetails"
+      "title": "Anzeigendetails",
+      "photo": "Foto {{number}}"
     },
     "makeOffer": "Angebot machen",
     "makeOfferDescription": "Sende dem Verkäufer dein Angebot. Er wird benachrichtigt und kann es annehmen oder ablehnen.",
@@ -1295,8 +1292,6 @@
     "basicInfo": "Grundinformationen",
     "bio": "Über mich",
     "bioPlaceholder": "Erzähl uns von dir und deinen Reiseträumen...",
-    "createProfile": "Profil erstellen",
-    "createProfilePrompt": "Leg ein Profil an, damit andere wissen, wer ihnen schreibt.",
     "dateOfBirth": "Geburtsdatum",
     "displayName": "Anzeigename",
     "displayNamePlaceholder": "So sehen dich andere",
@@ -1324,7 +1319,6 @@
     "nationalityPlaceholder": "Deine Nationalität",
     "noInterests": "Noch keine Interessen hinzugefügt",
     "noLanguages": "Noch keine Sprachen hinzugefügt",
-    "noProfile": "Noch kein Profil",
     "privacy": "Datenschutz-Einstellungen",
     "private": "Privat",
     "profileDescription": "Schreib, wer du bist, wohin du willst und was du suchst.",
@@ -1367,7 +1361,6 @@
     "saveError": "Einstellungen konnten nicht gespeichert werden. Bitte versuche es erneut.",
     "saveSuccess": "Einstellungen gespeichert!",
     "title": "Einstellungen",
-    "loadError": "Einstellungen konnten nicht geladen werden. Standardwerte werden verwendet.",
     "account": {
       "title": "Deine Daten",
       "export": "Meine Daten herunterladen",
@@ -1414,7 +1407,6 @@
       "loginRequired": "Du musst angemeldet sein, um einen Reiseplan zu erstellen"
     },
     "createNew": "Plan erstellen",
-    "days": "Tage",
     "delete": {
       "error": "Reiseplan konnte nicht gelöscht werden. Bitte versuche es erneut.",
       "confirm": "Möchtest du diesen Reiseplan wirklich löschen?"
@@ -1488,7 +1480,10 @@
       "empty": "Noch keine Teilnehmenden",
       "remove": "Entfernen"
     },
-    "leave": "Plan verlassen"
+    "leave": "Plan verlassen",
+    "dayCount_one": "{{count}} Tag",
+    "dayCount_other": "{{count}} Tage",
+    "leaveQuestion": "Möchtest du den Plan wirklich verlassen?"
   },
   "travelLogs": {
     "backToMyLogs": "Zurück zu meinen Reisetagebüchern",

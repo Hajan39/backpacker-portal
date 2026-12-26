@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from "react";
 import { trackStep } from "@/services/analytics/steps";
@@ -51,6 +52,10 @@ export const useAuth = (): AuthContextType => {
 };
 
 // Provider
+/** The same object for the same data, so that nothing is loaded again. */
+const isSame = (one: User | null, other: User | null) =>
+  JSON.stringify(one) === JSON.stringify(other);
+
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const queryClient = useQueryClient();
 
@@ -198,28 +203,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
 
         // Create a basic profile with minimal data
-        const newProfile = await UserService.createProfile({
-          email: user.email || "",
-          name: user.user_metadata?.full_name || "",
-          display_name: user.user_metadata?.full_name || "",
-          first_name: user.user_metadata?.first_name || "",
-          last_name: user.user_metadata?.last_name || "",
-          bio: user.user_metadata?.bio || "",
-          location: user.user_metadata?.location || "",
-          nationality: user.user_metadata?.nationality || "",
-          // A date column: "" would make the database reject the whole row.
-          date_of_birth: user.user_metadata?.date_of_birth || null,
-          profile_picture: user.user_metadata?.avatar_url || "",
-          profile_data: {
-            languages: [],
-            interests: [],
-            socialMedia: {},
-            preferences: {},
-          },
-          travel_experience: "beginner",
-          is_visible_in_community: true,
-          role: "USER",
-        });
+        const newProfile = await UserService.createFirstProfile(user);
 
         // Invalidate React Query cache for user profile
         queryClient.setQueryData(["user-profile", user.id], newProfile);
@@ -237,6 +221,20 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     [queryClient]
   );
 
+  const preparedFor = useRef<string | null>(null);
+  const prepareMember = useCallback(
+    async (user: User): Promise<void> => {
+      await ensureUserProfile(user);
+      try {
+        // Cookie consents given before signing in.
+        await gdprService.migrateLocalStorageToDatabase(user.id);
+      } catch (error) {
+        console.error("Failed to migrate cookie consents:", error);
+      }
+    },
+    [ensureUserProfile]
+  );
+
   // Listen for auth state changes
   useEffect(() => {
     // Get initial session synchronously from storage first (faster)
@@ -246,7 +244,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           data: { session },
         } = await supabase.auth.getSession();
         const user = session?.user ?? null;
-        setCurrentUser(user);
+        setCurrentUser((known) => (isSame(known, user) ? known : user));
 
         // Store user state in localStorage for next page load
         if (user) {
@@ -277,9 +275,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     // Listen for changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, session) => {
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       const user = session?.user ?? null;
-      setCurrentUser(user);
+      setCurrentUser((known) => (isSame(known, user) ? known : user));
 
       // Store user state in localStorage for next page load
       if (user) {
@@ -294,15 +292,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         localStorage.removeItem("backpacker-portal-user-state");
       }
 
-      // If user is authenticated, ensure profile exists and set Sentry user context
       if (user) {
-        await ensureUserProfile(user);
-
-        // Migrate cookie consents from localStorage to database
-        try {
-          await gdprService.migrateLocalStorageToDatabase(user.id);
-        } catch (error) {
-          console.error("Failed to migrate cookie consents:", error);
+        // The browser says "signed in" on every return to the tab as well.
+        if (preparedFor.current !== user.id) {
+          preparedFor.current = user.id;
+          // Later: calls to Supabase inside of this listener can lock it up.
+          setTimeout(() => void prepareMember(user), 0);
         }
 
         // Set Sentry user context pro error tracking
@@ -319,11 +314,19 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         // Clear Sentry user context on logout
         SentryUtils.setUser({ id: "anonymous" });
 
-        // Clear React Query cache for user profile on logout
-        queryClient.removeQueries({ queryKey: ["user-profile"] });
-        queryClient.removeQueries({ queryKey: ["conversations"] });
-        queryClient.removeQueries({ queryKey: ["my-jobs"] });
-        queryClient.removeQueries({ queryKey: ["member-overview"] });
+        if (preparedFor.current) {
+          preparedFor.current = null;
+          // The next person at this computer must not see any of it.
+          queryClient.removeQueries({ type: "inactive" });
+        }
+        for (const key of [
+          "user-profile",
+          "conversations",
+          "my-jobs",
+          "member-overview",
+        ]) {
+          queryClient.removeQueries({ queryKey: [key] });
+        }
 
         // Add breadcrumb pro logout
         SentryUtils.addBreadcrumb({
@@ -339,7 +342,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     return () => {
       subscription.unsubscribe();
     };
-  }, [ensureUserProfile, queryClient]);
+  }, [prepareMember, queryClient]);
 
   const value: AuthContextType = {
     currentUser,

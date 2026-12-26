@@ -42,6 +42,7 @@ import { useMessages } from "@/contexts/messages/messages-context";
 import { useAnalytics } from "@/hooks/use-analytics";
 import { JobsService } from "@/services/jobs/jobs-service";
 import { isFeatureEnabled } from "@/settings/features";
+import { refresh } from "@/settings/refresh";
 import type { CreateConversationData } from "@/types/messages";
 import { isJobExpired } from "@/utils/job-expiry";
 import {
@@ -178,9 +179,7 @@ const JobDetailPage: React.FC = () => {
   const handleApplySuccess = () => {
     setShowApplyDialog(false);
     setJustApplied(true);
-    void queryClient.invalidateQueries({
-      queryKey: ["job-application", jobId, currentUser?.id],
-    });
+    refresh(queryClient, "applications");
   };
 
   const handleMessage = async () => {

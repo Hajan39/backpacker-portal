@@ -19,7 +19,9 @@ import {
   getListingTransfer,
   getListingWithDetails,
 } from "@/services/listings/listings-service";
+import { refresh } from "@/settings/refresh";
 import { formatPrice } from "@/utils/currency";
+import { showError } from "@/utils/toast";
 
 type TransferStatusProps = {
   listingId: string;
@@ -44,36 +46,33 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
     enabled: listing?.status === "pending_transfer",
   });
 
+  const tellFailure = () => {
+    showError(t("listings.counter.failed"));
+    // The other side may have changed it in the meantime.
+    refresh(queryClient, "listings");
+  };
   const confirmAsBuyerMutation = useMutation({
     mutationFn: (transferId: string) => confirmTransferAsBuyer(transferId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transfer", listingId] });
-      queryClient.invalidateQueries({ queryKey: ["listing", listingId] });
-      queryClient.invalidateQueries({ queryKey: ["myListings"] });
-      queryClient.invalidateQueries({ queryKey: ["deals-to-rate"] });
-      queryClient.invalidateQueries({ queryKey: ["my-offer", listingId] });
+      refresh(queryClient, "listings");
     },
+    onError: tellFailure,
   });
 
   const confirmAsSellerMutation = useMutation({
     mutationFn: (transferId: string) => confirmTransferAsSeller(transferId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transfer", listingId] });
-      queryClient.invalidateQueries({ queryKey: ["listing", listingId] });
-      queryClient.invalidateQueries({ queryKey: ["myListings"] });
-      queryClient.invalidateQueries({ queryKey: ["deals-to-rate"] });
-      queryClient.invalidateQueries({ queryKey: ["my-offer", listingId] });
+      refresh(queryClient, "listings");
     },
+    onError: tellFailure,
   });
 
   const cancelTransferMutation = useMutation({
     mutationFn: (transferId: string) => cancelTransfer(transferId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transfer", listingId] });
-      queryClient.invalidateQueries({ queryKey: ["listing", listingId] });
-      queryClient.invalidateQueries({ queryKey: ["myListings"] });
-      queryClient.invalidateQueries({ queryKey: ["my-offer", listingId] });
+      refresh(queryClient, "listings");
     },
+    onError: tellFailure,
   });
 
   if (listingLoading || transferLoading) {

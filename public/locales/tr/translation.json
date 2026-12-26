@@ -38,7 +38,6 @@
     "myApplications": {
       "description": "Tüm iş başvurularını tek yerden takip et",
       "empty": "Henüz hiçbir işe başvurmadın. Başlamak için iş ilanlarına göz at!",
-      "error": "Başvurular yüklenemedi. Lütfen tekrar dene.",
       "loginRequired": "Başvurularını görmek için giriş yapmalısın",
       "title": "Başvurularım"
     }
@@ -156,7 +155,6 @@
       "title": "Bildirimler"
     },
     "offline": "İnternet bağlantısı yok",
-    "ok": "Tamam",
     "optional": "isteğe bağlı",
     "otherParty": "Karşı taraf",
     "rejecting": "Reddediliyor...",
@@ -796,11 +794,7 @@
       "goneHint": "Muhtemelen pozisyon dolmuş veya ilanın süresi bitmiş. Başka birçok açık iş var."
     },
     "errors": {
-      "insufficientPermissions": "Yetersiz yetki:",
-      "invalidData": "Geçersiz veri",
       "jobNotFound": "İş ilanı bulunamadı",
-      "noPermission": "Bu işlem için yetkin yok",
-      "unexpectedError": "Beklenmeyen bir hata oluştu",
       "createFailed": "İş ilanı oluşturulamadı. Lütfen tekrar dene.",
       "updateFailed": "İş ilanı kaydedilemedi. Lütfen tekrar dene.",
       "deleteFailed": "İş ilanı silinemedi. Lütfen tekrar dene."
@@ -853,7 +847,9 @@
       "accept": "Kabul et",
       "withdraw": "Başvuruyu geri çek",
       "viewResume": "Özgeçmişi gör",
-      "appliedOn": "Başvuru tarihi: {{date}}"
+      "appliedOn": "Başvuru tarihi: {{date}}",
+      "withdrawQuestion": "Bu başvuruyu geri çekmek istiyor musunuz?",
+      "rejectQuestion": "Bu adayı reddetmek istiyor musunuz?"
     },
     "perks": {
       "accommodation": "Konaklamalı",
@@ -1000,7 +996,8 @@
       "rejectedOffer": "Teklif edilen",
       "makeNewOffer": "Yeni teklif ver",
       "signInToOffer": "Teklif vermek için giriş yap",
-      "title": "İlan detayları"
+      "title": "İlan detayları",
+      "photo": "Fotoğraf {{number}}"
     },
     "makeOffer": "Teklif ver",
     "makeOfferDescription": "Teklifini satıcıya gönder. Satıcıya bildirim gider; teklifi kabul veya reddedebilir.",
@@ -1295,8 +1292,6 @@
     "basicInfo": "Temel bilgiler",
     "bio": "Hakkımda",
     "bioPlaceholder": "Kendinden ve seyahat hayallerinden bahset...",
-    "createProfile": "Profil oluştur",
-    "createProfilePrompt": "Bir profil oluştur ki başkaları kendilerine kimin yazdığını bilsin.",
     "dateOfBirth": "Doğum tarihi",
     "displayName": "Görünen ad",
     "displayNamePlaceholder": "Başkaları seni nasıl görecek",
@@ -1324,7 +1319,6 @@
     "nationalityPlaceholder": "Uyruğun",
     "noInterests": "Henüz ilgi alanı eklenmedi",
     "noLanguages": "Henüz dil eklenmedi",
-    "noProfile": "Henüz profil yok",
     "privacy": "Gizlilik ayarları",
     "private": "Gizli",
     "profileDescription": "Kim olduğunu, nereye gittiğini ve ne aradığını yaz.",
@@ -1367,7 +1361,6 @@
     "saveError": "Ayarlar kaydedilemedi. Lütfen tekrar dene.",
     "saveSuccess": "Ayarlar kaydedildi!",
     "title": "Ayarlar",
-    "loadError": "Ayarlar yüklenemedi. Varsayılanlar kullanılıyor.",
     "account": {
       "title": "Verilerin",
       "export": "Verilerimi indir",
@@ -1414,7 +1407,6 @@
       "loginRequired": "Seyahat planı oluşturmak için giriş yapmalısın"
     },
     "createNew": "Plan oluştur",
-    "days": "gün",
     "delete": {
       "error": "Seyahat planı silinemedi. Lütfen tekrar dene.",
       "confirm": "Bu seyahat planını silmek istediğine emin misin?"
@@ -1488,7 +1480,10 @@
       "empty": "Henüz katılımcı yok",
       "remove": "Kaldır"
     },
-    "leave": "Plandan ayrıl"
+    "leave": "Plandan ayrıl",
+    "dayCount_one": "{{count}} gün",
+    "dayCount_other": "{{count}} gün",
+    "leaveQuestion": "Bu plandan ayrılmak istiyor musunuz?"
   },
   "travelLogs": {
     "backToMyLogs": "Seyahat günlüklerime dön",

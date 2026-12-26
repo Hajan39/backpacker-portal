@@ -8,8 +8,8 @@ export type UseConfirmDialogReturn = {
     title: string;
     description?: string;
     variant?: "default" | "destructive";
-    confirmText?: string;
-    cancelText?: string;
+    confirmLabel?: string;
+    cancelLabel?: string;
     onConfirm: () => void;
   } | null;
   setConfirmData: (data: UseConfirmDialogReturn["confirmData"]) => void;
@@ -62,65 +62,5 @@ export const useConfirmDialog = (): UseConfirmDialogReturn => {
     closeDialog,
     confirmData,
     setConfirmData,
-  };
-};
-
-export type UseAlertDialogReturn = {
-  isOpen: boolean;
-  openDialog: () => void;
-  closeDialog: (open: boolean) => void;
-  alertData: {
-    title: string;
-    description?: string;
-    variant?: "info" | "warning" | "error";
-    confirmText?: string;
-  } | null;
-  setAlertData: (data: UseAlertDialogReturn["alertData"]) => void;
-};
-
-/**
- * Hook for managing alert dialog state
- *
- * @example
- * ```tsx
- * const alert = useAlertDialog();
- *
- * const showWarning = () => {
- *   alert.setAlertData({
- *     title: "Warning",
- *     description: "Please check your input",
- *     variant: "warning"
- *   });
- *   alert.openDialog();
- * };
- *
- * return (
- *   <>
- *     <Button onClick={showWarning}>Show Warning</Button>
- *     {alert.alertData && (
- *       <AlertDialog
- *         open={alert.isOpen}
- *         onOpenChange={alert.closeDialog}
- *         {...alert.alertData}
- *       />
- *     )}
- *   </>
- * );
- * ```
- */
-export const useAlertDialog = (): UseAlertDialogReturn => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [alertData, setAlertData] =
-    useState<UseAlertDialogReturn["alertData"]>(null);
-
-  const openDialog = () => setIsOpen(true);
-  const closeDialog = (open: boolean) => setIsOpen(open);
-
-  return {
-    isOpen,
-    openDialog,
-    closeDialog,
-    alertData,
-    setAlertData,
   };
 };

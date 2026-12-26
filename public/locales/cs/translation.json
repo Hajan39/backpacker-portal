@@ -38,7 +38,6 @@
     "myApplications": {
       "description": "Sledujte všechny své přihlášky na práci na jednom místě",
       "empty": "Zatím jste se nepřihlásili na žádnou práci. Projděte si nabídky práce a začněte!",
-      "error": "Nepodařilo se načíst přihlášky. Zkuste to prosím znovu.",
       "loginRequired": "Pro zobrazení přihlášek musíte být přihlášeni",
       "title": "Moje přihlášky"
     }
@@ -156,7 +155,6 @@
       "title": "Notifikace"
     },
     "offline": "Žádné připojení k internetu",
-    "ok": "OK",
     "optional": "nepovinné",
     "otherParty": "Druhá strana",
     "rejecting": "Odmítání...",
@@ -796,11 +794,7 @@
       "goneHint": "Nejspíš je obsazená nebo vypršela. Volných míst je ale spousta."
     },
     "errors": {
-      "insufficientPermissions": "Nedostatečná oprávnění:",
-      "invalidData": "Neplatná data",
       "jobNotFound": "Pracovní nabídka nebyla nalezena",
-      "noPermission": "Pro tuto akci nemáte oprávnění",
-      "unexpectedError": "Došlo k neočekávané chybě",
       "createFailed": "Nabídku práce se nepodařilo vytvořit. Zkuste to prosím znovu.",
       "updateFailed": "Nabídku práce se nepodařilo uložit. Zkuste to prosím znovu.",
       "deleteFailed": "Nabídku práce se nepodařilo smazat. Zkuste to prosím znovu."
@@ -855,7 +849,9 @@
       "accept": "Přijmout",
       "withdraw": "Vzít přihlášku zpět",
       "viewResume": "Zobrazit životopis",
-      "appliedOn": "Odesláno {{date}}"
+      "appliedOn": "Odesláno {{date}}",
+      "withdrawQuestion": "Opravdu chcete přihlášku stáhnout?",
+      "rejectQuestion": "Opravdu chcete uchazeče odmítnout?"
     },
     "perks": {
       "accommodation": "S ubytováním",
@@ -1003,7 +999,8 @@
       "rejectedOffer": "Nabídnuto",
       "makeNewOffer": "Podat novou nabídku",
       "signInToOffer": "Přihlaste se a podejte nabídku",
-      "title": "Detail inzerátu"
+      "title": "Detail inzerátu",
+      "photo": "Fotka {{number}}"
     },
     "makeOffer": "Nabídnout cenu",
     "makeOfferDescription": "Odešlete svou nabídku prodávajícímu. Ten bude upozorněn a může ji přijmout nebo odmítnout.",
@@ -1476,8 +1473,6 @@
     "basicInfo": "Základní informace",
     "bio": "O mně",
     "bioPlaceholder": "Řekněte nám o sobě a svých cestovatelských snech...",
-    "createProfile": "Vytvořit profil",
-    "createProfilePrompt": "Vytvořte si profil, ať ostatní vědí, kdo jim píše.",
     "dateOfBirth": "Datum narození",
     "displayName": "Zobrazované jméno",
     "displayNamePlaceholder": "Jak vás uvidí ostatní",
@@ -1505,7 +1500,6 @@
     "nationalityPlaceholder": "Vaše národnost",
     "noInterests": "Zatím nebyly přidány žádné zájmy",
     "noLanguages": "Zatím nebyly přidány žádné jazyky",
-    "noProfile": "Zatím žádný profil",
     "privacy": "Nastavení soukromí",
     "private": "Soukromý",
     "profileDescription": "Napište, kdo jste, kam máte namířeno a co hledáte.",
@@ -1548,7 +1542,6 @@
     "saveError": "Nastavení se nepodařilo uložit. Zkuste to prosím znovu.",
     "saveSuccess": "Nastavení bylo úspěšně uloženo!",
     "title": "Nastavení",
-    "loadError": "Nastavení se nepodařilo načíst. Použije se výchozí.",
     "account": {
       "title": "Vaše data",
       "export": "Stáhnout moje data",
@@ -1730,7 +1723,6 @@
       "loginRequired": "Pro vytvoření cestovního plánu se musíte přihlásit"
     },
     "createNew": "Vytvořit plán",
-    "days": "dní",
     "delete": {
       "error": "Nepodařilo se smazat cestovní plán. Zkuste to prosím znovu.",
       "confirm": "Opravdu chcete tento cestovní plán smazat?"
@@ -1804,7 +1796,12 @@
       "empty": "Zatím žádní účastníci",
       "remove": "Odebrat"
     },
-    "leave": "Opustit plán"
+    "leave": "Opustit plán",
+    "dayCount_one": "{{count}} den",
+    "dayCount_few": "{{count}} dny",
+    "dayCount_many": "{{count}} dne",
+    "dayCount_other": "{{count}} dní",
+    "leaveQuestion": "Opravdu chcete plán opustit?"
   },
   "travelLogs": {
     "backToMyLogs": "Zpět na mé příběhy",

@@ -185,7 +185,7 @@ const CommunityPage: React.FC = () => {
             location: value,
           }))
         }
-        placeholder="e.g. Prague"
+        placeholder={t("profile.locationPlaceholder")}
         value={filters.location || ""}
       />
 
@@ -193,7 +193,7 @@ const CommunityPage: React.FC = () => {
         id="languages-filter"
         label={t("community.filters.languages", "Languages")}
         onChange={(languages) => setFilters((prev) => ({ ...prev, languages }))}
-        placeholder="e.g. English, Czech"
+        placeholder={t("profile.languagePlaceholder")}
         values={filters.languages ?? []}
       />
     </div>

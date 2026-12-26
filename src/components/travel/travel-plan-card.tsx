@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import type { TravelPlan } from "@/types/travel";
 import { formatDate } from "@/utils/format-date";
+import { tripDays } from "@/utils/trip-days";
 
 type TravelPlanCardProps = {
   plan: TravelPlan;
@@ -18,16 +19,7 @@ export function TravelPlanCard({
 }: TravelPlanCardProps) {
   const { t } = useTranslation();
 
-  const getDuration = (startDate?: string | null, endDate?: string | null) => {
-    if (!(startDate && endDate)) {
-      return "—";
-    }
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    const diffTime = Math.abs(end.getTime() - start.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return `${diffDays} ${t("travel.days", "days")}`;
-  };
+  const days = tripDays(plan.start_date, plan.end_date);
 
   const cardClasses =
     variant === "shared"
@@ -82,7 +74,7 @@ export function TravelPlanCard({
         </div>
         <div className="ml-6 text-muted-foreground text-xs">
           {t("travel.duration", "Duration")}:{" "}
-          {getDuration(plan.start_date, plan.end_date)}
+          {days ? t("travel.dayCount", { count: days }) : "—"}
         </div>
       </div>
 

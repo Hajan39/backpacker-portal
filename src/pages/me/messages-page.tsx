@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import GuestRestrictionBanner from "@/components/common/guest-restriction-banner";
@@ -24,34 +24,41 @@ const MessagesPage: React.FC = () => {
   const { currentUser } = useAuth();
   const {
     conversations,
+    conversationsState,
+    reloadConversations,
     activeConversationId,
     setActiveConversationId,
     unreadCount: _unread,
     isUnread,
   } = useMessages();
 
-  const [text, setText] = useState("");
-  const [conversationTopic, setConversationTopic] = useState<string | null>(
-    null
-  );
+  // Each conversation keeps its own unsent text.
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const text = drafts[activeConversationId ?? ""] ?? "";
   const [typeFilter, setTypeFilter] = useState<
     "ALL" | "LISTING" | "JOB" | "USER"
   >("ALL");
 
   // Custom hooks for data loading
-  const conversationTopics = useConversationTopics(conversations);
-  const participants = useMessageParticipants(conversations, currentUser);
   const directConversation = useConversationUrlParams(
     conversations,
     activeConversationId,
     setActiveConversationId
   );
+  // A new conversation is not in the list before its first message.
+  const known = directConversation
+    ? [directConversation, ...conversations]
+    : conversations;
+  const conversationTopics = useConversationTopics(known);
+  const participants = useMessageParticipants(known, currentUser);
 
   // Infinite scroll messages hook
   const {
     messages,
     loading: loadingMessages,
     hasMore: hasMoreMessages,
+    failed: messagesFailed,
+    retry: retryMessages,
     scrollContainerRef,
   } = useInfiniteScrollMessages(activeConversationId);
 
@@ -76,44 +83,6 @@ const MessagesPage: React.FC = () => {
       </PageLayout>
     </MessagesPageSEO>
   );
-
-  // Load conversation topic (listing title or job title) for active conversation
-  useEffect(() => {
-    const loadTopic = async () => {
-      const conv = conversations.find((c) => c.id === activeConversationId);
-      if (!conv) {
-        setConversationTopic(null);
-        return;
-      }
-      if (!conv.topic_ref_type) {
-        setConversationTopic(null);
-        return;
-      }
-      if (!conv.topic_ref_id) {
-        setConversationTopic(null);
-        return;
-      }
-
-      try {
-        if (conv.topic_ref_type === "LISTING") {
-          const { getListingWithOwner } = await import(
-            "@/services/listings/listings-service"
-          );
-          const listing = await getListingWithOwner(conv.topic_ref_id);
-          setConversationTopic(listing?.title || null);
-        } else if (conv.topic_ref_type === "JOB") {
-          const { JobsService } = await import("@/services/jobs/jobs-service");
-          const job = await JobsService.getJobById(conv.topic_ref_id);
-          setConversationTopic(job?.title || null);
-        }
-      } catch (err) {
-        console.error("Failed to load conversation topic:", err);
-        setConversationTopic(null);
-      }
-    };
-
-    void loadTopic();
-  }, [activeConversationId, conversations]);
 
   const currentConv = useMemo(() => {
     const found = conversations.find((c) => c.id === activeConversationId);
@@ -158,8 +127,13 @@ const MessagesPage: React.FC = () => {
     if (!(draft && activeConversationId && currentUser)) {
       return;
     }
+    const write = (change: (typed: string) => string) =>
+      setDrafts((all) => ({
+        ...all,
+        [activeConversationId]: change(all[activeConversationId] ?? ""),
+      }));
     // Emptied at once, so a second Enter cannot send it again.
-    setText("");
+    write(() => "");
 
     try {
       await MessagesService.sendMessage(
@@ -173,7 +147,7 @@ const MessagesPage: React.FC = () => {
       );
     } catch (err) {
       console.error(err);
-      setText((typed) => typed || draft);
+      write((typed) => typed || draft);
       const errorMessage =
         t("common.error") +
         ": " +
@@ -210,25 +184,32 @@ const MessagesPage: React.FC = () => {
             isUnread={isUnread}
             onConversationSelect={handleConversationSelect}
             onFilterChange={setTypeFilter}
+            onRetry={reloadConversations}
             participants={participants}
+            state={conversationsState}
             typeFilter={typeFilter}
           />
 
           <ConversationView
             conversation={currentConv}
             currentUserId={currentUser?.id}
+            failed={messagesFailed}
             hasMoreMessages={hasMoreMessages}
             loadingMessages={loadingMessages}
             messages={messages}
             messageText={text}
             onBack={backToList}
-            onMessageTextChange={setText}
+            onMessageTextChange={(typed) =>
+              currentConv &&
+              setDrafts((all) => ({ ...all, [currentConv.id]: typed }))
+            }
+            onRetry={retryMessages}
             onSend={handleSend}
             participantId={otherParticipantId}
             participantName={otherParticipantName}
             participantPhoto={participants[otherParticipantId]?.profile_picture}
             scrollContainerRef={scrollContainerRef}
-            topicTitle={conversationTopic || undefined}
+            topicTitle={conversationTopics[currentConv?.topic_ref_id ?? ""]}
           />
         </div>
       </div>

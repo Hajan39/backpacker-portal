@@ -1,5 +1,4 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { useJobs } from "@contexts/jobs/jobs-context";
 import { useUser } from "@contexts/user/user-context";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
@@ -15,6 +14,7 @@ import { ApplicationsList } from "@/components/jobs/applications-list";
 import { CreateJobPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useJobChanges } from "@/hooks/use-job-changes";
 import { JobsService } from "@/services/jobs/jobs-service";
 import type {
   ApplicationStatus,
@@ -29,7 +29,7 @@ const EditJobPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { profile } = useUser();
-  const { updateJob, loading } = useJobs();
+  const { updateJob, loading } = useJobChanges();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [applicationsError, setApplicationsError] = useState<string | null>(
     null
@@ -149,7 +149,7 @@ const EditJobPage: React.FC = () => {
 
   if (isLoading) {
     return (
-      <CreateJobPageSEO>
+      <CreateJobPageSEO title="Edit Job Offer">
         <PageLayout title={t("jobs.edit.title", "Edit Job Offer")}>
           <div className="flex items-center justify-center py-12">
             <LoadingSpinner />
@@ -164,7 +164,7 @@ const EditJobPage: React.FC = () => {
 
   if (isError) {
     return (
-      <CreateJobPageSEO>
+      <CreateJobPageSEO title="Edit Job Offer">
         <PageLayout title={t("jobs.edit.title", "Edit Job Offer")}>
           <Card>
             <CardContent>
@@ -183,7 +183,7 @@ const EditJobPage: React.FC = () => {
 
   if (!job) {
     return (
-      <CreateJobPageSEO>
+      <CreateJobPageSEO title="Edit Job Offer">
         <PageLayout title={t("jobs.edit.title", "Edit Job Offer")}>
           <Card>
             <CardContent>
@@ -199,7 +199,7 @@ const EditJobPage: React.FC = () => {
 
   if (!currentUser) {
     return (
-      <CreateJobPageSEO>
+      <CreateJobPageSEO title="Edit Job Offer">
         <PageLayout title={t("jobs.edit.title", "Edit Job Offer")}>
           <Card>
             <CardContent>
@@ -218,7 +218,7 @@ const EditJobPage: React.FC = () => {
 
   if (job.author_id !== currentUser.id) {
     return (
-      <CreateJobPageSEO>
+      <CreateJobPageSEO title="Edit Job Offer">
         <PageLayout title={t("jobs.edit.title", "Edit Job Offer")}>
           <Card>
             <CardContent>
@@ -236,7 +236,7 @@ const EditJobPage: React.FC = () => {
   }
 
   return (
-    <CreateJobPageSEO>
+    <CreateJobPageSEO title="Edit Job Offer">
       <PageLayout maxWidth="lg" title={t("jobs.edit.title", "Edit Job Offer")}>
         {/* Back Button */}
         <Button

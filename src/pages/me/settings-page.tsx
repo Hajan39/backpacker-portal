@@ -7,6 +7,7 @@ import {
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
 import { PushToggle } from "@/components/common/push-toggle";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { SettingsPageSEO } from "@/components/seo/seo-wrapper";
@@ -44,9 +45,15 @@ const SettingsPage: React.FC = () => {
   useEffect(() => setIsPublic(savedPublic), [savedPublic]);
   const [cookies, setCookies] = useState<CookieConsents>(defaultCookies);
 
-  // Load user settings on mount
+  // Saving what could not be read would replace it with the defaults.
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: attempt tries it again
   useEffect(() => {
     const loadSettings = async (): Promise<void> => {
+      setFailed(false);
+      setLoading(true);
       try {
         // Load app settings
         const settings = await settingsService.getUserSettings();
@@ -61,16 +68,14 @@ const SettingsPage: React.FC = () => {
         }
       } catch (error) {
         console.error("Failed to load settings:", error);
-        showError(
-          t("settings.loadError", "Failed to load settings. Using defaults.")
-        );
+        setFailed(true);
       } finally {
         setLoading(false);
       }
     };
 
     loadSettings();
-  }, [t]);
+  }, [attempt]);
 
   const handleNotificationChange = (key: keyof typeof notifications): void => {
     setNotifications((prev) => ({
@@ -133,6 +138,19 @@ const SettingsPage: React.FC = () => {
               {t("common.loading", "Loading...")}
             </p>
           </div>
+        </MainPageLayout>
+      </SettingsPageSEO>
+    );
+  }
+
+  if (failed) {
+    return (
+      <SettingsPageSEO>
+        <MainPageLayout
+          title={t("settings.title", "Settings")}
+          usePageLayout={false}
+        >
+          <LoadFailed onRetry={() => setAttempt((count) => count + 1)} />
         </MainPageLayout>
       </SettingsPageSEO>
     );

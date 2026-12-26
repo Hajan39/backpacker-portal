@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -7,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { uploadPhotos } from "@/services/photos-service";
 import { updateTravelLog } from "@/services/travel-logs/travel-logs-service";
+import { refresh } from "@/settings/refresh";
 import type {
   TravelLog,
   TravelLogVisibility,
@@ -32,6 +34,7 @@ export function EditTravelLogForm({
   onCancel,
 }: EditTravelLogFormProps) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -71,6 +74,7 @@ export function EditTravelLogForm({
           ...(await uploadPhotos(photoFiles, log.user_id)),
         ],
       });
+      refresh(queryClient, "stories");
 
       onSuccess?.();
     } catch (err) {

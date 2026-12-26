@@ -23,6 +23,7 @@ import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
 import { ShareButton } from "@/components/common/share-button";
 import { MyPendingOffer } from "@/components/listings/counter-offer";
+import { ListingPhotos } from "@/components/listings/listing-photos";
 import { MakeOfferDialog } from "@/components/listings/make-offer-dialog";
 import { TransferStatus } from "@/components/listings/transfer-status";
 import { RequestRental } from "@/components/rentals/request-rental";
@@ -251,33 +252,7 @@ const ListingDetailPage: React.FC = () => {
             {/* Images Gallery */}
             <div className="relative">
               {listing.photos && listing.photos.length > 0 ? (
-                <>
-                  <div className="aspect-4/3 bg-muted-strong sm:aspect-video">
-                    <img
-                      alt={listing.title}
-                      className="h-full w-full object-cover"
-                      height={600}
-                      src={listing.photos[0]}
-                      width={800}
-                    />
-                  </div>
-                  {listing.photos.length > 1 && (
-                    <div className="grid grid-cols-4 gap-1 pt-1">
-                      {listing.photos.slice(1, 5).map((photo) => (
-                        <div className="aspect-4/3 bg-muted-strong" key={photo}>
-                          <img
-                            alt={listing.title}
-                            className="h-full w-full object-cover"
-                            height={300}
-                            loading="lazy"
-                            src={photo}
-                            width={400}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </>
+                <ListingPhotos photos={listing.photos} title={listing.title} />
               ) : (
                 <div className="flex aspect-video items-center justify-center bg-muted-strong">
                   <Package className="h-16 w-16 text-muted-foreground" />

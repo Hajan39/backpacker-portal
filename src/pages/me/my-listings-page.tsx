@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Package, Tag, Tent } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -10,7 +11,7 @@ import { MyOffersList } from "@/components/listings/my-offers-list";
 import { MyRentals } from "@/components/rentals/my-rentals";
 import { RateDeals } from "@/components/reviews/rate-deals";
 import { SEOHead } from "@/components/seo/seo-head";
-import { ConfirmDialog } from "@/components/ui/alert-dialog";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Segmented, SegmentedItem } from "@/components/ui/segmented";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -22,6 +23,7 @@ import {
 } from "@/services/listings/listings-service";
 import { getRentalOffers } from "@/services/rentals/rentals-service";
 import { isFeatureEnabled } from "@/settings/features";
+import { refresh } from "@/settings/refresh";
 import type { ListingWithDetails } from "@/types/listings";
 import { rentalRefusal } from "@/utils/rental-refusal";
 import { showError, showSuccess } from "@/utils/toast";
@@ -29,6 +31,7 @@ import { showError, showSuccess } from "@/utils/toast";
 const MyListingsPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { currentUser } = useAuth();
   const search = useSearch({ from: "/me/listings" });
   const [listings, setListings] = useState<ListingWithDetails[]>([]);
@@ -119,10 +122,11 @@ const MyListingsPage: React.FC = () => {
         "Are you sure you want to delete this listing? This action cannot be undone."
       ),
       variant: "destructive",
-      confirmText: t("common.delete", "Delete"),
+      confirmLabel: t("common.delete", "Delete"),
       onConfirm: async () => {
         try {
           await deleteListing(listing.id);
+          refresh(queryClient, "listings");
           setListings((prev) => prev.filter((l) => l.id !== listing.id));
           showSuccess(
             t("listings.delete.success", "Listing deleted successfully")
@@ -173,7 +177,7 @@ const MyListingsPage: React.FC = () => {
       <SEOHead
         description="Manage your marketplace listings."
         noIndex={true}
-        title="My Listings"
+        title={t("listings.my.title", "My Listings")}
       />
       <RateDeals />
       {/* Tabs */}

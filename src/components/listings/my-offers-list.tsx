@@ -17,6 +17,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
 import { MyPendingOffer } from "@/components/listings/counter-offer";
 import { getMyOffers } from "@/services/listings/listings-service";
 import type { ListingOfferWithListing } from "@/types/listings";
@@ -29,7 +30,12 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage;
 
-  const { data: offers, isLoading } = useQuery({
+  const {
+    data: offers,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["myOffers", buyerId],
     queryFn: () => getMyOffers(buyerId),
   });
@@ -100,6 +106,10 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
         </span>
       </div>
     );
+  }
+
+  if (isError) {
+    return <LoadFailed onRetry={() => void refetch()} />;
   }
 
   if (!offers || offers.length === 0) {

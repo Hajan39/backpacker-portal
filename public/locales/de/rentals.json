@@ -112,7 +112,8 @@
     "completeText": "Damit ist die Ausleihe endgültig beendet.",
     "changeDays": "Tage ändern",
     "changeHint": "Preis und Tage werden erneut geprüft. Die verleihende Person wird informiert.",
-    "unpaid": "Über diese Website wird nichts bezahlt. Preis und Kaution regelt ihr persönlich."
+    "unpaid": "Über diese Website wird nichts bezahlt. Preis und Kaution regelt ihr persönlich.",
+    "declineQuestion": "Möchtest du die Anfrage wirklich ablehnen?"
   },
   "photos": {
     "title": "Fotos vom Zustand",

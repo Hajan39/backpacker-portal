@@ -38,7 +38,6 @@
     "myApplications": {
       "description": "Theo dõi mọi đơn ứng tuyển của bạn tại một nơi",
       "empty": "Bạn chưa ứng tuyển việc nào. Xem các tin tuyển dụng để bắt đầu!",
-      "error": "Không tải được đơn ứng tuyển. Vui lòng thử lại.",
       "loginRequired": "Bạn cần đăng nhập để xem đơn ứng tuyển",
       "title": "Đơn ứng tuyển của tôi"
     }
@@ -156,7 +155,6 @@
       "title": "Thông báo"
     },
     "offline": "Không có kết nối internet",
-    "ok": "OK",
     "optional": "không bắt buộc",
     "otherParty": "Bên kia",
     "rejecting": "Đang từ chối...",
@@ -796,11 +794,7 @@
       "goneHint": "Có lẽ vị trí đã đủ người hoặc tin đã hết hạn. Vẫn còn rất nhiều việc khác."
     },
     "errors": {
-      "insufficientPermissions": "Không đủ quyền:",
-      "invalidData": "Dữ liệu không hợp lệ",
       "jobNotFound": "Không tìm thấy tin tuyển dụng",
-      "noPermission": "Bạn không có quyền thực hiện thao tác này",
-      "unexpectedError": "Đã xảy ra lỗi ngoài dự kiến",
       "createFailed": "Không tạo được tin tuyển dụng. Vui lòng thử lại.",
       "updateFailed": "Không lưu được tin tuyển dụng. Vui lòng thử lại.",
       "deleteFailed": "Không xóa được tin tuyển dụng. Vui lòng thử lại."
@@ -853,7 +847,9 @@
       "accept": "Chấp nhận",
       "withdraw": "Rút đơn ứng tuyển",
       "viewResume": "Xem CV",
-      "appliedOn": "Ứng tuyển ngày {{date}}"
+      "appliedOn": "Ứng tuyển ngày {{date}}",
+      "withdrawQuestion": "Bạn có muốn rút đơn này không?",
+      "rejectQuestion": "Bạn có muốn từ chối ứng viên này không?"
     },
     "perks": {
       "accommodation": "Có chỗ ở",
@@ -1000,7 +996,8 @@
       "rejectedOffer": "Đã trả",
       "makeNewOffer": "Trả giá mới",
       "signInToOffer": "Đăng nhập để trả giá",
-      "title": "Chi tiết tin đăng"
+      "title": "Chi tiết tin đăng",
+      "photo": "Ảnh {{number}}"
     },
     "makeOffer": "Trả giá",
     "makeOfferDescription": "Gửi giá bạn muốn trả cho người bán. Họ sẽ được thông báo và có thể chấp nhận hoặc từ chối.",
@@ -1295,8 +1292,6 @@
     "basicInfo": "Thông tin cơ bản",
     "bio": "Giới thiệu bản thân",
     "bioPlaceholder": "Kể về bản thân và những ước mơ du lịch của bạn...",
-    "createProfile": "Tạo hồ sơ",
-    "createProfilePrompt": "Tạo hồ sơ để người khác biết ai đang nhắn cho họ.",
     "dateOfBirth": "Ngày sinh",
     "displayName": "Tên hiển thị",
     "displayNamePlaceholder": "Tên người khác sẽ thấy",
@@ -1324,7 +1319,6 @@
     "nationalityPlaceholder": "Quốc tịch của bạn",
     "noInterests": "Chưa thêm sở thích nào",
     "noLanguages": "Chưa thêm ngôn ngữ nào",
-    "noProfile": "Chưa có hồ sơ",
     "privacy": "Cài đặt quyền riêng tư",
     "private": "Riêng tư",
     "profileDescription": "Cho biết bạn là ai, sắp đi đâu và đang tìm gì.",
@@ -1367,7 +1361,6 @@
     "saveError": "Không lưu được cài đặt. Vui lòng thử lại.",
     "saveSuccess": "Đã lưu cài đặt!",
     "title": "Cài đặt",
-    "loadError": "Không tải được cài đặt. Đang dùng mặc định.",
     "account": {
       "title": "Dữ liệu của bạn",
       "export": "Tải dữ liệu của tôi",
@@ -1414,7 +1407,6 @@
       "loginRequired": "Bạn cần đăng nhập để tạo kế hoạch du lịch"
     },
     "createNew": "Tạo kế hoạch",
-    "days": "ngày",
     "delete": {
       "error": "Không xóa được kế hoạch du lịch. Vui lòng thử lại.",
       "confirm": "Bạn có chắc muốn xóa kế hoạch du lịch này?"
@@ -1488,7 +1480,9 @@
       "empty": "Chưa có người tham gia",
       "remove": "Xóa"
     },
-    "leave": "Rời kế hoạch này"
+    "leave": "Rời kế hoạch này",
+    "dayCount_other": "{{count}} ngày",
+    "leaveQuestion": "Bạn có muốn rời kế hoạch này không?"
   },
   "travelLogs": {
     "backToMyLogs": "Quay lại nhật ký của tôi",

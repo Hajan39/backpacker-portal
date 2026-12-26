@@ -13,6 +13,7 @@ import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { ErrorMessage } from "@/components/common/error-message";
+import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { SafetyNote } from "@/components/meet/meet-ui";
 import { TravelPlanDetailSEO } from "@/components/seo/seo-wrapper";
@@ -23,6 +24,7 @@ import { PlanStops } from "@/components/travel/plan-stops";
 import { TripContactForm } from "@/components/travel/trip-contact-form";
 import { planMembers } from "@/services/travel/trip-service";
 import { isFeatureEnabled } from "@/settings/features";
+import { refresh } from "@/settings/refresh";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -42,21 +44,35 @@ const TravelPlanDetailPage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { t: tt } = useTranslation("trips");
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [confirmingLeave, setConfirmingLeave] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const me = currentUser?.id;
 
-  const { data: plan, isPending } = useQuery({
+  const {
+    data: plan,
+    isPending,
+    isError,
+    refetch,
+  } = useQuery({
     // A private plan is there for some and not for others.
     queryKey: ["trip", planId, "plan", me],
     queryFn: () => TravelService.getById(planId),
     enabled: isSessionReady,
-    retry: false,
+    retry: 1,
   });
   const { data: members = [] } = useQuery({
     queryKey: ["trip", planId, "members"],
     queryFn: () => planMembers(planId),
     enabled: Boolean(plan && me),
   });
+
+  if (isError) {
+    return (
+      <PageLayout title={t("travel.detail.title", "Travel Plan")}>
+        <LoadFailed onRetry={() => void refetch()} />
+      </PageLayout>
+    );
+  }
 
   if (isPending || !plan) {
     return (
@@ -79,7 +95,7 @@ const TravelPlanDetailPage: React.FC = () => {
     )
     .filter(Boolean)
     .join(" – ");
-  const refresh = () =>
+  const refreshPlan = () =>
     queryClient.invalidateQueries({ queryKey: ["trip", planId] });
 
   const handleDelete = async () => {
@@ -96,6 +112,7 @@ const TravelPlanDetailPage: React.FC = () => {
       );
       return;
     }
+    refresh(queryClient, "trips");
     navigate({ to: "/travel" });
   };
 
@@ -143,7 +160,7 @@ const TravelPlanDetailPage: React.FC = () => {
                         plan.updated_at
                       );
                       toast.success(tt("saved"));
-                      await refresh();
+                      await refreshPlan();
                     } catch (err) {
                       setError(
                         tt(
@@ -213,15 +230,24 @@ const TravelPlanDetailPage: React.FC = () => {
 
           {isMember && (
             <Section title={tt("people")}>
+              <ConfirmDialog
+                confirmLabel={t("travel.leave")}
+                onConfirm={() => {
+                  TravelService.leavePlan(plan.id)
+                    .then(() => navigate({ to: "/travel" }))
+                    .then(() => refresh(queryClient, "trips"))
+                    .catch(() => toast.error(t("common.error")));
+                }}
+                onOpenChange={setConfirmingLeave}
+                open={confirmingLeave}
+                title={t("travel.leaveQuestion")}
+                variant="destructive"
+              />
               <PlanPeople
                 actions={(id) =>
                   id === me ? (
                     <Button
-                      onClick={() => {
-                        TravelService.leavePlan(plan.id)
-                          .then(() => navigate({ to: "/travel" }))
-                          .catch(() => toast.error(t("common.error")));
-                      }}
+                      onClick={() => setConfirmingLeave(true)}
                       size="sm"
                       variant="outline"
                     >

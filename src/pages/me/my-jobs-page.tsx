@@ -1,5 +1,4 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { useJobs } from "@contexts/jobs/jobs-context";
 import { useUser } from "@contexts/user/user-context";
 import {
   DEFAULT_VALIDITY_DAYS,
@@ -18,6 +17,7 @@ import { MyJobsPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { useJobChanges } from "@/hooks/use-job-changes";
 import { isFeatureEnabled } from "@/settings/features";
 import type { Job } from "@/types/jobs";
 import { formatDate } from "@/utils/format-date";
@@ -29,7 +29,7 @@ const MyJobsPage: React.FC = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { profile } = useUser();
-  const { deleteJob } = useJobs();
+  const { deleteJob } = useJobChanges();
   const [jobToDelete, setJobToDelete] = useState<Job | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 

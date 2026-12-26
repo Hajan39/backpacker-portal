@@ -12,12 +12,14 @@ import { ConfirmDialog } from "@ui/confirm-dialog";
 import { Check, User, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
 import { SuggestPrice } from "@/components/listings/counter-offer";
 import {
   acceptOffer,
   getListingOffers,
   rejectOffer,
 } from "@/services/listings/listings-service";
+import { refresh } from "@/settings/refresh";
 import type { ListingOffer } from "@/types/listings";
 
 const SIGNED = { signDisplay: "exceptZero" } as const;
@@ -40,7 +42,12 @@ export function OffersList({
   const [confirmAccept, setConfirmAccept] = useState<ListingOffer | null>(null);
   const [confirmReject, setConfirmReject] = useState<string | null>(null);
 
-  const { data: offers, isLoading } = useQuery({
+  const {
+    data: offers,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["offers", listingId],
     queryFn: () => getListingOffers(listingId),
   });
@@ -49,20 +56,18 @@ export function OffersList({
     mutationFn: (offer: ListingOffer) =>
       acceptOffer(offer.id, offer.offered_price, offer.currency),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["offers", listingId] });
-      queryClient.invalidateQueries({ queryKey: ["listing", listingId] });
-      queryClient.invalidateQueries({ queryKey: ["myListings"] });
+      refresh(queryClient, "listings");
     },
     // The buyer may have changed the price or withdrawn the offer.
     onError: () => {
-      queryClient.invalidateQueries({ queryKey: ["offers", listingId] });
+      refresh(queryClient, "listings");
     },
   });
 
   const rejectOfferMutation = useMutation({
     mutationFn: (offerId: string) => rejectOffer(offerId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["offers", listingId] });
+      refresh(queryClient, "listings");
     },
   });
 
@@ -139,6 +144,10 @@ export function OffersList({
         </Card>
       </div>
     );
+  }
+
+  if (isError) {
+    return <LoadFailed onRetry={() => void refetch()} />;
   }
 
   if (!offers || offers.length === 0) {

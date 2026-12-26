@@ -1,3 +1,4 @@
+import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/settings/supabase";
 import type {
   CreateUserProfileData,
@@ -54,6 +55,8 @@ async function loadProfile(userId: string): Promise<UserProfile | null> {
   return row as UserProfile;
 }
 
+const firstProfiles = new Map<string, Promise<UserProfile>>();
+
 export const UserService = {
   /**
    * Create user profile
@@ -85,6 +88,48 @@ export const UserService = {
       console.error("Error creating user profile:", error);
       throw error;
     }
+  },
+
+  /**
+   * What every member starts with, from what the sign-in service knows. Signing
+   * in and the page both ask for it, so the row is made once for them together.
+   */
+  createFirstProfile({
+    id,
+    email,
+    user_metadata: known = {},
+  }: User): Promise<UserProfile> {
+    const started = firstProfiles.get(id);
+    if (started) {
+      return started;
+    }
+    const creating = UserService.createProfile({
+      id,
+      email: email || "",
+      name: known.full_name || "",
+      display_name: known.full_name || "",
+      first_name: known.first_name || "",
+      last_name: known.last_name || "",
+      bio: known.bio || "",
+      location: known.location || "",
+      nationality: known.nationality || "",
+      // A date column: "" would make the database reject the whole row.
+      date_of_birth: known.date_of_birth || null,
+      profile_picture: known.avatar_url || "",
+      profile_data: {
+        languages: [],
+        interests: [],
+        socialMedia: {},
+        preferences: {},
+      },
+      travel_experience: "beginner",
+      is_visible_in_community: true,
+      role: "USER",
+    });
+    firstProfiles.set(id, creating);
+    // After a failure the next attempt starts again.
+    creating.catch(() => firstProfiles.delete(id));
+    return creating;
   },
 
   /**

@@ -111,7 +111,8 @@
     "completeText": "本次借用将彻底结束。",
     "changeDays": "更改日期",
     "changeHint": "价格和日期会重新核对,并通知物主。",
-    "unpaid": "本网站不处理任何付款。价格和押金请当面结清。"
+    "unpaid": "本网站不处理任何付款。价格和押金请当面结清。",
+    "declineQuestion": "要拒绝这个请求吗？"
   },
   "photos": {
     "title": "物品状况照片",

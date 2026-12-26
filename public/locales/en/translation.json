@@ -38,7 +38,6 @@
     "myApplications": {
       "description": "Track all your job applications in one place",
       "empty": "You haven't applied to any jobs yet. Browse job offers to get started!",
-      "error": "Failed to load applications. Please try again.",
       "loginRequired": "You must be logged in to view your applications",
       "title": "My Applications"
     }
@@ -156,7 +155,6 @@
       "title": "Notifications"
     },
     "offline": "No internet connection",
-    "ok": "OK",
     "optional": "optional",
     "otherParty": "Other Party",
     "rejecting": "Rejecting...",
@@ -796,11 +794,7 @@
       "goneHint": "It has probably been filled or has expired. There are plenty of other openings."
     },
     "errors": {
-      "insufficientPermissions": "Insufficient permissions:",
-      "invalidData": "Invalid data",
       "jobNotFound": "Job posting not found",
-      "noPermission": "You don't have permission for this action",
-      "unexpectedError": "An unexpected error occurred",
       "createFailed": "Could not create the job posting. Please try again.",
       "updateFailed": "Could not save the job posting. Please try again.",
       "deleteFailed": "Could not delete the job posting. Please try again."
@@ -853,7 +847,9 @@
       "accept": "Accept",
       "withdraw": "Withdraw application",
       "viewResume": "View résumé",
-      "appliedOn": "Applied on {{date}}"
+      "appliedOn": "Applied on {{date}}",
+      "withdrawQuestion": "Withdraw this application?",
+      "rejectQuestion": "Reject this applicant?"
     },
     "perks": {
       "accommodation": "With accommodation",
@@ -1000,7 +996,8 @@
       "rejectedOffer": "Offered",
       "makeNewOffer": "Make New Offer",
       "signInToOffer": "Sign in to make an offer",
-      "title": "Listing Details"
+      "title": "Listing Details",
+      "photo": "Photo {{number}}"
     },
     "makeOffer": "Make an Offer",
     "makeOfferDescription": "Submit your offer to the seller. They will be notified and can accept or reject it.",
@@ -1473,8 +1470,6 @@
     "basicInfo": "Basic Information",
     "bio": "About Me",
     "bioPlaceholder": "Tell us about yourself and your travel dreams...",
-    "createProfile": "Create Profile",
-    "createProfilePrompt": "Create a profile so that others know who is writing to them.",
     "dateOfBirth": "Date of Birth",
     "displayName": "Display Name",
     "displayNamePlaceholder": "How others will see you",
@@ -1502,7 +1497,6 @@
     "nationalityPlaceholder": "Your nationality",
     "noInterests": "No interests added yet",
     "noLanguages": "No languages added yet",
-    "noProfile": "No profile yet",
     "privacy": "Privacy Settings",
     "private": "Private",
     "profileDescription": "Say who you are, where you are heading and what you are looking for.",
@@ -1545,7 +1539,6 @@
     "saveError": "Failed to save settings. Please try again.",
     "saveSuccess": "Settings saved successfully!",
     "title": "Settings",
-    "loadError": "Failed to load settings. Using defaults.",
     "account": {
       "title": "Your data",
       "export": "Download my data",
@@ -1727,7 +1720,6 @@
       "loginRequired": "You must be logged in to create a travel plan"
     },
     "createNew": "Create Plan",
-    "days": "days",
     "delete": {
       "error": "Failed to delete travel plan. Please try again.",
       "confirm": "Are you sure you want to delete this travel plan?"
@@ -1801,7 +1793,10 @@
       "empty": "No participants yet",
       "remove": "Remove"
     },
-    "leave": "Leave this plan"
+    "leave": "Leave this plan",
+    "dayCount_one": "{{count}} day",
+    "dayCount_other": "{{count}} days",
+    "leaveQuestion": "Leave this plan?"
   },
   "travelLogs": {
     "backToMyLogs": "Back to My Travel Logs",

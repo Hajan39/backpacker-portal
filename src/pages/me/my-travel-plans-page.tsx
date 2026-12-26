@@ -1,6 +1,6 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { TravelService } from "@services/travel/travel-service";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   Calendar,
@@ -18,6 +18,8 @@ import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { InviteNudge } from "@/components/invite/invite-nudge";
 import { MyTravelPlansPageSEO } from "@/components/seo/seo-wrapper";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { refresh } from "@/settings/refresh";
 import type { TravelPlan } from "@/types/travel";
 import { formatDate } from "@/utils/format-date";
 
@@ -25,6 +27,8 @@ const MyTravelPlansPage: React.FC = () => {
   const { t } = useTranslation();
   const { currentUser, isSessionReady } = useAuth();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [deleting, setDeleting] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const {
     data: plans = [],
@@ -44,23 +48,10 @@ const MyTravelPlansPage: React.FC = () => {
   }, [currentUser, navigate, isSessionReady]);
 
   const handleDeletePlan = async (planId: string) => {
-    if (
-      // biome-ignore lint/suspicious/noAlert: simple user confirmation
-      !confirm(
-        t(
-          "travel.delete.confirm",
-          "Are you sure you want to delete this travel plan?"
-        )
-      )
-    ) {
-      return;
-    }
-
     setDeleteError(null);
     try {
       await TravelService.deletePlan(planId, currentUser);
-      // Refetch data to update the list
-      refetch();
+      refresh(queryClient, "trips");
     } catch (error) {
       console.error("Failed to delete travel plan:", error);
       setDeleteError(
@@ -137,7 +128,7 @@ const MyTravelPlansPage: React.FC = () => {
                   <button
                     aria-label={t("travel.actions.delete", "Delete plan")}
                     className="inline-flex size-11 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-danger"
-                    onClick={() => handleDeletePlan(plan.id)}
+                    onClick={() => setDeleting(plan.id)}
                     title={t("travel.actions.delete", "Delete plan")}
                     type="button"
                   >
@@ -185,6 +176,14 @@ const MyTravelPlansPage: React.FC = () => {
           ))}
         </div>
         <InviteNudge />
+        <ConfirmDialog
+          confirmLabel={t("common.delete", "Delete")}
+          onConfirm={() => deleting && void handleDeletePlan(deleting)}
+          onOpenChange={(open) => !open && setDeleting(null)}
+          open={deleting !== null}
+          title={t("travel.delete.confirm")}
+          variant="destructive"
+        />
       </MyItemsPageLayout>
     </MyTravelPlansPageSEO>
   );

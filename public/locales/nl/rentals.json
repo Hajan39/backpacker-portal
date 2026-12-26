@@ -112,7 +112,8 @@
     "completeText": "Hiermee is de lening definitief afgelopen.",
     "changeDays": "Dagen wijzigen",
     "changeHint": "De prijs en de dagen worden opnieuw gecontroleerd. De eigenaar krijgt bericht.",
-    "unpaid": "Via deze site wordt niets betaald. De prijs en de borg regelen jullie persoonlijk."
+    "unpaid": "Via deze site wordt niets betaald. De prijs en de borg regelen jullie persoonlijk.",
+    "declineQuestion": "Wil je deze aanvraag weigeren?"
   },
   "photos": {
     "title": "Foto's van de staat",

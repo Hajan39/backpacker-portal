@@ -44,7 +44,7 @@ export const ReactionsService = {
     userId: string,
     emoji: ReactionEmoji
   ): Promise<void> {
-    const { data: existing } = await supabase
+    const { data: existing, error } = await supabase
       .from("travel_log_reactions")
       .select("id")
       .eq("log_id", logId)
@@ -52,15 +52,16 @@ export const ReactionsService = {
       .eq("emoji", emoji)
       .maybeSingle();
 
-    if (existing) {
-      await supabase
-        .from("travel_log_reactions")
-        .delete()
-        .eq("id", existing.id);
-    } else {
-      await supabase
-        .from("travel_log_reactions")
-        .insert({ log_id: logId, user_id: userId, emoji });
+    if (error) {
+      throw error;
+    }
+
+    const reactions = supabase.from("travel_log_reactions");
+    const changed = existing
+      ? await reactions.delete().eq("id", existing.id)
+      : await reactions.insert({ log_id: logId, user_id: userId, emoji });
+    if (changed.error) {
+      throw changed.error;
     }
   },
 };
