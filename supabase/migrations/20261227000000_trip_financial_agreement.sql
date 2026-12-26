@@ -50,7 +50,8 @@ language plpgsql security definer set search_path = '' as $$
 declare access text;
 begin
   access := private.lock_plan(p_plan);
-  if access not in ('owner', 'editor') then
+  -- Financial commitments and anonymous sharing are controlled by the plan owner.
+  if access is distinct from 'owner' then
     raise exception 'Not allowed' using errcode = '42501';
   end if;
   if p_currency !~ '^[A-Z]{3}$'
