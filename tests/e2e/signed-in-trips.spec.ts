@@ -416,7 +416,6 @@ test("trip finances stay member-only unless the owner opts in to a public summar
       "individual_costs",
       "deposit_amount",
       "deposit_due",
-      "settlement_note",
       "public_note",
     ].sort()
   );
