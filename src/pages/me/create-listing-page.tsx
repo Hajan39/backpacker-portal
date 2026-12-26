@@ -35,7 +35,7 @@ const CreateListingPage: React.FC = () => {
     return (
       <PageLayout title={t("listings.create", "Create Listing")}>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent>
             <p className="text-center text-muted-foreground">
               {t("listings.loginToCreate", "Please log in to create a listing")}
             </p>
@@ -57,7 +57,7 @@ const CreateListingPage: React.FC = () => {
       />
       {/* Back Button */}
       <Button
-        className="mb-6 flex items-center gap-2"
+        className="-mt-3 -ml-4 mb-2 flex items-center gap-2"
         onClick={() => navigate({ to: "/me/listings" })}
         variant="ghost"
       >

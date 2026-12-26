@@ -12,6 +12,7 @@ import { ReportButton } from "@/components/trust/report-button";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
   type Answer,
@@ -253,8 +254,7 @@ function AnswerForm({
       </Field>
       {logs.length > 0 && (
         <Field label={t("log")}>
-          <select
-            className={fieldClass}
+          <NativeSelect
             onChange={(event) => setLog(event.target.value)}
             value={log}
           >
@@ -264,7 +264,7 @@ function AnswerForm({
                 {title}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
       )}
       {save.isError && (

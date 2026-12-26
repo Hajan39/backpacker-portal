@@ -177,7 +177,7 @@ const PrivacyPolicyPage: React.FC = () => {
 
   return (
     <PrivacyPolicyPageSEO>
-      <div className="min-h-screen bg-background" lang={legal.lang}>
+      <div className="bg-background" lang={legal.lang}>
         {/* Hero Section */}
         <PageHeader
           badge={t("privacy.hero.badge")}

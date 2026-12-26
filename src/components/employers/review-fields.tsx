@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { NativeSelect } from "@/components/ui/native-select";
 import { currentMonth, FIRST_YEAR } from "@/services/employers/review-form";
 
 export const fieldClass =
@@ -35,9 +36,8 @@ export function MonthSelect({
     <fieldset className="min-w-0">
       <legend className={labelClass}>{legend}</legend>
       <div className="grid grid-cols-2 gap-2">
-        <select
+        <NativeSelect
           aria-label={`${legend}: ${t("form.month")}`}
-          className={fieldClass}
           id={`${id}-month`}
           onChange={(e) => onChange(`${year}-${e.target.value}`)}
           value={month}
@@ -48,10 +48,9 @@ export function MonthSelect({
               {monthName(number - 1)}
             </option>
           ))}
-        </select>
-        <select
+        </NativeSelect>
+        <NativeSelect
           aria-label={`${legend}: ${t("form.year")}`}
-          className={fieldClass}
           id={`${id}-year`}
           onChange={(e) => onChange(`${e.target.value}-${month}`)}
           value={year}
@@ -62,7 +61,7 @@ export function MonthSelect({
               {option}
             </option>
           ))}
-        </select>
+        </NativeSelect>
       </div>
     </fieldset>
   );

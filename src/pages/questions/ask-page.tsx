@@ -7,6 +7,7 @@ import { Field, fieldClass, SafetyNote } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useCountries } from "@/hooks/use-location-data";
 import { trackStep } from "@/services/analytics/steps";
 import {
@@ -76,8 +77,7 @@ function AskForm({ question }: { question?: Question }) {
         {text("title", 150, { required: true, minLength: 10 })}
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t("country")}>
-            <select
-              className={fieldClass}
+            <NativeSelect
               onChange={(event) => set({ country: event.target.value })}
               required
               value={draft.country}
@@ -91,7 +91,7 @@ function AskForm({ question }: { question?: Question }) {
                     {name}
                   </option>
                 ))}
-            </select>
+            </NativeSelect>
           </Field>
           {text("place", 80)}
         </div>

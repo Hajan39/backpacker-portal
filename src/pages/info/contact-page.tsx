@@ -159,7 +159,7 @@ const ContactPage: React.FC = () => {
 
   return (
     <ContactPageSEO>
-      <div className="min-h-screen bg-background">
+      <div className="bg-background">
         {/* Hero Section */}
         <PageHeader
           badge={t("contact.hero.badge", "Contact Us")}

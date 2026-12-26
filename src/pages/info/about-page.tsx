@@ -39,7 +39,7 @@ const AboutPage: React.FC = () => {
 
   return (
     <AboutPageSEO>
-      <div className="min-h-screen bg-linear-to-b from-background to-card">
+      <div className="bg-linear-to-b from-background to-card">
         {/* Hero Section */}
         <PageHeader
           description={t("about.hero.description")}

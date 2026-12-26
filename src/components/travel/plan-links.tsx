@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Field, fieldClass } from "@/components/meet/meet-ui";
 import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   createPlanLink,
   type LinkKind,
@@ -53,18 +54,16 @@ export function PlanLinks({ planId }: { planId: string }) {
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label={t("linkKind")}>
-          <select
-            className={fieldClass}
+          <NativeSelect
             onChange={(event) => setKind(event.target.value as LinkKind)}
             value={kind}
           >
             <option value="share">{t("share")}</option>
             <option value="invite">{t("invite")}</option>
-          </select>
+          </NativeSelect>
         </Field>
         <Field label={t("days")}>
-          <select
-            className={fieldClass}
+          <NativeSelect
             onChange={(event) => setDays(Number(event.target.value))}
             value={days}
           >
@@ -77,18 +76,17 @@ export function PlanLinks({ planId }: { planId: string }) {
                 })}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         {kind === "invite" && (
           <Field label={t("role")}>
-            <select
-              className={fieldClass}
+            <NativeSelect
               onChange={(event) => setRole(event.target.value as MemberRole)}
               value={role}
             >
               <option value="viewer">{t("viewer")}</option>
               <option value="editor">{t("editor")}</option>
-            </select>
+            </NativeSelect>
           </Field>
         )}
       </div>

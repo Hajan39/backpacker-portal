@@ -31,6 +31,13 @@
     "enabled": true,
     "rules": {
       "recommended": true,
+      "a11y": {
+        // Our own field is a control too, so a label may wrap it.
+        "noLabelWithoutControl": {
+          "level": "error",
+          "options": { "inputComponents": ["NativeSelect"] }
+        }
+      },
       "nursery": {
         "useMaxParams": "off",
         "noIncrementDecrement": "off",

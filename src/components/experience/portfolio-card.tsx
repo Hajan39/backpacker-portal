@@ -36,7 +36,7 @@ export function PortfolioCard({
   }
   return (
     <Card data-testid="portfolio">
-      <CardContent className="space-y-5 pt-6">
+      <CardContent className="space-y-5">
         <h2 className="font-semibold text-foreground text-lg">{t("title")}</h2>
         {empty && <p className="text-foreground">{t("nothingShown")}</p>}
         {checked.length > 0 && (

@@ -7,6 +7,7 @@ import { REGIONS, type Region } from "@/components/car-sale/regions";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Card, CardContent } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 
 const CarSalePage: React.FC = () => {
   const { t, i18n } = useTranslation("carsale");
@@ -28,7 +29,7 @@ const CarSalePage: React.FC = () => {
             {t("steps.title")}
           </h2>
           <Card>
-            <CardContent className="space-y-4 pt-6">
+            <CardContent className="space-y-4">
               <div className="space-y-1">
                 <label
                   className="font-medium text-sm"
@@ -36,8 +37,7 @@ const CarSalePage: React.FC = () => {
                 >
                   {t("steps.region")}
                 </label>
-                <select
-                  className="h-11 w-full rounded-md border border-input bg-card px-3"
+                <NativeSelect
                   id="car-sale-region"
                   onChange={(e) => setRegionId(e.target.value)}
                   value={regionId}
@@ -48,7 +48,7 @@ const CarSalePage: React.FC = () => {
                       {regionName(item)}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </div>
               {region && <RegionSteps region={region} />}
               <p className="text-muted-foreground text-sm">

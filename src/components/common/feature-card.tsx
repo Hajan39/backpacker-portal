@@ -21,9 +21,9 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({
   const titleSize = variant === "compact" ? "text-lg" : "text-xl";
 
   return (
-    <div className="group rounded-xl border border-border bg-card p-4 shadow-xs sm:p-6">
+    <div className="group rounded-xl border border-border bg-card p-4 shadow-xs max-sm:grid max-sm:grid-cols-[auto_1fr] max-sm:gap-x-3 sm:p-6">
       <div
-        className={`mb-4 flex ${iconSize} items-center justify-center rounded-lg ${iconBgColor} ${iconColor}`}
+        className={`flex max-sm:row-span-2 sm:mb-4 ${iconSize} items-center justify-center rounded-lg ${iconBgColor} ${iconColor}`}
       >
         {icon}
       </div>

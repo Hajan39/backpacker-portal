@@ -132,7 +132,7 @@ const JobsPage: React.FC = () => {
 
   return (
     <JobsPageSEO>
-      <div className="min-h-screen bg-page-wash pt-4 pb-10 sm:pt-8">
+      <div className="bg-page-wash pt-4 pb-10 sm:pt-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-1 flex items-center justify-between gap-3 sm:mb-3">
             <h1 className="font-semibold text-2xl text-foreground tracking-tight sm:text-3xl">

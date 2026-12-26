@@ -293,7 +293,7 @@ const TermsOfServicePage: React.FC = () => {
 
   return (
     <TermsOfServicePageSEO>
-      <div className="min-h-screen bg-background" lang={legal.lang}>
+      <div className="bg-background" lang={legal.lang}>
         {/* Hero Section */}
         <PageHeader
           badge={t("terms.hero.badge", "Terms of use")}

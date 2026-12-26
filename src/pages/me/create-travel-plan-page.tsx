@@ -95,7 +95,7 @@ const CreateTravelPlanPage: React.FC = () => {
       >
         {/* Back Button */}
         <Button
-          className="mb-6 flex items-center gap-2"
+          className="-mt-3 -ml-4 mb-2 flex items-center gap-2"
           onClick={() => navigate({ to: "/me/travel" })}
           variant="ghost"
         >

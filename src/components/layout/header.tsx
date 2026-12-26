@@ -448,7 +448,7 @@ const Header: React.FC = () => {
       </Sheet>
 
       {/* Email Verification Banner */}
-      <div className="mx-auto max-w-7xl px-4 py-3 empty:hidden sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 py-3 empty:hidden sm:px-6 lg:px-8">
         <EmailVerificationBanner className="sm:py-2.5" />
       </div>
 

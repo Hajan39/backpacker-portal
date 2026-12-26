@@ -180,7 +180,7 @@ const HelpPage: React.FC = () => {
 
   return (
     <HelpPageSEO>
-      <div className="min-h-screen bg-background">
+      <div className="bg-background">
         {/* Hero Section */}
         <PageHeader
           description={t("help.hero.subtitle")}
@@ -205,30 +205,30 @@ const HelpPage: React.FC = () => {
           <HowItWorks />
 
           {/* Help Categories */}
-          <div className="mb-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mb-10 grid gap-2 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {helpCategories.map((category) => (
               <button
-                className="group cursor-pointer rounded-xl border border-border bg-card p-6 text-left shadow-xs transition-all hover:border-primary-line"
+                className="group cursor-pointer rounded-xl border border-border bg-card p-4 text-left shadow-xs transition-all hover:border-primary-line max-sm:grid max-sm:grid-cols-[auto_1fr_auto] max-sm:items-center max-sm:gap-x-3 sm:p-6"
                 key={category.id}
                 onClick={() => toggleSection(category.id)}
                 type="button"
               >
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary-soft text-primary-text transition-all">
+                <div className="flex items-center justify-between max-sm:contents sm:mb-4">
+                  <div className="flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary-text transition-all max-sm:row-span-2 sm:size-12">
                     <div className="h-6 w-6 [&>svg]:h-full [&>svg]:w-full">
                       {category.icon}
                     </div>
                   </div>
                   {expandedSections[category.id] ? (
-                    <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                    <ChevronDown className="size-5 text-muted-foreground max-sm:col-start-3 max-sm:row-span-2 max-sm:row-start-1" />
                   ) : (
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    <ChevronRight className="size-5 text-muted-foreground max-sm:col-start-3 max-sm:row-span-2 max-sm:row-start-1" />
                   )}
                 </div>
-                <h3 className="mb-2 font-semibold text-foreground text-lg">
+                <h3 className="font-semibold text-base text-foreground max-sm:col-start-2 max-sm:row-start-1 sm:mb-2 sm:text-lg">
                   {category.title}
                 </h3>
-                <p className="text-muted-foreground text-sm">
+                <p className="text-muted-foreground text-sm max-sm:col-start-2">
                   {category.description}
                 </p>
               </button>

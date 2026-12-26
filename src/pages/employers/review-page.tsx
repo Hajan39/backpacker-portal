@@ -13,6 +13,7 @@ import {
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useCountries } from "@/hooks/use-location-data";
@@ -136,8 +137,7 @@ function EmployerFields({
           <label className={labelClass} htmlFor="review-country">
             {t("list.country")}
           </label>
-          <select
-            className={fieldClass}
+          <NativeSelect
             id="review-country"
             onChange={(e) => onChange({ ...employer, country: e.target.value })}
             value={employer.country}
@@ -148,14 +148,13 @@ function EmployerFields({
                 {label}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </div>
         <div>
           <label className={labelClass} htmlFor="review-kind">
             {t("list.kind")}
           </label>
-          <select
-            className={fieldClass}
+          <NativeSelect
             id="review-kind"
             onChange={(e) => onChange({ ...employer, kind: e.target.value })}
             value={employer.kind}
@@ -166,7 +165,7 @@ function EmployerFields({
                 {t(`kinds.${kind}`)}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </div>
       </div>
     </>

@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Calendar, ImageOff, MapPin } from "lucide-react";
+import { Calendar, ImageOff, MapPin, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import type { TravelLog } from "@/types/travel-logs";
 import { formatDate } from "@/utils/format-date";
 
@@ -25,11 +26,17 @@ export function TravelLogCard({
 
   return (
     <Card
-      className="overflow-hidden transition-shadow hover:shadow-lg"
+      className="gap-0 overflow-hidden py-0 transition-shadow hover:shadow-md"
       data-testid="travel-log-card"
     >
       {/* Image */}
-      <div className="relative aspect-video bg-muted-strong">
+      <div
+        className={cn(
+          "aspect-video bg-muted-strong",
+          // Without a photo a phone goes straight to the words.
+          !firstPhoto && "max-sm:hidden"
+        )}
+      >
         {firstPhoto ? (
           // biome-ignore lint/correctness/useImageSize: dynamic user photo
           <img
@@ -44,27 +51,12 @@ export function TravelLogCard({
             {t("travelLogs.card.noPhoto", "No photo")}
           </div>
         )}
-
-        {/* Visibility Badge */}
-        <div className="absolute top-2 right-2">
-          <Badge
-            className={
-              log.visibility === "PUBLIC"
-                ? "bg-success-soft text-success"
-                : "bg-muted text-foreground"
-            }
-          >
-            {log.visibility === "PUBLIC"
-              ? t("travelLogs.visibility.public", "Public")
-              : t("travelLogs.visibility.private", "Private")}
-          </Badge>
-        </div>
       </div>
 
       {/* Content */}
       <div className="p-4">
         {/* Title */}
-        <h3 className="mb-2 line-clamp-1 font-semibold text-lg">{log.title}</h3>
+        <h3 className="mb-2 line-clamp-2 font-semibold text-lg">{log.title}</h3>
 
         {/* Location */}
         {log.location && (
@@ -85,6 +77,20 @@ export function TravelLogCard({
         <p className="mb-3 flex items-center gap-1.5 text-muted-foreground text-xs">
           <Calendar aria-hidden="true" className="size-3.5 shrink-0" />
           {formatDate(log.created_at)}
+          {/* Everybody else sees only public stories. */}
+          {showActions && (
+            <Badge
+              className={
+                log.visibility === "PUBLIC"
+                  ? "bg-success-soft text-success"
+                  : "bg-muted text-foreground"
+              }
+            >
+              {log.visibility === "PUBLIC"
+                ? t("travelLogs.visibility.public", "Public")
+                : t("travelLogs.visibility.private", "Private")}
+            </Badge>
+          )}
         </p>
 
         {/* Actions */}
@@ -102,11 +108,15 @@ export function TravelLogCard({
             )}
             {onDelete && (
               <Button
+                aria-label={t("common.delete", "Delete")}
+                className="text-danger hover:bg-danger-soft hover:text-danger"
                 onClick={() => onDelete(log)}
+                size="icon"
+                title={t("common.delete", "Delete")}
                 type="button"
-                variant="destructive"
+                variant="ghost"
               >
-                {t("common.delete", "Delete")}
+                <Trash2 aria-hidden="true" className="size-5" />
               </Button>
             )}
           </div>

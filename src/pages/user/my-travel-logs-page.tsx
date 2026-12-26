@@ -94,15 +94,7 @@ const MyTravelLogsPage: React.FC = () => {
 
   return (
     <PageLayout
-      maxWidth="2xl"
-      title={t("travelLogs.myTravelStories", "My Travel Stories")}
-    >
-      <SEOHead
-        description="Manage your travel stories."
-        noIndex={true}
-        title="My Travel Logs"
-      />
-      <div className="mb-6 flex justify-end">
+      action={
         <Button
           className="flex items-center gap-2"
           onClick={() => navigate({ to: "/travel-logs/create" })}
@@ -110,8 +102,16 @@ const MyTravelLogsPage: React.FC = () => {
           <Plus className="h-5 w-5" />
           {t("travelLogs.shareStory", "Share Story")}
         </Button>
-      </div>
-
+      }
+      maxWidth="2xl"
+      title={t("travelLogs.myTravelStories", "My Travel Stories")}
+      useHeroMode={true}
+    >
+      <SEOHead
+        description="Manage your travel stories."
+        noIndex={true}
+        title="My Travel Logs"
+      />
       {error && (
         <div className="mb-4 rounded-lg bg-danger-soft p-4 text-danger">
           {error}

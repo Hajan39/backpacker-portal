@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   blockMember,
   cleanProfile,
@@ -140,8 +141,7 @@ export function MemberActions({ member }: { member: MemberDetail }) {
         >
           <label className="block text-sm">
             <span className="font-medium">Na jak dlouho</span>
-            <select
-              className={`${fieldClass} h-11`}
+            <NativeSelect
               onChange={(event) => setDays(event.target.value)}
               value={days}
             >
@@ -150,7 +150,7 @@ export function MemberActions({ member }: { member: MemberDetail }) {
                   {label}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </label>
           <label className={checkClass}>
             <input

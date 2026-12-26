@@ -1,6 +1,9 @@
 import { cn } from "@lib/utils";
 import { createFormHook, createFormHookContexts } from "@tanstack/react-form";
+import { Input } from "@ui/input";
 import { Label } from "@ui/label";
+import { NativeSelect } from "@ui/native-select";
+import { Textarea as TextareaField } from "@ui/textarea";
 import type { ComponentProps } from "react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
@@ -42,19 +45,14 @@ function TextField({
           {label}
         </Label>
       )}
-      <input
+      <Input
         aria-describedby={
           displayError || helperText
             ? `${finalId}-${displayError ? "error" : "description"}`
             : undefined
         }
         aria-invalid={displayError ? "true" : "false"}
-        className={cn(
-          "flex h-11 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs outline-none transition-[color,box-shadow] selection:bg-primary selection:text-primary-foreground file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:h-9 md:text-sm dark:bg-input/30",
-          displayError &&
-            "border-danger focus-visible:border-danger focus-visible:ring-danger/50",
-          className
-        )}
+        className={className}
         id={finalId}
         name={name}
         onBlur={field.handleBlur}
@@ -111,19 +109,14 @@ function Textarea({
           {label}
         </Label>
       )}
-      <textarea
+      <TextareaField
         aria-describedby={
           displayError || helperText
             ? `${finalId}-${displayError ? "error" : "description"}`
             : undefined
         }
         aria-invalid={displayError ? "true" : "false"}
-        className={cn(
-          "w-full rounded-lg border border-input px-3 py-2 focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring",
-          displayError &&
-            "border-danger focus-visible:border-danger focus-visible:ring-danger/50",
-          className
-        )}
+        className={className}
         id={finalId}
         name={name}
         onBlur={field.handleBlur}
@@ -182,19 +175,14 @@ function Select({
           {label}
         </Label>
       )}
-      <select
+      <NativeSelect
         aria-describedby={
           displayError || helperText
             ? `${finalId}-${displayError ? "error" : "description"}`
             : undefined
         }
         aria-invalid={displayError ? "true" : "false"}
-        className={cn(
-          "w-full rounded-lg border border-input px-3 py-2 focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring",
-          displayError &&
-            "border-danger focus-visible:border-danger focus-visible:ring-danger/50",
-          className
-        )}
+        className={className}
         id={finalId}
         onBlur={field.handleBlur}
         onChange={(e) => field.handleChange(e.target.value)}
@@ -206,7 +194,7 @@ function Select({
             {option.label}
           </option>
         ))}
-      </select>
+      </NativeSelect>
       {displayError && (
         <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
           {displayError}
@@ -249,7 +237,7 @@ function Checkbox({
   return (
     <div className="space-y-2">
       <div className="flex items-center space-x-2">
-        <input
+        <Input
           aria-describedby={
             displayError || helperText
               ? `${finalId}-${displayError ? "error" : "description"}`
@@ -437,12 +425,7 @@ function TagsInput({
             : undefined
         }
         aria-invalid={displayError ? "true" : "false"}
-        className={cn(
-          "w-full rounded-md border border-primary-line px-3 py-2 shadow-sm hover:border-primary focus:outline-none focus:ring-2 focus:ring-ring",
-          displayError &&
-            "border-danger focus-visible:border-danger focus-visible:ring-danger/50",
-          className
-        )}
+        className={className}
         id={finalId}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}

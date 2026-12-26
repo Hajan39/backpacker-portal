@@ -71,7 +71,7 @@ export function SavedJobs() {
     (ids.length > 0 && jobs.isLoading);
 
   return (
-    <div className="min-h-screen bg-page-wash pt-6 pb-12">
+    <div className="bg-page-wash pt-6 pb-12">
       <SEOHead
         description="Jobs you saved."
         noIndex={true}

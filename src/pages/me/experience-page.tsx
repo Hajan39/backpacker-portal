@@ -9,6 +9,7 @@ import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Switch } from "@/components/ui/switch";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useCountries } from "@/hooks/use-location-data";
@@ -92,8 +93,7 @@ function EntryForm({
         }}
       >
         <Field label={t("form.section")}>
-          <select
-            className={fieldClass}
+          <NativeSelect
             onChange={(event) =>
               set({ section: event.target.value as Section })
             }
@@ -104,7 +104,7 @@ function EntryForm({
                 {t(`sections.${section}`)}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         <Field hint={t("form.titleHint")} label={t("form.title")}>
           <input
@@ -118,8 +118,7 @@ function EntryForm({
         </Field>
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label={t("form.country")}>
-            <select
-              className={fieldClass}
+            <NativeSelect
               onChange={(event) => set({ country: event.target.value })}
               value={draft.country}
             >
@@ -132,7 +131,7 @@ function EntryForm({
                     {name}
                   </option>
                 ))}
-            </select>
+            </NativeSelect>
           </Field>
           {yearField("from", "1950")}
           {yearField("to", draft.from || "1950")}

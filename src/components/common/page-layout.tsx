@@ -35,9 +35,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
 
   if (useHeroMode) {
     return (
-      <div
-        className={`min-h-screen bg-page-wash pt-4 pb-8 sm:pt-8 ${className}`}
-      >
+      <div className={`bg-page-wash pt-4 pb-8 sm:pt-8 ${className}`}>
         <div
           className={`mx-auto px-4 sm:px-6 lg:px-8 ${maxWidthClasses[maxWidth]}`}
         >
@@ -68,7 +66,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   }
 
   return (
-    <div className={`min-h-screen bg-page-wash py-4 sm:py-8 ${className}`}>
+    <div className={`bg-page-wash py-4 sm:py-8 ${className}`}>
       <div
         className={`mx-auto px-4 sm:px-6 lg:px-8 ${maxWidthClasses[maxWidth]}`}
       >

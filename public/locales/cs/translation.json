@@ -454,7 +454,6 @@
       "duplicate": "Duplicitní"
     },
     "submit": "Odeslat zpětnou vazbu",
-    "submitDescription": "Pošlete nám nápad, nahlaste chybu nebo se zeptejte.",
     "submitError": "Nepodařilo se odeslat zpětnou vazbu",
     "submitNew": "Odeslat zpětnou vazbu",
     "submittedBy": "Odeslal",
@@ -1969,7 +1968,7 @@
     },
     "invited": "{{count}} pozváno",
     "startPrompt": "Pozvěte prvního cestovatele a získejte odznak.",
-    "toNext": "ještě {{remaining}} do {{tier}}",
+    "toNext": "Do úrovně {{tier}} chybí: {{remaining}}",
     "menu": "Pozvat přátele"
   },
   "newsletter": {

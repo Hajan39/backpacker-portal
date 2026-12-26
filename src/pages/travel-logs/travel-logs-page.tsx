@@ -63,18 +63,14 @@ const TravelLogsPage: React.FC = () => {
         useHeroMode={true}
         usePageLayout={false}
       >
-        <div className="bg-muted py-8">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <TravelLogsList
-              emptyMessage={t(
-                "travelLogs.noStories",
-                "No public travel stories yet. Be the first to share!"
-              )}
-              loading={loading}
-              logs={logs}
-            />
-          </div>
-        </div>
+        <TravelLogsList
+          emptyMessage={t(
+            "travelLogs.noStories",
+            "No public travel stories yet. Be the first to share!"
+          )}
+          loading={loading}
+          logs={logs}
+        />
       </MainPageLayout>
     </TravelLogsPageSEO>
   );

@@ -8,10 +8,11 @@ import {
   Pager,
 } from "@/components/admin/admin-page";
 import { czechTime, problemOf } from "@/components/admin/admin-texts";
-import { fieldClass, ReasonForm } from "@/components/admin/reason-form";
+import { ReasonForm } from "@/components/admin/reason-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   FEEDBACK_STATUSES,
   type FeedbackItem,
@@ -88,8 +89,7 @@ function Item({ item }: { item: FeedbackItem }) {
       )}
       <label className="block text-sm sm:max-w-xs">
         <span className="font-medium">Stav (vidí ho i ostatní)</span>
-        <select
-          className={`${fieldClass} h-11`}
+        <NativeSelect
           disabled={act.isPending}
           onChange={(event) => {
             const status = event.target.value;
@@ -103,7 +103,7 @@ function Item({ item }: { item: FeedbackItem }) {
               {STATUS_NAMES[status]}
             </option>
           ))}
-        </select>
+        </NativeSelect>
       </label>
       {act.isError && !asking && (
         <p className="text-danger text-sm" role="alert">

@@ -13,6 +13,7 @@ import {
   SignInNotice,
 } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
+import { NativeSelect } from "@/components/ui/native-select";
 import { trackStep } from "@/services/analytics/steps";
 import { contributionCap } from "@/services/rides/contribution";
 import { createRide } from "@/services/rides/rides-service";
@@ -89,12 +90,7 @@ function RideForm({ userId }: { userId: string }) {
       </Field>
       <div className="sm:col-span-2">
         <Field label={t("country")}>
-          <select
-            className={fieldClass}
-            defaultValue=""
-            name="country"
-            required
-          >
+          <NativeSelect defaultValue="" name="country" required>
             <option disabled value="">
               {t("chooseCountry")}
             </option>
@@ -103,7 +99,7 @@ function RideForm({ userId }: { userId: string }) {
                 {name}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
       </div>
       <Field label={t("date")}>
@@ -143,8 +139,7 @@ function RideForm({ userId }: { userId: string }) {
         />
       </Field>
       <Field label={t("currency")}>
-        <select
-          className={fieldClass}
+        <NativeSelect
           onChange={(event) => setCurrency(event.target.value)}
           value={currency}
         >
@@ -153,7 +148,7 @@ function RideForm({ userId }: { userId: string }) {
               {code} – {currencyNames.of(code)}
             </option>
           ))}
-        </select>
+        </NativeSelect>
       </Field>
       <p className="text-muted-foreground text-sm sm:col-span-2">
         {t("contributionHint")}

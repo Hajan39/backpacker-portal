@@ -6,7 +6,7 @@ export const Route = createFileRoute("/user/_layout")({
 
 function UserLayout() {
   return (
-    <div className="min-h-screen bg-muted">
+    <div className="bg-muted">
       <Outlet />
     </div>
   );

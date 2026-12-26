@@ -106,7 +106,7 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
         className={
           usePageLayout
             ? `py-8 ${className}`
-            : `min-h-screen py-2 sm:py-4 ${useHeroMode ? "" : "bg-page-wash"} ${className}`
+            : `py-2 sm:py-4 ${useHeroMode ? "" : "bg-page-wash"} ${className}`
         }
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

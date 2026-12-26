@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import {
   type Contract,
@@ -83,7 +84,7 @@ export const ContractBuilder: React.FC<{ prefill: Prefill }> = ({
     <div className="space-y-4">
       <p className="text-foreground text-sm">{t("form.privacy")}</p>
       <Card>
-        <CardContent className="pt-6">
+        <CardContent>
           <form
             autoComplete="off"
             className="space-y-6"
@@ -113,15 +114,15 @@ export const ContractBuilder: React.FC<{ prefill: Prefill }> = ({
                           {...options}
                         />
                         {field === "odometer" && (
-                          <select
+                          <NativeSelect
                             aria-label={t("form.unit")}
-                            className="h-11 rounded-md border border-input bg-card px-2"
+                            className="w-auto shrink-0"
                             onChange={(e) => set("unit", e.target.value)}
                             value={contract.unit}
                           >
                             <option value="km">km</option>
                             <option value="mi">mi</option>
-                          </select>
+                          </NativeSelect>
                         )}
                       </div>
                     </div>

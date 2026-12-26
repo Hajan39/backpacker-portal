@@ -11,6 +11,7 @@ import { requestAuth } from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useCountries } from "@/hooks/use-location-data";
@@ -69,13 +70,23 @@ const QuestionsPage: React.FC = () => {
   const pages = Math.ceil((data?.total ?? 0) / PAGE_SIZE);
 
   return (
-    <PageLayout description={t("intro")} title={t("title")}>
+    <PageLayout
+      action={
+        // The empty page has the same button in the middle.
+        data?.questions.length !== 0 && (
+          <Button onClick={ask}>{t("ask")}</Button>
+        )
+      }
+      description={t("intro")}
+      title={t("title")}
+      useHeroMode={true}
+    >
       <SEOHead
         description={t("intro")}
         noIndex={filtered || page > 1}
         title={t("title")}
       />
-      <div className="mb-6 grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 items-end gap-3 lg:grid-cols-3 max-sm:[&>*:first-child]:col-span-2">
         <FilterInput
           id="question-search"
           label={t("search")}
@@ -96,13 +107,12 @@ const QuestionsPage: React.FC = () => {
         />
         <div>
           <label
-            className="mb-2 block font-medium text-foreground text-sm"
+            className="mb-1 block font-medium text-foreground text-sm"
             htmlFor="question-sort"
           >
             {t("sort")}
           </label>
-          <select
-            className="h-11 w-full rounded-xl border border-border bg-card px-3 text-base sm:text-sm"
+          <NativeSelect
             id="question-sort"
             onChange={(event) =>
               change({
@@ -119,11 +129,8 @@ const QuestionsPage: React.FC = () => {
                 {t(`sorts.${sort}`)}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </div>
-        <Button className="h-11" onClick={ask}>
-          {t("ask")}
-        </Button>
       </div>
 
       {isPending && <p>{t("translation:common.loading")}</p>}
