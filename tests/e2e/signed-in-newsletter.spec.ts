@@ -78,7 +78,7 @@ test("anonymous newsletter requests never reveal subscription state", async () =
   ]);
 
   const activeRow = await readSubscriber(active);
-  expect(activeRow.confirmed_at).toBe(now);
+  expect(new Date(activeRow.confirmed_at).toISOString()).toBe(now);
   expect(activeRow.unsubscribed_at).toBeNull();
   expect(activeRow.filters).toEqual({
     q: "owner preference",
