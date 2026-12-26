@@ -3,6 +3,7 @@ export const config = {
 };
 
 import { type Mail, mailService, sendMail } from "./_mail.js";
+import { mailDocument, mailParagraph } from "./_mail-design.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 
 /**
@@ -153,15 +154,12 @@ async function contactMail(
   return {
     to: env.adminEmail,
     subject: subjectLine(`[Contact] ${submission.subject}`),
-    html: `
-      <h2>New Contact Form Submission</h2>
-      <p><strong>From:</strong> ${line(submission.name)} &lt;${line(submission.email)}&gt;</p>
-      <p><strong>Subject:</strong> ${line(submission.subject)}</p>
-      <hr />
-      <p>${paragraph(submission.message)}</p>
-      <hr />
-      <p style="color:#888;font-size:12px">Sent via BackpackerPortal contact form</p>
-    `,
+    html: mailDocument({
+      language: "en",
+      title: line(submission.subject),
+      body: `${mailParagraph(`<strong>${line(submission.name)}</strong><br>${line(submission.email)}`)}${mailParagraph(paragraph(submission.message))}`,
+      footer: "Sent with the contact form.",
+    }),
   };
 }
 
