@@ -261,6 +261,11 @@
         "title": "Phone"
       },
       "title": "Contact Information"
+    },
+    "advertising": {
+      "title": "Advertising",
+      "text": "Do you run a website or a business that travellers can use? We can place a link to your page here. Tell us what you want to promote and we will agree on the place, the time and the price.",
+      "button": "Write about advertising"
     }
   },
   "cookies": {
@@ -1673,6 +1678,15 @@
         "security": "Protect your login credentials",
         "title": "User obligations",
         "truthful": "Provide truthful and accurate information"
+      },
+      "advertising": {
+        "title": "Advertising for other websites",
+        "offer": "Companies and individuals can arrange advertising with a link to their own website. The place, the time and the price are agreed in writing beforehand",
+        "label": "Every such advertisement is marked with the word “Advertisement” and does not change the order of adverts, jobs or other results",
+        "content": "The advertiser is responsible for the advertisement and for the page it leads to. The page has to be lawful and match what the advertisement promises",
+        "refused": "In particular, we do not accept advertising for unlawful goods and services, gambling, loans, jobs that applicants have to pay for, or misleading offers",
+        "removal": "We can refuse or take down an advertisement that breaks these terms or the law",
+        "privacy": "We do not give advertisers personal data of members and do not put outside tracking codes into advertisements"
       }
     }
   },

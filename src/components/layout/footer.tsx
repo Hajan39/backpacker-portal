@@ -46,6 +46,11 @@ const Footer: React.FC = () => {
   const mobileLinks = [
     { to: "/info/about", label: t("footer.about.aboutUs") },
     { to: "/info/contact", label: t("footer.about.contact") },
+    {
+      to: "/info/contact",
+      hash: "advertising",
+      label: t("contact.advertising.title", "Advertising"),
+    },
     { to: "/ai", label: t("homepage.ai.title") },
     { to: "/info/help", label: t("footer.about.help") },
     { to: "/legal/privacy-policy", label: t("footer.legal.privacy") },
@@ -181,6 +186,15 @@ const Footer: React.FC = () => {
               <li>
                 <Link
                   className="text-night-muted transition-colors hover:text-white"
+                  hash="advertising"
+                  to="/info/contact"
+                >
+                  {t("contact.advertising.title", "Advertising")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className="text-night-muted transition-colors hover:text-white"
                   to="/info/help"
                 >
                   {t("footer.about.help")}
@@ -237,9 +251,10 @@ const Footer: React.FC = () => {
         {/* Compact link row on phones */}
         <ul className="mt-4 flex flex-wrap gap-x-4 border-night-line border-t pt-2 text-sm md:hidden">
           {mobileLinks.map((link) => (
-            <li key={link.to}>
+            <li key={link.label}>
               <Link
                 className="inline-flex min-h-11 items-center text-night-muted hover:text-white"
+                hash={"hash" in link ? link.hash : undefined}
                 to={link.to}
               >
                 {link.label}

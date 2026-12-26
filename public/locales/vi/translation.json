@@ -261,6 +261,11 @@
         "title": "Điện thoại"
       },
       "title": "Thông tin liên hệ"
+    },
+    "advertising": {
+      "title": "Quảng cáo",
+      "text": "Bạn có trang web hoặc doanh nghiệp hữu ích cho người đi du lịch? Chúng tôi có thể đặt liên kết đến trang của bạn tại đây. Hãy cho biết bạn muốn quảng bá gì, rồi hai bên sẽ thống nhất vị trí, thời gian và giá.",
+      "button": "Liên hệ về quảng cáo"
     }
   },
   "cookies": {

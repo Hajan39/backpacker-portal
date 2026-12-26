@@ -6,6 +6,7 @@ import {
   Clock,
   Mail,
   MapPin,
+  Megaphone,
   MessageSquare,
   Phone,
   Send,
@@ -285,6 +286,37 @@ const ContactPage: React.FC = () => {
                   </Button>
                 </form>
               </div>
+              <section
+                className="mt-8 scroll-mt-24 rounded-lg border border-border bg-card p-6 shadow-sm"
+                id="advertising"
+              >
+                <h2 className="mb-3 flex items-center gap-2 font-bold text-2xl text-foreground">
+                  <Megaphone
+                    aria-hidden="true"
+                    className="size-6 shrink-0 text-primary"
+                  />
+                  {t("contact.advertising.title", "Advertising")}
+                </h2>
+                <p className="mb-4 text-muted-foreground">
+                  {t(
+                    "contact.advertising.text",
+                    "Do you run a website or a business that travellers can use? We can place a link to your page here. Tell us what you want to promote and we will agree on the place, the time and the price."
+                  )}
+                </p>
+                <Button
+                  onClick={() => {
+                    setFormData((filled) => ({
+                      ...filled,
+                      subject: t("contact.advertising.title", "Advertising"),
+                    }));
+                    document.getElementById("contact-message")?.focus();
+                  }}
+                  type="button"
+                  variant="outline"
+                >
+                  {t("contact.advertising.button", "Write about advertising")}
+                </Button>
+              </section>
             </div>
 
             {/* Contact Information */}
