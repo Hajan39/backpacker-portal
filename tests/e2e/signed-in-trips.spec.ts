@@ -6,6 +6,7 @@ import {
   done,
   expectClean,
   expectOnlyErrors,
+  makeAdmin,
   type Member,
   member,
   must,
@@ -295,4 +296,66 @@ test("links let people read or join until they end", async ({ browser }) => {
   await expect(contact.getByLabel("Phone")).toHaveValue("");
   expect(await must(owner.db.from("trip_contacts").select("name"))).toEqual([]);
   expectClean(page, friendPage, guest);
+});
+
+test("a link shows nothing once the trip or its owner is gone", async () => {
+  const [owner, blocked, leaving, friend, moderator] = await Promise.all(
+    ["Owner", "Blocked", "Leaving", "Friend", "Moderator"].map((name) =>
+      member(name)
+    )
+  );
+  makeAdmin(moderator.id);
+  const linkTo = async (who: Member, p_plan: string, p_kind = "share") =>
+    (await must(
+      who.db.rpc("create_plan_link", { p_plan, p_kind, p_days: 7 })
+    )) as string;
+  const guest = anonymous();
+  const read = async (p_secret: string) => {
+    const { data, error } = await guest.rpc("shared_trip", { p_secret });
+    expect(error).toBeNull();
+    return data;
+  };
+
+  const [hidden, ofBlocked, ofLeaving] = await Promise.all(
+    [owner, blocked, leaving].map((who) => plan(who))
+  );
+  const [first, second, third] = await Promise.all([
+    linkTo(owner, hidden),
+    linkTo(blocked, ofBlocked),
+    linkTo(leaving, ofLeaving),
+  ]);
+  for (const secret of [first, second, third]) {
+    expect(await read(secret)).not.toBeNull();
+  }
+
+  // Hidden by a moderator, and back.
+  const item = { p_type: "plan", p_id: hidden };
+  await done(moderator.db.rpc("admin_hide", { ...item, p_reason: "test" }));
+  expect(await read(first)).toBeNull();
+  await done(moderator.db.rpc("admin_restore", item));
+  expect(await read(first)).not.toBeNull();
+
+  await done(
+    moderator.db.rpc("admin_block_member", {
+      p_member: blocked.id,
+      p_reason: "test",
+    })
+  );
+  expect(await read(second)).toBeNull();
+
+  await done(leaving.db.rpc("delete_my_account"));
+  expect(await read(third)).toBeNull();
+
+  // Ended by the owner: the address itself stops, not only the list in the app.
+  const [{ id: link }] = await must(
+    owner.db.from("travel_plan_links").select("id").eq("plan_id", hidden)
+  );
+  await done(owner.db.rpc("revoke_plan_link", { p_id: link }));
+  expect(await read(first)).toBeNull();
+
+  // A link to read does not let anybody join.
+  const share = await linkTo(owner, hidden);
+  expect(
+    (await friend.db.rpc("accept_plan_invite", { p_secret: share })).error?.code
+  ).toBe("P0002");
 });
