@@ -12,6 +12,7 @@ it("shows an ad through its last day", () => {
   expect(isJobExpired({ valid_until: "2026-05-11" })).toBe(false);
   expect(isJobExpired({ valid_until: null })).toBe(false);
   expect(isJobExpired({})).toBe(false);
+});
 
   it("is over once it was closed, whatever its last day says", () => {
     expect(
@@ -21,4 +22,3 @@ it("shows an ad through its last day", () => {
       false
     );
   });
-});
