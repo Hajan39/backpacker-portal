@@ -39,9 +39,12 @@ in the same way; the programs that sort them cannot list them again.
 An advert in the middle of a handover
 cannot be hidden until the handover ends.
 
-Photos stay in the storage under their long random address. Somebody who saved
-the address can still open one. Remove a picture that must not exist at all in
-the dashboard of Supabase (Storage).
+Photos of a hidden thing stay in the storage under their long random address, and
+somebody who saved the address can still open one. "Smazat fotky" deletes them for
+good, and so does deleting the picture of a profile. The database allows it only
+for the files an administrator named with a reason, and only from the folder of
+the author or of whoever sold the thing before. A copy may stay for a while in
+browsers and in the network that delivers the files.
 
 ## Blocking
 

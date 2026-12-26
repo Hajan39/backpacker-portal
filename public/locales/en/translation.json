@@ -2213,6 +2213,7 @@
     "content_hidden": "We hid {{title}}. Reason: {{reason}}. If you disagree, write to us.",
     "content_restored": "{{title}} is back on the site",
     "content_released": "{{title}} is no longer hidden, you can publish it again",
+    "photos_removed": "We deleted photos of {{title}}. Reason: {{reason}}. If you disagree, write to us.",
     "account_blocked": "Your account is blocked. Reason: {{reason}}. If you disagree, write to us.",
     "account_unblocked": "Your account is no longer blocked",
     "profile_cleaned": "We removed a part of your profile. Reason: {{reason}}",

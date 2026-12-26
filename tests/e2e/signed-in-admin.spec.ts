@@ -406,6 +406,76 @@ test("what the author wrote in a hidden story stays private", async () => {
   ).toBe("42501");
 });
 
+test("a photo is deleted for good, and only the one chosen", async ({
+  browser,
+}) => {
+  const [author, victim, moderator] = await Promise.all([
+    member("Author"),
+    member("Victim"),
+    member("Moderator"),
+  ]);
+  const dot = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+    "base64"
+  );
+  const upload = async (who: Member, name: string) => {
+    const bucket = who.db.storage.from("profiles");
+    const path = `${who.id}/${name}.png`;
+    const { error } = await bucket.upload(path, dot, {
+      contentType: "image/png",
+    });
+    expect(error).toBeNull();
+    return bucket.getPublicUrl(path).data.publicUrl;
+  };
+  const [bad, good, foreign] = await Promise.all([
+    upload(author, "bad"),
+    upload(author, "good"),
+    upload(victim, "face"),
+  ]);
+  const title = `Photos ${author.id.slice(0, 8)}`;
+  const id = await story(author, title);
+  await done(
+    author.db
+      .from("travel_logs")
+      .update({ photos: [bad, good, foreign] })
+      .eq("id", id)
+  );
+  const files = () =>
+    ask(
+      `select string_agg(split_part(name, '/', 2), ',' order by name) from storage.objects where name like '${author.id}/%'`
+    );
+
+  const page = await signIn(browser, moderator);
+  makeAdmin(moderator.id);
+  // Being an administrator is not enough to delete a file.
+  await moderator.db.storage
+    .from("profiles")
+    .remove([`${author.id}/good.png`]);
+  expect(files()).toBe("bad.png,good.png");
+
+  await page.goto("/admin/content?type=story");
+  await page.getByLabel("Hledat v textu").fill(title);
+  await page.getByRole("button", { name: "Hledat" }).click();
+  const item = page.getByTestId("admin-content-item");
+  await expect(item.getByRole("img")).toHaveCount(3);
+  await item.getByRole("button", { name: "Smazat fotky" }).click();
+  await item.getByRole("checkbox", { name: "Fotka 1" }).check();
+  await item.getByRole("checkbox", { name: "Fotka 3" }).check();
+  await item.getByLabel("Důvod (dotyčný člen ho uvidí)").fill("Not yours");
+  expect(await problems(page)).toEqual([]);
+  await item.getByRole("button", { name: "Smazat vybrané fotky" }).click();
+  await expect(item.getByRole("img")).toHaveCount(1);
+  expect(files()).toBe("good.png");
+  // Showing a photo of somebody else does not cost them the file.
+  expect(
+    ask(`select count(*) from storage.objects where name like '${victim.id}/%'`)
+  ).toBe("1");
+  expect(
+    await must(author.db.from("travel_logs").select("photos").eq("id", id))
+  ).toEqual([{ photos: [good] }]);
+  expectClean(page);
+});
+
 test("rights are given and taken only by others", async () => {
   const [first, second, third] = await Promise.all([
     member("First"),

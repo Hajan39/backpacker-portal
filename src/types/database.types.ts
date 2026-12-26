@@ -2557,7 +2557,21 @@ export type Database = {
           link: string;
           reason: string | null;
           total: number;
+          photos: string[] | null;
         }[];
+      };
+      admin_photos_to_delete: {
+        Args: Record<string, never>;
+        Returns: { bucket: string; name: string }[];
+      };
+      admin_remove_photos: {
+        Args: {
+          p_type: string;
+          p_id: string;
+          p_photos: string[];
+          p_reason: string;
+        };
+        Returns: undefined;
       };
       admin_hide: {
         Args: { p_type: string; p_id: string; p_reason: string };

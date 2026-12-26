@@ -1909,6 +1909,7 @@
     "content_hidden": "Wir haben „{{title}}“ ausgeblendet. Grund: {{reason}}. Nicht einverstanden? Schreib uns.",
     "content_restored": "„{{title}}“ ist wieder auf der Website",
     "content_released": "„{{title}}“ ist nicht mehr ausgeblendet, du kannst es wieder veröffentlichen",
+    "photos_removed": "Wir haben Fotos bei „{{title}}“ gelöscht. Grund: {{reason}}. Nicht einverstanden? Schreib uns.",
     "account_blocked": "Dein Konto ist gesperrt. Grund: {{reason}}. Nicht einverstanden? Schreib uns.",
     "account_unblocked": "Dein Konto ist nicht mehr gesperrt",
     "profile_cleaned": "Wir haben einen Teil deines Profils entfernt. Grund: {{reason}}",

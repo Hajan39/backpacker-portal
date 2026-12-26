@@ -1909,6 +1909,7 @@
     "content_hidden": "We hebben {{title}} verborgen. Reden: {{reason}}. Niet mee eens? Schrijf ons.",
     "content_restored": "{{title}} staat weer op de site",
     "content_released": "{{title}} is niet meer verborgen, je kunt het weer publiceren",
+    "photos_removed": "We hebben foto's van {{title}} verwijderd. Reden: {{reason}}. Niet mee eens? Schrijf ons.",
     "account_blocked": "Je account is geblokkeerd. Reden: {{reason}}. Niet mee eens? Schrijf ons.",
     "account_unblocked": "Je account is niet meer geblokkeerd",
     "profile_cleaned": "We hebben een deel van je profiel verwijderd. Reden: {{reason}}",
