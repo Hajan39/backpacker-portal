@@ -92,7 +92,6 @@ test("every table a member writes to refuses a blocked one", () => {
     "account_blocks",
     "admin_log",
     "contact_submissions",
-    "data_requests",
     "gdpr_consents",
     "hidden_items",
     "member_contact",

@@ -370,83 +370,6 @@ export type Database = {
         };
         Relationships: [];
       };
-      cookie_policies: {
-        Row: {
-          category: string;
-          cookies: Json | null;
-          created_at: string | null;
-          description: string;
-          expiry: string;
-          id: string;
-          name: string;
-          required: boolean;
-          updated_at: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          category: string;
-          cookies?: Json | null;
-          created_at?: string | null;
-          description: string;
-          expiry: string;
-          id?: string;
-          name: string;
-          required?: boolean;
-          updated_at?: string | null;
-        };
-        Update: {
-          category?: string;
-          cookies?: Json | null;
-          created_at?: string | null;
-          description?: string;
-          expiry?: string;
-          id?: string;
-          name?: string;
-          required?: boolean;
-          updated_at?: string | null;
-        };
-        Relationships: [];
-      };
-      data_requests: {
-        Row: {
-          completed_at: string | null;
-          created_at: string | null;
-          description: string | null;
-          id: string;
-          metadata: Json | null;
-          request_type: string;
-          requested_at: string | null;
-          status: string;
-          updated_at: string | null;
-          user_id: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          completed_at?: string | null;
-          created_at?: string | null;
-          description?: string | null;
-          id?: string;
-          metadata?: Json | null;
-          request_type: string;
-          requested_at?: string | null;
-          status?: string;
-          updated_at?: string | null;
-          user_id: string;
-        };
-        Update: {
-          completed_at?: string | null;
-          created_at?: string | null;
-          description?: string | null;
-          id?: string;
-          metadata?: Json | null;
-          request_type?: string;
-          requested_at?: string | null;
-          status?: string;
-          updated_at?: string | null;
-          user_id?: string;
-        };
-        Relationships: [];
-      };
       employer_review_log: {
         Row: {
           author_id: string;
@@ -843,61 +766,6 @@ export type Database = {
           },
         ];
       };
-      gdpr_config: {
-        Row: {
-          contact_email: string;
-          cookie_expiry_days: number;
-          created_at: string | null;
-          data_protection_officer: string | null;
-          enable_analytics: boolean;
-          enable_consent_management: boolean;
-          enable_cookie_banner: boolean;
-          enable_data_requests: boolean;
-          enable_marketing: boolean;
-          enable_privacy_settings: boolean;
-          id: string;
-          privacy_policy_url: string | null;
-          require_explicit_consent: boolean;
-          terms_of_service_url: string | null;
-          updated_at: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          contact_email: string;
-          cookie_expiry_days?: number;
-          created_at?: string | null;
-          data_protection_officer?: string | null;
-          enable_analytics?: boolean;
-          enable_consent_management?: boolean;
-          enable_cookie_banner?: boolean;
-          enable_data_requests?: boolean;
-          enable_marketing?: boolean;
-          enable_privacy_settings?: boolean;
-          id?: string;
-          privacy_policy_url?: string | null;
-          require_explicit_consent?: boolean;
-          terms_of_service_url?: string | null;
-          updated_at?: string | null;
-        };
-        Update: {
-          contact_email?: string;
-          cookie_expiry_days?: number;
-          created_at?: string | null;
-          data_protection_officer?: string | null;
-          enable_analytics?: boolean;
-          enable_consent_management?: boolean;
-          enable_cookie_banner?: boolean;
-          enable_data_requests?: boolean;
-          enable_marketing?: boolean;
-          enable_privacy_settings?: boolean;
-          id?: string;
-          privacy_policy_url?: string | null;
-          require_explicit_consent?: boolean;
-          terms_of_service_url?: string | null;
-          updated_at?: string | null;
-        };
-        Relationships: [];
-      };
       gdpr_consents: {
         Row: {
           consent_type: string;
@@ -968,82 +836,6 @@ export type Database = {
           query?: string;
         };
         Relationships: [];
-      };
-      group_members: {
-        Row: {
-          group_id: string;
-          joined_at: string | null;
-          role: string | null;
-          user_id: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          group_id: string;
-          joined_at?: string | null;
-          role?: string | null;
-          user_id: string;
-        };
-        Update: {
-          group_id?: string;
-          joined_at?: string | null;
-          role?: string | null;
-          user_id?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "group_members_group_id_fkey";
-            columns: ["group_id"];
-            isOneToOne: false;
-            referencedRelation: "groups";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "group_members_user_id_fkey";
-            columns: ["user_id"];
-            isOneToOne: false;
-            referencedRelation: "users";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      groups: {
-        Row: {
-          created_at: string | null;
-          description: string | null;
-          id: string;
-          is_public: boolean | null;
-          name: string;
-          owner_id: string;
-          updated_at: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          created_at?: string | null;
-          description?: string | null;
-          id?: string;
-          is_public?: boolean | null;
-          name: string;
-          owner_id: string;
-          updated_at?: string | null;
-        };
-        Update: {
-          created_at?: string | null;
-          description?: string | null;
-          id?: string;
-          is_public?: boolean | null;
-          name?: string;
-          owner_id?: string;
-          updated_at?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "groups_owner_id_fkey";
-            columns: ["owner_id"];
-            isOneToOne: false;
-            referencedRelation: "users";
-            referencedColumns: ["id"];
-          },
-        ];
       };
       hidden_items: {
         Row: {
@@ -2247,37 +2039,6 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
-      };
-      privacy_policy_versions: {
-        Row: {
-          created_at: string | null;
-          effective_date: string;
-          id: string;
-          last_updated: string | null;
-          sections: Json | null;
-          updated_at: string | null;
-          version: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          created_at?: string | null;
-          effective_date: string;
-          id?: string;
-          last_updated?: string | null;
-          sections?: Json | null;
-          updated_at?: string | null;
-          version: string;
-        };
-        Update: {
-          created_at?: string | null;
-          effective_date?: string;
-          id?: string;
-          last_updated?: string | null;
-          sections?: Json | null;
-          updated_at?: string | null;
-          version?: string;
-        };
-        Relationships: [];
       };
       privacy_settings: {
         Row: {
