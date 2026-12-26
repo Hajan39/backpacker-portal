@@ -98,7 +98,7 @@ $$;
 -- Storage policies therefore cannot enforce account blocks on that path; check
 -- the caller inside the reservation RPC before creating a private upload slot.
 create or replace function public.reserve_rental_photo(p_rental uuid, p_stage text) returns text
-language plpgsql security definer set search_path to '' as $
+language plpgsql security definer set search_path to '' as $$
 declare
   me uuid := auth.uid();
   state text;
