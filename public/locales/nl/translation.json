@@ -352,7 +352,8 @@
         "lists": "Vacatures die je zonder account bewaarde of bekeek",
         "analytics": "Telt bezoeken. Alleen als je akkoord gaat",
         "small": "Gelezen berichten, je checklist, wie je uitnodigde en dat je het installatievoorstel sloot",
-        "page": "Waar je na het inloggen naartoe terugkeert en herstel na een update van de site"
+        "page": "Waar je na het inloggen naartoe terugkeert en herstel na een update van de site",
+        "draft": "De advertentie die je schrijft, zodat die na herladen niet weg is"
       },
       "duration": {
         "untilSignOut": "Tot je uitlogt",

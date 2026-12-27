@@ -14,6 +14,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useAuth } from "@/contexts/auth/auth-context";
+import { useDraft, useKeepDraft } from "@/hooks/use-draft";
 import type { CreateJobData, Job, UpdateJobData } from "@/types/jobs";
 import {
   EMPLOYMENT_TYPES,
@@ -52,6 +54,8 @@ type JobFormProps = {
   cancelLabel?: string;
   loading?: boolean;
   error?: string | null;
+  /** Keep what is written under this name until it is saved. */
+  draftName?: string;
 };
 
 // Helper function to convert Job to FormData
@@ -80,8 +84,11 @@ export function JobForm({
   cancelLabel,
   loading = false,
   error,
+  draftName,
 }: JobFormProps) {
   const { t } = useTranslation();
+  const { currentUser } = useAuth();
+  const draft = useDraft<FormData>(draftName, currentUser?.id);
   const [categoryMissing, setCategoryMissing] = useState(false);
   const problem = categoryMissing ? t("jobs.create.categoryRequired") : error;
 
@@ -104,6 +111,7 @@ export function JobForm({
     defaultValues: {
       ...defaultFormData,
       ...initialValues,
+      ...draft,
     } as FormData,
     onSubmit: async ({ value }) => {
       setCategoryMissing(!value.category);
@@ -142,6 +150,8 @@ export function JobForm({
       await onSubmit(sanitizedData);
     },
   });
+
+  useKeepDraft(form.store, draftName, currentUser?.id);
 
   const categoryOptions = JOB_CATEGORIES.map((c) => ({
     value: c.value,

@@ -8,6 +8,7 @@ import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { clearDraft } from "@/hooks/use-draft";
 import { createListing } from "@/services/listings/listings-service";
 import { refresh } from "@/settings/refresh";
 
@@ -17,6 +18,8 @@ const CreateListingPage: React.FC = () => {
   const queryClient = useQueryClient();
   const { currentUser } = useAuth();
   const forRent = useSearch({ from: "/me/listings/create" }).for === "rent";
+  // Selling and lending start from different answers.
+  const draftName = forRent ? "listing-rent" : "listing";
 
   const handleSubmit = async (data: Parameters<typeof createListing>[0]) => {
     if (!currentUser) {
@@ -26,6 +29,7 @@ const CreateListingPage: React.FC = () => {
     }
 
     const newListing = await createListing(data, currentUser.id);
+    clearDraft(draftName, currentUser.id);
     refresh(queryClient, "listings");
 
     // Navigate to the new listing
@@ -72,8 +76,13 @@ const CreateListingPage: React.FC = () => {
       {/* Form */}
       <ListingForm
         cancelLabel={t("common.cancel", "Cancel")}
+        draftName={draftName}
         initialValues={forRent ? { forSale: false } : undefined}
-        onCancel={() => navigate({ to: "/me/listings" })}
+        key={draftName}
+        onCancel={() => {
+          clearDraft(draftName, currentUser.id);
+          navigate({ to: "/me/listings" });
+        }}
         onSubmit={handleSubmit}
         submitLabel={t("listings.create", "Create Listing")}
       />

@@ -297,7 +297,8 @@
         "lists": "Nabídky, které jste si uložili nebo prohlédli bez účtu",
         "analytics": "Počítá návštěvy. Jen s vaším souhlasem",
         "small": "Přečtené zprávy, váš seznam věcí, kdo vás pozval a že jste zavřeli nabídku instalace",
-        "page": "Kam se vrátit po přihlášení a obnovení po aktualizaci webu"
+        "page": "Kam se vrátit po přihlášení a obnovení po aktualizaci webu",
+        "draft": "Rozepsaný inzerát, aby se po obnovení stránky neztratil"
       },
       "duration": {
         "untilSignOut": "Do odhlášení",

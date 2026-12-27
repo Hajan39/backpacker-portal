@@ -352,7 +352,8 @@
         "lists": "Jobs, die du ohne Konto gespeichert oder angesehen hast",
         "analytics": "Zählt Besuche. Nur mit deiner Zustimmung",
         "small": "Gelesene Nachrichten, deine Checkliste, wer dich eingeladen hat und dass du das Installationsangebot geschlossen hast",
-        "page": "Wohin es nach der Anmeldung zurückgeht und die Wiederherstellung nach einem Update der Website"
+        "page": "Wohin es nach der Anmeldung zurückgeht und die Wiederherstellung nach einem Update der Website",
+        "draft": "Die Anzeige, die du gerade schreibst, damit sie beim Neuladen nicht verloren geht"
       },
       "duration": {
         "untilSignOut": "Bis zur Abmeldung",

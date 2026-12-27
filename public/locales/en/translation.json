@@ -297,7 +297,8 @@
         "lists": "Jobs you saved or viewed without an account",
         "analytics": "Counts visits. Only after you agree",
         "small": "Read messages, your checklist, who invited you, that you closed the install offer",
-        "page": "Where to return after signing in, and recovery after an update of the site"
+        "page": "Where to return after signing in, and recovery after an update of the site",
+        "draft": "The advert you are writing, so that a reload does not lose it"
       },
       "duration": {
         "untilSignOut": "Until you sign out",

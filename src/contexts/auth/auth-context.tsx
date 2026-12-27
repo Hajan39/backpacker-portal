@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { clearAllDrafts } from "@/hooks/use-draft";
 import { trackStep } from "@/services/analytics/steps";
 import { authService } from "@/services/auth/auth-service";
 import { gdprService } from "@/services/gdpr/gdpr-service";
@@ -318,6 +319,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           preparedFor.current = null;
           // The next person at this computer must not see any of it.
           queryClient.removeQueries({ type: "inactive" });
+          clearAllDrafts();
         }
         for (const key of [
           "user-profile",

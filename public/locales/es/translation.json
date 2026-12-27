@@ -352,7 +352,8 @@
         "lists": "Empleos que guardaste o viste sin cuenta",
         "analytics": "Cuenta las visitas. Solo si lo aceptas",
         "small": "Mensajes leídos, tu lista de preparativos, quién te invitó y que cerraste la oferta de instalación",
-        "page": "Adónde volver tras iniciar sesión y la recuperación tras una actualización del sitio"
+        "page": "Adónde volver tras iniciar sesión y la recuperación tras una actualización del sitio",
+        "draft": "El anuncio que estás escribiendo, para que no se pierda al recargar la página"
       },
       "duration": {
         "untilSignOut": "Hasta que cierres sesión",

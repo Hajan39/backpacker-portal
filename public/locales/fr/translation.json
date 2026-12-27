@@ -352,7 +352,8 @@
         "lists": "Offres enregistrées ou consultées sans compte",
         "analytics": "Compte les visites. Seulement avec ton accord",
         "small": "Messages lus, ta liste de préparatifs, qui t'a invité et le fait d'avoir fermé la proposition d'installation",
-        "page": "Où revenir après la connexion, et la reprise après une mise à jour du site"
+        "page": "Où revenir après la connexion, et la reprise après une mise à jour du site",
+        "draft": "L’annonce que tu écris, pour ne pas la perdre si la page se recharge"
       },
       "duration": {
         "untilSignOut": "Jusqu'à la déconnexion",

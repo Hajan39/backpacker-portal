@@ -352,7 +352,8 @@
         "lists": "Việc làm bạn đã lưu hoặc xem khi không có tài khoản",
         "analytics": "Đếm lượt truy cập. Chỉ khi bạn đồng ý",
         "small": "Tin nhắn đã đọc, danh sách chuẩn bị của bạn, ai đã mời bạn và việc bạn đã đóng đề nghị cài đặt",
-        "page": "Trang quay lại sau khi đăng nhập và khôi phục sau khi trang web cập nhật"
+        "page": "Trang quay lại sau khi đăng nhập và khôi phục sau khi trang web cập nhật",
+        "draft": "Tin bạn đang viết, để không bị mất khi tải lại trang"
       },
       "duration": {
         "untilSignOut": "Cho đến khi bạn đăng xuất",

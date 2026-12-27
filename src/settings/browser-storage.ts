@@ -15,6 +15,7 @@ export type StoredItem = {
     | "lists"
     | "small"
     | "page"
+    | "draft"
     | "analytics";
   duration: "untilSignOut" | "untilCleared" | "untilTabClosed" | "twoYears";
 };
@@ -67,6 +68,13 @@ export const BROWSER_STORAGE: StoredItem[] = [
     where: "sessionStorage",
     provider: "BackpackerPortal",
     purpose: "page",
+    duration: "untilTabClosed",
+  },
+  {
+    names: ["draft:*"],
+    where: "sessionStorage",
+    provider: "BackpackerPortal",
+    purpose: "draft",
     duration: "untilTabClosed",
   },
   {

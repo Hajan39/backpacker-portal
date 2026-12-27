@@ -29,6 +29,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { useDraft, useKeepDraft } from "@/hooks/use-draft";
 import { uploadPhotos } from "@/services/photos-service";
 import type { CreateListingData, ListingWithDetails } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
@@ -167,6 +168,8 @@ type ListingFormProps = {
   onCancel?: () => void;
   submitLabel?: string;
   cancelLabel?: string;
+  /** Keep what is written under this name until it is saved. */
+  draftName?: string;
 };
 
 // Helper function to convert ListingWithDetails to FormData
@@ -247,10 +250,12 @@ export function ListingForm({
   onCancel,
   submitLabel,
   cancelLabel,
+  draftName,
 }: ListingFormProps) {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
 
+  const draft = useDraft<FormData>(draftName, currentUser?.id);
   const defaultFormData: FormData = {
     title: "",
     description: "",
@@ -287,6 +292,7 @@ export function ListingForm({
     defaultValues: {
       ...defaultFormData,
       ...initialValues,
+      ...draft,
     } as FormData,
     onSubmit: async ({ value }) => {
       setSubmitError(null);
@@ -400,12 +406,13 @@ export function ListingForm({
 
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [currencyChosen, setCurrencyChosen] = useState(
-    Boolean(initialValues?.currency)
+    Boolean(initialValues?.currency) ||
+      (draft?.currency ?? defaultFormData.currency) !== defaultFormData.currency
   );
   const [equipmentInput, setEquipmentInput] = useState("");
   const [photoFiles, setPhotoFiles] = useState<File[]>([]);
 
-  const vehicle = initialValues?.vehicleDetails;
+  const vehicle = draft?.vehicleDetails ?? initialValues?.vehicleDetails;
   const hasMoreVehicle = Boolean(
     vehicle?.vin ||
       vehicle?.inspection_valid_until ||
@@ -448,6 +455,8 @@ export function ListingForm({
     form.state.values.locations,
     form.setFieldValue,
   ]);
+
+  useKeepDraft(form.store, draftName, currentUser?.id);
 
   const isVehicle = useStore(
     form.store,
