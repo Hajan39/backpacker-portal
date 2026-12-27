@@ -141,15 +141,7 @@ export function InstallPrompt() {
         icon={Bell}
         key="push"
         onAccept={() =>
-          enablePush().catch(() =>
-            showError(
-              t("common.error", "Error"),
-              t(
-                "listings.counter.failed",
-                "That did not work. Please try again."
-              )
-            )
-          )
+          enablePush().catch(() => showError(t("error.pushFailed")))
         }
         storageKey={DISMISS_PUSH_KEY}
         text={t(

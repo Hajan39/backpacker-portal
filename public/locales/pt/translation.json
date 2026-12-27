@@ -140,7 +140,6 @@
     "create": "Criar",
     "delete": "Excluir",
     "edit": "Editar",
-    "error": "Erro",
     "filters": {
       "clearAll": "Limpar tudo",
       "removeFilter": "Remover filtro {{label}}",
@@ -388,7 +387,9 @@
     "route": {
       "message": "Desculpe, ocorreu um erro inesperado nesta página."
     },
-    "loadFailed": "Não foi possível carregar. Verifique sua conexão e tente novamente."
+    "loadFailed": "Não foi possível carregar. Verifique sua conexão e tente novamente.",
+    "blockFailed": "Não foi possível alterar o bloqueio. Tente novamente.",
+    "pushFailed": "Não foi possível ativar ou desativar as notificações. Verifique sua conexão e tente novamente."
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "Expirou em {{date}} e já não aparece",
       "extend": "Prolongar por {{days}} dias",
       "extended": "O teu anúncio foi prolongado",
-      "actForBusiness": "Mostre que você age em nome de uma empresa"
+      "actForBusiness": "Mostre que você age em nome de uma empresa",
+      "extendFailed": "Não foi possível prorrogar a vaga. Tente novamente."
     },
     "noResults": {
       "title": "Nenhuma vaga encontrada",
@@ -1038,7 +1040,8 @@
       "youAreNowOwner": "Agora você é o proprietário deste item.",
       "youConfirmed": "Você confirmou a entrega",
       "youReceived": "Você confirmou o recebimento",
-      "title": "Transferência de propriedade"
+      "title": "Transferência de propriedade",
+      "failed": "Não foi possível alterar a transferência. Verifique a situação atual e tente novamente."
     },
     "yourOffer": "Sua oferta",
     "difference": "Diferença",
@@ -1495,7 +1498,8 @@
     "leave": "Sair do plano",
     "dayCount_one": "{{count}} dia",
     "dayCount_other": "{{count}} dias",
-    "leaveQuestion": "Quer sair deste plano?"
+    "leaveQuestion": "Quer sair deste plano?",
+    "leaveFailed": "Não foi possível sair do plano de viagem. Tente novamente."
   },
   "travelLogs": {
     "backToMyLogs": "Voltar aos meus diários",

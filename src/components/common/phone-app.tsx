@@ -95,15 +95,12 @@ function Steps({ close }: { close: () => void }) {
     getPushState().then(setPush, () => setPush("unavailable"));
   }, []);
 
-  const run = async (action: () => Promise<void>) => {
+  const run = async (action: () => Promise<void>, failure: string) => {
     setBusy(true);
     try {
       await action();
     } catch {
-      showError(
-        t("common.error", "Error"),
-        t("listings.counter.failed", "That did not work. Please try again.")
-      );
+      showError(failure);
     } finally {
       setBusy(false);
     }
@@ -128,7 +125,7 @@ function Steps({ close }: { close: () => void }) {
         <Button
           className="h-11 w-full"
           disabled={busy}
-          onClick={() => run(add)}
+          onClick={() => run(add, t("listings.counter.failed"))}
           type="button"
         >
           {t("install.action", "Install")}
@@ -172,7 +169,7 @@ function Steps({ close }: { close: () => void }) {
               disabled={busy}
               onClick={() => {
                 if (currentUser) {
-                  run(turnOn);
+                  run(turnOn, t("error.pushFailed"));
                   return;
                 }
                 close();

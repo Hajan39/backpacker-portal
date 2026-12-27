@@ -30,7 +30,7 @@ export function BlockButton({
       setBlocked(currentUser?.id ?? "", memberId, blocked),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ["blocked-members"] }),
-    onError: () => toast.error(t("common.error", "Something went wrong")),
+    onError: () => toast.error(t("error.blockFailed")),
   });
 
   if (!currentUser || currentUser.id === memberId) {

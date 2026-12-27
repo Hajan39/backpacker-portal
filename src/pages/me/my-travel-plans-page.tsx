@@ -81,7 +81,7 @@ const MyTravelPlansPage: React.FC = () => {
         )}
         emptyIcon={MapIcon}
         emptyTitle={t("travel.my.emptyTitle", "No travel plans")}
-        error={isError ? t("common.error", "Something went wrong") : null}
+        error={isError ? t("error.loadFailed") : null}
         heroBadge={t("travel.my.badge", "Your Journeys")}
         isEmpty={plans.length === 0}
         isLoading={loading}

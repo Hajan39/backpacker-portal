@@ -354,11 +354,7 @@ const TravelPage: React.FC = () => {
           "travel.description",
           "Trip plans that members made public"
         )}
-        error={
-          isError || isMyPlansError
-            ? t("common.error", "Something went wrong")
-            : undefined
-        }
+        error={isError || isMyPlansError ? t("error.loadFailed") : undefined}
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}
         loading={isLoading || myPlansLoading}

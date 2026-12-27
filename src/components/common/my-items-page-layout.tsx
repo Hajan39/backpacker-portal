@@ -57,7 +57,10 @@ export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
     >
       {/* Error State */}
       {error && (
-        <div className="mb-4 rounded-lg border border-danger-line bg-danger-soft p-4 text-danger">
+        <div
+          className="mb-4 rounded-lg border border-danger-line bg-danger-soft p-4 text-danger"
+          role="alert"
+        >
           {error}
           {onRetry && (
             <button className="ml-3 underline" onClick={onRetry} type="button">
@@ -78,7 +81,7 @@ export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
       )}
 
       {/* Content */}
-      {!isLoading &&
+      {!(isLoading || (error && isEmpty)) &&
         (isEmpty ? (
           <EmptyState
             action={{

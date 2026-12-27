@@ -140,7 +140,6 @@
     "create": "创建",
     "delete": "删除",
     "edit": "编辑",
-    "error": "错误",
     "filters": {
       "clearAll": "清除全部",
       "removeFilter": "移除{{label}}筛选条件",
@@ -388,7 +387,9 @@
     "route": {
       "message": "抱歉，此页面发生了意外错误。"
     },
-    "loadFailed": "加载失败。请检查网络连接后重试。"
+    "loadFailed": "加载失败。请检查网络连接后重试。",
+    "blockFailed": "无法更改屏蔽设置。请重试。",
+    "pushFailed": "无法开启或关闭通知。请检查网络连接后重试。"
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "已于 {{date}} 过期，不再展示",
       "extend": "延长 {{days}} 天",
       "extended": "你的招聘信息已延长",
-      "actForBusiness": "证明您代表某家企业"
+      "actForBusiness": "证明您代表某家企业",
+      "extendFailed": "无法延长职位的发布时间。请重试。"
     },
     "noResults": {
       "title": "未找到招聘信息",
@@ -1036,7 +1038,8 @@
       "youAreNowOwner": "这件物品现在归你所有了。",
       "youConfirmed": "你已确认交付",
       "youReceived": "你已确认收货",
-      "title": "所有权过户"
+      "title": "所有权过户",
+      "failed": "无法更改转让状态。请查看当前进度后重试。"
     },
     "yourOffer": "你的出价",
     "difference": "差额",
@@ -1492,7 +1495,8 @@
     },
     "leave": "退出此计划",
     "dayCount_other": "{{count}}天",
-    "leaveQuestion": "要退出这个计划吗？"
+    "leaveQuestion": "要退出这个计划吗？",
+    "leaveFailed": "无法退出旅行计划。请重试。"
   },
   "travelLogs": {
     "backToMyLogs": "返回我的旅行日志",

@@ -140,7 +140,6 @@
     "create": "Créer",
     "delete": "Supprimer",
     "edit": "Modifier",
-    "error": "Erreur",
     "filters": {
       "clearAll": "Tout effacer",
       "removeFilter": "Retirer le filtre {{label}}",
@@ -388,7 +387,9 @@
     "route": {
       "message": "Désolé, une erreur inattendue s'est produite sur cette page."
     },
-    "loadFailed": "Le chargement a échoué. Vérifie ta connexion et réessaie."
+    "loadFailed": "Le chargement a échoué. Vérifie ta connexion et réessaie.",
+    "blockFailed": "Impossible de modifier le blocage. Réessaie.",
+    "pushFailed": "Impossible d'activer ou de désactiver les notifications. Vérifie ta connexion et réessaie."
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "Expirée le {{date}}, elle n'est plus affichée",
       "extend": "Prolonger de {{days}} jours",
       "extended": "Ton annonce a été prolongée",
-      "actForBusiness": "Montre que tu agis pour une entreprise"
+      "actForBusiness": "Montre que tu agis pour une entreprise",
+      "extendFailed": "Impossible de prolonger l'offre d'emploi. Réessaie."
     },
     "noResults": {
       "title": "Aucune offre d'emploi trouvée",
@@ -1038,7 +1040,8 @@
       "youAreNowOwner": "Tu es maintenant propriétaire de cet article.",
       "youConfirmed": "Tu as confirmé la remise",
       "youReceived": "Tu as confirmé la réception",
-      "title": "Transfert de propriété"
+      "title": "Transfert de propriété",
+      "failed": "Impossible de modifier le transfert. Vérifie où il en est et réessaie."
     },
     "yourOffer": "Ton offre",
     "difference": "Différence",
@@ -1495,7 +1498,8 @@
     "leave": "Quitter ce voyage",
     "dayCount_one": "{{count}} jour",
     "dayCount_other": "{{count}} jours",
-    "leaveQuestion": "Quitter ce plan ?"
+    "leaveQuestion": "Quitter ce plan ?",
+    "leaveFailed": "Impossible de quitter le projet de voyage. Réessaie."
   },
   "travelLogs": {
     "backToMyLogs": "Retour à mes journaux",

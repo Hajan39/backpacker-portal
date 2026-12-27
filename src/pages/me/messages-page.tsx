@@ -148,11 +148,9 @@ const MessagesPage: React.FC = () => {
     } catch (err) {
       console.error(err);
       write((typed) => typed || draft);
-      const errorMessage =
-        t("common.error") +
-        ": " +
-        t("messages.sendFailed", "Failed to send message");
-      toast.error(errorMessage);
+      toast.error(t("messages.sendFailed", "Failed to send message"), {
+        description: t("common.tryAgain"),
+      });
     }
   };
 

@@ -131,8 +131,8 @@ const LoadedProfileForm: React.FC<
         const errorMessage = t("profile.saveFailed", "Failed to save profile");
         setError(errorMessage);
         showToast({
-          title: t("common.error", "Chyba"),
-          message: errorMessage,
+          title: errorMessage,
+          message: t("common.tryAgain"),
           type: "error",
         });
       }
@@ -148,8 +148,7 @@ const LoadedProfileForm: React.FC<
     // Validace typu souboru
     if (!file.type.startsWith("image/")) {
       showToast({
-        title: t("common.error", "Chyba"),
-        message: t("profile.invalidImageType", "Please upload an image file"),
+        title: t("profile.invalidImageType", "Please upload an image file"),
         type: "error",
       });
       return;
@@ -171,8 +170,8 @@ const LoadedProfileForm: React.FC<
     } catch (error) {
       console.error("Failed to upload image:", error);
       showToast({
-        title: t("common.error", "Chyba"),
-        message: t("profile.imageUploadFailed", "Failed to upload image"),
+        title: t("profile.imageUploadFailed", "Failed to upload image"),
+        message: t("common.tryAgain"),
         type: "error",
       });
     } finally {

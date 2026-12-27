@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorMessage } from "@/components/common/error-message";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
@@ -56,6 +55,7 @@ import {
 } from "@/utils/job-format";
 import { getJobPay } from "@/utils/job-pay";
 import { rememberJob } from "@/utils/recent-jobs";
+import { showError } from "@/utils/toast";
 
 type BadgeVariant = "default" | "destructive" | "secondary";
 
@@ -122,7 +122,6 @@ const JobDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const [showApplyDialog, setShowApplyDialog] = useState(false);
   const [messagingLoading, setMessagingLoading] = useState(false);
-  const [messageError, setMessageError] = useState<string | null>(null);
   const [justApplied, setJustApplied] = useState(false);
   const queryClient = useQueryClient();
 
@@ -187,7 +186,6 @@ const JobDetailPage: React.FC = () => {
       return;
     }
     setMessagingLoading(true);
-    setMessageError(null);
     try {
       const data: CreateConversationData = {
         type: "JOB",
@@ -204,8 +202,10 @@ const JobDetailPage: React.FC = () => {
       await navigate({ to: "/me/messages", search: { convId } });
     } catch (err) {
       console.error("Error starting conversation:", err);
-      const message = t("messages.startFailed", "Failed to start conversation");
-      setMessageError(`${t("common.error")}: ${message}`);
+      showError(
+        t("messages.startFailed", "Failed to start conversation"),
+        t("common.tryAgain")
+      );
     } finally {
       setMessagingLoading(false);
     }
@@ -404,7 +404,6 @@ const JobDetailPage: React.FC = () => {
           <MessageCircle className="mr-2 h-4 w-4" />
           {t("jobs.actions.messageAuthor", "Message Author")}
         </Button>
-        {messageError && <ErrorMessage message={messageError} />}
       </div>
     );
   };

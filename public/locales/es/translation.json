@@ -140,7 +140,6 @@
     "create": "Crear",
     "delete": "Eliminar",
     "edit": "Editar",
-    "error": "Error",
     "filters": {
       "clearAll": "Borrar todo",
       "removeFilter": "Quitar filtro {{label}}",
@@ -388,7 +387,9 @@
     "route": {
       "message": "Lo sentimos, se ha producido un error inesperado en esta página."
     },
-    "loadFailed": "No se ha podido cargar. Comprueba tu conexión e inténtalo de nuevo."
+    "loadFailed": "No se ha podido cargar. Comprueba tu conexión e inténtalo de nuevo.",
+    "blockFailed": "No se pudo cambiar el bloqueo. Inténtalo de nuevo.",
+    "pushFailed": "No se pudieron activar ni desactivar las notificaciones. Comprueba tu conexión e inténtalo de nuevo."
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "Caducó el {{date}} y ya no se muestra",
       "extend": "Prolongar {{days}} días",
       "extended": "Tu anuncio se ha prolongado",
-      "actForBusiness": "Muestra que actúas en nombre de una empresa"
+      "actForBusiness": "Muestra que actúas en nombre de una empresa",
+      "extendFailed": "No se pudo prorrogar la oferta de trabajo. Inténtalo de nuevo."
     },
     "noResults": {
       "title": "No se encontraron ofertas de trabajo",
@@ -1038,7 +1040,8 @@
       "youAreNowOwner": "Ahora eres el propietario de este artículo.",
       "youConfirmed": "Confirmaste la entrega",
       "youReceived": "Confirmaste la recepción",
-      "title": "Transferencia de propiedad"
+      "title": "Transferencia de propiedad",
+      "failed": "No se pudo cambiar la transferencia. Comprueba su estado actual e inténtalo de nuevo."
     },
     "yourOffer": "Tu oferta",
     "difference": "Diferencia",
@@ -1736,7 +1739,8 @@
     "leave": "Salir del plan",
     "dayCount_one": "{{count}} día",
     "dayCount_other": "{{count}} días",
-    "leaveQuestion": "¿Quieres dejar este plan?"
+    "leaveQuestion": "¿Quieres dejar este plan?",
+    "leaveFailed": "No se pudo abandonar el plan de viaje. Inténtalo de nuevo."
   },
   "travelLogs": {
     "backToMyLogs": "Volver a mis historias",
