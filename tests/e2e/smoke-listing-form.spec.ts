@@ -101,3 +101,45 @@ for (const [business, text] of [
     }
   });
 }
+
+test("a reload does not lose an advert, giving it up does", async ({
+  page,
+}) => {
+  await openForm(page);
+  const title = page.getByLabel("Title");
+  await title.fill("Tent for two");
+  await page.getByLabel("Price").fill("120");
+  await page.reload();
+  await expect(title).toHaveValue("Tent for two");
+  await expect(page.getByLabel("Price")).toHaveValue("120");
+
+  // Lending starts from other answers and does not take over this advert.
+  await page.goto("/me/listings/create?for=rent");
+  await expect(title).toHaveValue("");
+  await page.goto("/me/listings/create");
+  await expect(title).toHaveValue("Tent for two");
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page).toHaveURL(/\/me\/listings$/);
+  await page.goto("/me/listings/create");
+  await expect(title).toHaveValue("");
+});
+
+test("a reload does not lose a job either", async ({
+  page,
+}) => {
+  await mockSite(page);
+  await signInMocked(page);
+  await page.goto("/me/jobs/create");
+  const title = page.getByLabel("Job title");
+  await title.fill("Fruit picker");
+  await page.reload();
+  await expect(title).toHaveValue("Fruit picker");
+  const drafts = () =>
+    page.evaluate(() =>
+      Object.keys(sessionStorage).filter((key) => key.startsWith("draft:"))
+    );
+  expect(await drafts()).toHaveLength(1);
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page).toHaveURL(/\/me\/jobs$/);
+  expect(await drafts()).toEqual([]);
+});

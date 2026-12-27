@@ -352,7 +352,8 @@
         "lists": "Hesapsız kaydettiğin veya baktığın ilanlar",
         "analytics": "Ziyaretleri sayar. Yalnızca onay verirsen",
         "small": "Okunan mesajlar, kontrol listen, seni kimin davet ettiği ve yükleme önerisini kapattığın",
-        "page": "Giriş yaptıktan sonra dönülecek sayfa ve site güncellemesinden sonra kurtarma"
+        "page": "Giriş yaptıktan sonra dönülecek sayfa ve site güncellemesinden sonra kurtarma",
+        "draft": "Yazmakta olduğun ilan, sayfa yenilenince kaybolmasın diye"
       },
       "duration": {
         "untilSignOut": "Çıkış yapana kadar",

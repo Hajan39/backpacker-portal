@@ -9,8 +9,11 @@ import { PageLayout } from "@/components/common/page-layout";
 import { JobForm } from "@/components/forms/jobs/job-form";
 import { CreateJobPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
+import { clearDraft } from "@/hooks/use-draft";
 import { useJobChanges } from "@/hooks/use-job-changes";
 import type { CreateJobData, UpdateJobData } from "@/types/jobs";
+
+const DRAFT = "job";
 
 const CreateJobPage: React.FC = () => {
   const { t } = useTranslation();
@@ -61,14 +64,18 @@ const CreateJobPage: React.FC = () => {
         );
         return;
       }
+      clearDraft(DRAFT, currentUser.id);
       navigate({ to: "/me/jobs" });
     },
     [currentUser, profile, createJob, navigate, t]
   );
 
   const handleCancel = useCallback(() => {
+    if (currentUser) {
+      clearDraft(DRAFT, currentUser.id);
+    }
     navigate({ to: "/me/jobs" });
-  }, [navigate]);
+  }, [currentUser, navigate]);
 
   useEffect(() => {
     // Redirect if user is not authenticated
@@ -101,6 +108,7 @@ const CreateJobPage: React.FC = () => {
         {/* Form */}
         <JobForm
           cancelLabel={t("common.cancel", "Cancel")}
+          draftName={DRAFT}
           error={submitError}
           loading={loading}
           onCancel={handleCancel}

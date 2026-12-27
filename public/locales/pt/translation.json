@@ -352,7 +352,8 @@
         "lists": "Vagas que você salvou ou viu sem conta",
         "analytics": "Conta as visitas. Só com a sua autorização",
         "small": "Mensagens lidas, sua lista de preparativos, quem convidou você e que você fechou a oferta de instalação",
-        "page": "Para onde voltar após o login e a recuperação depois de uma atualização do site"
+        "page": "Para onde voltar após o login e a recuperação depois de uma atualização do site",
+        "draft": "O anúncio que você está escrevendo, para não perdê-lo ao recarregar a página"
       },
       "duration": {
         "untilSignOut": "Até você sair da conta",

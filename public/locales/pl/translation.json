@@ -352,7 +352,8 @@
         "lists": "Oferty zapisane lub oglądane bez konta",
         "analytics": "Liczy wizyty. Tylko za twoją zgodą",
         "small": "Przeczytane wiadomości, twoja lista przygotowań, kto cię zaprosił i zamknięcie propozycji instalacji",
-        "page": "Dokąd wrócić po zalogowaniu i przywrócenie po aktualizacji strony"
+        "page": "Dokąd wrócić po zalogowaniu i przywrócenie po aktualizacji strony",
+        "draft": "Ogłoszenie, które piszesz, żeby nie zniknęło po odświeżeniu strony"
       },
       "duration": {
         "untilSignOut": "Do wylogowania",
