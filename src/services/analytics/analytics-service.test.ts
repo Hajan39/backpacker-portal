@@ -40,6 +40,23 @@ describe("analytics", () => {
     expect(views[0][2]).toMatchObject({ page_path: "/jobs" });
   });
 
+  it("says nothing about what the visitor searched for", async () => {
+    window.history.replaceState(
+      null,
+      "",
+      "/jobs?q=secret&utm_source=flyer&token=abc#key"
+    );
+    const analytics = await service();
+    analytics.updateConsent(true);
+    analytics.trackPageView("/jobs", "Jobs");
+    const address = `${window.location.origin}/jobs?utm_source=flyer`;
+    // Later events take the address from here instead of the address bar.
+    expect(commands()).toContainEqual(["set", { page_location: address }]);
+    expect(commands().at(-1)?.[2]).toMatchObject({ page_location: address });
+    expect(JSON.stringify(commands())).not.toContain("secret");
+    window.history.replaceState(null, "", "/");
+  });
+
   it("pushes arguments objects, the only form gtag.js runs", async () => {
     const analytics = await service();
     analytics.updateConsent(true);

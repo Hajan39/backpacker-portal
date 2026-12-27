@@ -139,6 +139,13 @@ const questions = async (limit?: number): Promise<Entry[]> =>
       )
     : [];
 
+/** Members who let search engines keep their profile; the view holds no others. */
+const members = async (limit?: number): Promise<Entry[]> =>
+  details(
+    "/users",
+    await read("public_portfolios", "select=id,updated_at", limit)
+  );
+
 function details(prefix: string, rows: Row[]): Entry[] {
   return rows.map((r) => ({
     path: `${prefix}/${r.id}`,
@@ -207,8 +214,7 @@ const PARTS: Record<string, () => Promise<Entry[]>> = {
   travel: () => travel(),
   employers: () => employers(),
   questions: () => questions(),
-  members: async () =>
-    details("/users", await read("public_portfolios", "select=id,updated_at")),
+  members: () => members(),
 };
 
 const lastmodTag = (date?: string | null) =>
@@ -224,13 +230,17 @@ const urlset = (entries: Entry[]) =>
 
 /** Search engines report an empty sitemap as an error, so leave those out. */
 async function index(): Promise<string> {
-  const [job, forSale, trips, reviewed] = await Promise.all([
-    newestJob(),
-    listings(1),
-    travel(1),
-    // An addition must not take the whole index down with it.
-    employers(1).catch(() => []),
-  ]);
+  const [job, forSale, trips, reviewed, answered, profiles] = await Promise.all(
+    [
+      newestJob(),
+      listings(1),
+      travel(1),
+      // An addition must not take the whole index down with it.
+      employers(1).catch(() => []),
+      questions(1).catch(() => []),
+      members(1).catch(() => []),
+    ]
+  );
   const parts: [name: string, lastmod: string | null][] = [
     [
       "static",
@@ -251,6 +261,12 @@ async function index(): Promise<string> {
   }
   if (reviewed.length > 0) {
     parts.push(["employers", newest(reviewed)]);
+  }
+  if (answered.length > 0) {
+    parts.push(["questions", newest(answered)]);
+  }
+  if (profiles.length > 0) {
+    parts.push(["members", newest(profiles)]);
   }
   return `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${parts
     .map(

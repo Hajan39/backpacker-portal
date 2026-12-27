@@ -47,6 +47,25 @@ it.each([
   expect(await response.text()).toBe(SHELL);
 });
 
+it("keeps an advert for a minute only, its author can take it down", async () => {
+  fetchMock.mockResolvedValueOnce(
+    Response.json([{ id: "1", title: "Picker", description: "Apples" }])
+  );
+  const response = await open();
+  expect(response.status).toBe(200);
+  expect(await response.text()).toContain("Picker");
+  expect(response.headers.get("Cache-Control")).toBe("public, s-maxage=60");
+});
+
+it("does not keep an error page in the place of the app", async () => {
+  fetchMock
+    .mockReset()
+    .mockResolvedValueOnce(new Response("Oops", { status: 500 }));
+  const response = await open();
+  expect(response.status).toBe(302);
+  expect(response.headers.get("Location")).toContain("/app.html");
+});
+
 it("lets in the scheduler only with the whole secret", () => {
   const ask = (authorization?: string) =>
     fromScheduler(

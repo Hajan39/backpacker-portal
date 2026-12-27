@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { notificationTexts } from "../../api/_notification-texts";
 import { sendPush, vapidHeader } from "../../api/_push";
-import handler, { deliver } from "../../api/notify";
+import handler from "../../api/notify";
 import { collectNotificationTexts } from "../../scripts/build/notification-texts.mjs";
 
 const TOKEN = "11111111-1111-4111-8111-111111111111";
@@ -146,33 +146,66 @@ describe("api/notify", () => {
     }
   );
 
-  it("scopes browser-triggered claims to the authenticated member", async () => {
-    const userId = "33333333-3333-4333-8333-333333333333";
-    serve([]);
-    await deliver(
-      {
-        supabaseUrl: "https://db.test",
-        serviceRoleKey: "service",
-        vapid: null,
-      },
-      userId
+  it("sends what a member's action caused, and only what is new", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
+    serve([item]);
+    const passThrough = fetchMock.getMockImplementation();
+    fetchMock.mockImplementation((url: string) =>
+      url.includes("/auth/v1/user")
+        ? Promise.resolve(Response.json({ id: TOKEN }))
+        : passThrough?.(url)
     );
+    const answer = handler(
+      new Request("https://site.test/api/notify", {
+        method: "POST",
+        headers: { Authorization: "Bearer member" },
+      })
+    );
+    await vi.advanceTimersByTimeAsync(5000);
+    const response = await answer;
+    vi.useRealTimers();
+    // The notification belongs to somebody else, so nobody is named.
     const [[, init]] = calls("claim_notifications");
-    expect(JSON.parse(init.body)).toEqual({ p_limit: 50, p_user_id: userId });
+    expect(JSON.parse(init.body)).toEqual({ p_limit: 50, p_fresh_only: true });
+    expect(calls("api.resend.com")).toHaveLength(1);
+    expect(response.status).toBe(204);
+    expect(await response.text()).toBe("");
   });
 
-  it("keeps cron claims global", async () => {
+  it("goes on until nothing waits, also what was refused before", async () => {
+    const lots = [Array(50).fill(item), Array(50).fill(item), [item]];
     serve([]);
-    await deliver(
-      {
-        supabaseUrl: "https://db.test",
-        serviceRoleKey: "service",
-        vapid: null,
-      },
-      null
+    const passThrough = fetchMock.getMockImplementation();
+    fetchMock.mockImplementation((url: string) =>
+      url.includes("claim_notifications")
+        ? Promise.resolve(Response.json(lots.shift() ?? []))
+        : passThrough?.(url)
     );
+    expect(await (await cron()).json()).toMatchObject({
+      claimed: 101,
+      mailed: 101,
+    });
     const [[, init]] = calls("claim_notifications");
-    expect(JSON.parse(init.body)).toEqual({ p_limit: 50, p_user_id: null });
+    expect(JSON.parse(init.body)).toEqual({ p_limit: 50, p_fresh_only: false });
+  });
+
+  it("stops when mails are refused, so that no attempts are lost", async () => {
+    serve(Array(50).fill(item), 500);
+    expect(await (await cron()).json()).toMatchObject({ failed: 50 });
+    expect(calls("claim_notifications")).toHaveLength(1);
+  });
+
+  it("tries again to return a refused mail to the queue", async () => {
+    serve([item], 500);
+    const passThrough = fetchMock.getMockImplementation();
+    let refusals = 1;
+    fetchMock.mockImplementation((url: string) =>
+      url.includes("member_notifications") && refusals-- > 0
+        ? Promise.resolve(new Response("{}", { status: 500 }))
+        : passThrough?.(url)
+    );
+    expect((await cron()).status).toBe(200);
+    expect(calls("member_notifications")).toHaveLength(2);
   });
 
   it("does nothing for an anonymous caller", async () => {

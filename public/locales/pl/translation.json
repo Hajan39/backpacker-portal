@@ -68,7 +68,8 @@
       "weakPassword": "To hasło jest słabe lub pochodzi z wycieku danych. Wybierz inne.",
       "captchaFailed": "Nie udało się sprawdzić, że nie jesteś robotem. Spróbuj ponownie lub wyłącz blokowanie reklam.",
       "samePassword": "Nowe hasło musi być inne niż obecne.",
-      "passwordNotChanged": "Nie udało się zmienić hasła. Spróbuj ponownie."
+      "passwordNotChanged": "Nie udało się zmienić hasła. Spróbuj ponownie.",
+      "wrongCode": "Kod się nie zgadza. Wpisz ten, który aplikacja pokazuje teraz."
     },
     "forgotPassword": "Nie pamiętasz hasła?",
     "forgotPasswordDescription": "Wpisz swój adres e-mail, a wyślemy Ci link do zresetowania hasła.",
@@ -110,6 +111,7 @@
     "checkYourEmail": "Sprawdź pocztę",
     "passwordResetNeutral": "Jeśli dla tego adresu istnieje konto, link resetujący został wysłany.",
     "close": "Zamknij",
+    "secondStepCode": "Sześciocyfrowy kod z aplikacji uwierzytelniającej",
     "resetLinkInvalidTitle": "Link wygasł lub jest nieprawidłowy",
     "resetLinkInvalidDescription": "Ten link do resetu hasła już nie działa. Poproś o nowy.",
     "requestNewLink": "Poproś o nowy link",

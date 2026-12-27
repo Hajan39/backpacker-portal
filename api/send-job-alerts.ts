@@ -276,7 +276,8 @@ export default async function handler(req: Request): Promise<Response> {
     );
     return json(
       { jobs: jobs.length, ...counts },
-      counts.unrecorded ? 500 : 200
+      // When every mail was refused, the service is down: the run has failed.
+      counts.unrecorded || (counts.failed && !counts.sent) ? 500 : 200
     );
   } catch (error) {
     console.error("Job alert run failed:", error);

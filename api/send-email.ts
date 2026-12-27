@@ -22,6 +22,7 @@ const BEARER_RE = /^Bearer\s+(\S+)$/i;
 const LINE_BREAKS = /[\r\n]+/g;
 const NEWLINE = /\r\n|\r|\n/g;
 const TIMEOUT_MS = 20_000;
+const FRESH_MS = 10 * 60_000;
 const MAX_LINE = 200;
 const MAX_BODY = 5000;
 
@@ -142,14 +143,19 @@ async function contactMail(
     subject: string;
     message: string;
     user_id: string | null;
+    created_at: string;
   }>(
     env,
     "contact_submissions",
     submissionId,
-    "name,email,subject,message,user_id"
+    "name,email,subject,message,user_id,created_at"
   );
   if (submission.user_id !== (user?.id ?? null)) {
     throw new RequestError(403, "Not your submission");
+  }
+  // The form asks right after saving. Later it would only fill our mailbox.
+  if (Date.now() - Date.parse(submission.created_at) > FRESH_MS) {
+    throw new RequestError(409, "Already received");
   }
   return {
     to: env.adminEmail,

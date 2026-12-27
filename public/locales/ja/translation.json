@@ -68,7 +68,8 @@
       "weakPassword": "このパスワードは弱いか、過去に流出したものです。別のパスワードを選んでください。",
       "captchaFailed": "ロボットでないことを確認できませんでした。もう一度お試しいただくか、広告ブロッカーをオフにしてください。",
       "samePassword": "新しいパスワードは現在のものと違うものにしてください。",
-      "passwordNotChanged": "パスワードを変更できませんでした。もう一度お試しください。"
+      "passwordNotChanged": "パスワードを変更できませんでした。もう一度お試しください。",
+      "wrongCode": "コードが違います。アプリに今表示されているコードを入力してください。"
     },
     "forgotPassword": "パスワードをお忘れですか？",
     "forgotPasswordDescription": "メールアドレスを入力すると、パスワード再設定用のリンクをお送りします。",
@@ -110,6 +111,7 @@
     "checkYourEmail": "メールを確認してください",
     "passwordResetNeutral": "このアドレスのアカウントがある場合は、再設定リンクを送信しました。",
     "close": "閉じる",
+    "secondStepCode": "認証アプリの6桁のコード",
     "resetLinkInvalidTitle": "リンクが期限切れか無効です",
     "resetLinkInvalidDescription": "このパスワード再設定リンクは使えなくなりました。新しいリンクをリクエストしてください。",
     "requestNewLink": "新しいリンクをリクエスト",

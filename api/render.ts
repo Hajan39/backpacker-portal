@@ -29,6 +29,7 @@ const CACHE_HEADER = "public, s-maxage=3600, stale-while-revalidate=86400";
 const MEMBER_CACHE_HEADER = "public, s-maxage=60";
 const TIMEOUT_MS = 8000;
 const MEMBER_TYPES = new Set<string>([
+  "job",
   "travel_log",
   "travel_plan",
   "listing",
@@ -42,6 +43,9 @@ async function getShell(req: Request): Promise<string> {
     headers: { "x-prerender-shell": "1" },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} for the app shell`);
+  }
   return res.text();
 }
 

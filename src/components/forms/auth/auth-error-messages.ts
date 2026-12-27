@@ -41,6 +41,12 @@ const KNOWN_ERRORS = [
     fallback: "The new password must differ from the current one.",
   },
   {
+    codes: ["mfa_verification_failed"],
+    pattern: /invalid totp/i,
+    key: "auth.errors.wrongCode",
+    fallback: "The code is not right. Enter the one the app shows now.",
+  },
+  {
     codes: ["weak_password"],
     pattern: /password should|weak password/i,
     key: "auth.errors.weakPassword",

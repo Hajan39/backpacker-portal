@@ -1,0 +1,91 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import handler from "../../api/send-email";
+
+const ID = "11111111-1111-4111-8111-111111111111";
+const MEMBER = "22222222-2222-4222-8222-222222222222";
+const fetchMock = vi.fn();
+let submission: Record<string, unknown> | undefined;
+
+beforeEach(() => {
+  submission = {
+    name: "Ann <b>",
+    email: "ann@example.test",
+    subject: "Hello\r\nBcc: other@example.test",
+    message: "<script>alert(1)</script>",
+    user_id: null,
+    created_at: new Date().toISOString(),
+  };
+  vi.stubEnv("ADMIN_EMAIL", "admin@example.test");
+  vi.stubEnv("SUPABASE_URL", "https://db.test");
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
+  vi.stubEnv("RESEND_API_KEY", "resend");
+  vi.stubGlobal("fetch", fetchMock);
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+  fetchMock.mockReset().mockImplementation((url: string) => {
+    if (url.includes("contact_submissions")) {
+      return Promise.resolve(Response.json(submission ? [submission] : []));
+    }
+    if (url.includes("/auth/v1/user")) {
+      return Promise.resolve(Response.json({ id: MEMBER }));
+    }
+    return Promise.resolve(Response.json({ data: [{ id: "1" }] }));
+  });
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+let caller = 0;
+const send = (submissionId: unknown = ID, headers: HeadersInit = {}) =>
+  handler(
+    new Request("https://site.test/api/send-email", {
+      method: "POST",
+      // Another address each time, so that the limit does not interfere.
+      headers: { "x-forwarded-for": `192.0.2.${caller++}`, ...headers },
+      body: JSON.stringify({ type: "contact", submissionId }),
+    })
+  );
+const mails = () =>
+  (fetchMock.mock.calls as [string, RequestInit][]).filter(
+    ([url]) => new URL(url).hostname === "api.resend.com"
+  );
+
+it("mails a new message to the operator and nobody else, escaped", async () => {
+  expect((await send()).status).toBe(200);
+  expect(mails()).toHaveLength(1);
+  const body = mails()[0][1].body as string;
+  expect(body).toContain("admin@example.test");
+  expect(body).not.toContain("<script>");
+  const [mail] = [JSON.parse(body)].flat();
+  expect([mail.to].flat()).toEqual(["admin@example.test"]);
+  expect(mail.subject).not.toMatch(/[\r\n]/);
+});
+
+it("refuses an old message, a missing one and one of somebody else", async () => {
+  submission = { ...submission, created_at: "2026-01-01T00:00:00Z" };
+  expect((await send()).status).toBe(409);
+  submission = undefined;
+  expect((await send()).status).toBe(404);
+  submission = { user_id: MEMBER, created_at: new Date().toISOString() };
+  expect((await send()).status).toBe(403);
+  expect((await send("1&select=*")).status).toBe(400);
+  expect(mails()).toHaveLength(0);
+});
+
+it("stops a visitor who sends again and again", async () => {
+  const headers = { "x-forwarded-for": "198.51.100.1" };
+  const answers: number[] = [];
+  for (let i = 0; i < 30; i++) {
+    answers.push((await send(ID, headers)).status);
+  }
+  expect(answers[0]).toBe(200);
+  expect(answers.at(-1)).toBe(429);
+});
+
+it("does nothing without its settings", async () => {
+  vi.stubEnv("ADMIN_EMAIL", "");
+  expect((await send()).status).toBe(503);
+  expect(fetchMock).not.toHaveBeenCalled();
+});

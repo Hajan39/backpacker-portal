@@ -68,7 +68,8 @@
       "weakPassword": "Dit wachtwoord is zwak of komt voor in een datalek. Kies een ander wachtwoord.",
       "captchaFailed": "We konden niet controleren dat je geen robot bent. Probeer het opnieuw of zet je adblocker uit.",
       "samePassword": "Het nieuwe wachtwoord moet anders zijn dan het huidige.",
-      "passwordNotChanged": "Het wachtwoord kon niet worden gewijzigd. Probeer het opnieuw."
+      "passwordNotChanged": "Het wachtwoord kon niet worden gewijzigd. Probeer het opnieuw.",
+      "wrongCode": "De code klopt niet. Vul de code in die de app nu toont."
     },
     "forgotPassword": "Wachtwoord vergeten?",
     "forgotPasswordDescription": "Vul je e-mailadres in en we sturen je een link om je wachtwoord opnieuw in te stellen.",
@@ -110,6 +111,7 @@
     "checkYourEmail": "Check je e-mail",
     "passwordResetNeutral": "Als er een account bestaat voor dit adres, hebben we een resetlink gestuurd.",
     "close": "Sluiten",
+    "secondStepCode": "Code van zes cijfers uit je authenticator-app",
     "resetLinkInvalidTitle": "Link verlopen of ongeldig",
     "resetLinkInvalidDescription": "Deze link om je wachtwoord te resetten werkt niet meer. Vraag een nieuwe aan.",
     "requestNewLink": "Nieuwe link aanvragen",

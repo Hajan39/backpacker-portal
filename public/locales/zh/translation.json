@@ -68,7 +68,8 @@
       "weakPassword": "此密码强度太弱或曾在数据泄露中出现，请换一个。",
       "captchaFailed": "无法确认你不是机器人。请重试，或关闭广告拦截器。",
       "samePassword": "新密码必须与当前密码不同。",
-      "passwordNotChanged": "无法更改密码，请重试。"
+      "passwordNotChanged": "无法更改密码，请重试。",
+      "wrongCode": "代码不正确。请输入应用当前显示的代码。"
     },
     "forgotPassword": "忘记密码？",
     "forgotPasswordDescription": "输入你的邮箱，我们会发送重置密码的链接。",
@@ -110,6 +111,7 @@
     "checkYourEmail": "请查收邮件",
     "passwordResetNeutral": "如果该邮箱已注册账号，我们已向其发送重置链接。",
     "close": "关闭",
+    "secondStepCode": "身份验证应用中的六位代码",
     "resetLinkInvalidTitle": "链接已过期或无效",
     "resetLinkInvalidDescription": "此密码重置链接已失效，请重新申请。",
     "requestNewLink": "申请新链接",

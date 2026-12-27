@@ -68,7 +68,8 @@
       "weakPassword": "Dieses Passwort ist zu schwach oder aus einem Datenleck bekannt. Wähle bitte ein anderes.",
       "captchaFailed": "Wir konnten nicht prüfen, ob du ein Mensch bist. Versuche es erneut oder schalte deinen Werbeblocker aus.",
       "samePassword": "Das neue Passwort muss sich vom aktuellen unterscheiden.",
-      "passwordNotChanged": "Das Passwort konnte nicht geändert werden. Bitte versuche es noch einmal."
+      "passwordNotChanged": "Das Passwort konnte nicht geändert werden. Bitte versuche es noch einmal.",
+      "wrongCode": "Der Code stimmt nicht. Gib den ein, den die App gerade anzeigt."
     },
     "forgotPassword": "Passwort vergessen?",
     "forgotPasswordDescription": "Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum Zurücksetzen deines Passworts.",
@@ -110,6 +111,7 @@
     "checkYourEmail": "Schau in dein Postfach",
     "passwordResetNeutral": "Falls es für diese Adresse ein Konto gibt, haben wir einen Link zum Zurücksetzen gesendet.",
     "close": "Schließen",
+    "secondStepCode": "Sechsstelliger Code aus deiner Authenticator-App",
     "resetLinkInvalidTitle": "Link abgelaufen oder ungültig",
     "resetLinkInvalidDescription": "Dieser Link zum Zurücksetzen funktioniert nicht mehr. Fordere einen neuen an.",
     "requestNewLink": "Neuen Link anfordern",

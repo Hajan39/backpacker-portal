@@ -15,6 +15,11 @@
       "source": "/road",
       "destination": "/#areas",
       "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/info/contact",
+      "permanent": true
     }
   ],
   "buildCommand": "npm run build",
@@ -370,7 +375,7 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/sitemap-:part(static|landing|jobs|listings|travel|employers).xml",
+      "source": "/sitemap-:part(static|landing|jobs|listings|travel|employers|questions|members).xml",
       "destination": "/api/sitemap?part=:part"
     },
     {

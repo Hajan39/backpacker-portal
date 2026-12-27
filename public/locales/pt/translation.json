@@ -68,7 +68,8 @@
       "weakPassword": "Esta senha é fraca ou apareceu em um vazamento de dados. Escolha outra.",
       "captchaFailed": "Não foi possível confirmar que não é um robô. Tente novamente ou desative o bloqueador de anúncios.",
       "samePassword": "A nova senha precisa ser diferente da atual.",
-      "passwordNotChanged": "Não foi possível mudar a senha. Tente novamente."
+      "passwordNotChanged": "Não foi possível mudar a senha. Tente novamente.",
+      "wrongCode": "O código não está certo. Digite o que o aplicativo mostra agora."
     },
     "forgotPassword": "Esqueceu a senha?",
     "forgotPasswordDescription": "Digite seu e-mail e enviaremos um link para redefinir sua senha.",
@@ -110,6 +111,7 @@
     "checkYourEmail": "Confira seu e-mail",
     "passwordResetNeutral": "Se houver uma conta com este endereço, enviamos um link de redefinição.",
     "close": "Fechar",
+    "secondStepCode": "Código de seis dígitos do seu aplicativo autenticador",
     "resetLinkInvalidTitle": "Link expirado ou inválido",
     "resetLinkInvalidDescription": "Este link de redefinição de senha não funciona mais. Peça um novo.",
     "requestNewLink": "Pedir um novo link",

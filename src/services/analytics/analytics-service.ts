@@ -38,6 +38,19 @@ const consentState = (analytics: boolean) => ({
   ad_personalization: "denied",
 });
 
+/**
+ * The address without what the reader typed or a link carried: searches, answers
+ * in the tools, tokens. Only the marks of our campaigns stay.
+ */
+function publicAddress(): string {
+  const { origin, pathname, search } = window.location;
+  const campaign = [...new URLSearchParams(search)].filter(([name]) =>
+    name.startsWith("utm_")
+  );
+  const query = new URLSearchParams(campaign).toString();
+  return origin + pathname + (query && `?${query}`);
+}
+
 /** Google's cookies go when the visitor takes the consent back. */
 function forgetVisitor(): void {
   const { hostname } = window.location;
@@ -104,7 +117,7 @@ class AnalyticsService {
     }
     // Without this the landing page, and where the visitor came from, is lost.
     if (hasConsent && this.pendingView) {
-      gtag("event", "page_view", this.pendingView);
+      this.sendView(this.pendingView);
       this.pendingView = null;
     }
   }
@@ -116,16 +129,18 @@ class AnalyticsService {
     const view = {
       page_path: path,
       page_title: title || document.title,
-      // The tools keep what the reader typed in the address: leave that out.
-      page_location: window.location.pathname.startsWith("/tools/")
-        ? window.location.origin + window.location.pathname
-        : // What follows # may be a secret, as in a link to a shared trip.
-          window.location.href.split("#")[0],
+      page_location: publicAddress(),
     };
     if (!this.shouldTrack()) {
       this.pendingView = view;
       return;
     }
+    this.sendView(view);
+  }
+
+  private sendView(view: GAEventParams): void {
+    // Without this every later event would carry the whole address.
+    gtag("set", { page_location: view.page_location });
     gtag("event", "page_view", view);
   }
 
