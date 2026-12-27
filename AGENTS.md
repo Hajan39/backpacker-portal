@@ -95,7 +95,9 @@ throwaway Supabase and runs in CI. More, with hooks and CI, is in
 - No emojis in texts. Use an icon from lucide next to the text.
 - Czech uses the formal address (vykání).
 - After changing `activity` in `public/locales/*/translation.json` run
-  `npm run i18n:notifications`. It writes the texts for e-mails and push.
+  `npm run i18n:notifications`. It writes the texts for e-mails and push. After
+  `public/locales/*/auth-mail.json` run `npm run i18n:auth-mails`; the owner then
+  syncs them to Supabase.
 - Privacy and terms are translated as a whole or not at all.
 - `/admin` is in Czech only, for the operator.
 - `public/` is published on the web and every folder in `public/locales` counts as

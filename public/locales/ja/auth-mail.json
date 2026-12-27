@@ -1,0 +1,18 @@
+{
+  "confirmation": {
+    "title": "メールアドレスの確認",
+    "text": "Backpacker Portalへようこそ。ボタンを押すとアカウントの準備が完了します。",
+    "action": "メールアドレスを確認"
+  },
+  "recovery": {
+    "title": "新しいパスワードの設定",
+    "text": "ボタンを押して、Backpacker Portalの新しいパスワードを設定してください。",
+    "action": "パスワードを設定"
+  },
+  "email_change": {
+    "title": "新しいメールアドレスの確認",
+    "text": "アカウントのメールアドレスを{{from}}から{{to}}に変更します。",
+    "action": "変更を確認"
+  },
+  "ignore": "お心当たりがない場合は、何もする必要はありません。"
+}

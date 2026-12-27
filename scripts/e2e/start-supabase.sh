@@ -15,6 +15,7 @@ DB=supabase_db_e2e
 
 # Own project directory, so the CLI does not try to run the migrations.
 mkdir -p "$STACK/supabase"
+TEMPLATES=$(realpath "$(dirname "$0")/../../supabase/templates")
 cat >"$STACK/supabase/config.toml" <<'TOML'
 project_id = "e2e"
 [api]
@@ -36,11 +37,25 @@ enroll_enabled = true
 verify_enabled = true
 [auth.rate_limit]
 sign_in_sign_ups = 1000
+email_sent = 1000
+[local_smtp]
+enabled = true
+port = 54324
 [analytics]
 enabled = false
 TOML
+# The sign-in e-mails as they are in production. The CLI reads them only from its
+# own project. A JSON string is one of TOML too.
+cp -r "$TEMPLATES" "$STACK/supabase/templates"
+for mail in confirmation recovery email_change; do
+  cat >>"$STACK/supabase/config.toml" <<TOML
+[auth.email.template.$mail]
+subject = $(jq ".$mail" "$TEMPLATES/subjects.json")
+content_path = "./supabase/templates/$mail.html"
+TOML
+done
 npx --yes "supabase@${SUPABASE_CLI_VERSION:-3.8.0}" start --workdir "$STACK" \
-  --exclude studio,imgproxy,vector,logflare,edge-runtime,postgres-meta,supavisor,mailpit >&2
+  --exclude studio,imgproxy,vector,logflare,edge-runtime,postgres-meta,supavisor >&2
 
 sql() { docker exec -i "$DB" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q "$@"; }
 

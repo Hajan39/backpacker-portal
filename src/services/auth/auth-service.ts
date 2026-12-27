@@ -46,6 +46,8 @@ export const authService = {
           email_verified: false,
           // The e-mail may be confirmed on another device.
           invited_by: getStoredRef(),
+          // Chooses the language of the e-mails in supabase/templates.
+          language: document.documentElement.lang,
         },
       },
     });
@@ -126,6 +128,20 @@ export const authService = {
     }
 
     return result;
+  },
+
+  /**
+   * The sign-in e-mails come from Supabase, which knows only what is saved with
+   * the account. Accounts made with Google start without a language.
+   */
+  async saveMailLanguage(user: User, language: string): Promise<void> {
+    if (user.user_metadata.language === language) {
+      return;
+    }
+    const { error } = await supabase.auth.updateUser({ data: { language } });
+    if (error) {
+      console.warn("Failed to save the language of sign-in e-mails:", error);
+    }
   },
 
   /**

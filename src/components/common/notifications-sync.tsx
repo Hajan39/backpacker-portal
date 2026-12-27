@@ -1,10 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useUser } from "@/contexts/user/user-context";
 import { useNotifications } from "@/hooks/use-notifications";
+import { authService } from "@/services/auth/auth-service";
 import { saveContactLanguage } from "@/services/notifications/notifications-service";
 import { supabase } from "@/settings/supabase";
 
@@ -65,6 +66,17 @@ export function NotificationsSync() {
       void saveContactLanguage(memberId, language);
     }
   }, [memberId, language]);
+
+  // Once for each member and language: the answer brings a new `currentUser`,
+  // and a refusal must not be repeated in a circle.
+  const savedFor = useRef("");
+  useEffect(() => {
+    const key = `${memberId} ${language}`;
+    if (memberId && language && currentUser && savedFor.current !== key) {
+      savedFor.current = key;
+      void authService.saveMailLanguage(currentUser, language);
+    }
+  }, [memberId, language, currentUser]);
 
   // Whoever is looking at the thing itself has seen the news about it.
   const here = useRouterState({ select: (state) => state.location.href });

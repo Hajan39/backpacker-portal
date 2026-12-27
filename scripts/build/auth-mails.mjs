@@ -1,58 +1,84 @@
 /**
- * Writes the sign-in e-mails to supabase/templates. Supabase sends them, so
- * the files have to be pasted there: Authentication, Emails, Templates.
- * Run it after changing api/_mail-design.ts; a unit test checks it.
+ * Writes the sign-in e-mails and their subjects to supabase/templates, from
+ * public/locales/<language>/auth-mail.json. Supabase has one template for all
+ * members, so it holds every language and chooses by the one saved with the
+ * account. Whoever has none reads English.
+ *
+ * Run `npm run i18n:auth-mails` after a change of those texts or of
+ * api/_mail-design.ts; a unit test checks it. The workflow "Sync Supabase Auth
+ * email templates" puts the files into Supabase.
  */
-import { writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mailDocument, mailParagraph } from "../../api/_mail-design.ts";
+
+const LOCALES = "public/locales";
+const FOLDER = "supabase/templates";
 
 // The token works in any browser. {{ .ConfirmationURL }} works only in the one
 // that asked, and people often open mail elsewhere.
-const IGNORE = {
-  en: "If you did not ask for this, do nothing.",
-  cs: "Pokud jste o to nežádali, nic nedělejte.",
+const LINKS = {
+  confirmation: "/auth/callback?token_hash={{ .TokenHash }}&amp;type=email",
+  recovery:
+    "/auth/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery",
+  email_change:
+    "/auth/callback?token_hash={{ .TokenHash }}&amp;type=email_change",
 };
-const MAILS = {
-  confirmation: {
-    link: "/auth/callback?token_hash={{ .TokenHash }}&amp;type=email",
-    title: "Confirm your e-mail",
-    text: "Welcome to Backpacker Portal. Press the button and your account is ready.",
-    action: "Confirm e-mail / Potvrdit e-mail",
-    cs: "Vítejte na Backpacker Portalu. Klepněte na tlačítko a účet je hotový.",
-  },
-  recovery: {
-    link: "/auth/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery",
-    title: "Choose a new password",
-    text: "Press the button and choose a new password for Backpacker Portal.",
-    action: "New password / Nové heslo",
-    cs: "Klepněte na tlačítko a zvolte si nové heslo pro Backpacker Portal.",
-  },
-  email_change: {
-    link: "/auth/callback?token_hash={{ .TokenHash }}&amp;type=email_change",
-    title: "Confirm your new e-mail",
-    text: "The e-mail of your account is to change from {{ .Email }} to {{ .NewEmail }}.",
-    action: "Confirm change / Potvrdit změnu",
-    cs: "E-mail vašeho účtu se má změnit z {{ .Email }} na {{ .NewEmail }}.",
-  },
-};
+// Members can write anything into their own data: %v makes a text of it, so a
+// strange value is only a language we do not have.
+const LANGUAGE = '{{ $l := printf "%v" .Data.language }}';
 
-/** The finished HTML by the name of the template. */
-export function authMails() {
+function readTexts() {
   return Object.fromEntries(
-    Object.entries(MAILS).map(([name, { link, title, text, action, cs }]) => {
-      const html = mailDocument({
-        language: "en",
-        title,
-        body: `${mailParagraph(`${text} ${IGNORE.en}`)}<div lang="cs">${mailParagraph(`${cs} ${IGNORE.cs}`)}</div>`,
-        action: { label: action, url: `https://www.backpackerportal.com${link}` },
-      });
-      return [name, `${html}\n`];
-    })
+    readdirSync(LOCALES)
+      .sort()
+      .map((language) => [
+        language,
+        JSON.parse(
+          readFileSync(`${LOCALES}/${language}/auth-mail.json`, "utf8")
+        ),
+      ])
   );
 }
 
+/** The text of each language, in the words of Go templates. */
+function choose(texts, pick) {
+  const { en, ...others } = texts;
+  const branches = Object.entries(others).map(
+    ([language, own], index) =>
+      `{{ ${index === 0 ? "if" : "else if"} eq $l "${language}" }}${pick(own, language)}`
+  );
+  return `${branches.join("")}{{ else }}${pick(en, "en")}{{ end }}`;
+}
+
+/** Files of supabase/templates by name. */
+export function authMails(texts = readTexts()) {
+  const files = {};
+  const subjects = {};
+  for (const [mail, link] of Object.entries(LINKS)) {
+    const title = choose(texts, (own) => own[mail].title);
+    const text = choose(texts, (own) =>
+      `${own[mail].text} ${own.ignore}`
+        .replace("{{from}}", "{{ .Email }}")
+        .replace("{{to}}", "{{ .NewEmail }}")
+    );
+    const html = mailDocument({
+      language: choose(texts, (_own, language) => language),
+      title,
+      body: mailParagraph(text),
+      action: {
+        label: choose(texts, (own) => own[mail].action),
+        url: `https://www.backpackerportal.com${link}`,
+      },
+    });
+    files[`${mail}.html`] = `${LANGUAGE}${html}\n`;
+    subjects[mail] = `${LANGUAGE}${title}`;
+  }
+  files["subjects.json"] = `${JSON.stringify(subjects, null, 2)}\n`;
+  return files;
+}
+
 if (process.argv[1]?.endsWith("auth-mails.mjs")) {
-  for (const [name, html] of Object.entries(authMails())) {
-    writeFileSync(`supabase/templates/${name}.html`, html);
+  for (const [name, content] of Object.entries(authMails())) {
+    writeFileSync(`${FOLDER}/${name}`, content);
   }
 }

@@ -1,0 +1,18 @@
+{
+  "confirmation": {
+    "title": "Bevestig je e-mailadres",
+    "text": "Welkom bij Backpacker Portal. Klik op de knop en je account is klaar.",
+    "action": "E-mail bevestigen"
+  },
+  "recovery": {
+    "title": "Kies een nieuw wachtwoord",
+    "text": "Klik op de knop en kies een nieuw wachtwoord voor Backpacker Portal.",
+    "action": "Wachtwoord kiezen"
+  },
+  "email_change": {
+    "title": "Bevestig je nieuwe e-mailadres",
+    "text": "Het e-mailadres van je account verandert van {{from}} in {{to}}.",
+    "action": "Wijziging bevestigen"
+  },
+  "ignore": "Heb je dit niet aangevraagd? Dan hoef je niets te doen."
+}

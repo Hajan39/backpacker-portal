@@ -111,8 +111,8 @@ it("e-mails use the light colours", () => {
 });
 
 it("the sign-in e-mails for Supabase match the design", () => {
-  for (const [name, html] of Object.entries(authMails())) {
-    expect(readFileSync(`supabase/templates/${name}.html`, "utf8")).toBe(html);
+  for (const [name, content] of Object.entries(authMails())) {
+    expect(readFileSync(`supabase/templates/${name}`, "utf8")).toBe(content);
   }
 });
 

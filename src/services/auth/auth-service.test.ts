@@ -5,10 +5,12 @@ const auth = vi.hoisted(() => ({
   signUp: vi.fn(),
   resetPasswordForEmail: vi.fn(),
   resend: vi.fn(),
+  updateUser: vi.fn(),
 }));
 vi.mock("@/settings/supabase", () => ({ supabase: { auth } }));
 vi.mock("./captcha", () => ({ getCaptchaToken: () => Promise.resolve("tok") }));
 
+import type { User } from "@supabase/supabase-js";
 import { authService } from "./auth-service";
 
 beforeEach(() => {
@@ -33,4 +35,28 @@ it("sends the captcha token with everything Supabase protects", async () => {
     "a@example.test",
     token
   );
+});
+
+it("tells Supabase the language for its e-mails", async () => {
+  document.documentElement.lang = "cs";
+  await authService.signUp("a@example.test", "secret-1");
+  expect(auth.signUp).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      options: expect.objectContaining({
+        data: expect.objectContaining({ language: "cs" }),
+      }),
+    })
+  );
+
+  const member = (user_metadata: User["user_metadata"]) =>
+    ({ id: "1", user_metadata }) as User;
+  await authService.saveMailLanguage(member({ language: "cs" }), "cs");
+  expect(auth.updateUser).not.toHaveBeenCalled();
+  // Somebody who came with Google, and somebody who switched the language.
+  await authService.saveMailLanguage(member({}), "de");
+  await authService.saveMailLanguage(member({ language: "cs" }), "en");
+  expect(auth.updateUser.mock.calls).toEqual([
+    [{ data: { language: "de" } }],
+    [{ data: { language: "en" } }],
+  ]);
 });

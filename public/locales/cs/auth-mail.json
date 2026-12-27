@@ -1,0 +1,18 @@
+{
+  "confirmation": {
+    "title": "Potvrďte svůj e-mail",
+    "text": "Vítejte na Backpacker Portalu. Klepněte na tlačítko a účet je hotový.",
+    "action": "Potvrdit e-mail"
+  },
+  "recovery": {
+    "title": "Zvolte si nové heslo",
+    "text": "Klepněte na tlačítko a zvolte si nové heslo pro Backpacker Portal.",
+    "action": "Zvolit heslo"
+  },
+  "email_change": {
+    "title": "Potvrďte svůj nový e-mail",
+    "text": "E-mail vašeho účtu se má změnit z {{from}} na {{to}}.",
+    "action": "Potvrdit změnu"
+  },
+  "ignore": "Pokud jste o to nežádali, nic nedělejte."
+}

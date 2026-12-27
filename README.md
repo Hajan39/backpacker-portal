@@ -73,15 +73,16 @@ of the sender must be verified there. Until `RESEND_API_KEY` is set, the old
 the sender. Sign-up and password e-mails are sent by
 Supabase with its own SMTP settings (Authentication).
 
-Their texts are pasted by hand in Supabase under Authentication → Emails, each as
-the whole source of the template. The links hold a one-time token, so they work on
-another device than the one that asked for the e-mail:
+Their texts are in `public/locales/*/auth-mail.json`. Supabase has one template
+for everybody, so `npm run i18n:auth-mails` writes all languages into
+`supabase/templates`, and Supabase chooses by the language saved with the account
+(`user_metadata.language`), or English. The links hold a one-time token, so they
+work on another device than the one that asked for the e-mail.
 
-| Template in Supabase | Subject | File |
-| --- | --- | --- |
-| Confirm signup | Confirm your e-mail | `supabase/templates/confirmation.html` |
-| Reset password | Choose a new password | `supabase/templates/recovery.html` |
-| Change email address | Confirm your new e-mail | `supabase/templates/email_change.html` |
+After such a change is merged, run Actions → Sync Supabase Auth email templates. It
+puts the templates and subjects into production and needs the secret
+`SUPABASE_ACCESS_TOKEN`, a token of Supabase that may change the Auth settings of
+this project. Give it a short life and remove it afterwards.
 
 Create the push key pair once with `npx web-push generate-vapid-keys` and put
 both halves straight into Vercel. A new pair silently ends every existing push
