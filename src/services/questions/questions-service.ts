@@ -131,6 +131,31 @@ export async function getAnswers(
   return { answers: answers.data, comments: comments.data };
 }
 
+/** The tips under a guide are the answers of the row that holds its address. */
+export async function getGuideTips(slug: string) {
+  const { data, error } = await supabase
+    .from("questions")
+    .select("id")
+    .eq("guide_slug", slug)
+    .maybeSingle();
+  if (error) {
+    throw error;
+  }
+  return data && { id: data.id, ...(await getAnswers(data.id)) };
+}
+
+export async function getGuideOfTips(id: string): Promise<string | null> {
+  const { data, error } = await supabase
+    .from("questions")
+    .select("guide_slug")
+    .eq("id", id)
+    .maybeSingle();
+  if (error && error.code !== "22P02") {
+    throw error;
+  }
+  return data?.guide_slug ?? null;
+}
+
 const splitTags = (tags: string) =>
   tags
     .split(",")

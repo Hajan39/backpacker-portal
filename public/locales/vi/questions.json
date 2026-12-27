@@ -52,5 +52,18 @@
     "newAccount": "Tài khoản tạo hôm nay chưa thể làm việc này. Hãy thử lại vào ngày mai.",
     "failed": "Không thành công. Vui lòng thử lại."
   },
-  "answers_other": "{{count}} câu trả lời"
+  "answers_other": "{{count}} câu trả lời",
+  "tips": {
+    "title": "Mẹo từ người đi trước",
+    "text": "Bạn đã từng đến đó? Hãy bổ sung điều cẩm nang còn thiếu hoặc đã thay đổi. Viết bằng ngôn ngữ nào cũng được.",
+    "empty": "Chưa có mẹo nào.",
+    "yours": "Mẹo của bạn",
+    "send": "Thêm mẹo",
+    "signIn": "Đăng nhập để thêm mẹo, bình luận hoặc đánh dấu hữu ích."
+  },
+  "share": {
+    "title": "Bạn biết điều gì có ích cho người khác?",
+    "text": "Cuối mỗi cẩm nang có chỗ cho mẹo của bạn. Bạn cũng có thể viết về chuyến đi của mình.",
+    "story": "Viết câu chuyện du lịch"
+  }
 }

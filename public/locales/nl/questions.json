@@ -53,5 +53,18 @@
     "failed": "Dat lukte niet. Probeer het opnieuw."
   },
   "answers_one": "{{count}} antwoord",
-  "answers_other": "{{count}} antwoorden"
+  "answers_other": "{{count}} antwoorden",
+  "tips": {
+    "title": "Tips van reizigers",
+    "text": "Ben je er geweest? Vul aan wat in de gids ontbreekt of wat er veranderd is. Schrijf in elke taal.",
+    "empty": "Nog geen tips.",
+    "yours": "Je tip",
+    "send": "Tip toevoegen",
+    "signIn": "Log in om een tip toe te voegen, te reageren of een tip nuttig te noemen."
+  },
+  "share": {
+    "title": "Weet je iets waar anderen iets aan hebben?",
+    "text": "Onder elke gids is plaats voor je tips. Je kunt ook over je eigen reis schrijven.",
+    "story": "Een reisverhaal schrijven"
+  }
 }

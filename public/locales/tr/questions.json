@@ -53,5 +53,18 @@
     "failed": "Olmadı. Lütfen yeniden dene."
   },
   "answers_one": "{{count}} cevap",
-  "answers_other": "{{count}} cevap"
+  "answers_other": "{{count}} cevap",
+  "tips": {
+    "title": "Gezginlerden ipuçları",
+    "text": "Orada bulundun mu? Rehberde eksik olanı veya değişeni ekle. İstediğin dilde yaz.",
+    "empty": "Henüz ipucu yok.",
+    "yours": "İpucun",
+    "send": "İpucu ekle",
+    "signIn": "İpucu eklemek, yorum yapmak veya bir ipucunu yararlı bulmak için giriş yap."
+  },
+  "share": {
+    "title": "Başkalarının işine yarayacak bir şey biliyor musun?",
+    "text": "Her rehberin sonunda ipuçların için yer var. Kendi yolculuğunu da yazabilirsin.",
+    "story": "Seyahat hikâyesi yaz"
+  }
 }

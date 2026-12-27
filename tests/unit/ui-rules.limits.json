@@ -412,10 +412,6 @@
     "input": 1,
     "textarea": 1
   },
-  "src/pages/questions/question-page.tsx": {
-    "button": 4,
-    "textarea": 2
-  },
   "src/pages/rentals/rental-detail-page.tsx": {
     "textarea": 2
   },
