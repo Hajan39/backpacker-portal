@@ -52,5 +52,10 @@ it("covers every page of the static sitemap", () => {
     .map(([, path]) => path)
     .filter((path) => path !== "/");
   expect(listed.length).toBeGreaterThan(15);
-  expect(Object.keys(publicPages(SHELL)).sort()).toEqual(listed.sort());
+  // The sitemap names the reviews of employers once there are some, and only
+  // members see rides.
+  const left = ["/employers", "/rides"];
+  expect(Object.keys(publicPages(SHELL)).sort()).toEqual(
+    [...listed, ...left].sort()
+  );
 });

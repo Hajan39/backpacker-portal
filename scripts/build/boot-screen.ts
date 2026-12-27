@@ -108,8 +108,10 @@ const notFoundShell = (app: string) =>
 /** Pages whose title is the first line of their own file of texts. */
 const PAGES_WITH_TEXTS: Record<string, string> = {
   "/ai": "ai",
+  "/employers": "employers",
   "/marketplace/rentals": "rentals",
   "/questions": "questions",
+  "/rides": "rides",
   "/safety": "safety",
   "/tools/budget": "budget",
   "/tools/car-sale": "carsale",
@@ -123,9 +125,10 @@ export const pageFile = (path: string): string =>
 /** The shell of every public page with its own title, by address. */
 export function publicPages(app: string): Record<string, string> {
   const own = Object.entries(PAGES_WITH_TEXTS).map(([path, file]) => {
-    const { title, subtitle, intro } = JSON.parse(
+    const texts = JSON.parse(
       readFileSync(join(LOCALES, "en", `${file}.json`), "utf8")
     );
+    const { title, subtitle, intro } = texts.title ? texts : texts.list;
     return [path, { title, description: subtitle ?? intro }] as const;
   });
   return Object.fromEntries(
