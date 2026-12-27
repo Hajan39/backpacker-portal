@@ -70,7 +70,7 @@ it("mails confirmed readers with a way out, and remembers it", async () => {
   const readers = calls().find(([url]) => url.includes("?select=id,email"));
   expect(readers?.[0]).toContain("unsubscribed_at=is.null");
   expect(readers?.[0]).toContain("confirmed_at=not.is.null");
-  const mail = calls().find(([url]) => url.includes("api.resend.com"));
+  const mail = calls().find(([url]) => new URL(url).hostname === "api.resend.com");
   expect(mail?.[1].body).toContain("Apple picker");
   expect(mail?.[1].body).toContain(reader.unsubscribe_token);
   expect(recorded()).toHaveLength(1);
