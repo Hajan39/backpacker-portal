@@ -18,7 +18,6 @@ export type UpdateJobData = TablesUpdate<"jobs">;
 
 export type Application = Tables<"applications">;
 export type CreateApplicationData = TablesInsert<"applications">;
-export type UpdateApplicationData = TablesUpdate<"applications">;
 
 // Extended type with job and applicant details
 export type ApplicationWithDetails = Tables<"applications"> & {

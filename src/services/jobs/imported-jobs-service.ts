@@ -206,20 +206,6 @@ export async function deleteImportedJob(id: string): Promise<void> {
 }
 
 /**
- * Delete multiple imported jobs
- */
-export async function deleteImportedJobs(ids: string[]): Promise<void> {
-  const { error } = await supabaseUntyped
-    .from("imported_jobs")
-    .delete()
-    .in("id", ids);
-
-  if (error) {
-    throw new Error(`Failed to delete imported jobs: ${error.message}`);
-  }
-}
-
-/**
  * Re-import a failed or skipped job
  * This creates a new job entry from the stored raw_data
  */
@@ -322,24 +308,4 @@ export async function reimportJob(
     await updateImportedJobStatus(id, "failed", errorMessage);
     return { success: false, error: errorMessage };
   }
-}
-
-/**
- * Get list of unique sources
- */
-export async function getImportSources(): Promise<string[]> {
-  const { data, error } = await supabaseUntyped
-    .from("imported_jobs")
-    .select("source")
-    .order("source");
-
-  if (error) {
-    throw new Error(`Failed to fetch import sources: ${error.message}`);
-  }
-
-  const sources = new Set<string>();
-  for (const item of data ?? []) {
-    sources.add((item as { source: string }).source);
-  }
-  return Array.from(sources);
 }

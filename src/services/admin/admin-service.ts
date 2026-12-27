@@ -8,11 +8,9 @@ import type { Database } from "@/types/database.types";
  * decides nothing about rights.
  */
 type Functions = Database["public"]["Functions"];
-export type ListedMember = Functions["admin_members"]["Returns"][number];
 export type ContentItem = Functions["admin_content"]["Returns"][number];
 export type ContactMessage = Functions["admin_messages"]["Returns"][number];
 export type FeedbackItem = Functions["admin_feedback"]["Returns"][number];
-export type HistoryEntry = Functions["admin_history"]["Returns"][number];
 
 export const CONTENT_TYPES = [
   "listing",

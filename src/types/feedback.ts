@@ -1,9 +1,7 @@
-import type { Tables, TablesInsert, TablesUpdate } from "@/settings/supabase";
+import type { Tables } from "@/settings/supabase";
 
 // Type aliases for easier migration
 export type Feedback = Tables<"feedback">;
-export type CreateFeedbackData = TablesInsert<"feedback">;
-export type UpdateFeedbackData = TablesUpdate<"feedback">;
 
 // Extended feedback type with additional properties
 export type FeedbackWithDetails = Tables<"feedback"> & {
@@ -64,18 +62,4 @@ export type FeedbackFilters = {
   search?: string;
   sortBy?: keyof Tables<"feedback">;
   sortOrder?: "asc" | "desc";
-};
-
-export type FeedbackStats = {
-  total: number;
-  byType: Record<FeedbackType, number>;
-  byCategory: Record<FeedbackCategory, number>;
-  byPriority: Record<FeedbackPriority, number>;
-  byStatus: Record<FeedbackStatus, number>;
-  recentActivity: number;
-  topContributors: Array<{
-    userId: string;
-    userName: string;
-    contributions: number;
-  }>;
 };

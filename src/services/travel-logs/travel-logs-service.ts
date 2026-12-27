@@ -3,7 +3,6 @@ import type {
   CreateTravelLogData,
   TravelLog,
   TravelLogQueryOptions,
-  TravelLogWithUser,
   UpdateTravelLogData,
 } from "@/types/travel-logs";
 import { cleanSearchTerm } from "@/utils/postgrest";
@@ -57,35 +56,6 @@ export async function getTravelLog(logId: string): Promise<TravelLog> {
   }
 
   return log;
-}
-
-export async function getTravelLogWithUser(
-  logId: string
-): Promise<TravelLogWithUser> {
-  const { data: log, error } = await supabase
-    .from("travel_logs")
-    .select(
-      `
-      *,
-      user:user_id (
-        id,
-        name,
-        profile_picture
-      )
-    `
-    )
-    .eq("id", logId)
-    .single();
-
-  if (error) {
-    throw new Error(`Failed to fetch travel log: ${error.message}`);
-  }
-
-  if (!log) {
-    throw new Error("Travel log not found");
-  }
-
-  return log as TravelLogWithUser;
 }
 
 export async function getMyTravelLogs(userId: string): Promise<TravelLog[]> {
@@ -269,20 +239,6 @@ export async function getUserTravelLogCount(userId: string): Promise<number> {
 
   if (error) {
     throw new Error(`Failed to count travel logs: ${error.message}`);
-  }
-
-  return count || 0;
-}
-
-export async function getPublicTravelLogCount(userId: string): Promise<number> {
-  const { count, error } = await supabase
-    .from("travel_logs")
-    .select("*", { count: "exact", head: true })
-    .eq("user_id", userId)
-    .eq("visibility", "PUBLIC");
-
-  if (error) {
-    throw new Error(`Failed to count public travel logs: ${error.message}`);
   }
 
   return count || 0;

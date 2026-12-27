@@ -111,53 +111,6 @@ export function getCurrencyName(
 }
 
 /**
- * Format price with full currency name
- * @param amount - The amount to format
- * @param currencyCode - The currency code
- * @param locale - The locale for number formatting
- */
-export function formatPriceWithName(
-  amount: number,
-  currencyCode: CurrencyCode,
-  locale = "en-US"
-): string {
-  const currency = getCurrency(currencyCode);
-
-  if (!currency) {
-    return `${amount}`;
-  }
-
-  const formattedNumber = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: currency.decimal_digits,
-    maximumFractionDigits: currency.decimal_digits,
-  }).format(amount);
-
-  const currencyName = getCurrencyName(amount, currencyCode);
-
-  return `${formattedNumber} ${currencyName}`;
-}
-
-/**
- * Search currencies by name or code
- * @param query - The search query
- */
-export function searchCurrencies(
-  query: string
-): Array<Currency & { code: CurrencyCode }> {
-  if (!query) {
-    return getAllCurrencies();
-  }
-
-  const lowerQuery = query.toLowerCase();
-  return getAllCurrencies().filter(
-    (currency) =>
-      currency.code.toLowerCase().includes(lowerQuery) ||
-      currency.name.toLowerCase().includes(lowerQuery) ||
-      currency.name_plural.toLowerCase().includes(lowerQuery)
-  );
-}
-
-/**
  * Get popular currencies (commonly used)
  */
 export function getPopularCurrencies(): CurrencyCode[] {
@@ -194,24 +147,4 @@ export function getCurrencySymbolPosition(
     const afterCurrencies = ["EUR", "CZK", "PLN", "SEK", "NOK", "DKK"];
     return afterCurrencies.includes(currencyCode) ? "after" : "before";
   }
-}
-
-/**
- * Get detailed currency information including symbol position
- * @param currencyCode - The currency code
- * @param locale - The locale to use (default: "en-US")
- */
-export function getCurrencyInfo(
-  currencyCode: CurrencyCode,
-  locale = "en-US"
-): (Currency & { symbolPosition: "before" | "after" }) | null {
-  const currency = getCurrency(currencyCode);
-  if (!currency) {
-    return null;
-  }
-
-  return {
-    ...currency,
-    symbolPosition: getCurrencySymbolPosition(currencyCode, locale),
-  };
 }

@@ -5,8 +5,6 @@ import type { Tables, TablesInsert, TablesUpdate } from "./database.types";
 // =====================================================
 
 export type Listing = Tables<"listings">;
-export type ListingInsert = TablesInsert<"listings">;
-export type ListingUpdate = TablesUpdate<"listings">;
 
 export type ListingVehicleDetails = Tables<"listing_vehicle_details">;
 export type ListingVehicleDetailsInsert =
@@ -20,24 +18,12 @@ export type ListingSaleUpdate = TablesUpdate<"listing_sales">;
 
 export type ListingLocation = Tables<"listing_locations">;
 export type ListingLocationInsert = TablesInsert<"listing_locations">;
-export type ListingLocationUpdate = TablesUpdate<"listing_locations">;
 
 export type ListingOffer = Tables<"listing_offers">;
-export type ListingOfferInsert = TablesInsert<"listing_offers">;
-export type ListingOfferUpdate = TablesUpdate<"listing_offers">;
 
 export type ListingTransfer = Tables<"listing_transfers">;
-export type ListingTransferInsert = TablesInsert<"listing_transfers">;
-export type ListingTransferUpdate = TablesUpdate<"listing_transfers">;
 
 export type ListingRental = Tables<"listing_rentals">;
-
-export type ListingTransferNotification =
-  Tables<"listing_transfer_notifications">;
-export type ListingTransferNotificationInsert =
-  TablesInsert<"listing_transfer_notifications">;
-export type ListingTransferNotificationUpdate =
-  TablesUpdate<"listing_transfer_notifications">;
 // =====================================================
 // EXTENDED TYPES
 // =====================================================
@@ -60,11 +46,6 @@ export type ListingWithOwner = ListingWithDetails & {
     display_name: string | null;
     profile_picture: string | null;
   } | null;
-};
-
-export type ListingWithOffers = ListingWithDetails & {
-  offers?: ListingOffer[];
-  active_offers_count?: number;
 };
 
 // =====================================================
@@ -111,20 +92,6 @@ export const LISTING_CATEGORIES = {
   OTHER: "other",
 } as const;
 
-export type ListingCategory =
-  (typeof LISTING_CATEGORIES)[keyof typeof LISTING_CATEGORIES];
-
-export const LISTING_STATUS = {
-  OWNED: "owned",
-  FOR_SALE: "for_sale",
-  PENDING_TRANSFER: "pending_transfer",
-  SOLD: "sold",
-  DELETED: "deleted",
-} as const;
-
-export type ListingStatus =
-  (typeof LISTING_STATUS)[keyof typeof LISTING_STATUS];
-
 export const LISTING_CONDITION = {
   NEW: "new",
   EXCELLENT: "excellent",
@@ -132,19 +99,6 @@ export const LISTING_CONDITION = {
   FAIR: "fair",
   POOR: "poor",
 } as const;
-
-export type ListingCondition =
-  (typeof LISTING_CONDITION)[keyof typeof LISTING_CONDITION];
-
-export const OFFER_STATUS = {
-  PENDING: "pending",
-  ACCEPTED: "accepted",
-  REJECTED: "rejected",
-  CANCELLED: "cancelled",
-  EXPIRED: "expired",
-} as const;
-
-export type OfferStatus = (typeof OFFER_STATUS)[keyof typeof OFFER_STATUS];
 
 export const TRANSFER_STATUS = {
   PENDING: "pending",

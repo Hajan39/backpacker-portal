@@ -566,6 +566,3 @@ export const { useAppForm } = createFormHook({
     CancelButton,
   },
 });
-
-// Export types for convenience
-export type AppForm = ReturnType<typeof useAppForm>;

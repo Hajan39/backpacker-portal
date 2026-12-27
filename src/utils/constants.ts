@@ -27,14 +27,6 @@ export const EMPLOYMENT_TYPES = [
   { value: "PART_TIME", label: "Part Time" },
 ] as const;
 
-export const CONTINENTS = [
-  { value: "europe", label: "Europe" },
-  { value: "asia", label: "Asia" },
-  { value: "america", label: "America" },
-  { value: "oceania", label: "Oceania" },
-  { value: "africa", label: "Africa" },
-] as const;
-
 export const ROUTES = {
   HOME: "/",
   JOBS: "/marketplace/jobs",

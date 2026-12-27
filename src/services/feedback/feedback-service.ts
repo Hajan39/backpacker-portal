@@ -1,5 +1,4 @@
 import { supabase } from "@/settings/supabase";
-import type { TablesUpdate } from "@/types/database.types";
 import type {
   Feedback,
   FeedbackCategory,
@@ -8,11 +7,7 @@ import type {
   FeedbackType,
 } from "@/types/feedback";
 import { cleanSearchTerm } from "@/utils/postgrest";
-import {
-  fetchOne,
-  handleNetworkError,
-  pickDefined,
-} from "@/utils/supabase-helpers";
+import { handleNetworkError } from "@/utils/supabase-helpers";
 
 export class FeedbackService {
   /**
@@ -46,13 +41,6 @@ export class FeedbackService {
     }
 
     return data.id;
-  }
-
-  /**
-   * Get feedback by ID
-   */
-  getFeedback(id: string): Promise<Feedback | null> {
-    return fetchOne<Feedback>("feedback", id);
   }
 
   /**
@@ -124,33 +112,6 @@ export class FeedbackService {
   }
 
   /**
-   * Update feedback
-   */
-  async updateFeedback(id: string, updates: Partial<Feedback>): Promise<void> {
-    const updateData = pickDefined(updates as Record<string, unknown>);
-
-    const { error } = await supabase
-      .from("feedback")
-      .update(updateData as TablesUpdate<"feedback">)
-      .eq("id", id);
-
-    if (error) {
-      throw new Error(`Failed to update feedback: ${error.message}`);
-    }
-  }
-
-  /**
-   * Delete feedback
-   */
-  async deleteFeedback(id: string): Promise<void> {
-    const { error } = await supabase.from("feedback").delete().eq("id", id);
-
-    if (error) {
-      throw new Error(`Failed to delete feedback: ${error.message}`);
-    }
-  }
-
-  /**
    * Add comment to feedback
    */
   async addComment(
@@ -172,47 +133,6 @@ export class FeedbackService {
     }
 
     return { id: data.id };
-  }
-
-  /**
-   * Remove comment from feedback
-   */
-  async removeComment(feedbackId: string, commentId: string): Promise<void> {
-    const { error } = await supabase
-      .from("feedback_comments")
-      .delete()
-      .eq("id", commentId)
-      .eq("feedback_id", feedbackId);
-
-    if (error) {
-      throw new Error(`Failed to remove comment: ${error.message}`);
-    }
-  }
-
-  /**
-   * Get comments for feedback
-   */
-  async getComments(feedbackId: string): Promise<
-    Array<{
-      id: string;
-      feedback_id: string;
-      text: string;
-      user_id: string;
-      created_at: string | null;
-      updated_at: string | null;
-    }>
-  > {
-    const { data, error } = await supabase
-      .from("feedback_comments")
-      .select("*")
-      .eq("feedback_id", feedbackId)
-      .order("created_at", { ascending: true });
-
-    if (error) {
-      throw new Error(`Failed to fetch comments: ${error.message}`);
-    }
-
-    return data || [];
   }
 
   /**
@@ -322,104 +242,6 @@ export class FeedbackService {
     ).length;
 
     return { upvotes, downvotes };
-  }
-
-  /**
-   * Get user's vote for feedback
-   */
-  async getUserVote(
-    feedbackId: string,
-    userId: string
-  ): Promise<"upvote" | "downvote" | null> {
-    const { data } = await supabase
-      .from("feedback_votes")
-      .select("vote_type")
-      .eq("feedback_id", feedbackId)
-      .eq("user_id", userId)
-      .single();
-
-    return data ? (data.vote_type as "upvote" | "downvote") : null;
-  }
-
-  /**
-   * Get feedback statistics
-   */
-  async getFeedbackStats(): Promise<{
-    total: number;
-    byType: Record<FeedbackType, number>;
-    byCategory: Record<FeedbackCategory, number>;
-    byPriority: Record<FeedbackPriority, number>;
-    byStatus: Record<FeedbackStatus, number>;
-  }> {
-    const { data, error } = await supabase.from("feedback").select("*");
-
-    if (error) {
-      throw new Error(`Failed to fetch feedback stats: ${error.message}`);
-    }
-
-    const stats = {
-      total: data.length,
-      byType: {
-        bug: 0,
-        feature: 0,
-        improvement: 0,
-        question: 0,
-        other: 0,
-      } as Record<FeedbackType, number>,
-      byCategory: {
-        "ui-ux": 0,
-        performance: 0,
-        functionality: 0,
-        mobile: 0,
-        accessibility: 0,
-        internationalization: 0,
-        security: 0,
-        documentation: 0,
-        other: 0,
-      } as Record<FeedbackCategory, number>,
-      byPriority: {
-        low: 0,
-        medium: 0,
-        high: 0,
-        critical: 0,
-      } as Record<FeedbackPriority, number>,
-      byStatus: {
-        submitted: 0,
-        "under-review": 0,
-        planned: 0,
-        "in-progress": 0,
-        testing: 0,
-        completed: 0,
-        rejected: 0,
-        duplicate: 0,
-      } as Record<FeedbackStatus, number>,
-    };
-
-    for (const item of data) {
-      if (item.type && stats.byType[item.type as FeedbackType] !== undefined) {
-        stats.byType[item.type as FeedbackType] += 1;
-      }
-      if (
-        item.category &&
-        stats.byCategory[item.category as FeedbackCategory] !== undefined
-      ) {
-        stats.byCategory[item.category as FeedbackCategory] += 1;
-      }
-      if (
-        item.priority &&
-        stats.byPriority[item.priority as FeedbackPriority] !== undefined
-      ) {
-        stats.byPriority[item.priority as FeedbackPriority] += 1;
-      }
-      if (
-        item.status &&
-        stats.byStatus[item.status as FeedbackStatus] !== undefined
-      ) {
-        stats.byStatus[item.status as FeedbackStatus] += 1;
-      }
-    }
-
-    return stats;
   }
 }
 
