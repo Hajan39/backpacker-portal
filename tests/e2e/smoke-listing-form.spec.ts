@@ -57,3 +57,47 @@ test("who comes to lend does not have to sell", async ({ page }) => {
   await expect(page.getByLabel(/^Only save it/)).toBeChecked();
   await expect(page.getByLabel("Price")).toHaveCount(0);
 });
+
+test("an advert says whether a business sells", async ({ page }) => {
+  await openForm(page);
+  const box = page.getByLabel("I sell or lend as a business");
+  await expect(box).not.toBeChecked();
+  await box.check();
+  await expect(box).toHaveAccessibleDescription(/The law asks businesses/);
+});
+
+for (const [business, text] of [
+  [true, "Sells as a business."],
+  [false, "Private person."],
+  [null, ""],
+] as const) {
+  test(`the buyer sees who sells: ${business}`, async ({ page }) => {
+    await mockSite(page);
+    const id = "00000000-0000-4000-8000-000000000021";
+    await page.route("**/rest/v1/listings?*", (route) =>
+      route.fulfill({
+        json: {
+          id,
+          owner_id: "00000000-0000-4000-8000-000000000032",
+          title: "Tent",
+          description: "For two",
+          category: "other",
+          status: "for_sale",
+          photos: [],
+          seller_business: business,
+          created_at: "2026-01-01T00:00:00Z",
+          listing_sales: [{ price: 50, currency: "EUR", status: "active" }],
+          listing_locations: [],
+        },
+      })
+    );
+    await page.goto(`/marketplace/listings/${id}`);
+    await expect(page.getByRole("heading", { name: "Tent" })).toBeVisible();
+    const kind = page.getByText(/^(Sells as a business|Private person)\./);
+    if (text) {
+      await expect(kind).toContainText(text);
+    } else {
+      await expect(kind).toHaveCount(0);
+    }
+  });
+}

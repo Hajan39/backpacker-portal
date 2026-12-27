@@ -1002,7 +1002,9 @@
       "makeNewOffer": "Fai una nuova offerta",
       "signInToOffer": "Accedi per fare un'offerta",
       "title": "Dettagli annuncio",
-      "photo": "Foto {{number}}"
+      "photo": "Foto {{number}}",
+      "sellerBusiness": "Vende come attività professionale. Hai i diritti del consumatore.",
+      "sellerPrivate": "Privato. Non valgono i diritti che hai comprando da un professionista, come la restituzione entro 14 giorni."
     },
     "makeOffer": "Fai un'offerta",
     "makeOfferDescription": "Invia la tua offerta al venditore. Riceverà una notifica e potrà accettarla o rifiutarla.",
@@ -1092,7 +1094,9 @@
       "onlySave": "Solo salvarlo. Il prestito si può impostare dopo.",
       "whatNext": "Che cosa vuoi farne?",
       "moreVehicle": "Altri dati del veicolo (facoltativi)",
-      "onlySaveVehicle": "Solo salvarlo"
+      "onlySaveVehicle": "Solo salvarlo",
+      "business": "Vendo o presto come attività professionale",
+      "businessHint": "La legge chiede ai professionisti di indicarlo. Lascia vuoto se sei un privato."
     },
     "my": {
       "badge": "Il tuo mercato",
@@ -1781,7 +1785,9 @@
     "account_unblocked": "Il tuo account non è più bloccato",
     "profile_cleaned": "Abbiamo rimosso una parte del tuo profilo. Motivo: {{reason}}",
     "admin_role": "Gli amministratori del sito sono cambiati",
-    "invite_reward": "Una persona che hai invitato ora partecipa. Hai {{days}} giorni in evidenza gratis."
+    "invite_reward": "Una persona che hai invitato ora partecipa. Hai {{days}} giorni in evidenza gratis.",
+    "report_resolved": "Ci siamo occupati di ciò che hai segnalato. Grazie.",
+    "report_dismissed": "Abbiamo controllato ciò che hai segnalato e non viola le regole. Non sei d'accordo? Scrivici."
   },
   "reviews": {
     "rate": "Com’è andata con {{name}}?",

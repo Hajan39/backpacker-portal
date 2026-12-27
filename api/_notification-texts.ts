@@ -60,6 +60,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "Změnila se práva správců webu",
     invite_reward:
       "Pozvaný kamarád se zapojil. Máte {{days}} dní zvýraznění zdarma.",
+    report_resolved: "Vyřešili jsme, co jste nahlásili. Děkujeme.",
+    report_dismissed:
+      "Podívali jsme se na to, co jste nahlásili, a pravidla to neporušuje. Nesouhlasíte? Napište nám.",
     open: "Otevřít",
     reason: "Tento e-mail vám přišel, protože máte účet na Backpacker Portalu.",
     stop: "Už mi tyto e-maily neposílejte",
@@ -164,6 +167,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "Die Administratoren der Website haben sich geändert",
     invite_reward:
       "Jemand, den du eingeladen hast, ist jetzt aktiv. Du hast {{days}} Tage kostenlose Hervorhebung.",
+    report_resolved: "Wir haben uns um deine Meldung gekümmert. Danke.",
+    report_dismissed:
+      "Wir haben deine Meldung geprüft. Der Inhalt verstößt nicht gegen die Regeln. Siehst du das anders? Schreib uns.",
     open: "Öffnen",
     reason:
       "Du bekommst diese E-Mail, weil du ein Konto auf Backpacker Portal hast.",
@@ -262,6 +268,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "The administrators of the site have changed",
     invite_reward:
       "A friend you invited is now active. You have {{days}} days of free promotion.",
+    report_resolved: "We dealt with what you reported. Thank you.",
+    report_dismissed:
+      "We looked at what you reported and it does not break the rules. Do you disagree? Write to us.",
     open: "Open",
     reason: "You get this because you have an account on Backpacker Portal.",
     stop: "Stop these emails",
@@ -361,6 +370,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "Han cambiado los administradores del sitio",
     invite_reward:
       "Alguien a quien invitaste ya participa. Tienes {{days}} días de anuncio destacado gratis.",
+    report_resolved: "Nos hemos ocupado de lo que denunciaste. Gracias.",
+    report_dismissed:
+      "Hemos revisado lo que denunciaste y no incumple las normas. ¿No estás de acuerdo? Escríbenos.",
     open: "Abrir",
     reason:
       "Recibes este correo porque tienes una cuenta en Backpacker Portal.",
@@ -464,6 +476,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "Les administrateurs du site ont changé",
     invite_reward:
       "Une personne que tu as invitée participe. Tu as {{days}} jours de mise en avant gratuite.",
+    report_resolved: "Nous avons traité ton signalement. Merci.",
+    report_dismissed:
+      "Nous avons examiné ton signalement : le contenu respecte les règles. Tu n'es pas d'accord ? Écris-nous.",
     open: "Ouvrir",
     reason:
       "Tu reçois cet e-mail parce que tu as un compte sur Backpacker Portal.",
@@ -571,6 +586,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "Gli amministratori del sito sono cambiati",
     invite_reward:
       "Una persona che hai invitato ora partecipa. Hai {{days}} giorni in evidenza gratis.",
+    report_resolved: "Ci siamo occupati di ciò che hai segnalato. Grazie.",
+    report_dismissed:
+      "Abbiamo controllato ciò che hai segnalato e non viola le regole. Non sei d'accordo? Scrivici.",
     open: "Apri",
     reason: "Ricevi questa e-mail perché hai un account su Backpacker Portal.",
     stop: "Non ricevere più queste e-mail",
@@ -671,6 +689,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "サイトの管理者が変更されました",
     invite_reward:
       "招待した友達が参加しました。広告を{{days}}日間無料で目立たせることができます。",
+    report_resolved: "報告いただいた件に対応しました。ありがとうございます。",
+    report_dismissed:
+      "報告いただいた内容を確認しましたが、ルール違反ではありませんでした。ご意見があればお知らせください。",
     open: "開く",
     reason:
       "このメールは、Backpacker Portalにアカウントをお持ちの方にお送りしています。",
@@ -769,6 +790,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "사이트 관리자가 변경되었습니다",
     invite_reward:
       "초대한 친구가 활동을 시작했어요. 무료 홍보 {{days}}일이 생겼어요.",
+    report_resolved: "신고하신 내용을 처리했어요. 고마워요.",
+    report_dismissed:
+      "신고하신 내용을 살펴봤지만 규칙을 어기지 않았어요. 동의하지 않으면 우리에게 알려 주세요.",
     open: "열기",
     reason: "Backpacker Portal에 계정이 있어서 보내드리는 메일이에요.",
     stop: "이 메일 그만 받기",
@@ -870,6 +894,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "De beheerders van de site zijn gewijzigd",
     invite_reward:
       "Iemand die je hebt uitgenodigd is nu actief. Je hebt {{days}} dagen gratis uitlichting.",
+    report_resolved: "We hebben je melding afgehandeld. Bedankt.",
+    report_dismissed:
+      "We hebben je melding bekeken en het is niet in strijd met de regels. Ben je het er niet mee eens? Schrijf ons.",
     open: "Openen",
     reason:
       "Je krijgt deze e-mail omdat je een account hebt op Backpacker Portal.",
@@ -974,6 +1001,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "Zmienili się administratorzy strony",
     invite_reward:
       "Zaproszona przez ciebie osoba zaczęła działać. Masz {{days}} dni darmowego wyróżnienia.",
+    report_resolved: "Zajęliśmy się Twoim zgłoszeniem. Dziękujemy.",
+    report_dismissed:
+      "Sprawdziliśmy Twoje zgłoszenie i treść nie łamie zasad. Nie zgadzasz się? Napisz do nas.",
     open: "Otwórz",
     reason: "Dostajesz tego e-maila, bo masz konto w Backpacker Portal.",
     stop: "Nie wysyłaj mi tych e-maili",
@@ -1072,6 +1102,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "Os administradores do site mudaram",
     invite_reward:
       "Uma pessoa que você convidou já participa. Você tem {{days}} dias de destaque grátis.",
+    report_resolved: "Cuidamos do que você denunciou. Obrigado.",
+    report_dismissed:
+      "Analisamos o que você denunciou e não viola as regras. Não concorda? Escreva para nós.",
     open: "Abrir",
     reason:
       "Você recebeu este e-mail porque tem uma conta no Backpacker Portal.",
@@ -1172,6 +1205,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "Изменился состав администраторов сайта",
     invite_reward:
       "Приглашённый друг начал участвовать. У тебя {{days}} дн. бесплатного продвижения.",
+    report_resolved: "Мы разобрались с вашей жалобой. Спасибо.",
+    report_dismissed:
+      "Мы проверили вашу жалобу: правила не нарушены. Не согласны? Напишите нам.",
     open: "Открыть",
     reason:
       "Ты получаешь это письмо, потому что у тебя есть аккаунт на Backpacker Portal.",
@@ -1266,6 +1302,9 @@ export const notificationTexts: Record<string, Texts> = {
     profile_cleaned: "เราลบบางส่วนของโปรไฟล์คุณ เหตุผล: {{reason}}",
     admin_role: "มีการเปลี่ยนแปลงผู้ดูแลเว็บไซต์",
     invite_reward: "เพื่อนที่คุณชวนเริ่มใช้งานแล้ว คุณมีโปรโมตฟรี {{days}} วัน",
+    report_resolved: "เราจัดการเรื่องที่คุณรายงานแล้ว ขอบคุณ",
+    report_dismissed:
+      "เราตรวจสอบเรื่องที่คุณรายงานแล้วและไม่ผิดกฎ หากไม่เห็นด้วย เขียนถึงเราได้",
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะคุณมีบัญชีบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
@@ -1362,6 +1401,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "Sitenin yöneticileri değişti",
     invite_reward:
       "Davet ettiğin arkadaşın etkin oldu. {{days}} gün ücretsiz öne çıkarman var.",
+    report_resolved: "Bildirdiğin konuyla ilgilendik. Teşekkürler.",
+    report_dismissed:
+      "Bildirdiğin içeriği inceledik, kurallara aykırı değil. Katılmıyor musun? Bize yaz.",
     open: "Aç",
     reason: "Bu e-postayı, Backpacker Portal'da hesabın olduğu için alıyorsun.",
     stop: "Bu e-postaları durdur",
@@ -1461,6 +1503,9 @@ export const notificationTexts: Record<string, Texts> = {
     admin_role: "Quản trị viên của trang web đã thay đổi",
     invite_reward:
       "Người bạn mời đã tham gia. Bạn có {{days}} ngày quảng bá miễn phí.",
+    report_resolved: "Chúng tôi đã xử lý nội dung bạn báo cáo. Cảm ơn bạn.",
+    report_dismissed:
+      "Chúng tôi đã xem nội dung bạn báo cáo và nó không vi phạm quy tắc. Bạn không đồng ý? Hãy viết cho chúng tôi.",
     open: "Mở",
     reason:
       "Bạn nhận được email này vì bạn có tài khoản trên Backpacker Portal.",
@@ -1556,6 +1601,9 @@ export const notificationTexts: Record<string, Texts> = {
     profile_cleaned: "我们删除了你个人资料的一部分。原因：{{reason}}",
     admin_role: "网站管理员有变动",
     invite_reward: "您邀请的朋友已参与。您有 {{days}} 天免费推广。",
+    report_resolved: "你举报的内容我们已经处理，谢谢。",
+    report_dismissed:
+      "我们查看了你举报的内容，它没有违反规则。如果你不同意，请写信给我们。",
     open: "打开",
     reason: "你收到这封邮件，是因为你在 Backpacker Portal 上有账号。",
     stop: "不再接收此类邮件",

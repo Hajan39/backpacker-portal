@@ -1000,7 +1000,9 @@
       "makeNewOffer": "Make New Offer",
       "signInToOffer": "Sign in to make an offer",
       "title": "Listing Details",
-      "photo": "Photo {{number}}"
+      "photo": "Photo {{number}}",
+      "sellerBusiness": "Sells as a business. You have the rights of a consumer.",
+      "sellerPrivate": "Private person. The rights you have when buying from a business, such as returning goods within 14 days, do not apply."
     },
     "makeOffer": "Make an Offer",
     "makeOfferDescription": "Submit your offer to the seller. They will be notified and can accept or reject it.",
@@ -1090,7 +1092,9 @@
       "onlySave": "Only save it. You can set up lending afterwards.",
       "whatNext": "What do you want to do with it?",
       "moreVehicle": "More about the vehicle (optional)",
-      "onlySaveVehicle": "Only save it"
+      "onlySaveVehicle": "Only save it",
+      "business": "I sell or lend as a business",
+      "businessHint": "The law asks businesses to say so. Leave it empty if you are a private person."
     },
     "my": {
       "badge": "Your Marketplace",
@@ -2178,7 +2182,9 @@
     "account_unblocked": "Your account is no longer blocked",
     "profile_cleaned": "We removed a part of your profile. Reason: {{reason}}",
     "admin_role": "The administrators of the site have changed",
-    "invite_reward": "A friend you invited is now active. You have {{days}} days of free promotion."
+    "invite_reward": "A friend you invited is now active. You have {{days}} days of free promotion.",
+    "report_resolved": "We dealt with what you reported. Thank you.",
+    "report_dismissed": "We looked at what you reported and it does not break the rules. Do you disagree? Write to us."
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",

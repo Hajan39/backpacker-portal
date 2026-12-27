@@ -1002,7 +1002,9 @@
       "makeNewOffer": "Fazer nova oferta",
       "signInToOffer": "Entre para fazer uma oferta",
       "title": "Detalhes do anúncio",
-      "photo": "Foto {{number}}"
+      "photo": "Foto {{number}}",
+      "sellerBusiness": "Vende como empresa. Você tem os direitos de um consumidor.",
+      "sellerPrivate": "Pessoa física. Os direitos que você tem ao comprar de uma empresa, como devolver em 14 dias, não se aplicam."
     },
     "makeOffer": "Fazer uma oferta",
     "makeOfferDescription": "Envie sua oferta ao vendedor. Ele será notificado e poderá aceitar ou recusar.",
@@ -1092,7 +1094,9 @@
       "onlySave": "Apenas salvar. O empréstimo pode ser configurado depois.",
       "whatNext": "O que você quer fazer com ele?",
       "moreVehicle": "Mais dados do veículo (opcional)",
-      "onlySaveVehicle": "Apenas salvar"
+      "onlySaveVehicle": "Apenas salvar",
+      "business": "Vendo ou empresto como empresa",
+      "businessHint": "A lei pede que empresas informem isso. Deixe vazio se você é pessoa física."
     },
     "my": {
       "badge": "Seu mercado",
@@ -1781,7 +1785,9 @@
     "account_unblocked": "A tua conta já não está bloqueada",
     "profile_cleaned": "Removemos uma parte do teu perfil. Motivo: {{reason}}",
     "admin_role": "Os administradores do site mudaram",
-    "invite_reward": "Uma pessoa que você convidou já participa. Você tem {{days}} dias de destaque grátis."
+    "invite_reward": "Uma pessoa que você convidou já participa. Você tem {{days}} dias de destaque grátis.",
+    "report_resolved": "Cuidamos do que você denunciou. Obrigado.",
+    "report_dismissed": "Analisamos o que você denunciou e não viola as regras. Não concorda? Escreva para nós."
   },
   "reviews": {
     "rate": "Como foi com {{name}}?",

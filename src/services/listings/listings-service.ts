@@ -218,6 +218,7 @@ export async function createListing(
       condition: data.condition,
       photos: data.photos,
       status: data.status || "owned",
+      seller_business: data.seller_business,
     })
     .select()
     .single();

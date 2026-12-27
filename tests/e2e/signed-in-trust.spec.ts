@@ -309,6 +309,11 @@ test("a report is written, read by a moderator and decided", async ({
   expect(
     await statusOf(listing)
   ).toBe("for_sale");
+  const told = async () =>
+    (
+      await must(reporter.db.from("member_notifications").select("kind"))
+    ).map(({ kind }) => kind);
+  expect(await told()).toEqual(["report_dismissed"]);
 
   // Reported once more, and this time it goes.
   await report.getByRole("button", { name: "Otevřít znovu" }).click();
@@ -320,6 +325,7 @@ test("a report is written, read by a moderator and decided", async ({
   expect(
     await statusOf(listing)
   ).toBe("owned");
+  expect(await told()).toEqual(["report_resolved"]);
   const history = await must(
     moderator.db
       .from("reports")

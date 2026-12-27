@@ -1000,7 +1000,9 @@
       "makeNewOffer": "새로 제안하기",
       "signInToOffer": "로그인하고 가격 제안",
       "title": "게시글 상세",
-      "photo": "사진 {{number}}"
+      "photo": "사진 {{number}}",
+      "sellerBusiness": "사업자가 판매해요. 소비자로서 권리가 있어요.",
+      "sellerPrivate": "개인 판매자예요. 14일 이내 반품처럼 사업자에게 살 때의 권리는 적용되지 않아요."
     },
     "makeOffer": "가격 제안하기",
     "makeOfferDescription": "판매자에게 제안을 보내세요. 판매자가 알림을 받고 수락하거나 거절할 수 있어요.",
@@ -1090,7 +1092,9 @@
       "onlySave": "저장만 하기. 대여는 나중에 설정할 수 있어요.",
       "whatNext": "이 물건을 어떻게 할까요?",
       "moreVehicle": "차량 추가 정보 (선택)",
-      "onlySaveVehicle": "저장만 하기"
+      "onlySaveVehicle": "저장만 하기",
+      "business": "사업자로 판매하거나 빌려줘요",
+      "businessHint": "사업자는 법에 따라 표시해야 해요. 개인이라면 비워 두세요."
     },
     "my": {
       "badge": "내 마켓",
@@ -1778,7 +1782,9 @@
     "account_unblocked": "계정 차단이 해제되었습니다",
     "profile_cleaned": "프로필 일부를 삭제했습니다. 사유: {{reason}}",
     "admin_role": "사이트 관리자가 변경되었습니다",
-    "invite_reward": "초대한 친구가 활동을 시작했어요. 무료 홍보 {{days}}일이 생겼어요."
+    "invite_reward": "초대한 친구가 활동을 시작했어요. 무료 홍보 {{days}}일이 생겼어요.",
+    "report_resolved": "신고하신 내용을 처리했어요. 고마워요.",
+    "report_dismissed": "신고하신 내용을 살펴봤지만 규칙을 어기지 않았어요. 동의하지 않으면 우리에게 알려 주세요."
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",

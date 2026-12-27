@@ -139,6 +139,7 @@ type FormData = {
   condition: string | null;
   photos: string[];
   forSale: boolean;
+  sellerBusiness: boolean;
   price: number;
   currency: string;
   vehicleDetails: {
@@ -181,6 +182,7 @@ export function listingToFormData(
     condition: listing.condition || null,
     photos: listing.photos || [],
     forSale: listing.status === "for_sale",
+    sellerBusiness: listing.seller_business ?? false,
     price: listing.sale?.price || 0,
     currency: listing.sale?.currency || "CZK",
     vehicleDetails: listing.vehicle_details
@@ -257,6 +259,7 @@ export function ListingForm({
     photos: [],
     // Somebody who writes an advert wants it to be seen.
     forSale: true,
+    sellerBusiness: false,
     price: 0,
     currency: "CZK",
     vehicleDetails: {
@@ -347,6 +350,7 @@ export function ListingForm({
       condition: value.condition || null,
       photos: uploadedPhotoUrls.length > 0 ? uploadedPhotoUrls : null,
       status: value.forSale ? "for_sale" : "owned",
+      seller_business: value.sellerBusiness,
     };
 
     // Add vehicle details if category is vehicle
@@ -984,6 +988,16 @@ export function ListingForm({
                   </label>
                 ))}
               </fieldset>
+            )}
+          </form.AppField>
+
+          <form.AppField name="sellerBusiness">
+            {(field) => (
+              <field.Checkbox
+                helperText={t("listings.form.businessHint")}
+                label={t("listings.form.business")}
+                name="sellerBusiness"
+              />
             )}
           </form.AppField>
 

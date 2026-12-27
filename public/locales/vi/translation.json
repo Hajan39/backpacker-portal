@@ -1000,7 +1000,9 @@
       "makeNewOffer": "Trả giá mới",
       "signInToOffer": "Đăng nhập để trả giá",
       "title": "Chi tiết tin đăng",
-      "photo": "Ảnh {{number}}"
+      "photo": "Ảnh {{number}}",
+      "sellerBusiness": "Bán với tư cách doanh nghiệp. Bạn có quyền của người tiêu dùng.",
+      "sellerPrivate": "Người bán cá nhân. Các quyền khi mua từ doanh nghiệp, như trả hàng trong 14 ngày, không áp dụng ở đây."
     },
     "makeOffer": "Trả giá",
     "makeOfferDescription": "Gửi giá bạn muốn trả cho người bán. Họ sẽ được thông báo và có thể chấp nhận hoặc từ chối.",
@@ -1090,7 +1092,9 @@
       "onlySave": "Chỉ lưu lại. Bạn có thể thiết lập cho mượn sau.",
       "whatNext": "Bạn muốn làm gì với món này?",
       "moreVehicle": "Thêm thông tin về xe (không bắt buộc)",
-      "onlySaveVehicle": "Chỉ lưu lại"
+      "onlySaveVehicle": "Chỉ lưu lại",
+      "business": "Tôi bán hoặc cho mượn với tư cách doanh nghiệp",
+      "businessHint": "Luật yêu cầu doanh nghiệp nêu rõ điều này. Để trống nếu bạn là cá nhân."
     },
     "my": {
       "badge": "Chợ của bạn",
@@ -1778,7 +1782,9 @@
     "account_unblocked": "Tài khoản của bạn đã được mở khóa",
     "profile_cleaned": "Chúng tôi đã xóa một phần hồ sơ của bạn. Lý do: {{reason}}",
     "admin_role": "Quản trị viên của trang web đã thay đổi",
-    "invite_reward": "Người bạn mời đã tham gia. Bạn có {{days}} ngày quảng bá miễn phí."
+    "invite_reward": "Người bạn mời đã tham gia. Bạn có {{days}} ngày quảng bá miễn phí.",
+    "report_resolved": "Chúng tôi đã xử lý nội dung bạn báo cáo. Cảm ơn bạn.",
+    "report_dismissed": "Chúng tôi đã xem nội dung bạn báo cáo và nó không vi phạm quy tắc. Bạn không đồng ý? Hãy viết cho chúng tôi."
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",

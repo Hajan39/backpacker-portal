@@ -90,7 +90,9 @@ once they are switched on. The owner keeps the agreements with them (Article 28)
 
 - Terms name the operator, its contact point and its role: members make contracts
   with each other.
-- Whoever sells as a business says so. Buyers must see it before they decide.
+- Whoever sells or lends as a business says so in the form of the advert
+  (`listings.seller_business`). The advert shows it, and what it means for the
+  rights of the buyer. An advert from before says nothing until it is saved.
 - Paid placement is marked wherever it changes the order, and the terms describe
   the order of results.
 - Before a payment the buyer sees the full price, what they get, the right to
@@ -107,7 +109,7 @@ once they are switched on. The owner keeps the agreements with them (Article 28)
 - Everything a member publishes has a Report button. A guest can write through
   the contact page.
 - A person decides. The one whose content is hidden or account blocked gets the
-  reason and can object.
+  reason and can object. The one who reported it learns the decision.
 - Never state in a text a check that nobody does.
 
 The Digital Services Act has more duties for large platforms. Micro and small

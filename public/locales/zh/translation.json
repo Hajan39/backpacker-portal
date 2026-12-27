@@ -1000,7 +1000,9 @@
       "makeNewOffer": "重新出价",
       "signInToOffer": "登录后出价",
       "title": "刊登详情",
-      "photo": "照片 {{number}}"
+      "photo": "照片 {{number}}",
+      "sellerBusiness": "以商家身份出售。你享有消费者权利。",
+      "sellerPrivate": "个人卖家。向商家购买时享有的权利（如14天内退货）在此不适用。"
     },
     "makeOffer": "我要出价",
     "makeOfferDescription": "向卖家提交你的出价。卖家会收到通知，并可接受或拒绝。",
@@ -1090,7 +1092,9 @@
       "onlySave": "仅保存。之后可以再设置出借。",
       "whatNext": "你想怎么处理它？",
       "moreVehicle": "更多车辆信息（选填）",
-      "onlySaveVehicle": "仅保存"
+      "onlySaveVehicle": "仅保存",
+      "business": "我以商家身份出售或出借",
+      "businessHint": "法律要求商家说明这一点。如果你是个人，请留空。"
     },
     "my": {
       "badge": "你的市场",
@@ -1778,7 +1782,9 @@
     "account_unblocked": "你的账号已解封",
     "profile_cleaned": "我们删除了你个人资料的一部分。原因：{{reason}}",
     "admin_role": "网站管理员有变动",
-    "invite_reward": "您邀请的朋友已参与。您有 {{days}} 天免费推广。"
+    "invite_reward": "您邀请的朋友已参与。您有 {{days}} 天免费推广。",
+    "report_resolved": "你举报的内容我们已经处理，谢谢。",
+    "report_dismissed": "我们查看了你举报的内容，它没有违反规则。如果你不同意，请写信给我们。"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",

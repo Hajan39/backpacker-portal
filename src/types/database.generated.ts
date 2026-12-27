@@ -1675,6 +1675,7 @@ export type Database = {
           id: string;
           owner_id: string;
           photos: string[] | null;
+          seller_business: boolean | null;
           status: string | null;
           title: string;
           updated_at: string | null;
@@ -1688,6 +1689,7 @@ export type Database = {
           id?: string;
           owner_id: string;
           photos?: string[] | null;
+          seller_business?: boolean | null;
           status?: string | null;
           title: string;
           updated_at?: string | null;
@@ -1700,6 +1702,7 @@ export type Database = {
           id?: string;
           owner_id?: string;
           photos?: string[] | null;
+          seller_business?: boolean | null;
           status?: string | null;
           title?: string;
           updated_at?: string | null;
