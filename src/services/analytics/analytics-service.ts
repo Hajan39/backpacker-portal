@@ -38,6 +38,20 @@ const consentState = (analytics: boolean) => ({
   ad_personalization: "denied",
 });
 
+/** Google's cookies go when the visitor takes the consent back. */
+function forgetVisitor(): void {
+  const { hostname } = window.location;
+  for (const cookie of document.cookie.split("; ")) {
+    const [name] = cookie.split("=");
+    if (name.startsWith("_ga")) {
+      for (const domain of ["", `; domain=.${hostname.replace("www.", "")}`]) {
+        // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is missing in Safari and Firefox
+        document.cookie = `${name}=; path=/; max-age=0${domain}`;
+      }
+    }
+  }
+}
+
 class AnalyticsService {
   private initialized = false;
   private config: GAConfig | null = null;
@@ -77,6 +91,9 @@ class AnalyticsService {
    */
   updateConsent(hasConsent: boolean): void {
     this.consentGiven = hasConsent;
+    if (!hasConsent) {
+      forgetVisitor();
+    }
     if (!(this.initialized && this.config)) {
       return;
     }

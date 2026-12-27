@@ -115,7 +115,8 @@
     "requestNewLink": "Yeni bağlantı iste",
     "resetPasswordTitle": "Şifre sıfırlama",
     "togglePasswordVisibility": "Şifreyi göster",
-    "verificationHint": "Sana bağlantı içeren bir e-posta gönderdik. Bir şey gelmezse spam klasörüne bak. Zaten hesabın varsa giriş yap veya yeni bir şifre belirle."
+    "verificationHint": "Sana bağlantı içeren bir e-posta gönderdik. Bir şey gelmezse spam klasörüne bak. Zaten hesabın varsa giriş yap veya yeni bir şifre belirle.",
+    "accountNote": "Hesap açarak koşulları kabul edersin. Verilerini hesabı yürütmek için kullanırız."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "Ne hakkında konuşmak istersin?",
       "successMessage": "Bize ulaştığın için teşekkürler! 24-48 saat içinde yanıt vereceğiz.",
       "title": "Bize yaz",
-      "errorMessage": "Mesaj gönderilemedi. Tekrar dene veya bize e-posta yaz."
+      "errorMessage": "Mesaj gönderilemedi. Tekrar dene veya bize e-posta yaz.",
+      "dataNote": "Buraya yazdıklarını yalnızca sana yanıt vermek için kullanırız."
     },
     "hero": {
       "badge": "İletişim",
@@ -286,7 +288,7 @@
     },
     "introduction": {
       "description": "Çerezler, web sitelerini ziyaret ettiğinde tarayıcında saklanan küçük metin dosyalarıdır. Daha iyi bir kullanıcı deneyimi sunmamıza ve hizmetlerimizi geliştirmemize yardımcı olur.",
-      "importance": "Çerezler BackpackerPortal'ın düzgün çalışması için önemlidir ve içeriği ihtiyaçlarına göre kişiselleştirmemize yardımcı olur.",
+      "importance": "Tarayıcında sitenin çalışması için gerekenleri saklarız. Ziyaret istatistikleri yalnızca onayınla eklenir.",
       "title": "Çerez nedir?"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "Gizlilik Politikası",
       "terms": "Kullanım Koşulları",
       "title": "Yasal Bilgiler",
-      "inEnglish": "Bu belgenin Türkçesi yok. İngilizce sürümünü görüyorsun."
+      "inEnglish": "Bu belgenin Türkçesi yok. İngilizce sürümünü görüyorsun.",
+      "operator": "Site işletmecisi"
     },
     "madeWith": "Sevgiyle yapıldı:",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "Yalnızca zorunlu",
       "customize": "Özelleştir",
       "privacyPolicy": "Gizlilik Politikası",
-      "shortDescription": "Deneyimini iyileştirmek için çerez kullanıyoruz.",
+      "shortDescription": "Onay verirsen ziyaretleri Google Analytics ile sayarız. Site bu olmadan da çalışır.",
       "dismiss": "Çerez bildirimini kapat",
       "preferences": "Çerez tercihleri",
       "save": "Tercihleri kaydet",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "Çevrimiçi özgeçmişine veya portfolyona bağlantı ver (Google Drive, Dropbox, kişisel web sitesi vb.)",
       "submit": "Başvuruyu gönder",
       "title": "İşe başvur",
-      "submitting": "Gönderiliyor..."
+      "submitting": "Gönderiliyor...",
+      "dataNote": "İlanı yayınlayan kişi mektubunu, özgeçmiş bağlantını, profilini ve e-posta adresini alır."
     },
     "categories": {
       "agriculture": "Tarım",
@@ -903,7 +907,6 @@
       "email": "E-posta adresin",
       "submit": "E-posta gönder",
       "consent": "Kaydolarak bu haftalık e-postayı almayı kabul edersin. İstediğin zaman abonelikten çıkabilirsin.",
-      "privacy": "Gizlilik politikası",
       "success": "Abone oldun. Haftada bir e-posta gönderiyoruz.",
       "already": "Bu adres zaten abone.",
       "invalid": "Geçerli bir e-posta adresi gir.",

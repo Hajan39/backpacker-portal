@@ -13,7 +13,6 @@
   "limit": "É demais por agora. Tente mais tarde.",
   "failed": "Não funcionou. Tente novamente.",
   "role": "Função",
-  "owner": "Dono",
   "viewer": "Lê",
   "editor": "Edita paradas",
   "roleHint": "Quem edita pode mudar as paradas. Título, datas, pessoas e links ficam com o dono.",

@@ -4,8 +4,31 @@ import { useLegalLanguage } from "@/components/common/legal-language-note";
 import { PageHeader } from "@/components/common/page-header";
 import { PrivacyPolicyPageSEO } from "@/components/seo/seo-wrapper";
 import { isCaptchaOn } from "@/services/auth/captcha";
+import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
+
+const LAST_UPDATED = "2026-12-26";
+const { company } = CONTACT_CONFIG;
+
+function PolicySection({ title, items }: { title: string; items: string[] }) {
+  return (
+    <section className="mb-10 max-w-4xl">
+      <h2 className="mb-4 font-semibold text-2xl text-foreground">{title}</h2>
+      {items.length === 1 ? (
+        <p className="wrap-anywhere text-muted-foreground">{items[0]}</p>
+      ) : (
+        <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
+          {items.map((item) => (
+            <li className="wrap-anywhere" key={item}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
 
 const PrivacyPolicyPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -117,6 +140,12 @@ const PrivacyPolicyPage: React.FC = () => {
       data: t("privacy.sharing.serviceProviders.data"),
       safeguards: t("privacy.sharing.serviceProviders.safeguards"),
     },
+    ...(["email", "errors", "maps", "members"] as const).map((name) => ({
+      partner: t(`privacy.sharing.${name}.title`),
+      purpose: t(`privacy.sharing.${name}.purpose`),
+      data: t(`privacy.sharing.${name}.data`),
+      safeguards: t(`privacy.sharing.${name}.safeguards`),
+    })),
     {
       partner: t("privacy.sharing.backups.title"),
       purpose: t("privacy.sharing.backups.purpose"),
@@ -173,6 +202,14 @@ const PrivacyPolicyPage: React.FC = () => {
       right: t("privacy.rights.objection.title"),
       description: t("privacy.rights.objection.description"),
     },
+    {
+      right: t("privacy.rights.withdraw.title"),
+      description: t("privacy.rights.withdraw.description"),
+    },
+    {
+      right: t("privacy.rights.complaint.title"),
+      description: t("privacy.rights.complaint.description"),
+    },
   ];
 
   return (
@@ -183,7 +220,11 @@ const PrivacyPolicyPage: React.FC = () => {
           badge={t("privacy.hero.badge")}
           description={t("privacy.hero.subtitle")}
           title={t("privacy.hero.title")}
-        />
+        >
+          <p className="mt-2 text-muted-foreground text-sm">
+            {t("privacy.lastUpdated")}: {LAST_UPDATED}
+          </p>
+        </PageHeader>
 
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           {legal.note}
@@ -196,6 +237,18 @@ const PrivacyPolicyPage: React.FC = () => {
               {t("privacy.introduction.description")}
             </p>
           </div>
+
+          <PolicySection
+            items={[
+              t("privacy.controller.text", {
+                name: company.legalName,
+                id: company.registrationNumber,
+                address: contactInfo.address.full,
+                email: contactInfo.email.privacy,
+              }),
+            ]}
+            title={t("privacy.controller.title")}
+          />
 
           {/* Privacy Principles */}
           <div className="mb-10">
@@ -268,6 +321,19 @@ const PrivacyPolicyPage: React.FC = () => {
             </div>
           </div>
 
+          <PolicySection
+            items={(
+              ["contract", "consent", "interest", "law", "required"] as const
+            ).map((name) => t(`privacy.basis.${name}`))}
+            title={t("privacy.basis.title")}
+          />
+          <PolicySection
+            items={(
+              ["account", "alerts", "contact", "statistics"] as const
+            ).map((name) => t(`privacy.keeping.${name}`))}
+            title={t("privacy.keeping.title")}
+          />
+
           {/* Data Sharing */}
           <div className="mb-10">
             <h2 className="mb-4 font-semibold text-2xl text-foreground">
@@ -319,6 +385,11 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
           </div>
 
+          <PolicySection
+            items={[t("privacy.transfers.text")]}
+            title={t("privacy.transfers.title")}
+          />
+
           {/* User Rights */}
           <div className="mb-10">
             <h2 className="mb-4 font-semibold text-2xl text-foreground">
@@ -341,6 +412,16 @@ const PrivacyPolicyPage: React.FC = () => {
             </div>
           </div>
 
+          <PolicySection
+            items={[
+              t("privacy.rights.how", { email: contactInfo.email.privacy }),
+              t("privacy.more.automated"),
+              t("privacy.more.others"),
+              t("privacy.more.changes"),
+            ]}
+            title={t("privacy.more.title")}
+          />
+
           {/* Contact Information */}
           <div className="mx-auto max-w-2xl text-center">
             <div className="rounded-lg border border-border bg-primary-soft shadow-xs">
@@ -362,7 +443,7 @@ const PrivacyPolicyPage: React.FC = () => {
                   </p>
                   <p>
                     <strong>{t("privacy.contact.address")}:</strong>{" "}
-                    {contactInfo.address.cityCountry}
+                    {contactInfo.address.full}
                   </p>
                 </div>
               </div>

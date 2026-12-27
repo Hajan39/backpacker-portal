@@ -15,6 +15,7 @@ import { ContentCard } from "@/components/common/content-card";
 import { PageHeader } from "@/components/common/page-header";
 import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
 import { CookiesPageSEO } from "@/components/seo/seo-wrapper";
+import { OPEN_COOKIE_SETTINGS } from "@/services/gdpr/gdpr-service";
 import { BROWSER_STORAGE } from "@/settings/browser-storage";
 import { generateId } from "@/utils/utils";
 
@@ -22,7 +23,7 @@ const CookiesPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const lastUpdated = "2026-12-25";
+  const lastUpdated = "2026-12-26";
 
   const cookieTypes = [
     {
@@ -54,16 +55,7 @@ const CookiesPage: React.FC = () => {
   ];
 
   const manageCookies = () => {
-    // Otevřeme cookie banner pro správu cookies
-    const cookieBanner = document.querySelector("[data-cookie-banner]");
-    if (cookieBanner) {
-      // Scroll na cookie banner
-      cookieBanner.scrollIntoView({ behavior: "smooth" });
-    } else {
-      // Fallback: zobrazíme toast nebo navigujeme na settings
-      // Můžeme také otevřít modal nebo navigovat na settings
-      navigate({ to: "/me/settings" });
-    }
+    window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS));
   };
 
   const handleContactSupport = () => {

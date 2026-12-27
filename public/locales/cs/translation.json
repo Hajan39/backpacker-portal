@@ -115,7 +115,8 @@
     "requestNewLink": "Poslat nový odkaz",
     "resetPasswordTitle": "Obnovení hesla",
     "togglePasswordVisibility": "Zobrazit heslo",
-    "verificationHint": "Poslali jsme vám e-mail s odkazem. Pokud nic nepřijde, podívejte se do spamu. Pokud už účet máte, přihlaste se nebo si zvolte nové heslo."
+    "verificationHint": "Poslali jsme vám e-mail s odkazem. Pokud nic nepřijde, podívejte se do spamu. Pokud už účet máte, přihlaste se nebo si zvolte nové heslo.",
+    "accountNote": "Založením účtu přijímáte podmínky. Vaše údaje používáme k vedení účtu."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "O čem se chcete bavit?",
       "successMessage": "Děkujeme, že jste nás kontaktovali! Odpovíme vám do 24–48 hodin.",
       "title": "Napište nám",
-      "errorMessage": "Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo nám napište e-mail."
+      "errorMessage": "Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo nám napište e-mail.",
+      "dataNote": "Co sem napíšete, použijeme jen k odpovědi."
     },
     "hero": {
       "badge": "Kontakt",
@@ -313,7 +315,7 @@
     },
     "introduction": {
       "description": "Cookies jsou malé textové soubory, které se ukládají do vašeho prohlížeče při návštěvě webových stránek. Pomáhají nám poskytovat lepší uživatelský zážitek a zlepšovat naše služby.",
-      "importance": "Cookies jsou důležité pro správné fungování BackpackerPortalu a pomáhají nám personalizovat obsah podle vašich potřeb.",
+      "importance": "Do vašeho prohlížeče ukládáme to, co web potřebuje k provozu. Statistika návštěv se přidá jen s vaším souhlasem.",
       "title": "Co jsou cookies?"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "Zásady ochrany osobních údajů",
       "terms": "Podmínky použití",
       "title": "Právní informace",
-      "inEnglish": "Tento dokument je zobrazen v angličtině."
+      "inEnglish": "Tento dokument je zobrazen v angličtině.",
+      "operator": "Provozovatel"
     },
     "madeWith": "Vytvořeno s",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "Pouze nezbytné",
       "customize": "Přizpůsobit",
       "privacyPolicy": "Zásady ochrany osobních údajů",
-      "shortDescription": "Cookies nám pomáhají web vylepšovat.",
+      "shortDescription": "S vaším souhlasem počítáme návštěvy pomocí Google Analytics. Web funguje i bez toho.",
       "dismiss": "Zavřít lištu cookies",
       "preferences": "Nastavení cookies",
       "save": "Uložit nastavení",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "Vložte odkaz na svůj online životopis nebo portfolio (Google Drive, Dropbox, vlastní web atd.)",
       "submit": "Odeslat přihlášku",
       "title": "Odpovědět na nabídku",
-      "submitting": "Odesílám..."
+      "submitting": "Odesílám...",
+      "dataNote": "Kdo práci zveřejnil, dostane váš dopis, odkaz na životopis, profil a e-mailovou adresu."
     },
     "categories": {
       "agriculture": "Zemědělství",
@@ -906,7 +910,6 @@
       "email": "Váš e-mail",
       "submit": "Posílat",
       "consent": "Přihlášením souhlasíte se zasíláním tohoto týdenního e-mailu. Odhlásit se můžete kdykoli.",
-      "privacy": "Zásady ochrany osobních údajů",
       "success": "Jste přihlášeni. Píšeme jednou týdně.",
       "already": "Tato adresa už odběr má.",
       "invalid": "Zadejte platnou e-mailovou adresu.",
@@ -1341,7 +1344,7 @@
           "pages": "Navštívené stránky",
           "preferences": "Preference a nastavení"
         },
-        "purpose": "Pro zlepšení našich služeb, personalizaci vašeho zážitku a analýzu používání platformy",
+        "purpose": "Abychom viděli, co funguje a co lidé hledají, a aby byl web bezpečný",
         "title": "Údaje o používání"
       },
       "road": {
@@ -1370,7 +1373,7 @@
       "title": "Zásady ochrany osobních údajů"
     },
     "introduction": {
-      "description": "BackpackerPortal (dále jen „my“) se zavazuje chránit vaše soukromí a osobní údaje. Tyto zásady ochrany osobních údajů vysvětlují, jak shromažďujeme, používáme, chráníme a sdílíme vaše informace při používání naší platformy.",
+      "description": "Tato stránka říká, kdo na BackpackerPortalu používá vaše osobní údaje, k čemu, jak dlouho, kdo další je dostane a co s tím můžete udělat.",
       "title": "Úvod"
     },
     "principles": {
@@ -1379,8 +1382,8 @@
         "title": "Uchovávání dat"
       },
       "globalCompliance": {
-        "description": "Jsme v souladu s GDPR, CCPA a dalšími platnými zákony o ochraně dat po celém světě.",
-        "title": "Globální soulad"
+        "description": "Řídíme se GDPR a českými zákony a stejná práva dáváme všem, ať žijí kdekoli.",
+        "title": "Stejná pravidla pro všechny"
       },
       "minimalData": {
         "description": "Shromažďujeme pouze data, která jsou nezbytná pro poskytování našich služeb.",
@@ -1425,14 +1428,23 @@
         "description": "Máte právo omezit zpracování svých osobních údajů za určitých okolností.",
         "title": "Právo na omezení"
       },
-      "title": "Vaše práva"
+      "title": "Vaše práva",
+      "how": "Stáhnout si údaje a smazat účet můžete v nastavení. S čímkoli dalším napište na {{email}}. Odpovíme do jednoho měsíce a nic to nestojí.",
+      "withdraw": {
+        "title": "Právo odvolat souhlas",
+        "description": "Co jste povolili, můžete kdykoli odmítnout, a to stejně snadno."
+      },
+      "complaint": {
+        "title": "Právo podat stížnost",
+        "description": "Můžete si stěžovat u Úřadu pro ochranu osobních údajů (Pplk. Sochora 27, 170 00 Praha 7, uoou.gov.cz) nebo u úřadu v zemi, kde žijete."
+      }
     },
     "sharing": {
       "analytics": {
-        "data": "Anonymizovaná údaje o používání",
-        "purpose": "Pro analýzu používání platformy a zlepšení služeb",
-        "safeguards": "Anonymizace dat, zásady ochrany soukromí",
-        "title": "Analytičtí partneři"
+        "data": "Navštívené stránky, přibližné místo, zařízení a prohlížeč pod náhodným číslem",
+        "purpose": "Počítání návštěv, abychom věděli, co lidé používají",
+        "safeguards": "Jen s vaším souhlasem, reklamní funkce jsou vypnuté",
+        "title": "Google Analytics"
       },
       "legal": {
         "data": "Osobní informace podle požadavků zákona",
@@ -1447,10 +1459,10 @@
         "safeguards": "Kopie se šifruje před odesláním a leží v soukromém úložišti. Vercel ji uchovává, ale nemá klíč, kterým by ji přečetl. Používáme ji jen k obnově."
       },
       "serviceProviders": {
-        "data": "Osobní informace, údaje o používání",
-        "purpose": "Pro poskytování a údržbu našich služeb",
-        "safeguards": "Smluvní dohody, dohody o zpracování dat",
-        "title": "Poskytovatelé služeb"
+        "data": "Co na webu zadáte, IP adresa",
+        "purpose": "Databáze, přihlašování, soubory a provoz webu",
+        "safeguards": "Podmínky zpracování osobních údajů, šifrované spojení",
+        "title": "Supabase a Vercel"
       },
       "table": {
         "data": "Sdílená data",
@@ -1464,7 +1476,61 @@
         "purpose": "Pro rozlišení lidí od robotů při přihlášení, registraci a obnově hesla",
         "data": "IP adresa, technické údaje o prohlížeči a zařízení",
         "safeguards": "Načítá se jen při odeslání některého z těchto formulářů"
+      },
+      "email": {
+        "title": "Resend",
+        "purpose": "Odesílání e-mailů",
+        "data": "E-mailová adresa a text zprávy",
+        "safeguards": "Podmínky zpracování osobních údajů"
+      },
+      "errors": {
+        "title": "Sentry",
+        "purpose": "Hledání chyb na webu",
+        "data": "Popis chyby, adresa stránky, prohlížeč, číslo vašeho účtu. Žádné jméno, e-mail ani zprávy",
+        "safeguards": "Co v adrese následuje za #, se před odesláním odstraní"
+      },
+      "maps": {
+        "title": "OpenStreetMap",
+        "purpose": "Obrázky mapy, když si nějakou otevřete",
+        "data": "IP adresa a část mapy, na kterou se díváte",
+        "safeguards": "O vašem účtu se nic neposílá"
+      },
+      "members": {
+        "title": "Ostatní členové",
+        "purpose": "Co zveřejníte nebo jim pošlete",
+        "data": "Inzeráty a veřejný profil vidí všichni. Když odpovíte na nabídku práce, dostane ten, kdo ji zveřejnil, i vaši e-mailovou adresu",
+        "safeguards": "O tom, co zveřejníte, rozhodujete vy"
       }
+    },
+    "lastUpdated": "Naposledy aktualizováno",
+    "controller": {
+      "title": "Kdo za údaje odpovídá",
+      "text": "Správcem vašich osobních údajů je {{name}}, IČO {{id}}, {{address}}, který provozuje BackpackerPortal. Pište na {{email}}."
+    },
+    "basis": {
+      "title": "Co nás k použití údajů opravňuje",
+      "contract": "Smlouva, kterou uzavíráte založením účtu (čl. 6 odst. 1 písm. b) GDPR): váš účet a vše, co s ním děláte, tedy inzeráty, odpovědi na práci, zprávy, spolujízdy, zápůjčky a cesty.",
+      "consent": "Váš souhlas (čl. 6 odst. 1 písm. a) GDPR): statistika návštěv, nabídky práce e-mailem a oznámení ve vašem zařízení. Odvolat ho můžete kdykoli: statistiku na stránce Cookies, e-maily odkazem v každém z nich, oznámení v nastavení. Co proběhlo předtím, zůstává v souladu se zákonem.",
+      "interest": "Náš oprávněný zájem na tom, aby web fungoval a byl bezpečný (čl. 6 odst. 1 písm. f) GDPR): ochrana před zneužitím, hlášení chyb, moderování, zálohy, mapy a odpovědi na to, co nám napíšete. Proti tomu můžete vznést námitku.",
+      "law": "Povinnosti, které nám ukládá zákon (čl. 6 odst. 1 písm. c) GDPR): oznámení o nezákonném obsahu, žádosti úřadů a doklady o platbách.",
+      "required": "K účtu je potřeba e-mailová adresa. Vše ostatní je na vás, bez toho vám jen některé části webu nebudou fungovat."
+    },
+    "keeping": {
+      "title": "Jak dlouho údaje uchováváme",
+      "account": "Účet a co jste přidali: dokud ho nesmažete. Udělat to můžete v nastavení. Co zůstává potom a jak dlouho, je napsané výše u jednotlivých druhů údajů.",
+      "alerts": "Nabídky práce e-mailem: dokud se neodhlásíte. Pak si adresu necháváme jen proto, abychom na ni už nepsali. Na požádání ji smažeme.",
+      "contact": "Co nám napíšete: do vyřízení a po dobu, kdy by o tom mohl vzniknout spor, nejdéle tři roky.",
+      "statistics": "Statistika návštěv: cookies Google Analytics platí dva roky, nebo dokud souhlas neodvoláte."
+    },
+    "transfers": {
+      "title": "Mimo Evropskou unii",
+      "text": "Některé firmy v tabulce jsou ze Spojených států a údaje tam mohou zpracovávat. Opírají se o Rámec EU–USA pro ochranu osobních údajů nebo o standardní smluvní doložky Evropské komise. Chcete-li vědět víc o některé z nich, napište nám."
+    },
+    "more": {
+      "title": "Co je dobré vědět",
+      "automated": "Žádný stroj o vás nerozhoduje tak, aby to mělo právní nebo podobně závažné následky.",
+      "others": "Pokud zadáváte údaje o někom jiném, třeba nouzový kontakt, dejte mu o tom vědět předem.",
+      "changes": "Když se tato stránka změní způsobem, který se vás dotkne, dáme členům vědět e-mailem nebo na webu."
     }
   },
   "profile": {
@@ -1585,32 +1651,32 @@
       "title": "Duševní vlastnictví"
     },
     "introduction": {
-      "description": "Tyto podmínky použití (dále jen „Podmínky“) upravují vaše používání platformy BackpackerPortal a všech souvisejících služeb. Používáním našich služeb s těmito podmínkami souhlasíte.",
-      "important": "Důležité: Tyto Podmínky představují právně závaznou dohodu mezi vámi a BackpackerPortal. Před používáním našich služeb si je prosím pečlivě přečtěte.",
+      "description": "Tyto podmínky použití (dále jen „Podmínky“) jsou dohodou mezi vámi a provozovatelem BackpackerPortalu. Přijímáte je založením účtu.",
+      "important": "Většinu webu si můžete prohlížet bez účtu. Pravidla o obsahu a chování platí pro každého, kdo web používá.",
       "title": "Úvod"
     },
     "liability": {
-      "description": "BackpackerPortal neodpovídá za škody vzniklé používáním našich služeb, zejména za:",
+      "description": "V mezích zákona BackpackerPortal neodpovídá za škodu, kterou způsobí zejména:",
       "items": {
-        "dataLoss": "Ztrátu nebo poškození dat",
-        "indirect": "Nepřímé nebo následné škody",
-        "thirdParty": "Jednání třetích stran nebo partnerů",
-        "userContent": "Obsah vytvořený jinými uživateli",
-        "technical": "Technické problémy nebo přerušení služby"
+        "dataLoss": "Ztráta dat, od kterých jste si mohli nechat kopii",
+        "indirect": "Obchod mezi členy, ze kterého sejde",
+        "thirdParty": "Jednání jiných lidí nebo firem",
+        "userContent": "Obsah, který přidali členové, dokud se nedozvíme, že je nezákonný",
+        "technical": "Výpadky služby, kterým jsme nemohli zabránit"
       },
       "title": "Omezení odpovědnosti"
     },
     "updates": {
-      "description": "Tyto podmínky můžeme čas od času aktualizovat. O podstatných změnách vás budeme informovat e-mailem nebo na platformě. Pokračováním v používání služeb souhlasíte s aktualizovanými podmínkami.",
+      "description": "Podmínky můžeme změnit, když se změní web, zákon nebo ceny služeb, které používáme. Členům to oznámíme e-mailem nebo na webu nejméně 30 dnů předem. Pokud nesouhlasíte, můžete účet před změnou smazat, jinak pro vás nové Podmínky od toho dne platí.",
       "title": "Změny podmínek"
     },
     "sections": {
       "acceptance": {
         "age": "Musíte být starší 18 let nebo mít souhlas rodičů",
-        "changes": "Souhlasíte s tím, že podmínky mohou být změněny",
+        "changes": "Jak se Podmínky mohou měnit, popisujeme na konci této stránky",
         "legal": "Musíte mít právo uzavírat právní závazky",
         "title": "Přijetí podmínek",
-        "usage": "Používáním BackpackerPortal souhlasíte s těmito podmínkami"
+        "usage": "Tyto Podmínky přijímáte založením účtu"
       },
       "allowed": {
         "communication": "Komunikace s ostatními uživateli",
@@ -1622,20 +1688,20 @@
         "gearLending": "Půjčování vybavení. Dohoda vzniká jen mezi dvěma členy, my její stranou nejsme a žádná platba, kauce ani pojištění přes nás nejde"
       },
       "disclaimer": {
-        "accuracy": "Nezaručujeme přesnost informací od uživatelů",
-        "damages": "Neneseme odpovědnost za nepřímé škody",
-        "service": "Služby poskytujeme „tak, jak jsou“, bez záruky",
+        "accuracy": "Za to, co členové napíšou, odpovídají oni. Nekontrolujeme každý inzerát, proto si důležité věci ověřte, než zaplatíte nebo vyrazíte",
+        "service": "Děláme vše pro to, aby web běžel, ale nemůžeme slíbit, že bude vždy fungovat bez výpadku a bez chyb",
         "thirdParty": "Neodpovídáme za jednání třetích stran",
-        "title": "Vyloučení odpovědnosti"
+        "title": "Vyloučení odpovědnosti",
+        "limits": "Nic v těchto Podmínkách neomezuje naši odpovědnost za újmu na životě a zdraví, za škodu způsobenou úmyslně nebo hrubou nedbalostí ani práva, která zákon dává spotřebitelům"
       },
       "governingLaw": {
-        "courts": "Veškeré spory budou řešit příslušné soudy České republiky, pokud vám kogentní předpisy na ochranu spotřebitele nepřiznávají jiná práva",
-        "law": "Tyto Podmínky se řídí právem České republiky bez ohledu na kolizní normy",
+        "courts": "Spory rozhodují české soudy, pokud vám zákon nedovoluje obrátit se na soud v místě, kde žijete",
+        "law": "Tyto Podmínky se řídí českým právem. Pokud jste spotřebitel a žijete v jiné zemi, ochrana podle jejích zákonů vám zůstává",
         "title": "Rozhodné právo a příslušnost soudů"
       },
       "misc": {
-        "assignment": "Tyto Podmínky nesmíte postoupit bez našeho souhlasu; my je můžeme postoupit v souvislosti s fúzí, akvizicí nebo prodejem aktiv",
-        "changes": "O podstatných změnách těchto Podmínek vás budeme informovat předem; dalším používáním po datu účinnosti je přijímáte",
+        "assignment": "Pokud web převezme někdo jiný, přejdou tyto Podmínky na něj. Dáme vám to vědět předem a účet můžete smazat",
+        "changes": "Změnu těchto Podmínek oznámíme nejméně 30 dnů předem",
         "severability": "Pokud se některé ustanovení ukáže jako neplatné nebo nevymahatelné, zbývající ustanovení zůstávají v plné platnosti a účinnosti",
         "title": "Ostatní ustanovení"
       },
@@ -1655,11 +1721,11 @@
         "violence": "Násilí, nenávist nebo diskriminace"
       },
       "termination": {
-        "data": "Vaše data budou smazána do 30 dnů",
-        "inactive": "Neaktivní účty mohou být deaktivovány",
+        "data": "Vaše údaje pak z webu hned zmizí. Co zůstává, proč a jak dlouho, najdete v Zásadách ochrany osobních údajů",
         "title": "Ukončení účtu",
         "violation": "Můžeme ukončit účet při porušení podmínek",
-        "requestByEmail": "O smazání účtu můžete požádat e-mailem na {{email}}"
+        "requestByEmail": "O smazání účtu můžete požádat e-mailem na {{email}}",
+        "yourself": "Účet můžete kdykoli smazat v nastavení"
       },
       "ugc": {
         "ownership": "Vlastnictví obsahu, který zveřejníte, vám zůstává; zveřejněním nám udělujete nevýhradní, celosvětovou a bezúplatnou licenci k jeho hostování, ukládání, rozmnožování a zobrazování za účelem provozu a zlepšování služby",
@@ -1670,7 +1736,7 @@
       "userObligations": {
         "content": "Neposílat nevhodný nebo nezákonný obsah",
         "legal": "Neporušovat zákony nebo práva třetích stran",
-        "respectful": "Chovat se respektuplně k ostatním uživatelům",
+        "respectful": "Chovat se k ostatním uživatelům s respektem",
         "security": "Chránit své přihlašovací údaje",
         "title": "Povinnosti uživatelů",
         "truthful": "Poskytovat pravdivé a přesné informace"
@@ -1683,6 +1749,29 @@
         "refused": "Nepřijímáme zejména reklamu na nezákonné zboží a služby, hazard, půjčky, nabídky práce, za kterou má uchazeč platit, a klamavé nabídky",
         "removal": "Reklamu můžeme odmítnout nebo stáhnout, pokud porušuje tyto podmínky nebo zákon",
         "privacy": "Zadavatelům nepředáváme osobní údaje členů a do reklam nevkládáme cizí měřicí kódy"
+      },
+      "operator": {
+        "title": "Kdo web provozuje a co dělá",
+        "who": "BackpackerPortal provozuje {{name}}, IČO {{id}}, {{address}}",
+        "contact": "Členové i úřady mohou psát česky nebo anglicky na {{email}}. Je to naše jednotné kontaktní místo podle nařízení o digitálních službách",
+        "role": "Provozujeme místo, kde se lidé potkávají a inzerují. Smlouvy o práci, prodeji, zápůjčce nebo jízdě vznikají mezi členy a my jejich stranou nejsme",
+        "sellers": "Kdo prodává nebo půjčuje jako podnikatel, musí to v inzerátu uvést. Když jednáte se soukromou osobou, pravidla na ochranu spotřebitele, třeba vrácení zboží do 14 dnů, neplatí",
+        "order": "Inzeráty a práce řadíme od nejnovějších, pokud si nezvolíte jiné pořadí. Zvýhodněné inzeráty stojí první a jsou označené"
+      },
+      "moderation": {
+        "title": "Nahlášení a rozhodování o obsahu",
+        "report": "Obsah, který je nezákonný nebo porušuje tyto Podmínky, nahlaste tlačítkem Nahlásit vedle něj. Bez účtu nám napište přes stránku s kontaktem: uveďte, kde obsah je, co je na něm špatně a jak se vám můžeme ozvat",
+        "decision": "O nahlášeném obsahu rozhoduje člověk, ne stroj. Můžeme obsah skrýt, smazat fotky nebo účet na čas či natrvalo zablokovat",
+        "reason": "Koho se rozhodnutí týká, dostane oznámení s důvodem",
+        "appeal": "Pokud nesouhlasíte, napište nám do šesti měsíců. Věc znovu posoudíme a zdarma odpovíme. Na soud se můžete obrátit kdykoli",
+        "danger": "Když něco nasvědčuje tomu, že je ohrožen něčí život nebo bezpečí, oznámíme to policii"
+      },
+      "consumers": {
+        "title": "Když si od nás koupíte službu",
+        "price": "Web je zdarma. Pokud je něco placené, uvidíte celou cenu před objednáním",
+        "withdrawal": "Jako spotřebitel můžete od smlouvy do 14 dnů odstoupit bez udání důvodu. Pokud nás požádáte, abychom začali dřív, zaplatíte už poskytnutou část. Jakmile je služba poskytnutá celá, právo zaniká",
+        "complaints": "Když služba nefunguje, jak má, napište na {{email}}. Reklamaci vyřídíme do 30 dnů",
+        "adr": "Pokud se nedohodneme, může se spotřebitel obrátit na Českou obchodní inspekci (adr.coi.gov.cz), která spor řeší mimosoudně"
       }
     }
   },

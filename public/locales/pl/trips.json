@@ -13,7 +13,6 @@
   "limit": "Na razie to za dużo. Spróbuj później.",
   "failed": "Nie udało się. Spróbuj ponownie.",
   "role": "Rola",
-  "owner": "Właściciel",
   "viewer": "Czyta",
   "editor": "Edytuje przystanki",
   "roleHint": "Kto edytuje, może zmieniać przystanki. Tytuł, daty, osoby i linki należą do właściciela.",

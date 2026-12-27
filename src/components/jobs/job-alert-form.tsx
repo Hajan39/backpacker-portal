@@ -1,8 +1,8 @@
-import { Link } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
 import { CheckCircle2, Mail } from "lucide-react";
 import { type FormEvent, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { DataNote } from "@/components/common/data-note";
 import { FIELD_CLASS } from "@/components/jobs/job-filters";
 import { categoryLabel, perkLabel } from "@/components/jobs/labels";
 import { analyticsService } from "@/services/analytics/analytics-service";
@@ -142,18 +142,12 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
         </p>
       )}
       {!done && (
-        <p className="mt-2 text-muted-foreground text-xs">
+        <DataNote className="mt-2">
           {t(
             "jobs.alert.consent",
             "By signing up you agree to receive this weekly email. You can unsubscribe at any time."
-          )}{" "}
-          <Link
-            className="font-medium text-primary underline underline-offset-2"
-            to="/legal/privacy-policy"
-          >
-            {t("jobs.alert.privacy", "Privacy policy")}
-          </Link>
-        </p>
+          )}
+        </DataNote>
       )}
     </section>
   );

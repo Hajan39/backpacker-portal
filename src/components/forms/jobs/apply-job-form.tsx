@@ -3,6 +3,7 @@ import { JobsService } from "@services/jobs/jobs-service";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { DataNote } from "@/components/common/data-note";
 import { ErrorMessage } from "@/components/common/error-message";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -127,6 +128,8 @@ export function ApplyJobForm({
           {t("jobs.apply.resumeUrlHint")}
         </p>
       </div>
+
+      <DataNote>{t("jobs.apply.dataNote")}</DataNote>
 
       {error && <ErrorMessage message={error} />}
 

@@ -1,6 +1,7 @@
 import { CheckCircle2, Mail } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { DataNote } from "@/components/common/data-note";
 import { Button } from "@/components/ui/button";
 import { analyticsService } from "@/services/analytics/analytics-service";
 import {
@@ -93,6 +94,11 @@ export function NewsletterSignup() {
           </form>
         )}
       </div>
+      {!done && (
+        <DataNote className="mt-3 text-night-muted md:text-right">
+          {t("jobs.alert.consent")}
+        </DataNote>
+      )}
       {status === "error" && (
         <p className="mt-2 text-night-accent text-xs">
           {t("newsletter.error", "Please enter a valid email and try again.")}

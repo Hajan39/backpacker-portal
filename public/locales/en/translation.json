@@ -115,7 +115,8 @@
     "requestNewLink": "Request a new link",
     "resetPasswordTitle": "Reset password",
     "togglePasswordVisibility": "Show password",
-    "verificationHint": "We have sent you an e-mail with a link. If nothing arrives, look in your spam folder. If you already have an account, sign in or choose a new password."
+    "verificationHint": "We have sent you an e-mail with a link. If nothing arrives, look in your spam folder. If you already have an account, sign in or choose a new password.",
+    "accountNote": "By creating an account you accept the terms. We use your data to run the account."
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "What would you like to discuss?",
       "successMessage": "Thank you for contacting us! We'll respond within 24-48 hours.",
       "title": "Write to Us",
-      "errorMessage": "Failed to send the message. Please try again or write to us by e-mail."
+      "errorMessage": "Failed to send the message. Please try again or write to us by e-mail.",
+      "dataNote": "We use what you write here only to answer you."
     },
     "hero": {
       "badge": "Contact",
@@ -313,7 +315,7 @@
     },
     "introduction": {
       "description": "Cookies are small text files that are stored in your browser when you visit websites. They help us provide a better user experience and improve our services.",
-      "importance": "Cookies are important for the proper functioning of BackpackerPortal and help us personalize content according to your needs.",
+      "importance": "We store in your browser what the site needs to work. Visit statistics are added only with your consent.",
       "title": "What are cookies?"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "Privacy Policy",
       "terms": "Terms of Service",
       "title": "Legal Information",
-      "inEnglish": "This document is shown in English."
+      "inEnglish": "This document is shown in English.",
+      "operator": "Operator"
     },
     "madeWith": "Made with",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "Essential Only",
       "customize": "Customize",
       "privacyPolicy": "Privacy Policy",
-      "shortDescription": "We use cookies to improve your experience.",
+      "shortDescription": "With your consent we count visits using Google Analytics. The site works without it.",
       "dismiss": "Dismiss cookie banner",
       "preferences": "Cookie preferences",
       "save": "Save preferences",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "Provide a link to your online resume or portfolio (Google Drive, Dropbox, personal website, etc.)",
       "submit": "Submit Application",
       "title": "Apply for Job",
-      "submitting": "Submitting..."
+      "submitting": "Submitting...",
+      "dataNote": "The person who published the job gets your letter, the CV link, your profile and your e-mail address."
     },
     "categories": {
       "agriculture": "Agriculture",
@@ -903,7 +907,6 @@
       "email": "Your email",
       "submit": "Email me",
       "consent": "By signing up you agree to receive this weekly email. You can unsubscribe at any time.",
-      "privacy": "Privacy Policy",
       "success": "You're subscribed. We email once a week.",
       "already": "This address is already subscribed.",
       "invalid": "Enter a valid email address.",
@@ -1338,7 +1341,7 @@
           "pages": "Pages visited",
           "preferences": "Preferences and settings"
         },
-        "purpose": "To improve our services, personalize your experience, and analyze platform usage",
+        "purpose": "To see what works and what people look for, and to keep the site safe",
         "title": "Usage Data"
       },
       "road": {
@@ -1367,7 +1370,7 @@
       "title": "Privacy Policy"
     },
     "introduction": {
-      "description": "BackpackerPortal (hereinafter 'we', 'us', 'our') is committed to protecting your privacy and personal data. This privacy policy explains how we collect, use, protect and share your information when using our platform.",
+      "description": "This page says who uses your personal data on BackpackerPortal, what for, for how long, who else gets them and what you can do about it.",
       "title": "Introduction"
     },
     "principles": {
@@ -1376,8 +1379,8 @@
         "title": "Data Retention"
       },
       "globalCompliance": {
-        "description": "We comply with GDPR, CCPA, and other applicable data protection laws worldwide.",
-        "title": "Global Compliance"
+        "description": "We follow the GDPR and Czech law, and give the same rights to everybody, wherever they live.",
+        "title": "One rule for everybody"
       },
       "minimalData": {
         "description": "We only collect data that is necessary for providing our services.",
@@ -1422,14 +1425,23 @@
         "description": "You have the right to restrict the processing of your personal data in certain circumstances.",
         "title": "Right to Restriction"
       },
-      "title": "Your Rights"
+      "title": "Your Rights",
+      "how": "You can download your data and delete your account in Settings. For anything else write to {{email}}; we answer within one month and it costs nothing.",
+      "withdraw": {
+        "title": "Right to take consent back",
+        "description": "What you agreed to, you can refuse at any time, as easily as you agreed."
+      },
+      "complaint": {
+        "title": "Right to complain",
+        "description": "You can complain to the Czech Office for Personal Data Protection (Pplk. Sochora 27, 170 00 Praha 7, uoou.gov.cz) or to the authority in the country where you live."
+      }
     },
     "sharing": {
       "analytics": {
-        "data": "Anonymized usage data",
-        "purpose": "To analyze platform usage and improve services",
-        "safeguards": "Data anonymization, privacy policies",
-        "title": "Analytics Partners"
+        "data": "Pages visited, approximate place, device and browser under a random number",
+        "purpose": "Counting visits, so that we know what people use",
+        "safeguards": "Only with your consent, features for advertising are off",
+        "title": "Google Analytics"
       },
       "legal": {
         "data": "Personal information as required by law",
@@ -1444,10 +1456,10 @@
         "safeguards": "Encrypted before it is sent, in private storage. Vercel stores the copy but has no key to read it. We use it only for restoring."
       },
       "serviceProviders": {
-        "data": "Personal information, usage data",
-        "purpose": "To provide and maintain our services",
-        "safeguards": "Contractual agreements, data processing agreements",
-        "title": "Service Providers"
+        "data": "What you enter on the site, IP address",
+        "purpose": "Database, sign-in, files and running the site",
+        "safeguards": "Terms on processing personal data, encrypted connection",
+        "title": "Supabase and Vercel"
       },
       "table": {
         "data": "Data Shared",
@@ -1461,7 +1473,61 @@
         "purpose": "To tell people from robots when signing in, registering or resetting a password",
         "data": "IP address, technical data about the browser and device",
         "safeguards": "Loaded only when one of these forms is sent"
+      },
+      "email": {
+        "title": "Resend",
+        "purpose": "Sending e-mails",
+        "data": "E-mail address and text of the message",
+        "safeguards": "Terms on processing personal data"
+      },
+      "errors": {
+        "title": "Sentry",
+        "purpose": "Finding errors on the site",
+        "data": "Description of the error, address of the page, browser, number of your account. No name, e-mail address or messages",
+        "safeguards": "What follows # in an address is removed before sending"
+      },
+      "maps": {
+        "title": "OpenStreetMap",
+        "purpose": "Pictures of the map, when you open one",
+        "data": "IP address and the part of the map you look at",
+        "safeguards": "Nothing about your account is sent"
+      },
+      "members": {
+        "title": "Other members",
+        "purpose": "What you publish or send to them",
+        "data": "Adverts and a public profile are for everybody. When you apply for a job, whoever published it also gets your e-mail address",
+        "safeguards": "You decide what you publish"
       }
+    },
+    "lastUpdated": "Last updated",
+    "controller": {
+      "title": "Who is responsible",
+      "text": "The controller of your personal data is {{name}}, company ID {{id}}, {{address}}, who runs BackpackerPortal. Write to {{email}}."
+    },
+    "basis": {
+      "title": "What allows us to use the data",
+      "contract": "The contract you enter by creating an account (Article 6(1)(b) GDPR): your account and everything you do with it, such as adverts, applications, messages, rides, loans and trips.",
+      "consent": "Your consent (Article 6(1)(a) GDPR): visit statistics, job alerts by e-mail and notifications on your device. You can take it back at any time: statistics on the Cookies page, alerts through the link in every e-mail, notifications in Settings. What happened before stays lawful.",
+      "interest": "Our legitimate interest in a site that works and is safe (Article 6(1)(f) GDPR): protection against abuse, error reports, moderation, backups, maps and answers to what you write to us. You can object to this.",
+      "law": "Duties the law gives us (Article 6(1)(c) GDPR): reports of illegal content, requests of authorities and records of payments.",
+      "required": "An account needs an e-mail address. Everything else is up to you; without it some parts of the site will not work for you."
+    },
+    "keeping": {
+      "title": "How long we keep the data",
+      "account": "Your account and what you added: until you delete it. You can do that in Settings. What stays afterwards and for how long is written above at each kind of data.",
+      "alerts": "Job alerts: until you unsubscribe. After that we keep the address only so that we know not to write to it; ask us and we will delete it.",
+      "contact": "What you write to us: until it is settled and for as long as a dispute about it could follow, at most three years.",
+      "statistics": "Visit statistics: the cookies of Google Analytics last two years, or until you take the consent back."
+    },
+    "transfers": {
+      "title": "Outside the European Union",
+      "text": "Some of the companies in the table are from the United States and may process data there. They rely on the EU–US Data Privacy Framework or on the standard contractual clauses of the European Commission. Write to us if you want to know more about a particular one."
+    },
+    "more": {
+      "title": "Good to know",
+      "automated": "No machine makes decisions about you that would have legal or similarly serious effects.",
+      "others": "If you enter data about somebody else, such as an emergency contact, tell them first.",
+      "changes": "When this page changes in a way that matters to you, we will tell members by e-mail or on the site."
     }
   },
   "profile": {
@@ -1582,32 +1648,32 @@
       "title": "Intellectual Property"
     },
     "introduction": {
-      "description": "These terms of use (hereinafter referred to as 'Terms') regulate your use of the BackpackerPortal platform and all related services. By using our services, you agree to these terms.",
-      "important": "Important: These Terms constitute a legally binding agreement between you and BackpackerPortal. Please read them carefully before using our services.",
+      "description": "These terms of use (the “Terms”) are the agreement between you and whoever runs BackpackerPortal. You accept them when you create an account.",
+      "important": "You can read most of the site without an account. The rules on content and conduct apply to everybody who uses it.",
       "title": "Introduction"
     },
     "liability": {
-      "description": "BackpackerPortal is not liable for damages resulting from the use of our services, including but not limited to:",
+      "description": "Within the limits of the law, BackpackerPortal is not liable for damage caused in particular by:",
       "items": {
-        "dataLoss": "Loss or damage to data",
-        "indirect": "Indirect or consequential damages",
-        "thirdParty": "Actions of third parties or partners",
-        "userContent": "Content created by other users",
-        "technical": "Technical issues or service interruptions"
+        "dataLoss": "Loss of data that you could have kept a copy of",
+        "indirect": "A deal between members that falls through",
+        "thirdParty": "Actions of other people or companies",
+        "userContent": "Content that members added, until we learn that it is illegal",
+        "technical": "Breaks in the service that we could not prevent"
       },
       "title": "Limitation of Liability"
     },
     "updates": {
-      "description": "We may update these terms from time to time. We will inform you about significant changes by email or on the platform. By continuing to use the services, you agree to the updated terms.",
+      "description": "We can change these Terms when the site, the law or the prices of what we use change. We tell members by e-mail or on the site at least 30 days ahead. If you do not agree, you can delete your account before the change; otherwise the new Terms apply to you from that day.",
       "title": "Terms updates"
     },
     "sections": {
       "acceptance": {
         "age": "You must be over 18 years old or have parental consent",
-        "changes": "You agree that terms may be changed",
+        "changes": "How the Terms can change is described at the end of this page",
         "legal": "You must have the right to enter into legal obligations",
         "title": "Acceptance of terms",
-        "usage": "By using BackpackerPortal you agree to these terms"
+        "usage": "You accept these Terms when you create an account"
       },
       "allowed": {
         "communication": "Communication with other users",
@@ -1619,20 +1685,20 @@
         "gearLending": "Lending and borrowing gear. The agreement is between the two members only; we are not a party to it, and no payment, deposit or insurance goes through us"
       },
       "disclaimer": {
-        "accuracy": "We do not guarantee the accuracy of user information",
-        "damages": "We are not liable for indirect damages",
-        "service": "We provide services 'as is' without warranty",
+        "accuracy": "Members are responsible for what they write. We do not check every advert, so check important things yourself before you pay or travel",
+        "service": "We do our best to keep the site running, but cannot promise that it will always work without a break or an error",
         "thirdParty": "We are not responsible for third-party actions",
-        "title": "Disclaimer"
+        "title": "Disclaimer",
+        "limits": "Nothing in these Terms limits our liability for harm to life or health, for damage caused on purpose or by gross negligence, or the rights that the law gives to consumers"
       },
       "governingLaw": {
-        "courts": "Any disputes will be resolved by the competent courts of the Czech Republic unless mandatory consumer laws grant you different rights",
-        "law": "These Terms are governed by the laws of the Czech Republic, without regard to conflict of law principles",
+        "courts": "Disputes are decided by Czech courts, unless the law lets you go to a court where you live",
+        "law": "These Terms are governed by Czech law. If you are a consumer living in another country, you keep the protection that its law gives you",
         "title": "Governing law & jurisdiction"
       },
       "misc": {
-        "assignment": "You may not assign these Terms without our consent; we may assign them in connection with a merger, acquisition, or sale of assets",
-        "changes": "We will notify you of material changes to these Terms in advance; continued use after the effective date constitutes acceptance",
+        "assignment": "If somebody else takes over the site, these Terms pass to them. We will tell you beforehand, and you can delete your account",
+        "changes": "We announce a change of these Terms at least 30 days ahead",
         "severability": "If any provision is found invalid or unenforceable, the remaining provisions remain in full force and effect",
         "title": "Miscellaneous"
       },
@@ -1652,11 +1718,11 @@
         "violence": "Violence, hatred or discrimination"
       },
       "termination": {
-        "data": "Your data will be deleted within 30 days",
-        "inactive": "Inactive accounts may be deactivated",
+        "data": "Your data then disappear from the site at once. What stays, why and for how long is in the Privacy Policy",
         "title": "Account termination",
         "violation": "We may terminate account for terms violation",
-        "requestByEmail": "You can request account deletion by email to {{email}}"
+        "requestByEmail": "You can request account deletion by email to {{email}}",
+        "yourself": "You can delete your account at any time in Settings"
       },
       "ugc": {
         "ownership": "You retain ownership of content you post; by posting you grant us a non-exclusive, worldwide, royalty-free license to host, store, reproduce, and display it for the purpose of operating and improving the service",
@@ -1680,6 +1746,29 @@
         "refused": "In particular, we do not accept advertising for unlawful goods and services, gambling, loans, jobs that applicants have to pay for, or misleading offers",
         "removal": "We can refuse or take down an advertisement that breaks these terms or the law",
         "privacy": "We do not give advertisers personal data of members and do not put outside tracking codes into advertisements"
+      },
+      "operator": {
+        "title": "Who runs the site and what it does",
+        "who": "BackpackerPortal is run by {{name}}, company ID {{id}}, {{address}}",
+        "contact": "Members and authorities can write to {{email}} in Czech or English. It is our single point of contact under the Digital Services Act",
+        "role": "We run a place where people meet and advertise. Contracts on work, sales, loans and rides arise between the members, and we are not a party to them",
+        "sellers": "Whoever sells or lends as a business has to say so in the advert. When you deal with a private person, the rules that protect consumers, such as returning goods within 14 days, do not apply",
+        "order": "Adverts and jobs are ordered from the newest, unless you choose another order. Promoted adverts stand first and are marked"
+      },
+      "moderation": {
+        "title": "Reports and decisions about content",
+        "report": "Report content that is illegal or breaks these Terms with the Report button next to it. Without an account, write to us through the contact page: say where it is, why it is wrong and how we can reach you",
+        "decision": "Reports are read and decided by a person, not a machine. We can hide content, delete photos, or block an account for a time or for good",
+        "reason": "Whoever is affected gets a notice with the reason",
+        "appeal": "If you disagree, write to us within six months. We look at the matter again and answer free of charge. You can also go to court at any time",
+        "danger": "When something suggests that somebody’s life or safety is in danger, we tell the police"
+      },
+      "consumers": {
+        "title": "When you buy a service from us",
+        "price": "The site is free. If something is paid, you see the full price before you order",
+        "withdrawal": "As a consumer you can withdraw from the contract within 14 days without giving a reason. If you ask us to start sooner, you pay for the part already provided; once the service is provided in full, the right ends",
+        "complaints": "Write to {{email}} when a service does not work as it should. We settle the complaint within 30 days",
+        "adr": "If we do not agree, a consumer can ask the Czech Trade Inspection Authority (Česká obchodní inspekce, adr.coi.gov.cz) to settle the dispute out of court"
       }
     }
   },

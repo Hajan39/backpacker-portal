@@ -115,7 +115,8 @@
     "requestNewLink": "申请新链接",
     "resetPasswordTitle": "重置密码",
     "togglePasswordVisibility": "显示密码",
-    "verificationHint": "我们已向你发送一封带链接的邮件。如果没有收到，请查看垃圾邮件。如果你已有账号，请登录或设置新密码。"
+    "verificationHint": "我们已向你发送一封带链接的邮件。如果没有收到，请查看垃圾邮件。如果你已有账号，请登录或设置新密码。",
+    "accountNote": "创建账户即表示你接受条款。我们使用你的数据来管理账户。"
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "你想聊些什么？",
       "successMessage": "感谢你的来信！我们会在 24-48 小时内回复。",
       "title": "给我们写信",
-      "errorMessage": "消息发送失败。请重试或给我们发送电子邮件。"
+      "errorMessage": "消息发送失败。请重试或给我们发送电子邮件。",
+      "dataNote": "你在这里写的内容只用于回复你。"
     },
     "hero": {
       "badge": "联系我们",
@@ -286,7 +288,7 @@
     },
     "introduction": {
       "description": "Cookie 是你访问网站时存储在浏览器中的小型文本文件，帮助我们提供更好的使用体验并改进服务。",
-      "importance": "Cookie 对 BackpackerPortal 的正常运行十分重要，也帮助我们按你的需求个性化内容。",
+      "importance": "我们在你的浏览器中保存网站运行所需的内容。只有经你同意才会加入访问统计。",
       "title": "什么是 Cookie？"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "隐私政策",
       "terms": "服务条款",
       "title": "法律信息",
-      "inEnglish": "本文件没有中文版本，当前显示英文版本。"
+      "inEnglish": "本文件没有中文版本，当前显示英文版本。",
+      "operator": "运营者"
     },
     "madeWith": "用心打造",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "仅必要项",
       "customize": "自定义",
       "privacyPolicy": "隐私政策",
-      "shortDescription": "我们使用 Cookie 来改善你的使用体验。",
+      "shortDescription": "经你同意，我们用 Google Analytics 统计访问量。不同意也能正常使用本站。",
       "dismiss": "关闭 Cookie 提示",
       "preferences": "Cookie 偏好设置",
       "save": "保存偏好",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "提供在线简历或作品集的链接（Google Drive、Dropbox、个人网站等）",
       "submit": "提交申请",
       "title": "申请工作",
-      "submitting": "提交中..."
+      "submitting": "提交中...",
+      "dataNote": "发布职位的人会收到你的求职信、简历链接、个人资料和电子邮箱地址。"
     },
     "categories": {
       "agriculture": "农业",
@@ -903,7 +907,6 @@
       "email": "你的邮箱",
       "submit": "发给我",
       "consent": "订阅即表示你同意接收这封每周邮件。你可以随时退订。",
-      "privacy": "隐私政策",
       "success": "订阅成功。我们每周发送一次邮件。",
       "already": "该邮箱已订阅。",
       "invalid": "请输入有效的邮箱地址。",

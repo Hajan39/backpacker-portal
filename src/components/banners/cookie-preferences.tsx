@@ -6,15 +6,20 @@ import type { CookieConsents } from "@/services/gdpr/gdpr-service";
 type OptionalConsent = "analytics";
 
 type CookiePreferencesProps = {
+  /** What was chosen before; false when nothing was. */
+  analytics: boolean;
   onSave: (consents: CookieConsents) => void;
 };
 
 /** Per-category choice shown inside the cookie banner. */
-export function CookiePreferences({ onSave }: CookiePreferencesProps) {
+export function CookiePreferences({
+  analytics,
+  onSave,
+}: CookiePreferencesProps) {
   const { t } = useTranslation();
   const id = useId();
   const [choice, setChoice] = useState<Record<OptionalConsent, boolean>>({
-    analytics: false,
+    analytics,
   });
 
   const categories: { key: OptionalConsent; label: string }[] = [

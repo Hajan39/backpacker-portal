@@ -13,7 +13,6 @@
   "limit": "Şimdilik bu çok fazla. Lütfen daha sonra dene.",
   "failed": "Olmadı. Lütfen yeniden dene.",
   "role": "Rol",
-  "owner": "Sahip",
   "viewer": "Okur",
   "editor": "Durakları düzenler",
   "roleHint": "Düzenleyen kişi durakları değiştirebilir. Başlık, tarihler, kişiler ve bağlantılar sahibinde kalır.",

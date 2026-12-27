@@ -13,7 +13,6 @@
   "limit": "Per ora è troppo. Riprova più tardi.",
   "failed": "Non ha funzionato. Riprova.",
   "role": "Ruolo",
-  "owner": "Proprietario",
   "viewer": "Legge",
   "editor": "Modifica le tappe",
   "roleHint": "Chi modifica può cambiare le tappe. Titolo, date, persone e link restano al proprietario.",

@@ -5,7 +5,11 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { analyticsService } from "@/services/analytics/analytics-service";
-import { type CookieConsents, gdprService } from "@/services/gdpr/gdpr-service";
+import {
+  type CookieConsents,
+  gdprService,
+  OPEN_COOKIE_SETTINGS,
+} from "@/services/gdpr/gdpr-service";
 import { CookiePreferences } from "./cookie-preferences";
 
 const CookieBanner: React.FC = () => {
@@ -14,6 +18,7 @@ const CookieBanner: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [loading, setLoading] = useState(true);
   const [showPreferences, setShowPreferences] = useState(false);
+  const [analytics, setAnalytics] = useState(false);
 
   // Re-check consent whenever auth state changes
   useEffect(() => {
@@ -36,6 +41,17 @@ const CookieBanner: React.FC = () => {
     };
 
     checkConsent();
+  }, []);
+
+  // Taking consent back has to be as easy as giving it, also for guests.
+  useEffect(() => {
+    const open = async () => {
+      setAnalytics((await gdprService.getConsent())?.analytics ?? false);
+      setShowPreferences(true);
+      setIsVisible(true);
+    };
+    window.addEventListener(OPEN_COOKIE_SETTINGS, open);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, open);
   }, []);
 
   const handleAcceptAll = useCallback(async (): Promise<void> => {
@@ -77,6 +93,7 @@ const CookieBanner: React.FC = () => {
       try {
         await gdprService.saveConsent(consents);
         analyticsService.updateConsent(consents.analytics);
+        setShowPreferences(false);
         setIsVisible(false);
       } catch (error) {
         console.error("Failed to save cookie consent:", error);
@@ -127,12 +144,18 @@ const CookieBanner: React.FC = () => {
           {t("gdpr.cookieBanner.customize", "Customize")}
         </button>
       </p>
-      {showPreferences && <CookiePreferences onSave={handleSavePreferences} />}
+      {showPreferences && (
+        <CookiePreferences
+          analytics={analytics}
+          onSave={handleSavePreferences}
+        />
+      )}
       <div className="grid grid-cols-2 gap-2">
         <Button
-          className="h-10 rounded-xl bg-primary hover:bg-primary-hover"
+          className="h-10 rounded-xl"
           onClick={handleAcceptAll}
           size="sm"
+          variant="outline"
         >
           {t("gdpr.cookieBanner.acceptAll", "Accept all")}
         </Button>

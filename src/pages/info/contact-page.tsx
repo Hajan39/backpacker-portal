@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { DataNote } from "@/components/common/data-note";
 import { PageHeader } from "@/components/common/page-header";
 import { ContactPageSEO } from "@/components/seo/seo-wrapper";
 import { ContactService } from "@/services/contact/contact-service";
@@ -34,11 +35,6 @@ const ContactPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (!(formData.name && formData.email && formData.message)) {
-      showError("Please fill in all required fields");
-      return;
-    }
 
     setLoading(true);
 
@@ -266,6 +262,7 @@ const ContactPage: React.FC = () => {
                     <Send className="mr-2 h-4 w-4" />
                     {t("contact.form.send", "Send Message")}
                   </Button>
+                  <DataNote>{t("contact.form.dataNote")}</DataNote>
                 </form>
               </div>
               <Card className="mt-8 scroll-mt-24" id="advertising">
@@ -310,7 +307,8 @@ const ContactPage: React.FC = () => {
                 <div className="space-y-4">
                   {contactInfo.map((info) => (
                     <div
-                      className="group relative flex items-start gap-4 rounded-xl border border-border bg-card p-4 shadow-xs transition-all hover:border-primary-line"
+                      className="group relative flex scroll-mt-24 items-start gap-4 rounded-xl border border-border bg-card p-4 shadow-xs transition-all hover:border-primary-line"
+                      id={info.id === "address" ? "operator" : undefined}
                       key={info.id}
                     >
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-text transition-all">

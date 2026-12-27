@@ -13,7 +13,6 @@
   "limit": "C'est trop pour le moment. Réessaie plus tard.",
   "failed": "Cela n'a pas marché. Réessaie.",
   "role": "Rôle",
-  "owner": "Propriétaire",
   "viewer": "Lit",
   "editor": "Modifie les étapes",
   "roleHint": "Qui modifie peut changer les étapes. Le titre, les dates, les personnes et les liens restent au propriétaire.",

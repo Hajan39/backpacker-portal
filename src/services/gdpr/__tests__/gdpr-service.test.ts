@@ -47,10 +47,10 @@ function mockAuthUser(userId = "user-123"): void {
   });
 }
 
-function setLocalConsent(consents: CookieConsents): void {
+function setLocalConsent(consents: CookieConsents, date = new Date()): void {
   localStorage.setItem(
     LOCALSTORAGE_KEY,
-    JSON.stringify({ consents, timestamp: new Date().toISOString() })
+    JSON.stringify({ consents, timestamp: date.toISOString() })
   );
 }
 
@@ -70,7 +70,7 @@ const mockDbSettings = (consents: CookieConsents) => ({
   allow_communications: false,
   created_at: null,
   updated_at: null,
-  last_updated: null,
+  last_updated: new Date(Date.now() - 86_400_000).toISOString(),
 });
 
 beforeEach(() => {
@@ -385,5 +385,44 @@ describe("gdprService.getPrivacySettings", () => {
     await expect(
       gdprService.getPrivacySettings("user-123")
     ).rejects.toThrow("Failed to get privacy settings: Permission denied");
+  });
+});
+
+describe("how long an answer lasts", () => {
+  const monthsAgo = (months: number) =>
+    new Date(Date.now() - months * 30.5 * 86_400_000);
+
+  it("asks a guest again after a year", async () => {
+    mockGuest();
+    setLocalConsent(allAccepted, monthsAgo(11));
+    expect(await gdprService.getConsent()).toEqual(allAccepted);
+    setLocalConsent(allAccepted, monthsAgo(13));
+    expect(await gdprService.getConsent()).toBeNull();
+  });
+
+  it("asks a member again after a year", async () => {
+    mockAuthUser();
+    mockSingle.mockResolvedValue({
+      data: {
+        ...mockDbSettings(allAccepted),
+        last_updated: monthsAgo(13).toISOString(),
+      },
+      error: null,
+    });
+    expect(await gdprService.getConsent()).toBeNull();
+  });
+
+  it("keeps a refusal that the database did not get", async () => {
+    mockAuthUser();
+    mockSingle.mockResolvedValue({
+      data: {
+        ...mockDbSettings(allAccepted),
+        last_updated: monthsAgo(1).toISOString(),
+      },
+      error: null,
+    });
+    mockUpsert.mockResolvedValue({ error: { message: "offline" } });
+    await gdprService.saveConsent(essentialOnly);
+    expect(await gdprService.getConsent()).toEqual(essentialOnly);
   });
 });

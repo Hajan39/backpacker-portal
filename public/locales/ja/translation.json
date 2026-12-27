@@ -115,7 +115,8 @@
     "requestNewLink": "新しいリンクをリクエスト",
     "resetPasswordTitle": "パスワードの再設定",
     "togglePasswordVisibility": "パスワードを表示",
-    "verificationHint": "リンクを記載したメールをお送りしました。届かない場合は迷惑メールフォルダをご確認ください。すでにアカウントをお持ちの場合は、ログインするか新しいパスワードを設定してください。"
+    "verificationHint": "リンクを記載したメールをお送りしました。届かない場合は迷惑メールフォルダをご確認ください。すでにアカウントをお持ちの場合は、ログインするか新しいパスワードを設定してください。",
+    "accountNote": "アカウントを作成すると規約に同意したことになります。データはアカウントの運営に使います。"
   },
   "brand": {
     "name": "Backpacker Portal"
@@ -240,7 +241,8 @@
       "subjectPlaceholder": "ご用件をご記入ください",
       "successMessage": "お問い合わせありがとうございます！24〜48時間以内に返信いたします。",
       "title": "お問い合わせフォーム",
-      "errorMessage": "メッセージを送信できませんでした。もう一度試すか、メールでご連絡ください。"
+      "errorMessage": "メッセージを送信できませんでした。もう一度試すか、メールでご連絡ください。",
+      "dataNote": "ここに書かれた内容は、返信のためだけに使います。"
     },
     "hero": {
       "badge": "お問い合わせ",
@@ -286,7 +288,7 @@
     },
     "introduction": {
       "description": "Cookieとは、ウェブサイトを訪れた際にブラウザに保存される小さなテキストファイルです。使いやすさの向上やサービスの改善に役立ちます。",
-      "importance": "CookieはBackpackerPortalが正しく動作するために重要で、ニーズに合わせたコンテンツの提供にも役立ちます。",
+      "importance": "サイトの動作に必要なものをブラウザに保存します。訪問の統計は同意がある場合だけ加わります。",
       "title": "Cookieとは？"
     },
     "management": {
@@ -498,7 +500,8 @@
       "privacy": "プライバシーポリシー",
       "terms": "利用規約",
       "title": "法的情報",
-      "inEnglish": "この文書の日本語版はありません。英語版を表示しています。"
+      "inEnglish": "この文書の日本語版はありません。英語版を表示しています。",
+      "operator": "運営者"
     },
     "madeWith": "心を込めて",
     "quickLinks": {
@@ -517,7 +520,7 @@
       "acceptEssential": "必須のみ",
       "customize": "カスタマイズ",
       "privacyPolicy": "プライバシーポリシー",
-      "shortDescription": "利便性向上のためにCookieを使用しています。",
+      "shortDescription": "同意をいただいた場合、Google Analyticsで訪問数を数えます。同意がなくてもサイトは使えます。",
       "dismiss": "Cookieバナーを閉じる",
       "preferences": "Cookieの設定",
       "save": "設定を保存",
@@ -712,7 +715,8 @@
       "resumeUrlHint": "オンラインの履歴書やポートフォリオへのリンクを入力してください（Google Drive、Dropbox、個人サイトなど）",
       "submit": "応募する",
       "title": "求人に応募",
-      "submitting": "送信中..."
+      "submitting": "送信中...",
+      "dataNote": "応募の手紙、履歴書のリンク、プロフィール、メールアドレスは求人を掲載した人に届きます。"
     },
     "categories": {
       "agriculture": "農業",
@@ -903,7 +907,6 @@
       "email": "メールアドレス",
       "submit": "メールで受け取る",
       "consent": "登録すると、この週1回のメールの受信に同意したことになります。配信はいつでも停止できます。",
-      "privacy": "プライバシーポリシー",
       "success": "登録しました。週に1回メールをお送りします。",
       "already": "このアドレスはすでに登録されています。",
       "invalid": "有効なメールアドレスを入力してください。",

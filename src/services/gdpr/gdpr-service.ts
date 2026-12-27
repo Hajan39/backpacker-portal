@@ -22,16 +22,40 @@ export type CookieConsents = {
 
 const LOCALSTORAGE_KEY = "cookie_consents";
 
+/** Ask again after a year, as the Czech data protection office advises. */
+const CONSENT_LASTS_MS = 365 * 86_400_000;
+const isOld = (date: string | null | undefined) =>
+  !date || Date.now() - Date.parse(date) > CONSENT_LASTS_MS;
+
+/** Event of the window that opens the cookie banner with the present choice. */
+export const OPEN_COOKIE_SETTINGS = "open-cookie-settings";
+
 function getLocalConsent(): CookieConsents | null {
   try {
     const stored = localStorage.getItem(LOCALSTORAGE_KEY);
     if (!stored) {
       return null;
     }
-    const data = JSON.parse(stored) as { consents: CookieConsents };
-    return data.consents ?? null;
+    const data = JSON.parse(stored) as {
+      consents: CookieConsents;
+      timestamp?: string;
+    };
+    return isOld(data.timestamp) ? null : (data.consents ?? null);
   } catch {
     return null;
+  }
+}
+
+/** Refused in this browser after `date`. */
+function refusedSince(date: string | null): boolean {
+  try {
+    const stored = JSON.parse(localStorage.getItem(LOCALSTORAGE_KEY) ?? "null");
+    return (
+      stored?.consents?.analytics === false &&
+      Date.parse(stored.timestamp) > Date.parse(date ?? "1970-01-01")
+    );
+  } catch {
+    return false;
   }
 }
 
@@ -112,7 +136,15 @@ export const gdprService = {
       if (userId) {
         const settings = await gdprService.getPrivacySettings(userId);
         if (settings) {
-          return mapSettingsToConsents(settings);
+          const date = settings.last_updated ?? settings.updated_at;
+          if (isOld(date)) {
+            return null;
+          }
+          const consents = mapSettingsToConsents(settings);
+          // A refusal that did not reach the database counts all the same.
+          return refusedSince(date)
+            ? { ...consents, analytics: false }
+            : consents;
         }
       }
 
