@@ -313,6 +313,54 @@ export const SOURCES = {
     title: "Transport WA: Overseas and interstate visitors",
     url: "https://www.transport.wa.gov.au/licensing/drivers-licence/visit-move-wa/visiting-overseas-interstate",
   },
+  nzFreedom: {
+    title: "Department of Conservation: Freedom camping",
+    url: "https://www.doc.govt.nz/parks-and-recreation/places-to-stay/stay-at-a-campsite/freedom-camping/",
+  },
+  nzSelfContained: {
+    title: "MBIE: What the freedom camping changes mean for campers",
+    url: "https://www.mbie.govt.nz/dmsdocument/18066-freedom-camping-fact-sheet-freedom-campers",
+  },
+  nzWalk: {
+    title: "New Zealand Police: Plan My Walk",
+    url: "https://www.police.govt.nz/node/65002",
+  },
+  parkWellington: {
+    title: "Wellington City Council: PayMyPark smartphone app",
+    url: "https://wellington.govt.nz/parking-roads-and-transport/parking/city-street-parking/paymypark-smartphone-app",
+  },
+  parkChristchurch: {
+    title: "Christchurch City Council: Parking meters and app",
+    url: "https://ccc.govt.nz/transport/getting-around/parking/parkingmeters",
+  },
+  parkAuckland: {
+    title: "Auckland Transport: Ways to pay for parking",
+    url: "https://at.govt.nz/driving-and-parking/paying-for-parking",
+  },
+  parkBrisbane: {
+    title: "Brisbane City Council: Parking meters and fees",
+    url: "https://www.brisbane.qld.gov.au/transport-and-parking/parking/parking-meters-and-fees",
+  },
+  parkCairns: {
+    title: "Cairns Regional Council: EasyPark app",
+    url: "https://www.cairns.qld.gov.au/water-waste-roads/parking/easy-park-app",
+  },
+  parkGeelong: {
+    title: "City of Greater Geelong: EasyPark app",
+    url: "https://www.geelongcity.vic.gov.au/services/parking/easypark-app",
+  },
+  auFuel: {
+    title: "ACCC: Fuel price monitoring",
+    url: "https://www.accc.gov.au/consumers/petrol-and-fuel/fuel-price-monitoring-during-the-current-middle-eastern-conflict",
+  },
+  auEmergencyApp: {
+    title: "Triple Zero: Emergency Plus app",
+    url: "https://emergencyapp.triplezero.gov.au/",
+  },
+  nswHazards: {
+    title: "NSW Rural Fire Service: Hazards Near Me NSW",
+    url: "https://www.rfs.nsw.gov.au/news-and-media/stay-up-to-date/hazards-near-me-nsw",
+  },
 } as const;
 
 export type SourceId = keyof typeof SOURCES;
@@ -2036,6 +2084,148 @@ const buyingCar: Guide = {
   ],
 };
 
+const APPS_CHECKED_ON = "2026-12-27";
+const BOTH_COUNTRIES = "Australia and New Zealand";
+
+const apps: Guide = {
+  slug: "road-trip-apps-australia-new-zealand",
+  title: "Useful apps for a road trip in Australia and New Zealand",
+  description:
+    "Apps for finding a campsite, paying for parking, comparing fuel prices and getting help on a road trip in Australia and New Zealand.",
+  summary:
+    "Which apps to use on a road trip in Australia and New Zealand: campsites (CamperMate, WikiCamps, Park4Night), parking by city, fuel prices by state, emergencies, hiking, offline maps and shared costs.",
+  published: APPS_CHECKED_ON,
+  updated: APPS_CHECKED_ON,
+  answer: [
+    p(
+      "**Before you drive off, install an app for campsites and one for fuel prices. In Australia add Emergency Plus.** Parking apps differ from city to city, so wait until you know where you will stop. Nobody pays us for the links here."
+    ),
+  ],
+  sections: [
+    section(
+      "campsites",
+      "Where to sleep",
+      table(
+        ["App", "Where it works", "What it is good for"],
+        [
+          [
+            "CamperMate",
+            BOTH_COUNTRIES,
+            "Campsites, holiday parks and places for freedom camping, also toilets and drinking water.",
+          ],
+          [
+            "[WikiCamps](https://www.wikicamps.com.au/)",
+            "Australia and New Zealand, each with its own app",
+            "Works without a signal. You pay for it once.",
+          ],
+          [
+            "[Park4Night](https://park4night.com/en)",
+            "Many countries, best known in Europe",
+            "Places added by drivers, with photos and reviews. Use without a signal is a paid extra.",
+          ],
+          [
+            "Rankers Camping NZ",
+            "New Zealand",
+            "Reviews, for a second opinion before you drive there.",
+          ],
+        ]
+      ),
+      p(
+        "An app shows where others have slept, not where you are allowed to. In New Zealand a vehicle counts as self-contained only with a green warrant, and its toilet has to be fixed in place. Some areas ban camping even then, so read the signs and [the rules of the Department of Conservation](https://www.doc.govt.nz/parks-and-recreation/places-to-stay/stay-at-a-campsite/freedom-camping/).",
+        "nzFreedom",
+        "nzSelfContained"
+      )
+    ),
+    section(
+      "parking",
+      "Paying for parking",
+      table(
+        ["City", "App"],
+        [
+          ["Auckland", "AC Parking, formerly AT Park"],
+          ["Wellington", "PayMyPark"],
+          ["Christchurch", "PayMyPark"],
+          ["Brisbane", "CellOPark, PayStay"],
+          ["Cairns", "EasyPark"],
+          ["Geelong", "EasyPark"],
+        ],
+        "parkAuckland",
+        "parkWellington",
+        "parkChristchurch",
+        "parkBrisbane",
+        "parkCairns",
+        "parkGeelong"
+      ),
+      p(
+        "Elsewhere the sign at the parking place tells you which app to use. Install it only from the official app store. Wellington warns of text messages that pretend to come from PayMyPark, and the app adds a small fee to the price.",
+        "parkWellington"
+      )
+    ),
+    section(
+      "fuel",
+      "Fuel prices",
+      p(
+        "In New Zealand people use Gaspy. Drivers report the prices themselves, so some of them are wrong. In Australia it depends on the state:"
+      ),
+      table(
+        ["State", "Where to look"],
+        [
+          ["New South Wales", "FuelCheck, app and website"],
+          ["Australian Capital Territory", "FuelCheck, website"],
+          ["Victoria", "Service Victoria, app"],
+          ["Queensland", "Private apps such as PetrolSpy or MotorMouth"],
+          ["Western Australia", "FuelWatch, app and website"],
+          ["South Australia", "RAA, app and website"],
+          ["Tasmania", "FuelCheck TAS, app and website"],
+          ["Northern Territory", "MyFuel NT, website"],
+        ],
+        "auFuel"
+      )
+    ),
+    section(
+      "safety",
+      "When something goes wrong",
+      ul(
+        [
+          "[Emergency Plus](https://emergencyapp.triplezero.gov.au/) is a free app of the Australian emergency services. It shows where you are, so that you can read it out when you call 000.",
+          "[Hazards Near Me NSW](https://www.rfs.nsw.gov.au/news-and-media/stay-up-to-date/hazards-near-me-nsw) warns of bush fires, floods and storms in New South Wales. For the other states look up the service of that state.",
+          "[Plan My Walk](https://www.mountainsafety.org.nz/about-plan-my-walk/) helps you plan a hike in New Zealand and shows warnings for the track and the weather. It does not call for help.",
+        ],
+        "auEmergencyApp",
+        "nswHazards",
+        "nzWalk"
+      ),
+      p(
+        "In the outback and in the mountains there is often no signal. Tell somebody where you are going, and read [the emergency numbers and official pages](/safety) before you leave."
+      )
+    ),
+    section(
+      "other",
+      "Maps, money and company",
+      ul([
+        "Organic Maps works without a signal once you have downloaded the area. Google Maps can save an area too.",
+        "Splitwise keeps track of who paid for fuel and food.",
+        "This site has [shared rides](/rides), [gear to borrow](/marketplace/rentals) and [a budget calculator](/tools/budget).",
+      ])
+    ),
+  ],
+  faq: [
+    faq(
+      "Which app finds free places to camp?",
+      "CamperMate and WikiCamps show them in both countries. Check the sign when you arrive, because the council or the park sets the rules and can change them."
+    ),
+    faq(
+      "Do I need a parking app?",
+      "Often a card is enough. In Brisbane the meters take cards but no cash, and some zones can be paid only by app.",
+      "parkBrisbane"
+    ),
+  ],
+  jobs: [
+    { href: "/jobs/in/australia", label: "All travel jobs in Australia" },
+    { href: "/jobs/in/new-zealand", label: "Jobs in New Zealand" },
+  ],
+};
+
 export const GUIDES: Guide[] = [
   australia,
   newZealand,
@@ -2047,6 +2237,7 @@ export const GUIDES: Guide[] = [
   scams,
   ski,
   buyingCar,
+  apps,
 ];
 
 export function findGuide(slug: string): Guide | undefined {
@@ -2080,6 +2271,21 @@ export const LABELS = {
   noSources: "This guide is practical advice and quotes no official figures.",
   disclaimer:
     "This is general information, not migration, tax or legal advice. Rules change; the official page decides.",
+} as const;
+
+/**
+ * The operator's own book. It exists in Czech only, so only Czech readers see
+ * it, and the label says that it is an advert.
+ */
+export const OWN_BOOK = {
+  language: "cs",
+  label: "Reklama na naši knihu",
+  title: "Kompletní cestovatelský průvodce",
+  text: "Sepsali jsme, co jsme se naučili za víc než deset let na cestách: letenky, pojištění, peníze, spaní i zdraví. Má 235 stran a je v PDF.",
+  link: "Prohlédnout knihu",
+  href: "https://svetzamalo.cz/book/kompletni-pruvodce?utm_source=backpackerportal",
+  freeLink: "Kratší knížka zdarma",
+  freeHref: "https://svetzamalo.cz/book?utm_source=backpackerportal",
 } as const;
 
 /** English is at /guides, every other language at /<language>/guides. */

@@ -13,6 +13,7 @@ import {
   SOURCES,
 } from "../../../api/_guides";
 import { GuideBlock, Inline, LINK, Refs } from "./guide-blocks";
+import { OwnBook } from "./own-book";
 import { useGuideText } from "./use-guide-text";
 
 const H2 = "border-border border-t pt-6 font-bold text-2xl text-foreground";
@@ -141,6 +142,7 @@ const GuidePage: React.FC = () => {
             ))}
           </ol>
         </section>
+        <OwnBook language={language} />
         <p className="text-muted-foreground text-sm">
           {text(LABELS.disclaimer)}
         </p>
