@@ -77,7 +77,10 @@ guarantees.
 
 These are settings of accounts and not part of the repository. The owner decides.
 
-- GitHub, rules for `main`: require the checks `Lint & Type Check`, `Unit Tests`,
-  `Database`, `Build`, `E2E smoke (mocked backend)` and `Signed-in flows`. Until
-  then a red check does not stop a merge.
+- GitHub, rules for `main`, on since 27 December 2026: a pull request and the
+  checks `Lint & Type Check`, `Unit Tests`, `Database`, `Build`,
+  `E2E smoke (mocked backend)` and `Signed-in flows`. Nobody can go around them.
+  No approval is required, because one account opens all pull requests. Whoever
+  renames a check in a workflow has to rename it in the rules too, or nothing can
+  be merged.
 - The secrets of GitHub and the variables of Vercel, see [README.md](../README.md).
