@@ -1701,15 +1701,9 @@
     "jobs": "Ulubione oferty pracy"
   },
   "search": {
-    "placeholder": "Szukaj pracy…",
-    "searching": "Wyszukiwanie...",
-    "noResults": "Brak wyników",
     "types": {
-      "listing": "Ogłoszenie",
-      "job": "Praca",
-      "travelLog": "Dziennik podróży"
+      "listing": "Ogłoszenie"
     },
-    "clear": "Wyczyść wyszukiwanie",
     "allJobs": "Wszystkie oferty pasujące do „{{q}}”"
   },
   "reactions": {

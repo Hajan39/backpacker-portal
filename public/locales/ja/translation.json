@@ -1694,15 +1694,9 @@
     "jobs": "お気に入りの求人"
   },
   "search": {
-    "placeholder": "求人を検索…",
-    "searching": "検索中...",
-    "noResults": "結果がありません",
     "types": {
-      "listing": "出品",
-      "job": "求人",
-      "travelLog": "旅行記"
+      "listing": "出品"
     },
-    "clear": "検索をクリア",
     "allJobs": "「{{q}}」に一致するすべての求人"
   },
   "reactions": {

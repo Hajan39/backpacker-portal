@@ -1694,15 +1694,9 @@
     "jobs": "Tin tuyển dụng yêu thích"
   },
   "search": {
-    "placeholder": "Tìm việc làm…",
-    "searching": "Đang tìm...",
-    "noResults": "Không có kết quả",
     "types": {
-      "listing": "Tin đăng",
-      "job": "Việc làm",
-      "travelLog": "Nhật ký du lịch"
+      "listing": "Tin đăng"
     },
-    "clear": "Xóa tìm kiếm",
     "allJobs": "Tất cả việc làm khớp “{{q}}”"
   },
   "reactions": {

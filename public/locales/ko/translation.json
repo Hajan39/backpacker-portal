@@ -1694,15 +1694,9 @@
     "jobs": "즐겨찾는 채용 공고"
   },
   "search": {
-    "placeholder": "일자리 검색…",
-    "searching": "검색 중...",
-    "noResults": "결과 없음",
     "types": {
-      "listing": "상품",
-      "job": "일자리",
-      "travelLog": "여행 일지"
+      "listing": "상품"
     },
-    "clear": "검색어 지우기",
     "allJobs": "“{{q}}” 검색 결과의 모든 일자리"
   },
   "reactions": {

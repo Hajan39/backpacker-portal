@@ -1697,15 +1697,9 @@
     "jobs": "Offerte di lavoro preferite"
   },
   "search": {
-    "placeholder": "Cerca lavoro…",
-    "searching": "Ricerca...",
-    "noResults": "Nessun risultato",
     "types": {
-      "listing": "Annuncio",
-      "job": "Lavoro",
-      "travelLog": "Diario di viaggio"
+      "listing": "Annuncio"
     },
-    "clear": "Cancella ricerca",
     "allJobs": "Tutti i lavori per “{{q}}”"
   },
   "reactions": {

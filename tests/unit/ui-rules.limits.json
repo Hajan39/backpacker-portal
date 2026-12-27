@@ -178,12 +178,6 @@
   "src/components/jobs/saved-jobs.tsx": {
     "button": 1
   },
-  "src/components/layout/global-search.tsx": {
-    "button": 3,
-    "input": 1,
-    "card": 2,
-    "size": 1
-  },
   "src/components/layout/header.tsx": {
     "size": 1
   },

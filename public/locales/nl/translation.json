@@ -1695,15 +1695,9 @@
     "jobs": "Favoriete vacatures"
   },
   "search": {
-    "placeholder": "Banen zoeken…",
-    "searching": "Zoeken...",
-    "noResults": "Geen resultaten",
     "types": {
-      "listing": "Advertentie",
-      "job": "Baan",
-      "travelLog": "Reisverslag"
+      "listing": "Advertentie"
     },
-    "clear": "Zoekopdracht wissen",
     "allJobs": "Alle banen voor “{{q}}”"
   },
   "reactions": {

@@ -1938,15 +1938,9 @@
     "jobs": "Ofertas de trabajo favoritas"
   },
   "search": {
-    "placeholder": "Buscar trabajos…",
-    "searching": "Buscando...",
-    "noResults": "Sin resultados",
     "types": {
-      "listing": "Anuncio",
-      "job": "Trabajo",
-      "travelLog": "Diario de viaje"
+      "listing": "Anuncio"
     },
-    "clear": "Borrar búsqueda",
     "allJobs": "Todos los trabajos que coinciden con “{{q}}”"
   },
   "reactions": {
