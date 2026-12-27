@@ -3,7 +3,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { guardCommand, guardFile } from "../../scripts/agents/guard.mjs";
 import { remindersFor } from "../../scripts/agents/reminders.mjs";
 import { isLocalDocker, loadable, newerMigrations } from "../../scripts/db/local.mjs";
@@ -203,7 +203,7 @@ describe("in a repository", () => {
     }
   };
 
-  beforeAll(() => {
+  beforeEach(() => {
     for (const name of Object.keys(process.env)) {
       if (name.startsWith("GIT_")) {
         delete process.env[name];
@@ -217,7 +217,7 @@ describe("in a repository", () => {
     git("add", ".");
     git("-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-qm", "feat: a");
   });
-  afterAll(() => {
+  afterEach(() => {
     Object.assign(process.env, saved);
     rmSync(root, { recursive: true, force: true });
   });
@@ -239,6 +239,7 @@ describe("in a repository", () => {
 
   it("the hooks speak at the right moment and only once", () => {
     const stop = { hook_event_name: "Stop", stop_hook_active: false };
+    write("b.md", "text");
     const start = hook({ hook_event_name: "SessionStart", source: "startup" });
     expect(start.hookEventName).toBe("SessionStart");
     expect(start.additionalContext).toContain("Branch: claude/x");

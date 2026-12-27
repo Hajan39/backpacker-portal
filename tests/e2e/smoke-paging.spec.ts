@@ -22,9 +22,6 @@ const job = (n: number) => ({
 /** A list that is longer than what loads by itself. */
 async function manyJobs(page: Page, fails: () => boolean = () => false) {
   await mockSite(page);
-  await page.addInitScript(() =>
-    localStorage.setItem("cookie-consent", "essential")
-  );
   await page.route(
     (url) => url.pathname === "/rest/v1/jobs",
     (route) => {

@@ -97,6 +97,10 @@ describe("newsletter confirmation", () => {
     fetchMock.mockResolvedValueOnce(Response.json([{}]));
     const done = await handler(new Request(link, { method: "POST" }));
     expect(await done.text()).toContain("Fertig.");
+    // Somebody who left does not come back through an old link.
+    expect(new URL(fetchMock.mock.calls[0][0]).search).toBe(
+      `?unsubscribe_token=eq.${TOKEN}&unsubscribed_at=is.null`
+    );
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
       confirmed_at: expect.any(String),
       language: "de",

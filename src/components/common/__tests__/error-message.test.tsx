@@ -55,10 +55,7 @@ describe("ErrorMessage", () => {
 		const alert = screen.getByRole("alert");
 		expect(alert).toBeInTheDocument();
 		
-		const dismissButton = screen.queryByLabelText("Dismiss error");
-		if (dismissButton) {
-			expect(dismissButton).toHaveAttribute("type", "button");
-		}
+		expect(screen.queryByLabelText("Dismiss error")).not.toBeInTheDocument();
 	});
 
 	it("renders with long error messages", () => {

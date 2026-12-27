@@ -26,9 +26,6 @@ const PAID = listing("b2", "Paid stove", true);
 async function open(page: Page, promoted: object[]): Promise<string[]> {
   const asked: string[] = [];
   await mockSite(page);
-  await page.addInitScript(() =>
-    localStorage.setItem("cookie-consent", "essential")
-  );
   await page.route("**/rest/v1/listings?*", (route) => {
     const { search } = new URL(route.request().url());
     const paid = decodeURIComponent(search).includes("listing_promotions!inner");

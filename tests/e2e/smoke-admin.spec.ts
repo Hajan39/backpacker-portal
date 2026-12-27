@@ -128,9 +128,6 @@ const answers: Record<string, unknown> = {
 async function open(page: Page, role: string) {
   await mockSite(page);
   await signInMocked(page);
-  await page.addInitScript(() =>
-    localStorage.setItem("cookie-consent", "essential")
-  );
   const user = { id: ID, name: "Owner", email: "owner@example.com", role };
   const one = (route: Route) =>
     route.fulfill({
