@@ -49,7 +49,7 @@ select is((select count(*)::int from public.member_notifications where subject l
 update public.reports set status = 'dismissed' where id = '00000000-0000-4000-8000-0000000000c1';
 select results_eq(
   $$select user_id, kind, link from public.member_notifications where subject like 'report:%'$$,
-  $$values ('00000000-0000-4000-8000-000000000001'::uuid, 'report_dismissed'::text, '/contact'::text)$$,
+  $$values ('00000000-0000-4000-8000-000000000001'::uuid, 'report_dismissed'::text, '/info/contact'::text)$$,
   'who reported it learns the decision');
 
 select * from finish();

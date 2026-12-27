@@ -68,7 +68,8 @@
       "weakPassword": "Esta contraseña es débil o apareció en una filtración de datos. Elige otra.",
       "captchaFailed": "No pudimos comprobar que no eres un robot. Inténtalo de nuevo o desactiva el bloqueador de anuncios.",
       "samePassword": "La nueva contraseña debe ser distinta de la actual.",
-      "passwordNotChanged": "No se ha podido cambiar la contraseña. Inténtalo de nuevo."
+      "passwordNotChanged": "No se ha podido cambiar la contraseña. Inténtalo de nuevo.",
+      "wrongCode": "El código no es correcto. Introduce el que muestra ahora la aplicación."
     },
     "forgotPassword": "¿Olvidaste tu contraseña?",
     "forgotPasswordDescription": "Ingresa tu dirección de correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
@@ -110,6 +111,7 @@
     "checkYourEmail": "Revisa tu correo",
     "passwordResetNeutral": "Si existe una cuenta con esta dirección, hemos enviado un enlace de restablecimiento.",
     "close": "Cerrar",
+    "secondStepCode": "Código de seis cifras de tu aplicación de autenticación",
     "resetLinkInvalidTitle": "Enlace caducado o no válido",
     "resetLinkInvalidDescription": "Este enlace para restablecer la contraseña ya no funciona. Solicita uno nuevo.",
     "requestNewLink": "Solicitar un enlace nuevo",

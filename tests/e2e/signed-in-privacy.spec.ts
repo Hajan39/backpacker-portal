@@ -213,7 +213,7 @@ test("functions for members refuse everybody else", async () => {
   // For the server alone.
   const someone = await member("Someone");
   const server: Record<string, object> = {
-    claim_notifications: { p_limit: 1, p_user_id: someone.id },
+    claim_notifications: { p_limit: 1, p_fresh_only: true },
     count_write: {
       p_writer: "x",
       p_action: "x",

@@ -68,7 +68,8 @@
       "weakPassword": "Bu şifre zayıf veya bir veri sızıntısında yer almış. Başka bir şifre seç.",
       "captchaFailed": "Robot olmadığınızı doğrulayamadık. Tekrar deneyin veya reklam engelleyicinizi kapatın.",
       "samePassword": "Yeni şifre mevcut şifreden farklı olmalı.",
-      "passwordNotChanged": "Şifre değiştirilemedi. Lütfen tekrar dene."
+      "passwordNotChanged": "Şifre değiştirilemedi. Lütfen tekrar dene.",
+      "wrongCode": "Kod doğru değil. Uygulamanın şu an gösterdiği kodu gir."
     },
     "forgotPassword": "Şifreni mi unuttun?",
     "forgotPasswordDescription": "E-posta adresini gir, şifreni sıfırlaman için sana bir bağlantı gönderelim.",
@@ -110,6 +111,7 @@
     "checkYourEmail": "E-postanı kontrol et",
     "passwordResetNeutral": "Bu adrese ait bir hesap varsa sıfırlama bağlantısı gönderdik.",
     "close": "Kapat",
+    "secondStepCode": "Kimlik doğrulama uygulamandaki altı haneli kod",
     "resetLinkInvalidTitle": "Bağlantı geçersiz veya süresi dolmuş",
     "resetLinkInvalidDescription": "Bu şifre sıfırlama bağlantısı artık çalışmıyor. Yeni bir bağlantı iste.",
     "requestNewLink": "Yeni bağlantı iste",

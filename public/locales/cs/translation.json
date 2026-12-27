@@ -68,7 +68,8 @@
       "weakPassword": "Toto heslo je slabé nebo už uniklo na internet. Zvolte prosím jiné.",
       "captchaFailed": "Nepodařilo se ověřit, že nejste robot. Zkuste to znovu, případně vypněte blokování reklam.",
       "samePassword": "Nové heslo musí být jiné než to současné.",
-      "passwordNotChanged": "Heslo se nepodařilo změnit. Zkuste to prosím znovu."
+      "passwordNotChanged": "Heslo se nepodařilo změnit. Zkuste to prosím znovu.",
+      "wrongCode": "Kód nesouhlasí. Zadejte ten, který aplikace ukazuje teď."
     },
     "forgotPassword": "Zapomněli jste heslo?",
     "forgotPasswordDescription": "Zadejte svůj e-mail a pošleme vám odkaz pro obnovení hesla.",
@@ -110,6 +111,7 @@
     "checkYourEmail": "Zkontrolujte svůj e-mail",
     "passwordResetNeutral": "Pokud k této adrese existuje účet, poslali jsme na ni odkaz pro obnovení hesla.",
     "close": "Zavřít",
+    "secondStepCode": "Šestimístný kód z ověřovací aplikace",
     "resetLinkInvalidTitle": "Odkaz vypršel nebo je neplatný",
     "resetLinkInvalidDescription": "Tento odkaz pro obnovení hesla už nefunguje. Vyžádejte si nový.",
     "requestNewLink": "Poslat nový odkaz",

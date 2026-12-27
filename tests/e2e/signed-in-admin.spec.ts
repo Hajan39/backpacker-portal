@@ -457,11 +457,31 @@ test("a password alone does not open the administration once a phone is paired",
     later.getByRole("heading", { level: 1, name: "Členové" })
   ).toBeVisible();
 
-  await later.goto("/admin/security");
-  await later.getByRole("button", { name: "Vypnout nebo změnit telefon" }).click();
-  await later.getByRole("button", { name: "Vypnout", exact: true }).click();
+  // A new password needs the phone as well, or a stolen mailbox would be enough.
+  const forgot = await signIn(browser, boss);
+  await forgot.goto("/auth/reset-password");
+  boss.password = `Bb2-${boss.password}`;
+  await forgot.getByLabel("New Password", { exact: true }).fill(boss.password);
+  await forgot.getByLabel("Confirm Password").fill(boss.password);
+  await forgot.getByRole("button", { name: "Update Password" }).click();
+  const digits = forgot.getByLabel("Six-digit code from your authenticator app");
+  const now = appCode(key, 30);
+  await digits.fill(now === "000000" ? "111111" : "000000");
+  await forgot.getByRole("button", { name: "Update Password" }).click();
+  await expect(forgot.getByRole("alert")).toContainText("The code is not right");
+  await digits.fill(appCode(key, 30));
+  await forgot.getByRole("button", { name: "Update Password" }).click();
   await expect(
-    later.getByRole("button", { name: "Spárovat telefon" })
+    forgot.getByRole("heading", { name: "Password Updated" })
+  ).toBeVisible();
+
+  await forgot.goto("/admin/security");
+  await forgot
+    .getByRole("button", { name: "Vypnout nebo změnit telefon" })
+    .click();
+  await forgot.getByRole("button", { name: "Vypnout", exact: true }).click();
+  await expect(
+    forgot.getByRole("button", { name: "Spárovat telefon" })
   ).toBeVisible();
   expect(await code(boss.db.rpc("admin_overview"))).toBeUndefined();
 });

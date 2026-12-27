@@ -151,7 +151,7 @@ previous app version.
 | Daily 01:41 | Encrypted backup of data and files, when set up | `data-backup.yml` |
 | Monthly, 1st 04:23 | Restore drill with made-up data | `backup-drill.yml` |
 | daily 08:00 | Database keep-alive | Vercel cron `/api/health` |
-| daily 16:00 | Notifications that were not delivered at once | Vercel cron `/api/notify` |
+| daily 16:00 | Notifications that were not delivered at once, or were refused | Vercel cron `/api/notify` |
 | Monday 09:00 | Job alert emails | Vercel cron `/api/send-job-alerts` |
 
 ## Member notifications

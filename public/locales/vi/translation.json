@@ -68,7 +68,8 @@
       "weakPassword": "Mật khẩu này yếu hoặc đã bị lộ trong một vụ rò rỉ dữ liệu. Hãy chọn mật khẩu khác.",
       "captchaFailed": "Không thể xác minh bạn không phải là robot. Hãy thử lại hoặc tắt trình chặn quảng cáo.",
       "samePassword": "Mật khẩu mới phải khác mật khẩu hiện tại.",
-      "passwordNotChanged": "Không đổi được mật khẩu. Vui lòng thử lại."
+      "passwordNotChanged": "Không đổi được mật khẩu. Vui lòng thử lại.",
+      "wrongCode": "Mã không đúng. Hãy nhập mã ứng dụng đang hiển thị."
     },
     "forgotPassword": "Quên mật khẩu?",
     "forgotPasswordDescription": "Nhập địa chỉ email, chúng tôi sẽ gửi cho bạn liên kết đặt lại mật khẩu.",
@@ -110,6 +111,7 @@
     "checkYourEmail": "Kiểm tra email của bạn",
     "passwordResetNeutral": "Nếu có tài khoản dùng địa chỉ này, chúng tôi đã gửi liên kết đặt lại.",
     "close": "Đóng",
+    "secondStepCode": "Mã sáu chữ số từ ứng dụng xác thực",
     "resetLinkInvalidTitle": "Liên kết hết hạn hoặc không hợp lệ",
     "resetLinkInvalidDescription": "Liên kết đặt lại mật khẩu này không còn dùng được. Hãy yêu cầu liên kết mới.",
     "requestNewLink": "Yêu cầu liên kết mới",

@@ -68,7 +68,8 @@
       "weakPassword": "This password is weak or known from a data leak. Please choose another one.",
       "captchaFailed": "We could not verify that you are not a robot. Please try again, or turn off your ad blocker.",
       "samePassword": "The new password must differ from the current one.",
-      "passwordNotChanged": "The password could not be changed. Please try again."
+      "passwordNotChanged": "The password could not be changed. Please try again.",
+      "wrongCode": "The code is not right. Enter the one the app shows now."
     },
     "forgotPassword": "Forgot Password?",
     "forgotPasswordDescription": "Enter your email address and we'll send you a link to reset your password.",
@@ -110,6 +111,7 @@
     "checkYourEmail": "Check your email",
     "passwordResetNeutral": "If an account exists for this address, we sent a reset link.",
     "close": "Close",
+    "secondStepCode": "Six-digit code from your authenticator app",
     "resetLinkInvalidTitle": "Link expired or invalid",
     "resetLinkInvalidDescription": "This password reset link no longer works. Request a new one.",
     "requestNewLink": "Request a new link",

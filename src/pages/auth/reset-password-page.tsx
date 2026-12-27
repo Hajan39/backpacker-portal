@@ -12,6 +12,12 @@ import {
 } from "@/components/forms/auth/password-rules";
 import { requestAuth } from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  confirmCode,
+  getSecondStep,
+} from "@/services/admin/second-step-service";
 import { openEmailLink } from "@/services/auth/email-link";
 import { supabase } from "@/settings/supabase";
 
@@ -29,6 +35,9 @@ const ResetPasswordPage: React.FC = () => {
   const [success, setSuccess] = useState(false);
   const [sessionReady, setSessionReady] = useState(false);
   const [account, setAccount] = useState("");
+  // The app paired with the account. Supabase then wants its code too.
+  const [factor, setFactor] = useState<string | null>(null);
+  const [code, setCode] = useState("");
   const [linkExpired, setLinkExpired] = useState(false);
 
   useEffect(() => {
@@ -95,8 +104,14 @@ const ResetPasswordPage: React.FC = () => {
 
     setLoading(true);
     try {
+      if (factor) {
+        await confirmCode(factor, code);
+        setFactor(null);
+      }
       const { error: updateError } = await authService.updatePassword(password);
-      if (updateError) {
+      if (updateError?.code === "insufficient_aal") {
+        setFactor((await getSecondStep()).factor);
+      } else if (updateError) {
         setError(
           getAuthErrorMessage(
             updateError,
@@ -108,8 +123,11 @@ const ResetPasswordPage: React.FC = () => {
         setSuccess(true);
         setTimeout(() => navigate({ to: "/" }), 3000);
       }
-    } catch {
-      setError(t("auth.errors.passwordNotChanged"));
+    } catch (problem) {
+      setCode("");
+      setError(
+        getAuthErrorMessage(problem, t, t("auth.errors.passwordNotChanged"))
+      );
     } finally {
       setLoading(false);
     }
@@ -271,6 +289,23 @@ const ResetPasswordPage: React.FC = () => {
               value={confirmPassword}
             />
           </div>
+
+          {factor && (
+            <div className="space-y-1">
+              <Label htmlFor="second-step">{t("auth.secondStepCode")}</Label>
+              <Input
+                autoComplete="one-time-code"
+                autoFocus
+                id="second-step"
+                inputMode="numeric"
+                maxLength={6}
+                onChange={(e) => setCode(e.target.value)}
+                pattern="[0-9]{6}"
+                required
+                value={code}
+              />
+            </div>
+          )}
 
           <Button className="w-full" disabled={loading} type="submit">
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

@@ -14,14 +14,16 @@ export const config = {
  * Delivers waiting member notifications by e-mail and push.
  *
  * The database creates them (see supabase/migrations), decides who gets what
- * and hands each one out once. The caller chooses nothing: a signed-in
- * member's browser only says "something is waiting" after an action, and a
- * daily cron picks up whatever was missed.
+ * and hands each one out once. The caller chooses nothing and learns nothing: a
+ * signed-in member's browser only says "something is waiting" after an action,
+ * mostly for somebody else, and a daily cron tries again what was missed.
  */
 
 const SITE = "https://www.backpackerportal.com";
 const BATCH = 50;
 const TIMEOUT_MS = 15_000;
+// The function has to answer within 25 seconds. No new lot after this.
+const LOTS_MS = 10_000;
 // Lets somebody who has the conversation open read the message first.
 const HEAD_START_MS = 4000;
 const BEARER_RE = /^Bearer\s+(\S+)$/i;
@@ -187,12 +189,10 @@ async function reportJobs(env: Env): Promise<number> {
   return (await response.json()) as number;
 }
 
-export async function deliver(env: Env, userId: string | null = null) {
+async function deliverLot(env: Env, freshOnly: boolean) {
   const response = await database(env, "rpc/claim_notifications", {
     method: "POST",
-    // Browser requests may only claim the caller's own notifications.
-    // The scheduled cron passes null and can drain the entire queue.
-    body: { p_limit: BATCH, p_user_id: userId },
+    body: { p_limit: BATCH, p_fresh_only: freshOnly },
   });
   const items = (await response.json()) as Notification[];
   const counts = { claimed: items.length, mailed: 0, pushed: 0, failed: 0 };
@@ -212,16 +212,43 @@ export async function deliver(env: Env, userId: string | null = null) {
   counts.mailed = accepted.filter(Boolean).length;
   const refused = mailed.filter((_, i) => !accepted[i]);
   counts.failed = refused.length;
-  // Back to the queue; the database stops after three attempts.
-  await Promise.all(
-    refused.map((item) =>
-      database(env, `member_notifications?id=eq.${item.id}`, {
+  if (refused.length > 0) {
+    // Back to the queue; the database stops after three attempts.
+    const ids = refused.map((item) => item.id).join(",");
+    const giveBack = () =>
+      database(env, `member_notifications?id=in.(${ids})`, {
         method: "PATCH",
         body: { delivered_at: null },
-      })
-    )
-  );
+      });
+    // Unless it works, these would count as delivered.
+    await giveBack().catch(giveBack);
+  }
   return counts;
+}
+
+/**
+ * Lot after lot until nothing waits. A refused mail ends it: the service is
+ * down or full, and the next lots would only lose an attempt.
+ *
+ * @param freshOnly leaves what was refused before to the daily run
+ */
+export async function deliver(env: Env, freshOnly = false) {
+  const end = Date.now() + LOTS_MS;
+  const total = { claimed: 0, mailed: 0, pushed: 0, failed: 0 };
+  let more = true;
+  while (more) {
+    const lot = await deliverLot(env, freshOnly);
+    total.claimed += lot.claimed;
+    total.mailed += lot.mailed;
+    total.pushed += lot.pushed;
+    total.failed += lot.failed;
+    more = lot.claimed === BATCH && lot.failed === 0;
+    if (more && Date.now() > end) {
+      console.warn("Notifications: more are waiting for the next run");
+      more = false;
+    }
+  }
+  return total;
 }
 
 export default async function handler(req: Request): Promise<Response> {
@@ -236,13 +263,11 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   try {
-    let notificationUserId: string | null = null;
     if (!fromCron) {
       const caller = await callerId(req, env);
       if (!caller) {
         return json({ error: "Unauthorized" }, 401);
       }
-      notificationUserId = caller;
       cleanupStore();
       const { allowed, retryAfter } = checkRateLimit(caller, "notify");
       if (!allowed) {
@@ -265,7 +290,7 @@ export default async function handler(req: Request): Promise<Response> {
         return null;
       });
     }
-    const counts = await deliver(env, notificationUserId);
+    const counts = await deliver(env, !fromCron);
     if (counts.claimed > 0) {
       console.log("Notifications:", JSON.stringify(counts));
     }

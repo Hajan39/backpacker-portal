@@ -68,7 +68,8 @@
       "weakPassword": "Questa password è debole o compare in una fuga di dati. Scegline un'altra.",
       "captchaFailed": "Non siamo riusciti a verificare che non sei un robot. Riprova o disattiva il blocco degli annunci.",
       "samePassword": "La nuova password deve essere diversa da quella attuale.",
-      "passwordNotChanged": "Non è stato possibile cambiare la password. Riprova."
+      "passwordNotChanged": "Non è stato possibile cambiare la password. Riprova.",
+      "wrongCode": "Il codice non è corretto. Inserisci quello che l'app mostra adesso."
     },
     "forgotPassword": "Password dimenticata?",
     "forgotPasswordDescription": "Inserisci il tuo indirizzo e-mail e ti invieremo un link per reimpostare la password.",
@@ -110,6 +111,7 @@
     "checkYourEmail": "Controlla la tua e-mail",
     "passwordResetNeutral": "Se esiste un account per questo indirizzo, abbiamo inviato un link di reimpostazione.",
     "close": "Chiudi",
+    "secondStepCode": "Codice di sei cifre dalla tua app di autenticazione",
     "resetLinkInvalidTitle": "Link scaduto o non valido",
     "resetLinkInvalidDescription": "Questo link di reimpostazione non funziona più. Richiedine uno nuovo.",
     "requestNewLink": "Richiedi nuovo link",

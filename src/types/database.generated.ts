@@ -4004,7 +4004,11 @@ export type Database = {
         Returns: string;
       };
       claim_notifications: {
-        Args: { p_limit?: number; p_user_id?: string };
+        Args: {
+          p_fresh_only?: boolean;
+          p_limit?: number;
+          p_user_id?: string;
+        };
         Returns: {
           email: string;
           endpoints: string[];

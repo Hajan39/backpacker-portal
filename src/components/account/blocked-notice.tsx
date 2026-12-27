@@ -40,7 +40,7 @@ export function BlockedNotice() {
           <p>{t("blockedAccount.what")}</p>
           <Link
             className="inline-flex min-h-11 items-center font-medium underline underline-offset-2"
-            to="/contact"
+            to="/info/contact"
           >
             {t("blockedAccount.contact")}
           </Link>
