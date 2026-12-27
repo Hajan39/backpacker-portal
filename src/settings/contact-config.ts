@@ -83,27 +83,6 @@ export const CONTACT_CONFIG = {
   },
 } as const;
 
-/**
- * Helper functions to get formatted contact information
- */
-export const getFullAddress = (locale: "en" | "cs" | "es" = "en"): string => {
-  const addr =
-    locale === "en" ? CONTACT_CONFIG.address : CONTACT_CONFIG.address[locale];
-  return `${addr.street}, ${addr.postalCode} ${addr.city}, ${addr.country}`;
-};
-
 export const getContactEmail = (
   type: keyof typeof CONTACT_CONFIG.email = "general"
 ): string => CONTACT_CONFIG.email[type];
-
-export const getContactPhone = (
-  type: keyof typeof CONTACT_CONFIG.phone = "main"
-): string => CONTACT_CONFIG.phone[type];
-
-export const getSocialLink = (
-  platform: keyof typeof CONTACT_CONFIG.social
-): string => CONTACT_CONFIG.social[platform];
-
-export const getExternalLink = (
-  platform: keyof typeof CONTACT_CONFIG.external
-): string => CONTACT_CONFIG.external[platform];

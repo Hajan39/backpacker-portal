@@ -24,7 +24,6 @@ const ISO2_REGEX = /^[A-Z]{2}$/;
 
 // Lazy loading cache
 let countriesCache: Record<string, Country> | null = null;
-let citiesCache: Record<string, City[]> | null = null;
 const citiesByCountryCache = new Map<string, Promise<City[]>>();
 
 async function fetchJson<T>(file: string): Promise<T> {
@@ -47,21 +46,6 @@ export async function getCountries(): Promise<Record<string, Country>> {
   return countriesCache;
 }
 
-// Load every country's cities. This requests one file per country, so prefer
-// getCitiesByCountry wherever the country is known.
-export async function getCities(): Promise<Record<string, City[]>> {
-  if (citiesCache) {
-    return citiesCache;
-  }
-
-  const codes = await fetchJson<string[]>("index");
-  const entries = await Promise.all(
-    codes.map(async (code) => [code, await getCitiesByCountry(code)] as const)
-  );
-  citiesCache = Object.fromEntries(entries);
-  return citiesCache;
-}
-
 // Get cities for a specific country (lazy loads only if needed)
 export function getCitiesByCountry(iso2: string): Promise<City[]> {
   if (!ISO2_REGEX.test(iso2)) {
@@ -80,41 +64,10 @@ export function getCitiesByCountry(iso2: string): Promise<City[]> {
   return request;
 }
 
-// Get country by ISO2
-export async function getCountry(iso2: string): Promise<Country | undefined> {
-  const countries = await getCountries();
-  return countries[iso2];
-}
-
 // Get country by name
 export async function getCountryByName(
   name: string
 ): Promise<Country | undefined> {
   const countries = await getCountries();
   return Object.values(countries).find((c) => c.name === name);
-}
-
-// Synchronous getters (for components that need immediate access)
-// These will trigger loading if not already cached
-let countriesPromise: Promise<Record<string, Country>> | null = null;
-let citiesPromise: Promise<Record<string, City[]>> | null = null;
-
-export function useCountries(): Record<string, Country> {
-  if (!countriesCache) {
-    if (!countriesPromise) {
-      countriesPromise = getCountries();
-    }
-    throw countriesPromise; // Suspense pattern
-  }
-  return countriesCache;
-}
-
-export function useCities(): Record<string, City[]> {
-  if (!citiesCache) {
-    if (!citiesPromise) {
-      citiesPromise = getCities();
-    }
-    throw citiesPromise; // Suspense pattern
-  }
-  return citiesCache;
 }

@@ -10,11 +10,6 @@ import { supabase } from "@/settings/supabase";
 import { getCaptchaToken } from "./captcha";
 import { noteGoogleStart } from "./google-start";
 
-export type AuthResult = {
-  user: User | null;
-  error: AuthError | null;
-};
-
 export const authService = {
   /**
    * Sign in with email and password
@@ -86,24 +81,6 @@ export const authService = {
   },
 
   /**
-   * Sign in with Apple OAuth (připraveno pro budoucnost)
-   */
-  async signInWithApple(): Promise<OAuthResponse> {
-    const result = await supabase.auth.signInWithOAuth({
-      provider: "apple",
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
-      },
-    });
-
-    if (result.error) {
-      console.error("Apple sign in error:", result.error);
-    }
-
-    return result;
-  },
-
-  /**
    * Sign out current user
    */
   async logout(): Promise<{ error: AuthError | null }> {
@@ -149,23 +126,6 @@ export const authService = {
     }
 
     return result;
-  },
-
-  /**
-   * Get current user
-   */
-  async getCurrentUser(): Promise<User | null> {
-    const {
-      data: { user },
-      error,
-    } = await supabase.auth.getUser();
-
-    if (error) {
-      console.error("Get current user error:", error);
-      return null;
-    }
-
-    return user;
   },
 
   /**

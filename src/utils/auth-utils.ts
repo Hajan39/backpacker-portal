@@ -129,40 +129,6 @@ export function assertOwnership(
 }
 
 /**
- * Check if user can access travel planning features
- * Unauthenticated users can view travel plans but cannot create them
- */
-export const canAccessTravel = (): boolean => {
-  return true; // Everyone can access travel features
-};
-
-/**
- * Check if user can create travel plans
- * Only authenticated users can create travel plans
- */
-export const canCreateTravel = (user: User | null): boolean =>
-  isAuthenticated(user);
-
-/**
- * Check if user can interact with content
- * Unauthenticated users cannot interact
- */
-export const canInteract = (user: User | null): boolean =>
-  isAuthenticated(user);
-
-/**
- * Check if user can create content
- * Unauthenticated users cannot create anything
- */
-export const canCreate = (user: User | null): boolean => isAuthenticated(user);
-
-/**
- * Check if user can respond to content
- * Unauthenticated users cannot respond
- */
-export const canRespond = (user: User | null): boolean => isAuthenticated(user);
-
-/**
  * Check if user can access community features
  * Unauthenticated users cannot access community
  */

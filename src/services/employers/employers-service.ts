@@ -5,9 +5,6 @@ import { cleanSearchTerm } from "@/utils/postgrest";
 import type { EmployerChoice, ReviewDraft } from "./review-form";
 
 type PublicSchema = Database["public"];
-export type PublicEmployer = PublicSchema["Views"]["public_employers"]["Row"];
-export type PublicReview =
-  PublicSchema["Views"]["public_employer_reviews"]["Row"];
 export type OwnReview = PublicSchema["Tables"]["employer_reviews"]["Row"] & {
   employers: PublicSchema["Tables"]["employers"]["Row"] | null;
 };

@@ -8,13 +8,6 @@
 import { supabase } from "@/settings/supabase";
 import type { Tables, TablesInsert } from "@/types/database.types";
 
-export type ConsentType =
-  | "essential"
-  | "functional"
-  | "analytics"
-  | "marketing"
-  | "third_party";
-
 export type CookieConsents = {
   essential: boolean;
   analytics: boolean;

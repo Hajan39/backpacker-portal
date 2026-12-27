@@ -5,7 +5,6 @@ export const EMPLOYER_KINDS = [
   "ski",
   "other",
 ] as const;
-export type EmployerKind = (typeof EMPLOYER_KINDS)[number];
 
 export const TEXT_MIN = 30;
 export const TEXT_MAX = 2000;

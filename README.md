@@ -57,6 +57,9 @@ says only whether a value is set.
 Turnstile needs two switches, in this order: deploy with the site key, check
 that signing in works, then enable CAPTCHA with the secret key in the Supabase
 dashboard. The other way round nobody can sign in with a password.
+The key is part of the build, so it needs a new deployment. Once CAPTCHA is on,
+signing in with a password on a preview or on localhost against the live project
+works only when the widget in Cloudflare lists that host and the build has the key.
 
 **Edge functions only** (Vercel project settings, secret):
 `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `ADMIN_EMAIL`, `CRON_SECRET`,
@@ -69,6 +72,16 @@ of the sender must be verified there. Until `RESEND_API_KEY` is set, the old
 `/health` says which one is in use and `/health?mail` whether Resend accepts
 the sender. Sign-up and password e-mails are sent by
 Supabase with its own SMTP settings (Authentication).
+
+Their texts are pasted by hand in Supabase under Authentication → Emails, each as
+the whole source of the template. The links hold a one-time token, so they work on
+another device than the one that asked for the e-mail:
+
+| Template in Supabase | Subject | File |
+| --- | --- | --- |
+| Confirm signup | Confirm your e-mail | `supabase/templates/confirmation.html` |
+| Reset password | Choose a new password | `supabase/templates/recovery.html` |
+| Change email address | Confirm your new e-mail | `supabase/templates/email_change.html` |
 
 Create the push key pair once with `npx web-push generate-vapid-keys` and put
 both halves straight into Vercel. A new pair silently ends every existing push

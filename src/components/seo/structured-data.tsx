@@ -99,21 +99,6 @@ export const JobStructuredData: React.FC<JobStructuredDataProps> = ({
   );
 };
 
-// Vehicle Schema.org structured data
-export type VehicleStructuredDataProps = {
-  brand: string;
-  model: string;
-  year: number;
-  mileage?: number;
-  price: number;
-  currency?: string;
-  sellerName: string;
-  location: string;
-  description: string;
-  images?: string[];
-  vehicleCondition?: "NewCondition" | "UsedCondition" | "DamagedCondition";
-};
-
 // BreadcrumbList Schema.org structured data
 export type BreadcrumbItem = {
   name: string;

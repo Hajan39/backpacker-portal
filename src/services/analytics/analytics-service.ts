@@ -257,13 +257,6 @@ class AnalyticsService {
   }
 
   /**
-   * Get current consent status
-   */
-  getConsentStatus(): boolean {
-    return this.consentGiven;
-  }
-
-  /**
    * Check if GA is initialized
    */
   isInitialized(): boolean {
