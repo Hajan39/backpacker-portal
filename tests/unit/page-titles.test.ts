@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import { LIST_PAGES } from "../../api/_lists";
 import { pageFile, publicPages } from "../../scripts/build/boot-screen";
 
 const SHELL = `<head><title>
@@ -30,11 +31,18 @@ it("sends exactly these files from vercel.json", () => {
   const sent = rewrites
     .filter(({ destination }) => destination.startsWith("/pages/"))
     .map(({ source, destination }) => [source, destination]);
+  // The list of adverts is written into the same file on the way.
+  const lists = rewrites.flatMap(({ source, destination }) => {
+    const list = destination.split("/api/render?list=")[1];
+    return list ? [[source, LIST_PAGES[list as keyof typeof LIST_PAGES]]] : [];
+  });
+  expect(lists).toHaveLength(Object.keys(LIST_PAGES).length);
+  const all = [...new Map([...lists, ...sent] as [string, string][])];
   const written = Object.keys(publicPages(SHELL)).map((path) => [
     path,
     pageFile(path),
   ]);
-  expect(sent.sort()).toEqual(written.sort());
+  expect(all.sort()).toEqual(written.sort());
 });
 
 it("covers every page of the static sitemap", () => {

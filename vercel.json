@@ -124,11 +124,23 @@
     },
     {
       "source": "/marketplace/jobs",
+      "missing": [
+        { "type": "query", "key": "q" },
+        { "type": "query", "key": "category" },
+        { "type": "query", "key": "location" },
+        { "type": "query", "key": "country" },
+        { "type": "query", "key": "perks" },
+        { "type": "query", "key": "duration" }
+      ],
+      "destination": "/api/render?list=jobs"
+    },
+    {
+      "source": "/marketplace/jobs",
       "destination": "/pages/marketplace-jobs.html"
     },
     {
       "source": "/marketplace/listings",
-      "destination": "/pages/marketplace-listings.html"
+      "destination": "/api/render?list=listings"
     },
     {
       "source": "/marketplace/rentals",

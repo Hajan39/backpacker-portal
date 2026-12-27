@@ -192,6 +192,42 @@ export type JobRow = {
   valid_until: string | null;
 };
 
+// Everyday jobs of a town that seasonal feeds bring along, and office work.
+const LOCAL_WORK =
+  /\b(?:retail|sales|store(?:room)? (?:clerk|associate|manager|assistant)|cashiers?|merchandis\w+|stockers?|fulfil+ment|warehouse|designers?|photographers?|engineers?|developers?|researchers?|accountants?|accounts?|accounting|finance|tax|bookkeep\w+|planners?|recruiters?|analysts?|(?:product|client|technical|market) (?:manager|executive|consultant|specialist)|nurses?|pre-?school|santa (?:performer|claus)|hair models?|snow (?:(?:and|&) ice|removal|shovel\w*)|doorman|assembler)\b/i;
+const TRAVEL_WORK =
+  /\b(?:backpackers?|working holiday|hostels?|harvest\w*|pick(?:ers?|ing)|pack(?:ers?|house)|orchards?|vineyards?|farm\w*|dairy|ski\w*|snowboard\w*|season pass|alpine|mountain|resorts?|lodges?|camps?)\b/i;
+const TRAVEL_PERKS = [
+  "accommodation",
+  "working_holiday",
+  "ski",
+  "visa_sponsorship",
+];
+
+/**
+ * Whether a search engine should keep the page of this advert. Imported ones
+ * that nobody travels for stay on the site, but make it look like any other job
+ * board. What members write themselves always counts.
+ */
+export function isWorthASearchResult(job: {
+  title: string;
+  source?: string | null;
+  perks?: string[] | null;
+}): boolean {
+  if (!job.source) {
+    return true;
+  }
+  // Its remote office work has nothing to do with travelling.
+  if (job.source === "remoteok") {
+    return false;
+  }
+  return (
+    !LOCAL_WORK.test(job.title) ||
+    TRAVEL_WORK.test(job.title) ||
+    TRAVEL_PERKS.some((perk) => job.perks?.includes(perk))
+  );
+}
+
 export const JOB_COLUMNS =
   "id,title,company,location,country,category,duration,perks,salary_amount,salary_currency,salary_frequency,description,apply_url,source,created_at,updated_at,valid_until";
 

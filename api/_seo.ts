@@ -6,7 +6,7 @@
  * <head> with entity-specific title/description/Open Graph/Twitter tags plus
  * JobPosting JSON-LD, so a shared job/listing link shows a correct preview.
  */
-import { countryName, perkLabel } from "./_jobs.js";
+import { countryName, isWorthASearchResult, perkLabel } from "./_jobs.js";
 
 const SITE = "https://www.backpackerportal.com";
 const DEFAULT_IMAGE = `${SITE}/images/og-card.png`;
@@ -420,6 +420,10 @@ function salaryText(e: Record<string, unknown>): string {
   return e.salary_frequency ? `${parts} per ${e.salary_frequency}` : parts;
 }
 
+/** Places readable content into the shell, until the app replaces it. */
+export const injectBody = (html: string, body: string): string =>
+  html.replace(ROOT_REGEX, () => `<div id="root">${body}</div>`);
+
 /** Build entity-specific meta. Returns null when the entity is unusable. */
 export function buildMeta(
   type: DetailType,
@@ -461,7 +465,13 @@ export function buildMeta(
       ...(qualifiesForJobPosting(entity)
         ? { jsonLd: jobJsonLd(entity, fullDescription, id) }
         : {}),
-      noindex: entity.listed === false,
+      noindex:
+        entity.listed === false ||
+        !isWorthASearchResult({
+          title,
+          source: entity.source as string | null,
+          perks: entity.perks as string[] | null,
+        }),
       bodyHtml: contentHtml({
         heading: `${title}${entity.company ? ` at ${entity.company}` : ""}`,
         facts: [
@@ -565,8 +575,7 @@ export function injectMeta(html: string, meta: PageMeta): string {
     out = out.replace(ROBOTS_REGEX, "");
   }
   if (meta.bodyHtml) {
-    const root = `<div id="root">${meta.bodyHtml}</div>`;
-    out = out.replace(ROOT_REGEX, () => root);
+    out = injectBody(out, meta.bodyHtml);
   }
   return out.replace(HEAD_CLOSE_REGEX, () => `    ${tags}\n  </head>`);
 }
