@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { problems } from "./accessibility";
 import { mockSite } from "./smoke-helpers";
 import { ID, signInMocked } from "./smoke-member";
@@ -7,9 +7,6 @@ const INVITER = "00000000-0000-4000-8000-0000000000c1";
 const CREDIT = "00000000-0000-4000-8000-0000000000c2";
 const ADVERT = "00000000-0000-4000-8000-0000000000c3";
 
-const quiet = (page: Page) =>
-  page.addInitScript(() => localStorage.setItem("cookie-consent", "essential"));
-
 for (const [width, name, says] of [
   [390, "Petra Nova", "Petra invites you"],
   [1280, null, "A member invites you"],
@@ -17,7 +14,6 @@ for (const [width, name, says] of [
   test(`an invited guest sees from whom, ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await mockSite(page);
-    await quiet(page);
     await page.route("**/rest/v1/rpc/get_user_profile*", (route) =>
       route.fulfill({ json: name ? [{ id: INVITER, name }] : [] })
     );
@@ -32,7 +28,6 @@ for (const [width, name, says] of [
 
 test("without an invitation there is no box", async ({ page }) => {
   await mockSite(page);
-  await quiet(page);
   await page.goto("/");
   await expect(page.locator("main").getByRole("searchbox")).toBeVisible();
   await expect(page.getByTestId("invite-welcome")).toHaveCount(0);
@@ -45,7 +40,6 @@ for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     await mockSite(page);
     await signInMocked(page);
-    await quiet(page);
     await page.route("**/rest/v1/promotion_credits*", (route) =>
       route.fulfill({
         json: [{ id: CREDIT, days: 7, expires_at: "2099-01-01T00:00:00Z" }],
@@ -74,7 +68,6 @@ for (const width of [320, 1280]) {
 test("the earned days promote an advert without paying", async ({ page }) => {
   await mockSite(page);
   await signInMocked(page);
-  await quiet(page);
   let used: unknown;
   await page.route("**/rest/v1/promotion_credits*", (route) =>
     route.fulfill({

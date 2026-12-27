@@ -42,18 +42,23 @@ type Reply = {
 
 /** Records every query and answers it from `reply`. */
 function fakeSupabase(reply: (op: string) => Reply) {
-  const ops: { op: string; value: unknown }[] = [];
-  const answer = (op: string, value: unknown) => {
-    ops.push({ op, value });
+  const ops: { op: string; value: unknown; where: object }[] = [];
+  const answer = (op: string, value: unknown, where = {}) => {
+    ops.push({ op, value, where });
     return { data: null, error: null, ...reply(op) };
   };
   const from = (table: string) => {
     let op = `${table}.select`;
     let value: unknown;
+    const where: Record<string, unknown> = {};
     const chain: Record<string, unknown> = {
-      then: (resolve: (r: Reply) => void) => resolve(answer(op, value)),
+      then: (resolve: (r: Reply) => void) => resolve(answer(op, value, where)),
+      eq: (column: string, wanted: unknown) => {
+        where[column] = wanted;
+        return chain;
+      },
     };
-    for (const method of ["select", "eq", "single", "maybeSingle"]) {
+    for (const method of ["select", "single", "maybeSingle"]) {
       chain[method] = () => chain;
     }
     for (const method of ["insert", "update", "upsert", "delete"]) {
@@ -92,7 +97,7 @@ describe("importJobs", () => {
   });
 
   it("refreshes an item whose job exists", async () => {
-    const { result, ops } = await run((op) =>
+    const { result, ops, raw } = await run((op) =>
       op === "imported_jobs.select"
         ? { data: { job_id: "j1", status: "imported" } }
         : {}
@@ -103,6 +108,11 @@ describe("importJobs", () => {
       "jobs.update",
       "imported_jobs.update",
     ]);
+    // Another feed may use the same number.
+    const item = { external_id: "x-1", source: "adzuna" };
+    expect(raw.map(({ where }) => where)).toEqual([item, { id: "j1" }, item]);
+    const { valid_until } = raw[1].value as { valid_until: string };
+    expect(Date.parse(valid_until)).toBeGreaterThan(Date.now());
   });
 
   it.each(["failed", "imported"])(

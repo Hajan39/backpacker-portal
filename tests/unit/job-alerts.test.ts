@@ -70,6 +70,16 @@ it("mails confirmed readers with a way out, and remembers it", async () => {
   const readers = calls().find(([url]) => url.includes("?select=id,email"));
   expect(readers?.[0]).toContain("unsubscribed_at=is.null");
   expect(readers?.[0]).toContain("confirmed_at=not.is.null");
+  // Nobody gets two in one week, and no expired or hidden job is offered.
+  const [, before] = readers?.[0].match(/last_alert_sent_at\.lt\.([^)]+)/) ?? [];
+  const days = (Date.now() - Date.parse(before)) / 86_400_000;
+  expect(days).toBeGreaterThan(5);
+  expect(days).toBeLessThan(7);
+  const jobs = calls().find(([url]) => url.includes("/jobs?"))?.[0];
+  expect(jobs).toContain("listed=is.true");
+  expect(jobs).toContain(
+    `valid_until.gte.${new Date().toISOString().slice(0, 10)}`
+  );
   const mail = calls().find(([url]) => new URL(url).hostname === "api.resend.com");
   expect(mail?.[1].body).toContain("Apple picker");
   expect(mail?.[1].body).toContain(reader.unsubscribe_token);

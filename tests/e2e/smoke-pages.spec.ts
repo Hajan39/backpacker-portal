@@ -136,3 +136,13 @@ test("the HTML itself says who runs the site, once per page", async ({
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("#site-schema")).toHaveCount(1);
 });
+
+test.describe("a browser in a language the site does not have", () => {
+  test.use({ locale: "sv-SE" });
+
+  test("gets the site in English", async ({ page }) => {
+    await page.goto("/marketplace/jobs");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("button", { name: "Essential only" })).toBeVisible();
+  });
+});

@@ -30,7 +30,6 @@ test.beforeEach(async ({ page }) => {
     (route) => route.fulfill({ headers: CORS, json: [] })
   );
   await page.addInitScript(() => {
-    localStorage.setItem("cookie-consent", "essential");
     localStorage.setItem("i18nextLng", "en");
   });
 });

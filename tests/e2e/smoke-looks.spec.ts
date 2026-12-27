@@ -71,18 +71,15 @@ for (const { name, stored, colorScheme } of MODES) {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await page.addInitScript((theme) => {
-        localStorage.setItem("cookie-consent", "essential");
         if (theme) {
           localStorage.setItem("theme", theme);
         }
       }, stored);
+      await page.goto("/");
+      await page.getByRole("button", { name: "Essential only" }).click();
       for (const [title, path] of PAGES) {
         await page.goto(path);
         await expect(page.locator("main h1").first()).toBeVisible();
-        const consent = page.getByRole("button", { name: "Essential Only" });
-        if (await consent.isVisible()) {
-          await consent.click();
-        }
         await picture(page, `${title}-${name}-${size}`);
         expect(await strayBoxes(page, dark), path).toEqual([]);
       }

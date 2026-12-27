@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import RegisterForm from '../register-form';
 
@@ -33,9 +33,10 @@ vi.mock('react-i18next', () => ({
 }));
 
 // Mock useAuth hook
+const signUp = vi.hoisted(() => vi.fn());
 vi.mock('@contexts/auth/auth-context', () => ({
   useAuth: () => ({
-    signUp: vi.fn(),
+    signUp,
     signInWithGoogle: vi.fn(),
   }),
 }));
@@ -51,6 +52,42 @@ describe('RegisterForm', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  const register = (password: string, again: string) => {
+    render(<RegisterForm {...defaultProps} />);
+    for (const [label, value] of [
+      ['Email', 'ann@example.test'],
+      ['Password', password],
+      ['Confirm Password', again],
+    ]) {
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Sign Up' }));
+  };
+
+  it('signs up only with a strong password written twice', async () => {
+    register('Strong-pass-1', 'Strong-pass-2');
+    expect(await screen.findByText('Passwords do not match')).toBeInTheDocument();
+    expect(signUp).not.toHaveBeenCalled();
+  });
+
+  it('does not promise an e-mail when the sign-up was refused', async () => {
+    signUp.mockResolvedValue({ error: { code: 'user_already_exists' } });
+    register('Strong-pass-1', 'Strong-pass-1');
+    expect(
+      await screen.findByText('An account with this email already exists.')
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toBeInTheDocument();
+  });
+
+  it('asks to look into the mailbox after signing up', async () => {
+    signUp.mockResolvedValue({ error: null });
+    register('Strong-pass-1', 'Strong-pass-1');
+    await waitFor(() =>
+      expect(screen.queryByLabelText('Confirm Password')).not.toBeInTheDocument()
+    );
+    expect(signUp).toHaveBeenCalledWith('ann@example.test', 'Strong-pass-1');
   });
 
   it('renders register form structure', () => {

@@ -80,3 +80,9 @@ it("lets in the scheduler only with the whole secret", () => {
   expect(ask("Bearer ab")).toBe(false);
   expect(ask()).toBe(false);
 });
+
+it("asks for no advert its seller deleted", async () => {
+  fetchMock.mockResolvedValueOnce(Response.json([]));
+  await handler(new Request("https://site.test/api/render?type=listing&id=1"));
+  expect(fetchMock.mock.calls[1][0]).toContain("status=neq.deleted");
+});

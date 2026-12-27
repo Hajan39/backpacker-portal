@@ -4,9 +4,6 @@ import { mockSite } from "./smoke-helpers";
 
 test.beforeEach(async ({ page }) => {
   await mockSite(page);
-  await page.addInitScript(() =>
-    localStorage.setItem("cookie-consent", "essential")
-  );
 });
 
 test("the home page leads to every part of the portal", async ({ page }) => {

@@ -76,6 +76,7 @@ beforeEach(() => {
   seen = [];
   refusal = null;
   disputes = [];
+  Object.assign(ORDER, { owner_id: MEMBER, payment: "pending" });
   session = {
     id: "cs_1",
     url: "https://checkout.stripe.test/cs_1",
@@ -257,13 +258,11 @@ it("asks Stripe about an order for its buyer, and for nobody else", async () => 
   expect((await ask({ order: ORDER.id })).status).toBe(403);
   expect(calls.some(({ url }) => url.includes("stripe"))).toBe(false);
   expect(settled()).toEqual([]);
-  ORDER.owner_id = MEMBER;
 });
 
 it("does not ask Stripe about a payment that is decided", async () => {
   ORDER.payment = "refunded";
   const answer = await ask({ order: ORDER.id });
-  ORDER.payment = "pending";
   expect(await answer.json()).toEqual({ payment: "refunded" });
   expect(calls.some(({ url }) => url.includes("stripe"))).toBe(false);
 });
@@ -380,5 +379,4 @@ it("lets a moderator compare the order of somebody else", async () => {
   expect(await (await ask({ order: ORDER.id })).json()).toEqual({
     payment: "paid",
   });
-  ORDER.owner_id = MEMBER;
 });

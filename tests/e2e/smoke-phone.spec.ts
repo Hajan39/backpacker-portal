@@ -32,7 +32,6 @@ test.beforeEach(async ({ page }) => {
   await mockSite(page);
   await signInMocked(page);
   await page.addInitScript(() => {
-    localStorage.setItem("cookie-consent", "essential");
     localStorage.setItem("i18nextLng", "cs");
     localStorage.setItem("theme", "dark");
   });
