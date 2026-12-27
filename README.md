@@ -11,12 +11,14 @@ Production: <https://www.backpackerportal.com>.
 - **Data**: the SPA talks to Supabase (Postgres, Auth, Storage, Realtime)
   directly. Row level security is the access boundary.
 - **Vercel edge functions** (`api/`): meta tags for detail pages
-  (`render.ts`), job pages and JSON/Markdown/RSS search (`jobs-landing.ts`),
+  and the text of the lists of jobs and things for sale (`render.ts`), job pages and JSON/Markdown/RSS search (`jobs-landing.ts`),
   guides (`guides.ts`), sitemaps (`sitemap.ts`), a read-only MCP server for AI
   assistants at `/mcp` (`mcp.ts`), email and job alerts, unsubscribe, health
   and photos of rentals (`rental-photo.ts`, the only one on Node). What assistants can use is described in `public/llms.txt`.
   `src/utils/web-mcp.ts` offers the same tools to assistants built into the
   browser (WebMCP), where the browser has such a thing.
+- **Search engines** are not offered imported adverts nobody travels for, such
+  as shop help or office work; `isWorthASearchResult` in `api/_jobs.ts` decides.
 - **GitHub Actions**: job import, cleanup, database migrations, schema
   backup and CI.
 - **Static data**: city lists per country in `public/data/cities/`.

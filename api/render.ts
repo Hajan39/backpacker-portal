@@ -6,15 +6,20 @@
  *
  * Wired via vercel.json rewrites: /marketplace/jobs/:id → /api/render?type=job&id=:id
  *
+ * The lists of jobs and of things for sale (?list=jobs) come from here too, with
+ * the newest adverts as text and links for those who do not run JavaScript.
+ *
  * People always get the shell, so a detail page never breaks because of this
  * function. The status tells search engines the truth: 404 for what does not
  * exist, 503 when the database did not answer.
  */
+import { LIST_PAGES, listBody } from "./_lists.js";
 import {
   buildMeta,
   type DetailType,
   employersEnabled,
   featureOn,
+  injectBody,
   injectMeta,
   TYPE_CONFIG,
 } from "./_seo.js";
@@ -27,6 +32,8 @@ const CACHE_HEADER = "public, s-maxage=3600, stale-while-revalidate=86400";
 // Members can make these private or delete them at any moment, and a review
 // can be taken down again.
 const MEMBER_CACHE_HEADER = "public, s-maxage=60";
+// Most visits get the kept copy at once, a new one is made in the meantime.
+const LIST_CACHE_HEADER = "public, s-maxage=60, stale-while-revalidate=600";
 const TIMEOUT_MS = 8000;
 const MEMBER_TYPES = new Set<string>([
   "job",
@@ -38,13 +45,13 @@ const MEMBER_TYPES = new Set<string>([
   "member",
 ]);
 
-async function getShell(req: Request): Promise<string> {
-  const res = await fetch(new URL("/app.html", req.url), {
+async function getShell(req: Request, file = "/app.html"): Promise<string> {
+  const res = await fetch(new URL(file, req.url), {
     headers: { "x-prerender-shell": "1" },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) {
-    throw new Error(`HTTP ${res.status} for the app shell`);
+    throw new Error(`HTTP ${res.status} for ${file}`);
   }
   return res.text();
 }
@@ -86,8 +93,38 @@ function unavailableResponse(shell: string): Response {
   return response;
 }
 
+/** The page works without the adverts, so it never fails because of them. */
+async function listPage(req: Request, list: string): Promise<Response> {
+  const file = Object.hasOwn(LIST_PAGES, list)
+    ? LIST_PAGES[list as keyof typeof LIST_PAGES]
+    : null;
+  if (!file) {
+    return new Response("Not found", { status: 404 });
+  }
+  try {
+    const [shell, body] = await Promise.all([
+      getShell(req, file),
+      listBody(list as keyof typeof LIST_PAGES).catch((error) => {
+        console.error("List without its adverts:", error);
+        return null;
+      }),
+    ]);
+    return htmlResponse(
+      body ? injectBody(shell, body) : shell,
+      200,
+      body ? LIST_CACHE_HEADER : "no-store"
+    );
+  } catch {
+    return Response.redirect(new URL(file, req.url), 302);
+  }
+}
+
 export default async function handler(req: Request): Promise<Response> {
   const url = new URL(req.url);
+  const list = url.searchParams.get("list");
+  if (list && !url.searchParams.has("type")) {
+    return listPage(req, list);
+  }
   const type = url.searchParams.get("type") as DetailType | null;
   const id = url.searchParams.get("id");
 

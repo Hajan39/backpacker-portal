@@ -7,6 +7,7 @@ import {
   CATEGORIES,
   COUNTRIES,
   escapeHtml,
+  isWorthASearchResult,
   PERKS,
   restRequest,
   SITE,
@@ -22,6 +23,8 @@ type Row = {
   country?: string | null;
   category?: string | null;
   perks?: string[] | null;
+  title?: string;
+  source?: string | null;
 };
 
 /** When the page itself last changed. Update the date with its content. */
@@ -209,7 +212,15 @@ const PARTS: Record<string, () => Promise<Entry[]>> = {
   },
   landing: async () =>
     landingPages(await jobs("updated_at,country,category,perks")),
-  jobs: async () => details("/marketplace/jobs", await jobs("id,updated_at")),
+  jobs: async () => {
+    const rows = await jobs("id,updated_at,title,source,perks");
+    return details(
+      "/marketplace/jobs",
+      rows.filter((row) =>
+        isWorthASearchResult({ ...row, title: row.title ?? "" })
+      )
+    );
+  },
   listings: async () => details("/marketplace/listings", await listings()),
   travel: () => travel(),
   employers: () => employers(),
