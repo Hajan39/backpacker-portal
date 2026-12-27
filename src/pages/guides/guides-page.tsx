@@ -9,6 +9,7 @@ import {
   guidePath,
   LABELS,
 } from "../../../api/_guides";
+import { OwnBook } from "./own-book";
 import { useGuideText } from "./use-guide-text";
 
 const ALTERNATES = guideAlternates();
@@ -52,6 +53,7 @@ const GuidesPage: React.FC = () => {
           </li>
         ))}
       </ul>
+      <OwnBook language={language} />
       <p className="mt-8 text-muted-foreground text-sm">
         {text(LABELS.disclaimer)}
       </p>

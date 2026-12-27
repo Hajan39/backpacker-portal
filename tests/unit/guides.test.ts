@@ -22,7 +22,15 @@ const OFFICIAL_HOSTS = [
   "nsw.gov.au",
   "qld.gov.au",
   "transport.wa.gov.au",
+  "accc.gov.au",
+  "triplezero.gov.au",
+  "vic.gov.au",
   "immigration.govt.nz",
+  "doc.govt.nz",
+  "mbie.govt.nz",
+  "wellington.govt.nz",
+  "ccc.govt.nz",
+  "at.govt.nz",
   "employment.govt.nz",
   "ird.govt.nz",
   "workandincome.govt.nz",
@@ -74,10 +82,10 @@ const jsonLd = (html: string) =>
   ].map((m) => JSON.parse(m[1]));
 
 describe("guide content", () => {
-  it("has the ten guides with unique slugs", () => {
-    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(10);
-    expect(guideUrls).toHaveLength(11 * 16);
-    expect(guideSummaries).toHaveLength(10);
+  it("has the eleven guides with unique slugs", () => {
+    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(11);
+    expect(guideUrls).toHaveLength(12 * 16);
+    expect(guideSummaries).toHaveLength(11);
   });
 
   it("cites only https pages on official domains", () => {
