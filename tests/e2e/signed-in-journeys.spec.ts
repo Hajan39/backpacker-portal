@@ -166,6 +166,11 @@ test("a guest gets to the page they wanted after signing in", async ({
 }) => {
   const reader = await member("Returning");
   const page = await openPage(browser);
+  // The dialog to sign in covers the question about cookies: answer it before.
+  await page.goto("/");
+  const consent = page.getByRole("button", { name: "Essential Only" });
+  await page.removeLocatorHandler(consent);
+  await consent.click();
   await page.goto("/me/settings");
   await page.getByLabel(/e-?mail/i).first().fill(reader.email);
   await page.locator('input[type="password"]').fill(reader.password);
