@@ -3151,6 +3151,7 @@ export type Database = {
       };
       travel_plan_links: {
         Row: {
+          content_changed_at: string | null;
           created_at: string;
           expires_at: string;
           id: string;
@@ -3161,6 +3162,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          content_changed_at?: string | null;
           created_at?: string;
           expires_at: string;
           id?: string;
@@ -3170,6 +3172,7 @@ export type Database = {
           token_hash: string;
         };
         Update: {
+          content_changed_at?: string | null;
           created_at?: string;
           expires_at?: string;
           id?: string;

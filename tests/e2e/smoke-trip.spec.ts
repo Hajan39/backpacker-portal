@@ -205,6 +205,19 @@ const shared = {
   stops: [],
 };
 
+test("others are told that the plan has no rides, not that a search failed", async ({
+  page,
+}) => {
+  await mockTrip(page, false);
+  await page.route("**/rest/v1/travel_plan_rides?*", (route) =>
+    route.fulfill({ json: [] })
+  );
+  await page.goto(`/travel/${PLAN}`);
+  await expect(page.getByText("No rides on this plan yet.")).toBeVisible();
+  await expect(page.getByText("No rides found")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Add a ride" })).toHaveCount(0);
+});
+
 test("a link shows what the owner chose", async ({ page }) => {
   const { settling: _, ...open } = budget;
   await page.route("**/rpc/shared_trip", (route) =>

@@ -96,6 +96,7 @@
     "gone": "This ride is no longer available.",
     "over": "This ride is over.",
     "inLinks": "Show in links to read",
-    "pay": "Agree on the payment with the driver directly."
+    "pay": "Agree on the payment with the driver directly.",
+    "noneYet": "No rides on this plan yet."
   }
 }

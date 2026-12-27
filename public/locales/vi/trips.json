@@ -96,6 +96,7 @@
     "gone": "Chuyến đi chung này không còn nữa.",
     "over": "Chuyến đi chung này đã qua.",
     "inLinks": "Hiển thị trong liên kết để đọc",
-    "pay": "Hãy thỏa thuận việc trả tiền trực tiếp với người lái."
+    "pay": "Hãy thỏa thuận việc trả tiền trực tiếp với người lái.",
+    "noneYet": "Kế hoạch này chưa có chuyến đi chung nào."
   }
 }

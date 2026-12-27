@@ -96,6 +96,7 @@
     "gone": "Deze rit is niet meer beschikbaar.",
     "over": "Deze rit is voorbij.",
     "inLinks": "Tonen in leeslinks",
-    "pay": "Spreek de betaling rechtstreeks af met wie er rijdt."
+    "pay": "Spreek de betaling rechtstreeks af met wie er rijdt.",
+    "noneYet": "Er staan nog geen ritten in dit plan."
   }
 }

@@ -96,6 +96,7 @@
     "gone": "Ten przejazd nie jest już dostępny.",
     "over": "Ten przejazd już się odbył.",
     "inLinks": "Pokaż w linkach do czytania",
-    "pay": "Płatność ustal bezpośrednio z osobą za kierownicą."
+    "pay": "Płatność ustal bezpośrednio z osobą za kierownicą.",
+    "noneYet": "W tym planie nie ma jeszcze przejazdów."
   }
 }

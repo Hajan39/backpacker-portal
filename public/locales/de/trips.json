@@ -96,6 +96,7 @@
     "gone": "Diese Mitfahrt ist nicht mehr verfügbar.",
     "over": "Diese Mitfahrt ist vorbei.",
     "inLinks": "In Leselinks zeigen",
-    "pay": "Die Bezahlung klärt ihr direkt mit der Person am Steuer."
+    "pay": "Die Bezahlung klärt ihr direkt mit der Person am Steuer.",
+    "noneYet": "In diesem Plan gibt es noch keine Mitfahrt."
   }
 }

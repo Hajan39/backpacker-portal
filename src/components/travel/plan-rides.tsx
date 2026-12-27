@@ -237,7 +237,7 @@ export function PlanRides({
     <div className="space-y-3">
       {rows.length === 0 ? (
         <p className="text-muted-foreground">
-          {t(canEdit ? "ride.none" : "rides:noneFound")}
+          {t(canEdit ? "ride.none" : "ride.noneYet")}
         </p>
       ) : (
         <>

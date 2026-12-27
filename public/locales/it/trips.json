@@ -96,6 +96,7 @@
     "gone": "Questo passaggio non è più disponibile.",
     "over": "Questo passaggio è già partito.",
     "inLinks": "Mostra nei link di lettura",
-    "pay": "Accordati sul pagamento direttamente con chi guida."
+    "pay": "Accordati sul pagamento direttamente con chi guida.",
+    "noneYet": "Nessun passaggio in questo piano per ora."
   }
 }
