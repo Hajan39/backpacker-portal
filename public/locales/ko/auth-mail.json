@@ -1,0 +1,18 @@
+{
+  "confirmation": {
+    "title": "이메일 주소를 인증해 주세요",
+    "text": "Backpacker Portal에 오신 것을 환영합니다. 버튼을 누르면 계정이 준비됩니다.",
+    "action": "이메일 인증"
+  },
+  "recovery": {
+    "title": "새 비밀번호를 설정해 주세요",
+    "text": "버튼을 눌러 Backpacker Portal의 새 비밀번호를 설정하세요.",
+    "action": "비밀번호 설정"
+  },
+  "email_change": {
+    "title": "새 이메일 주소를 인증해 주세요",
+    "text": "계정 이메일 변경 요청: {{from}} → {{to}}",
+    "action": "변경 확인"
+  },
+  "ignore": "직접 요청하지 않았다면 아무것도 하지 않으셔도 됩니다."
+}

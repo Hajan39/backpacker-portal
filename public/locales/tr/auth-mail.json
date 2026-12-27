@@ -1,0 +1,18 @@
+{
+  "confirmation": {
+    "title": "E-postanı doğrula",
+    "text": "Backpacker Portal’a hoş geldin. Düğmeye bas, hesabın hazır.",
+    "action": "E-postayı doğrula"
+  },
+  "recovery": {
+    "title": "Yeni bir şifre seç",
+    "text": "Düğmeye bas ve Backpacker Portal için yeni bir şifre seç.",
+    "action": "Şifre seç"
+  },
+  "email_change": {
+    "title": "Yeni e-postanı doğrula",
+    "text": "Hesabının e-posta adresi değişecek: {{from}} → {{to}}.",
+    "action": "Değişikliği onayla"
+  },
+  "ignore": "Bunu sen istemediysen hiçbir şey yapma."
+}

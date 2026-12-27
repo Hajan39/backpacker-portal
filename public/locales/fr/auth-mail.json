@@ -1,0 +1,18 @@
+{
+  "confirmation": {
+    "title": "Confirme ton adresse e-mail",
+    "text": "Bienvenue sur Backpacker Portal. Clique sur le bouton et ton compte est prêt.",
+    "action": "Confirmer l’e-mail"
+  },
+  "recovery": {
+    "title": "Choisis un nouveau mot de passe",
+    "text": "Clique sur le bouton et choisis un nouveau mot de passe pour Backpacker Portal.",
+    "action": "Choisir le mot de passe"
+  },
+  "email_change": {
+    "title": "Confirme ta nouvelle adresse e-mail",
+    "text": "L’adresse e-mail de ton compte va passer de {{from}} à {{to}}.",
+    "action": "Confirmer le changement"
+  },
+  "ignore": "Si tu n’as rien demandé, ne fais rien."
+}

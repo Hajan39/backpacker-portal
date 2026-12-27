@@ -1,0 +1,18 @@
+{
+  "confirmation": {
+    "title": "Xác nhận email của bạn",
+    "text": "Chào mừng bạn đến với Backpacker Portal. Nhấn nút là tài khoản của bạn sẵn sàng.",
+    "action": "Xác nhận email"
+  },
+  "recovery": {
+    "title": "Chọn mật khẩu mới",
+    "text": "Nhấn nút và chọn mật khẩu mới cho Backpacker Portal.",
+    "action": "Chọn mật khẩu"
+  },
+  "email_change": {
+    "title": "Xác nhận email mới của bạn",
+    "text": "Email của tài khoản sẽ đổi từ {{from}} sang {{to}}.",
+    "action": "Xác nhận thay đổi"
+  },
+  "ignore": "Nếu bạn không yêu cầu, bạn không cần làm gì."
+}

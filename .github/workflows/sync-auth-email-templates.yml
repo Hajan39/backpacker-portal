@@ -14,10 +14,12 @@ jobs:
   sync:
     name: Apply repository email templates to Supabase Auth
     runs-on: ubuntu-latest
+    # Only what was reviewed and merged gets into Supabase.
+    if: github.ref == 'refs/heads/main'
     environment: production
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Validate template files
         shell: bash
@@ -29,6 +31,8 @@ jobs:
           grep -q '{{ .TokenHash }}' supabase/templates/confirmation.html
           grep -q '{{ .TokenHash }}' supabase/templates/email_change.html
           grep -q '{{ .TokenHash }}' supabase/templates/recovery.html
+          jq -e '[.confirmation, .email_change, .recovery] | all(type == "string" and length > 0)' \
+            supabase/templates/subjects.json >/dev/null
 
       - name: Update Supabase Auth templates
         env:
@@ -46,7 +50,11 @@ jobs:
             --rawfile confirmation supabase/templates/confirmation.html \
             --rawfile email_change supabase/templates/email_change.html \
             --rawfile recovery supabase/templates/recovery.html \
+            --slurpfile subjects supabase/templates/subjects.json \
             '{
+              mailer_subjects_confirmation: $subjects[0].confirmation,
+              mailer_subjects_email_change: $subjects[0].email_change,
+              mailer_subjects_recovery: $subjects[0].recovery,
               mailer_templates_confirmation_content: $confirmation,
               mailer_templates_email_change_content: $email_change,
               mailer_templates_recovery_content: $recovery
@@ -79,9 +87,13 @@ jobs:
             --rawfile confirmation supabase/templates/confirmation.html \
             --rawfile email_change supabase/templates/email_change.html \
             --rawfile recovery supabase/templates/recovery.html \
-            '.mailer_templates_confirmation_content == $confirmation
+            --slurpfile subjects supabase/templates/subjects.json \
+            '.mailer_subjects_confirmation == $subjects[0].confirmation
+             and .mailer_subjects_email_change == $subjects[0].email_change
+             and .mailer_subjects_recovery == $subjects[0].recovery
+             and .mailer_templates_confirmation_content == $confirmation
              and .mailer_templates_email_change_content == $email_change
              and .mailer_templates_recovery_content == $recovery' \
             /tmp/supabase-auth-config.json >/dev/null
 
-          echo "Verified: all three Auth email templates match the repository."
+          echo "Verified: all three Auth email templates and their subjects match the repository."
