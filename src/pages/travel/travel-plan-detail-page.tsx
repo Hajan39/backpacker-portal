@@ -254,7 +254,7 @@ const TravelPlanDetailPage: React.FC = () => {
                   TravelService.leavePlan(plan.id)
                     .then(() => navigate({ to: "/travel" }))
                     .then(() => refresh(queryClient, "trips"))
-                    .catch(() => toast.error(t("common.error")));
+                    .catch(() => toast.error(t("travel.leaveFailed")));
                 }}
                 onOpenChange={setConfirmingLeave}
                 open={confirmingLeave}

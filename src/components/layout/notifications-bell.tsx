@@ -27,11 +27,11 @@ export function NotificationsBell() {
       await markRead();
     } catch {
       showError(
-        t("common.error", "Error"),
         t(
           "common.notifications.markAsReadError",
           "Failed to mark notifications as read."
-        )
+        ),
+        t("common.tryAgain")
       );
     }
   };

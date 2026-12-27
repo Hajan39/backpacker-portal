@@ -159,7 +159,7 @@ const InvitePage: React.FC = () => {
           </h2>
           {invites.isError ? (
             <p className="mt-2 text-danger" role="alert">
-              {t("translation:common.error")}
+              {t("translation:error.loadFailed")}
             </p>
           ) : (
             <Counts {...(invites.data ?? { joined: 0, counted: 0 })} />

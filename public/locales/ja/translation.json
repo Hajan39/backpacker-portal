@@ -140,7 +140,6 @@
     "create": "作成",
     "delete": "削除",
     "edit": "編集",
-    "error": "エラー",
     "filters": {
       "clearAll": "すべて解除",
       "removeFilter": "「{{label}}」の絞り込みを解除",
@@ -388,7 +387,9 @@
     "route": {
       "message": "このページで予期しないエラーが発生しました。"
     },
-    "loadFailed": "読み込めませんでした。接続を確認して、もう一度お試しください。"
+    "loadFailed": "読み込めませんでした。接続を確認して、もう一度お試しください。",
+    "blockFailed": "ブロックの設定を変更できませんでした。もう一度お試しください。",
+    "pushFailed": "通知のオン・オフを切り替えられませんでした。接続を確認して、もう一度お試しください。"
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "{{date}}に期限切れとなり、表示されていません",
       "extend": "{{days}}日間延長",
       "extended": "求人を延長しました",
-      "actForBusiness": "事業者の担当者であることを示す"
+      "actForBusiness": "事業者の担当者であることを示す",
+      "extendFailed": "求人の掲載期間を延長できませんでした。もう一度お試しください。"
     },
     "noResults": {
       "title": "求人が見つかりません",
@@ -1036,7 +1038,8 @@
       "youAreNowOwner": "この品物はあなたのものになりました。",
       "youConfirmed": "引き渡しを確認しました",
       "youReceived": "受け取りを確認しました",
-      "title": "所有権の譲渡"
+      "title": "所有権の譲渡",
+      "failed": "譲渡の状態を変更できませんでした。現在の状況を確認して、もう一度お試しください。"
     },
     "yourOffer": "あなたのオファー",
     "difference": "差額",
@@ -1492,7 +1495,8 @@
     },
     "leave": "このプランから抜ける",
     "dayCount_other": "{{count}}日間",
-    "leaveQuestion": "このプランから抜けますか？"
+    "leaveQuestion": "このプランから抜けますか？",
+    "leaveFailed": "旅行プランから退出できませんでした。もう一度お試しください。"
   },
   "travelLogs": {
     "backToMyLogs": "自分の旅行記に戻る",

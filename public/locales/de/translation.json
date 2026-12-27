@@ -140,7 +140,6 @@
     "create": "Erstellen",
     "delete": "Löschen",
     "edit": "Bearbeiten",
-    "error": "Fehler",
     "filters": {
       "clearAll": "Alle löschen",
       "removeFilter": "Filter {{label}} entfernen",
@@ -388,7 +387,9 @@
     "route": {
       "message": "Entschuldige, auf dieser Seite ist ein unerwarteter Fehler aufgetreten."
     },
-    "loadFailed": "Das konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal."
+    "loadFailed": "Das konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.",
+    "blockFailed": "Die Blockierung konnte nicht geändert werden. Bitte versuche es erneut.",
+    "pushFailed": "Die Benachrichtigungen konnten nicht ein- oder ausgeschaltet werden. Prüfe deine Verbindung und versuche es erneut."
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "Am {{date}} abgelaufen und nicht mehr sichtbar",
       "extend": "Um {{days}} Tage verlängern",
       "extended": "Deine Anzeige wurde verlängert",
-      "actForBusiness": "Zeig, dass du für einen Betrieb handelst"
+      "actForBusiness": "Zeig, dass du für einen Betrieb handelst",
+      "extendFailed": "Das Jobangebot konnte nicht verlängert werden. Bitte versuche es erneut."
     },
     "noResults": {
       "title": "Keine Stellenangebote gefunden",
@@ -1036,7 +1038,8 @@
       "youAreNowOwner": "Der Artikel gehört jetzt dir.",
       "youConfirmed": "Du hast die Übergabe bestätigt",
       "youReceived": "Du hast den Erhalt bestätigt",
-      "title": "Eigentumsübertragung"
+      "title": "Eigentumsübertragung",
+      "failed": "Die Übergabe konnte nicht geändert werden. Prüfe den aktuellen Stand und versuche es erneut."
     },
     "yourOffer": "Dein Angebot",
     "difference": "Differenz",
@@ -1493,7 +1496,8 @@
     "leave": "Plan verlassen",
     "dayCount_one": "{{count}} Tag",
     "dayCount_other": "{{count}} Tage",
-    "leaveQuestion": "Möchtest du den Plan wirklich verlassen?"
+    "leaveQuestion": "Möchtest du den Plan wirklich verlassen?",
+    "leaveFailed": "Du konntest den Reiseplan nicht verlassen. Bitte versuche es erneut."
   },
   "travelLogs": {
     "backToMyLogs": "Zurück zu meinen Reisetagebüchern",

@@ -28,10 +28,7 @@ export function PushToggle({ className = "" }: { className?: string }) {
     try {
       setState(await (state === "on" ? disablePush() : enablePush()));
     } catch {
-      showError(
-        t("common.error", "Error"),
-        t("listings.counter.failed", "That did not work. Please try again.")
-      );
+      showError(t("error.pushFailed"));
     } finally {
       setBusy(false);
     }

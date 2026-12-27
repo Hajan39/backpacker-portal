@@ -140,7 +140,6 @@
     "create": "Vytvořit",
     "delete": "Smazat",
     "edit": "Upravit",
-    "error": "Chyba",
     "filters": {
       "clearAll": "Vymazat vše",
       "removeFilter": "Odstranit filtr {{label}}",
@@ -388,7 +387,9 @@
     "route": {
       "message": "Omlouváme se, ale na této stránce nastala neočekávaná chyba."
     },
-    "loadFailed": "Nepodařilo se to načíst. Zkontrolujte připojení a zkuste to znovu."
+    "loadFailed": "Nepodařilo se to načíst. Zkontrolujte připojení a zkuste to znovu.",
+    "blockFailed": "Blokování se nepodařilo změnit. Zkuste to prosím znovu.",
+    "pushFailed": "Upozornění se nepodařilo zapnout ani vypnout. Zkontrolujte připojení a zkuste to znovu."
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "Od {{date}} se už nezobrazuje",
       "extend": "Prodloužit o {{days}} dní",
       "extended": "Inzerát je prodloužený",
-      "actForBusiness": "Doložte, že jednáte za firmu"
+      "actForBusiness": "Doložte, že jednáte za firmu",
+      "extendFailed": "Nabídku se nepodařilo prodloužit. Zkuste to prosím znovu."
     },
     "noResults": {
       "title": "Nebyly nalezeny žádné pracovní nabídky",
@@ -1039,7 +1041,8 @@
       "youAreNowOwner": "Nyní jste vlastníkem této položky.",
       "youConfirmed": "Potvrdili jste předání",
       "youReceived": "Potvrdili jste převzetí",
-      "title": "Převod vlastnictví"
+      "title": "Převod vlastnictví",
+      "failed": "Převod se nepodařilo změnit. Zkontrolujte jeho aktuální stav a zkuste to znovu."
     },
     "yourOffer": "Vaše nabídka",
     "difference": "Rozdíl",
@@ -1897,7 +1900,8 @@
     "dayCount_few": "{{count}} dny",
     "dayCount_many": "{{count}} dne",
     "dayCount_other": "{{count}} dní",
-    "leaveQuestion": "Opravdu chcete plán opustit?"
+    "leaveQuestion": "Opravdu chcete plán opustit?",
+    "leaveFailed": "Cestovní plán se nepodařilo opustit. Zkuste to prosím znovu."
   },
   "travelLogs": {
     "backToMyLogs": "Zpět na mé příběhy",

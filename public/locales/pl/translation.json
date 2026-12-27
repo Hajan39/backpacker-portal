@@ -140,7 +140,6 @@
     "create": "Utwórz",
     "delete": "Usuń",
     "edit": "Edytuj",
-    "error": "Błąd",
     "filters": {
       "clearAll": "Wyczyść wszystko",
       "removeFilter": "Usuń filtr {{label}}",
@@ -388,7 +387,9 @@
     "route": {
       "message": "Przepraszamy, na tej stronie wystąpił nieoczekiwany błąd."
     },
-    "loadFailed": "Nie udało się tego wczytać. Sprawdź połączenie i spróbuj ponownie."
+    "loadFailed": "Nie udało się tego wczytać. Sprawdź połączenie i spróbuj ponownie.",
+    "blockFailed": "Nie udało się zmienić blokady. Spróbuj ponownie.",
+    "pushFailed": "Nie udało się włączyć ani wyłączyć powiadomień. Sprawdź połączenie i spróbuj ponownie."
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "Wygasło {{date}} i nie jest już widoczne",
       "extend": "Przedłuż o {{days}} dni",
       "extended": "Ogłoszenie zostało przedłużone",
-      "actForBusiness": "Pokaż, że działasz w imieniu firmy"
+      "actForBusiness": "Pokaż, że działasz w imieniu firmy",
+      "extendFailed": "Nie udało się przedłużyć oferty pracy. Spróbuj ponownie."
     },
     "noResults": {
       "title": "Nie znaleziono ofert pracy",
@@ -1040,7 +1042,8 @@
       "youAreNowOwner": "Ten przedmiot należy teraz do Ciebie.",
       "youConfirmed": "Dostawa potwierdzona przez Ciebie",
       "youReceived": "Odbiór potwierdzony przez Ciebie",
-      "title": "Przekazanie własności"
+      "title": "Przekazanie własności",
+      "failed": "Nie udało się zmienić przekazania. Sprawdź jego aktualny stan i spróbuj ponownie."
     },
     "yourOffer": "Twoja oferta",
     "difference": "Różnica",
@@ -1499,7 +1502,8 @@
     "dayCount_few": "{{count}} dni",
     "dayCount_many": "{{count}} dni",
     "dayCount_other": "{{count}} dnia",
-    "leaveQuestion": "Czy na pewno chcesz opuścić ten plan?"
+    "leaveQuestion": "Czy na pewno chcesz opuścić ten plan?",
+    "leaveFailed": "Nie udało się opuścić planu podróży. Spróbuj ponownie."
   },
   "travelLogs": {
     "backToMyLogs": "Wróć do moich dzienników",

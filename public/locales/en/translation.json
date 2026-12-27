@@ -140,7 +140,6 @@
     "create": "Create",
     "delete": "Delete",
     "edit": "Edit",
-    "error": "Error",
     "filters": {
       "clearAll": "Clear all",
       "removeFilter": "Remove {{label}} filter",
@@ -388,7 +387,9 @@
     "route": {
       "message": "Sorry, an unexpected error occurred on this page."
     },
-    "loadFailed": "We could not load this. Check your connection and try again."
+    "loadFailed": "We could not load this. Check your connection and try again.",
+    "blockFailed": "The block could not be changed. Please try again.",
+    "pushFailed": "Notifications could not be turned on or off. Check your connection and try again."
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "Expired on {{date}} and no longer shown",
       "extend": "Extend by {{days}} days",
       "extended": "Your ad has been extended",
-      "actForBusiness": "Show that you act for a business"
+      "actForBusiness": "Show that you act for a business",
+      "extendFailed": "The job offer could not be extended. Please try again."
     },
     "noResults": {
       "title": "No job offers found",
@@ -1036,7 +1038,8 @@
       "youAreNowOwner": "You are now the owner of this item.",
       "youConfirmed": "You confirmed delivery",
       "youReceived": "You confirmed receipt",
-      "title": "Ownership Transfer"
+      "title": "Ownership Transfer",
+      "failed": "The transfer could not be changed. Check where it stands now and try again."
     },
     "yourOffer": "Your Offer",
     "difference": "Difference",
@@ -1892,7 +1895,8 @@
     "leave": "Leave this plan",
     "dayCount_one": "{{count}} day",
     "dayCount_other": "{{count}} days",
-    "leaveQuestion": "Leave this plan?"
+    "leaveQuestion": "Leave this plan?",
+    "leaveFailed": "You could not leave the travel plan. Please try again."
   },
   "travelLogs": {
     "backToMyLogs": "Back to My Travel Logs",

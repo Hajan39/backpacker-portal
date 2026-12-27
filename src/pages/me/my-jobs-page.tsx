@@ -56,7 +56,7 @@ const MyJobsPage: React.FC = () => {
       toast.success(t("jobs.my.extended"));
       queryClient.invalidateQueries({ queryKey: ["my-jobs"] });
     },
-    onError: () => toast.error(t("common.error", "Something went wrong")),
+    onError: () => toast.error(t("jobs.my.extendFailed")),
   });
 
   if (!currentUser) {
@@ -95,7 +95,7 @@ const MyJobsPage: React.FC = () => {
         )}
         emptyIcon={Briefcase}
         emptyTitle={t("jobs.my.emptyTitle", "No job offers")}
-        error={isError ? t("common.error", "Something went wrong") : null}
+        error={isError ? t("error.loadFailed") : null}
         heroBadge={t("jobs.my.badge", "Your Dashboard")}
         isEmpty={jobs.length === 0}
         isLoading={loading}

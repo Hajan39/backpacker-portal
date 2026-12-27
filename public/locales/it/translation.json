@@ -140,7 +140,6 @@
     "create": "Crea",
     "delete": "Elimina",
     "edit": "Modifica",
-    "error": "Errore",
     "filters": {
       "clearAll": "Cancella tutto",
       "removeFilter": "Rimuovi filtro {{label}}",
@@ -388,7 +387,9 @@
     "route": {
       "message": "Spiacenti, si è verificato un errore imprevisto in questa pagina."
     },
-    "loadFailed": "Caricamento non riuscito. Controlla la connessione e riprova."
+    "loadFailed": "Caricamento non riuscito. Controlla la connessione e riprova.",
+    "blockFailed": "Impossibile modificare il blocco. Riprova.",
+    "pushFailed": "Impossibile attivare o disattivare le notifiche. Controlla la connessione e riprova."
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "Scaduto il {{date}}, non è più visibile",
       "extend": "Prolunga di {{days}} giorni",
       "extended": "Il tuo annuncio è stato prolungato",
-      "actForBusiness": "Mostra che agisci per un'azienda"
+      "actForBusiness": "Mostra che agisci per un'azienda",
+      "extendFailed": "Impossibile prolungare l'offerta di lavoro. Riprova."
     },
     "noResults": {
       "title": "Nessuna offerta di lavoro trovata",
@@ -1038,7 +1040,8 @@
       "youAreNowOwner": "Ora sei il proprietario di questo articolo.",
       "youConfirmed": "Hai confermato la consegna",
       "youReceived": "Hai confermato la ricezione",
-      "title": "Trasferimento di proprietà"
+      "title": "Trasferimento di proprietà",
+      "failed": "Impossibile modificare il trasferimento. Controlla a che punto è e riprova."
     },
     "yourOffer": "La tua offerta",
     "difference": "Differenza",
@@ -1495,7 +1498,8 @@
     "leave": "Lascia il piano",
     "dayCount_one": "{{count}} giorno",
     "dayCount_other": "{{count}} giorni",
-    "leaveQuestion": "Vuoi lasciare questo piano?"
+    "leaveQuestion": "Vuoi lasciare questo piano?",
+    "leaveFailed": "Impossibile lasciare il piano di viaggio. Riprova."
   },
   "travelLogs": {
     "backToMyLogs": "Torna ai miei diari",

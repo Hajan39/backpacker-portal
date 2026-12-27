@@ -47,7 +47,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
   });
 
   const tellFailure = () => {
-    showError(t("listings.counter.failed"));
+    showError(t("listings.transfer.failed"));
     // The other side may have changed it in the meantime.
     refresh(queryClient, "listings");
   };
@@ -338,7 +338,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
             confirmAsSellerMutation.error ||
             cancelTransferMutation.error) && (
             <div className="rounded-lg bg-danger/10 p-3 text-danger text-sm">
-              {t("common.error", "An error occurred")}
+              {t("listings.transfer.failed")}
             </div>
           )}
 

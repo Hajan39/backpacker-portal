@@ -140,7 +140,6 @@
     "create": "Tạo",
     "delete": "Xóa",
     "edit": "Chỉnh sửa",
-    "error": "Lỗi",
     "filters": {
       "clearAll": "Xóa tất cả",
       "removeFilter": "Bỏ bộ lọc {{label}}",
@@ -388,7 +387,9 @@
     "route": {
       "message": "Rất tiếc, đã xảy ra lỗi không mong muốn trên trang này."
     },
-    "loadFailed": "Không tải được. Hãy kiểm tra kết nối và thử lại."
+    "loadFailed": "Không tải được. Hãy kiểm tra kết nối và thử lại.",
+    "blockFailed": "Không thay đổi được trạng thái chặn. Vui lòng thử lại.",
+    "pushFailed": "Không bật hoặc tắt được thông báo. Hãy kiểm tra kết nối rồi thử lại."
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "Đã hết hạn ngày {{date}} và không còn hiển thị",
       "extend": "Gia hạn {{days}} ngày",
       "extended": "Tin của bạn đã được gia hạn",
-      "actForBusiness": "Chứng tỏ bạn đại diện cho một doanh nghiệp"
+      "actForBusiness": "Chứng tỏ bạn đại diện cho một doanh nghiệp",
+      "extendFailed": "Không gia hạn được tin tuyển dụng. Vui lòng thử lại."
     },
     "noResults": {
       "title": "Không tìm thấy tin tuyển dụng",
@@ -1036,7 +1038,8 @@
       "youAreNowOwner": "Giờ bạn là chủ sở hữu món hàng này.",
       "youConfirmed": "Bạn đã xác nhận giao hàng",
       "youReceived": "Bạn đã xác nhận nhận hàng",
-      "title": "Chuyển quyền sở hữu"
+      "title": "Chuyển quyền sở hữu",
+      "failed": "Không thay đổi được việc chuyển giao. Hãy kiểm tra trạng thái hiện tại rồi thử lại."
     },
     "yourOffer": "Giá bạn trả",
     "difference": "Chênh lệch",
@@ -1492,7 +1495,8 @@
     },
     "leave": "Rời kế hoạch này",
     "dayCount_other": "{{count}} ngày",
-    "leaveQuestion": "Bạn có muốn rời kế hoạch này không?"
+    "leaveQuestion": "Bạn có muốn rời kế hoạch này không?",
+    "leaveFailed": "Không rời được kế hoạch du lịch. Vui lòng thử lại."
   },
   "travelLogs": {
     "backToMyLogs": "Quay lại nhật ký của tôi",

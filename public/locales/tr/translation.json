@@ -140,7 +140,6 @@
     "create": "Oluştur",
     "delete": "Sil",
     "edit": "Düzenle",
-    "error": "Hata",
     "filters": {
       "clearAll": "Tümünü temizle",
       "removeFilter": "{{label}} filtresini kaldır",
@@ -388,7 +387,9 @@
     "route": {
       "message": "Üzgünüz, bu sayfada beklenmeyen bir hata oluştu."
     },
-    "loadFailed": "Yüklenemedi. Bağlantını kontrol edip tekrar dene."
+    "loadFailed": "Yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+    "blockFailed": "Engelleme değiştirilemedi. Lütfen tekrar dene.",
+    "pushFailed": "Bildirimler açılamadı veya kapatılamadı. Bağlantını kontrol edip tekrar dene."
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "{{date}} tarihinde sona erdi, artık gösterilmiyor",
       "extend": "{{days}} gün uzat",
       "extended": "İlanın uzatıldı",
-      "actForBusiness": "Bir işletme adına hareket ettiğini göster"
+      "actForBusiness": "Bir işletme adına hareket ettiğini göster",
+      "extendFailed": "İş ilanının süresi uzatılamadı. Lütfen tekrar dene."
     },
     "noResults": {
       "title": "İş ilanı bulunamadı",
@@ -1036,7 +1038,8 @@
       "youAreNowOwner": "Artık bu ürünün sahibisin.",
       "youConfirmed": "Teslimatı onayladın",
       "youReceived": "Teslim aldığını onayladın",
-      "title": "Sahiplik devri"
+      "title": "Sahiplik devri",
+      "failed": "Devir değiştirilemedi. Güncel durumunu kontrol edip tekrar dene."
     },
     "yourOffer": "Teklifin",
     "difference": "Fark",
@@ -1493,7 +1496,8 @@
     "leave": "Plandan ayrıl",
     "dayCount_one": "{{count}} gün",
     "dayCount_other": "{{count}} gün",
-    "leaveQuestion": "Bu plandan ayrılmak istiyor musunuz?"
+    "leaveQuestion": "Bu plandan ayrılmak istiyor musunuz?",
+    "leaveFailed": "Seyahat planından ayrılamadın. Lütfen tekrar dene."
   },
   "travelLogs": {
     "backToMyLogs": "Seyahat günlüklerime dön",

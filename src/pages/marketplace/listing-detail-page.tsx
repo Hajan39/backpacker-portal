@@ -214,8 +214,8 @@ const ListingDetailPage: React.FC = () => {
     } catch (err) {
       console.error("Error starting conversation:", err);
       showError(
-        t("common.error", "Error"),
-        t("listings.counter.failed", "That did not work. Please try again.")
+        t("messages.startFailed", "Failed to start conversation"),
+        t("common.tryAgain")
       );
     } finally {
       setContactingLoading(false);

@@ -140,7 +140,6 @@
     "create": "Aanmaken",
     "delete": "Verwijderen",
     "edit": "Bewerken",
-    "error": "Fout",
     "filters": {
       "clearAll": "Alles wissen",
       "removeFilter": "Filter {{label}} verwijderen",
@@ -388,7 +387,9 @@
     "route": {
       "message": "Sorry, er is een onverwachte fout opgetreden op deze pagina."
     },
-    "loadFailed": "Laden is niet gelukt. Controleer je verbinding en probeer het opnieuw."
+    "loadFailed": "Laden is niet gelukt. Controleer je verbinding en probeer het opnieuw.",
+    "blockFailed": "De blokkering kon niet worden gewijzigd. Probeer het opnieuw.",
+    "pushFailed": "Meldingen konden niet worden in- of uitgeschakeld. Check je verbinding en probeer het opnieuw."
   },
   "faq": {
     "future": {
@@ -839,7 +840,8 @@
       "expired": "Verlopen op {{date}} en niet meer zichtbaar",
       "extend": "Verleng met {{days}} dagen",
       "extended": "Je advertentie is verlengd",
-      "actForBusiness": "Laat zien dat je namens een bedrijf handelt"
+      "actForBusiness": "Laat zien dat je namens een bedrijf handelt",
+      "extendFailed": "De vacature kon niet worden verlengd. Probeer het opnieuw."
     },
     "noResults": {
       "title": "Geen vacatures gevonden",
@@ -1036,7 +1038,8 @@
       "youAreNowOwner": "Je bent nu de eigenaar van dit item.",
       "youConfirmed": "Je hebt de levering bevestigd",
       "youReceived": "Je hebt de ontvangst bevestigd",
-      "title": "Eigendomsoverdracht"
+      "title": "Eigendomsoverdracht",
+      "failed": "De overdracht kon niet worden gewijzigd. Bekijk de huidige status en probeer het opnieuw."
     },
     "yourOffer": "Jouw bod",
     "difference": "Verschil",
@@ -1493,7 +1496,8 @@
     "leave": "Plan verlaten",
     "dayCount_one": "{{count}} dag",
     "dayCount_other": "{{count}} dagen",
-    "leaveQuestion": "Wil je dit plan verlaten?"
+    "leaveQuestion": "Wil je dit plan verlaten?",
+    "leaveFailed": "Je kon het reisplan niet verlaten. Probeer het opnieuw."
   },
   "travelLogs": {
     "backToMyLogs": "Terug naar mijn reisverslagen",
