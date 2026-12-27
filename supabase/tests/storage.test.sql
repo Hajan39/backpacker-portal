@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
-select plan(13);
+select plan(14);
 
 insert into auth.users (id, email, email_confirmed_at) values
   ('00000000-0000-4000-8000-000000000001', 'owner@example.test', now()),
@@ -86,6 +86,18 @@ set local request.jwt.claims = '{"role": "anon"}';
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values ('listings', '00000000-0000-4000-8000-000000000001/d.jpg')$$,
   '42501', null, 'a guest adds nothing');
+
+reset role;
+insert into storage.buckets (id, name) values ('travel-logs', 'travel-logs') on conflict (id) do nothing;
+insert into storage.objects (bucket_id, name)
+select b, '00000000-0000-4000-8000-000000000001/guest.jpg'
+from unnest(array['profiles', 'listings', 'travel-logs']) b;
+set local role anon;
+delete from storage.objects;
+reset role;
+select is(
+  (select count(*)::int from storage.objects where name like '%/guest.jpg'),
+  3, 'and deletes nothing from the three buckets of members');
 
 select * from finish();
 rollback;

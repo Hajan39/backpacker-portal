@@ -96,6 +96,7 @@
     "gone": "Este viaje ya no está disponible.",
     "over": "Este viaje ya ha pasado.",
     "inLinks": "Mostrar en los enlaces de lectura",
-    "pay": "Acuerda el pago directamente con quien conduce."
+    "pay": "Acuerda el pago directamente con quien conduce.",
+    "noneYet": "Este plan aún no tiene viajes compartidos."
   }
 }

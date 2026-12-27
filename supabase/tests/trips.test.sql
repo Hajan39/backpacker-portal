@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
-select plan(30);
+select plan(40);
 
 insert into auth.users (id, email, email_confirmed_at)
 select ('00000000-0000-4000-8000-00000000000' || n)::uuid, 'm' || n || '@example.test', now()
@@ -132,6 +132,51 @@ select is((select count(*)::int from public.travel_plan_budgets), 0, 'an empty b
 reset role;
 select is(jsonb_array_length(private.export_more('00000000-0000-4000-8000-000000000001') -> 'travel_plan_rides'), 2,
   'the owner gets the rides of the plan in the export');
+
+-- The date on the link follows what the link shows. Everything here has the
+-- same now(), so the dates are put back between the steps.
+set local request.jwt.claims = '';
+insert into public.travel_plans (id, owner_id, title, updated_at) values
+  ('00000000-0000-4000-8000-0000000000a2', '00000000-0000-4000-8000-000000000001', 'North', '2026-01-01');
+insert into public.travel_plan_links (plan_id, kind, token_hash, expires_at) values
+  ('00000000-0000-4000-8000-0000000000a2', 'share',
+   encode(sha256(convert_to('north', 'UTF8')), 'hex'), now() + interval '7 days');
+insert into public.rides (id, driver_id, from_town, to_town, country_code, departure_date, departure_time, seats) values
+  ('00000000-0000-4000-8000-0000000000b4', '00000000-0000-4000-8000-000000000004',
+   'Picton', 'Kaikoura', 'NZ', current_date + 5, '09:00', 3);
+create function pg_temp.moved(p_step text) returns boolean language plpgsql as $$
+declare
+  answer boolean;
+begin
+  set local role authenticated;
+  set local request.jwt.claims = '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
+  execute p_step;
+  reset role;
+  set local request.jwt.claims = '';
+  answer := (public.shared_trip('north') ->> 'changed_at')::timestamptz = now();
+  update public.travel_plan_stops set updated_at = '2026-01-01';
+  update public.travel_plan_links set content_changed_at = null;
+  return answer;
+end;
+$$;
+create function pg_temp.ride(p_in_links text) returns text language sql as $$
+  select format('select public.set_plan_ride(''00000000-0000-4000-8000-0000000000a2'', ''00000000-0000-4000-8000-0000000000b4'', %s)', p_in_links)
+$$;
+select is(pg_temp.moved(pg_temp.ride('false')), false, 'a ride that is not in the link does not move its date');
+select is(pg_temp.moved(pg_temp.ride('true')), true, 'showing it does');
+select is(pg_temp.moved(pg_temp.ride('true')), false, 'the same once more does not');
+select is(pg_temp.moved(pg_temp.ride('false')), true, 'hiding it does');
+select is(pg_temp.moved(pg_temp.ride('null')), false, 'taking a hidden one off does not');
+select is(pg_temp.moved(pg_temp.ride('true')), true, 'adding one that is shown does');
+select is(pg_temp.moved(pg_temp.ride('null')), true, 'and so does taking it off');
+select is((select updated_at from public.travel_plans where id = '00000000-0000-4000-8000-0000000000a2'),
+  '2026-01-01'::timestamptz, 'none of it looks like a new version of the plan');
+insert into public.travel_plan_stops (plan_id, position, title, updated_at)
+  values ('00000000-0000-4000-8000-0000000000a2', 1, 'Ferry', '2026-01-01');
+update public.travel_plan_links set content_changed_at = null;
+select is(pg_temp.moved($$select public.delete_plan_stop(id, version) from public.travel_plan_stops
+  where plan_id = '00000000-0000-4000-8000-0000000000a2'$$), true, 'a stop that was deleted moves it too');
+select lives_ok('delete from public.travel_plans', 'a plan with a link, rides and stops can be deleted');
 
 select * from finish();
 rollback;

@@ -96,6 +96,7 @@
     "gone": "Bu yolculuk artık mevcut değil.",
     "over": "Bu yolculuk geçmişte kaldı.",
     "inLinks": "Okuma bağlantılarında göster",
-    "pay": "Ödemeyi doğrudan sürücüyle konuş."
+    "pay": "Ödemeyi doğrudan sürücüyle konuş.",
+    "noneYet": "Bu planda henüz yolculuk yok."
   }
 }

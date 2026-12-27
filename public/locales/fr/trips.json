@@ -96,6 +96,7 @@
     "gone": "Ce covoiturage n'est plus disponible.",
     "over": "Ce covoiturage est passé.",
     "inLinks": "Montrer dans les liens de lecture",
-    "pay": "Mets-toi d'accord sur le paiement directement avec la personne au volant."
+    "pay": "Mets-toi d'accord sur le paiement directement avec la personne au volant.",
+    "noneYet": "Aucun trajet partagé dans ce plan pour l'instant."
   }
 }

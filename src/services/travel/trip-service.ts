@@ -7,7 +7,10 @@ import type { Tables } from "@/types/database.types";
 export type PlanStop = Tables<"travel_plan_stops">;
 export type PlanMember = Tables<"travel_plan_members">;
 export type PlanChange = Tables<"travel_plan_changes">;
-export type PlanLink = Omit<Tables<"travel_plan_links">, "token_hash">;
+export type PlanLink = Omit<
+  Tables<"travel_plan_links">,
+  "token_hash" | "content_changed_at"
+>;
 export type TripContact = Tables<"trip_contacts">;
 export type MemberRole = "editor" | "viewer";
 export type LinkKind = "invite" | "share";
