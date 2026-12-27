@@ -262,7 +262,7 @@ export const setupItems = (
     steps: [
       "Otevřete pravidlo Main.",
       "Zapněte Require a pull request before merging.",
-      "Zapněte Require status checks to pass a přidejte Lint & Type Check, Unit Tests, E2E smoke (mocked backend), Build a Signed-in flows.",
+      "Zapněte Require status checks to pass a přidejte Lint & Type Check, Unit Tests, Build, E2E smoke (mocked backend), Database a Signed-in flows.",
       "Počet schválení nechte na 0, pokud na webu pracujete sami. Vlastní pull request si na GitHubu schválit nemůžete.",
     ],
     links: [["Pravidlo Main", `${REPO}/settings/rules/30266502`], issue(23)],
