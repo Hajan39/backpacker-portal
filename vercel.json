@@ -84,7 +84,7 @@
     },
     {
       "source": "/employers",
-      "destination": "/app.html"
+      "destination": "/pages/employers.html"
     },
     {
       "source": "/faq",
@@ -216,7 +216,7 @@
     },
     {
       "source": "/rides",
-      "destination": "/app.html"
+      "destination": "/pages/rides.html"
     },
     {
       "source": "/rides/new",
