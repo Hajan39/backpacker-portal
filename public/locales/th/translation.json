@@ -1694,15 +1694,9 @@
     "jobs": "งานโปรด"
   },
   "search": {
-    "placeholder": "ค้นหางาน…",
-    "searching": "กำลังค้นหา...",
-    "noResults": "ไม่พบผลลัพธ์",
     "types": {
-      "listing": "ประกาศ",
-      "job": "งาน",
-      "travelLog": "บันทึกการเดินทาง"
+      "listing": "ประกาศ"
     },
-    "clear": "ล้างการค้นหา",
     "allJobs": "งานทั้งหมดที่ตรงกับ “{{q}}”"
   },
   "reactions": {

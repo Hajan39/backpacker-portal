@@ -1697,15 +1697,9 @@
     "jobs": "Vagas favoritas"
   },
   "search": {
-    "placeholder": "Buscar vagas…",
-    "searching": "Pesquisando...",
-    "noResults": "Sem resultados",
     "types": {
-      "listing": "Anúncio",
-      "job": "Vaga",
-      "travelLog": "Diário de viagem"
+      "listing": "Anúncio"
     },
-    "clear": "Limpar pesquisa",
     "allJobs": "Todas as vagas que correspondem a “{{q}}”"
   },
   "reactions": {

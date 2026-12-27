@@ -1694,15 +1694,9 @@
     "jobs": "收藏的招聘信息"
   },
   "search": {
-    "placeholder": "搜索工作…",
-    "searching": "搜索中...",
-    "noResults": "没有结果",
     "types": {
-      "listing": "市场信息",
-      "job": "工作",
-      "travelLog": "旅行日志"
+      "listing": "市场信息"
     },
-    "clear": "清除搜索",
     "allJobs": "所有匹配“{{q}}”的工作"
   },
   "reactions": {

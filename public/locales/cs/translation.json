@@ -2099,15 +2099,9 @@
     "jobs": "Oblíbené pracovní nabídky"
   },
   "search": {
-    "placeholder": "Hledat práci…",
-    "searching": "Hledám...",
-    "noResults": "Žádné výsledky",
     "types": {
-      "listing": "Inzerát",
-      "job": "Práce",
-      "travelLog": "Cestovatelský příběh"
+      "listing": "Inzerát"
     },
-    "clear": "Vymazat hledání",
     "allJobs": "Všechny nabídky pro „{{q}}“"
   },
   "reactions": {

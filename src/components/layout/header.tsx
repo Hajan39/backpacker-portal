@@ -28,7 +28,6 @@ import { cn } from "@/lib/utils";
 import { useInstallState } from "@/services/notifications/app-install";
 import { canAccessMessenger } from "@/utils/auth-utils";
 import { AuthDialog } from "./auth-dialog";
-import { GlobalSearch } from "./global-search";
 import LanguageModal, { languages } from "./language-modal";
 import { useMainAreas } from "./main-areas";
 import { OPEN_MOBILE_MENU_EVENT } from "./menu-events";
@@ -57,6 +56,8 @@ const Header: React.FC = () => {
   const { currentUser, logout, loading } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showLanguageModal, setShowLanguageModal] = useState(false);
+  const openSearch = () =>
+    window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT));
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { rememberOpener, restoreFocus } = useReturnFocus(menuButtonRef);
   const auth = useAuthDialog(rememberOpener);
@@ -141,8 +142,19 @@ const Header: React.FC = () => {
               <Navigation />
             </div>
 
-            {/* Global Search - Desktop */}
-            <GlobalSearch className="hidden w-44 xl:flex" />
+            {/* The same search as behind the icon on smaller screens. */}
+            <Button
+              className="hidden w-44 justify-start gap-2 font-normal text-muted-foreground xl:flex"
+              onClick={openSearch}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              <Search aria-hidden="true" className="size-4 shrink-0" />
+              <span className="truncate">
+                {t("commandPalette.placeholder", "Search or jump to…")}
+              </span>
+            </Button>
 
             {/* Right: Desktop Notifications, Messages, Auth and Language + Mobile Messages & Menu Button */}
             <div className="flex items-center gap-1 md:gap-3">
@@ -150,9 +162,7 @@ const Header: React.FC = () => {
               <Button
                 aria-label={t("commandPalette.open", "Search")}
                 className="rounded-full xl:hidden"
-                onClick={() =>
-                  window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))
-                }
+                onClick={openSearch}
                 size="icon"
                 type="button"
                 variant="ghost"

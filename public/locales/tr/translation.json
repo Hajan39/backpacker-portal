@@ -1695,15 +1695,9 @@
     "jobs": "Favori iş ilanları"
   },
   "search": {
-    "placeholder": "İş ara…",
-    "searching": "Aranıyor...",
-    "noResults": "Sonuç yok",
     "types": {
-      "listing": "İlan",
-      "job": "İş",
-      "travelLog": "Seyahat günlüğü"
+      "listing": "İlan"
     },
-    "clear": "Aramayı temizle",
     "allJobs": "“{{q}}” ile eşleşen tüm işler"
   },
   "reactions": {

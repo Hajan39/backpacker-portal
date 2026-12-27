@@ -1695,15 +1695,9 @@
     "jobs": "Favorisierte Stellenangebote"
   },
   "search": {
-    "placeholder": "Jobs suchen…",
-    "searching": "Suche läuft...",
-    "noResults": "Keine Ergebnisse",
     "types": {
-      "listing": "Anzeige",
-      "job": "Job",
-      "travelLog": "Reisetagebuch"
+      "listing": "Anzeige"
     },
-    "clear": "Suche löschen",
     "allJobs": "Alle Jobs zu „{{q}}“"
   },
   "reactions": {

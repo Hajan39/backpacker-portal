@@ -1697,15 +1697,9 @@
     "jobs": "Offres d'emploi favorites"
   },
   "search": {
-    "placeholder": "Rechercher un job…",
-    "searching": "Recherche...",
-    "noResults": "Aucun résultat",
     "types": {
-      "listing": "Annonce",
-      "job": "Emploi",
-      "travelLog": "Journal de voyage"
+      "listing": "Annonce"
     },
-    "clear": "Effacer la recherche",
     "allJobs": "Toutes les offres pour “{{q}}”"
   },
   "reactions": {

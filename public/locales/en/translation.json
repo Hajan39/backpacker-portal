@@ -2094,15 +2094,9 @@
     "jobs": "Favorite job offers"
   },
   "search": {
-    "placeholder": "Search jobs…",
-    "searching": "Searching...",
-    "noResults": "No results",
     "types": {
-      "listing": "Listing",
-      "job": "Job",
-      "travelLog": "Travel log"
+      "listing": "Listing"
     },
-    "clear": "Clear search",
     "allJobs": "All jobs matching “{{q}}”"
   },
   "reactions": {

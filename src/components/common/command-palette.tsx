@@ -1,4 +1,5 @@
 import { useAuth } from "@contexts/auth/auth-context";
+import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import {
   BookOpen,
@@ -32,11 +33,13 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useLeaveMemberPage } from "@/hooks/use-leave-member-page";
 import {
   globalSearch,
   type SearchResult,
 } from "@/services/search/search-service";
+import { enabledFeatures } from "@/settings/features";
 import { jobSearchHref } from "@/utils/job-search";
 
 const RESULT_ICONS: Record<SearchResult["type"], LucideIcon> = {
@@ -134,6 +137,15 @@ export function getCommandGroups(
           icon: Users,
           to: "/community",
         },
+        // The stories are the travel logs above.
+        ...enabledFeatures()
+          .filter(({ id }) => id !== "stories")
+          .map(({ id, path, icon }) => ({
+            id,
+            label: t(`areaLinks.${id}`, id),
+            icon,
+            to: path,
+          })),
       ],
     },
   ];
@@ -267,7 +279,15 @@ export function CommandPalette() {
   const { currentUser, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const wanted = useDebouncedValue(query.trim(), SEARCH_DEBOUNCE_MS);
+  const search = useQuery({
+    queryKey: ["global-search", wanted],
+    queryFn: () => globalSearch(wanted),
+    enabled: open && wanted.length >= 2,
+  });
+  // What was found for other words does not belong under these.
+  const current = query.trim().length >= 2 && query.trim() === wanted;
+  const results = (current && search.data) || [];
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -289,35 +309,8 @@ export function CommandPalette() {
   useEffect(() => {
     if (!open) {
       setQuery("");
-      setResults([]);
     }
   }, [open]);
-
-  // Debounced live content search (jobs / listings / travel logs).
-  useEffect(() => {
-    if (query.trim().length < 2) {
-      setResults([]);
-      return;
-    }
-    let active = true;
-    const handle = setTimeout(() => {
-      globalSearch(query)
-        .then((res) => {
-          if (active) {
-            setResults(res);
-          }
-        })
-        .catch(() => {
-          if (active) {
-            setResults([]);
-          }
-        });
-    }, SEARCH_DEBOUNCE_MS);
-    return () => {
-      active = false;
-      clearTimeout(handle);
-    };
-  }, [query]);
 
   const groups = getCommandGroups(!!currentUser, t);
 
@@ -352,14 +345,23 @@ export function CommandPalette() {
         <CommandEmpty>
           {t("commandPalette.empty", "No results found.")}
         </CommandEmpty>
+        {current && search.isError && (
+          <p className="px-3 py-2 text-danger text-sm" role="alert">
+            {t("error.loadFailed")}
+          </p>
+        )}
         {results.length > 0 && (
-          <CommandGroup heading={t("commandPalette.results", "Results")}>
+          // The database chose these: the filter of the list must not hide them.
+          <CommandGroup
+            forceMount
+            heading={t("commandPalette.results", "Results")}
+          >
             {results.map((result) => {
               const Icon = RESULT_ICONS[result.type];
               return (
                 <CommandItem
+                  forceMount
                   key={`${result.type}-${result.id}`}
-                  keywords={[query]}
                   onSelect={() => goTo(result.url)}
                   value={`result-${result.type}-${result.id}`}
                 >
@@ -378,9 +380,9 @@ export function CommandPalette() {
           </CommandGroup>
         )}
         {query.trim().length >= 2 && (
-          <CommandGroup heading={t("commandPalette.jobs", "Jobs")}>
+          <CommandGroup forceMount heading={t("commandPalette.jobs", "Jobs")}>
             <CommandItem
-              keywords={[query]}
+              forceMount
               onSelect={() => goTo(jobSearchHref({ q: query.trim() }))}
               value="search-all-jobs"
             >
