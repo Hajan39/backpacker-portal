@@ -186,4 +186,12 @@ describe("workflows", () => {
     );
     expect(shared).toEqual([]);
   });
+
+  it("migrate the database only from main", () => {
+    const jobs = read(".github/workflows/db-migrate.yml").split("\njobs:\n")[1];
+    const names = jobs.match(/^ {2}[\w-]+:$/gm) ?? [];
+    const guards = jobs.match(/^ {4}if: github\.ref == 'refs\/heads\/main'$/gm) ?? [];
+    expect(names.length).toBeGreaterThan(0);
+    expect(guards).toHaveLength(names.length);
+  });
 });

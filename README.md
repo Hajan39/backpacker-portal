@@ -136,7 +136,7 @@ in `vercel.json`. To look at one of them on a phone, add its name there with `tr
   `CREATE INDEX CONCURRENTLY`) must be applied by hand.
 - If the ledger table is missing, the workflow stops. Run it manually with
   `baseline_through` set to the last file already present in the database, then
-  run it again.
+  run it again. Choose the branch `main`; on any other the job is skipped.
 
 The two deployments are independent, so keep schema changes compatible with the
 previous app version.

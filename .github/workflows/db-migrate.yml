@@ -24,6 +24,8 @@ concurrency:
 jobs:
   migrate:
     name: Apply pending migrations
+    # A manual run may choose any branch; only what was merged goes to production.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
