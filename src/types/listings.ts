@@ -163,6 +163,7 @@ export type TransferStatus =
 export type CreateListingData = {
   title: string;
   description: string;
+  seller_business?: boolean;
   category: string;
   condition?: string | null;
   photos?: string[] | null;
@@ -174,6 +175,7 @@ export type CreateListingData = {
 
 export type UpdateListingData = {
   title?: string;
+  seller_business?: boolean;
   description?: string;
   category?: string;
   condition?: string | null;

@@ -1000,7 +1000,9 @@
       "makeNewOffer": "Nieuw bod doen",
       "signInToOffer": "Log in om een bod te doen",
       "title": "Advertentiedetails",
-      "photo": "Foto {{number}}"
+      "photo": "Foto {{number}}",
+      "sellerBusiness": "Verkoopt als bedrijf. Je hebt de rechten van een consument.",
+      "sellerPrivate": "Particulier. De rechten die je hebt als je bij een bedrijf koopt, zoals retour binnen 14 dagen, gelden hier niet."
     },
     "makeOffer": "Bod doen",
     "makeOfferDescription": "Stuur je bod naar de verkoper. Die krijgt een melding en kan het accepteren of afwijzen.",
@@ -1090,7 +1092,9 @@
       "onlySave": "Alleen bewaren. Uitlenen kun je daarna instellen.",
       "whatNext": "Wat wil je ermee doen?",
       "moreVehicle": "Meer over het voertuig (optioneel)",
-      "onlySaveVehicle": "Alleen bewaren"
+      "onlySaveVehicle": "Alleen bewaren",
+      "business": "Ik verkoop of verhuur als bedrijf",
+      "businessHint": "Bedrijven moeten dit volgens de wet melden. Laat het leeg als je een particulier bent."
     },
     "my": {
       "badge": "Jouw marktplaats",
@@ -1779,7 +1783,9 @@
     "account_unblocked": "Je account is niet meer geblokkeerd",
     "profile_cleaned": "We hebben een deel van je profiel verwijderd. Reden: {{reason}}",
     "admin_role": "De beheerders van de site zijn gewijzigd",
-    "invite_reward": "Iemand die je hebt uitgenodigd is nu actief. Je hebt {{days}} dagen gratis uitlichting."
+    "invite_reward": "Iemand die je hebt uitgenodigd is nu actief. Je hebt {{days}} dagen gratis uitlichting.",
+    "report_resolved": "We hebben je melding afgehandeld. Bedankt.",
+    "report_dismissed": "We hebben je melding bekeken en het is niet in strijd met de regels. Ben je het er niet mee eens? Schrijf ons."
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",

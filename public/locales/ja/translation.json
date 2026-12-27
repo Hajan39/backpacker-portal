@@ -1000,7 +1000,9 @@
       "makeNewOffer": "新しくオファーする",
       "signInToOffer": "ログインしてオファー",
       "title": "出品の詳細",
-      "photo": "写真 {{number}}"
+      "photo": "写真 {{number}}",
+      "sellerBusiness": "事業者による販売です。消費者としての権利があります。",
+      "sellerPrivate": "個人の出品者です。14日以内の返品など、事業者から買うときの権利は適用されません。"
     },
     "makeOffer": "オファーする",
     "makeOfferDescription": "出品者にオファーを送ります。出品者に通知が届き、承諾または拒否できます。",
@@ -1090,7 +1092,9 @@
       "onlySave": "保存だけする。貸し出しは後で設定できます。",
       "whatNext": "どうしますか？",
       "moreVehicle": "車両の詳細（任意）",
-      "onlySaveVehicle": "保存だけする"
+      "onlySaveVehicle": "保存だけする",
+      "business": "事業者として販売または貸し出します",
+      "businessHint": "事業者は法律により表示が必要です。個人の場合は空欄のままにしてください。"
     },
     "my": {
       "badge": "あなたのマーケット",
@@ -1778,7 +1782,9 @@
     "account_unblocked": "アカウントの停止が解除されました",
     "profile_cleaned": "プロフィールの一部を削除しました。理由：{{reason}}",
     "admin_role": "サイトの管理者が変更されました",
-    "invite_reward": "招待した友達が参加しました。広告を{{days}}日間無料で目立たせることができます。"
+    "invite_reward": "招待した友達が参加しました。広告を{{days}}日間無料で目立たせることができます。",
+    "report_resolved": "報告いただいた件に対応しました。ありがとうございます。",
+    "report_dismissed": "報告いただいた内容を確認しましたが、ルール違反ではありませんでした。ご意見があればお知らせください。"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",

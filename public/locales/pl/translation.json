@@ -1004,7 +1004,9 @@
       "makeNewOffer": "Złóż nową ofertę",
       "signInToOffer": "Zaloguj się, aby złożyć ofertę",
       "title": "Szczegóły ogłoszenia",
-      "photo": "Zdjęcie {{number}}"
+      "photo": "Zdjęcie {{number}}",
+      "sellerBusiness": "Sprzedaje jako firma. Masz prawa konsumenta.",
+      "sellerPrivate": "Osoba prywatna. Prawa, które masz przy zakupie od firmy, na przykład zwrot w ciągu 14 dni, tu nie obowiązują."
     },
     "makeOffer": "Złóż ofertę",
     "makeOfferDescription": "Wyślij ofertę sprzedającemu. Dostanie powiadomienie i może ją przyjąć lub odrzucić.",
@@ -1094,7 +1096,9 @@
       "onlySave": "Tylko zapisz. Wypożyczanie możesz ustawić później.",
       "whatNext": "Co chcesz z tym zrobić?",
       "moreVehicle": "Więcej o pojeździe (opcjonalnie)",
-      "onlySaveVehicle": "Tylko zapisz"
+      "onlySaveVehicle": "Tylko zapisz",
+      "business": "Sprzedaję lub wypożyczam jako firma",
+      "businessHint": "Firmy muszą to podać zgodnie z prawem. Zostaw puste, jeśli jesteś osobą prywatną."
     },
     "my": {
       "badge": "Twój rynek",
@@ -1785,7 +1789,9 @@
     "account_unblocked": "Twoje konto nie jest już zablokowane",
     "profile_cleaned": "Usunęliśmy część Twojego profilu. Powód: {{reason}}",
     "admin_role": "Zmienili się administratorzy strony",
-    "invite_reward": "Zaproszona przez ciebie osoba zaczęła działać. Masz {{days}} dni darmowego wyróżnienia."
+    "invite_reward": "Zaproszona przez ciebie osoba zaczęła działać. Masz {{days}} dni darmowego wyróżnienia.",
+    "report_resolved": "Zajęliśmy się Twoim zgłoszeniem. Dziękujemy.",
+    "report_dismissed": "Sprawdziliśmy Twoje zgłoszenie i treść nie łamie zasad. Nie zgadzasz się? Napisz do nas."
   },
   "reviews": {
     "rate": "Jak poszło z {{name}}?",

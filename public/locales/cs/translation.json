@@ -1003,7 +1003,9 @@
       "makeNewOffer": "Podat novou nabídku",
       "signInToOffer": "Přihlaste se a podejte nabídku",
       "title": "Detail inzerátu",
-      "photo": "Fotka {{number}}"
+      "photo": "Fotka {{number}}",
+      "sellerBusiness": "Prodává jako podnikatel. Máte práva spotřebitele.",
+      "sellerPrivate": "Soukromá osoba. Práva, která máte při nákupu od podnikatele, třeba vrácení zboží do 14 dnů, tu neplatí."
     },
     "makeOffer": "Nabídnout cenu",
     "makeOfferDescription": "Odešlete svou nabídku prodávajícímu. Ten bude upozorněn a může ji přijmout nebo odmítnout.",
@@ -1093,7 +1095,9 @@
       "onlySave": "Jen uložit. Půjčování můžete nastavit potom.",
       "whatNext": "Co s tím chcete udělat?",
       "moreVehicle": "Další údaje o vozidle (nepovinné)",
-      "onlySaveVehicle": "Jen uložit"
+      "onlySaveVehicle": "Jen uložit",
+      "business": "Prodávám nebo půjčuji jako podnikatel",
+      "businessHint": "Podnikatel to musí ze zákona uvést. Pokud jste soukromá osoba, nechte prázdné."
     },
     "my": {
       "badge": "Vaše tržiště",
@@ -2183,7 +2187,9 @@
     "account_unblocked": "Váš účet je odblokovaný",
     "profile_cleaned": "Smazali jsme část vašeho profilu. Důvod: {{reason}}",
     "admin_role": "Změnila se práva správců webu",
-    "invite_reward": "Pozvaný kamarád se zapojil. Máte {{days}} dní zvýraznění zdarma."
+    "invite_reward": "Pozvaný kamarád se zapojil. Máte {{days}} dní zvýraznění zdarma.",
+    "report_resolved": "Vyřešili jsme, co jste nahlásili. Děkujeme.",
+    "report_dismissed": "Podívali jsme se na to, co jste nahlásili, a pravidla to neporušuje. Nesouhlasíte? Napište nám."
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",

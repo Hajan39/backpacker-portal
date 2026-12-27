@@ -1002,7 +1002,9 @@
       "makeNewOffer": "Faire une nouvelle offre",
       "signInToOffer": "Connecte-toi pour faire une offre",
       "title": "Détails de l'annonce",
-      "photo": "Photo {{number}}"
+      "photo": "Photo {{number}}",
+      "sellerBusiness": "Vend à titre professionnel. Tu as les droits d'un consommateur.",
+      "sellerPrivate": "Particulier. Les droits que tu as en achetant à un professionnel, comme le retour sous 14 jours, ne s'appliquent pas."
     },
     "makeOffer": "Faire une offre",
     "makeOfferDescription": "Envoie ton offre au vendeur. Il sera averti et pourra l'accepter ou la refuser.",
@@ -1092,7 +1094,9 @@
       "onlySave": "Seulement l’enregistrer. Tu pourras régler le prêt ensuite.",
       "whatNext": "Que veux-tu en faire ?",
       "moreVehicle": "Plus de détails sur le véhicule (facultatif)",
-      "onlySaveVehicle": "Seulement l’enregistrer"
+      "onlySaveVehicle": "Seulement l’enregistrer",
+      "business": "Je vends ou prête à titre professionnel",
+      "businessHint": "La loi demande aux professionnels de l'indiquer. Laisse vide si tu es un particulier."
     },
     "my": {
       "badge": "Ton marché",
@@ -1781,7 +1785,9 @@
     "account_unblocked": "Ton compte n'est plus bloqué",
     "profile_cleaned": "Nous avons supprimé une partie de ton profil. Motif : {{reason}}",
     "admin_role": "Les administrateurs du site ont changé",
-    "invite_reward": "Une personne que tu as invitée participe. Tu as {{days}} jours de mise en avant gratuite."
+    "invite_reward": "Une personne que tu as invitée participe. Tu as {{days}} jours de mise en avant gratuite.",
+    "report_resolved": "Nous avons traité ton signalement. Merci.",
+    "report_dismissed": "Nous avons examiné ton signalement : le contenu respecte les règles. Tu n'es pas d'accord ? Écris-nous."
   },
   "reviews": {
     "rate": "Comment ça s’est passé avec {{name}} ?",

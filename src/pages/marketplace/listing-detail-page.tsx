@@ -346,6 +346,13 @@ const ListingDetailPage: React.FC = () => {
                           </div>
                         </>
                       )}
+                      {typeof listing.seller_business === "boolean" && (
+                        <p className="mt-1 text-muted-foreground text-sm">
+                          {listing.seller_business
+                            ? t("listings.detail.sellerBusiness")
+                            : t("listings.detail.sellerPrivate")}
+                        </p>
+                      )}
                     </div>
                     {!currentUser && isForSale && (
                       <Button

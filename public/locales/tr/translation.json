@@ -1000,7 +1000,9 @@
       "makeNewOffer": "Yeni teklif ver",
       "signInToOffer": "Teklif vermek için giriş yap",
       "title": "İlan detayları",
-      "photo": "Fotoğraf {{number}}"
+      "photo": "Fotoğraf {{number}}",
+      "sellerBusiness": "İşletme olarak satıyor. Tüketici haklarına sahipsin.",
+      "sellerPrivate": "Bireysel satıcı. İşletmeden alırken sahip olduğun haklar, örneğin 14 gün içinde iade, burada geçerli değil."
     },
     "makeOffer": "Teklif ver",
     "makeOfferDescription": "Teklifini satıcıya gönder. Satıcıya bildirim gider; teklifi kabul veya reddedebilir.",
@@ -1090,7 +1092,9 @@
       "onlySave": "Sadece kaydet. Ödünç vermeyi sonra ayarlayabilirsin.",
       "whatNext": "Bununla ne yapmak istiyorsun?",
       "moreVehicle": "Araç hakkında daha fazla bilgi (isteğe bağlı)",
-      "onlySaveVehicle": "Sadece kaydet"
+      "onlySaveVehicle": "Sadece kaydet",
+      "business": "İşletme olarak satıyor veya ödünç veriyorum",
+      "businessHint": "Yasa, işletmelerin bunu belirtmesini ister. Bireysel satıcıysan boş bırak."
     },
     "my": {
       "badge": "Pazar Yerin",
@@ -1779,7 +1783,9 @@
     "account_unblocked": "Hesabının engeli kaldırıldı",
     "profile_cleaned": "Profilinin bir bölümünü kaldırdık. Neden: {{reason}}",
     "admin_role": "Sitenin yöneticileri değişti",
-    "invite_reward": "Davet ettiğin arkadaşın etkin oldu. {{days}} gün ücretsiz öne çıkarman var."
+    "invite_reward": "Davet ettiğin arkadaşın etkin oldu. {{days}} gün ücretsiz öne çıkarman var.",
+    "report_resolved": "Bildirdiğin konuyla ilgilendik. Teşekkürler.",
+    "report_dismissed": "Bildirdiğin içeriği inceledik, kurallara aykırı değil. Katılmıyor musun? Bize yaz."
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",

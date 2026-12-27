@@ -1000,7 +1000,9 @@
       "makeNewOffer": "Neues Angebot machen",
       "signInToOffer": "Anmelden, um ein Angebot zu machen",
       "title": "Anzeigendetails",
-      "photo": "Foto {{number}}"
+      "photo": "Foto {{number}}",
+      "sellerBusiness": "Verkauft gewerblich. Du hast die Rechte eines Verbrauchers.",
+      "sellerPrivate": "Privatperson. Rechte wie beim Kauf von einem Händler, zum Beispiel die Rückgabe innerhalb von 14 Tagen, gelten hier nicht."
     },
     "makeOffer": "Angebot machen",
     "makeOfferDescription": "Sende dem Verkäufer dein Angebot. Er wird benachrichtigt und kann es annehmen oder ablehnen.",
@@ -1090,7 +1092,9 @@
       "onlySave": "Nur speichern. Verleihen kannst du danach einrichten.",
       "whatNext": "Was möchtest du damit machen?",
       "moreVehicle": "Weitere Angaben zum Fahrzeug (freiwillig)",
-      "onlySaveVehicle": "Nur speichern"
+      "onlySaveVehicle": "Nur speichern",
+      "business": "Ich verkaufe oder verleihe gewerblich",
+      "businessHint": "Gewerbliche Anbieter müssen das angeben. Lass es leer, wenn du privat anbietest."
     },
     "my": {
       "badge": "Dein Marktplatz",
@@ -1779,7 +1783,9 @@
     "account_unblocked": "Dein Konto ist nicht mehr gesperrt",
     "profile_cleaned": "Wir haben einen Teil deines Profils entfernt. Grund: {{reason}}",
     "admin_role": "Die Administratoren der Website haben sich geändert",
-    "invite_reward": "Jemand, den du eingeladen hast, ist jetzt aktiv. Du hast {{days}} Tage kostenlose Hervorhebung."
+    "invite_reward": "Jemand, den du eingeladen hast, ist jetzt aktiv. Du hast {{days}} Tage kostenlose Hervorhebung.",
+    "report_resolved": "Wir haben uns um deine Meldung gekümmert. Danke.",
+    "report_dismissed": "Wir haben deine Meldung geprüft. Der Inhalt verstößt nicht gegen die Regeln. Siehst du das anders? Schreib uns."
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",
