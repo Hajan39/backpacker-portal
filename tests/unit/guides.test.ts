@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type Block,
@@ -81,6 +81,11 @@ const jsonLd = (html: string) =>
     ),
   ].map((m) => JSON.parse(m[1]));
 
+const migrations = () =>
+  readdirSync("supabase/migrations")
+    .map((file) => readFileSync(`supabase/migrations/${file}`, "utf8"))
+    .join("\n");
+
 describe("guide content", () => {
   it("has the eleven guides with unique slugs", () => {
     expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(11);
@@ -128,6 +133,13 @@ describe("guide content", () => {
       expect(href).toMatch(/^\/(jobs\/|marketplace\/jobs)/);
     }
   });
+});
+
+it("has a row for the tips of every guide", () => {
+  const sql = migrations();
+  for (const { slug } of GUIDES) {
+    expect(sql).toContain(`('${slug}', 'Tips for the guide`);
+  }
 });
 
 describe("escaping", () => {

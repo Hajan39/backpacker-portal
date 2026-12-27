@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { problems } from "./accessibility";
 import { mockSite } from "./smoke-helpers";
 
 test("guides have the menu, the footer and the language of the site", async ({
@@ -68,4 +69,48 @@ test("an unknown guide is not found", async ({ page }) => {
   await page.goto("/guides/nope");
   await expect(page.locator("main")).toContainText(/404|not found/i);
   await expect(page.locator("main article")).toHaveCount(0);
+});
+
+test("a guide shows the tips of travellers and asks guests to sign in", async ({
+  page,
+}) => {
+  await mockSite(page);
+  const id = "11111111-1111-4111-8111-111111111111";
+  await page.route(/rest\/v1\/(questions|public_)/, (route) => {
+    const { pathname } = new URL(route.request().url());
+    if (pathname.endsWith("/questions")) {
+      return route.fulfill({ json: { id, guide_slug: "avoid-job-scams" } });
+    }
+    return route.fulfill({
+      json: pathname.endsWith("/public_answers")
+        ? [
+            {
+              id: "a1",
+              question_id: id,
+              body: "Ask for the address of the farm first.",
+              helpful: 3,
+              voted: false,
+              mine: false,
+              author_id: null,
+              author_name: null,
+              created_at: "2026-12-20T10:00:00Z",
+              edited_at: null,
+              log_id: null,
+              log_title: null,
+            },
+          ]
+        : pathname.endsWith("/public_questions")
+          ? null
+          : [],
+    });
+  });
+  // The link in a report leads to the guide.
+  await page.goto(`/questions/${id}`);
+  await expect(page).toHaveURL(/\/guides\/avoid-job-scams#tips$/);
+  const tips = page.locator("#tips");
+  await expect(tips).toBeInViewport();
+  await expect(tips).toContainText("Ask for the address of the farm first.");
+  await expect(tips).toContainText("Sign in to add a tip");
+  await expect(tips.getByLabel("Your tip")).toHaveCount(0);
+  expect(await problems(page)).toEqual([]);
 });

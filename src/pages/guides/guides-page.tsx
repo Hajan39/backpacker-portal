@@ -1,8 +1,11 @@
 import { Link, useParams } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { AreaLinks } from "@/components/layout/area-links";
 import { SEOHead } from "@/components/seo/seo-head";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   GUIDES,
   guideAlternates,
@@ -17,6 +20,7 @@ const ALTERNATES = guideAlternates();
 const GuidesPage: React.FC = () => {
   const { lang } = useParams({ strict: false });
   const { text, language, loading } = useGuideText(lang);
+  const { t } = useTranslation("questions");
   if (loading) {
     return (
       <PageLayout maxWidth="lg">
@@ -53,6 +57,20 @@ const GuidesPage: React.FC = () => {
           </li>
         ))}
       </ul>
+      <Card className="mt-8 gap-3 p-5">
+        <h2 className="font-semibold text-foreground text-lg">
+          {t("share.title")}
+        </h2>
+        <p>{t("share.text")}</p>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild>
+            <Link to="/travel-logs/create">{t("share.story")}</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/questions/ask">{t("ask")}</Link>
+          </Button>
+        </div>
+      </Card>
       <OwnBook language={language} />
       <p className="mt-8 text-muted-foreground text-sm">
         {text(LABELS.disclaimer)}

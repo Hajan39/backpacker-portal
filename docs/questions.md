@@ -22,3 +22,8 @@
   be indexed (`api/_seo.ts`, `api/sitemap.ts`).
 - **Deleting an account** deletes the answers, comments and votes. A question
   others answered keeps its title without text and author.
+- **Tips under guides** are answers too. Every guide has a row in `questions`
+  with its address in `guide_slug` and without an author. `public_questions`
+  leaves these rows out. A new guide needs such a row in a migration, or it has no
+  place for tips; `tests/unit/guides.test.ts` checks it. Hiding the row closes
+  the tips of one guide.

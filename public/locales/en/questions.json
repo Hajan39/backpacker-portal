@@ -53,5 +53,18 @@
     "failed": "That did not work. Please try again."
   },
   "answers_one": "{{count}} answer",
-  "answers_other": "{{count}} answers"
+  "answers_other": "{{count}} answers",
+  "tips": {
+    "title": "Tips from travellers",
+    "text": "Been there? Add what the guide leaves out or what has changed. Write in any language.",
+    "empty": "No tips yet.",
+    "yours": "Your tip",
+    "send": "Add the tip",
+    "signIn": "Sign in to add a tip, comment or mark a tip as helpful."
+  },
+  "share": {
+    "title": "Do you know something others could use?",
+    "text": "Every guide has a place for your tips at the end. You can also write about your own trip.",
+    "story": "Write a travel story"
+  }
 }

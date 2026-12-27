@@ -53,5 +53,18 @@
     "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal."
   },
   "answers_one": "{{count}} Antwort",
-  "answers_other": "{{count}} Antworten"
+  "answers_other": "{{count}} Antworten",
+  "tips": {
+    "title": "Tipps von Reisenden",
+    "text": "Warst du dort? Ergänze, was im Ratgeber fehlt oder sich geändert hat. Schreib in jeder Sprache.",
+    "empty": "Noch keine Tipps.",
+    "yours": "Dein Tipp",
+    "send": "Tipp hinzufügen",
+    "signIn": "Melde dich an, um einen Tipp zu geben, zu kommentieren oder einen Tipp als hilfreich zu markieren."
+  },
+  "share": {
+    "title": "Weißt du etwas, das anderen hilft?",
+    "text": "Am Ende jedes Ratgebers ist Platz für deine Tipps. Du kannst auch über deine eigene Reise schreiben.",
+    "story": "Reisebericht schreiben"
+  }
 }

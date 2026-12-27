@@ -55,5 +55,18 @@
   "answers_one": "{{count}} odpověď",
   "answers_few": "{{count}} odpovědi",
   "answers_many": "{{count}} odpovědi",
-  "answers_other": "{{count}} odpovědí"
+  "answers_other": "{{count}} odpovědí",
+  "tips": {
+    "title": "Tipy od cestovatelů",
+    "text": "Byli jste tam? Doplňte, co v průvodci chybí nebo co se změnilo. Pište v jakémkoli jazyce.",
+    "empty": "Zatím tu žádný tip není.",
+    "yours": "Váš tip",
+    "send": "Přidat tip",
+    "signIn": "Pro přidání tipu, komentář nebo označení užitečného tipu se přihlaste."
+  },
+  "share": {
+    "title": "Víte něco, co by se hodilo ostatním?",
+    "text": "Na konci každého průvodce je místo pro vaše tipy. Můžete také napsat o vlastní cestě.",
+    "story": "Napsat příběh z cesty"
+  }
 }

@@ -55,5 +55,18 @@
   "answers_one": "{{count}} odpowiedź",
   "answers_few": "{{count}} odpowiedzi",
   "answers_many": "{{count}} odpowiedzi",
-  "answers_other": "{{count}} odpowiedzi"
+  "answers_other": "{{count}} odpowiedzi",
+  "tips": {
+    "title": "Wskazówki od podróżnych",
+    "text": "Znasz to z własnej podróży? Dopisz, czego brakuje w poradniku albo co się zmieniło. Pisz w dowolnym języku.",
+    "empty": "Nie ma jeszcze wskazówek.",
+    "yours": "Twoja wskazówka",
+    "send": "Dodaj wskazówkę",
+    "signIn": "Zaloguj się, aby dodać wskazówkę, skomentować lub oznaczyć wskazówkę jako pomocną."
+  },
+  "share": {
+    "title": "Wiesz coś, co przyda się innym?",
+    "text": "Na końcu każdego poradnika jest miejsce na twoje wskazówki. Możesz też opisać własną podróż.",
+    "story": "Napisz relację z podróży"
+  }
 }

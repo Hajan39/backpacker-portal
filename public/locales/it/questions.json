@@ -54,5 +54,18 @@
   },
   "answers_one": "{{count}} risposta",
   "answers_many": "{{count}} risposte",
-  "answers_other": "{{count}} risposte"
+  "answers_other": "{{count}} risposte",
+  "tips": {
+    "title": "Consigli dei viaggiatori",
+    "text": "Conosci già il posto? Aggiungi quello che manca nella guida o che è cambiato. Scrivi in qualsiasi lingua.",
+    "empty": "Ancora nessun consiglio.",
+    "yours": "Il tuo consiglio",
+    "send": "Aggiungi il consiglio",
+    "signIn": "Accedi per aggiungere un consiglio, commentare o segnare un consiglio come utile."
+  },
+  "share": {
+    "title": "Sai qualcosa che può servire agli altri?",
+    "text": "Alla fine di ogni guida c'è spazio per i tuoi consigli. Puoi anche raccontare il tuo viaggio.",
+    "story": "Scrivi un racconto di viaggio"
+  }
 }

@@ -1,5 +1,6 @@
 import { Link, useParams } from "@tanstack/react-router";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
@@ -13,6 +14,7 @@ import {
   SOURCES,
 } from "../../../api/_guides";
 import { GuideBlock, Inline, LINK, Refs } from "./guide-blocks";
+import { GuideTips } from "./guide-tips";
 import { OwnBook } from "./own-book";
 import { useGuideText } from "./use-guide-text";
 
@@ -21,6 +23,7 @@ const H2 = "border-border border-t pt-6 font-bold text-2xl text-foreground";
 const GuidePage: React.FC = () => {
   const { slug = "", lang } = useParams({ strict: false });
   const { text, language, loading } = useGuideText(lang, slug);
+  const { t } = useTranslation("questions");
   const alternates = useMemo(() => guideAlternates(slug), [slug]);
   const guide = findGuide(slug);
   if (!guide) {
@@ -37,10 +40,11 @@ const GuidePage: React.FC = () => {
   const date = guideDay(guide.updated, language);
   const source = text(LABELS.source);
   const contents = [
-    ...guide.sections.map(({ id, heading }) => [id, heading]),
-    ["faq", LABELS.questions],
-    ["job-lists", LABELS.jobs],
-    ["sources", LABELS.sources],
+    ...guide.sections.map(({ id, heading }) => [id, text(heading)]),
+    ["faq", text(LABELS.questions)],
+    ["tips", t("tips.title")],
+    ["job-lists", text(LABELS.jobs)],
+    ["sources", text(LABELS.sources)],
   ];
   const block = { order, source, text };
 
@@ -77,7 +81,7 @@ const GuidePage: React.FC = () => {
                   className="inline-flex min-h-11 items-center text-primary underline underline-offset-2 sm:min-h-8"
                   href={`#${id}`}
                 >
-                  {text(heading)}
+                  {heading}
                 </a>
               </li>
             ))}
@@ -103,6 +107,10 @@ const GuidePage: React.FC = () => {
               </p>
             </div>
           ))}
+        </section>
+        <section className="space-y-4" id="tips">
+          <h2 className={H2}>{t("tips.title")}</h2>
+          <GuideTips path={guidePath(language, slug)} slug={slug} />
         </section>
         <section className="space-y-4" id="job-lists">
           <h2 className={H2}>{text(LABELS.jobs)}</h2>

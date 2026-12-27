@@ -248,3 +248,22 @@ test("a reported question disappears and an old text stays private", async () =>
     await must(anonymous().from("public_questions").select("id").eq("id", id))
   ).toEqual([]);
 });
+
+test("a member adds a tip to a guide and a guest reads it", async ({
+  browser,
+}) => {
+  const who = await newMember("Traveller");
+  const [page, guest] = await Promise.all([
+    signIn(browser, who),
+    openPage(browser),
+  ]);
+  const tip = `Ask who pays for the bus ${randomUUID()}.`;
+  await page.goto("/guides/first-seasonal-job");
+  await page.getByLabel("Your tip").fill(tip);
+  await page.getByRole("button", { name: "Add the tip" }).click();
+  await expect(page.locator("#tips").getByTestId("answer")).toContainText(tip);
+  await expect(page.getByLabel("Your tip")).toHaveCount(0);
+  await guest.goto("/guides/first-seasonal-job");
+  await expect(guest.locator("#tips")).toContainText(tip);
+  expectClean(page, guest);
+});

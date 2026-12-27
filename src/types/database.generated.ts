@@ -2413,6 +2413,7 @@ export type Database = {
           country_code: string;
           created_at: string;
           edited_at: string | null;
+          guide_slug: string | null;
           hidden_at: string | null;
           id: string;
           language: string;
@@ -2432,6 +2433,7 @@ export type Database = {
           country_code: string;
           created_at?: string;
           edited_at?: string | null;
+          guide_slug?: string | null;
           hidden_at?: string | null;
           id?: string;
           language: string;
@@ -2450,6 +2452,7 @@ export type Database = {
           country_code?: string;
           created_at?: string;
           edited_at?: string | null;
+          guide_slug?: string | null;
           hidden_at?: string | null;
           id?: string;
           language?: string;
