@@ -81,16 +81,6 @@ const contact = getLocalizedContactInfo(i18n.language as "en" | "cs" | "es");
 <p>Address: {contact.address.cityCountry}</p>
 ```
 
-### Convenience helpers
-
-```tsx
-import { getPrivacyEmail, getSupportEmail, getGeneralEmail } from "@/utils/contact-helpers";
-
-const privacyEmail = getPrivacyEmail();    // privacy@backpackerportal.com
-const supportEmail = getSupportEmail();    // support@backpackerportal.com
-const generalEmail = getGeneralEmail();    // contact@backpackerportal.com
-```
-
 ## How to Update
 
 1. **Edit contact details**: Open `src/settings/contact-config.ts`

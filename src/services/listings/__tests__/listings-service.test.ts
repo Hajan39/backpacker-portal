@@ -82,9 +82,7 @@ import {
   createOffer,
   deleteListing,
   getActiveListings,
-  getListingById,
   getListingOffers,
-  getListingStats,
   getMyListings,
   getMyOffers,
   getMyTransfers,
@@ -142,43 +140,6 @@ beforeEach(() => {
     eq: vi.fn(() => ({ data: null, error: null })),
   }));
   mockUpsert.mockImplementation(() => ({ data: null, error: null }));
-});
-
-// =====================================================
-// getListingById
-// =====================================================
-
-describe("getListingById", () => {
-  it("returns listing when found", async () => {
-    mockSingle.mockResolvedValueOnce({ data: mockListing, error: null });
-
-    const result = await getListingById("listing-1");
-
-    expect(mockFrom).toHaveBeenCalledWith("listings");
-    expect(result).toEqual(mockListing);
-  });
-
-  it("returns null when listing is not found (PGRST116)", async () => {
-    mockSingle.mockResolvedValueOnce({
-      data: null,
-      error: { code: "PGRST116", message: "Not found" },
-    });
-
-    const result = await getListingById("nonexistent-id");
-
-    expect(result).toBeNull();
-  });
-
-  it("throws on other errors", async () => {
-    mockSingle.mockResolvedValueOnce({
-      data: null,
-      error: { code: "PGRST500", message: "Internal server error" },
-    });
-
-    await expect(getListingById("listing-1")).rejects.toThrow(
-      "Failed to fetch listings: Internal server error"
-    );
-  });
 });
 
 // =====================================================
@@ -454,44 +415,6 @@ describe("getActiveListings with client-side filters", () => {
 });
 
 // =====================================================
-// getListingStats
-// =====================================================
-
-describe("getListingStats", () => {
-  it("returns stats aggregated from listing statuses", async () => {
-    const mockListings = [
-      { status: "owned" },
-      { status: "owned" },
-      { status: "for_sale" },
-      { status: "sold" },
-    ];
-    mockSelect.mockReturnValueOnce({
-      eq: vi.fn().mockResolvedValue({ data: mockListings, error: null }),
-    });
-
-    const stats = await getListingStats("user-123");
-
-    expect(stats.total).toBe(4);
-    expect(stats.owned).toBe(2);
-    expect(stats.for_sale).toBe(1);
-    expect(stats.sold).toBe(1);
-    expect(stats.pending_transfer).toBe(0);
-  });
-
-  it("throws on supabase error", async () => {
-    mockSelect.mockReturnValueOnce({
-      eq: vi
-        .fn()
-        .mockResolvedValue({ data: null, error: { message: "Stats failed" } }),
-    });
-
-    await expect(getListingStats("user-123")).rejects.toThrow(
-      "Failed to fetch listing stats: Stats failed"
-    );
-  });
-});
-
-// =====================================================
 // getMyOffers
 // =====================================================
 
@@ -562,13 +485,6 @@ describe("authorization: user-scoped reads", () => {
     setSession("user-123");
     await expect(getMyListings("someone-else")).rejects.toThrow(
       "You can only view your own listings"
-    );
-  });
-
-  it("getListingStats rejects reading another user's stats", async () => {
-    setSession("user-123");
-    await expect(getListingStats("someone-else")).rejects.toThrow(
-      "You can only view your own listing stats"
     );
   });
 

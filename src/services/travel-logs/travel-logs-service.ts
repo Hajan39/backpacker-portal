@@ -131,46 +131,6 @@ export async function getPublicTravelLogs(
   }
 }
 
-export async function getTravelLogsByUser(
-  userId: string,
-  includePrivate = false
-): Promise<TravelLog[]> {
-  let query = supabase.from("travel_logs").select("*").eq("user_id", userId);
-
-  if (!includePrivate) {
-    query = query.eq("visibility", "PUBLIC");
-  }
-
-  query = query.order("created_at", { ascending: false });
-
-  const { data: logs, error } = await query;
-
-  if (error) {
-    throw new Error(`Failed to fetch user travel logs: ${error.message}`);
-  }
-
-  return logs || [];
-}
-
-export async function getTravelLogsByLocation(
-  location: string
-): Promise<TravelLog[]> {
-  const { data: logs, error } = await supabase
-    .from("travel_logs")
-    .select("*")
-    .eq("visibility", "PUBLIC")
-    .ilike("location", `%${cleanSearchTerm(location)}%`)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    throw new Error(
-      `Failed to fetch travel logs by location: ${error.message}`
-    );
-  }
-
-  return logs || [];
-}
-
 // =====================================================
 // UPDATE
 // =====================================================
@@ -195,17 +155,6 @@ export async function updateTravelLog(
   return log;
 }
 
-export async function toggleTravelLogVisibility(
-  logId: string
-): Promise<TravelLog> {
-  // Get current visibility
-  const currentLog = await getTravelLog(logId);
-  const newVisibility =
-    currentLog.visibility === "PUBLIC" ? "PRIVATE" : "PUBLIC";
-
-  return updateTravelLog(logId, { visibility: newVisibility });
-}
-
 // =====================================================
 // DELETE
 // =====================================================
@@ -216,38 +165,4 @@ export async function deleteTravelLog(logId: string): Promise<void> {
   if (error) {
     throw new Error(`Failed to delete travel log: ${error.message}`);
   }
-}
-
-// =====================================================
-// HELPERS
-// =====================================================
-
-export async function checkTravelLogOwnership(
-  logId: string,
-  userId: string
-): Promise<boolean> {
-  const { data: log, error } = await supabase
-    .from("travel_logs")
-    .select("user_id")
-    .eq("id", logId)
-    .single();
-
-  if (error || !log) {
-    return false;
-  }
-
-  return log.user_id === userId;
-}
-
-export async function getUserTravelLogCount(userId: string): Promise<number> {
-  const { count, error } = await supabase
-    .from("travel_logs")
-    .select("*", { count: "exact", head: true })
-    .eq("user_id", userId);
-
-  if (error) {
-    throw new Error(`Failed to count travel logs: ${error.message}`);
-  }
-
-  return count || 0;
 }

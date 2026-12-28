@@ -14,7 +14,6 @@ import type {
   ListingQueryOptions,
   ListingRental,
   ListingSale,
-  ListingStats,
   ListingTransfer,
   ListingVehicleDetails,
   ListingVehicleDetailsInsert,
@@ -287,14 +286,6 @@ export async function createListing(
 
   // Fetch and return the complete listing with details
   return getListingWithDetails(listing.id);
-}
-
-// =====================================================
-// READ
-// =====================================================
-
-export function getListingById(listingId: string): Promise<Listing | null> {
-  return fetchOne<Listing>("listings", listingId);
 }
 
 /** The VIN is nobody else's business: only the owner may read it. */
@@ -1195,54 +1186,4 @@ export async function cancelTransfer(transferId: string): Promise<void> {
 
   // The database puts the listing back on sale.
   deliverNotifications();
-}
-
-// =====================================================
-// HELPERS
-// =====================================================
-
-export async function getListingStats(userId: string): Promise<ListingStats> {
-  const sessionUserId = await requireSessionUserId();
-  if (userId !== sessionUserId) {
-    throw new AuthorizationError("You can only view your own listing stats");
-  }
-
-  const { data: listings, error } = await supabase
-    .from("listings")
-    .select("status")
-    .eq("owner_id", userId);
-
-  if (error) {
-    throw new Error(`Failed to fetch listing stats: ${error.message}`);
-  }
-
-  const stats: ListingStats = {
-    total: listings?.length || 0,
-    owned: 0,
-    for_sale: 0,
-    pending_transfer: 0,
-    sold: 0,
-  };
-
-  for (const listing of listings || []) {
-    switch (listing.status) {
-      case "owned":
-        stats.owned += 1;
-        break;
-      case "for_sale":
-        stats.for_sale += 1;
-        break;
-      case "pending_transfer":
-        stats.pending_transfer += 1;
-        break;
-      case "sold":
-        stats.sold += 1;
-        break;
-      default:
-        // Unknown status - ignore
-        break;
-    }
-  }
-
-  return stats;
 }

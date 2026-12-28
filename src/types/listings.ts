@@ -195,15 +195,3 @@ export type ListingQueryOptions = {
   };
   mapBounds?: MapBounds;
 };
-
-// =====================================================
-// STATS TYPES
-// =====================================================
-
-export type ListingStats = {
-  total: number;
-  owned: number;
-  for_sale: number;
-  pending_transfer: number;
-  sold: number;
-};

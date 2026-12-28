@@ -68,49 +68,6 @@ export function formatPrice(
 }
 
 /**
- * Format a price with native symbol
- * @param amount - The amount to format
- * @param currencyCode - The currency code
- * @param locale - The locale for number formatting
- */
-export function formatPriceWithNativeSymbol(
-  amount: number,
-  currencyCode: CurrencyCode,
-  locale = "en-US"
-): string {
-  const currency = getCurrency(currencyCode);
-
-  if (!currency) {
-    return `${amount}`;
-  }
-
-  const formattedNumber = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: currency.decimal_digits,
-    maximumFractionDigits: currency.decimal_digits,
-  }).format(amount);
-
-  return `${currency.symbol_native}${formattedNumber}`;
-}
-
-/**
- * Get currency display name with amount consideration (singular/plural)
- * @param amount - The amount to consider for singular/plural
- * @param currencyCode - The currency code
- */
-export function getCurrencyName(
-  amount: number,
-  currencyCode: CurrencyCode
-): string {
-  const currency = getCurrency(currencyCode);
-
-  if (!currency) {
-    return currencyCode;
-  }
-
-  return amount === 1 ? currency.name : currency.name_plural;
-}
-
-/**
  * Get popular currencies (commonly used)
  */
 export function getPopularCurrencies(): CurrencyCode[] {

@@ -40,18 +40,3 @@ export const getLocalizedContactInfo = (locale = "en") => {
     },
   };
 };
-
-/**
- * Get privacy contact email (convenience function)
- */
-export const getPrivacyEmail = (): string => getContactEmail("privacy");
-
-/**
- * Get support contact email (convenience function)
- */
-export const getSupportEmail = (): string => getContactEmail("support");
-
-/**
- * Get general contact email (convenience function)
- */
-export const getGeneralEmail = (): string => getContactEmail("general");
