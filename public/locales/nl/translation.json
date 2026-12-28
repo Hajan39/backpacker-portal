@@ -383,7 +383,7 @@
       },
       "remove": {
         "question": "Hoe verwijder ik mijn account?",
-        "answer": "Open je profiel en kies onderaan voor het verwijderen van je account."
+        "answer": "Open \"Instellingen\" en kies onderaan \"Account verwijderen\"."
       },
       "apply": {
         "answer": "Open de vacature en gebruik de knop om te solliciteren. Overgenomen vacatures gaan verder op de oorspronkelijke site. Op een vacature van een lid solliciteer je hier, met een gratis account.",
@@ -1171,7 +1171,6 @@
     "myTravelPlans": "Mijn reisplannen",
     "profile": "Profiel",
     "settings": "Instellingen",
-    "vehicles": "Voertuigen",
     "favorites": "Favorieten",
     "saved": "Opgeslagen banen",
     "more": "Meer"

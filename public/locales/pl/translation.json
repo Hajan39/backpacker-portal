@@ -383,7 +383,7 @@
       },
       "remove": {
         "question": "Jak usunąć konto?",
-        "answer": "Otwórz swój profil i na dole wybierz usunięcie konta."
+        "answer": "Otwórz „Ustawienia” i na dole wybierz „Usuń konto”."
       },
       "apply": {
         "answer": "Otwórz ofertę i użyj przycisku aplikowania. Oferty zaimportowane prowadzą do oryginalnej strony. Na ofertę członka aplikujesz tutaj, z darmowym kontem.",
@@ -1175,7 +1175,6 @@
     "myTravelPlans": "Moje plany podróży",
     "profile": "Profil",
     "settings": "Ustawienia",
-    "vehicles": "Pojazdy",
     "favorites": "Ulubione",
     "saved": "Zapisane oferty",
     "more": "Więcej"

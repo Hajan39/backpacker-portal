@@ -383,7 +383,7 @@
       },
       "remove": {
         "question": "Come elimino il mio account?",
-        "answer": "Apri il tuo profilo e scegli in fondo di eliminare l'account."
+        "answer": "Apri \"Impostazioni\" e scegli in fondo \"Elimina account\"."
       },
       "apply": {
         "answer": "Apri l'offerta e usa il pulsante per candidarti. Le offerte importate proseguono sul sito originale. Per un'offerta pubblicata da un membro ti candidi qui, con un account gratuito.",
@@ -1173,7 +1173,6 @@
     "myTravelPlans": "I miei piani di viaggio",
     "profile": "Profilo",
     "settings": "Impostazioni",
-    "vehicles": "Veicoli",
     "favorites": "Preferiti",
     "saved": "Lavori salvati",
     "more": "Altro"

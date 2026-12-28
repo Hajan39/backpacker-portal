@@ -44,7 +44,7 @@ export function FreePromotion({
         loading={spend.isPending}
         onClick={() => spend.mutate()}
       >
-        <Gift aria-hidden="true" className="size-5" />
+        <Gift aria-hidden="true" className="mr-2 size-5" />
         {t("free", { days: daysText(credit.days, i18n.language) })}
       </Button>
     </div>

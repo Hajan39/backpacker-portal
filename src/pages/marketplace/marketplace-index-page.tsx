@@ -22,7 +22,7 @@ const MarketplaceIndexPage: React.FC = () => {
       bgColor: "bg-info-soft",
     },
     {
-      title: t("navigation.vehicles", "Vehicles"),
+      title: t("navigation.marketplace", "Marketplace"),
       description: t(
         "listings.description",
         "Browse vehicles, gear, and equipment for sale"

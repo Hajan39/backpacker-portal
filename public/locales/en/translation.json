@@ -383,7 +383,7 @@
       },
       "remove": {
         "question": "How do I delete my account?",
-        "answer": "Open your profile and choose Delete account at the bottom."
+        "answer": "Open Settings and choose Delete account at the bottom."
       },
       "apply": {
         "answer": "Open the job and choose Apply. Imported jobs continue on the original site. For a job posted by a member you apply here, with a free account.",
@@ -1171,7 +1171,6 @@
     "myTravelPlans": "My Travel Plans",
     "profile": "Profile",
     "settings": "Settings",
-    "vehicles": "Vehicles",
     "favorites": "Favorites",
     "saved": "Saved jobs",
     "more": "More"

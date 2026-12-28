@@ -383,7 +383,7 @@
       },
       "remove": {
         "question": "Comment supprimer mon compte ?",
-        "answer": "Ouvre ton profil et choisis la suppression du compte, tout en bas."
+        "answer": "Ouvre \"Paramètres\" et choisis \"Supprimer le compte\", tout en bas."
       },
       "apply": {
         "answer": "Ouvre l'offre et utilise le bouton pour postuler. Les offres importées continuent sur le site d'origine. Pour une offre publiée par un membre, tu postules ici, avec un compte gratuit.",
@@ -1173,7 +1173,6 @@
     "myTravelPlans": "Mes plans de voyage",
     "profile": "Profil",
     "settings": "Paramètres",
-    "vehicles": "Véhicules",
     "favorites": "Favoris",
     "saved": "Offres enregistrées",
     "more": "Plus"

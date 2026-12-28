@@ -383,7 +383,7 @@
       },
       "remove": {
         "question": "Como apago a minha conta?",
-        "answer": "Abre o teu perfil e escolhe em baixo a opção de apagar a conta."
+        "answer": "Abre \"Configurações\" e escolhe em baixo \"Excluir conta\"."
       },
       "apply": {
         "answer": "Abra a vaga e use o botão para se candidatar. Vagas importadas continuam no site original. Para uma vaga publicada por um membro, você se candidata aqui, com uma conta gratuita.",
@@ -1173,7 +1173,6 @@
     "myTravelPlans": "Meus planos de viagem",
     "profile": "Perfil",
     "settings": "Configurações",
-    "vehicles": "Veículos",
     "favorites": "Favoritos",
     "saved": "Vagas salvas",
     "more": "Mais"
