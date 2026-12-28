@@ -120,8 +120,16 @@ test.beforeEach(async ({ page }) => {
         visibility: "PUBLIC",
         photos: [],
         created_at: AT,
+        updated_at: AT,
+        kind: "article",
+        language: "en",
+        review_note: LONG,
+        translations: { de: { title: LONG, content: `## ${LONG}\n- ${LONG}` } },
       },
     ])
+  );
+  await page.route("**/rpc/story_ratings*", (route) =>
+    route.fulfill({ json: [{ log_id: STORY, up: 12, down: 3 }] })
   );
 });
 
@@ -188,6 +196,10 @@ const pages: [string, string, string | RegExp][] = [
   ["my adverts", "/me/listings", TITLE],
   ["applicants of a job", `/me/jobs/${JOB}`, NAME],
   ["a story", `/travel-logs/${STORY}`, TITLE],
+  ["the stories of others", "/travel-logs", TITLE],
+  ["my stories", "/user/travel-logs", TITLE],
+  ["the form for a story", "/travel-logs/create", "Co píšete?"],
+  ["the change of a story", `/travel-logs/${STORY}/edit`, "Přidat další jazyk"],
   ["the plan of a trip", `/travel/${PLAN}`, "Ferry"],
   ["my messages", "/me/messages", NAME],
 ];
@@ -201,6 +213,23 @@ for (const [name, path, text] of pages) {
     expect(await problems(page)).toEqual([]);
   });
 }
+
+test("stories can be told apart, and there is a way to write one", async ({
+  page,
+}) => {
+  await page.goto("/travel-logs");
+  const asked = page.waitForRequest((request) =>
+    request.url().includes("kind=eq.article")
+  );
+  await page.getByRole("button", { name: "Články" }).click();
+  await asked;
+  await page.getByRole("link", { name: "Napsat příspěvek" }).click();
+  await expect(page).toHaveURL(/\/travel-logs\/create$/);
+  // What was typed is there after the phone dropped the page.
+  await page.locator("#travel-log-title").fill("Sklizeň jablek");
+  await page.reload();
+  await expect(page.locator("#travel-log-title")).toHaveValue("Sklizeň jablek");
+});
 
 test("a paid advert is marked and priced in the reader's language", async ({
   page,

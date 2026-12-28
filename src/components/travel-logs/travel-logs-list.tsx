@@ -1,11 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { ListContainer } from "@/components/common/list-container";
 import { ListItemSkeleton } from "@/components/common/list-skeletons";
+import type { Rating } from "@/services/travel-logs/ratings-service";
 import type { TravelLog } from "@/types/travel-logs";
 import { TravelLogCard } from "./travel-log-card";
 
 type TravelLogsListProps = {
   logs: TravelLog[];
+  ratings?: Record<string, Rating>;
   loading?: boolean;
   emptyMessage?: string;
   showActions?: boolean;
@@ -15,6 +17,7 @@ type TravelLogsListProps = {
 
 export function TravelLogsList({
   logs,
+  ratings,
   loading = false,
   emptyMessage,
   showActions = false,
@@ -37,6 +40,7 @@ export function TravelLogsList({
           log={log}
           onDelete={onDelete}
           onEdit={onEdit}
+          rating={ratings?.[log.id]}
           showActions={showActions}
         />
       )}

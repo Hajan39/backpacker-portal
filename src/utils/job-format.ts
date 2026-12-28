@@ -44,7 +44,8 @@ const SHORT_NAMES: Record<string, RegExp> = {
   US: /\b(USA?|U\.S\.)/,
 };
 
-const LANGUAGES = "cs de en es fr it ja ko nl pl pt ru th tr vi zh".split(" ");
+export const LANGUAGES =
+  "cs de en es fr it ja ko nl pl pt ru th tr vi zh".split(" ");
 const allNames = new Map<string, string[]>();
 /** What the country is called in the languages of the site. */
 function namesOf(country: string): string[] {

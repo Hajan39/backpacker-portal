@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
-import { EditTravelLogForm } from "@/components/forms/travel-logs/edit-travel-log-form";
+import { TravelLogForm } from "@/components/forms/travel-logs/travel-log-form";
 import { SEOHead } from "@/components/seo/seo-head";
+import { ReturnedNote } from "@/components/travel-logs/story-state";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getTravelLogById } from "@/services/travel-logs/travel-logs-service";
 import type { TravelLog } from "@/types/travel-logs";
@@ -112,12 +114,16 @@ const EditTravelLogPage: React.FC = () => {
         {t("travelLogs.backToMyLogs", "Back to My Travel Logs")}
       </Button>
 
-      <EditTravelLogForm
-        key={log.id}
-        log={log}
-        onCancel={() => navigate({ to: "/user/travel-logs" })}
-        onSuccess={() => navigate({ to: "/user/travel-logs" })}
-      />
+      {log.review_note && <ReturnedNote className="mb-4" log={log} />}
+      <Card className="gap-0 p-4 sm:p-6">
+        <TravelLogForm
+          key={log.id}
+          log={log}
+          onCancel={() => navigate({ to: "/user/travel-logs" })}
+          onSuccess={() => navigate({ to: "/user/travel-logs" })}
+          userId={log.user_id}
+        />
+      </Card>
     </PageLayout>
   );
 };

@@ -63,6 +63,10 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "Vyřešili jsme, co jste nahlásili. Děkujeme.",
     report_dismissed:
       "Podívali jsme se na to, co jste nahlásili, a pravidla to neporušuje. Nesouhlasíte? Napište nám.",
+    post_waiting: "Příspěvek čeká na schválení",
+    content_approved: "Příspěvek {{title}} jsme schválili a je na webu",
+    content_returned:
+      "Příspěvek {{title}} jsme zatím nezveřejnili. Důvod: {{reason}}",
     open: "Otevřít",
     reason: "Tento e-mail vám přišel, protože máte účet na Backpacker Portalu.",
     stop: "Už mi tyto e-maily neposílejte",
@@ -170,6 +174,10 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "Wir haben uns um deine Meldung gekümmert. Danke.",
     report_dismissed:
       "Wir haben deine Meldung geprüft. Der Inhalt verstößt nicht gegen die Regeln. Siehst du das anders? Schreib uns.",
+    post_waiting: "Ein Beitrag wartet auf Freigabe",
+    content_approved: "„{{title}}“ wurde freigegeben und ist auf der Website",
+    content_returned:
+      "Wir haben „{{title}}“ noch nicht veröffentlicht. Grund: {{reason}}",
     open: "Öffnen",
     reason:
       "Du bekommst diese E-Mail, weil du ein Konto auf Backpacker Portal hast.",
@@ -271,6 +279,9 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "We dealt with what you reported. Thank you.",
     report_dismissed:
       "We looked at what you reported and it does not break the rules. Do you disagree? Write to us.",
+    post_waiting: "A post is waiting for approval",
+    content_approved: "{{title}} was approved and is on the site",
+    content_returned: "We did not publish {{title}} yet. Reason: {{reason}}",
     open: "Open",
     reason: "You get this because you have an account on Backpacker Portal.",
     stop: "Stop these emails",
@@ -373,6 +384,10 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "Nos hemos ocupado de lo que denunciaste. Gracias.",
     report_dismissed:
       "Hemos revisado lo que denunciaste y no incumple las normas. ¿No estás de acuerdo? Escríbenos.",
+    post_waiting: "Una publicación espera aprobación",
+    content_approved: "{{title}} se ha aprobado y está en el sitio",
+    content_returned:
+      "Todavía no hemos publicado {{title}}. Motivo: {{reason}}",
     open: "Abrir",
     reason:
       "Recibes este correo porque tienes una cuenta en Backpacker Portal.",
@@ -479,6 +494,10 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "Nous avons traité ton signalement. Merci.",
     report_dismissed:
       "Nous avons examiné ton signalement : le contenu respecte les règles. Tu n'es pas d'accord ? Écris-nous.",
+    post_waiting: "Une publication attend une approbation",
+    content_approved: "{{title}} a été approuvé et est sur le site",
+    content_returned:
+      "Nous n’avons pas encore publié {{title}}. Raison : {{reason}}",
     open: "Ouvrir",
     reason:
       "Tu reçois cet e-mail parce que tu as un compte sur Backpacker Portal.",
@@ -589,6 +608,10 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "Ci siamo occupati di ciò che hai segnalato. Grazie.",
     report_dismissed:
       "Abbiamo controllato ciò che hai segnalato e non viola le regole. Non sei d'accordo? Scrivici.",
+    post_waiting: "Un post è in attesa di approvazione",
+    content_approved: "{{title}} è stato approvato ed è sul sito",
+    content_returned:
+      "Non abbiamo ancora pubblicato {{title}}. Motivo: {{reason}}",
     open: "Apri",
     reason: "Ricevi questa e-mail perché hai un account su Backpacker Portal.",
     stop: "Non ricevere più queste e-mail",
@@ -692,6 +715,9 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "報告いただいた件に対応しました。ありがとうございます。",
     report_dismissed:
       "報告いただいた内容を確認しましたが、ルール違反ではありませんでした。ご意見があればお知らせください。",
+    post_waiting: "承認待ちの投稿があります",
+    content_approved: "「{{title}}」が承認され、サイトに掲載されました",
+    content_returned: "「{{title}}」はまだ公開していません。理由：{{reason}}",
     open: "開く",
     reason:
       "このメールは、Backpacker Portalにアカウントをお持ちの方にお送りしています。",
@@ -793,6 +819,10 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "신고하신 내용을 처리했어요. 고마워요.",
     report_dismissed:
       "신고하신 내용을 살펴봤지만 규칙을 어기지 않았어요. 동의하지 않으면 우리에게 알려 주세요.",
+    post_waiting: "승인을 기다리는 글이 있습니다",
+    content_approved: "{{title}} 글이 승인되어 사이트에 게시되었습니다",
+    content_returned:
+      "{{title}} 글을 아직 게시하지 않았습니다. 이유: {{reason}}",
     open: "열기",
     reason: "Backpacker Portal에 계정이 있어서 보내드리는 메일이에요.",
     stop: "이 메일 그만 받기",
@@ -897,6 +927,10 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "We hebben je melding afgehandeld. Bedankt.",
     report_dismissed:
       "We hebben je melding bekeken en het is niet in strijd met de regels. Ben je het er niet mee eens? Schrijf ons.",
+    post_waiting: "Een bericht wacht op goedkeuring",
+    content_approved: "{{title}} is goedgekeurd en staat op de site",
+    content_returned:
+      "We hebben {{title}} nog niet geplaatst. Reden: {{reason}}",
     open: "Openen",
     reason:
       "Je krijgt deze e-mail omdat je een account hebt op Backpacker Portal.",
@@ -1004,6 +1038,10 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "Zajęliśmy się Twoim zgłoszeniem. Dziękujemy.",
     report_dismissed:
       "Sprawdziliśmy Twoje zgłoszenie i treść nie łamie zasad. Nie zgadzasz się? Napisz do nas.",
+    post_waiting: "Wpis czeka na zatwierdzenie",
+    content_approved: "{{title}}: zatwierdzone i widoczne na stronie",
+    content_returned:
+      "{{title}}: jeszcze nie opublikowaliśmy. Powód: {{reason}}",
     open: "Otwórz",
     reason: "Dostajesz tego e-maila, bo masz konto w Backpacker Portal.",
     stop: "Nie wysyłaj mi tych e-maili",
@@ -1105,6 +1143,9 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "Cuidamos do que você denunciou. Obrigado.",
     report_dismissed:
       "Analisamos o que você denunciou e não viola as regras. Não concorda? Escreva para nós.",
+    post_waiting: "Uma publicação espera aprovação",
+    content_approved: "{{title}} foi aprovado e está no site",
+    content_returned: "Ainda não publicámos {{title}}. Motivo: {{reason}}",
     open: "Abrir",
     reason:
       "Você recebeu este e-mail porque tem uma conta no Backpacker Portal.",
@@ -1208,6 +1249,10 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "Мы разобрались с вашей жалобой. Спасибо.",
     report_dismissed:
       "Мы проверили вашу жалобу: правила не нарушены. Не согласны? Напишите нам.",
+    post_waiting: "Публикация ждёт одобрения",
+    content_approved: "«{{title}}» одобрено и опубликовано на сайте",
+    content_returned:
+      "Мы пока не опубликовали «{{title}}». Причина: {{reason}}",
     open: "Открыть",
     reason:
       "Ты получаешь это письмо, потому что у тебя есть аккаунт на Backpacker Portal.",
@@ -1305,6 +1350,9 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "เราจัดการเรื่องที่คุณรายงานแล้ว ขอบคุณ",
     report_dismissed:
       "เราตรวจสอบเรื่องที่คุณรายงานแล้วและไม่ผิดกฎ หากไม่เห็นด้วย เขียนถึงเราได้",
+    post_waiting: "มีโพสต์รอการอนุมัติ",
+    content_approved: "{{title}} ได้รับการอนุมัติและอยู่บนเว็บไซต์แล้ว",
+    content_returned: "เรายังไม่ได้เผยแพร่ {{title}} เหตุผล: {{reason}}",
     open: "เปิด",
     reason: "คุณได้รับอีเมลนี้เพราะคุณมีบัญชีบน Backpacker Portal",
     stop: "เลิกรับอีเมลเหล่านี้",
@@ -1404,6 +1452,9 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "Bildirdiğin konuyla ilgilendik. Teşekkürler.",
     report_dismissed:
       "Bildirdiğin içeriği inceledik, kurallara aykırı değil. Katılmıyor musun? Bize yaz.",
+    post_waiting: "Bir gönderi onay bekliyor",
+    content_approved: "{{title}} onaylandı ve sitede",
+    content_returned: "{{title}} henüz yayımlanmadı. Neden: {{reason}}",
     open: "Aç",
     reason: "Bu e-postayı, Backpacker Portal'da hesabın olduğu için alıyorsun.",
     stop: "Bu e-postaları durdur",
@@ -1506,6 +1557,9 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "Chúng tôi đã xử lý nội dung bạn báo cáo. Cảm ơn bạn.",
     report_dismissed:
       "Chúng tôi đã xem nội dung bạn báo cáo và nó không vi phạm quy tắc. Bạn không đồng ý? Hãy viết cho chúng tôi.",
+    post_waiting: "Có bài đang chờ duyệt",
+    content_approved: "{{title}} đã được duyệt và có trên trang",
+    content_returned: "Chúng tôi chưa đăng {{title}}. Lý do: {{reason}}",
     open: "Mở",
     reason:
       "Bạn nhận được email này vì bạn có tài khoản trên Backpacker Portal.",
@@ -1604,6 +1658,9 @@ export const notificationTexts: Record<string, Texts> = {
     report_resolved: "你举报的内容我们已经处理，谢谢。",
     report_dismissed:
       "我们查看了你举报的内容，它没有违反规则。如果你不同意，请写信给我们。",
+    post_waiting: "有内容等待审核",
+    content_approved: "“{{title}}”已通过审核并发布在网站上",
+    content_returned: "我们暂未发布“{{title}}”。原因：{{reason}}",
     open: "打开",
     reason: "你收到这封邮件，是因为你在 Backpacker Portal 上有账号。",
     stop: "不再接收此类邮件",

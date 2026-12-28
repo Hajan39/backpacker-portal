@@ -1,19 +1,30 @@
-import { useNavigate } from "@tanstack/react-router";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfiniteScrollContainer } from "@/components/common/infinite-scroll-container";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { TravelLogsPageSEO } from "@/components/seo/seo-wrapper";
 import { TravelLogsList } from "@/components/travel-logs/travel-logs-list";
 import { Button } from "@/components/ui/button";
+import { Segmented, SegmentedItem } from "@/components/ui/segmented";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useInfiniteQueryPagination } from "@/hooks/use-infinite-query";
+import { getRatings } from "@/services/travel-logs/ratings-service";
 import { getPublicTravelLogs } from "@/services/travel-logs/travel-logs-service";
+import type { TravelLogKind } from "@/types/travel-logs";
+
+const KINDS = [
+  [undefined, "all"],
+  ["story", "stories"],
+  ["article", "articles"],
+] as const;
 
 const TravelLogsPage: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { currentUser } = useAuth();
+  const [kind, setKind] = useState<TravelLogKind>();
 
   const {
     data: logs,
@@ -25,38 +36,55 @@ const TravelLogsPage: React.FC = () => {
     loadMore,
     pages,
   } = useInfiniteQueryPagination({
-    queryKey: ["travel-logs-public"],
-    queryFn: (pagination) => getPublicTravelLogs({ pagination }),
+    queryKey: ["travel-logs-public", kind ?? "all"],
+    queryFn: (pagination) =>
+      getPublicTravelLogs({ pagination, filters: { kind } }),
     pageSize: 12,
+  });
+  // The list is complete without the numbers, so it does not wait for them.
+  const ids = logs.map(({ id }) => id);
+  const { data: ratings } = useQuery({
+    queryKey: ["travel-logs-public", "ratings", ids],
+    queryFn: () => getRatings(ids),
+    enabled: ids.length > 0,
+    placeholderData: keepPreviousData,
   });
 
   return (
     <TravelLogsPageSEO>
       <MainPageLayout
-        description={t(
-          "travelLogs.description",
-          "Trips written up by the people who took them"
-        )}
-        error={isError ? t("travelLogs.errors.loadListFailed") : undefined}
-        headerExtra={
-          currentUser ? (
-            <div className="flex gap-2">
-              <Button
-                onClick={() => navigate({ to: "/user/travel-logs" })}
-                variant="outline"
-              >
-                {t("travelLogs.myStories", "My Stories")}
-              </Button>
-              <Button
-                className="flex items-center gap-2"
-                onClick={() => navigate({ to: "/travel-logs/create" })}
-              >
-                <Plus className="h-5 w-5" />
-                {t("travelLogs.shareStory", "Share Story")}
+        beforeContent={
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <Segmented aria-label={t("travelLogs.title")} role="group">
+              {KINDS.map(([value, label]) => (
+                <SegmentedItem
+                  aria-pressed={kind === value}
+                  key={label}
+                  onClick={() => setKind(value)}
+                >
+                  {t(`travelLogs.kind.${label}`)}
+                </SegmentedItem>
+              ))}
+            </Segmented>
+            <div className="flex flex-wrap gap-2">
+              {currentUser && (
+                <Button asChild variant="outline">
+                  <Link to="/user/travel-logs">
+                    {t("travelLogs.myStories")}
+                  </Link>
+                </Button>
+              )}
+              <Button asChild>
+                <Link to="/travel-logs/create">
+                  <Plus aria-hidden="true" />
+                  {t("travelLogs.write")}
+                </Link>
               </Button>
             </div>
-          ) : undefined
+          </div>
         }
+        description={t("travelLogs.description")}
+        error={isError ? t("travelLogs.errors.loadListFailed") : undefined}
         loading={loading}
         resultsLabel=""
         title={t("travelLogs.title", "Travel Stories")}
@@ -79,6 +107,7 @@ const TravelLogsPage: React.FC = () => {
             )}
             loading={loading}
             logs={logs}
+            ratings={ratings}
           />
         </InfiniteScrollContainer>
       </MainPageLayout>

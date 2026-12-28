@@ -62,7 +62,9 @@
     "empty": "Nie ma jeszcze wskazówek.",
     "yours": "Twoja wskazówka",
     "send": "Dodaj wskazówkę",
-    "signIn": "Zaloguj się, aby dodać wskazówkę, skomentować lub oznaczyć wskazówkę jako pomocną."
+    "signIn": "Zaloguj się, aby dodać wskazówkę, skomentować lub oznaczyć wskazówkę jako pomocną.",
+    "check": "Czytamy wskazówki przed publikacją.",
+    "waiting": "Czeka na zatwierdzenie. Widzisz ją tylko ty."
   },
   "share": {
     "title": "Wiesz coś, co przyda się innym?",

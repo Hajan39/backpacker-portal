@@ -1512,8 +1512,6 @@
       "noPhoto": "Geen foto",
       "readMore": "Lees meer"
     },
-    "create": "Reisverslag maken",
-    "creating": "Aanmaken...",
     "delete": {
       "description": "Weet je zeker dat je dit reisverslag wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
       "error": "Reisverslag verwijderen mislukt",
@@ -1524,8 +1522,7 @@
     "detail": {
       "author": "Auteur",
       "photos": "Foto's",
-      "title": "Reisverhaal",
-      "viewProfile": "Profiel van auteur bekijken"
+      "title": "Reisverhaal"
     },
     "edit": {
       "title": "Reisverslag bewerken"
@@ -1536,7 +1533,6 @@
       "createFailed": "Reisverslag aanmaken mislukt",
       "loadFailed": "Reisverslag laden mislukt",
       "loadListFailed": "Reisverslagen laden mislukt",
-      "loginRequired": "Je moet ingelogd zijn om een reisverslag te maken",
       "notFound": "Reisverslag niet gevonden",
       "notOwner": "Je kunt alleen je eigen reisverslagen bewerken",
       "titleRequired": "Titel is verplicht",
@@ -1545,27 +1541,55 @@
     "form": {
       "location": "Locatie",
       "locationPlaceholder": "bijv. Reykjavik, IJsland",
-      "private": "Privé (alleen zichtbaar voor jou)",
-      "public": "Openbaar (zichtbaar voor iedereen)",
-      "story": "Verhaal",
+      "story": "Tekst",
       "storyPlaceholder": "Vertel ons over je ervaring...",
       "title": "Titel",
       "titlePlaceholder": "bijv. Mijn avontuur in IJsland",
-      "visibility": "Zichtbaarheid"
+      "kind": "Wat schrijf je?",
+      "storyHint": "Waar je was en hoe het was.",
+      "articleHint": "Advies voor anderen: hoe je iets regelt, wat het kost en wat je beter vermijdt.",
+      "format": "Begin een regel met ## voor een kop of met - voor een lijst. Links worden klikbaar.",
+      "language": "Taal",
+      "addLanguage": "Nog een taal toevoegen (niet verplicht)",
+      "languageHint": "Lezers zien de versie in hun taal als die er is.",
+      "removeLanguage": "Deze versie verwijderen",
+      "approval": "We lezen het voordat het verschijnt en sturen je een melding.",
+      "editWarning": "Na een wijziging staat het niet op de site tot we het weer goedkeuren.",
+      "send": "Ter goedkeuring sturen",
+      "keep": "Alleen voor mij opslaan"
     },
     "loginToView": "Log in om je reisverhalen te bekijken",
     "myStories": "Mijn verhalen",
     "myTravelStories": "Mijn reisverhalen",
     "noStories": "Nog geen openbare reisverhalen. Wees de eerste die er een deelt!",
-    "shareDescription": "Schrijf op waar je was en wat anderen moeten weten",
-    "shareStory": "Verhaal delen",
-    "shareYourStory": "Deel je reisverhaal",
-    "title": "Reisverhalen",
+    "title": "Verhalen en artikelen van reizigers",
     "visibility": {
       "private": "Privé",
-      "public": "Openbaar"
+      "public": "Openbaar",
+      "waiting": "Wacht op goedkeuring"
     },
-    "noLogs": "Geen reisverhalen gevonden"
+    "noLogs": "Geen reisverhalen gevonden",
+    "write": "Iets schrijven",
+    "invite": {
+      "title": "Weet je iets waar anderen wat aan hebben?",
+      "text": "Schrijf over een boerderij, een baan, een route of wat je anders zou doen. In elke taal. We lezen alles voordat het verschijnt."
+    },
+    "kind": {
+      "all": "Alles",
+      "stories": "Verhalen",
+      "articles": "Artikelen",
+      "story": "Verhaal",
+      "article": "Artikel"
+    },
+    "sent": "Bedankt. We lezen het en laten het je weten.",
+    "kept": "Opgeslagen. Alleen jij ziet het.",
+    "returned": "We hebben het teruggestuurd: {{reason}}",
+    "readIn": "Lezen in",
+    "rating": {
+      "question": "Had je hier iets aan?",
+      "up": "Nuttig",
+      "down": "Niet nuttig"
+    }
   },
   "ui": {
     "error": {
@@ -1710,13 +1734,6 @@
     },
     "allJobs": "Alle banen voor “{{q}}”"
   },
-  "reactions": {
-    "like": "Vind ik leuk",
-    "love": "Geweldig",
-    "funny": "Grappig",
-    "wish": "Daar wil ik heen",
-    "loginToReact": "Log in om te reageren"
-  },
   "activity": {
     "offer_new": "Nieuw bod op ‘{{title}}’: {{price}}",
     "offer_changed": "Het bod op ‘{{title}}’ is gewijzigd naar {{price}}",
@@ -1792,7 +1809,10 @@
     "admin_role": "De beheerders van de site zijn gewijzigd",
     "invite_reward": "Iemand die je hebt uitgenodigd is nu actief. Je hebt {{days}} dagen gratis uitlichting.",
     "report_resolved": "We hebben je melding afgehandeld. Bedankt.",
-    "report_dismissed": "We hebben je melding bekeken en het is niet in strijd met de regels. Ben je het er niet mee eens? Schrijf ons."
+    "report_dismissed": "We hebben je melding bekeken en het is niet in strijd met de regels. Ben je het er niet mee eens? Schrijf ons.",
+    "post_waiting": "Een bericht wacht op goedkeuring",
+    "content_approved": "{{title}} is goedgekeurd en staat op de site",
+    "content_returned": "We hebben {{title}} nog niet geplaatst. Reden: {{reason}}"
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",

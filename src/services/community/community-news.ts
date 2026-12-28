@@ -30,6 +30,8 @@ export async function getCommunityNews(): Promise<CommunityPost[]> {
         "id, body, created_at, guide:questions!question_answers_question_id_fkey!inner(guide_slug)"
       )
       .not("guide.guide_slug", "is", null)
+      // The author already sees a tip that waits; it is no news yet.
+      .is("waiting_since", null)
       .order("created_at", newest)
       .limit(SHOWN),
     supabase

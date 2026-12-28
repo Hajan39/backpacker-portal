@@ -2225,6 +2225,7 @@ export type Database = {
           id: string;
           log_id: string | null;
           question_id: string;
+          waiting_since: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -2237,6 +2238,7 @@ export type Database = {
           id?: string;
           log_id?: string | null;
           question_id: string;
+          waiting_since?: string | null;
         };
         Update: {
           author_id?: string;
@@ -2248,6 +2250,7 @@ export type Database = {
           id?: string;
           log_id?: string | null;
           question_id?: string;
+          waiting_since?: string | null;
         };
         Relationships: [
           {
@@ -3009,9 +3012,13 @@ export type Database = {
           content: string | null;
           created_at: string | null;
           id: string;
+          kind: string;
+          language: string | null;
           location: string | null;
           photos: string[] | null;
+          review_note: string | null;
           title: string;
+          translations: NonNullable<Json>;
           updated_at: string | null;
           user_id: string;
           visibility: string | null;
@@ -3021,9 +3028,13 @@ export type Database = {
           content?: string | null;
           created_at?: string | null;
           id?: string;
+          kind?: string;
+          language?: string | null;
           location?: string | null;
           photos?: string[] | null;
+          review_note?: string | null;
           title: string;
+          translations?: NonNullable<Json>;
           updated_at?: string | null;
           user_id: string;
           visibility?: string | null;
@@ -3032,9 +3043,13 @@ export type Database = {
           content?: string | null;
           created_at?: string | null;
           id?: string;
+          kind?: string;
+          language?: string | null;
           location?: string | null;
           photos?: string[] | null;
+          review_note?: string | null;
           title?: string;
+          translations?: NonNullable<Json>;
           updated_at?: string | null;
           user_id?: string;
           visibility?: string | null;
@@ -3620,6 +3635,7 @@ export type Database = {
           mine: boolean | null;
           question_id: string;
           voted: boolean | null;
+          waiting: boolean | null;
         };
         ComputedFields: never;
         Relationships: [
@@ -3819,6 +3835,16 @@ export type Database = {
           total: number;
         }[];
       };
+      admin_decide_post: {
+        Args: {
+          p_approve: boolean;
+          p_id: string;
+          p_reason?: string;
+          p_seen: string;
+          p_type: string;
+        };
+        Returns: undefined;
+      };
       admin_feedback: {
         Args: { p_page?: number; p_state?: string };
         Returns: {
@@ -3925,6 +3951,24 @@ export type Database = {
       admin_unblock_member: {
         Args: { p_member: string; p_note?: string };
         Returns: undefined;
+      };
+      admin_waiting_posts: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          body: string;
+          id: string;
+          kind: string;
+          language: string;
+          link: string;
+          location: string;
+          owner_id: string;
+          owner_name: string;
+          photos: string[];
+          seen: string;
+          title: string;
+          translations: Json;
+          type: string;
+        }[];
       };
       advance_rental: {
         Args: { p_rental: string; p_to: string };
@@ -4673,6 +4717,14 @@ export type Database = {
       settle_invites: { Args: Record<PropertyKey, never>; Returns: number };
       shared_trip: { Args: { p_secret: string }; Returns: Json };
       stop_notification_emails: { Args: { p_token: string }; Returns: boolean };
+      story_ratings: {
+        Args: { p_logs: string[] };
+        Returns: {
+          down: number;
+          log_id: string;
+          up: number;
+        }[];
+      };
       subscribe_newsletter: {
         Args: { p_email: string; p_filters?: Json; p_source?: string };
         Returns: string;

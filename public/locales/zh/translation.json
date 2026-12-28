@@ -1511,8 +1511,6 @@
       "noPhoto": "暂无照片",
       "readMore": "阅读更多"
     },
-    "create": "创建旅行日记",
-    "creating": "创建中...",
     "delete": {
       "description": "确定要删除这篇旅行日志吗？此操作无法撤销。",
       "error": "旅行日志删除失败",
@@ -1523,8 +1521,7 @@
     "detail": {
       "author": "作者",
       "photos": "照片",
-      "title": "旅行故事",
-      "viewProfile": "查看作者资料"
+      "title": "旅行故事"
     },
     "edit": {
       "title": "编辑旅行日志"
@@ -1535,7 +1532,6 @@
       "createFailed": "旅行日志创建失败",
       "loadFailed": "旅行日志加载失败",
       "loadListFailed": "旅行日志列表加载失败",
-      "loginRequired": "登录后才能创建旅行日志",
       "notFound": "未找到旅行日志",
       "notOwner": "你只能编辑自己的旅行日志",
       "titleRequired": "请填写标题",
@@ -1544,27 +1540,55 @@
     "form": {
       "location": "地点",
       "locationPlaceholder": "例如：冰岛雷克雅未克",
-      "private": "私密（仅自己可见）",
-      "public": "公开（所有人可见）",
-      "story": "故事",
+      "story": "正文",
       "storyPlaceholder": "说说你的经历...",
       "title": "标题",
       "titlePlaceholder": "例如：我的冰岛冒险",
-      "visibility": "可见性"
+      "kind": "你要写什么？",
+      "storyHint": "你去了哪里，感觉如何。",
+      "articleHint": "给别人的建议：怎么做、花多少钱、要避免什么。",
+      "format": "以 ## 开头的行会成为标题，以 - 开头的行会成为列表。链接可以点击。",
+      "language": "语言",
+      "addLanguage": "添加另一种语言（可选）",
+      "languageHint": "如果有读者所用语言的版本，就会显示该版本。",
+      "removeLanguage": "删除此版本",
+      "approval": "我们会在发布前阅读，并向你发送通知。",
+      "editWarning": "保存修改后，内容会从网站上撤下，直到我们再次批准。",
+      "send": "提交审核",
+      "keep": "仅为自己保存"
     },
     "loginToView": "请登录查看你的旅行故事",
     "myStories": "我的故事",
     "myTravelStories": "我的旅行故事",
     "noStories": "还没有公开的旅行故事。成为第一个分享的人！",
-    "shareDescription": "写下您去过哪里，以及别人应该知道什么",
-    "shareStory": "分享故事",
-    "shareYourStory": "分享你的旅行故事",
-    "title": "旅行故事",
+    "title": "旅行者的故事和文章",
     "visibility": {
       "private": "私密",
-      "public": "公开"
+      "public": "公开",
+      "waiting": "等待审核"
     },
-    "noLogs": "未找到游记"
+    "noLogs": "未找到游记",
+    "write": "写点什么",
+    "invite": {
+      "title": "你知道对别人有用的事吗？",
+      "text": "可以写农场、工作、路线，或者下次会怎样做。任何语言都可以。发布前我们会逐篇阅读。"
+    },
+    "kind": {
+      "all": "全部",
+      "stories": "故事",
+      "articles": "文章",
+      "story": "故事",
+      "article": "文章"
+    },
+    "sent": "谢谢。我们会阅读并通知你。",
+    "kept": "已保存。只有你能看到。",
+    "returned": "我们已退回：{{reason}}",
+    "readIn": "阅读语言",
+    "rating": {
+      "question": "有用吗？",
+      "up": "有用",
+      "down": "没用"
+    }
   },
   "ui": {
     "error": {
@@ -1709,13 +1733,6 @@
     },
     "allJobs": "所有匹配“{{q}}”的工作"
   },
-  "reactions": {
-    "like": "赞",
-    "love": "喜欢",
-    "funny": "有趣",
-    "wish": "我也想去",
-    "loginToReact": "登录后即可回应"
-  },
   "activity": {
     "offer_new": "“{{title}}”有新出价：{{price}}",
     "offer_changed": "“{{title}}”的出价已改为{{price}}",
@@ -1791,7 +1808,10 @@
     "admin_role": "网站管理员有变动",
     "invite_reward": "您邀请的朋友已参与。您有 {{days}} 天免费推广。",
     "report_resolved": "你举报的内容我们已经处理，谢谢。",
-    "report_dismissed": "我们查看了你举报的内容，它没有违反规则。如果你不同意，请写信给我们。"
+    "report_dismissed": "我们查看了你举报的内容，它没有违反规则。如果你不同意，请写信给我们。",
+    "post_waiting": "有内容等待审核",
+    "content_approved": "“{{title}}”已通过审核并发布在网站上",
+    "content_returned": "我们暂未发布“{{title}}”。原因：{{reason}}"
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",

@@ -59,6 +59,7 @@ export const FEEDBACK_STATUSES = [
 
 export type Overview = {
   waiting: Record<
+    | "posts"
     | "reports"
     | "employer_checks"
     | "employer_reviews"
@@ -250,6 +251,28 @@ export async function cleanProfile(
   if (parts.includes("picture")) {
     await deleteFiles();
   }
+}
+
+export type WaitingPost = Functions["admin_waiting_posts"]["Returns"][number];
+
+export const getWaitingPosts = async () =>
+  result(await supabase.rpc("admin_waiting_posts"));
+
+/** Publishes the post, or sends it back with a reason. */
+export async function decidePost(
+  { type, id, seen }: Pick<WaitingPost, "type" | "id" | "seen">,
+  reason?: string
+) {
+  check(
+    await supabase.rpc("admin_decide_post", {
+      p_type: type,
+      p_id: id,
+      p_seen: seen,
+      p_approve: reason === undefined,
+      p_reason: reason,
+    })
+  );
+  deliverNotifications();
 }
 
 export const getMessages = async (status: string, page: number) =>

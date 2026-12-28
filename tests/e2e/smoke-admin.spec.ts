@@ -76,6 +76,23 @@ const answers: Record<string, unknown> = {
       photos: ["https://example.com/1.jpg", "https://example.com/2.jpg"],
     },
   ],
+  admin_waiting_posts: [
+    {
+      type: "story",
+      id: OTHER,
+      owner_id: OTHER,
+      owner_name: LONG,
+      title: LONG,
+      body: `## ${LONG}\n- ${LONG}\nhttps://example.com/${LONG}`,
+      kind: "article",
+      language: "en",
+      translations: { cs: { title: LONG, content: LONG } },
+      photos: ["https://example.com/1.jpg"],
+      location: LONG,
+      seen: AT,
+      link: "/travel-logs/1",
+    },
+  ],
   admin_messages: [
     {
       id: OTHER,
@@ -148,6 +165,7 @@ const pages: [string, string, string][] = [
   ["/admin/members", "Členové", LONG],
   [`/admin/members/${OTHER}`, "Člen", "Co zveřejnil"],
   ["/admin/content", "Obsah", LONG],
+  ["/admin/approvals", "Ke schválení", LONG],
   ["/admin/messages", "Zprávy z webu", LONG],
   ["/admin/feedback", "Zpětná vazba", LONG],
   ["/admin/log", "Záznam zásahů", LONG],

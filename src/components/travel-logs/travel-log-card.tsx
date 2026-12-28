@@ -1,15 +1,19 @@
 import { Link } from "@tanstack/react-router";
-import { Calendar, ImageOff, MapPin, Trash2 } from "lucide-react";
+import { Calendar, ImageOff, MapPin, ThumbsUp, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import type { Rating } from "@/services/travel-logs/ratings-service";
 import type { TravelLog } from "@/types/travel-logs";
 import { formatDate } from "@/utils/format-date";
+import { storyIn } from "@/utils/story-versions";
+import { ReturnedNote, StoryState } from "./story-state";
 
 type TravelLogCardProps = {
   log: TravelLog;
+  rating?: Rating;
   showActions?: boolean;
   onEdit?: (log: TravelLog) => void;
   onDelete?: (log: TravelLog) => void;
@@ -17,11 +21,13 @@ type TravelLogCardProps = {
 
 export function TravelLogCard({
   log,
+  rating,
   showActions = false,
   onEdit,
   onDelete,
 }: TravelLogCardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const text = storyIn(log, i18n.resolvedLanguage ?? "en");
   const firstPhoto = log.photos?.[0];
 
   return (
@@ -40,7 +46,7 @@ export function TravelLogCard({
         {firstPhoto ? (
           // biome-ignore lint/correctness/useImageSize: dynamic user photo
           <img
-            alt={log.title}
+            alt={text.title}
             className="h-full w-full object-cover"
             loading="lazy"
             src={firstPhoto}
@@ -56,7 +62,17 @@ export function TravelLogCard({
       {/* Content */}
       <div className="p-4">
         {/* Title */}
-        <h3 className="mb-2 line-clamp-2 font-semibold text-lg">{log.title}</h3>
+        {log.kind === "article" && (
+          <Badge className="mb-2" variant="secondary">
+            {t("travelLogs.kind.article")}
+          </Badge>
+        )}
+        <h3
+          className="wrap-anywhere mb-2 line-clamp-2 font-semibold text-lg"
+          lang={text.language}
+        >
+          {text.title}
+        </h3>
 
         {/* Location */}
         {log.location && (
@@ -67,9 +83,12 @@ export function TravelLogCard({
         )}
 
         {/* Content Preview */}
-        {log.content && (
-          <p className="mb-3 line-clamp-3 text-muted-foreground text-sm">
-            {log.content}
+        {text.content && (
+          <p
+            className="wrap-anywhere mb-3 line-clamp-3 text-muted-foreground text-sm"
+            lang={text.language}
+          >
+            {text.content}
           </p>
         )}
 
@@ -78,20 +97,18 @@ export function TravelLogCard({
           <Calendar aria-hidden="true" className="size-3.5 shrink-0" />
           {formatDate(log.created_at)}
           {/* Everybody else sees only public stories. */}
-          {showActions && (
-            <Badge
-              className={
-                log.visibility === "PUBLIC"
-                  ? "bg-success-soft text-success"
-                  : "bg-muted text-foreground"
-              }
-            >
-              {log.visibility === "PUBLIC"
-                ? t("travelLogs.visibility.public", "Public")
-                : t("travelLogs.visibility.private", "Private")}
-            </Badge>
+          {showActions && <StoryState log={log} />}
+          {rating && (
+            <span className="ml-auto inline-flex items-center gap-1.5">
+              <ThumbsUp aria-hidden="true" className="size-3.5 shrink-0" />
+              <span className="sr-only">{t("travelLogs.rating.up")}</span>
+              {rating.up}
+            </span>
           )}
         </p>
+        {showActions && log.review_note && (
+          <ReturnedNote className="mb-3" log={log} />
+        )}
 
         {/* Actions */}
         {showActions ? (

@@ -85,6 +85,10 @@ export async function getPublicTravelLogs(
     if (options?.filters) {
       const { filters } = options;
 
+      if (filters.kind) {
+        query = query.eq("kind", filters.kind);
+      }
+
       const location = cleanSearchTerm(filters.location ?? "");
       if (location) {
         query = query.ilike("location", `%${location}%`);

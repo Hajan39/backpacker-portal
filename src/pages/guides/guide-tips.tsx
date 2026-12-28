@@ -41,6 +41,7 @@ export function GuideTips({ slug, path }: { slug: string; path: string }) {
       ))}
       {data && me && !data.answers.some(({ mine }) => mine) && (
         <Card className="p-5">
+          <p>{t("tips.check")}</p>
           <AnswerForm
             label={t("tips.yours")}
             questionId={data.id}

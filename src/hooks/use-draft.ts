@@ -13,6 +13,15 @@ function read<T>(key: string): Partial<T> | undefined {
   }
 }
 
+/** Keeps what was typed in this tab. */
+export function saveDraft(name: string, userId: string, values: unknown) {
+  try {
+    sessionStorage.setItem(keyOf(name, userId), JSON.stringify(values));
+  } catch {
+    // Without storage the form works as before.
+  }
+}
+
 /** After the thing is saved, or given up. */
 export function clearDraft(name: string, userId: string) {
   try {
@@ -65,11 +74,7 @@ export function useKeepDraft<T>(
         return;
       }
       kept = values;
-      try {
-        sessionStorage.setItem(keyOf(name, userId), JSON.stringify(values));
-      } catch {
-        // Without storage the form works as before.
-      }
+      saveDraft(name, userId, values);
     });
     return unsubscribe;
   }, [store, name, userId]);

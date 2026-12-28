@@ -657,7 +657,7 @@ test("adds photos to a car, a story and the profile", async ({ browser }) => {
   await page.locator("#travel-log-title").fill("Ring road");
   await page.locator("#travel-log-content").fill("Ten days, one van.");
   await page.locator('input[type="file"]').setInputFiles(PHOTO);
-  await page.locator('main form button[type="submit"]').click();
+  await page.getByRole("button", { name: "Send for approval" }).click();
   await expect(page).toHaveURL(/\/user\/travel-logs$/);
   const { data: logs } = await member.db
     .from("travel_logs")
@@ -815,8 +815,8 @@ test("keeps members to what is theirs, and lets them edit it", async ({
       .single()
   );
   await page.goto(`/travel-logs/${log.id}/edit`);
-  await page.locator("#edit-travel-log-title").fill("South Island");
-  await page.locator('main form button[type="submit"]').click();
+  await page.locator("#travel-log-title").fill("South Island");
+  await page.getByRole("button", { name: "Send for approval" }).click();
   await expect(page).toHaveURL(/\/user\/travel-logs$/);
   const { data: stories } = await author.db
     .from("travel_logs")

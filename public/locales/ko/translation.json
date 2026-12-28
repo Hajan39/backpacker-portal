@@ -1511,8 +1511,6 @@
       "noPhoto": "사진 없음",
       "readMore": "더 읽기"
     },
-    "create": "여행 일지 작성",
-    "creating": "만드는 중...",
     "delete": {
       "description": "이 여행 일지를 삭제할까요? 이 작업은 되돌릴 수 없어요.",
       "error": "여행 일지를 삭제하지 못했어요",
@@ -1523,8 +1521,7 @@
     "detail": {
       "author": "작성자",
       "photos": "사진",
-      "title": "여행 이야기",
-      "viewProfile": "작성자 프로필 보기"
+      "title": "여행 이야기"
     },
     "edit": {
       "title": "여행 일지 편집"
@@ -1535,7 +1532,6 @@
       "createFailed": "여행 일지를 만들지 못했어요",
       "loadFailed": "여행 일지를 불러오지 못했어요",
       "loadListFailed": "여행 일지 목록을 불러오지 못했어요",
-      "loginRequired": "여행 일지를 작성하려면 로그인해야 해요",
       "notFound": "여행 일지를 찾을 수 없어요",
       "notOwner": "내 여행 일지만 수정할 수 있어요",
       "titleRequired": "제목을 입력해 주세요",
@@ -1544,27 +1540,55 @@
     "form": {
       "location": "장소",
       "locationPlaceholder": "예: 아이슬란드 레이캬비크",
-      "private": "비공개(나만 볼 수 있음)",
-      "public": "공개(누구나 볼 수 있음)",
-      "story": "이야기",
+      "story": "본문",
       "storyPlaceholder": "경험을 들려주세요...",
       "title": "제목",
       "titlePlaceholder": "예: 아이슬란드에서의 모험",
-      "visibility": "공개 범위"
+      "kind": "무엇을 쓰나요?",
+      "storyHint": "어디에 갔고 어땠는지.",
+      "articleHint": "다른 사람을 위한 조언: 방법, 비용, 피해야 할 것.",
+      "format": "줄을 ##로 시작하면 제목, -로 시작하면 목록이 됩니다. 링크는 클릭할 수 있습니다.",
+      "language": "언어",
+      "addLanguage": "다른 언어 추가 (선택)",
+      "languageHint": "읽는 사람의 언어로 된 글이 있으면 그 글이 표시됩니다.",
+      "removeLanguage": "이 언어 글 삭제",
+      "approval": "게시 전에 읽어 보고 알림을 보내 드립니다.",
+      "editWarning": "변경 사항을 저장하면 다시 승인될 때까지 사이트에 표시되지 않습니다.",
+      "send": "승인 요청",
+      "keep": "나만 보기로 저장"
     },
     "loginToView": "내 여행 이야기를 보려면 로그인하세요",
     "myStories": "내 이야기",
     "myTravelStories": "내 여행 이야기",
     "noStories": "아직 공개된 여행 이야기가 없어요. 첫 번째로 공유해 보세요!",
-    "shareDescription": "다녀온 곳과 다른 사람이 알면 좋을 점을 적어 주세요",
-    "shareStory": "이야기 공유",
-    "shareYourStory": "여행 이야기 공유하기",
-    "title": "여행 이야기",
+    "title": "여행자들의 이야기와 글",
     "visibility": {
       "private": "비공개",
-      "public": "공개"
+      "public": "공개",
+      "waiting": "승인 대기 중"
     },
-    "noLogs": "여행기를 찾을 수 없습니다"
+    "noLogs": "여행기를 찾을 수 없습니다",
+    "write": "글쓰기",
+    "invite": {
+      "title": "다른 사람에게 도움이 될 정보를 알고 있나요?",
+      "text": "농장, 일자리, 여행길, 다시 한다면 바꿀 점을 써 주세요. 어떤 언어든 괜찮습니다. 게시 전에 모두 읽어 봅니다."
+    },
+    "kind": {
+      "all": "전체",
+      "stories": "이야기",
+      "articles": "정보 글",
+      "story": "이야기",
+      "article": "정보 글"
+    },
+    "sent": "감사합니다. 읽어 보고 알려 드리겠습니다.",
+    "kept": "저장했습니다. 나만 볼 수 있습니다.",
+    "returned": "돌려보냈습니다: {{reason}}",
+    "readIn": "읽을 언어",
+    "rating": {
+      "question": "도움이 되었나요?",
+      "up": "도움이 됨",
+      "down": "도움이 안 됨"
+    }
   },
   "ui": {
     "error": {
@@ -1709,13 +1733,6 @@
     },
     "allJobs": "“{{q}}” 검색 결과의 모든 일자리"
   },
-  "reactions": {
-    "like": "좋아요",
-    "love": "최고예요",
-    "funny": "재미있어요",
-    "wish": "가 보고 싶어요",
-    "loginToReact": "반응하려면 로그인하세요"
-  },
   "activity": {
     "offer_new": "‘{{title}}’에 새 제안이 왔어요: {{price}}",
     "offer_changed": "‘{{title}}’의 제안 가격이 바뀌었어요: {{price}}",
@@ -1791,7 +1808,10 @@
     "admin_role": "사이트 관리자가 변경되었습니다",
     "invite_reward": "초대한 친구가 활동을 시작했어요. 무료 홍보 {{days}}일이 생겼어요.",
     "report_resolved": "신고하신 내용을 처리했어요. 고마워요.",
-    "report_dismissed": "신고하신 내용을 살펴봤지만 규칙을 어기지 않았어요. 동의하지 않으면 우리에게 알려 주세요."
+    "report_dismissed": "신고하신 내용을 살펴봤지만 규칙을 어기지 않았어요. 동의하지 않으면 우리에게 알려 주세요.",
+    "post_waiting": "승인을 기다리는 글이 있습니다",
+    "content_approved": "{{title}} 글이 승인되어 사이트에 게시되었습니다",
+    "content_returned": "{{title}} 글을 아직 게시하지 않았습니다. 이유: {{reason}}"
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",

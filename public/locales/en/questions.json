@@ -60,7 +60,9 @@
     "empty": "No tips yet.",
     "yours": "Your tip",
     "send": "Add the tip",
-    "signIn": "Sign in to add a tip, comment or mark a tip as helpful."
+    "signIn": "Sign in to add a tip, comment or mark a tip as helpful.",
+    "check": "We read tips before we publish them.",
+    "waiting": "Waiting for approval. Only you see it."
   },
   "share": {
     "title": "Do you know something others could use?",

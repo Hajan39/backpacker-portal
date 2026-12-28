@@ -10,6 +10,7 @@ type ReasonFormProps = {
   pending: boolean;
   error: unknown;
   disabled?: boolean;
+  reasons?: string[];
   onSubmit: (reason: string) => void;
   onCancel: () => void;
 };
@@ -24,6 +25,7 @@ export function ReasonForm({
   pending,
   error,
   disabled,
+  reasons = REASONS,
   onSubmit,
   onCancel,
 }: ReasonFormProps) {
@@ -47,10 +49,10 @@ export function ReasonForm({
           onChange={(event) =>
             event.target.value && setReason(event.target.value)
           }
-          value={REASONS.includes(reason) ? reason : ""}
+          value={reasons.includes(reason) ? reason : ""}
         >
           <option value="">Jiný, napíšu ho</option>
-          {REASONS.map((text) => (
+          {reasons.map((text) => (
             <option key={text}>{text}</option>
           ))}
         </NativeSelect>

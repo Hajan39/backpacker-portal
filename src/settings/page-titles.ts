@@ -25,8 +25,9 @@ export const PAGE_TITLES = {
       "Public trip plans of other travellers. Make your own with stops, dates and costs, and invite friends.",
   },
   "/travel-logs": {
-    title: "Travel stories",
-    description: "Stories and photos from the road, written by members.",
+    title: "Stories and articles from travellers",
+    description:
+      "Stories from the road and practical articles, written by members and read by us before they are published.",
   },
   "/info/about": {
     title: "About us",

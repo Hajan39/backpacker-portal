@@ -45,6 +45,8 @@ table and in the list in the first of them.
 | `change_rental_days` | members | Rental, days, terms | Changes a waiting request | Caller is the borrower | OK |
 | `create_report` | members | Kind and id of a thing, reason, words | Writes a report with a copy of the thing; true, or false when it was reported already | Caller has a profile, does not own the thing; 10 an hour, 20 a day; the reporter gets nothing of the copy | OK |
 | `admin_overview`, `admin_members`, `admin_member`, `admin_content`, `admin_messages`, `admin_feedback`, `admin_history` | members | Filters, a member id | What the pages in `/admin` show; never messages, private stories or plans; the e-mail only for one member | `private.require_admin()` | OK |
+| `admin_waiting_posts`, `admin_decide_post` | members | Nothing; kind, id, time it was read, decision, reason | Posts that wait; publishes one or sends it back | `private.require_admin()`; refused when the post changed since; written into the log | OK |
+| `story_ratings` | everybody | Up to 100 story ids | Numbers of thumbs up and down, never who gave them | The story is public | OK |
 | `admin_hide`, `admin_restore`, `admin_set_message`, `admin_set_feedback` | members | Kind and id, reason | Hides or returns one thing, moves a message or feedback | `private.require_admin()`; written into the log | OK |
 | `private.remember_block`, `private.keep_block` | nobody, called by `delete_my_account` and a trigger on `users` | An account | Keeps a block for the address of a deleted account and gives it to a new one | Only a confirmed address; no grants | OK |
 | `admin_remove_photos`, `admin_photos_to_delete` | members | Kind and id, addresses of its photos, reason | Takes photos off a thing and allows their files to be deleted; the files that are left | `private.require_admin()`; only files in the folder of the author or an earlier seller | OK |
@@ -129,6 +131,10 @@ built from the repository; all are in order.
 | `private.second_step_done` | Whether the session passed the second step, or the caller has none | `is_admin` |
 | `private.site_content` | Lists all things of one kind with their state, hidden ones too | `admin_content`, `admin_member`, `admin_overview`, `decide_report` and the two below |
 | `private.hide_item`, `private.restore_item` | Takes a thing off the site and returns it, with a log entry and a message | `admin_hide`, `admin_restore`, `decide_report`, `admin_block_member`, `private.lift_block` |
+| `private.waiting_posts` | Lists stories, articles and tips nobody approved yet, without those of blocked members | `admin_overview`, `admin_waiting_posts`, `admin_decide_post` |
+| `private.story_waits`, `private.tip_waits` | Triggers: what a member publishes or changes waits for approval | Writes to `travel_logs` and `question_answers` |
+| `private.one_thumb` | Trigger: one thumb for each member, only for a public story of somebody else | Writes to `travel_log_reactions` |
+| `private.tell_admins_about_post` | Trigger: one unread notification for each administrator | The same two tables |
 | `private.lift_block` | Ends a block and returns what it hid | `admin_unblock_member`, `run_admin_schedule` |
 | `private.act_as_site` | Clears the member from the transaction, so that guards let the site act | The functions above, after their check |
 | `private.log_admin` | Writes one line into the log | The functions above, `private.keep_block`, `private.log_decision` |

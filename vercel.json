@@ -59,6 +59,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/admin/approvals",
+      "destination": "/app.html"
+    },
+    {
       "source": "/admin/reports",
       "destination": "/app.html"
     },

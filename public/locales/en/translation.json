@@ -1375,7 +1375,8 @@
           "employerChecks": "What you send us to show that you act for a business. Only you and the moderators see it; the public sees only the date of the check. It is deleted when you withdraw it or delete your account. Of every decision we keep the name of the business.",
           "trips": "Trips you plan: the dates, stops, notes and costs you enter, who is on the plan and in which role, and who changed what. Only the people on the plan see them unless you make the plan public or create a link; a link shows a part of it, ends by itself and you can end it earlier. An emergency contact is visible to you alone; ask that person before you enter them. All of it is deleted with the plan or your account.",
           "questions": "Questions, answers and comments, which everybody can read. Your name is shown only when your profile is public. Earlier versions of what you changed are visible to you and the moderators. When you delete your account, your answers, comments and votes go too; a question that others answered stays with its title only, without your name.",
-          "experience": "Your experience (travels, work, volunteering, skills). Others see a section only after you switch it on and only while your profile is public. Search engines may keep your profile only when you allow it."
+          "experience": "Your experience (travels, work, volunteering, skills). Others see a section only after you switch it on and only while your profile is public. Search engines may keep your profile only when you allow it.",
+          "stories": "Stories, articles and tips under guides. A moderator reads them before they are published, also after every change. What you save only for yourself nobody else reads. When you rate something, others see the number of ratings, not your name."
         },
         "purpose": "To show it to the members described above. You can delete stays, reviews and alerts yourself; except for the record of loans, all of it goes with your account."
       }
@@ -1777,7 +1778,8 @@
         "decision": "Reports are read and decided by a person, not a machine. We can hide content, delete photos, or block an account for a time or for good",
         "reason": "Whoever is affected gets a notice with the reason",
         "appeal": "If you disagree, write to us within six months. We look at the matter again and answer free of charge. You can also go to court at any time",
-        "danger": "When something suggests that somebody’s life or safety is in danger, we tell the police"
+        "danger": "When something suggests that somebody’s life or safety is in danger, we tell the police",
+        "approval": "A person reads stories, articles and tips under guides before they are published. What breaks these Terms or helps nobody goes back to its author with the reason"
       },
       "consumers": {
         "title": "When you buy a service from us",
@@ -1911,8 +1913,6 @@
       "noPhoto": "No photo",
       "readMore": "Read More"
     },
-    "create": "Create Travel Log",
-    "creating": "Creating...",
     "delete": {
       "description": "Are you sure you want to delete this travel log? This action cannot be undone.",
       "error": "Failed to delete travel log",
@@ -1923,8 +1923,7 @@
     "detail": {
       "author": "Author",
       "photos": "Photos",
-      "title": "Travel Story",
-      "viewProfile": "View Author Profile"
+      "title": "Travel Story"
     },
     "edit": {
       "title": "Edit Travel Log"
@@ -1935,7 +1934,6 @@
       "createFailed": "Failed to create travel log",
       "loadFailed": "Failed to load travel log",
       "loadListFailed": "Failed to load travel logs",
-      "loginRequired": "You must be logged in to create a travel log",
       "notFound": "Travel log not found",
       "notOwner": "You can only edit your own travel logs",
       "titleRequired": "Title is required",
@@ -1944,27 +1942,55 @@
     "form": {
       "location": "Location",
       "locationPlaceholder": "e.g., Reykjavik, Iceland",
-      "private": "Private (Only visible to you)",
-      "public": "Public (Visible to everyone)",
-      "story": "Story",
+      "story": "Text",
       "storyPlaceholder": "Tell us about your experience...",
       "title": "Title",
       "titlePlaceholder": "e.g., My Adventure in Iceland",
-      "visibility": "Visibility"
+      "kind": "What are you writing?",
+      "storyHint": "Where you went and how it was.",
+      "articleHint": "Advice for others: how to do something, what it costs, what to avoid.",
+      "format": "Start a line with ## for a heading or with - for a list. Links become clickable.",
+      "language": "Language",
+      "addLanguage": "Add another language (optional)",
+      "languageHint": "Readers see the version in their language when there is one.",
+      "removeLanguage": "Remove this version",
+      "approval": "We read it before it is published and send you a notification.",
+      "editWarning": "After you save a change, it is off the site until we approve it again.",
+      "send": "Send for approval",
+      "keep": "Save only for me"
     },
     "loginToView": "Please log in to view your travel stories",
     "myStories": "My Stories",
     "myTravelStories": "My Travel Stories",
     "noStories": "No public travel stories yet. Be the first to share!",
-    "shareDescription": "Write down where you went and what others should know",
-    "shareStory": "Share Story",
-    "shareYourStory": "Share Your Travel Story",
-    "title": "Travel Stories",
+    "title": "Stories and articles from travellers",
     "visibility": {
       "private": "Private",
-      "public": "Public"
+      "public": "Public",
+      "waiting": "Waiting for approval"
     },
-    "noLogs": "No travel logs found"
+    "noLogs": "No travel logs found",
+    "write": "Write something",
+    "invite": {
+      "title": "Do you know something others need?",
+      "text": "Write about a farm, a job, a road or what you would do differently. In any language. We read everything before it is published."
+    },
+    "kind": {
+      "all": "All",
+      "stories": "Stories",
+      "articles": "Articles",
+      "story": "Story",
+      "article": "Article"
+    },
+    "sent": "Thank you. We will read it and let you know.",
+    "kept": "Saved. Only you see it.",
+    "returned": "We sent it back: {{reason}}",
+    "readIn": "Read in",
+    "rating": {
+      "question": "Was this useful?",
+      "up": "Useful",
+      "down": "Not useful"
+    }
   },
   "ui": {
     "error": {
@@ -2109,13 +2135,6 @@
     },
     "allJobs": "All jobs matching “{{q}}”"
   },
-  "reactions": {
-    "like": "Like",
-    "love": "Love it",
-    "funny": "Funny",
-    "wish": "I want to go there",
-    "loginToReact": "Sign in to react"
-  },
   "activity": {
     "offer_new": "New offer for {{title}}: {{price}}",
     "offer_changed": "The offer for {{title}} changed to {{price}}",
@@ -2191,7 +2210,10 @@
     "admin_role": "The administrators of the site have changed",
     "invite_reward": "A friend you invited is now active. You have {{days}} days of free promotion.",
     "report_resolved": "We dealt with what you reported. Thank you.",
-    "report_dismissed": "We looked at what you reported and it does not break the rules. Do you disagree? Write to us."
+    "report_dismissed": "We looked at what you reported and it does not break the rules. Do you disagree? Write to us.",
+    "post_waiting": "A post is waiting for approval",
+    "content_approved": "{{title}} was approved and is on the site",
+    "content_returned": "We did not publish {{title}} yet. Reason: {{reason}}"
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",

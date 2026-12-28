@@ -1378,7 +1378,8 @@
           "employerChecks": "Čím nám doložíte, že jednáte za firmu. Vidíte to jen vy a moderátoři, veřejnost vidí jen datum ověření. Smaže se, když žádost stáhnete nebo zrušíte účet. O každém rozhodnutí si necháme název firmy.",
           "trips": "Cesty, které plánujete: data, zastávky, poznámky a ceny, které zadáte, kdo v plánu je a s jakou rolí a kdo co změnil. Vidí je jen lidé v plánu, pokud plán nezveřejníte nebo nevytvoříte odkaz; odkaz ukazuje jen část, sám skončí a můžete ho ukončit dřív. Nouzový kontakt vidíte jen vy; než ho zadáte, zeptejte se té osoby. Vše se smaže s plánem nebo účtem.",
           "questions": "Otázky, odpovědi a komentáře, které si přečte kdokoli. Vaše jméno se ukazuje, jen když máte veřejný profil. Dřívější verze toho, co jste změnili, vidíte vy a moderátoři. Když zrušíte účet, zmizí i vaše odpovědi, komentáře a hlasy; otázka, na kterou odpověděli jiní, zůstane jen s názvem a bez vašeho jména.",
-          "experience": "Vaše zkušenosti (cesty, práce, dobrovolnictví, dovednosti). Ostatní vidí jednotlivou část, až když ji zapnete, a jen dokud máte veřejný profil. Vyhledávače smějí váš profil ukládat, jen když to povolíte."
+          "experience": "Vaše zkušenosti (cesty, práce, dobrovolnictví, dovednosti). Ostatní vidí jednotlivou část, až když ji zapnete, a jen dokud máte veřejný profil. Vyhledávače smějí váš profil ukládat, jen když to povolíte.",
+          "stories": "Příběhy, články a tipy pod průvodci. Před zveřejněním a po každé změně je čte moderátor. Co si uložíte jen pro sebe, nikdo jiný nečte. Když něco ohodnotíte, ostatní vidí počet hodnocení, ne vaše jméno."
         },
         "purpose": "Abychom je ukázali výše uvedeným členům. Pobyty, recenze a hlídání můžete smazat sami, s účtem se kromě záznamů o zapůjčení smaže vše."
       }
@@ -1780,7 +1781,8 @@
         "decision": "O nahlášeném obsahu rozhoduje člověk, ne stroj. Můžeme obsah skrýt, smazat fotky nebo účet na čas či natrvalo zablokovat",
         "reason": "Koho se rozhodnutí týká, dostane oznámení s důvodem",
         "appeal": "Pokud nesouhlasíte, napište nám do šesti měsíců. Věc znovu posoudíme a zdarma odpovíme. Na soud se můžete obrátit kdykoli",
-        "danger": "Když něco nasvědčuje tomu, že je ohrožen něčí život nebo bezpečí, oznámíme to policii"
+        "danger": "Když něco nasvědčuje tomu, že je ohrožen něčí život nebo bezpečí, oznámíme to policii",
+        "approval": "Příběhy, články a tipy pod průvodci čte před zveřejněním člověk. Co porušuje tyto Podmínky nebo nikomu nepomůže, vrátíme autorovi s důvodem"
       },
       "consumers": {
         "title": "Když si od nás koupíte službu",
@@ -1916,8 +1918,6 @@
       "noPhoto": "Bez fotky",
       "readMore": "Číst více"
     },
-    "create": "Vytvořit",
-    "creating": "Vytvářím...",
     "delete": {
       "description": "Opravdu chcete smazat tento cestovatelský příběh? Tuto akci nelze vrátit zpět.",
       "error": "Nepodařilo se smazat cestovatelský příběh",
@@ -1928,8 +1928,7 @@
     "detail": {
       "author": "Autor",
       "photos": "Fotografie",
-      "title": "Cestovatelský příběh",
-      "viewProfile": "Zobrazit profil autora"
+      "title": "Cestovatelský příběh"
     },
     "edit": {
       "title": "Upravit cestovatelský příběh"
@@ -1940,7 +1939,6 @@
       "createFailed": "Nepodařilo se vytvořit cestovatelský příběh",
       "loadFailed": "Nepodařilo se načíst cestovatelský příběh",
       "loadListFailed": "Nepodařilo se načíst cestovatelské příběhy",
-      "loginRequired": "Pro vytvoření cestovatelského příběhu se přihlaste",
       "notFound": "Cestovatelský příběh nebyl nalezen",
       "notOwner": "Můžete upravovat pouze své vlastní příběhy",
       "titleRequired": "Název je povinný",
@@ -1949,27 +1947,55 @@
     "form": {
       "location": "Místo",
       "locationPlaceholder": "např. Praha, Česko",
-      "private": "Soukromé",
-      "public": "Veřejné",
-      "story": "Váš příběh",
+      "story": "Text",
       "storyPlaceholder": "Napište svůj cestovatelský příběh...",
       "title": "Název",
       "titlePlaceholder": "např. Můj týden v Praze",
-      "visibility": "Viditelnost"
+      "kind": "Co píšete?",
+      "storyHint": "Kde jste byli a jaké to bylo.",
+      "articleHint": "Rady pro ostatní: jak něco zařídit, kolik to stojí a na co si dát pozor.",
+      "format": "Řádek začínající ## bude nadpis, řádek začínající - položka seznamu. Na odkazy půjde kliknout.",
+      "language": "Jazyk",
+      "addLanguage": "Přidat další jazyk (nepovinné)",
+      "languageHint": "Čtenáři uvidí verzi ve svém jazyce, pokud existuje.",
+      "removeLanguage": "Odebrat tuto verzi",
+      "approval": "Před zveřejněním si text přečteme a pošleme vám oznámení.",
+      "editWarning": "Po uložení změny text z webu zmizí, dokud ho znovu neschválíme.",
+      "send": "Odeslat ke schválení",
+      "keep": "Uložit jen pro mě"
     },
     "loginToView": "Své příběhy uvidíte po přihlášení",
     "myStories": "Mé příběhy",
     "myTravelStories": "Mé cestovatelské příběhy",
     "noStories": "Zatím žádné veřejné příběhy. Buďte první, kdo se podělí!",
-    "shareDescription": "Napište, kde jste byli a co by ostatní měli vědět",
-    "shareStory": "Sdílet příběh",
-    "shareYourStory": "Sdílejte svůj cestovatelský příběh",
-    "title": "Cestovatelské příběhy",
+    "title": "Příběhy a články od cestovatelů",
     "visibility": {
       "private": "Soukromé",
-      "public": "Veřejné"
+      "public": "Veřejné",
+      "waiting": "Čeká na schválení"
     },
-    "noLogs": "Žádné příběhy nenalezeny"
+    "noLogs": "Žádné příběhy nenalezeny",
+    "write": "Napsat příspěvek",
+    "invite": {
+      "title": "Víte něco, co se bude hodit ostatním?",
+      "text": "Napište o farmě, práci, cestě nebo o tom, co byste příště udělali jinak. V jakémkoli jazyce. Všechno před zveřejněním čteme."
+    },
+    "kind": {
+      "all": "Vše",
+      "stories": "Příběhy",
+      "articles": "Články",
+      "story": "Příběh",
+      "article": "Článek"
+    },
+    "sent": "Děkujeme. Přečteme si to a dáme vám vědět.",
+    "kept": "Uloženo. Vidíte to jen vy.",
+    "returned": "Vrátili jsme vám to: {{reason}}",
+    "readIn": "Číst v jazyce",
+    "rating": {
+      "question": "Bylo to užitečné?",
+      "up": "Užitečné",
+      "down": "Neužitečné"
+    }
   },
   "ui": {
     "error": {
@@ -2114,13 +2140,6 @@
     },
     "allJobs": "Všechny nabídky pro „{{q}}“"
   },
-  "reactions": {
-    "like": "Líbí se mi",
-    "love": "Srdce",
-    "funny": "Pobavilo mě",
-    "wish": "Chci tam taky",
-    "loginToReact": "Přihlaste se pro reakci"
-  },
   "activity": {
     "offer_new": "Nová nabídka na {{title}}: {{price}}",
     "offer_changed": "Nabídka na {{title}} se změnila na {{price}}",
@@ -2196,7 +2215,10 @@
     "admin_role": "Změnila se práva správců webu",
     "invite_reward": "Pozvaný kamarád se zapojil. Máte {{days}} dní zvýraznění zdarma.",
     "report_resolved": "Vyřešili jsme, co jste nahlásili. Děkujeme.",
-    "report_dismissed": "Podívali jsme se na to, co jste nahlásili, a pravidla to neporušuje. Nesouhlasíte? Napište nám."
+    "report_dismissed": "Podívali jsme se na to, co jste nahlásili, a pravidla to neporušuje. Nesouhlasíte? Napište nám.",
+    "post_waiting": "Příspěvek čeká na schválení",
+    "content_approved": "Příspěvek {{title}} jsme schválili a je na webu",
+    "content_returned": "Příspěvek {{title}} jsme zatím nezveřejnili. Důvod: {{reason}}"
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",

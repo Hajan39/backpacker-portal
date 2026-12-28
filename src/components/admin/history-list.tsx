@@ -15,6 +15,8 @@ const ACTIONS: Record<string, string> = {
   hidden: "Skryto",
   photos_removed: "Smazané fotky",
   restored: "Vráceno na web",
+  post_approved: "Schváleno k zveřejnění",
+  post_returned: "Vráceno autorovi",
   report_open: "Nahlášení znovu otevřeno",
   report_escalated: "Nahlášení odloženo k rozhodnutí",
   report_resolved: "Nahlášení vyřízeno",

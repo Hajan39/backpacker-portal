@@ -66,7 +66,7 @@ export const TYPE_CONFIG: Record<
   },
   travel_log: {
     table: "travel_logs",
-    select: "title,content,location,photos",
+    select: "title,content,location,photos,language,created_at,updated_at",
     path: "/travel-logs",
     filter: "visibility=eq.PUBLIC",
   },
@@ -504,13 +504,31 @@ export function buildMeta(
 
   const raw =
     (entity.description as string) ||
-    (entity.content as string) ||
+    // Signs of headings are for the app, see src/components/travel-logs/story-text.tsx.
+    ((entity.content as string) ?? "").replace(/^##\s+/gm, "") ||
     (entity.notes as string) ||
     (Array.isArray(entity.destinations)
       ? (entity.destinations as string[]).join(", ")
       : "") ||
     title;
+  const story =
+    type === "travel_log"
+      ? {
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: title,
+            url: canonical,
+            image,
+            datePublished: entity.created_at,
+            dateModified: entity.updated_at,
+            ...(entity.language ? { inLanguage: entity.language } : {}),
+            publisher: { "@type": "Organization", name: "Backpacker Portal" },
+          },
+        }
+      : {};
   return {
+    ...story,
     title,
     description: truncate(raw),
     bodyHtml: contentHtml({

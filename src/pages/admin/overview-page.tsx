@@ -11,6 +11,7 @@ import {
 } from "@/services/admin/admin-service";
 
 const WAITING: [keyof Overview["waiting"], string, string][] = [
+  ["posts", "Příspěvky ke schválení", "/admin/approvals"],
   ["reports", "Nahlášení k vyřízení", "/admin/reports"],
   ["messages", "Nové zprávy z webu", "/admin/messages"],
   ["employer_reviews", "Recenze firem ke schválení", "/admin/employer-reviews"],

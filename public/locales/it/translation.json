@@ -1514,8 +1514,6 @@
       "noPhoto": "Nessuna foto",
       "readMore": "Leggi di più"
     },
-    "create": "Crea diario di viaggio",
-    "creating": "Creazione...",
     "delete": {
       "description": "Vuoi davvero eliminare questo diario di viaggio? L'azione non può essere annullata.",
       "error": "Impossibile eliminare il diario di viaggio",
@@ -1526,8 +1524,7 @@
     "detail": {
       "author": "Autore",
       "photos": "Foto",
-      "title": "Storia di viaggio",
-      "viewProfile": "Vedi profilo dell'autore"
+      "title": "Storia di viaggio"
     },
     "edit": {
       "title": "Modifica diario di viaggio"
@@ -1538,7 +1535,6 @@
       "createFailed": "Impossibile creare il diario di viaggio",
       "loadFailed": "Impossibile caricare il diario di viaggio",
       "loadListFailed": "Impossibile caricare i diari di viaggio",
-      "loginRequired": "Devi accedere per creare un diario di viaggio",
       "notFound": "Diario di viaggio non trovato",
       "notOwner": "Puoi modificare solo i tuoi diari di viaggio",
       "titleRequired": "Il titolo è obbligatorio",
@@ -1547,27 +1543,55 @@
     "form": {
       "location": "Posizione",
       "locationPlaceholder": "es. Reykjavik, Islanda",
-      "private": "Privato (visibile solo a te)",
-      "public": "Pubblico (visibile a tutti)",
-      "story": "Storia",
+      "story": "Testo",
       "storyPlaceholder": "Raccontaci la tua esperienza...",
       "title": "Titolo",
       "titlePlaceholder": "es. La mia avventura in Islanda",
-      "visibility": "Visibilità"
+      "kind": "Che cosa scrivi?",
+      "storyHint": "Dove sei stato e com’è andata.",
+      "articleHint": "Consigli per gli altri: come fare qualcosa, quanto costa, cosa evitare.",
+      "format": "Inizia una riga con ## per un titolo o con - per un elenco. I link saranno cliccabili.",
+      "language": "Lingua",
+      "addLanguage": "Aggiungi un’altra lingua (facoltativo)",
+      "languageHint": "I lettori vedono la versione nella loro lingua, se c’è.",
+      "removeLanguage": "Rimuovi questa versione",
+      "approval": "Lo leggiamo prima di pubblicarlo e ti mandiamo una notifica.",
+      "editWarning": "Dopo una modifica il testo resta fuori dal sito finché non lo approviamo di nuovo.",
+      "send": "Invia per l’approvazione",
+      "keep": "Salva solo per me"
     },
     "loginToView": "Accedi per vedere le tue storie di viaggio",
     "myStories": "Le mie storie",
     "myTravelStories": "Le mie storie di viaggio",
     "noStories": "Ancora nessuna storia pubblica. Sii il primo a condividere!",
-    "shareDescription": "Scrivi dove sei stato e che cosa gli altri dovrebbero sapere",
-    "shareStory": "Condividi storia",
-    "shareYourStory": "Condividi la tua storia di viaggio",
-    "title": "Storie di viaggio",
+    "title": "Storie e articoli di viaggiatori",
     "visibility": {
       "private": "Privato",
-      "public": "Pubblico"
+      "public": "Pubblico",
+      "waiting": "In attesa di approvazione"
     },
-    "noLogs": "Nessun diario di viaggio trovato"
+    "noLogs": "Nessun diario di viaggio trovato",
+    "write": "Scrivi qualcosa",
+    "invite": {
+      "title": "Sai qualcosa che serve agli altri?",
+      "text": "Scrivi di una fattoria, un lavoro, una strada o di cosa faresti diversamente. In qualsiasi lingua. Leggiamo tutto prima di pubblicarlo."
+    },
+    "kind": {
+      "all": "Tutto",
+      "stories": "Storie",
+      "articles": "Articoli",
+      "story": "Storia",
+      "article": "Articolo"
+    },
+    "sent": "Grazie. Lo leggeremo e ti faremo sapere.",
+    "kept": "Salvato. Lo vedi solo tu.",
+    "returned": "Te lo abbiamo rimandato: {{reason}}",
+    "readIn": "Leggi in",
+    "rating": {
+      "question": "Ti è stato utile?",
+      "up": "Utile",
+      "down": "Non utile"
+    }
   },
   "ui": {
     "error": {
@@ -1712,13 +1736,6 @@
     },
     "allJobs": "Tutti i lavori per “{{q}}”"
   },
-  "reactions": {
-    "like": "Mi piace",
-    "love": "Lo adoro",
-    "funny": "Divertente",
-    "wish": "Voglio andarci",
-    "loginToReact": "Accedi per reagire"
-  },
   "activity": {
     "offer_new": "Nuova offerta per «{{title}}»: {{price}}",
     "offer_changed": "L'offerta per «{{title}}» è cambiata: {{price}}",
@@ -1794,7 +1811,10 @@
     "admin_role": "Gli amministratori del sito sono cambiati",
     "invite_reward": "Una persona che hai invitato ora partecipa. Hai {{days}} giorni in evidenza gratis.",
     "report_resolved": "Ci siamo occupati di ciò che hai segnalato. Grazie.",
-    "report_dismissed": "Abbiamo controllato ciò che hai segnalato e non viola le regole. Non sei d'accordo? Scrivici."
+    "report_dismissed": "Abbiamo controllato ciò che hai segnalato e non viola le regole. Non sei d'accordo? Scrivici.",
+    "post_waiting": "Un post è in attesa di approvazione",
+    "content_approved": "{{title}} è stato approvato ed è sul sito",
+    "content_returned": "Non abbiamo ancora pubblicato {{title}}. Motivo: {{reason}}"
   },
   "reviews": {
     "rate": "Com’è andata con {{name}}?",

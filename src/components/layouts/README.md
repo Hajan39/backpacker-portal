@@ -40,7 +40,6 @@ createButton?: {
   label: string;
   onClick: () => void;
 };
-headerExtra?: React.ReactNode;  // Additional header content
 ```
 
 #### Search & Filtering

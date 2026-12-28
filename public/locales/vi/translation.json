@@ -1511,8 +1511,6 @@
       "noPhoto": "Không có ảnh",
       "readMore": "Đọc thêm"
     },
-    "create": "Viết nhật ký du lịch",
-    "creating": "Đang tạo...",
     "delete": {
       "description": "Bạn có chắc muốn xóa nhật ký du lịch này? Không thể hoàn tác thao tác này.",
       "error": "Không xóa được nhật ký du lịch",
@@ -1523,8 +1521,7 @@
     "detail": {
       "author": "Tác giả",
       "photos": "Ảnh",
-      "title": "Câu chuyện du lịch",
-      "viewProfile": "Xem hồ sơ tác giả"
+      "title": "Câu chuyện du lịch"
     },
     "edit": {
       "title": "Sửa nhật ký du lịch"
@@ -1535,7 +1532,6 @@
       "createFailed": "Không tạo được nhật ký du lịch",
       "loadFailed": "Không tải được nhật ký du lịch",
       "loadListFailed": "Không tải được danh sách nhật ký du lịch",
-      "loginRequired": "Bạn cần đăng nhập để viết nhật ký du lịch",
       "notFound": "Không tìm thấy nhật ký du lịch",
       "notOwner": "Bạn chỉ có thể sửa nhật ký của chính mình",
       "titleRequired": "Vui lòng nhập tiêu đề",
@@ -1544,27 +1540,55 @@
     "form": {
       "location": "Địa điểm",
       "locationPlaceholder": "vd: Reykjavik, Iceland",
-      "private": "Riêng tư (Chỉ bạn thấy)",
-      "public": "Công khai (Mọi người đều thấy)",
-      "story": "Câu chuyện",
+      "story": "Nội dung",
       "storyPlaceholder": "Kể về trải nghiệm của bạn...",
       "title": "Tiêu đề",
       "titlePlaceholder": "vd: Chuyến phiêu lưu của tôi ở Iceland",
-      "visibility": "Chế độ hiển thị"
+      "kind": "Bạn viết gì?",
+      "storyHint": "Bạn đã đi đâu và chuyến đi ra sao.",
+      "articleHint": "Lời khuyên cho người khác: cách làm, chi phí và điều nên tránh.",
+      "format": "Bắt đầu dòng bằng ## để tạo tiêu đề hoặc bằng - để tạo danh sách. Liên kết sẽ bấm được.",
+      "language": "Ngôn ngữ",
+      "addLanguage": "Thêm ngôn ngữ khác (không bắt buộc)",
+      "languageHint": "Người đọc thấy bản bằng ngôn ngữ của họ nếu có.",
+      "removeLanguage": "Xóa bản này",
+      "approval": "Chúng tôi đọc trước khi đăng và gửi thông báo cho bạn.",
+      "editWarning": "Sau khi bạn lưu thay đổi, bài sẽ không hiện trên trang cho đến khi chúng tôi duyệt lại.",
+      "send": "Gửi để duyệt",
+      "keep": "Chỉ lưu cho tôi"
     },
     "loginToView": "Vui lòng đăng nhập để xem câu chuyện du lịch của bạn",
     "myStories": "Chuyện của tôi",
     "myTravelStories": "Câu chuyện du lịch của tôi",
     "noStories": "Chưa có câu chuyện du lịch công khai nào. Hãy là người đầu tiên chia sẻ!",
-    "shareDescription": "Viết bạn đã đi đâu và người khác nên biết điều gì",
-    "shareStory": "Chia sẻ chuyện",
-    "shareYourStory": "Chia sẻ câu chuyện du lịch của bạn",
-    "title": "Câu chuyện du lịch",
+    "title": "Câu chuyện và bài viết của người du lịch",
     "visibility": {
       "private": "Riêng tư",
-      "public": "Công khai"
+      "public": "Công khai",
+      "waiting": "Đang chờ duyệt"
     },
-    "noLogs": "Không tìm thấy nhật ký du lịch"
+    "noLogs": "Không tìm thấy nhật ký du lịch",
+    "write": "Viết bài",
+    "invite": {
+      "title": "Bạn biết điều gì có ích cho người khác?",
+      "text": "Hãy viết về một nông trại, một công việc, một cung đường hoặc điều bạn sẽ làm khác đi. Bằng bất kỳ ngôn ngữ nào. Chúng tôi đọc mọi bài trước khi đăng."
+    },
+    "kind": {
+      "all": "Tất cả",
+      "stories": "Câu chuyện",
+      "articles": "Bài viết",
+      "story": "Câu chuyện",
+      "article": "Bài viết"
+    },
+    "sent": "Cảm ơn bạn. Chúng tôi sẽ đọc và báo cho bạn.",
+    "kept": "Đã lưu. Chỉ bạn thấy.",
+    "returned": "Chúng tôi đã gửi lại cho bạn: {{reason}}",
+    "readIn": "Đọc bằng",
+    "rating": {
+      "question": "Bài này có ích không?",
+      "up": "Có ích",
+      "down": "Không có ích"
+    }
   },
   "ui": {
     "error": {
@@ -1709,13 +1733,6 @@
     },
     "allJobs": "Tất cả việc làm khớp “{{q}}”"
   },
-  "reactions": {
-    "like": "Thích",
-    "love": "Yêu thích",
-    "funny": "Vui",
-    "wish": "Tôi muốn đến đó",
-    "loginToReact": "Đăng nhập để bày tỏ cảm xúc"
-  },
   "activity": {
     "offer_new": "Có người trả giá mới cho “{{title}}”: {{price}}",
     "offer_changed": "Giá trả cho “{{title}}” đã đổi thành {{price}}",
@@ -1791,7 +1808,10 @@
     "admin_role": "Quản trị viên của trang web đã thay đổi",
     "invite_reward": "Người bạn mời đã tham gia. Bạn có {{days}} ngày quảng bá miễn phí.",
     "report_resolved": "Chúng tôi đã xử lý nội dung bạn báo cáo. Cảm ơn bạn.",
-    "report_dismissed": "Chúng tôi đã xem nội dung bạn báo cáo và nó không vi phạm quy tắc. Bạn không đồng ý? Hãy viết cho chúng tôi."
+    "report_dismissed": "Chúng tôi đã xem nội dung bạn báo cáo và nó không vi phạm quy tắc. Bạn không đồng ý? Hãy viết cho chúng tôi.",
+    "post_waiting": "Có bài đang chờ duyệt",
+    "content_approved": "{{title}} đã được duyệt và có trên trang",
+    "content_returned": "Chúng tôi chưa đăng {{title}}. Lý do: {{reason}}"
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",

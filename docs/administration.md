@@ -8,6 +8,7 @@ gets no further.
 | Page | What for |
 | --- | --- |
 | `/admin` | What waits, numbers of members and content |
+| `/admin/approvals` | Stories, articles and tips that wait to be published |
 | `/admin/reports` | Reports from members |
 | `/admin/content` | Everything members published: hide it or put it back |
 | `/admin/members` | Find a member, block, clean the profile, give rights |
@@ -22,9 +23,25 @@ gets no further.
 
 ## What administrators do not see
 
-Messages between members, private stories and plans, and things not on offer.
+Messages between members, private plans, stories and articles saved only for their author, and things not on offer.
 An e-mail address is shown only in the detail of one member, and the search finds
 it only when it is typed whole. In a report they see a copy of the reported thing.
+
+## Approving
+
+Travel stories, articles and tips under guides are published after an administrator
+has read them (`20261230100300_approve_posts.sql`). A story that waits has the
+visibility `WAITING`, a tip has `waiting_since`; only the author and
+`/admin/approvals` see it. Questions, answers and comments are published at once.
+
+- A change of a published text makes it wait again and takes it off the site.
+- What is sent back stays with the author, with the reason. A tip sent back is
+  hidden; its author can write another one.
+- What changed since the administrator read it is not published: load the page again.
+- Posts of a blocked member are not in the list until the block ends.
+- An administrator approves their own texts in the same way.
+
+Administrators get one notification until they read it, not one for every text.
 
 ## Hiding
 
