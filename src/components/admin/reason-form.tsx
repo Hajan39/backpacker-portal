@@ -1,5 +1,6 @@
 import { type ReactNode, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { RequiredMark } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { problemOf, REASONS } from "./admin-texts";
@@ -57,11 +58,13 @@ export function ReasonForm({
       </label>
       <label className="block text-sm" htmlFor={`${id}-text`}>
         <span className="font-medium">Důvod (dotyčný člen ho uvidí)</span>
+        <RequiredMark />
         <Textarea
           className="mt-1"
           id={`${id}-text`}
           maxLength={500}
           onChange={(event) => setReason(event.target.value)}
+          required
           value={reason}
         />
       </label>

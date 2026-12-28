@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { problems } from "./accessibility";
-import { chooseCategory, nextStep, stepHeading } from "./form-steps";
+import { chooseCategory, fieldsOf, nextStep, stepHeading } from "./form-steps";
 import { CORS, mockSite } from "./smoke-helpers";
 import { ID, signInMocked } from "./smoke-member";
 
@@ -391,4 +391,63 @@ test("a trip is written in steps and survives a reload", async ({ page }) => {
     visibility: "PRIVATE",
     participant_ids: [],
   });
+});
+
+/** Empties the step, and what it then refuses has to be what it marks. */
+async function marksWhatItRefuses(page: Page, names: string[]) {
+  const typed = page
+    .locator("main form")
+    .locator("input:not([type=radio], [type=checkbox], [type=file]), textarea");
+  for (const field of await typed.all()) {
+    if ((await field.isVisible()) && (await field.inputValue())) {
+      await field.fill("");
+    }
+  }
+  await button(page, "Next").click();
+  await expect
+    .poll(() => fieldsOf(page))
+    .toEqual({ marked: names, required: names, refused: names });
+}
+
+test("an advert marks exactly what it refuses when empty", async ({ page }) => {
+  await open(page, "/me/listings/create");
+  await marksWhatItRefuses(page, ["Category"]);
+  await chooseVehicle(page);
+  await marksWhatItRefuses(page, ["Title", "Make", "Model", "Year"]);
+  await fillVehicle(page);
+  await nextStep(page, "Equipment and description");
+  await marksWhatItRefuses(page, ["Description"]);
+  await page.getByLabel("Description").fill("Ready for the road.");
+  await nextStep(page, "Price and place");
+  await marksWhatItRefuses(page, ["Price"]);
+});
+
+test("a job marks exactly what it refuses when empty", async ({ page }) => {
+  await open(page, "/me/jobs/create");
+  await marksWhatItRefuses(page, ["Job title", "Company name", "Category"]);
+  await shot(page, "required-job");
+  await page.getByLabel("Job title").fill("Fruit picker");
+  await page.getByLabel("Company name").fill("Orchard");
+  await page.getByLabel("Category").click();
+  await page.getByRole("option").first().click();
+  await nextStep(page, "Location & Salary");
+  await marksWhatItRefuses(page, ["Location"]);
+  await page.getByLabel("Location").fill("Nelson");
+  await nextStep(page, "Description & Tags");
+  await marksWhatItRefuses(page, ["Job description"]);
+});
+
+test("a trip marks exactly what it refuses when empty", async ({ page }) => {
+  await open(page, "/me/travel/create");
+  await marksWhatItRefuses(page, ["Trip Title"]);
+});
+
+test("a field around its control is marked when that is required", async ({
+  page,
+}) => {
+  await open(page, "/rides/new");
+  await expect(page.getByLabel("From", { exact: false }).first()).toBeVisible();
+  const { marked, required } = await fieldsOf(page);
+  expect(marked).toEqual(required);
+  expect(marked).toHaveLength(6);
 });

@@ -1,6 +1,7 @@
 import { useMessages } from "@contexts/messages/messages-context";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
+import { RequiredMark } from "@ui/label";
 import { MessageSquare, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -12,6 +13,7 @@ import { requestAuth } from "@/components/layout/auth-events";
 export const fieldClass =
   "min-h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 py-2 text-base text-foreground";
 
+/** Marked by itself when the control in it is `required`. */
 export function Field({
   label,
   hint,
@@ -23,8 +25,11 @@ export function Field({
 }) {
   return (
     // biome-ignore lint/a11y/noLabelWithoutControl: the control is the child.
-    <label className="flex min-w-0 flex-col gap-1 font-medium text-foreground text-sm">
-      {label}
+    <label className="group/field flex min-w-0 flex-col gap-1 font-medium text-foreground text-sm">
+      <span>
+        {label}
+        <RequiredMark className="hidden group-has-required/field:inline" />
+      </span>
       {children}
       {hint && (
         <span className="font-normal text-muted-foreground">{hint}</span>

@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { RequiredMark } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   REPORT_REASONS,
@@ -50,6 +51,7 @@ function ReportForm({ type, id }: Target) {
       <fieldset>
         <legend className="mb-1 font-medium text-foreground text-sm">
           {t("report.reason")}
+          <RequiredMark />
         </legend>
         {REPORT_REASONS.map((value) => (
           <label
@@ -61,6 +63,7 @@ function ReportForm({ type, id }: Target) {
               className="size-5 shrink-0 accent-primary"
               name="reason"
               onChange={() => setReason(value)}
+              required
               type="radio"
               value={value}
             />

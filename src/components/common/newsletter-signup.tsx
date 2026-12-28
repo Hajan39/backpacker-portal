@@ -65,6 +65,7 @@ export function NewsletterSignup() {
           <form className="flex w-full max-w-md gap-2" onSubmit={handleSubmit}>
             <input
               aria-label={t("newsletter.placeholder", "you@email.com")}
+              aria-required="true"
               className="h-11 min-w-0 flex-1 rounded-xl border border-night-line bg-night-soft px-3 text-base text-white placeholder:text-night-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring md:text-sm"
               onChange={(e) => {
                 setEmail(e.target.value);

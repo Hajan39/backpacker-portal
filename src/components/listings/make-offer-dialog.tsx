@@ -168,8 +168,8 @@ export function MakeOfferDialog({
 
             {/* Offered Price */}
             <div className="grid grid-cols-3 items-center gap-4">
-              <Label className="col-span-3" htmlFor="offered-price">
-                {t("listings.yourOffer", "Your Offer")} *
+              <Label className="col-span-3" htmlFor="offered-price" required>
+                {t("listings.yourOffer", "Your Offer")}
               </Label>
               <Input
                 className="col-span-2"

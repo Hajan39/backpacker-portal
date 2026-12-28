@@ -7,6 +7,7 @@ import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
   confirmCode,
@@ -59,9 +60,9 @@ export function CodeForm({ factor, action, onDone }: CodeFormProps) {
         }
       }}
     >
-      <label className="block font-medium text-sm" htmlFor={id}>
+      <Label className="leading-5" htmlFor={id} required>
         Šestimístný kód z aplikace
-      </label>
+      </Label>
       <Input
         autoComplete="one-time-code"
         className="max-w-48 font-mono tracking-widest"
@@ -71,6 +72,7 @@ export function CodeForm({ factor, action, onDone }: CodeFormProps) {
         onChange={(event) =>
           setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
         }
+        required
         value={code}
       />
       {confirm.isError && (

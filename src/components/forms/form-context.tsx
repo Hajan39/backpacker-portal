@@ -41,6 +41,7 @@ function TextField({
         <Label
           className="font-medium text-foreground text-sm"
           htmlFor={finalId}
+          required={props.required}
         >
           {label}
         </Label>
@@ -105,6 +106,7 @@ function Textarea({
         <Label
           className="font-medium text-foreground text-sm"
           htmlFor={finalId}
+          required={props.required}
         >
           {label}
         </Label>
@@ -171,6 +173,7 @@ function Select({
         <Label
           className="font-medium text-foreground text-sm"
           htmlFor={finalId}
+          required={props.required}
         >
           {label}
         </Label>
@@ -260,6 +263,7 @@ function Checkbox({
           <Label
             className="font-medium text-foreground text-sm"
             htmlFor={finalId}
+            required={props.required}
           >
             {label}
           </Label>
@@ -315,6 +319,7 @@ function ImagesUpload({
         <Label
           className="font-medium text-foreground text-sm"
           htmlFor={finalId}
+          required={props.required}
         >
           {label}
         </Label>
@@ -414,6 +419,7 @@ function TagsInput({
         <Label
           className="font-medium text-foreground text-sm"
           htmlFor={finalId}
+          required={props.required}
         >
           {label}
         </Label>

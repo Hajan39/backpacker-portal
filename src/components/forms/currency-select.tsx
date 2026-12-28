@@ -23,7 +23,6 @@ export type CurrencySelectProps = {
   onChange?: (value: CurrencyCode) => void;
   label?: string;
   placeholder?: string;
-  required?: boolean;
   disabled?: boolean;
   className?: string;
   error?: string;
@@ -35,7 +34,6 @@ export function CurrencySelect({
   onChange,
   label,
   placeholder,
-  required = false,
   disabled = false,
   className,
   error,
@@ -110,13 +108,11 @@ export function CurrencySelect({
           htmlFor={id}
         >
           {label}
-          {required && <span className="text-danger"> *</span>}
         </Label>
       )}
       <Select
         disabled={disabled}
         onValueChange={(val) => onChange?.(val as CurrencyCode)}
-        required={required}
         value={value}
       >
         <SelectTrigger

@@ -7,6 +7,7 @@ import { DataNote } from "@/components/common/data-note";
 import { ErrorMessage } from "@/components/common/error-message";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { TablesInsert } from "@/types/database.types";
 
@@ -86,12 +87,9 @@ export function ApplyJobForm({
     <form className="space-y-6" onSubmit={handleSubmit}>
       {/* Cover Letter */}
       <div>
-        <label
-          className="mb-1 block font-medium text-foreground text-sm"
-          htmlFor="cover-letter"
-        >
-          {t("jobs.apply.coverLetter")} *
-        </label>
+        <Label className="mb-1 leading-5" htmlFor="cover-letter" required>
+          {t("jobs.apply.coverLetter")}
+        </Label>
         <Textarea
           id="cover-letter"
           onChange={(e) =>
@@ -105,12 +103,9 @@ export function ApplyJobForm({
 
       {/* Resume URL */}
       <div>
-        <label
-          className="mb-1 block font-medium text-foreground text-sm"
-          htmlFor="resume-url"
-        >
+        <Label className="mb-1 leading-5" htmlFor="resume-url">
           {t("jobs.apply.resumeUrl")}
-        </label>
+        </Label>
         <Input
           id="resume-url"
           onChange={(e) =>

@@ -113,7 +113,7 @@ export function SuggestPrice({ offer }: { offer: ListingOffer }) {
             }}
           >
             <div className="space-y-2">
-              <Label htmlFor="counter-price">
+              <Label htmlFor="counter-price" required>
                 {t("listings.counter.price", "Your price")} ({offer.currency})
               </Label>
               <Input

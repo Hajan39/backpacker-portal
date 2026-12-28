@@ -205,7 +205,7 @@ export function JobForm({
         <form.AppField name="category">
           {(field) => (
             <div className="space-y-2">
-              <Label htmlFor="job-category">
+              <Label htmlFor="job-category" required>
                 {t("jobs.create.fields.category", "Category")}
               </Label>
               <Select
@@ -215,6 +215,7 @@ export function JobForm({
                 <SelectTrigger
                   aria-describedby={categoryProblem && "job-category-error"}
                   aria-invalid={Boolean(categoryProblem)}
+                  aria-required="true"
                   className="w-full"
                   id="job-category"
                 >

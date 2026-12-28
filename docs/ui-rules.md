@@ -98,6 +98,9 @@ link or colour for it.
 
 - Every field has a `Label` that stays visible. A placeholder is an example,
   not a label.
+- What the form refuses when it is empty has a star, and nothing else has:
+  `required` on the shared field or on `Label`, and `required` or
+  `aria-required` on the control. Never a star in a text.
 - One column on a phone. The right keyboard (`inputMode`, `type`,
   `autoComplete`) for every field.
 - A mistake is written under the field in words, with `aria-invalid` and

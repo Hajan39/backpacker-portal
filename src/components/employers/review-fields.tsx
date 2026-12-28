@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { RequiredMark } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { currentMonth, FIRST_YEAR } from "@/services/employers/review-form";
 
@@ -8,7 +9,7 @@ export const labelClass = "mb-1 block font-medium text-foreground text-sm";
 
 const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
-/** Two lists, because `type="month"` is not supported by every browser. */
+/** A required month: two lists, because not every browser has `type="month"`. */
 export function MonthSelect({
   id,
   legend,
@@ -34,12 +35,16 @@ export function MonthSelect({
     });
   return (
     <fieldset className="min-w-0">
-      <legend className={labelClass}>{legend}</legend>
+      <legend className={labelClass}>
+        {legend}
+        <RequiredMark />
+      </legend>
       <div className="grid grid-cols-2 gap-2">
         <NativeSelect
           aria-label={`${legend}: ${t("form.month")}`}
           id={`${id}-month`}
           onChange={(e) => onChange(`${year}-${e.target.value}`)}
+          required
           value={month}
         >
           <option value="">{t("form.month")}</option>
@@ -53,6 +58,7 @@ export function MonthSelect({
           aria-label={`${legend}: ${t("form.year")}`}
           id={`${id}-year`}
           onChange={(e) => onChange(`${e.target.value}-${month}`)}
+          required
           value={year}
         >
           <option value="">{t("form.year")}</option>
@@ -74,16 +80,21 @@ export function Choice<T extends number | boolean>({
   options,
   value,
   onChange,
+  required,
 }: {
   name: string;
   legend: string;
   options: [T, string][];
   value: T | null;
   onChange: (value: T) => void;
+  required?: boolean;
 }) {
   return (
     <fieldset data-testid={`choice-${name}`}>
-      <legend className={labelClass}>{legend}</legend>
+      <legend className={labelClass}>
+        {legend}
+        {required && <RequiredMark />}
+      </legend>
       <div className="flex flex-wrap gap-2">
         {options.map(([option, text]) => (
           <label
@@ -95,6 +106,7 @@ export function Choice<T extends number | boolean>({
               className="sr-only"
               name={name}
               onChange={() => onChange(option)}
+              required={required}
               type="radio"
             />
             {text}

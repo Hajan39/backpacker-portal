@@ -442,7 +442,7 @@ export function ListingForm({
       <form.AppField name="category">
         {(field) => (
           <div className="space-y-2">
-            <Label htmlFor="listing-category">
+            <Label htmlFor="listing-category" required>
               {t("listings.form.category", "Category")}
             </Label>
             <Select
@@ -452,6 +452,7 @@ export function ListingForm({
               <SelectTrigger
                 aria-describedby={categoryProblem && "listing-category-error"}
                 aria-invalid={Boolean(categoryProblem)}
+                aria-required="true"
                 className="w-full"
                 id="listing-category"
               >
