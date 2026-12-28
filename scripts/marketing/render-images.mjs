@@ -2,6 +2,7 @@
  * Draws the pictures for the posts in docs/marketing/launch-kit.md.
  *
  *   node scripts/marketing/render-images.mjs
+ *   node scripts/marketing/render-images.mjs ads   (only those without a phone)
  *
  * The phone shows the public site as it is now, so run it again when the site
  * changes (SITE_URL=http://127.0.0.1:4173 for a local preview). Texts are below; every claim has to be true on the day of posting.
@@ -38,6 +39,8 @@ const motorbike = data(
   "image/webp",
   readFileSync(new URL("./photos/motorbike.webp", import.meta.url))
 );
+
+const fjord = data("image/webp", readFileSync(`${PUBLIC}fjord.webp`));
 
 const PHONES = {
   cs: { path: "/", locale: "cs-CZ" },
@@ -80,6 +83,58 @@ const COPY = {
       note: "Adverts are free",
     },
     cover: "Jobs, visas and a marketplace for people on the road",
+  },
+};
+
+// Posts that work as adverts: 4:5 for the feed and 9:16 for stories.
+const ADS = {
+  cs: {
+    write: {
+      title: "Co byste příště udělali jinak?",
+      text: "Napište to lidem, kteří teprve jedou. Příběh, rada nebo pár řádků v\u00a0jakémkoli jazyce.",
+      note: "Každý text před zveřejněním čteme.",
+    },
+    jobs: {
+      title: "Kde budete pracovat příští sezónu?",
+      text: "Sezónní práce z\u00a0několika zdrojů. Vybrat jde podle země nebo jen nabídky s\u00a0ubytováním.",
+      note: "Hledání je zdarma a bez registrace.",
+    },
+    scam: {
+      title: "Za získání práce se neplatí",
+      label: "Takhle vypadá podvod",
+      message:
+        "Práce je vaše! Pošlete 300 dolarů za vyřízení víza a\u00a0zítra můžete nastoupit.",
+      list: [
+        "Najděte firmu v úředním rejstříku.",
+        "Zavolejte na číslo, které jste si sami našli.",
+        "Chtějte podmínky písemně.",
+      ],
+      note: "Celý návod a kde podvod nahlásit",
+    },
+  },
+  en: {
+    write: {
+      title: "What would you do differently next time?",
+      text: "Tell the people who are about to go. A story, some advice or a few lines, in any language.",
+      note: "We read every text before it goes online.",
+    },
+    jobs: {
+      title: "Where will you work next season?",
+      text: "Seasonal jobs from several sources. Pick a country, or only jobs with accommodation.",
+      note: "Free to search, no account needed.",
+    },
+    scam: {
+      title: "Never pay to get a job",
+      label: "This is what a scam looks like",
+      message:
+        "The job is yours! Send $300 for the visa paperwork and you can start tomorrow.",
+      list: [
+        "Find the business in the official register.",
+        "Call a number you found yourself.",
+        "Ask for the terms in writing.",
+      ],
+      note: "Full guide and where to report it",
+    },
   },
 };
 
@@ -142,6 +197,40 @@ const sell = ({ title, text, tags, note }) =>
       .join(
         ""
       )}</div><div class="foot"><span>${note}</span><span>backpackerportal.com</span></div>`
+  );
+
+// Facebook covers the top and the lower third of a story with its own buttons,
+// so everything to read is between them.
+const FEED = { height: 1350, top: 72, panel: 830 };
+const STORY = { height: 1920, top: 270, panel: 1230 };
+
+const photoAd = ({ title, text, note }, photo, { height, top, panel }) =>
+  page(
+    1080,
+    height,
+    `.panel{position:absolute;inset:0 0 auto;height:${panel}px;padding:${top}px 80px 0}
+     h1{margin-top:60px;font-size:92px}p{margin-top:34px;font-size:40px;max-width:900px}
+     .photo{position:absolute;left:0;right:0;top:${panel}px;bottom:0;background:url(${photo}) 50% 60%/cover}
+     .end{position:absolute;left:80px;right:80px;bottom:44px;font-size:32px;font-weight:600;line-height:1.4}`,
+    `<body><div class="photo"></div><div class="panel dark">${brand}<h1>${title}</h1><p>${text}</p>
+     <div class="end">${note}<br>backpackerportal.com</div></div>`
+  );
+
+const scamAd = (
+  { title, label, message, list, note },
+  { height, top, panel }
+) =>
+  page(
+    1080,
+    height,
+    `body{background:#17231f;color:#fff;padding:${top}px 80px 0}h1{margin-top:52px;font-size:88px}
+     .label{margin-top:44px;font-size:30px;font-weight:600;color:#f9b48f}
+     .message{margin-top:16px;width:800px;padding:32px 38px;border-radius:36px 36px 36px 8px;background:#fdeee4;color:#17231f;font-size:40px}
+     ol{list-style:none;padding:0;margin-top:44px}li{padding:20px 0;border-top:2px solid #ffffff40;font-size:38px}
+     .end{position:absolute;left:80px;right:80px;top:${panel + (height === 1350 ? 370 : 20)}px;font-size:32px;font-weight:600;line-height:1.4}`,
+    `<body>${brand}<h1>${title}</h1><div class="label">${label}</div><div class="message">${message}</div>
+     <ol>${list.map((x) => `<li>${x}</li>`).join("")}</ol>
+     <div class="end">${note}<br>backpackerportal.com/guides</div>`
   );
 
 const RULES = [
@@ -235,15 +324,40 @@ async function draw(name, width, height, html, folder = OUT) {
   await tab.close();
 }
 
-const [cs, en] = await Promise.all([PHONES.cs, PHONES.en].map(shoot));
-await Promise.all([
-  draw("intro-cs", 1080, 1350, intro(COPY.cs.intro, cs)),
-  draw("intro-en", 1080, 1350, intro(COPY.en.intro, en)),
-  draw("sell-cs", 1080, 1350, sell(COPY.cs.sell)),
-  draw("sell-en", 1080, 1350, sell(COPY.en.sell)),
-  draw("car-guide-en", 1080, 1350, guide()),
-  draw("cover-cs", 1640, 624, cover(COPY.cs.cover)),
-  draw("og-card", 1200, 630, card(), PUBLIC),
-  draw("cover-en", 1640, 624, cover(COPY.en.cover)),
-]);
+await Promise.all(
+  Object.entries(ADS).flatMap(([lang, { write, jobs, scam }]) =>
+    [
+      ["", FEED],
+      ["-story", STORY],
+    ].flatMap(([kind, size]) => [
+      draw(
+        `write-${lang}${kind}`,
+        1080,
+        size.height,
+        photoAd(write, motorbike, size)
+      ),
+      draw(
+        `jobs-${lang}${kind}`,
+        1080,
+        size.height,
+        photoAd(jobs, fjord, size)
+      ),
+      draw(`scam-${lang}${kind}`, 1080, size.height, scamAd(scam, size)),
+    ])
+  )
+);
+
+if (process.argv[2] !== "ads") {
+  const [cs, en] = await Promise.all([PHONES.cs, PHONES.en].map(shoot));
+  await Promise.all([
+    draw("intro-cs", 1080, 1350, intro(COPY.cs.intro, cs)),
+    draw("intro-en", 1080, 1350, intro(COPY.en.intro, en)),
+    draw("sell-cs", 1080, 1350, sell(COPY.cs.sell)),
+    draw("sell-en", 1080, 1350, sell(COPY.en.sell)),
+    draw("car-guide-en", 1080, 1350, guide()),
+    draw("cover-cs", 1640, 624, cover(COPY.cs.cover)),
+    draw("og-card", 1200, 630, card(), PUBLIC),
+    draw("cover-en", 1640, 624, cover(COPY.en.cover)),
+  ]);
+}
 await browser.close();
