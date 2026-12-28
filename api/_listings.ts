@@ -7,7 +7,7 @@ import {
   cleanTerm,
   escapeMarkdown,
   plainText,
-  restRequest,
+  readPage,
   SITE,
 } from "./_jobs.js";
 
@@ -137,16 +137,11 @@ export type PublicListing = ReturnType<typeof publicListing>;
 export async function findListings(
   query: ListingQuery
 ): Promise<{ listings: PublicListing[]; total: number }> {
-  const res = await restRequest(`listings?${buildListingParams(query)}`);
-  if (!res.ok) {
-    throw new Error(`Listing search failed: HTTP ${res.status}`);
-  }
-  const rows = (await res.json()) as ListingRow[];
-  const total = Number(res.headers.get("content-range")?.split("/")[1]);
-  return {
-    listings: rows.map((row) => publicListing(row, query.kind)),
-    total: Number.isFinite(total) ? total : rows.length,
-  };
+  const { rows, total } = await readPage<ListingRow>(
+    `listings?${buildListingParams(query)}`,
+    "Listing search"
+  );
+  return { listings: rows.map((row) => publicListing(row, query.kind)), total };
 }
 
 export function listingMarkdown(listing: PublicListing): string {

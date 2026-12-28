@@ -17,8 +17,10 @@ import {
   type JobRow,
   jobMarkdown,
   jobUrl,
+  MAX_JOB_OFFSET,
   PERKS,
   parseJobQuery,
+  parseOffset,
   payText,
   perkLabel,
   placeText,
@@ -346,6 +348,14 @@ async function exportSearch(url: URL, format: string): Promise<Response> {
     "Cache-Control": cache,
     "Access-Control-Allow-Origin": "*",
   });
+  if (parseOffset(url.searchParams.get("offset")) === null) {
+    return new Response(
+      JSON.stringify({
+        error: `offset has to be a whole number from 0 to ${MAX_JOB_OFFSET}`,
+      }),
+      { status: 400, headers: headers("application/json", "no-store") }
+    );
+  }
   try {
     const { jobs, total } = await findJobs(query);
     if (format === "rss") {
