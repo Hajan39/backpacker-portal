@@ -8,12 +8,15 @@ import { PageLayout } from "@/components/common/page-layout";
 import { TravelPlanForm } from "@/components/forms/travel/travel-plan-form";
 import { CreateTravelPlanPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
+import { clearDraft } from "@/hooks/use-draft";
 import { TravelService } from "@/services/travel/travel-service";
 import { refresh } from "@/settings/refresh";
 import type {
   CreateTravelPlanData,
   UpdateTravelPlanData,
 } from "@/types/travel";
+
+const DRAFT = "plan";
 
 const CreateTravelPlanPage: React.FC = () => {
   const navigate = useNavigate();
@@ -22,6 +25,7 @@ const CreateTravelPlanPage: React.FC = () => {
   const queryClient = useQueryClient();
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [cause, setCause] = useState<unknown>(null);
 
   useEffect(() => {
     if (isSessionReady && !currentUser) {
@@ -63,6 +67,7 @@ const CreateTravelPlanPage: React.FC = () => {
     setFormError(null);
     try {
       const created = await TravelService.createPlan(planData, currentUser);
+      clearDraft(DRAFT, currentUser.id);
       refresh(queryClient, "trips");
 
       // Navigate to the created plan
@@ -72,6 +77,7 @@ const CreateTravelPlanPage: React.FC = () => {
       });
     } catch (err) {
       console.error("Failed to create travel plan:", err);
+      setCause(err);
       setFormError(
         t(
           "travel.create.error",
@@ -84,6 +90,9 @@ const CreateTravelPlanPage: React.FC = () => {
   };
 
   const handleCancel = () => {
+    if (currentUser) {
+      clearDraft(DRAFT, currentUser.id);
+    }
     navigate({ to: "/me/travel" });
   };
 
@@ -110,6 +119,8 @@ const CreateTravelPlanPage: React.FC = () => {
         {/* Form */}
         <TravelPlanForm
           cancelLabel={t("common.cancel", "Cancel")}
+          cause={cause}
+          draftName={DRAFT}
           error={formError}
           loading={saving}
           onCancel={handleCancel}

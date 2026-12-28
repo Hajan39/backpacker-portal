@@ -325,7 +325,7 @@
         "analytics": "Zählt Besuche. Nur mit deiner Zustimmung",
         "small": "Gelesene Nachrichten, deine Checkliste, wer dich eingeladen hat und dass du das Installationsangebot geschlossen hast",
         "page": "Wohin es nach der Anmeldung zurückgeht und die Wiederherstellung nach einem Update der Website",
-        "draft": "Die Anzeige, die du gerade schreibst, damit sie beim Neuladen nicht verloren geht"
+        "draft": "Was du gerade schreibst, damit es beim Neuladen nicht verloren geht"
       },
       "duration": {
         "untilSignOut": "Bis zur Abmeldung",
@@ -618,10 +618,8 @@
     },
     "create": {
       "fields": {
-        "additionalOptions": "Weitere Optionen",
         "basicInfo": "Grundinformationen",
         "category": "Kategorie",
-        "categoryDuration": "Kategorie & Dauer",
         "company": "Firmenname",
         "currency": "Währung",
         "description": "Stellenbeschreibung",
@@ -963,7 +961,6 @@
       "photosHint": "Du kannst bis zu 10 Fotos hochladen. Die Dateien werden beim Absenden des Formulars hochgeladen.",
       "price": "Preis",
       "primaryLocation": "Hauptstandort",
-      "saleSettings": "Verkaufseinstellungen",
       "searchLocation": "Land oder Stadt suchen...",
       "title": "Titel",
       "titlePlaceholder": "z. B. Toyota Camry 2015",
@@ -980,7 +977,11 @@
       "moreVehicle": "Weitere Angaben zum Fahrzeug (freiwillig)",
       "onlySaveVehicle": "Nur speichern",
       "business": "Ich verkaufe oder verleihe gewerblich",
-      "businessHint": "Gewerbliche Anbieter müssen das angeben. Lass es leer, wenn du privat anbietest."
+      "businessHint": "Gewerbliche Anbieter müssen das angeben. Lass es leer, wenn du privat anbietest.",
+      "photosAndCategory": "Fotos und Kategorie",
+      "priceAndPlace": "Preis und Ort",
+      "equipmentAndDescription": "Ausstattung und Beschreibung",
+      "photosLost": "Die neuen Fotos sind beim Neuladen verloren gegangen. Füge sie noch einmal hinzu."
     },
     "my": {
       "badge": "Dein Marktplatz",
@@ -1271,14 +1272,12 @@
       "title": "Titel"
     },
     "create": {
-      "add": "Hinzufügen",
       "create": "Plan erstellen",
       "destinationPlaceholder": "Reiseziel hinzufügen...",
       "destinations": "Reiseziele",
       "duration": "Dauer",
       "endDate": "Enddatum",
       "itinerary": "Reiseroute",
-      "notes": "Notizen & Details",
       "notesLabel": "Weitere Notizen",
       "notesPlaceholder": "Beschreibe deine Reise, besondere Anforderungen oder andere Details...",
       "participants": "Teilnehmende",
@@ -1711,5 +1710,14 @@
     "what": "Du kannst die Website lesen, aber nichts schreiben oder veröffentlichen. In den Einstellungen kannst du deine Daten herunterladen oder das Konto löschen.",
     "contact": "Schreib uns",
     "hidden": "Die Administratoren haben das ausgeblendet, daher kann es nicht veröffentlicht werden. Schreib uns."
+  },
+  "steps": {
+    "all": "Schritte",
+    "count": "Schritt {{current}} von {{total}}",
+    "next": "Weiter",
+    "check": "Prüfen",
+    "required": "Fülle dieses Feld aus.",
+    "wholeNumber": "Gib eine ganze Zahl ab 0 ein.",
+    "yes": "Ja"
   }
 }

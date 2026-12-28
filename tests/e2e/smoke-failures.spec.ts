@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { nextStep } from "./form-steps";
 import { CORS, mockSite } from "./smoke-helpers";
 import { signInMocked } from "./smoke-member";
 
@@ -33,8 +34,6 @@ test("a job that was not saved says so next to the button", async ({
   await open(page, "/me/jobs/create", true);
   await page.getByLabel("Job title").fill("Fruit picker");
   await page.getByLabel("Company name").fill("Orchard");
-  await page.getByLabel("Location").first().fill("Nelson");
-  await page.locator("main form textarea").first().fill("Pick apples.");
   const submit = page.locator('main form button[type="submit"]');
   await submit.click();
   const alert = page.locator("main form").getByRole("alert");
@@ -44,6 +43,11 @@ test("a job that was not saved says so next to the button", async ({
   await page.getByLabel("Category").click();
   await page.getByRole("option").first().click();
   await expect(alert).toHaveCount(0);
+  await nextStep(page, "Location & Salary");
+  await page.getByLabel("Location").first().fill("Nelson");
+  await nextStep(page, "Description & Tags");
+  await page.locator("main form textarea").first().fill("Pick apples.");
+  await nextStep(page, "Check");
   const [sent] = await Promise.all([
     page.waitForRequest(
       (request) =>

@@ -325,7 +325,7 @@
         "analytics": "Đếm lượt truy cập. Chỉ khi bạn đồng ý",
         "small": "Tin nhắn đã đọc, danh sách chuẩn bị của bạn, ai đã mời bạn và việc bạn đã đóng đề nghị cài đặt",
         "page": "Trang quay lại sau khi đăng nhập và khôi phục sau khi trang web cập nhật",
-        "draft": "Tin bạn đang viết, để không bị mất khi tải lại trang"
+        "draft": "Nội dung bạn đang viết, để không bị mất khi tải lại trang"
       },
       "duration": {
         "untilSignOut": "Cho đến khi bạn đăng xuất",
@@ -618,10 +618,8 @@
     },
     "create": {
       "fields": {
-        "additionalOptions": "Tùy chọn bổ sung",
         "basicInfo": "Thông tin cơ bản",
         "category": "Danh mục",
-        "categoryDuration": "Danh mục và thời hạn",
         "company": "Tên công ty",
         "currency": "Đơn vị tiền tệ",
         "description": "Mô tả công việc",
@@ -963,7 +961,6 @@
       "photosHint": "Bạn có thể tải lên tối đa 10 ảnh. Tệp sẽ được tải lên khi bạn gửi biểu mẫu.",
       "price": "Giá",
       "primaryLocation": "Địa điểm chính",
-      "saleSettings": "Cài đặt bán",
       "searchLocation": "Tìm quốc gia hoặc thành phố...",
       "title": "Tiêu đề",
       "titlePlaceholder": "vd: Toyota Camry 2015",
@@ -980,7 +977,11 @@
       "moreVehicle": "Thêm thông tin về xe (không bắt buộc)",
       "onlySaveVehicle": "Chỉ lưu lại",
       "business": "Tôi bán hoặc cho mượn với tư cách doanh nghiệp",
-      "businessHint": "Luật yêu cầu doanh nghiệp nêu rõ điều này. Để trống nếu bạn là cá nhân."
+      "businessHint": "Luật yêu cầu doanh nghiệp nêu rõ điều này. Để trống nếu bạn là cá nhân.",
+      "photosAndCategory": "Ảnh và danh mục",
+      "priceAndPlace": "Giá và địa điểm",
+      "equipmentAndDescription": "Trang bị và mô tả",
+      "photosLost": "Ảnh mới đã mất khi tải lại trang. Hãy thêm lại."
     },
     "my": {
       "badge": "Chợ của bạn",
@@ -1271,14 +1272,12 @@
       "title": "Tiêu đề"
     },
     "create": {
-      "add": "Thêm",
       "create": "Tạo kế hoạch",
       "destinationPlaceholder": "Thêm điểm đến...",
       "destinations": "Điểm đến",
       "duration": "Thời gian",
       "endDate": "Ngày kết thúc",
       "itinerary": "Lịch trình",
-      "notes": "Ghi chú và chi tiết",
       "notesLabel": "Ghi chú thêm",
       "notesPlaceholder": "Mô tả chuyến đi, yêu cầu đặc biệt hoặc chi tiết khác...",
       "participants": "Người tham gia",
@@ -1710,5 +1709,14 @@
     "what": "Bạn có thể đọc trang web nhưng không thể viết hay đăng gì. Trong phần cài đặt, bạn có thể tải dữ liệu hoặc xóa tài khoản.",
     "contact": "Viết cho chúng tôi",
     "hidden": "Quản trị viên đã ẩn mục này nên không thể đăng. Hãy viết cho chúng tôi."
+  },
+  "steps": {
+    "all": "Các bước",
+    "count": "Bước {{current}}/{{total}}",
+    "next": "Tiếp",
+    "check": "Kiểm tra",
+    "required": "Hãy điền mục này.",
+    "wholeNumber": "Nhập số nguyên từ 0 trở lên.",
+    "yes": "Có"
   }
 }

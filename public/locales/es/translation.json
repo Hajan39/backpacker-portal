@@ -325,7 +325,7 @@
         "analytics": "Cuenta las visitas. Solo si lo aceptas",
         "small": "Mensajes leídos, tu lista de preparativos, quién te invitó y que cerraste la oferta de instalación",
         "page": "Adónde volver tras iniciar sesión y la recuperación tras una actualización del sitio",
-        "draft": "El anuncio que estás escribiendo, para que no se pierda al recargar la página"
+        "draft": "Lo que estás escribiendo, para que no se pierda al recargar la página"
       },
       "duration": {
         "untilSignOut": "Hasta que cierres sesión",
@@ -618,10 +618,8 @@
     },
     "create": {
       "fields": {
-        "additionalOptions": "Opciones adicionales",
         "basicInfo": "Información básica",
         "category": "Categoría",
-        "categoryDuration": "Categoría y duración",
         "company": "Nombre de la empresa",
         "currency": "Moneda",
         "description": "Descripción del puesto",
@@ -965,7 +963,6 @@
       "photosHint": "Puedes subir hasta 10 fotos. Los archivos se subirán cuando envíes el formulario.",
       "price": "Precio",
       "primaryLocation": "Ubicación principal",
-      "saleSettings": "Configuración de venta",
       "searchLocation": "Buscar país o ciudad...",
       "title": "Título",
       "titlePlaceholder": "ej. Toyota Camry 2015",
@@ -982,7 +979,11 @@
       "moreVehicle": "Más datos del vehículo (opcional)",
       "onlySaveVehicle": "Solo guardarlo",
       "business": "Vendo o presto como empresa",
-      "businessHint": "La ley pide a las empresas que lo indiquen. Déjalo vacío si eres un particular."
+      "businessHint": "La ley pide a las empresas que lo indiquen. Déjalo vacío si eres un particular.",
+      "photosAndCategory": "Fotos y categoría",
+      "priceAndPlace": "Precio y lugar",
+      "equipmentAndDescription": "Equipamiento y descripción",
+      "photosLost": "Las fotos nuevas se perdieron al recargar la página. Añádelas otra vez."
     },
     "my": {
       "badge": "Tu mercado",
@@ -1515,14 +1516,12 @@
       "title": "Título"
     },
     "create": {
-      "add": "Añadir",
       "create": "Crear plan",
       "destinationPlaceholder": "Añadir destino...",
       "destinations": "Destinos",
       "duration": "Duración",
       "endDate": "Fecha de fin",
       "itinerary": "Itinerario",
-      "notes": "Notas y detalles",
       "notesLabel": "Notas adicionales",
       "notesPlaceholder": "Describe tu viaje, necesidades especiales o cualquier otro detalle...",
       "participants": "Participantes",
@@ -1955,5 +1954,14 @@
     "what": "Puedes leer el sitio, pero no escribir ni publicar nada. En los ajustes puedes descargar tus datos o eliminar la cuenta.",
     "contact": "Escríbenos",
     "hidden": "Los administradores han ocultado esto, así que no se puede publicar. Escríbenos."
+  },
+  "steps": {
+    "all": "Pasos",
+    "count": "Paso {{current}} de {{total}}",
+    "next": "Siguiente",
+    "check": "Revisar",
+    "required": "Rellena este campo.",
+    "wholeNumber": "Escribe un número entero, 0 o más.",
+    "yes": "Sí"
   }
 }
