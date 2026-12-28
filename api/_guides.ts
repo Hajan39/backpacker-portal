@@ -511,6 +511,7 @@ const australia: Guide = {
           "Check the current cap status for Czechia. The program year starts on 1 July.",
           "Collect your passport, proof of education, English evidence, bank statement and police certificates.",
           "Create an ImmiAccount and apply online while you are outside Australia.",
+          "Wait for the grant before you book anything you cannot cancel.",
         ],
         "auFirst",
         "auCaps"
@@ -1591,7 +1592,9 @@ const scams: Guide = {
         "jpPolice",
         "jpRights"
       ),
-      p("Keep the advert, messages, account numbers and receipts.")
+      p(
+        "Keep the advert, messages, account numbers and receipts. In an emergency, call the local emergency number."
+      )
     ),
   ],
   faq: [
@@ -1737,6 +1740,8 @@ const buyingCar: Guide = {
       ul([
         "Compare the vehicle identification number on the car with the one in the papers and in the search.",
         "Check that the name on the registration matches the seller's identity document.",
+        "Drive it from a cold start. Try all gears, the brakes and the air conditioning.",
+        "Pay a mechanic to look at an older car or van.",
         "Never send a deposit for a vehicle you have not seen.",
       ])
     ),
@@ -1840,6 +1845,7 @@ const buyingCar: Guide = {
         "Put the advert up several weeks before you leave.",
         "Say in the advert which state the car is registered in and how long the registration runs.",
         "Take photos of the papers, the tyres and any damage, but cover your address and document numbers.",
+        "Keep a signed receipt with the date, the price, the mileage and both names.",
       ]),
       p(
         "[Browse vehicles from other travellers](/marketplace/listings) or [write an advert](/me/listings/create). There is also [a checklist and a sale contract to print](/tools/car-sale)."
