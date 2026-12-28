@@ -1220,8 +1220,7 @@
     "uploadProfilePicture": "Klick auf das Symbol, um ein Profilbild hochzuladen",
     "badge": "Dein Profil",
     "loadError": "Profil konnte nicht geladen werden",
-    "notFound": "Benutzerprofil nicht gefunden",
-    "usernamePlaceholder": "benutzername"
+    "notFound": "Benutzerprofil nicht gefunden"
   },
   "settings": {
     "badge": "Einstellungen",
@@ -1407,16 +1406,20 @@
       "title": "Titel",
       "titlePlaceholder": "z.B. Mein Abenteuer in Island",
       "kind": "Was schreibst du?",
-      "format": "## Überschrift, - Liste",
       "language": "Sprache",
       "addLanguage": "Weitere Sprache hinzufügen (freiwillig)",
       "removeLanguage": "Diese Fassung entfernen",
       "approval": "Erscheint nach Freigabe.",
       "editWarning": "Ein geänderter Text muss neu freigegeben werden.",
       "send": "Zur Freigabe senden",
-      "keep": "Nur für mich speichern"
+      "keep": "Nur für mich speichern",
+      "preview": "Vorschau",
+      "tools": {
+        "heading": "Überschrift",
+        "list": "Liste",
+        "link": "Link"
+      }
     },
-    "loginToView": "Bitte melde dich an, um deine Reisegeschichten zu sehen",
     "myStories": "Meine Geschichten",
     "myTravelStories": "Meine Reisegeschichten",
     "noStories": "Hier ist noch nichts.",
@@ -1424,7 +1427,8 @@
     "visibility": {
       "private": "Privat",
       "public": "Öffentlich",
-      "waiting": "Wartet auf Freigabe"
+      "waiting": "Wartet auf Freigabe",
+      "returned": "Zurückgeschickt"
     },
     "noLogs": "Keine Reiseberichte gefunden",
     "write": "Beitrag schreiben",
@@ -1443,6 +1447,18 @@
       "question": "War das nützlich?",
       "up": "Nützlich",
       "down": "Nicht nützlich"
+    },
+    "similar": {
+      "title": "Schon geschrieben",
+      "editMine": "Meinen Text bearbeiten",
+      "different": "Meiner ist anders"
+    },
+    "refused": {
+      "same_text": "Diesen Text gibt es schon.",
+      "text_empty": "Der Text ist zu kurz.",
+      "text_repeats": "Im Text wiederholen sich dieselben Wörter.",
+      "mostly_links": "Der Text besteht vor allem aus Links.",
+      "confirm_email": "Bestätige zuerst deine E-Mail-Adresse."
     }
   },
   "ui": {
@@ -1711,5 +1727,16 @@
     "what": "Du kannst die Website lesen, aber nichts schreiben oder veröffentlichen. In den Einstellungen kannst du deine Daten herunterladen oder das Konto löschen.",
     "contact": "Schreib uns",
     "hidden": "Die Administratoren haben das ausgeblendet, daher kann es nicht veröffentlicht werden. Schreib uns."
+  },
+  "memberLinks": {
+    "website": "Website",
+    "title": "Deine Links",
+    "hint": "Alle sehen sie in deinem Profil.",
+    "hidden": "Dein Profil ist privat, deshalb sieht sie niemand.",
+    "wrong": "Diese Adresse gehört nicht zu dem Dienst.",
+    "wrongWebsite": "Gib eine vollständige Adresse ein, die mit https:// beginnt.",
+    "show": "Unter meinen Artikeln zeigen",
+    "hide": "Unter meinen Artikeln ausblenden",
+    "edit": "Links bearbeiten"
   }
 }

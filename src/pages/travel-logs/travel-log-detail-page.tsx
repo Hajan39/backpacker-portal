@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { NativeSelect } from "@/components/ui/native-select";
 import { MemberAvatar } from "@/components/user/member-avatar";
+import { MemberLinks } from "@/components/user/member-links";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getTravelLogById } from "@/services/travel-logs/travel-logs-service";
 import { UserService } from "@/services/user/user-service";
@@ -203,7 +204,7 @@ const TravelLogDetailPage: React.FC = () => {
             )}
 
             {author && (
-              <div className="mt-6 border-t pt-6">
+              <div className="mt-6 border-t pt-6" data-testid="author-box">
                 <h2 className="mb-2 font-semibold text-lg">
                   {t("travelLogs.detail.author")}
                 </h2>
@@ -218,6 +219,12 @@ const TravelLogDetailPage: React.FC = () => {
                   />
                   {author.name}
                 </Link>
+                {author.profile_data?.links_under_stories && (
+                  <MemberLinks
+                    className="-ml-3 mt-1 flex flex-wrap"
+                    links={author.profile_data.social_media}
+                  />
+                )}
               </div>
             )}
           </div>

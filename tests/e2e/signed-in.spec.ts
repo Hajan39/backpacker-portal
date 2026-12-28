@@ -655,7 +655,7 @@ test("adds photos to a car, a story and the profile", async ({ browser }) => {
 
   await page.goto("/travel-logs/create");
   await page.locator("#travel-log-title").fill("Ring road");
-  await page.locator("#travel-log-content").fill("Ten days, one van.");
+  await page.locator("#travel-log-content").fill(`Ten days, one van. ${member.id}`);
   await page.locator('input[type="file"]').setInputFiles(PHOTO);
   await page.getByRole("button", { name: "Send for approval" }).click();
   await expect(page).toHaveURL(/\/user\/travel-logs$/);
@@ -808,7 +808,7 @@ test("keeps members to what is theirs, and lets them edit it", async ({
       .insert({
         user_id: author.id,
         title: "South Iceland",
-        content: "Rain.",
+        content: `Rain in the south. ${author.id}`,
         visibility: "PUBLIC",
       })
       .select("id")

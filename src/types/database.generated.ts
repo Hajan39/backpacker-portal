@@ -3923,6 +3923,17 @@ export type Database = {
           name: string;
         }[];
       };
+      admin_post_signals: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          amount: number;
+          id: string;
+          kind: string;
+          other_id: string;
+          other_title: string;
+          words: string[];
+        }[];
+      };
       admin_remove_photos: {
         Args: {
           p_id: string;
@@ -4383,6 +4394,10 @@ export type Database = {
           name: string;
         }[];
       };
+      note_story_writing: {
+        Args: { p_pasted: number; p_seconds?: number; p_story: string };
+        Returns: undefined;
+      };
       notify_member: {
         Args: {
           p_kind: string;
@@ -4716,6 +4731,16 @@ export type Database = {
       };
       settle_invites: { Args: Record<PropertyKey, never>; Returns: number };
       shared_trip: { Args: { p_secret: string }; Returns: Json };
+      similar_stories: {
+        Args: { p_except?: string; p_place?: string; p_title: string };
+        Returns: {
+          author_id: string;
+          id: string;
+          location: string;
+          mine: boolean;
+          title: string;
+        }[];
+      };
       stop_notification_emails: { Args: { p_token: string }; Returns: boolean };
       story_ratings: {
         Args: { p_logs: string[] };

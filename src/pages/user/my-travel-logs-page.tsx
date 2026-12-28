@@ -1,135 +1,107 @@
-import { useNavigate } from "@tanstack/react-router";
-import { Plus } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { NotebookPen, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { EmptyState } from "@/components/common/empty-state";
+import { ListItemSkeleton } from "@/components/common/list-skeletons";
+import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
-import { TravelLogsList } from "@/components/travel-logs/travel-logs-list";
+import { MyStoriesList } from "@/components/travel-logs/my-stories-list";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useConfirmDialog } from "@/hooks/use-dialog";
+import { getRatings } from "@/services/travel-logs/ratings-service";
 import {
   deleteTravelLog,
   getMyTravelLogs,
 } from "@/services/travel-logs/travel-logs-service";
+import { refresh } from "@/settings/refresh";
 import type { TravelLog } from "@/types/travel-logs";
 import { showError, showSuccess } from "@/utils/toast";
 
 const MyTravelLogsPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { currentUser } = useAuth();
-  const [logs, setLogs] = useState<TravelLog[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const confirm = useConfirmDialog();
-
-  useEffect(() => {
-    const loadLogs = async () => {
-      if (!currentUser) {
-        setLoading(false);
-        return;
-      }
-
-      try {
-        const data = await getMyTravelLogs(currentUser.id);
-        setLogs(data);
-      } catch (err) {
-        console.error("Error loading travel logs:", err);
-        setError(
-          t("travelLogs.errors.loadListFailed", "Failed to load travel logs")
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadLogs();
-  }, [currentUser, t]);
-
-  const handleEdit = (log: TravelLog) => {
-    navigate({ to: "/travel-logs/$logId/edit", params: { logId: log.id } });
-  };
+  const userId = currentUser?.id ?? "";
+  const { data, isError, refetch } = useQuery({
+    queryKey: ["travel-log", "mine", userId],
+    queryFn: () => getMyTravelLogs(userId),
+    enabled: Boolean(userId),
+  });
+  const published = (data ?? [])
+    .filter(({ visibility }) => visibility === "PUBLIC")
+    .map(({ id }) => id);
+  // The list is complete without the numbers, so it does not wait for them.
+  const { data: ratings } = useQuery({
+    queryKey: ["travel-log", "mine", "ratings", published],
+    queryFn: () => getRatings(published),
+    enabled: published.length > 0,
+  });
 
   const handleDelete = (log: TravelLog) => {
     confirm.setConfirmData({
-      title: t("travelLogs.delete.title", "Delete travel log?"),
-      description: t(
-        "travelLogs.delete.description",
-        "Are you sure you want to delete this travel log? This action cannot be undone."
-      ),
+      title: t("travelLogs.delete.title"),
+      description: t("travelLogs.delete.description"),
       variant: "destructive",
-      confirmLabel: t("common.delete", "Delete"),
+      confirmLabel: t("common.delete"),
       onConfirm: async () => {
         try {
           await deleteTravelLog(log.id);
-          setLogs((prev) => prev.filter((l) => l.id !== log.id));
-          showSuccess(
-            t("travelLogs.delete.success", "Travel log deleted successfully")
-          );
-        } catch (err) {
-          console.error("Error deleting travel log:", err);
-          showError(
-            t("travelLogs.delete.error", "Failed to delete travel log")
-          );
+          refresh(queryClient, "stories");
+          showSuccess(t("travelLogs.delete.success"));
+        } catch {
+          showError(t("travelLogs.delete.error"));
         }
       },
     });
     confirm.openDialog();
   };
 
-  if (!currentUser) {
-    return (
-      <PageLayout title={t("travelLogs.myTravelStories", "My Travel Stories")}>
-        <p className="text-center text-muted-foreground">
-          {t(
-            "travelLogs.loginToView",
-            "Please log in to view your travel stories"
-          )}
-        </p>
-      </PageLayout>
+  let list = <ListItemSkeleton height="h-28" />;
+  if (isError) {
+    list = <LoadFailed onRetry={() => void refetch()} />;
+  } else if (data?.length === 0) {
+    list = (
+      <EmptyState
+        action={{
+          label: t("travelLogs.write"),
+          onClick: () => navigate({ to: "/travel-logs/create" }),
+        }}
+        icon={NotebookPen}
+        title={t("travelLogs.emptyMyLogs")}
+      />
+    );
+  } else if (data) {
+    list = (
+      <MyStoriesList logs={data} onDelete={handleDelete} ratings={ratings} />
     );
   }
 
   return (
     <PageLayout
       action={
-        <Button
-          className="flex items-center gap-2"
-          onClick={() => navigate({ to: "/travel-logs/create" })}
-        >
-          <Plus className="h-5 w-5" />
-          {t("travelLogs.write")}
+        <Button asChild>
+          <Link to="/travel-logs/create">
+            <Plus aria-hidden="true" />
+            {t("travelLogs.write")}
+          </Link>
         </Button>
       }
       maxWidth="2xl"
-      title={t("travelLogs.myTravelStories", "My Travel Stories")}
+      title={t("travelLogs.myTravelStories")}
       useHeroMode={true}
     >
       <SEOHead
-        description="Manage your travel stories."
+        description={t("travelLogs.myTravelStories")}
         noIndex={true}
-        title={t("travelLogs.myTravelStories", "My Travel Stories")}
+        title={t("travelLogs.myTravelStories")}
       />
-      {error && (
-        <div className="mb-4 rounded-lg bg-danger-soft p-4 text-danger">
-          {error}
-        </div>
-      )}
-
-      <TravelLogsList
-        emptyMessage={t(
-          "travelLogs.emptyMyLogs",
-          "You haven't shared any travel stories yet. Share your first adventure!"
-        )}
-        loading={loading}
-        logs={logs}
-        onDelete={handleDelete}
-        onEdit={handleEdit}
-        showActions
-      />
-
+      {list}
       {confirm.confirmData && (
         <ConfirmDialog
           onOpenChange={confirm.closeDialog}

@@ -43,6 +43,43 @@ visibility `WAITING`, a tip has `waiting_since`; only the author and
 
 Administrators get one notification until they read it, not one for every text.
 
+### What the database refuses
+
+`private.check_story` (`20261230100500_articles.sql`) refuses a story sent for
+approval, with a reason for the author, when
+
+- the author did not confirm the e-mail address,
+- it is the 7th in an hour or 13th in a day (4th and 6th on the first day of an account),
+- it has less than 20 letters, repeats the same words or is mostly links,
+- it is nearly the same as a public story or another one of the author. The app
+  leads to that story.
+
+What a member saves only for themselves is not checked.
+
+### Signals
+
+A signal says why a waiting text may need more attention. It decides nothing, is not
+shown to the author and is counted when the page opens, not stored.
+
+| Signal | When |
+| --- | --- |
+| Similar text, similar title | Another story, public or waiting, shares much of the text, or the title and place |
+| Many links | More than three |
+| New account | Younger than seven days |
+| Pasted, written fast | Told by the browser of the author, so it can be missing or wrong. Many people write elsewhere and paste. Deleted when the story is published |
+| Phrases | At least three different set phrases that programs like, one more for every 2000 letters |
+
+Nothing recognises a text by a machine for sure. "Bez signálů" does not mean that a
+person wrote it, and a signal does not mean the opposite.
+
+The phrases are in `private.set_phrases()`; a new migration changes them. Sources:
+
+- Czech: partly [anti-ai-slop-cz](https://github.com/nowork-ai/anti-ai-slop-cz),
+  MIT License, Copyright (c) 2026 Filip Dřímalka.
+- English: partly [anti-ai-slop-writing](https://github.com/jalaalrd/anti-ai-slop-writing)
+  by jalaalrd, MIT according to its README.
+- The other 14 languages: our own short lists. No native speaker has checked them.
+
 ## Hiding
 
 The author gets a notification with the reason, can still see and edit the thing

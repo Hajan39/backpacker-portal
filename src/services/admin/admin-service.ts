@@ -258,6 +258,12 @@ export type WaitingPost = Functions["admin_waiting_posts"]["Returns"][number];
 export const getWaitingPosts = async () =>
   result(await supabase.rpc("admin_waiting_posts"));
 
+export type PostSignal = Functions["admin_post_signals"]["Returns"][number];
+
+/** Hints about what waits; a post without any is not in the list. */
+export const getPostSignals = async () =>
+  result(await supabase.rpc("admin_post_signals"));
+
 /** Publishes the post, or sends it back with a reason. */
 export async function decidePost(
   { type, id, seen }: Pick<WaitingPost, "type" | "id" | "seen">,

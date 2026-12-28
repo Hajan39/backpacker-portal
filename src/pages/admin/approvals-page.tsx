@@ -9,6 +9,7 @@ import {
   RETURN_REASONS,
 } from "@/components/admin/admin-texts";
 import { PhotoPicker } from "@/components/admin/photo-picker";
+import { PostSignals, usePostSignals } from "@/components/admin/post-signals";
 import { ReasonForm } from "@/components/admin/reason-form";
 import { StoryText } from "@/components/travel-logs/story-text";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +18,7 @@ import { Card } from "@/components/ui/card";
 import {
   decidePost,
   getWaitingPosts,
+  type PostSignal,
   type WaitingPost,
 } from "@/services/admin/admin-service";
 import { languageName, versionsOf } from "@/utils/story-versions";
@@ -27,7 +29,13 @@ const KINDS: Record<string, string> = {
   tip: "Tip k průvodci",
 };
 
-function Post({ post }: { post: WaitingPost }) {
+function Post({
+  post,
+  signals,
+}: {
+  post: WaitingPost;
+  signals?: PostSignal[];
+}) {
   const queryClient = useQueryClient();
   const [returning, setReturning] = useState(false);
   const decide = useMutation({
@@ -58,6 +66,7 @@ function Post({ post }: { post: WaitingPost }) {
           {post.location && `, ${post.location}`}
         </span>
       </div>
+      <PostSignals signals={signals} />
       <h2
         className="wrap-anywhere font-semibold text-xl"
         lang={post.language ?? undefined}
@@ -128,15 +137,21 @@ const ApprovalsPage: React.FC = () => {
     queryKey: ["admin-posts"],
     queryFn: getWaitingPosts,
   });
+  const { shown, signalsOf, controls } = usePostSignals(query.data ?? []);
   return (
     <AdminPage
       intro="Příběhy, články a tipy k průvodcům se na webu objeví, až je schválíte. Když autor něco změní, čeká text znovu."
       title="Ke schválení"
     >
       <ListState empty={query.data?.length === 0} query={query} />
+      {query.data && query.data.length > 0 && controls}
       <div className="space-y-6">
-        {query.data?.map((post) => (
-          <Post key={`${post.id}-${post.seen}`} post={post} />
+        {shown.map((post) => (
+          <Post
+            key={`${post.id}-${post.seen}`}
+            post={post}
+            signals={signalsOf(post)}
+          />
         ))}
       </div>
     </AdminPage>

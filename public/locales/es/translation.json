@@ -1214,7 +1214,8 @@
           "bio": "Biografía",
           "photo": "Foto de perfil",
           "preferences": "Preferencias de viaje",
-          "skills": "Habilidades y calificaciones"
+          "skills": "Habilidades y calificaciones",
+          "links": "Enlaces a tu sitio web y redes sociales, si los rellenas. Todos los ven en tu perfil público, y bajo tus artículos si lo activas"
         },
         "purpose": "Para ayudarte a conectarte con otros viajeros y encontrar oportunidades relevantes",
         "title": "Información del perfil"
@@ -1248,7 +1249,7 @@
           "trips": "Los viajes que planificas: las fechas, paradas, notas y costes que escribes, quién está en el plan y con qué rol, y quién cambió qué. Solo los ven las personas del plan, salvo que lo hagas público o crees un enlace; el enlace muestra una parte, termina solo y puedes terminarlo antes. El contacto de emergencia solo lo ves tú; pregunta a esa persona antes de añadirla. Todo se borra con el plan o con tu cuenta.",
           "questions": "Preguntas, respuestas y comentarios, que puede leer todo el mundo. Tu nombre se muestra solo si tu perfil es público. Las versiones anteriores de lo que cambiaste las veis tú y la moderación. Al eliminar tu cuenta se borran tus respuestas, comentarios y votos; una pregunta que otras personas respondieron queda solo con su título y sin tu nombre.",
           "experience": "Tu experiencia (viajes, trabajo, voluntariado, habilidades). Los demás ven cada sección solo cuando la activas y mientras tu perfil sea público. Los buscadores pueden guardar tu perfil solo si lo permites.",
-          "stories": "Historias, artículos y consejos de las guías. Un moderador los lee antes de publicarlos y después de cada cambio. Lo que guardas solo para ti no lo lee nadie más. Cuando valoras algo, los demás ven el número de valoraciones, no tu nombre."
+          "stories": "Historias, artículos y consejos de las guías. Un moderador los lee antes de publicarlos y después de cada cambio. Lo que guardas solo para ti no lo lee nadie más. Cuando valoras algo, los demás ven el número de valoraciones, no tu nombre. Comparamos los textos para encontrar copias. Tu navegador también nos dice cuánto tiempo has escrito y cuánto has pegado de una vez; solo lo ven los administradores y se borra cuando se publica el texto."
         },
         "purpose": "Para mostrarlo a los miembros indicados arriba. Puedes borrar tú estancias, opiniones y alertas; salvo el registro de los préstamos, todo desaparece con tu cuenta."
       }
@@ -1464,8 +1465,7 @@
     "uploadProfilePicture": "Haz clic en el icono para subir una foto de perfil",
     "badge": "Tu perfil",
     "loadError": "No se pudo cargar el perfil",
-    "notFound": "No se encontró el perfil de usuario",
-    "usernamePlaceholder": "usuario"
+    "notFound": "No se encontró el perfil de usuario"
   },
   "settings": {
     "badge": "Preferencias",
@@ -1651,16 +1651,20 @@
       "title": "Título",
       "titlePlaceholder": "ej., Mi aventura en Barcelona",
       "kind": "¿Qué escribes?",
-      "format": "## título, - lista",
       "language": "Idioma",
       "addLanguage": "Añadir otro idioma (opcional)",
       "removeLanguage": "Quitar esta versión",
       "approval": "Se publica tras la aprobación.",
       "editWarning": "Un texto modificado tiene que aprobarse de nuevo.",
       "send": "Enviar para aprobación",
-      "keep": "Guardar solo para mí"
+      "keep": "Guardar solo para mí",
+      "preview": "Vista previa",
+      "tools": {
+        "heading": "Título",
+        "list": "Lista",
+        "link": "Enlace"
+      }
     },
-    "loginToView": "Inicia sesión para ver tus historias de viaje",
     "myStories": "Mis historias",
     "myTravelStories": "Mis historias de viaje",
     "noStories": "Todavía no hay nada.",
@@ -1668,7 +1672,8 @@
     "visibility": {
       "private": "Privado",
       "public": "Público",
-      "waiting": "Pendiente de aprobación"
+      "waiting": "Pendiente de aprobación",
+      "returned": "Devuelto"
     },
     "noLogs": "No se encontraron relatos de viaje",
     "write": "Escribir algo",
@@ -1687,6 +1692,18 @@
       "question": "¿Te ha sido útil?",
       "up": "Útil",
       "down": "No es útil"
+    },
+    "similar": {
+      "title": "Ya escrito",
+      "editMine": "Editar mi texto",
+      "different": "El mío es distinto"
+    },
+    "refused": {
+      "same_text": "Este texto ya existe.",
+      "text_empty": "El texto es demasiado corto.",
+      "text_repeats": "En el texto se repiten las mismas palabras.",
+      "mostly_links": "El texto son sobre todo enlaces.",
+      "confirm_email": "Primero confirma tu correo electrónico."
     }
   },
   "ui": {
@@ -1955,5 +1972,16 @@
     "what": "Puedes leer el sitio, pero no escribir ni publicar nada. En los ajustes puedes descargar tus datos o eliminar la cuenta.",
     "contact": "Escríbenos",
     "hidden": "Los administradores han ocultado esto, así que no se puede publicar. Escríbenos."
+  },
+  "memberLinks": {
+    "website": "Sitio web",
+    "title": "Tus enlaces",
+    "hint": "Todos los ven en tu perfil.",
+    "hidden": "Tu perfil es privado, así que nadie los ve.",
+    "wrong": "Esta dirección no es de ese servicio.",
+    "wrongWebsite": "Escribe la dirección completa, empezando por https://.",
+    "show": "Mostrar bajo mis artículos",
+    "hide": "Ocultar bajo mis artículos",
+    "edit": "Editar enlaces"
   }
 }

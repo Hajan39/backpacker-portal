@@ -1224,8 +1224,7 @@
     "uploadProfilePicture": "Kliknij ikonę, aby dodać zdjęcie profilowe",
     "badge": "Twój profil",
     "loadError": "Nie udało się wczytać profilu",
-    "notFound": "Nie znaleziono profilu użytkownika",
-    "usernamePlaceholder": "nazwa_uzytkownika"
+    "notFound": "Nie znaleziono profilu użytkownika"
   },
   "settings": {
     "badge": "Preferencje",
@@ -1413,16 +1412,20 @@
       "title": "Tytuł",
       "titlePlaceholder": "np. Moja przygoda na Islandii",
       "kind": "Co piszesz?",
-      "format": "## nagłówek, - lista",
       "language": "Język",
       "addLanguage": "Dodaj inny język (nieobowiązkowo)",
       "removeLanguage": "Usuń tę wersję",
       "approval": "Pojawi się po zatwierdzeniu.",
       "editWarning": "Zmieniony tekst trzeba zatwierdzić ponownie.",
       "send": "Wyślij do zatwierdzenia",
-      "keep": "Zapisz tylko dla mnie"
+      "keep": "Zapisz tylko dla mnie",
+      "preview": "Podgląd",
+      "tools": {
+        "heading": "Nagłówek",
+        "list": "Lista",
+        "link": "Link"
+      }
     },
-    "loginToView": "Zaloguj się, aby zobaczyć swoje historie z podróży",
     "myStories": "Moje historie",
     "myTravelStories": "Moje historie z podróży",
     "noStories": "Na razie nic tu nie ma.",
@@ -1430,7 +1433,8 @@
     "visibility": {
       "private": "Prywatne",
       "public": "Publiczne",
-      "waiting": "Czeka na zatwierdzenie"
+      "waiting": "Czeka na zatwierdzenie",
+      "returned": "Odesłane"
     },
     "noLogs": "Nie znaleziono relacji z podróży",
     "write": "Napisz coś",
@@ -1449,6 +1453,18 @@
       "question": "Czy to było przydatne?",
       "up": "Przydatne",
       "down": "Nieprzydatne"
+    },
+    "similar": {
+      "title": "Już napisane",
+      "editMine": "Edytuj mój tekst",
+      "different": "Mój jest inny"
+    },
+    "refused": {
+      "same_text": "Ten tekst już istnieje.",
+      "text_empty": "Tekst jest za krótki.",
+      "text_repeats": "W tekście powtarzają się te same słowa.",
+      "mostly_links": "Tekst składa się głównie z linków.",
+      "confirm_email": "Najpierw potwierdź swój adres e-mail."
     }
   },
   "ui": {
@@ -1717,5 +1733,16 @@
     "what": "Możesz czytać stronę, ale nie możesz pisać ani publikować. W ustawieniach pobierzesz swoje dane lub usuniesz konto.",
     "contact": "Napisz do nas",
     "hidden": "Administratorzy to ukryli, więc nie można tego opublikować. Napisz do nas."
+  },
+  "memberLinks": {
+    "website": "Strona internetowa",
+    "title": "Twoje linki",
+    "hint": "Wszyscy widzą je na twoim profilu.",
+    "hidden": "Twój profil jest prywatny, więc nikt ich nie widzi.",
+    "wrong": "Ten adres nie należy do tego serwisu.",
+    "wrongWebsite": "Wpisz pełny adres zaczynający się od https://.",
+    "show": "Pokaż pod moimi artykułami",
+    "hide": "Ukryj pod moimi artykułami",
+    "edit": "Edytuj linki"
   }
 }

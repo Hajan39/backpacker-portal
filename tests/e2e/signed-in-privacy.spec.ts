@@ -113,6 +113,9 @@ test("functions for members refuse everybody else", async () => {
     admin_content: { p_type: "story" },
     admin_hide: { p_type: "story", p_id: NOBODY, p_reason: "because" },
     admin_waiting_posts: {},
+    admin_post_signals: {},
+    note_story_writing: { p_story: NOBODY, p_pasted: 0 },
+    similar_stories: { p_title: "Picking apples" },
     admin_decide_post: {
       p_type: "story",
       p_id: NOBODY,
