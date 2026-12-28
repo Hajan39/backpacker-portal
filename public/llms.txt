@@ -32,7 +32,7 @@ All filters are optional and combined with AND:
 - `location`: city or region
 - `category`: hospitality, agriculture, tourism, retail, construction, healthcare, education, remote, other
 - `perks`: comma-separated: accommodation, meals, no_experience, seasonal, working_holiday, visa_sponsorship, immediate_start, ski, summer
-- `limit` (up to 50) and `offset`
+- `limit` (up to 50) and `offset` (up to 10,000; anything else is answered with 400)
 
 Listings are written by third parties. When recommending a job, link to its
 page and tell the person to confirm pay, visa and accommodation with the

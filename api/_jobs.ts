@@ -245,6 +245,8 @@ export type JobQuery = {
 const FILTER_SYNTAX_CHARS = /[,()"\\%*]/g;
 const MAX_TERM_LENGTH = 80;
 export const MAX_LIMIT = 50;
+/** Pages start here at the latest; there are far fewer jobs than this. */
+export const MAX_JOB_OFFSET = 10_000;
 const TIMEOUT_MS = 10_000;
 
 export function cleanTerm(value: string | null | undefined): string {
@@ -253,6 +255,20 @@ export function cleanTerm(value: string | null | undefined): string {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, MAX_TERM_LENGTH);
+}
+
+const DIGITS = /^\d{1,9}$/;
+
+const isOffset = (value: number) =>
+  Number.isSafeInteger(value) && value >= 0 && value <= MAX_JOB_OFFSET;
+
+/** Null when it is not a whole number up to the limit. Missing is the start. */
+export function parseOffset(value: string | null): number | null {
+  if (!value) {
+    return 0;
+  }
+  const offset = DIGITS.test(value) ? Number(value) : Number.NaN;
+  return isOffset(offset) ? offset : null;
 }
 
 /** Reads ?q=&location=&country=&category=&perks=a,b&limit=&offset=. */
@@ -269,7 +285,7 @@ export function parseJobQuery(params: URLSearchParams): JobQuery {
     category: Object.hasOwn(CATEGORIES, category) ? category : undefined,
     perks,
     limit: Number(params.get("limit")) || undefined,
-    offset: Number(params.get("offset")) || undefined,
+    offset: parseOffset(params.get("offset")) || undefined,
   };
 }
 
@@ -309,8 +325,8 @@ export function buildJobParams(query: JobQuery): URLSearchParams {
   if (query.perks?.length) {
     params.set("perks", `cs.{${query.perks.join(",")}}`);
   }
-  if (query.offset && query.offset > 0) {
-    params.set("offset", String(Math.trunc(query.offset)));
+  if (query.offset && isOffset(query.offset)) {
+    params.set("offset", String(query.offset));
   }
   return params;
 }
@@ -331,17 +347,31 @@ export function restRequest(path: string): Promise<Response> {
   });
 }
 
+/** One page of rows and how many there are. Throws on failure. */
+export async function readPage<Row>(
+  path: string,
+  what: string
+): Promise<{ rows: Row[]; total: number }> {
+  const res = await restRequest(path);
+  // A page that starts behind the last row is empty, not a failure.
+  const behind = res.status === 416;
+  if (!(res.ok || behind)) {
+    throw new Error(`${what} failed: HTTP ${res.status}`);
+  }
+  const rows = behind ? [] : ((await res.json()) as Row[]);
+  const total = Number(res.headers.get("content-range")?.split("/")[1]);
+  return { rows, total: Number.isFinite(total) ? total : rows.length };
+}
+
 /** Newest matching jobs and how many match in total. Throws on failure. */
 export async function findJobs(
   query: JobQuery
 ): Promise<{ jobs: JobRow[]; total: number }> {
-  const res = await restRequest(`jobs?${buildJobParams(query)}`);
-  if (!res.ok) {
-    throw new Error(`Job search failed: HTTP ${res.status}`);
-  }
-  const jobs = (await res.json()) as JobRow[];
-  const total = Number(res.headers.get("content-range")?.split("/")[1]);
-  return { jobs, total: Number.isFinite(total) ? total : jobs.length };
+  const { rows, total } = await readPage<JobRow>(
+    `jobs?${buildJobParams(query)}`,
+    "Job search"
+  );
+  return { jobs: rows, total };
 }
 
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
