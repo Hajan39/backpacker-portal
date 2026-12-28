@@ -68,6 +68,25 @@ type Functions = {
       created_at: string;
     }[];
   };
+  similar_stories: {
+    Returns: {
+      id: string;
+      title: string;
+      location: string | null;
+      mine: boolean;
+      author_id: string | null;
+    }[];
+  };
+  admin_post_signals: {
+    Returns: {
+      id: string;
+      kind: string;
+      amount: number;
+      words: string[] | null;
+      other_id: string | null;
+      other_title: string | null;
+    }[];
+  };
   admin_members: {
     Returns: {
       id: string;

@@ -1223,8 +1223,7 @@
     "uploadProfilePicture": "Clique no ícone para enviar uma foto de perfil",
     "badge": "Seu perfil",
     "loadError": "Não foi possível carregar o perfil",
-    "notFound": "Perfil de usuário não encontrado",
-    "usernamePlaceholder": "usuario"
+    "notFound": "Perfil de usuário não encontrado"
   },
   "settings": {
     "badge": "Preferências",
@@ -1408,16 +1407,20 @@
       "title": "Título",
       "titlePlaceholder": "ex.: Minha aventura na Islândia",
       "kind": "O que está a escrever?",
-      "format": "## título, - lista",
       "language": "Idioma",
       "addLanguage": "Adicionar outro idioma (opcional)",
       "removeLanguage": "Remover esta versão",
       "approval": "Publicado após aprovação.",
       "editWarning": "Um texto alterado tem de ser aprovado de novo.",
       "send": "Enviar para aprovação",
-      "keep": "Guardar só para mim"
+      "keep": "Guardar só para mim",
+      "preview": "Pré-visualização",
+      "tools": {
+        "heading": "Título",
+        "list": "Lista",
+        "link": "Link"
+      }
     },
-    "loginToView": "Entre para ver suas histórias de viagem",
     "myStories": "Minhas histórias",
     "myTravelStories": "Minhas histórias de viagem",
     "noStories": "Ainda não há nada aqui.",
@@ -1425,7 +1428,8 @@
     "visibility": {
       "private": "Privado",
       "public": "Público",
-      "waiting": "À espera de aprovação"
+      "waiting": "À espera de aprovação",
+      "returned": "Devolvido"
     },
     "noLogs": "Nenhum relato de viagem encontrado",
     "write": "Escrever algo",
@@ -1444,6 +1448,18 @@
       "question": "Foi útil?",
       "up": "Útil",
       "down": "Não foi útil"
+    },
+    "similar": {
+      "title": "Já escrito",
+      "editMine": "Editar o meu texto",
+      "different": "O meu é diferente"
+    },
+    "refused": {
+      "same_text": "Este texto já existe.",
+      "text_empty": "O texto é demasiado curto.",
+      "text_repeats": "As mesmas palavras repetem-se no texto.",
+      "mostly_links": "O texto é quase só links.",
+      "confirm_email": "Confirma primeiro o teu e-mail."
     }
   },
   "ui": {
@@ -1721,5 +1737,16 @@
     "required": "Preencha este campo.",
     "wholeNumber": "Digite um número inteiro, 0 ou mais.",
     "yes": "Sim"
+  },
+  "memberLinks": {
+    "website": "Site",
+    "title": "Os teus links",
+    "hint": "Todos os veem no teu perfil.",
+    "hidden": "O teu perfil é privado, por isso ninguém os vê.",
+    "wrong": "Este endereço não pertence ao serviço.",
+    "wrongWebsite": "Escreve um endereço completo que comece por https://.",
+    "show": "Mostrar nos meus artigos",
+    "hide": "Ocultar nos meus artigos",
+    "edit": "Editar links"
   }
 }

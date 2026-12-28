@@ -45,6 +45,7 @@ table and in the list in the first of them.
 | `change_rental_days` | members | Rental, days, terms | Changes a waiting request | Caller is the borrower | OK |
 | `create_report` | members | Kind and id of a thing, reason, words | Writes a report with a copy of the thing; true, or false when it was reported already | Caller has a profile, does not own the thing; 10 an hour, 20 a day; the reporter gets nothing of the copy | OK |
 | `admin_overview`, `admin_members`, `admin_member`, `admin_content`, `admin_messages`, `admin_feedback`, `admin_history` | members | Filters, a member id | What the pages in `/admin` show; never messages, private stories or plans; the e-mail only for one member | `private.require_admin()` | OK |
+| `admin_post_signals` | members | – | Hints about the posts that wait, with a reason for each | `private.require_admin()`; private texts of others are left out | OK |
 | `admin_waiting_posts`, `admin_decide_post` | members | Nothing; kind, id, time it was read, decision, reason | Posts that wait; publishes one or sends it back | `private.require_admin()`; refused when the post changed since; written into the log | OK |
 | `admin_faq`, `admin_save_faq`, `admin_set_faq`, `admin_move_faq` | members | Texts, id, time it was read, action | Reads, adds, changes, publishes, hides, orders and deletes the added frequent questions | `private.require_admin()`; refused when the question changed since; written into the log | OK |
 | `story_ratings` | everybody | Up to 100 story ids | Numbers of thumbs up and down, never who gave them | The story is public | OK |
@@ -67,6 +68,8 @@ table and in the list in the first of them.
 | `save_plan_budget` | members | Plan, the time the budget was read, currency, amounts, texts | The budget of a plan | Only the owner; refused when it changed meanwhile; 60 an hour | OK |
 | `set_plan_ride` | members | Plan, ride, whether links show it, or nothing to take it off | A ride on a plan | Only the owner; a new one only when it is to come and the owner may see it; at most 20 | OK |
 | `shared_trip` | everybody | Secret of a read-only link | Title, dates, destinations, notes, stops, name of the owner; budget and rides the owner chose for links | Same kind of secret; no costs, links, people, emergency contact, how people settle, who drives or notes of rides; nothing when the plan is hidden or its owner blocked | OK |
+| `note_story_writing` | members | Story, seconds, letters pasted | Keeps how an own story was written, for the administrator | `auth.uid()` wrote it and it is not public; a hint only, deleted when the story is published | OK |
+| `similar_stories` | members | Title, place, a story to leave out | At most three stories on the same subject | Public ones and the caller's own; nothing of others that waits or is private; the id of an author only when the caller may see the profile | OK |
 | `accept_answer`, `vote_answer` | members | Question, answer | Marks the answer | Only who asked, never one's own answer; one vote per member, none from an account of today | OK |
 | `save_question`, `save_answer`, `save_question_comment`, `delete_question_post` | members | Texts, ids | Writes, changes or deletes own posts | `auth.uid()`; limits per hour and day, links, repeated texts; not between members who blocked each other | OK |
 | `delete_my_account` | members | – | Deletes the caller | `auth.uid()`; no open rental | OK |
@@ -135,6 +138,10 @@ built from the repository; all are in order.
 | `private.hide_item`, `private.restore_item` | Takes a thing off the site and returns it, with a log entry and a message | `admin_hide`, `admin_restore`, `decide_report`, `admin_block_member`, `private.lift_block` |
 | `private.waiting_posts` | Lists stories, articles and tips nobody approved yet, without those of blocked members | `admin_overview`, `admin_waiting_posts`, `admin_decide_post` |
 | `private.story_waits`, `private.tip_waits` | Triggers: what a member publishes or changes waits for approval | Writes to `travel_logs` and `question_answers` |
+| `private.check_story` | Trigger: refuses a story that is empty, repeated, mostly links or a copy, and too many of them | Writes to `travel_logs` |
+| `private.same_story` | Finds a public or own story with nearly the same text | `private.check_story` |
+| `private.keep_story_texts` | Trigger: keeps the samples that texts are compared by | Writes to `travel_logs` |
+| `private.check_member_links` | Trigger: a link of a member leads to the service it names | Writes to `users` |
 | `private.one_thumb` | Trigger: one thumb for each member, only for a public story of somebody else | Writes to `travel_log_reactions` |
 | `private.tell_admins_about_post` | Trigger: one unread notification for each administrator | The same two tables |
 | `private.lift_block` | Ends a block and returns what it hid | `admin_unblock_member`, `run_admin_schedule` |

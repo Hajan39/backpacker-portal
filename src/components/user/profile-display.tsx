@@ -1,12 +1,13 @@
 import { useUser } from "@contexts/user/user-context";
 import { Button } from "@ui/button";
-import { Facebook, Instagram, Linkedin, MapPin, Pencil } from "lucide-react";
+import { MapPin, Pencil } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { formatDate } from "@/utils/format-date";
-import { socialLink } from "@/utils/social-link";
+import { shownLinks } from "@/utils/social-link";
+import { MemberLinks } from "./member-links";
 
 type ProfileDisplayProps = {
   onEdit?: () => void;
@@ -211,59 +212,15 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
         )}
 
       {/* Social Media */}
-      {(profile.profile_data?.social_media?.instagram ||
-        profile.profile_data?.social_media?.facebook ||
-        profile.profile_data?.social_media?.linkedin) && (
+      {shownLinks(profile.profile_data?.social_media).length > 0 && (
         <div className="rounded-lg border border-border bg-card p-6">
-          <h2 className="mb-4 font-semibold text-foreground text-lg">
+          <h2 className="mb-2 font-semibold text-foreground text-lg">
             {t("profile.socialMedia")}
           </h2>
-          <div className="space-y-3">
-            {profile.profile_data?.social_media?.instagram && (
-              <a
-                className="flex items-center text-accent hover:text-accent"
-                href={socialLink(
-                  "instagram",
-                  profile.profile_data.social_media.instagram
-                )}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Instagram className="mr-2 h-5 w-5" />@
-                {profile.profile_data?.social_media?.instagram.replace("@", "")}
-              </a>
-            )}
-
-            {profile.profile_data?.social_media?.facebook && (
-              <a
-                className="flex items-center text-primary hover:text-primary"
-                href={socialLink(
-                  "facebook",
-                  profile.profile_data.social_media.facebook
-                )}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Facebook className="mr-2 h-5 w-5" />
-                Facebook
-              </a>
-            )}
-
-            {profile.profile_data?.social_media?.linkedin && (
-              <a
-                className="flex items-center text-primary hover:text-primary"
-                href={socialLink(
-                  "linkedin",
-                  profile.profile_data.social_media.linkedin
-                )}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Linkedin className="mr-2 h-5 w-5" />
-                LinkedIn
-              </a>
-            )}
-          </div>
+          <MemberLinks
+            className="-ml-3 flex flex-wrap"
+            links={profile.profile_data?.social_media}
+          />
         </div>
       )}
 

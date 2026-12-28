@@ -1,6 +1,15 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { Plus, X } from "lucide-react";
-import { type FormEvent, lazy, Suspense, useId, useState } from "react";
+import {
+  type FormEvent,
+  lazy,
+  type ReactNode,
+  Suspense,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { DataNote } from "@/components/common/data-note";
 import { ErrorMessage } from "@/components/common/error-message";
@@ -9,17 +18,23 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Segmented, SegmentedItem } from "@/components/ui/segmented";
-import { Textarea } from "@/components/ui/textarea";
 import { clearDraft, saveDraft, useDraft } from "@/hooks/use-draft";
 import { uploadPhotos } from "@/services/photos-service";
 import {
   createTravelLog,
   updateTravelLog,
 } from "@/services/travel-logs/travel-logs-service";
+import {
+  noteStoryWriting,
+  storyRefusal,
+} from "@/services/travel-logs/writing-service";
 import { refresh } from "@/settings/refresh";
 import type { TravelLog, TravelLogKind } from "@/types/travel-logs";
 import { languageOptions, versionsOf } from "@/utils/story-versions";
 import { showSuccess } from "@/utils/toast";
+import { AuthorLinks } from "./author-links";
+import { SimilarStories } from "./similar-stories";
+import { StoryEditor } from "./story-editor";
 
 const ImageGalleryUpload = lazy(() =>
   import("@/components/forms/image-gallery-upload").then((m) => ({
@@ -31,18 +46,34 @@ const MAX_PHOTOS = 10;
 const MAX_VERSIONS = 3;
 const MAX_TITLE = 200;
 const MAX_TEXT = 20_000;
-const DRAFT = "story";
+/** A longer pause between two letters is not writing. */
+const PAUSE_SECONDS = 60;
 const KINDS = ["story", "article"] as const;
 
+const REFUSED: Record<string, string> = {
+  limit: "auth.errors.rateLimit",
+  same_text: "travelLogs.refused.same_text",
+  text_empty: "travelLogs.refused.text_empty",
+  text_repeats: "travelLogs.refused.text_repeats",
+  mostly_links: "travelLogs.refused.mostly_links",
+  confirm_email: "travelLogs.refused.confirm_email",
+};
+
 type Version = { language: string; title: string; content: string };
+/** Seconds spent writing and the most letters pasted at once. */
+type Pace = { seconds: number; pasted: number };
 type Values = Version & {
+  pace: Pace;
   kind: TravelLogKind;
   location: string;
   photos: string[];
   versions: Version[];
 };
 
+const NO_PACE: Pace = { seconds: 0, pasted: 0 };
+
 const valuesOf = (log: TravelLog, language: string): Values => ({
+  pace: NO_PACE,
   kind: log.kind as TravelLogKind,
   title: log.title,
   content: log.content ?? "",
@@ -61,9 +92,19 @@ type VersionFieldsProps = {
   /** Languages of the other versions. */
   taken: string[];
   onChange: (change: Partial<Version>) => void;
+  onPaste: (letters: number) => void;
+  /** Shown under the title. */
+  children?: ReactNode;
 };
 
-function VersionFields({ id, value, taken, onChange }: VersionFieldsProps) {
+function VersionFields({
+  id,
+  value,
+  taken,
+  onChange,
+  onPaste,
+  children,
+}: VersionFieldsProps) {
   const { t, i18n } = useTranslation();
   const languages = languageOptions(i18n.resolvedLanguage ?? "en").filter(
     ({ code }) => !taken.includes(code)
@@ -98,19 +139,16 @@ function VersionFields({ id, value, taken, onChange }: VersionFieldsProps) {
           value={value.title}
         />
       </div>
-      <div className="space-y-1.5">
-        <Label htmlFor={`${id}-content`}>{t("travelLogs.form.story")} *</Label>
-        <Textarea
-          aria-describedby="travel-log-format"
-          id={`${id}-content`}
-          lang={value.language}
-          maxLength={MAX_TEXT}
-          onChange={(event) => onChange({ content: event.target.value })}
-          required
-          rows={12}
-          value={value.content}
-        />
-      </div>
+      {children}
+      <StoryEditor
+        id={id}
+        lang={value.language}
+        maxLength={MAX_TEXT}
+        onChange={(content) => onChange({ content })}
+        onPaste={onPaste}
+        title={value.title}
+        value={value.content}
+      />
     </>
   );
 }
@@ -134,32 +172,50 @@ export function TravelLogForm({
   const { t, i18n } = useTranslation();
   const formId = useId();
   const language = i18n.resolvedLanguage ?? "en";
-  const draft = useDraft<Values>(log ? undefined : DRAFT, userId);
+  // A changed story keeps its own draft, until somebody saves another version of it.
+  const [name] = useState(() =>
+    log ? `story:${log.id}:${log.updated_at}` : "story"
+  );
+  const draft = useDraft<Values>(name, userId);
+  const lastLetter = useRef(0);
   const [files, setFiles] = useState<File[]>([]);
   const [missing, setMissing] = useState<string | null>(null);
   // Read once: the page loads the story again when the session is renewed, and
   // what the author has typed meanwhile must stay.
-  const [values, setValues] = useState<Values>(() =>
-    log
+  const [values, setValues] = useState<Values>(() => ({
+    ...(log
       ? valuesOf(log, language)
       : {
-          kind: "story",
+          pace: NO_PACE,
+          kind: "story" as const,
           title: "",
           content: "",
           language,
           location: "",
           photos: [],
           versions: [],
-          ...draft,
-        }
-  );
+        }),
+    ...draft,
+  }));
 
-  const change = (next: Partial<Values>) => {
-    const all = { ...values, ...next };
+  const keep = (all: Values) => {
     setValues(all);
-    if (!log) {
-      saveDraft(DRAFT, userId, all);
-    }
+    saveDraft(name, userId, all);
+  };
+  const change = (next: Partial<Values>) => {
+    const now = Date.now();
+    const pause = (now - lastLetter.current) / 1000;
+    lastLetter.current = now;
+    const { seconds, pasted } = values.pace;
+    keep({
+      ...values,
+      pace: { seconds: seconds + (pause < PAUSE_SECONDS ? pause : 0), pasted },
+      ...next,
+    });
+  };
+  const paste = (letters: number) => {
+    const { seconds, pasted } = values.pace;
+    keep({ ...values, pace: { seconds, pasted: Math.max(pasted, letters) } });
   };
   const changeVersion = (index: number, next: Partial<Version>) =>
     change({
@@ -191,8 +247,14 @@ export function TravelLogForm({
         : createTravelLog({ ...data, user_id: userId });
     },
     onSuccess: (saved) => {
-      if (!log) {
-        clearDraft(DRAFT, userId);
+      clearDraft(name, userId);
+      if (saved.visibility === "WAITING") {
+        // The story is saved whether or not this arrives.
+        void noteStoryWriting(saved.id, {
+          pasted: values.pace.pasted,
+          // Of a changed story only the last part was seen.
+          seconds: log ? undefined : values.pace.seconds,
+        });
       }
       refresh(queryClient, "stories");
       if (saved.visibility !== "PUBLIC") {
@@ -224,15 +286,12 @@ export function TravelLogForm({
     save.mutate(submitter?.getAttribute("value") !== "keep");
   };
 
-  const problem =
-    missing ??
-    (save.isError
-      ? t(
-          log
-            ? "travelLogs.errors.updateFailed"
-            : "travelLogs.errors.createFailed"
-        )
-      : null);
+  const failed = log
+    ? "travelLogs.errors.updateFailed"
+    : "travelLogs.errors.createFailed";
+  const refusal = save.isError ? storyRefusal(save.error) : null;
+  const refused = refusal && t(REFUSED[refusal.key] ?? failed);
+  const problem = missing ?? refused;
 
   return (
     <form className="space-y-6" onSubmit={submit}>
@@ -256,12 +315,16 @@ export function TravelLogForm({
       <VersionFields
         id="travel-log"
         onChange={change}
+        onPaste={paste}
         taken={values.versions.map((version) => version.language)}
         value={values}
-      />
-      <p className="text-muted-foreground text-sm" id="travel-log-format">
-        {t("travelLogs.form.format")}
-      </p>
+      >
+        <SimilarStories
+          except={log?.id}
+          place={values.location}
+          title={values.title}
+        />
+      </VersionFields>
 
       {values.versions.map((version, index) => (
         <div
@@ -271,6 +334,7 @@ export function TravelLogForm({
           <VersionFields
             id={`travel-log-${index}`}
             onChange={(next) => changeVersion(index, next)}
+            onPaste={paste}
             taken={used.filter((code) => code !== version.language)}
             value={version}
           />
@@ -347,7 +411,32 @@ export function TravelLogForm({
         </Suspense>
       </div>
 
-      {problem && <ErrorMessage message={problem} />}
+      <AuthorLinks />
+
+      {problem && (
+        <div className="space-y-2">
+          <ErrorMessage message={problem} />
+          {!missing && refusal?.existing && (
+            <Button asChild variant="outline">
+              <Link
+                params={{ logId: refusal.existing.id }}
+                target={refusal.existing.mine ? undefined : "_blank"}
+                to={
+                  refusal.existing.mine
+                    ? "/travel-logs/$logId/edit"
+                    : "/travel-logs/$logId"
+                }
+              >
+                {t(
+                  refusal.existing.mine
+                    ? "travelLogs.similar.editMine"
+                    : "travelLogs.card.readMore"
+                )}
+              </Link>
+            </Button>
+          )}
+        </div>
+      )}
 
       <DataNote>
         {t(
@@ -370,9 +459,7 @@ export function TravelLogForm({
         </Button>
         <Button
           onClick={() => {
-            if (!log) {
-              clearDraft(DRAFT, userId);
-            }
+            clearDraft(name, userId);
             onCancel();
           }}
           type="button"

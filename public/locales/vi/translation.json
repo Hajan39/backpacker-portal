@@ -1221,8 +1221,7 @@
     "uploadProfilePicture": "Nhấp vào biểu tượng để tải ảnh đại diện lên",
     "badge": "Hồ sơ của bạn",
     "loadError": "Không tải được hồ sơ",
-    "notFound": "Không tìm thấy hồ sơ người dùng",
-    "usernamePlaceholder": "tennguoidung"
+    "notFound": "Không tìm thấy hồ sơ người dùng"
   },
   "settings": {
     "badge": "Tùy chọn",
@@ -1405,16 +1404,20 @@
       "title": "Tiêu đề",
       "titlePlaceholder": "vd: Chuyến phiêu lưu của tôi ở Iceland",
       "kind": "Bạn viết gì?",
-      "format": "## tiêu đề, - danh sách",
       "language": "Ngôn ngữ",
       "addLanguage": "Thêm ngôn ngữ khác (không bắt buộc)",
       "removeLanguage": "Xóa bản này",
       "approval": "Đăng sau khi được duyệt.",
       "editWarning": "Bài đã sửa phải được duyệt lại.",
       "send": "Gửi để duyệt",
-      "keep": "Chỉ lưu cho tôi"
+      "keep": "Chỉ lưu cho tôi",
+      "preview": "Xem trước",
+      "tools": {
+        "heading": "Tiêu đề",
+        "list": "Danh sách",
+        "link": "Liên kết"
+      }
     },
-    "loginToView": "Vui lòng đăng nhập để xem câu chuyện du lịch của bạn",
     "myStories": "Chuyện của tôi",
     "myTravelStories": "Câu chuyện du lịch của tôi",
     "noStories": "Chưa có gì ở đây.",
@@ -1422,7 +1425,8 @@
     "visibility": {
       "private": "Riêng tư",
       "public": "Công khai",
-      "waiting": "Đang chờ duyệt"
+      "waiting": "Đang chờ duyệt",
+      "returned": "Đã trả lại"
     },
     "noLogs": "Không tìm thấy nhật ký du lịch",
     "write": "Viết bài",
@@ -1441,6 +1445,18 @@
       "question": "Bài này có ích không?",
       "up": "Có ích",
       "down": "Không có ích"
+    },
+    "similar": {
+      "title": "Đã có bài viết",
+      "editMine": "Sửa bài của tôi",
+      "different": "Bài của tôi khác"
+    },
+    "refused": {
+      "same_text": "Bài viết này đã có rồi.",
+      "text_empty": "Bài viết quá ngắn.",
+      "text_repeats": "Các từ giống nhau lặp lại trong bài.",
+      "mostly_links": "Bài viết chủ yếu là liên kết.",
+      "confirm_email": "Hãy xác nhận địa chỉ email trước."
     }
   },
   "ui": {
@@ -1718,5 +1734,16 @@
     "required": "Hãy điền mục này.",
     "wholeNumber": "Nhập số nguyên từ 0 trở lên.",
     "yes": "Có"
+  },
+  "memberLinks": {
+    "website": "Trang web",
+    "title": "Liên kết của bạn",
+    "hint": "Mọi người đều thấy trên hồ sơ của bạn.",
+    "hidden": "Hồ sơ của bạn ở chế độ riêng tư nên không ai thấy.",
+    "wrong": "Địa chỉ này không thuộc dịch vụ đó.",
+    "wrongWebsite": "Nhập địa chỉ đầy đủ bắt đầu bằng https://.",
+    "show": "Hiện dưới bài viết của tôi",
+    "hide": "Ẩn dưới bài viết của tôi",
+    "edit": "Sửa liên kết"
   }
 }

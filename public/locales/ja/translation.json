@@ -1221,8 +1221,7 @@
     "uploadProfilePicture": "アイコンをクリックしてプロフィール写真をアップロード",
     "badge": "あなたのプロフィール",
     "loadError": "プロフィールを読み込めませんでした",
-    "notFound": "ユーザープロフィールが見つかりません",
-    "usernamePlaceholder": "ユーザー名"
+    "notFound": "ユーザープロフィールが見つかりません"
   },
   "settings": {
     "badge": "各種設定",
@@ -1405,16 +1404,20 @@
       "title": "タイトル",
       "titlePlaceholder": "例：アイスランドでの冒険",
       "kind": "何を書きますか？",
-      "format": "## 見出し、- リスト",
       "language": "言語",
       "addLanguage": "別の言語を追加（任意）",
       "removeLanguage": "この版を削除",
       "approval": "承認後に公開します。",
       "editWarning": "変更した文章は再度承認が必要です。",
       "send": "承認を依頼する",
-      "keep": "自分だけに保存"
+      "keep": "自分だけに保存",
+      "preview": "プレビュー",
+      "tools": {
+        "heading": "見出し",
+        "list": "リスト",
+        "link": "リンク"
+      }
     },
-    "loginToView": "旅の物語を見るにはログインしてください",
     "myStories": "マイストーリー",
     "myTravelStories": "自分の旅の物語",
     "noStories": "まだ何もありません。",
@@ -1422,7 +1425,8 @@
     "visibility": {
       "private": "非公開",
       "public": "公開",
-      "waiting": "承認待ち"
+      "waiting": "承認待ち",
+      "returned": "差し戻し"
     },
     "noLogs": "旅行記が見つかりません",
     "write": "投稿を書く",
@@ -1441,6 +1445,18 @@
       "question": "役に立ちましたか？",
       "up": "役に立った",
       "down": "役に立たなかった"
+    },
+    "similar": {
+      "title": "すでにある記事",
+      "editMine": "自分の文章を編集",
+      "different": "内容が違う"
+    },
+    "refused": {
+      "same_text": "この文章はすでにあります。",
+      "text_empty": "文章が短すぎます。",
+      "text_repeats": "同じ言葉が繰り返されています。",
+      "mostly_links": "文章のほとんどがリンクです。",
+      "confirm_email": "先にメールアドレスを確認してください。"
     }
   },
   "ui": {
@@ -1718,5 +1734,16 @@
     "required": "入力してください。",
     "wholeNumber": "0以上の整数を入力してください。",
     "yes": "はい"
+  },
+  "memberLinks": {
+    "website": "ウェブサイト",
+    "title": "あなたのリンク",
+    "hint": "プロフィールで誰でも見られます。",
+    "hidden": "プロフィールが非公開のため、誰にも見えません。",
+    "wrong": "このサービスのアドレスではありません。",
+    "wrongWebsite": "https:// で始まる完全なアドレスを入力してください。",
+    "show": "自分の記事の下に表示",
+    "hide": "記事の下に表示しない",
+    "edit": "リンクを編集"
   }
 }

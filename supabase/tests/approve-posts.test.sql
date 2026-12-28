@@ -18,13 +18,13 @@ insert into public.questions (guide_slug, title, country_code, language, search)
   values ('avoid-job-scams', 'Tips for the guide', 'AU', 'en', '') on conflict do nothing;
 -- Published before there was any approval.
 insert into public.travel_logs (id, user_id, title, content, visibility) values
-  ('10000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001', 'Old', 'Text', 'PUBLIC');
+  ('10000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001', 'Old', 'We drove from Perth to Broome.', 'PUBLIC');
 
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
 insert into public.travel_logs (id, user_id, title, content, visibility, kind, language, translations, review_note)
-values ('10000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000001', 'Picking', 'Text',
-  'PUBLIC', 'article', 'en', '{"cs": {"title": "Sklizeň", "content": "Obsah"}}', 'Approved, honest');
+values ('10000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000001', 'Picking', 'Apples are paid by the bin here.',
+  'PUBLIC', 'article', 'en', '{"cs": {"title": "Sklizeň", "content": "Jablka se tu platí za bednu."}}', 'Approved, honest');
 select results_eq($$select visibility, review_note from public.travel_logs where title = 'Picking'$$,
   $$values ('WAITING', null::text)$$, 'asking to publish means waiting');
 update public.travel_logs set visibility = 'PUBLIC' where title = 'Picking';
@@ -33,13 +33,13 @@ select is((select visibility from public.travel_logs where title = 'Picking'), '
 update public.travel_logs set visibility = 'PUBLIC' where title = 'Old';
 select is((select visibility from public.travel_logs where title = 'Old'), 'PUBLIC',
   'saving a public story without a change keeps it');
-select throws_ok($$update public.travel_logs set translations = '{"cs": {"title": "", "content": "x"}}'
+select throws_ok($$update public.travel_logs set translations = '{"cs": {"title": "", "content": "Dlouhá cesta na sever."}}'
   where title = 'Old'$$, '23514', null, 'a version without a title is refused');
-select throws_ok($$update public.travel_logs set translations = '{"cs": {"title": "x", "content": "x", "html": "x"}}'
+select throws_ok($$update public.travel_logs set translations = '{"cs": {"title": "x", "content": "Dlouhá cesta na sever.", "html": "x"}}'
   where title = 'Old'$$, '23514', null, 'so is one with something else in it');
 select throws_ok($$update public.travel_logs set translations = '[]' where title = 'Old'$$,
   '23514', null, 'and what is no list of versions');
-update public.travel_logs set translations = '{"cs": {"title": "Reklama", "content": "x"}}' where title = 'Old';
+update public.travel_logs set translations = '{"cs": {"title": "Reklama", "content": "Kupte si u nás levné hodinky."}}' where title = 'Old';
 select is((select visibility from public.travel_logs where title = 'Old'), 'WAITING',
   'a changed version waits again');
 select lives_ok($$select public.save_answer(null,

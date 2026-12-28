@@ -7,12 +7,9 @@ import { Button } from "@ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/card";
 import {
   Award,
-  Facebook,
   Globe,
   Heart,
-  Instagram,
   Languages,
-  Linkedin,
   MapPin,
   MessageSquare,
   Share2,
@@ -33,12 +30,13 @@ import { PublicProfileSEO } from "@/components/seo/seo-wrapper";
 import { MemberTrustCard } from "@/components/trust/member-trust-card";
 import { ReportButton } from "@/components/trust/report-button";
 import { BlockButton } from "@/components/user/block-button";
+import { MemberLinks } from "@/components/user/member-links";
 import {
   getReferralCountRpc,
   referralProgress,
 } from "@/services/referrals/referrals-service";
 import type { UserProfile } from "@/types/user";
-import { socialLink } from "@/utils/social-link";
+import { shownLinks } from "@/utils/social-link";
 
 const REFERRAL_TIER_LABELS: Record<string, string> = {
   scout: "Scout",
@@ -356,73 +354,22 @@ const UserPublicProfilePage: React.FC = () => {
             )}
 
           {/* Social Media */}
-          {profile.profile_data?.social_media &&
-            (profile.profile_data.social_media.instagram ||
-              profile.profile_data.social_media.facebook ||
-              profile.profile_data.social_media.linkedin) && (
-              <Card>
-                <CardHeader>
-                  <div className="flex items-center gap-2">
-                    <Share2 className="h-5 w-5 text-primary" />
-                    <CardTitle>{t("profile.socialMedia")}</CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-4">
-                    {profile.profile_data.social_media.instagram && (
-                      <a
-                        className="flex items-center gap-2 text-accent transition-colors hover:text-accent"
-                        href={socialLink(
-                          "instagram",
-                          profile.profile_data.social_media.instagram
-                        )}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        <Instagram className="h-5 w-5" />
-                        <span className="max-w-[180px] truncate font-medium">
-                          @
-                          {profile.profile_data.social_media.instagram.replace(
-                            "@",
-                            ""
-                          )}
-                        </span>
-                      </a>
-                    )}
-
-                    {profile.profile_data.social_media.facebook && (
-                      <a
-                        className="flex items-center gap-2 text-primary transition-colors hover:text-primary"
-                        href={socialLink(
-                          "facebook",
-                          profile.profile_data.social_media.facebook
-                        )}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        <Facebook className="h-5 w-5" />
-                        <span className="font-medium">Facebook</span>
-                      </a>
-                    )}
-
-                    {profile.profile_data.social_media.linkedin && (
-                      <a
-                        className="flex items-center gap-2 text-primary transition-colors hover:text-info"
-                        href={socialLink(
-                          "linkedin",
-                          profile.profile_data.social_media.linkedin
-                        )}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        <Linkedin className="h-5 w-5" />
-                        <span className="font-medium">LinkedIn</span>
-                      </a>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            )}
+          {shownLinks(profile.profile_data?.social_media).length > 0 && (
+            <Card>
+              <CardHeader>
+                <div className="flex items-center gap-2">
+                  <Share2 className="h-5 w-5 text-primary" />
+                  <CardTitle>{t("profile.socialMedia")}</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <MemberLinks
+                  className="-ml-3 flex flex-wrap"
+                  links={profile.profile_data?.social_media}
+                />
+              </CardContent>
+            </Card>
+          )}
         </div>
       </PageLayout>
     </PublicProfileSEO>
