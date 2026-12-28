@@ -45,7 +45,7 @@ export const MEMBER_FILTERS = [
   "admins",
 ] as const;
 export type MemberFilter = (typeof MEMBER_FILTERS)[number];
-export const PROFILE_PARTS = ["picture", "bio", "name"] as const;
+export const PROFILE_PARTS = ["picture", "bio", "name", "links"] as const;
 export type ProfilePart = (typeof PROFILE_PARTS)[number];
 export const FEEDBACK_STATUSES = [
   "open",

@@ -43,6 +43,7 @@ const REFUSALS = [
   "text_repeats",
   "mostly_links",
   "confirm_email",
+  "bad_photo",
 ] as const;
 
 export type StoryRefusal = {

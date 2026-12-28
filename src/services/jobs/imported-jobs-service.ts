@@ -47,7 +47,6 @@ export type ImportStats = {
   imported: number;
   failed: number;
   skipped: number;
-  sources: { source: string; count: number }[];
 };
 
 /**
@@ -113,57 +112,28 @@ export async function getImportedJobById(
   return data as ImportedJob;
 }
 
-/**
- * Get import statistics
- */
+/** Counted by the database: rows themselves come a thousand at most. */
 export async function getImportStats(): Promise<ImportStats> {
-  // Get counts by status
-  const { data: statusCounts, error: statusError } = await supabaseUntyped
-    .from("imported_jobs")
-    .select("status");
-
-  if (statusError) {
-    throw new Error(`Failed to fetch import stats: ${statusError.message}`);
-  }
-
-  const stats: ImportStats = {
-    total: statusCounts?.length || 0,
-    pending: 0,
-    imported: 0,
-    failed: 0,
-    skipped: 0,
-    sources: [],
-  };
-
-  // Count by status
-  statusCounts?.forEach((item) => {
-    const status = item.status as keyof Pick<
-      ImportStats,
-      "pending" | "imported" | "failed" | "skipped"
-    >;
-    if (status in stats) {
-      stats[status] += 1;
+  const count = async (status?: ImportedJob["status"]) => {
+    const all = supabaseUntyped
+      .from("imported_jobs")
+      .select("id", { count: "exact", head: true });
+    const { count: rows, error } = await (status
+      ? all.eq("status", status)
+      : all);
+    if (error) {
+      throw new Error(`Failed to fetch import stats: ${error.message}`);
     }
-  });
-
-  // Get counts by source
-  const { data: sourceCounts, error: sourceError } = await supabaseUntyped
-    .from("imported_jobs")
-    .select("source");
-
-  if (!sourceError && sourceCounts) {
-    const sourceMap = new Map<string, number>();
-    sourceCounts.forEach((item) => {
-      const current = sourceMap.get(item.source) || 0;
-      sourceMap.set(item.source, current + 1);
-    });
-    stats.sources = Array.from(sourceMap.entries()).map(([source, count]) => ({
-      source,
-      count,
-    }));
-  }
-
-  return stats;
+    return rows ?? 0;
+  };
+  const [total, pending, imported, failed, skipped] = await Promise.all([
+    count(),
+    count("pending"),
+    count("imported"),
+    count("failed"),
+    count("skipped"),
+  ]);
+  return { total, pending, imported, failed, skipped };
 }
 
 /**

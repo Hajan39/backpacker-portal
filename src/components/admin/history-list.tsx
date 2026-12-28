@@ -34,6 +34,8 @@ const ACTIONS: Record<string, string> = {
   message_responded: "Zpráva zodpovězena",
   message_deleted: "Zpráva smazána",
   feedback_status: "Stav zpětné vazby",
+  import_deleted: "Záznam o importu smazán",
+  import_taken: "Práce ručně importována",
   faq_saved: "Častý dotaz uložen",
   faq_published: "Častý dotaz zveřejněn",
   faq_hidden: "Častý dotaz skryt",
