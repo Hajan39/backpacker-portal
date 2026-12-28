@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
+import { chooseCategory, nextStep } from "./form-steps";
 import {
   anonymous,
   type Member,
@@ -62,15 +63,22 @@ test("posts a job, another member saves it, applies and writes", async ({
   await employerPage.goto("/me/jobs/create");
   await employerPage.locator('input[name="title"]').fill(title);
   await employerPage.locator('input[name="company"]').fill("Hill Orchard");
+  const selects = employerPage.locator('main form button[role="combobox"]');
+  const chooseFirst = async () => {
+    for (let i = 0; i < (await selects.count()); i++) {
+      await selects.nth(i).click();
+      await employerPage.getByRole("option").first().click();
+    }
+  };
+  await chooseFirst();
+  await nextStep(employerPage, "Location & Salary");
   await employerPage.locator('input[name="location"]').fill("Nelson");
+  await chooseFirst();
+  await nextStep(employerPage, "Description & Tags");
   await employerPage
     .locator('textarea[name="description"]')
     .fill("Picking apples and packing them. Six weeks from February.");
-  const selects = employerPage.locator('main form button[role="combobox"]');
-  for (let i = 0; i < (await selects.count()); i++) {
-    await selects.nth(i).click();
-    await employerPage.getByRole("option").first().click();
-  }
+  await nextStep(employerPage, "Check");
   await employerPage.locator('main form button[type="submit"]').click();
   await expect(employerPage).toHaveURL(/\/me\/jobs$/);
   await expect(employerPage.getByText(title).first()).toBeVisible();
@@ -304,6 +312,7 @@ test("shares a travel plan with another member", async ({ browser }) => {
   ]);
   await ownerPage.goto("/me/travel/create");
   await ownerPage.locator('input[name="title"]').fill("Iceland in June");
+  await nextStep(ownerPage, "Itinerary");
   // The route can be corrected while it is being written.
   const destination = ownerPage.getByPlaceholder("Add destination...");
   for (const place of ["Reykjavik", "Akureyri"]) {
@@ -312,8 +321,10 @@ test("shares a travel plan with another member", async ({ browser }) => {
   }
   await ownerPage.getByRole("button", { name: "Remove Reykjavik" }).click();
   await expect(ownerPage.getByText("Reykjavik")).toHaveCount(0);
+  await nextStep(ownerPage, "Visibility & Sharing");
   await ownerPage.getByLabel("Add a member by name").fill(friendName);
   await ownerPage.getByRole("button", { name: friendName }).click();
+  await nextStep(ownerPage, "Check");
   await ownerPage.getByRole("button", { name: "Create Plan" }).click();
   await expect(ownerPage).toHaveURL(/\/travel\/[0-9a-f-]{36}$/);
 
@@ -625,20 +636,23 @@ test("adds photos to a car, a story and the profile", async ({ browser }) => {
   const page = await signIn(browser, member);
 
   await page.goto("/me/listings/create");
+  await page.locator('input[type="file"]').setInputFiles(PHOTO);
+  await chooseCategory(page, "Vehicle");
+  await nextStep(page, "Vehicle Details");
   await page.locator('input[name="title"]').fill("Camper van");
-  await page.locator("textarea").first().fill("Ready for the road.");
-  await page.getByLabel("Category").click();
-  await page.getByRole("option", { name: "Vehicle", exact: true }).click();
   await page.getByLabel("Make").fill("Toyota");
   await page.getByLabel("Model").fill("Hiace");
   await page.getByLabel("Year").fill("2012");
   await page.getByLabel("Mileage (km)").fill("210000");
-  await page.locator('input[type="file"]').setInputFiles(PHOTO);
+  await nextStep(page, "Equipment and description");
+  await page.locator("textarea").first().fill("Ready for the road.");
+  await nextStep(page, "Price and place");
   // For sale unless the member says otherwise.
   await expect(
     page.getByLabel("List this item for sale in the marketplace")
   ).toBeChecked();
   await page.getByLabel("Price").fill("4500");
+  await nextStep(page, "Check");
   await page.locator('main form button[type="submit"]').click();
   await expect
     .poll(async () => {

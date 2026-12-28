@@ -59,6 +59,9 @@ const PROBLEMS: Record<string, string> = {
     "Správcem se může stát jen člen s potvrzenou adresou a bez blokace.",
   files_left:
     "Fotky zmizely z webu, ale soubory se smazat nepovedlo. Smažou se s příštím mazáním fotek.",
+  faq_texts: "Zkontrolujte délku otázky a odpovědi.",
+  faq_language: "Ke zveřejnění je potřeba čeština nebo angličtina.",
+  faq_full: "Víc než sto dotazů přidat nejde. Nejdřív nějaký smažte.",
   days: "Délka blokace je 1 až 365 dní.",
 };
 

@@ -31,6 +31,7 @@ const EditJobPage: React.FC = () => {
   const { profile } = useUser();
   const { updateJob, loading } = useJobChanges();
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [cause, setCause] = useState<unknown>(null);
   const [applicationsError, setApplicationsError] = useState<string | null>(
     null
   );
@@ -132,6 +133,7 @@ const EditJobPage: React.FC = () => {
       await updateJob(job.id, data as UpdateJobData, currentUser, profile);
     } catch (err) {
       console.error("Failed to update job:", err);
+      setCause(err);
       setSubmitError(
         t(
           "jobs.errors.updateFailed",
@@ -245,12 +247,14 @@ const EditJobPage: React.FC = () => {
           variant="ghost"
         >
           <ArrowLeft className="h-4 w-4" />
-          {t("common.back", "Back")}
+          {t("commandPalette.myJobs", "My jobs")}
         </Button>
 
         {/* Form */}
         <JobForm
           cancelLabel={t("common.cancel", "Cancel")}
+          cause={cause}
+          editing
           error={submitError}
           initialValues={jobToFormData(job)}
           loading={loading}

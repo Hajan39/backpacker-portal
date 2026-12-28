@@ -1,48 +1,37 @@
 import { useStore } from "@tanstack/react-form";
-import {
-  Calendar,
-  Eye,
-  EyeOff,
-  FileText,
-  Globe,
-  MapPin,
-  Plus,
-  Route,
-  Users,
-  X,
-} from "lucide-react";
-import { useState } from "react";
+import { Calendar, Eye, EyeOff, MapPin, Plus, X } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ErrorMessage } from "@/components/common/error-message";
 import { useAppForm } from "@/components/forms/form-context";
+import { refusedField, withTyped } from "@/components/forms/steps/form-step";
+import { StepForm } from "@/components/forms/steps/step-form";
+import { StepSummary } from "@/components/forms/steps/step-summary";
+import { useFormSteps } from "@/components/forms/steps/use-form-steps";
+import { WordList } from "@/components/forms/steps/word-list";
 import { PlanParticipants } from "@/components/travel/plan-participants";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useAuth } from "@/contexts/auth/auth-context";
+import { useDraft, useKeepDraft } from "@/hooks/use-draft";
 import type {
   CreateTravelPlanData,
   TravelItineraryItem,
   TravelPlan,
   UpdateTravelPlanData,
 } from "@/types/travel";
+import { formatDay } from "@/utils/local-date";
 import { tripDays } from "@/utils/trip-days";
-
-type FormData = {
-  title: string;
-  destinations: string[];
-  start_date: string;
-  end_date: string;
-  notes: string;
-  visibility: "PRIVATE" | "PUBLIC";
-  participant_ids: string[];
-  itinerary: TravelItineraryItem[];
-};
-
-const NO_STOP = { date: "", title: "", note: "", location: "" };
+import {
+  EMPTY_PLAN,
+  NO_STOP,
+  type TravelPlanField,
+  type TravelPlanValues,
+  travelPlanProblems,
+  travelPlanSteps,
+} from "./travel-plan-steps";
 
 type TravelPlanFormProps = {
-  initialValues?: Partial<FormData>;
+  initialValues?: Partial<TravelPlanValues>;
   onSubmit: (
     data:
       | Omit<
@@ -56,12 +45,38 @@ type TravelPlanFormProps = {
   cancelLabel?: string;
   loading?: boolean;
   error?: string | null;
+  /** What the server answered. The step with the field it names opens. */
+  cause?: unknown;
+  /** Keep what is written under this name until it is saved. */
+  draftName?: string;
   /** Stops and people have a place of their own once the plan exists. */
   editing?: boolean;
 };
 
+const FIELDS = Object.keys(EMPTY_PLAN) as TravelPlanField[];
+
+/** The stops, including one that was typed but not added with the button. */
+const withTypedStop = ({
+  itinerary,
+  typedStop: { date, title, note, location },
+}: TravelPlanValues): TravelItineraryItem[] =>
+  title.trim()
+    ? [
+        ...itinerary,
+        {
+          id: crypto.randomUUID(),
+          date: date || undefined,
+          title,
+          note: note || undefined,
+          location: location || undefined,
+        },
+      ]
+    : itinerary;
+
 // Helper function to convert TravelPlan to FormData
-export function travelPlanToFormData(plan: TravelPlan): Partial<FormData> {
+export function travelPlanToFormData(
+  plan: TravelPlan
+): Partial<TravelPlanValues> {
   return {
     title: plan.title ?? "",
     destinations: plan.destinations ?? [],
@@ -80,60 +95,25 @@ export function TravelPlanForm({
   cancelLabel,
   loading = false,
   error,
+  cause,
+  draftName,
   editing = false,
 }: TravelPlanFormProps) {
-  const { t } = useTranslation();
-  const [dateError, setDateError] = useState<string | null>(null);
-  const [destinationInput, setDestinationInput] = useState("");
-  const [itineraryItem, setItineraryItem] = useState(NO_STOP);
-  const typedStop: TravelItineraryItem | null = itineraryItem.title.trim()
-    ? {
-        id: crypto.randomUUID(),
-        date: itineraryItem.date || undefined,
-        title: itineraryItem.title,
-        note: itineraryItem.note || undefined,
-        location: itineraryItem.location || undefined,
-      }
-    : null;
-
-  const defaultFormData: FormData = {
-    title: "",
-    destinations: [],
-    start_date: "",
-    end_date: "",
-    notes: "",
-    visibility: "PRIVATE",
-    participant_ids: [],
-    itinerary: [],
-  };
+  const { t, i18n } = useTranslation(["translation", "trips"]);
+  const { currentUser } = useAuth();
+  const draft = useDraft<TravelPlanValues>(draftName, currentUser?.id);
 
   const form = useAppForm({
     defaultValues: {
-      ...defaultFormData,
+      ...EMPTY_PLAN,
       ...initialValues,
-    } as FormData,
+      ...draft,
+    } as TravelPlanValues,
     onSubmit: async ({ value }) => {
-      // ISO dates compare correctly as strings
-      if (
-        value.start_date &&
-        value.end_date &&
-        value.end_date < value.start_date
-      ) {
-        setDateError(
-          t(
-            "travel.create.endBeforeStart",
-            "The end date must not be before the start date."
-          )
-        );
-        return;
-      }
-      setDateError(null);
       const data = {
         title: value.title,
         // Including one that was typed but not added with the button.
-        destinations: [
-          ...new Set([...value.destinations, destinationInput.trim()]),
-        ].filter(Boolean),
+        destinations: withTyped(value.destinations, value.typedDestination),
         start_date: value.start_date || null,
         end_date: value.end_date || null,
         notes: value.notes || null,
@@ -141,9 +121,7 @@ export function TravelPlanForm({
         ...(!editing && {
           participant_ids: value.participant_ids,
           // Including one that was typed but not added with the button.
-          itinerary: typedStop
-            ? [...value.itinerary, typedStop]
-            : value.itinerary,
+          itinerary: withTypedStop(value),
         }),
       } as
         | Omit<
@@ -159,203 +137,118 @@ export function TravelPlanForm({
   // Redraw on every change; form.state alone does not.
   const values = useStore(form.store, (state) => state.values);
 
-  const days = tripDays(values.start_date, values.end_date);
+  useKeepDraft(form.store, draftName, currentUser?.id);
 
-  return (
-    <form
-      className="space-y-6"
-      onSubmit={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        void form.handleSubmit();
-      }}
-    >
-      {/* Basic Information */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Globe className="h-5 w-5 text-primary" />
-            <CardTitle>
-              {t("travel.create.basicInfo", "Basic Information")}
-            </CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <form.AppField name="title">
+  const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
+  const steps = useFormSteps<TravelPlanField>({
+    steps: travelPlanSteps(t, editing),
+    problems: travelPlanProblems(t, values),
+    editing,
+    resumed: Boolean(draft),
+  });
+  const { typedStop: stop } = values;
+  const setStop = (change: Partial<typeof stop>) =>
+    form.setFieldValue("typedStop", { ...stop, ...change });
+
+  const days = tripDays(values.start_date, values.end_date);
+  const day = (date: string) => date && formatDay(date, i18n.language);
+
+  const content: Record<string, ReactNode> = {
+    trip: (
+      <>
+        <form.AppField name="title">
+          {(field) => (
+            <field.TextField
+              error={steps.problem("title")}
+              label={t("travel.create.tripTitle", "Trip Title")}
+              name="title"
+              placeholder={t(
+                "travel.create.titlePlaceholder",
+                "e.g. Backpacking Europe 2024"
+              )}
+              required
+            />
+          )}
+        </form.AppField>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <form.AppField name="start_date">
             {(field) => (
               <field.TextField
-                label={t("travel.create.tripTitle", "Trip Title")}
-                name="title"
-                placeholder={t(
-                  "travel.create.titlePlaceholder",
-                  "e.g. Backpacking Europe 2024"
-                )}
-                required
+                id="plan-start"
+                label={t("travel.create.startDate", "Start Date")}
+                name="start_date"
+                type="date"
               />
             )}
           </form.AppField>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <form.AppField name="start_date">
-              {(field) => (
-                <div className="space-y-2">
-                  <Label htmlFor="plan-start">
-                    {t("travel.create.startDate", "Start Date")}
-                  </Label>
-                  <Input
-                    id="plan-start"
-                    onChange={(e) => field.handleChange(e.target.value)}
-                    type="date"
-                    value={field.state.value}
-                  />
-                </div>
-              )}
-            </form.AppField>
-
-            <form.AppField name="end_date">
-              {(field) => (
-                <div className="space-y-2">
-                  <Label htmlFor="plan-end">
-                    {t("travel.create.endDate", "End Date")}
-                  </Label>
-                  <Input
-                    id="plan-end"
-                    min={values.start_date || undefined}
-                    onChange={(e) => field.handleChange(e.target.value)}
-                    type="date"
-                    value={field.state.value}
-                  />
-                </div>
-              )}
-            </form.AppField>
+          <form.AppField name="end_date">
+            {(field) => (
+              <field.TextField
+                error={steps.problem("end_date")}
+                id="plan-end"
+                label={t("travel.create.endDate", "End Date")}
+                min={values.start_date || undefined}
+                name="end_date"
+                type="date"
+              />
+            )}
+          </form.AppField>
+        </div>
+        {values.start_date && values.end_date && (
+          <div className="flex items-center gap-2 text-primary text-sm">
+            <Calendar className="h-4 w-4" />
+            <span>
+              {t("travel.create.duration", "Duration")}:{" "}
+              {days ? t("travel.dayCount", { count: days }) : ""}
+            </span>
           </div>
+        )}
 
-          {/* Duration Display */}
-          {values.start_date && values.end_date && (
-            <div className="flex items-center gap-2 text-primary text-sm">
-              <Calendar className="h-4 w-4" />
-              <span>
-                {t("travel.create.duration", "Duration")}:{" "}
-                {days ? t("travel.dayCount", { count: days }) : ""}
-              </span>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Destinations */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <MapPin className="h-5 w-5 text-primary" />
-            <CardTitle>
-              {t("travel.create.destinations", "Destinations")}
-            </CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex gap-2">
-            <Input
-              aria-label={t("travel.create.destinationPlaceholder")}
-              onChange={(e) => setDestinationInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && destinationInput.trim()) {
-                  e.preventDefault();
-                  const current = values.destinations || [];
-                  if (!current.includes(destinationInput.trim())) {
-                    form.setFieldValue("destinations", [
-                      ...current,
-                      destinationInput.trim(),
-                    ]);
-                  }
-                  setDestinationInput("");
-                }
-              }}
+        <form.AppField name="notes">
+          {(field) => (
+            <field.Textarea
+              label={t("travel.create.notesLabel", "Additional Notes")}
+              name="notes"
               placeholder={t(
-                "travel.create.destinationPlaceholder",
-                "Add destination..."
+                "travel.create.notesPlaceholder",
+                "Describe your trip, special requirements, or any other details..."
               )}
-              value={destinationInput}
+              rows={4}
             />
-            <Button
-              className="flex items-center gap-2"
-              onClick={() => {
-                if (destinationInput.trim()) {
-                  const current = values.destinations || [];
-                  if (!current.includes(destinationInput.trim())) {
-                    form.setFieldValue("destinations", [
-                      ...current,
-                      destinationInput.trim(),
-                    ]);
-                  }
-                  setDestinationInput("");
-                }
-              }}
-              type="button"
-              variant="outline"
-            >
-              <Plus className="h-4 w-4" />
-              {t("travel.create.add", "Add")}
-            </Button>
-          </div>
-
-          {/* Destinations List */}
-          {values.destinations && values.destinations.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {values.destinations.map((destination, index) => (
-                <div
-                  className="flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-primary text-sm"
-                  key={destination}
-                >
-                  <MapPin className="h-3 w-3" />
-                  <span>{destination}</span>
-                  <button
-                    aria-label={`${t("common.remove", "Remove")} ${destination}`}
-                    className="-my-1 -mr-1 flex size-8 items-center justify-center text-primary hover:text-primary/80"
-                    onClick={() => {
-                      const current = values.destinations || [];
-                      form.setFieldValue(
-                        "destinations",
-                        current.filter((_, i) => i !== index)
-                      );
-                    }}
-                    type="button"
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                </div>
-              ))}
-            </div>
           )}
-        </CardContent>
-      </Card>
-
-      {/* Itinerary */}
-      {!editing && (
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <Route className="h-5 w-5 text-primary" />
-              <CardTitle>{t("travel.create.itinerary", "Itinerary")}</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        </form.AppField>
+      </>
+    ),
+    route: (
+      <>
+        <WordList
+          label={t("travel.create.destinations", "Destinations")}
+          onChange={(words) => form.setFieldValue("destinations", words)}
+          onTyped={(typed) => form.setFieldValue("typedDestination", typed)}
+          placeholder={t(
+            "travel.create.destinationPlaceholder",
+            "Add destination..."
+          )}
+          typed={values.typedDestination}
+          words={values.destinations}
+        />
+        {!editing && (
+          <>
             <div className="space-y-2">
+              <h3 className="font-medium text-sm">{t("trips:add")}</h3>
               <div className="grid grid-cols-1 gap-2 md:grid-cols-4">
                 <Input
                   aria-label={t("travel.itinerary.date", "Date")}
-                  onChange={(e) =>
-                    setItineraryItem({ ...itineraryItem, date: e.target.value })
-                  }
+                  onChange={(e) => setStop({ date: e.target.value })}
                   placeholder={t("travel.itinerary.date", "Date")}
                   type="date"
-                  value={itineraryItem.date}
+                  value={stop.date}
                 />
                 <Input
                   aria-label={t("travel.itinerary.titlePlaceholder")}
                   onChange={(e) =>
-                    setItineraryItem({
-                      ...itineraryItem,
+                    setStop({
                       title: e.target.value,
                     })
                   }
@@ -363,28 +256,24 @@ export function TravelPlanForm({
                     "travel.itinerary.titlePlaceholder",
                     "Activity title"
                   )}
-                  value={itineraryItem.title}
+                  value={stop.title}
                 />
                 <Input
                   aria-label={t("travel.itinerary.location", "Location")}
                   onChange={(e) =>
-                    setItineraryItem({
-                      ...itineraryItem,
+                    setStop({
                       location: e.target.value,
                     })
                   }
                   placeholder={t("travel.itinerary.location", "Location")}
-                  value={itineraryItem.location}
+                  value={stop.location}
                 />
                 <Button
                   className="flex items-center gap-2"
                   onClick={() => {
-                    if (typedStop) {
-                      form.setFieldValue("itinerary", [
-                        ...(values.itinerary ?? []),
-                        typedStop,
-                      ]);
-                      setItineraryItem(NO_STOP);
+                    if (stop.title.trim()) {
+                      form.setFieldValue("itinerary", withTypedStop(values));
+                      form.setFieldValue("typedStop", NO_STOP);
                     }
                   }}
                   type="button"
@@ -394,14 +283,12 @@ export function TravelPlanForm({
                   {t("common.add", "Add")}
                 </Button>
               </div>
-              {itineraryItem.title && (
+              {stop.title && (
                 <Input
                   aria-label={t("travel.itinerary.note", "Note (optional)")}
-                  onChange={(e) =>
-                    setItineraryItem({ ...itineraryItem, note: e.target.value })
-                  }
+                  onChange={(e) => setStop({ note: e.target.value })}
                   placeholder={t("travel.itinerary.note", "Note (optional)")}
-                  value={itineraryItem.note}
+                  value={stop.note}
                 />
               )}
             </div>
@@ -437,7 +324,8 @@ export function TravelPlanForm({
                       )}
                     </div>
                     <Button
-                      className="h-8 w-8 p-0 text-danger hover:text-danger"
+                      aria-label={`${t("common.remove", "Remove")} ${item.title}`}
+                      className="text-danger hover:text-danger"
                       onClick={() => {
                         const current = values.itinerary || [];
                         form.setFieldValue(
@@ -445,32 +333,91 @@ export function TravelPlanForm({
                           current.filter((_, i) => i !== index)
                         );
                       }}
-                      size="sm"
+                      size="icon"
                       type="button"
                       variant="ghost"
                     >
-                      <X className="h-4 w-4" />
+                      <X className="size-4" />
                     </Button>
                   </div>
                 ))}
               </div>
             )}
-          </CardContent>
-        </Card>
-      )}
+          </>
+        )}
+      </>
+    ),
+    sharing: (
+      <>
+        <form.AppField name="visibility">
+          {(field) => (
+            <div className="space-y-3">
+              <label
+                className="flex cursor-pointer items-center gap-3 rounded-lg border p-3 hover:bg-muted/50"
+                htmlFor="visibility-private"
+              >
+                <input
+                  checked={field.state.value === "PRIVATE"}
+                  className="h-4 w-4 text-primary focus:ring-primary"
+                  id="visibility-private"
+                  name="visibility"
+                  onChange={(e) =>
+                    field.handleChange(e.target.value as "PRIVATE" | "PUBLIC")
+                  }
+                  type="radio"
+                  value="PRIVATE"
+                />
+                <EyeOff className="h-4 w-4 text-muted-foreground" />
+                <div className="flex-1">
+                  <div className="font-medium">
+                    {t("travel.visibility.private", "Private")}
+                  </div>
+                  <div className="text-muted-foreground text-sm">
+                    {t(
+                      "travel.visibility.privateDesc",
+                      "Only you and invited participants can see this plan"
+                    )}
+                  </div>
+                </div>
+              </label>
 
-      {/* Participants */}
-      {!editing && (
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-primary" />
-              <CardTitle>
-                {t("travel.create.participants", "Participants")}
-              </CardTitle>
+              <label
+                className="flex cursor-pointer items-center gap-3 rounded-lg border p-3 hover:bg-muted/50"
+                htmlFor="visibility-public"
+              >
+                <input
+                  checked={field.state.value === "PUBLIC"}
+                  className="h-4 w-4 text-primary focus:ring-primary"
+                  id="visibility-public"
+                  name="visibility"
+                  onChange={(e) =>
+                    field.handleChange(e.target.value as "PRIVATE" | "PUBLIC")
+                  }
+                  type="radio"
+                  value="PUBLIC"
+                />
+                <Eye className="h-4 w-4 text-muted-foreground" />
+                <div className="flex-1">
+                  <div className="font-medium">
+                    {t("travel.visibility.public", "Public")}
+                  </div>
+                  <div className="text-muted-foreground text-sm">
+                    {t(
+                      "travel.visibility.publicDesc",
+                      "Anyone can discover and view this plan"
+                    )}
+                  </div>
+                </div>
+              </label>
             </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
+          )}
+        </form.AppField>
+
+        {!editing && (
+          <div className="space-y-2">
+            <h3 className="font-medium text-sm">
+              {t("travel.create.participants", "Participants")}
+            </h3>
             <form.AppField name="participant_ids">
               {(field) => (
                 <PlanParticipants
@@ -479,140 +426,66 @@ export function TravelPlanForm({
                 />
               )}
             </form.AppField>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Notes */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <FileText className="h-5 w-5 text-primary" />
-            <CardTitle>{t("travel.create.notes", "Notes & Details")}</CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <form.AppField name="notes">
-            {(field) => (
-              <field.Textarea
-                label={t("travel.create.notesLabel", "Additional Notes")}
-                name="notes"
-                placeholder={t(
-                  "travel.create.notesPlaceholder",
-                  "Describe your trip, special requirements, or any other details..."
-                )}
-                rows={4}
-              />
-            )}
-          </form.AppField>
-        </CardContent>
-      </Card>
-
-      {/* Visibility */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Eye className="h-5 w-5 text-primary" />
-            <CardTitle>
-              {t("travel.create.visibility", "Visibility & Sharing")}
-            </CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <form.AppField name="visibility">
-            {(field) => (
-              <div className="space-y-3">
-                <label
-                  className="flex cursor-pointer items-center gap-3 rounded-lg border p-3 hover:bg-muted/50"
-                  htmlFor="visibility-private"
-                >
-                  <input
-                    checked={field.state.value === "PRIVATE"}
-                    className="h-4 w-4 text-primary focus:ring-primary"
-                    id="visibility-private"
-                    name="visibility"
-                    onChange={(e) =>
-                      field.handleChange(e.target.value as "PRIVATE" | "PUBLIC")
-                    }
-                    type="radio"
-                    value="PRIVATE"
-                  />
-                  <EyeOff className="h-4 w-4 text-muted-foreground" />
-                  <div className="flex-1">
-                    <div className="font-medium">
-                      {t("travel.visibility.private", "Private")}
-                    </div>
-                    <div className="text-muted-foreground text-sm">
-                      {t(
-                        "travel.visibility.privateDesc",
-                        "Only you and invited participants can see this plan"
-                      )}
-                    </div>
-                  </div>
-                </label>
-
-                <label
-                  className="flex cursor-pointer items-center gap-3 rounded-lg border p-3 hover:bg-muted/50"
-                  htmlFor="visibility-public"
-                >
-                  <input
-                    checked={field.state.value === "PUBLIC"}
-                    className="h-4 w-4 text-primary focus:ring-primary"
-                    id="visibility-public"
-                    name="visibility"
-                    onChange={(e) =>
-                      field.handleChange(e.target.value as "PRIVATE" | "PUBLIC")
-                    }
-                    type="radio"
-                    value="PUBLIC"
-                  />
-                  <Eye className="h-4 w-4 text-muted-foreground" />
-                  <div className="flex-1">
-                    <div className="font-medium">
-                      {t("travel.visibility.public", "Public")}
-                    </div>
-                    <div className="text-muted-foreground text-sm">
-                      {t(
-                        "travel.visibility.publicDesc",
-                        "Anyone can discover and view this plan"
-                      )}
-                    </div>
-                  </div>
-                </label>
-              </div>
-            )}
-          </form.AppField>
-        </CardContent>
-      </Card>
-
-      {/* Submit */}
-      {(dateError || error) && (
-        <ErrorMessage message={dateError || error || ""} />
-      )}
-      <form.Subscribe
-        selector={(state) => [state.canSubmit, state.isSubmitting]}
-      >
-        {([canSubmit, isSubmitting]) => (
-          <div className="flex flex-wrap gap-3">
-            {onCancel && (
-              <Button
-                disabled={isSubmitting || loading}
-                onClick={onCancel}
-                type="button"
-                variant="outline"
-              >
-                {cancelLabel || t("common.cancel", "Cancel")}
-              </Button>
-            )}
-            <form.SubmitButton
-              disabled={!canSubmit || isSubmitting || loading}
-              loading={isSubmitting || loading}
-            >
-              {submitLabel || t("travel.create.create", "Create Plan")}
-            </form.SubmitButton>
           </div>
         )}
-      </form.Subscribe>
-    </form>
+      </>
+    ),
+    check: (
+      <StepSummary
+        rows={{
+          trip: [
+            [t("travel.create.tripTitle", "Trip Title"), values.title],
+            [
+              t("travel.create.startDate", "Start Date"),
+              day(values.start_date),
+            ],
+            [t("travel.create.endDate", "End Date"), day(values.end_date)],
+            [t("travel.create.notesLabel", "Additional Notes"), values.notes],
+          ],
+          route: [
+            [
+              t("travel.create.destinations", "Destinations"),
+              withTyped(values.destinations, values.typedDestination).join(
+                ", "
+              ),
+            ],
+            [
+              t("travel.create.itinerary", "Itinerary"),
+              withTypedStop(values)
+                .map(({ title }) => title)
+                .join(", "),
+            ],
+          ],
+          sharing: [
+            [
+              t("travel.create.visibility", "Visibility & Sharing"),
+              values.visibility === "PUBLIC"
+                ? t("travel.visibility.public", "Public")
+                : t("travel.visibility.private", "Private"),
+            ],
+            [
+              t("travel.create.participants", "Participants"),
+              values.participant_ids.length,
+            ],
+          ],
+        }}
+        steps={steps}
+      />
+    ),
+  };
+
+  return (
+    <StepForm
+      cancelLabel={cancelLabel}
+      error={error}
+      errorField={refusedField(cause, FIELDS)}
+      onCancel={onCancel}
+      onSend={() => void form.handleSubmit()}
+      sending={isSubmitting || loading}
+      steps={steps}
+      submitLabel={submitLabel || t("travel.create.create", "Create Plan")}
+    >
+      {content[steps.step.name]}
+    </StepForm>
   );
 }

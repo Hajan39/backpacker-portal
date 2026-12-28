@@ -104,6 +104,11 @@ link or colour for it.
   `aria-describedby`. The first wrong field gets focus.
 - Sending disables the button and shows `loading`; what was typed stays after
   an error.
+- A long form is filled in by steps: `useFormSteps`, `StepForm` and
+  `StepSummary` from `src/components/forms/steps`. Three to five steps, the last
+  one to check. The steps, their fields and what may be wrong are in one file
+  next to the form, such as `listing-steps.ts`. What exists already is changed
+  with `editing`, which opens every step at once.
 
 ## Every screen
 

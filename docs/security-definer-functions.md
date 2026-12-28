@@ -47,6 +47,7 @@ table and in the list in the first of them.
 | `admin_overview`, `admin_members`, `admin_member`, `admin_content`, `admin_messages`, `admin_feedback`, `admin_history` | members | Filters, a member id | What the pages in `/admin` show; never messages, private stories or plans; the e-mail only for one member | `private.require_admin()` | OK |
 | `admin_post_signals` | members | – | Hints about the posts that wait, with a reason for each | `private.require_admin()`; private texts of others are left out | OK |
 | `admin_waiting_posts`, `admin_decide_post` | members | Nothing; kind, id, time it was read, decision, reason | Posts that wait; publishes one or sends it back | `private.require_admin()`; refused when the post changed since; written into the log | OK |
+| `admin_faq`, `admin_save_faq`, `admin_set_faq`, `admin_move_faq` | members | Texts, id, time it was read, action | Reads, adds, changes, publishes, hides, orders and deletes the added frequent questions | `private.require_admin()`; refused when the question changed since; written into the log | OK |
 | `story_ratings` | everybody | Up to 100 story ids | Numbers of thumbs up and down, never who gave them | The story is public | OK |
 | `admin_hide`, `admin_restore`, `admin_set_message`, `admin_set_feedback` | members | Kind and id, reason | Hides or returns one thing, moves a message or feedback | `private.require_admin()`; written into the log | OK |
 | `private.remember_block`, `private.keep_block` | nobody, called by `delete_my_account` and a trigger on `users` | An account | Keeps a block for the address of a deleted account and gives it to a new one | Only a confirmed address; no grants | OK |
@@ -130,6 +131,7 @@ built from the repository; all are in order.
 
 | Function | What it does | Called by |
 | --- | --- | --- |
+| `private.log_faq` | Writes a step with an added question into the log, the words only when it was public | `admin_save_faq`, `admin_set_faq`, `admin_move_faq` |
 | `private.require_admin` | The check itself: refuses unless `is_admin(auth.uid())` | Everything in `/admin` |
 | `private.second_step_done` | Whether the session passed the second step, or the caller has none | `is_admin` |
 | `private.site_content` | Lists all things of one kind with their state, hidden ones too | `admin_content`, `admin_member`, `admin_overview`, `decide_report` and the two below |

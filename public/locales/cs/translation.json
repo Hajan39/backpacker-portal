@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "Kontaktovat podporu",
-      "description": "Pokud máte nějaké otázky ohledně našich cookies nebo chcete změnit nastavení, neváhejte nás kontaktovat.",
+      "description": "S dotazy ke cookies nám napište.",
       "title": "Máte otázky ohledně cookies?"
     },
     "details": {
@@ -270,7 +270,7 @@
         "analytics": "Počítá návštěvy. Jen s vaším souhlasem",
         "small": "Přečtené zprávy, váš seznam věcí, kdo vás pozval a že jste zavřeli nabídku instalace",
         "page": "Kam se vrátit po přihlášení a obnovení po aktualizaci webu",
-        "draft": "Rozepsaný inzerát, aby se po obnovení stránky neztratil"
+        "draft": "Rozepsaný text, aby se po obnovení stránky neztratil"
       },
       "duration": {
         "untilSignOut": "Do odhlášení",
@@ -618,10 +618,8 @@
     },
     "create": {
       "fields": {
-        "additionalOptions": "Další možnosti",
         "basicInfo": "Základní informace",
         "category": "Kategorie",
-        "categoryDuration": "Kategorie a délka",
         "company": "Název firmy",
         "currency": "Měna",
         "description": "Popis práce",
@@ -966,7 +964,6 @@
       "photosHint": "Můžete nahrát až 10 fotografií. Soubory budou nahrány po odeslání formuláře.",
       "price": "Cena",
       "primaryLocation": "Hlavní místo",
-      "saleSettings": "Nastavení prodeje",
       "searchLocation": "Hledat zemi nebo město...",
       "title": "Název",
       "titlePlaceholder": "např. Toyota Camry 2015",
@@ -983,7 +980,11 @@
       "moreVehicle": "Další údaje o vozidle (nepovinné)",
       "onlySaveVehicle": "Jen uložit",
       "business": "Prodávám nebo půjčuji jako podnikatel",
-      "businessHint": "Podnikatel to musí ze zákona uvést. Pokud jste soukromá osoba, nechte prázdné."
+      "businessHint": "Podnikatel to musí ze zákona uvést. Pokud jste soukromá osoba, nechte prázdné.",
+      "photosAndCategory": "Fotky a kategorie",
+      "priceAndPlace": "Cena a místo",
+      "equipmentAndDescription": "Výbava a popis",
+      "photosLost": "Nové fotky se při obnovení stránky ztratily. Přidejte je znovu."
     },
     "my": {
       "badge": "Vaše tržiště",
@@ -1675,14 +1676,12 @@
       "title": "Název"
     },
     "create": {
-      "add": "Přidat",
       "create": "Vytvořit plán",
       "destinationPlaceholder": "Přidat destinaci...",
       "destinations": "Destinace",
       "duration": "Doba trvání",
       "endDate": "Datum konce",
       "itinerary": "Itinerář",
-      "notes": "Poznámky a podrobnosti",
       "notesLabel": "Další poznámky",
       "notesPlaceholder": "Popište svou cestu, zvláštní požadavky nebo jiné podrobnosti...",
       "participants": "Účastníci",
@@ -2134,6 +2133,15 @@
     "what": "Web můžete číst, ale nic nenapíšete ani nezveřejníte. V nastavení si můžete stáhnout svá data nebo účet smazat.",
     "contact": "Napsat nám",
     "hidden": "Tohle skryli správci webu, takže to nejde zveřejnit. Napište nám."
+  },
+  "steps": {
+    "all": "Kroky",
+    "count": "Krok {{current}} z {{total}}",
+    "next": "Další",
+    "check": "Kontrola",
+    "required": "Vyplňte toto pole.",
+    "wholeNumber": "Zadejte celé číslo, 0 nebo více.",
+    "yes": "Ano"
   },
   "memberLinks": {
     "website": "Web",

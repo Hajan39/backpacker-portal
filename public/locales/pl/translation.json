@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "Kontakt z pomocą",
-      "description": "Jeśli masz pytania o nasze pliki cookie lub chcesz zmienić ustawienia, śmiało się z nami skontaktuj.",
+      "description": "Jeśli masz pytania o pliki cookie, napisz do nas.",
       "title": "Masz pytania o pliki cookie?"
     },
     "hero": {
@@ -325,7 +325,7 @@
         "analytics": "Liczy wizyty. Tylko za twoją zgodą",
         "small": "Przeczytane wiadomości, twoja lista przygotowań, kto cię zaprosił i zamknięcie propozycji instalacji",
         "page": "Dokąd wrócić po zalogowaniu i przywrócenie po aktualizacji strony",
-        "draft": "Ogłoszenie, które piszesz, żeby nie zniknęło po odświeżeniu strony"
+        "draft": "To, co piszesz, żeby nie zniknęło po odświeżeniu strony"
       },
       "duration": {
         "untilSignOut": "Do wylogowania",
@@ -618,10 +618,8 @@
     },
     "create": {
       "fields": {
-        "additionalOptions": "Dodatkowe opcje",
         "basicInfo": "Podstawowe informacje",
         "category": "Kategoria",
-        "categoryDuration": "Kategoria i czas trwania",
         "company": "Nazwa firmy",
         "currency": "Waluta",
         "description": "Opis stanowiska",
@@ -967,7 +965,6 @@
       "photosHint": "Możesz dodać do 10 zdjęć. Pliki zostaną przesłane po wysłaniu formularza.",
       "price": "Cena",
       "primaryLocation": "Główna lokalizacja",
-      "saleSettings": "Ustawienia sprzedaży",
       "searchLocation": "Szukaj kraju lub miasta...",
       "title": "Tytuł",
       "titlePlaceholder": "np. Toyota Camry 2015",
@@ -984,7 +981,11 @@
       "moreVehicle": "Więcej o pojeździe (opcjonalnie)",
       "onlySaveVehicle": "Tylko zapisz",
       "business": "Sprzedaję lub wypożyczam jako firma",
-      "businessHint": "Firmy muszą to podać zgodnie z prawem. Zostaw puste, jeśli jesteś osobą prywatną."
+      "businessHint": "Firmy muszą to podać zgodnie z prawem. Zostaw puste, jeśli jesteś osobą prywatną.",
+      "photosAndCategory": "Zdjęcia i kategoria",
+      "priceAndPlace": "Cena i miejsce",
+      "equipmentAndDescription": "Wyposażenie i opis",
+      "photosLost": "Nowe zdjęcia przepadły po odświeżeniu strony. Dodaj je jeszcze raz."
     },
     "my": {
       "badge": "Twój rynek",
@@ -1274,14 +1275,12 @@
       "title": "Tytuł"
     },
     "create": {
-      "add": "Dodaj",
       "create": "Utwórz plan",
       "destinationPlaceholder": "Dodaj cel podróży...",
       "destinations": "Cele podróży",
       "duration": "Czas trwania",
       "endDate": "Data końcowa",
       "itinerary": "Plan trasy",
-      "notes": "Notatki i szczegóły",
       "notesLabel": "Dodatkowe notatki",
       "notesPlaceholder": "Opisz wyjazd, specjalne wymagania lub inne szczegóły...",
       "participants": "Uczestnicy",
@@ -1733,6 +1732,15 @@
     "what": "Możesz czytać stronę, ale nie możesz pisać ani publikować. W ustawieniach pobierzesz swoje dane lub usuniesz konto.",
     "contact": "Napisz do nas",
     "hidden": "Administratorzy to ukryli, więc nie można tego opublikować. Napisz do nas."
+  },
+  "steps": {
+    "all": "Kroki",
+    "count": "Krok {{current}} z {{total}}",
+    "next": "Dalej",
+    "check": "Sprawdź",
+    "required": "Wypełnij to pole.",
+    "wholeNumber": "Wpisz liczbę całkowitą, 0 lub więcej.",
+    "yes": "Tak"
   },
   "memberLinks": {
     "website": "Strona internetowa",

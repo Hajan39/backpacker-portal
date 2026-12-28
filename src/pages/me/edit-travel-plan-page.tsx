@@ -36,6 +36,7 @@ const EditTravelPlanPage: React.FC = () => {
   const [plan, setPlan] = useState<TravelPlan | null>(null);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [cause, setCause] = useState<unknown>(null);
 
   const {
     data,
@@ -85,6 +86,7 @@ const EditTravelPlanPage: React.FC = () => {
       navigate({ to: "/me/travel" });
     } catch (err) {
       console.error(err);
+      setCause(err);
       setFormError(
         err instanceof PlanConflictError
           ? t("trips:planChanged")
@@ -198,6 +200,7 @@ const EditTravelPlanPage: React.FC = () => {
       {/* Form */}
       <TravelPlanForm
         cancelLabel={t("common.cancel", "Cancel")}
+        cause={cause}
         editing
         error={formError}
         initialValues={travelPlanToFormData(plan)}

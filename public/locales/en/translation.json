@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "Contact Support",
-      "description": "If you have any questions about our cookies or want to change your settings, don't hesitate to contact us.",
+      "description": "Write to us with questions about cookies.",
       "title": "Have questions about cookies?"
     },
     "details": {
@@ -270,7 +270,7 @@
         "analytics": "Counts visits. Only after you agree",
         "small": "Read messages, your checklist, who invited you, that you closed the install offer",
         "page": "Where to return after signing in, and recovery after an update of the site",
-        "draft": "The advert you are writing, so that a reload does not lose it"
+        "draft": "What you are writing, so that a reload does not lose it"
       },
       "duration": {
         "untilSignOut": "Until you sign out",
@@ -618,10 +618,8 @@
     },
     "create": {
       "fields": {
-        "additionalOptions": "Additional Options",
         "basicInfo": "Basic Information",
         "category": "Category",
-        "categoryDuration": "Category & Duration",
         "company": "Company name",
         "currency": "Currency",
         "description": "Job description",
@@ -963,7 +961,6 @@
       "photosHint": "You can upload up to 10 photos. Files will be uploaded when you submit the form.",
       "price": "Price",
       "primaryLocation": "Primary Location",
-      "saleSettings": "Sale Settings",
       "searchLocation": "Search country or city...",
       "title": "Title",
       "titlePlaceholder": "e.g. Toyota Camry 2015",
@@ -980,7 +977,11 @@
       "moreVehicle": "More about the vehicle (optional)",
       "onlySaveVehicle": "Only save it",
       "business": "I sell or lend as a business",
-      "businessHint": "The law asks businesses to say so. Leave it empty if you are a private person."
+      "businessHint": "The law asks businesses to say so. Leave it empty if you are a private person.",
+      "photosAndCategory": "Photos and category",
+      "priceAndPlace": "Price and place",
+      "equipmentAndDescription": "Equipment and description",
+      "photosLost": "The new photos were lost when the page reloaded. Add them again."
     },
     "my": {
       "badge": "Your Marketplace",
@@ -1672,14 +1673,12 @@
       "title": "Title"
     },
     "create": {
-      "add": "Add",
       "create": "Create Plan",
       "destinationPlaceholder": "Add destination...",
       "destinations": "Destinations",
       "duration": "Duration",
       "endDate": "End Date",
       "itinerary": "Itinerary",
-      "notes": "Notes & Details",
       "notesLabel": "Additional Notes",
       "notesPlaceholder": "Describe your trip, special requirements, or any other details...",
       "participants": "Participants",
@@ -2129,6 +2128,15 @@
     "what": "You can read the site, but not write or publish anything. In the settings you can download your data or delete the account.",
     "contact": "Write to us",
     "hidden": "The administrators have hidden this, so it cannot be published. Write to us."
+  },
+  "steps": {
+    "all": "Steps",
+    "count": "Step {{current}} of {{total}}",
+    "next": "Next",
+    "check": "Check",
+    "required": "Fill this in.",
+    "wholeNumber": "Enter a whole number, 0 or more.",
+    "yes": "Yes"
   },
   "memberLinks": {
     "website": "Website",

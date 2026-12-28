@@ -139,11 +139,12 @@ const ApprovalsPage: React.FC = () => {
   });
   const { shown, signalsOf, controls } = usePostSignals(query.data ?? []);
   return (
-    <AdminPage
-      intro="Příběhy, články a tipy k průvodcům se na webu objeví, až je schválíte. Když autor něco změní, čeká text znovu."
-      title="Ke schválení"
-    >
-      <ListState empty={query.data?.length === 0} query={query} />
+    <AdminPage title="Ke schválení">
+      <ListState
+        empty={query.data?.length === 0}
+        query={query}
+        text="Nic nečeká"
+      />
       {query.data && query.data.length > 0 && controls}
       <div className="space-y-6">
         {shown.map((post) => (

@@ -1,6 +1,7 @@
 import { type ReactNode, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
+import { Textarea } from "@/components/ui/textarea";
 import { problemOf, REASONS } from "./admin-texts";
 
 type ReasonFormProps = {
@@ -14,9 +15,6 @@ type ReasonFormProps = {
   onSubmit: (reason: string) => void;
   onCancel: () => void;
 };
-
-export const fieldClass =
-  "mt-1 w-full rounded-md border border-input bg-card px-3 py-2 text-base sm:text-sm";
 
 /** Asks why. The author reads the answer, so it is never optional. */
 export function ReasonForm({
@@ -59,8 +57,8 @@ export function ReasonForm({
       </label>
       <label className="block text-sm" htmlFor={`${id}-text`}>
         <span className="font-medium">Důvod (dotyčný člen ho uvidí)</span>
-        <textarea
-          className={`${fieldClass} min-h-20`}
+        <Textarea
+          className="mt-1"
           id={`${id}-text`}
           maxLength={500}
           onChange={(event) => setReason(event.target.value)}

@@ -626,6 +626,34 @@ export type Database = {
           },
         ];
       };
+      faq_entries: {
+        Row: {
+          created_at: string;
+          id: string;
+          position: number;
+          published: boolean;
+          texts: NonNullable<Json>;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          position: number;
+          published?: boolean;
+          texts: NonNullable<Json>;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          position?: number;
+          published?: boolean;
+          texts?: NonNullable<Json>;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       feedback: {
         Row: {
           attachments: Json | null;
@@ -3845,6 +3873,16 @@ export type Database = {
         };
         Returns: undefined;
       };
+      admin_faq: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          position: number;
+          published: boolean;
+          texts: Json;
+          updated_at: string;
+        }[];
+      };
       admin_feedback: {
         Args: { p_page?: number; p_state?: string };
         Returns: {
@@ -3915,6 +3953,10 @@ export type Database = {
           user_id: string;
         }[];
       };
+      admin_move_faq: {
+        Args: { p_id: string; p_up: boolean };
+        Returns: undefined;
+      };
       admin_overview: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_photos_to_delete: {
         Args: Record<PropertyKey, never>;
@@ -3945,6 +3987,14 @@ export type Database = {
       };
       admin_restore: {
         Args: { p_id: string; p_note?: string; p_type: string };
+        Returns: undefined;
+      };
+      admin_save_faq: {
+        Args: { p_id?: string; p_seen?: string; p_texts: Json };
+        Returns: string;
+      };
+      admin_set_faq: {
+        Args: { p_action: string; p_id: string; p_seen: string };
         Returns: undefined;
       };
       admin_set_feedback: {

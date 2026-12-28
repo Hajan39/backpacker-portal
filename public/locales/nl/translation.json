@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "Contact met support",
-      "description": "Heb je vragen over onze cookies of wil je je instellingen wijzigen? Neem gerust contact met ons op.",
+      "description": "Heb je vragen over cookies, schrijf ons dan.",
       "title": "Vragen over cookies?"
     },
     "hero": {
@@ -325,7 +325,7 @@
         "analytics": "Telt bezoeken. Alleen als je akkoord gaat",
         "small": "Gelezen berichten, je checklist, wie je uitnodigde en dat je het installatievoorstel sloot",
         "page": "Waar je na het inloggen naartoe terugkeert en herstel na een update van de site",
-        "draft": "De advertentie die je schrijft, zodat die na herladen niet weg is"
+        "draft": "Wat je schrijft, zodat het na herladen niet weg is"
       },
       "duration": {
         "untilSignOut": "Tot je uitlogt",
@@ -618,10 +618,8 @@
     },
     "create": {
       "fields": {
-        "additionalOptions": "Extra opties",
         "basicInfo": "Basisgegevens",
         "category": "Categorie",
-        "categoryDuration": "Categorie & duur",
         "company": "Bedrijfsnaam",
         "currency": "Valuta",
         "description": "Functieomschrijving",
@@ -963,7 +961,6 @@
       "photosHint": "Je kunt tot 10 foto's uploaden. De bestanden worden geüpload als je het formulier verstuurt.",
       "price": "Prijs",
       "primaryLocation": "Hoofdlocatie",
-      "saleSettings": "Verkoopinstellingen",
       "searchLocation": "Zoek land of stad...",
       "title": "Titel",
       "titlePlaceholder": "bijv. Toyota Camry 2015",
@@ -980,7 +977,11 @@
       "moreVehicle": "Meer over het voertuig (optioneel)",
       "onlySaveVehicle": "Alleen bewaren",
       "business": "Ik verkoop of verhuur als bedrijf",
-      "businessHint": "Bedrijven moeten dit volgens de wet melden. Laat het leeg als je een particulier bent."
+      "businessHint": "Bedrijven moeten dit volgens de wet melden. Laat het leeg als je een particulier bent.",
+      "photosAndCategory": "Foto's en categorie",
+      "priceAndPlace": "Prijs en plaats",
+      "equipmentAndDescription": "Uitrusting en beschrijving",
+      "photosLost": "De nieuwe foto's zijn bij het herladen verloren gegaan. Voeg ze opnieuw toe."
     },
     "my": {
       "badge": "Jouw marktplaats",
@@ -1270,14 +1271,12 @@
       "title": "Titel"
     },
     "create": {
-      "add": "Toevoegen",
       "create": "Plan maken",
       "destinationPlaceholder": "Bestemming toevoegen...",
       "destinations": "Bestemmingen",
       "duration": "Duur",
       "endDate": "Einddatum",
       "itinerary": "Reisschema",
-      "notes": "Notities & details",
       "notesLabel": "Extra notities",
       "notesPlaceholder": "Beschrijf je reis, speciale wensen of andere details...",
       "participants": "Deelnemers",
@@ -1727,6 +1726,15 @@
     "what": "Je kunt de site lezen, maar niets schrijven of publiceren. In de instellingen kun je je gegevens downloaden of je account verwijderen.",
     "contact": "Schrijf ons",
     "hidden": "De beheerders hebben dit verborgen, dus het kan niet worden gepubliceerd. Schrijf ons."
+  },
+  "steps": {
+    "all": "Stappen",
+    "count": "Stap {{current}} van {{total}}",
+    "next": "Volgende",
+    "check": "Controleren",
+    "required": "Vul dit veld in.",
+    "wholeNumber": "Vul een heel getal in, 0 of hoger.",
+    "yes": "Ja"
   },
   "memberLinks": {
     "website": "Website",

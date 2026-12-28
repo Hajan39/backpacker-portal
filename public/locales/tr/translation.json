@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "Desteğe ulaş",
-      "description": "Çerezlerimizle ilgili sorun varsa veya ayarlarını değiştirmek istersen bize ulaşmaktan çekinme.",
+      "description": "Çerezlerle ilgili soruların için bize yaz.",
       "title": "Çerezlerle ilgili sorun mu var?"
     },
     "hero": {
@@ -325,7 +325,7 @@
         "analytics": "Ziyaretleri sayar. Yalnızca onay verirsen",
         "small": "Okunan mesajlar, kontrol listen, seni kimin davet ettiği ve yükleme önerisini kapattığın",
         "page": "Giriş yaptıktan sonra dönülecek sayfa ve site güncellemesinden sonra kurtarma",
-        "draft": "Yazmakta olduğun ilan, sayfa yenilenince kaybolmasın diye"
+        "draft": "Yazmakta oldukların, sayfa yenilenince kaybolmasın diye"
       },
       "duration": {
         "untilSignOut": "Çıkış yapana kadar",
@@ -618,10 +618,8 @@
     },
     "create": {
       "fields": {
-        "additionalOptions": "Ek seçenekler",
         "basicInfo": "Temel bilgiler",
         "category": "Kategori",
-        "categoryDuration": "Kategori ve süre",
         "company": "Şirket adı",
         "currency": "Para birimi",
         "description": "İş tanımı",
@@ -963,7 +961,6 @@
       "photosHint": "En fazla 10 fotoğraf yükleyebilirsin. Dosyalar formu gönderdiğinde yüklenir.",
       "price": "Fiyat",
       "primaryLocation": "Ana konum",
-      "saleSettings": "Satış ayarları",
       "searchLocation": "Ülke veya şehir ara...",
       "title": "Başlık",
       "titlePlaceholder": "örn. Toyota Camry 2015",
@@ -980,7 +977,11 @@
       "moreVehicle": "Araç hakkında daha fazla bilgi (isteğe bağlı)",
       "onlySaveVehicle": "Sadece kaydet",
       "business": "İşletme olarak satıyor veya ödünç veriyorum",
-      "businessHint": "Yasa, işletmelerin bunu belirtmesini ister. Bireysel satıcıysan boş bırak."
+      "businessHint": "Yasa, işletmelerin bunu belirtmesini ister. Bireysel satıcıysan boş bırak.",
+      "photosAndCategory": "Fotoğraflar ve kategori",
+      "priceAndPlace": "Fiyat ve yer",
+      "equipmentAndDescription": "Donanım ve açıklama",
+      "photosLost": "Sayfa yenilenince yeni fotoğraflar kayboldu. Onları tekrar ekle."
     },
     "my": {
       "badge": "Pazar Yerin",
@@ -1270,14 +1271,12 @@
       "title": "Başlık"
     },
     "create": {
-      "add": "Ekle",
       "create": "Plan oluştur",
       "destinationPlaceholder": "Varış yeri ekle...",
       "destinations": "Varış yerleri",
       "duration": "Süre",
       "endDate": "Bitiş tarihi",
       "itinerary": "Gezi programı",
-      "notes": "Notlar ve ayrıntılar",
       "notesLabel": "Ek notlar",
       "notesPlaceholder": "Gezini, özel gereksinimlerini veya diğer ayrıntıları anlat...",
       "participants": "Katılımcılar",
@@ -1727,6 +1726,15 @@
     "what": "Siteyi okuyabilirsin ama yazamaz veya yayımlayamazsın. Ayarlardan verilerini indirebilir veya hesabını silebilirsin.",
     "contact": "Bize yaz",
     "hidden": "Yöneticiler bunu gizledi, bu yüzden yayımlanamaz. Bize yaz."
+  },
+  "steps": {
+    "all": "Adımlar",
+    "count": "Adım {{current}} / {{total}}",
+    "next": "İleri",
+    "check": "Kontrol",
+    "required": "Bu alanı doldur.",
+    "wholeNumber": "0 veya daha büyük bir tam sayı gir.",
+    "yes": "Evet"
   },
   "memberLinks": {
     "website": "Web sitesi",

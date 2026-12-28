@@ -249,6 +249,7 @@ const EditListingPage: React.FC = () => {
 
         <ListingForm
           cancelLabel={t("common.cancel", "Cancel")}
+          editing
           initialValues={listingToFormData(listing)}
           onCancel={() => navigate({ to: "/me/listings" })}
           onSubmit={handleSubmit}

@@ -2,10 +2,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { AdminPage } from "@/components/admin/admin-page";
+import { AdminPage, Choices, ListState } from "@/components/admin/admin-page";
 import { czechDate } from "@/components/admin/admin-texts";
+import { Field } from "@/components/admin/field";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import {
   listForModeration,
   moderateReview,
@@ -18,8 +21,7 @@ const STATUSES: Record<ReviewStatus, string> = {
   approved: "Schválené",
   rejected: "Zamítnuté",
 };
-const inputClass =
-  "w-full rounded-md border border-input bg-card px-3 py-2 text-base sm:text-sm";
+const STATUS_ORDER = ["pending", "approved", "rejected"] as const;
 
 function ReviewItem({ review }: { review: OwnReview }) {
   const queryClient = useQueryClient();
@@ -68,26 +70,26 @@ function ReviewItem({ review }: { review: OwnReview }) {
       </p>
       <p className="text-sm">{scores}</p>
       <p className="whitespace-pre-line break-words">{review.text}</p>
-      <label className="block text-sm">
-        <span className="font-medium">
-          Odpověď za firmu (zveřejní se s recenzí)
-        </span>
-        <textarea
-          className={`${inputClass} mt-1 min-h-20`}
-          maxLength={1000}
-          onChange={(e) => setReply(e.target.value)}
-          value={reply}
-        />
-      </label>
-      <label className="block text-sm">
-        <span className="font-medium">Důvod zamítnutí (autor ho uvidí)</span>
-        <input
-          className={`${inputClass} mt-1 h-11`}
-          maxLength={500}
-          onChange={(e) => setReason(e.target.value)}
-          value={reason}
-        />
-      </label>
+      <Field label="Odpověď za firmu (zveřejní se s recenzí)">
+        {(id) => (
+          <Textarea
+            id={id}
+            maxLength={1000}
+            onChange={(e) => setReply(e.target.value)}
+            value={reply}
+          />
+        )}
+      </Field>
+      <Field label="Důvod zamítnutí (autor ho uvidí)">
+        {(id) => (
+          <Input
+            id={id}
+            maxLength={500}
+            onChange={(e) => setReason(e.target.value)}
+            value={reason}
+          />
+        )}
+      </Field>
       {problem && (
         <p className="text-danger text-sm" role="alert">
           {problem}
@@ -98,7 +100,6 @@ function ReviewItem({ review }: { review: OwnReview }) {
           disabled={decide.isPending}
           onClick={() => decide.mutate("approved")}
           type="button"
-          variant="success"
         >
           {review.status === "approved" ? "Uložit odpověď" : "Schválit"}
         </Button>
@@ -117,32 +118,25 @@ function ReviewItem({ review }: { review: OwnReview }) {
 
 const EmployerReviewsPage: React.FC = () => {
   const [status, setStatus] = useState<ReviewStatus>("pending");
-  const { data, isPending, isError } = useQuery({
+  const query = useQuery({
     queryKey: ["employer-moderation", status],
     queryFn: () => listForModeration(status),
   });
+  const { data } = query;
   return (
-    <AdminPage title="Recenze firem">
-      <div className="mb-4 flex flex-wrap gap-2">
-        {(["pending", "approved", "rejected"] as const).map((value) => (
-          <Button
-            aria-pressed={status === value}
-            key={value}
-            onClick={() => setStatus(value)}
-            type="button"
-            variant={status === value ? "primary" : "outline"}
-          >
-            {STATUSES[value]}
-          </Button>
-        ))}
-      </div>
-      {isPending && <p>Načítám...</p>}
-      {isError && (
-        <p className="text-danger" role="alert">
-          Recenze se nepodařilo načíst.
-        </p>
-      )}
-      {data?.length === 0 && <p>Nic tu není.</p>}
+    <AdminPage
+      filters={
+        <Choices
+          label="Stav recenze"
+          names={STATUSES}
+          onChange={setStatus}
+          options={STATUS_ORDER}
+          value={status}
+        />
+      }
+      title="Recenze firem"
+    >
+      <ListState empty={data?.length === 0} query={query} />
       <div className="space-y-4">
         {data?.map((review) => (
           <ReviewItem

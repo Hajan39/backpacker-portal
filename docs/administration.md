@@ -5,6 +5,11 @@ of the site. The pages only show things: every rule below is in the database
 (`20261226100000_administration.sql`), so a changed page or a direct request
 gets no further.
 
+The pages are in sectors, by what somebody comes to do. The list is in
+`src/components/admin/admin-pages.ts`; the menu and the overview are made from it.
+A page has a heading with its main action, then search and filters, then the list
+(`AdminPage`, `SearchForm`, `Choices`, `ListState`, `AdminTable`).
+
 | Page | What for |
 | --- | --- |
 | `/admin` | What waits, numbers of members and content |
@@ -17,6 +22,7 @@ gets no further.
 | `/admin/employer-checks`, `/admin/employer-reviews` | Approve businesses and reviews |
 | `/admin/boosts` | Paid adverts, see `boost.md` |
 | `/admin/imports` | Jobs from other sites |
+| `/admin/faq` | Questions added to `/faq` |
 | `/admin/log` | Every step of every administrator |
 | `/admin/security` | The second step of signing in |
 | `/admin/setup` | What is left to set up |
@@ -79,6 +85,15 @@ The phrases are in `private.set_phrases()`; a new migration changes them. Source
 - English: partly [anti-ai-slop-writing](https://github.com/jalaalrd/anti-ai-slop-writing)
   by jalaalrd, MIT according to its README.
 - The other 14 languages: our own short lists. No native speaker has checked them.
+
+## Frequent questions
+
+The ten fixed questions of `/faq` are in `public/locales`. Others are added in
+`/admin/faq` or from a message in `/admin/messages`, and shown after them
+(`20261230100400_faq_entries.sql`). A new one is not published. Czech or English is
+needed to publish it; a visitor reads their language, else English, else what there
+is. The text is plain. Leave out names, contacts and whatever tells who asked: the
+page is public. The log keeps the words only of questions that were public.
 
 ## Hiding
 

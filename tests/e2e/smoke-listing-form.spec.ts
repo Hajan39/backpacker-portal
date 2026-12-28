@@ -1,6 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { problems } from "./accessibility";
+import { chooseCategory, nextStep } from "./form-steps";
 import { mockSite } from "./smoke-helpers";
 import { signInMocked } from "./smoke-member";
 
@@ -14,13 +15,25 @@ async function openForm(page: Page, query = "") {
   await page.getByRole("button", { name: "Essential Only" }).click();
 }
 
+/** Fills in what a thing needs and opens the step with the price. */
+async function toPrice(page: Page, category?: string) {
+  if (category) {
+    await chooseCategory(page, category);
+  }
+  await nextStep(page, "Basic Information");
+  await page.getByLabel("Title").fill("Tent");
+  await page.getByLabel("Description").fill("For two");
+  await nextStep(page, "Price and place");
+}
+
 test("a new advert is for sale and asks for a price", async ({ page }) => {
   await openForm(page);
-  await expect(page.getByLabel(SALE)).toBeChecked();
-  await expect(page.getByLabel("Price")).toHaveValue("");
-
-  await page.getByLabel("Category").click();
-  await page.getByRole("option", { name: "Vehicle", exact: true }).click();
+  await chooseCategory(page, "Vehicle");
+  await nextStep(page, "Vehicle Details");
+  await page.getByLabel("Title").fill("Camper van");
+  await page.getByLabel("Make").fill("Toyota");
+  await page.getByLabel("Model").fill("Hiace");
+  await nextStep(page, "Equipment and description");
   await expect(page.getByLabel("VIN")).toBeHidden();
   await page.getByText("More about the vehicle (optional)").click();
   await expect(page.getByLabel("VIN")).toBeVisible();
@@ -32,12 +45,18 @@ test("a new advert is for sale and asks for a price", async ({ page }) => {
       fullPage: true,
     });
   }
+  await page.getByLabel("Description").fill("Ready for the road");
+  await nextStep(page, "Price and place");
+  await expect(page.getByLabel(SALE)).toBeChecked();
+  await expect(page.getByLabel("Price")).toHaveValue("");
+  expect(await problems(page)).toEqual([]);
 });
 
 test("the currency follows the country until somebody chooses", async ({
   page,
 }) => {
   await openForm(page);
+  await toPrice(page, "Other");
   const currency = page.getByRole("combobox", { name: "Currency" });
   await expect(currency).toContainText("CZK");
   await page.getByRole("combobox", { name: /Location/ }).click();
@@ -53,6 +72,7 @@ test("the currency follows the country until somebody chooses", async ({
 
 test("who comes to lend does not have to sell", async ({ page }) => {
   await openForm(page, "?for=rent");
+  await toPrice(page);
   await expect(page.getByLabel(SALE)).not.toBeChecked();
   await expect(page.getByLabel(/^Only save it/)).toBeChecked();
   await expect(page.getByLabel("Price")).toHaveCount(0);
@@ -60,6 +80,7 @@ test("who comes to lend does not have to sell", async ({ page }) => {
 
 test("an advert says whether a business sells", async ({ page }) => {
   await openForm(page);
+  await toPrice(page, "Other");
   const box = page.getByLabel("I sell or lend as a business");
   await expect(box).not.toBeChecked();
   await box.check();
@@ -107,20 +128,31 @@ test("a reload does not lose an advert, giving it up does", async ({
 }) => {
   await openForm(page);
   const title = page.getByLabel("Title");
+  await chooseCategory(page, "Other");
+  await nextStep(page, "Basic Information");
   await title.fill("Tent for two");
+  await page.getByLabel("Description").fill("Green");
+  await nextStep(page, "Price and place");
   await page.getByLabel("Price").fill("120");
+  // The same step opens again.
   await page.reload();
-  await expect(title).toHaveValue("Tent for two");
   await expect(page.getByLabel("Price")).toHaveValue("120");
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(title).toHaveValue("Tent for two");
 
   // Lending starts from other answers and does not take over this advert.
   await page.goto("/me/listings/create?for=rent");
+  await nextStep(page, "Basic Information");
   await expect(title).toHaveValue("");
   await page.goto("/me/listings/create");
+  await nextStep(page, "Basic Information");
   await expect(title).toHaveValue("Tent for two");
+  await page.getByRole("button", { name: "Back", exact: true }).click();
   await page.getByRole("button", { name: "Cancel" }).click();
   await expect(page).toHaveURL(/\/me\/listings$/);
   await page.goto("/me/listings/create");
+  await chooseCategory(page, "Other");
+  await nextStep(page, "Basic Information");
   await expect(title).toHaveValue("");
 });
 

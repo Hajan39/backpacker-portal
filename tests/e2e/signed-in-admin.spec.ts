@@ -61,6 +61,10 @@ const calls = (them: string, id: string): [string, object][] => [
   ["run_admin_schedule", {}],
   ["admin_waiting_posts", {}],
   ["admin_post_signals", {}],
+  ["admin_faq", {}],
+  ["admin_save_faq", { p_texts: { en: { question: "Q", answer: "A" } } }],
+  ["admin_set_faq", { p_id: id, p_seen: "2026-01-01", p_action: "deleted" }],
+  ["admin_move_faq", { p_id: id, p_up: true }],
   ["admin_decide_post", { p_type: "story", p_id: id, p_seen: "2026-01-01", p_approve: true }],
 ];
 
@@ -772,4 +776,35 @@ test("an article is read, sent back, approved and rated", async ({ browser }) =>
   await expect(visit.getByText("Platí se za bednu.")).toBeVisible();
   expect(await problems(visit)).toEqual([]);
   expectClean(page, desk, visit);
+});
+
+test("a question is added, published and taken back", async ({ browser }) => {
+  const moderator = await member("Moderator");
+  const question = `How long does it take ${moderator.id.slice(0, 8)}?`;
+  const page = await signIn(browser, moderator);
+  makeAdmin(moderator.id);
+  await page.goto("/admin/faq");
+  await page.getByRole("button", { name: "Přidat dotaz" }).click();
+  const english = page.getByRole("group", { name: "angličtina" });
+  await english.getByLabel("Otázka").fill(question);
+  await english.getByLabel("Odpověď").fill("Two days.");
+  await page.getByRole("button", { name: "Uložit bez zveřejnění" }).click();
+  const item = page.getByTestId("admin-faq").filter({ hasText: question });
+  await expect(item).toContainText("Nezveřejněné");
+  const seen = async () =>
+    JSON.stringify(await must(anonymous().from("faq_entries").select("texts")));
+  expect(await seen()).not.toContain(question);
+  await item.getByRole("button", { name: "Zveřejnit" }).click();
+  await expect(item).toContainText("Na webu");
+  expect(await seen()).toContain(question);
+  await page.goto("/faq");
+  await expect(page.getByText(question)).toBeVisible();
+  await page.goto("/admin/faq");
+  await item.getByRole("button", { name: "Smazat" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Smazat" }).click();
+  await expect(item).toHaveCount(0);
+  expect(await seen()).not.toContain(question);
+  await page.goto("/admin/log");
+  await expect(page.getByText(`Častý dotaz smazán: ${question}`)).toBeVisible();
+  expectClean(page);
 });

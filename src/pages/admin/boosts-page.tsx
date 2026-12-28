@@ -3,9 +3,8 @@
  * docs/boost.md.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AdminPage } from "@/components/admin/admin-page";
+import { AdminPage, ListState } from "@/components/admin/admin-page";
 import { czechTime } from "@/components/admin/admin-texts";
-import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -79,27 +78,20 @@ function OrderItem({ order }: { order: Order }) {
 }
 
 const BoostsPage: React.FC = () => {
-  const {
-    data = [],
-    isLoading,
-    isError,
-  } = useQuery({
+  const query = useQuery({
     queryKey: ["all-boost-orders"],
     queryFn: allBoostOrders,
   });
+  const { data = [] } = query;
   const troubled = data.filter((order) => boostTrouble(order));
   const others = data.filter((order) => !boostTrouble(order));
   return (
     <AdminPage title="Placené inzeráty">
-      {isLoading && <LoadingSpinner />}
-      {isError && (
-        <p className="text-danger" role="alert">
-          Objednávky se nepodařilo načíst.
-        </p>
-      )}
-      {!(isLoading || isError) && data.length === 0 && (
-        <p>Zatím žádné objednávky.</p>
-      )}
+      <ListState
+        empty={data.length === 0}
+        query={query}
+        text="Zatím žádné objednávky"
+      />
       {(
         [
           ["Potřebují pozornost", troubled],

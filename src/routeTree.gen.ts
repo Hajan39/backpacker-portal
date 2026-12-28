@@ -25,6 +25,7 @@ import { Route as AdminBoostsRouteImport } from './routes/admin/boosts'
 import { Route as AdminContentRouteImport } from './routes/admin/content'
 import { Route as AdminEmployerChecksRouteImport } from './routes/admin/employer-checks'
 import { Route as AdminEmployerReviewsRouteImport } from './routes/admin/employer-reviews'
+import { Route as AdminFaqRouteImport } from './routes/admin/faq'
 import { Route as AdminFeedbackRouteImport } from './routes/admin/feedback'
 import { Route as AdminImportsRouteImport } from './routes/admin/imports'
 import { Route as AdminLogRouteImport } from './routes/admin/log'
@@ -196,6 +197,11 @@ const AdminEmployerChecksRoute = AdminEmployerChecksRouteImport.update({
 const AdminEmployerReviewsRoute = AdminEmployerReviewsRouteImport.update({
   id: '/employer-reviews',
   path: '/employer-reviews',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminFaqRoute = AdminFaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminFeedbackRoute = AdminFeedbackRouteImport.update({
@@ -625,6 +631,7 @@ export interface FileRoutesByFullPath {
   '/admin/content': typeof AdminContentRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
+  '/admin/faq': typeof AdminFaqRoute
   '/admin/feedback': typeof AdminFeedbackRoute
   '/admin/imports': typeof AdminImportsRoute
   '/admin/log': typeof AdminLogRoute
@@ -718,6 +725,7 @@ export interface FileRoutesByTo {
   '/admin/content': typeof AdminContentRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
+  '/admin/faq': typeof AdminFaqRoute
   '/admin/feedback': typeof AdminFeedbackRoute
   '/admin/imports': typeof AdminImportsRoute
   '/admin/log': typeof AdminLogRoute
@@ -810,6 +818,7 @@ export interface FileRoutesById {
   '/admin/content': typeof AdminContentRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
+  '/admin/faq': typeof AdminFaqRoute
   '/admin/feedback': typeof AdminFeedbackRoute
   '/admin/imports': typeof AdminImportsRoute
   '/admin/log': typeof AdminLogRoute
@@ -907,6 +916,7 @@ export interface FileRouteTypes {
     | '/admin/content'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
+    | '/admin/faq'
     | '/admin/feedback'
     | '/admin/imports'
     | '/admin/log'
@@ -1000,6 +1010,7 @@ export interface FileRouteTypes {
     | '/admin/content'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
+    | '/admin/faq'
     | '/admin/feedback'
     | '/admin/imports'
     | '/admin/log'
@@ -1091,6 +1102,7 @@ export interface FileRouteTypes {
     | '/admin/content'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
+    | '/admin/faq'
     | '/admin/feedback'
     | '/admin/imports'
     | '/admin/log'
@@ -1356,6 +1368,13 @@ declare module '@tanstack/react-router' {
       path: '/employer-reviews'
       fullPath: '/admin/employer-reviews'
       preLoaderRoute: typeof AdminEmployerReviewsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/faq': {
+      id: '/admin/faq'
+      path: '/faq'
+      fullPath: '/admin/faq'
+      preLoaderRoute: typeof AdminFaqRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/feedback': {
@@ -1899,6 +1918,7 @@ interface AdminRouteRouteChildren {
   AdminContentRoute: typeof AdminContentRoute
   AdminEmployerChecksRoute: typeof AdminEmployerChecksRoute
   AdminEmployerReviewsRoute: typeof AdminEmployerReviewsRoute
+  AdminFaqRoute: typeof AdminFaqRoute
   AdminFeedbackRoute: typeof AdminFeedbackRoute
   AdminImportsRoute: typeof AdminImportsRoute
   AdminLogRoute: typeof AdminLogRoute
@@ -1917,6 +1937,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminContentRoute: AdminContentRoute,
   AdminEmployerChecksRoute: AdminEmployerChecksRoute,
   AdminEmployerReviewsRoute: AdminEmployerReviewsRoute,
+  AdminFaqRoute: AdminFaqRoute,
   AdminFeedbackRoute: AdminFeedbackRoute,
   AdminImportsRoute: AdminImportsRoute,
   AdminLogRoute: AdminLogRoute,
