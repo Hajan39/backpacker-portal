@@ -243,6 +243,14 @@ body {
   min-height: 100dvh;
 }
 
+/* Small print is read on a phone at arm's length, often outside. */
+@media screen and (max-width: 639px) {
+  :root {
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
+  }
+}
+
 /* App shell: height of the mobile bottom navigation (without safe area) */
 :root {
   accent-color: var(--primary);

@@ -72,6 +72,7 @@ A link looks like a button through `<Button asChild><Link …/></Button>`.
 | Corners | controls `lg`, cards and dialogs `xl`, badges and photos of people `full` |
 | Shadow | cards and controls `xs`, a card under the pointer `md`, what floats above the page `lg`, nothing else |
 | Text | body `base` on phones in fields and messages, otherwise `sm`; notes `xs` |
+| Smallest text | 13 px on a phone (`xs`; `sm` is 15 px there), 12 px otherwise. Save space on gaps, never on the size of text (T: `smoke-compact.spec.ts`) |
 | Headings | semibold; page `2xl`, from `sm` `3xl`; section `xl`; card `lg` |
 | Icons | 4 in text and buttons, 5 alone, 12 in an empty page |
 | Width of a page | text `3xl`, form `2xl`, lists `7xl` |

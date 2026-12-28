@@ -1,6 +1,9 @@
 import { Briefcase, Car } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { SectionCards } from "@/components/common/section-cards";
+import {
+  type SectionCard,
+  SectionCards,
+} from "@/components/common/section-cards";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
@@ -8,7 +11,7 @@ import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
 const MarketplaceIndexPage: React.FC = () => {
   const { t } = useTranslation();
 
-  const marketplaceSections = [
+  const marketplaceSections: SectionCard[] = [
     {
       title: t("navigation.jobs", "Jobs"),
       description: t(
@@ -18,6 +21,7 @@ const MarketplaceIndexPage: React.FC = () => {
       icon: Briefcase,
       to: "/marketplace/jobs",
       createTo: "/me/jobs/create",
+      createLabel: t("jobs.createNew"),
       color: "text-primary",
       bgColor: "bg-info-soft",
     },
@@ -30,6 +34,7 @@ const MarketplaceIndexPage: React.FC = () => {
       icon: Car,
       to: "/marketplace/listings",
       createTo: "/me/listings/create",
+      createLabel: t("listings.createNew"),
       color: "text-success",
       bgColor: "bg-success-soft",
     },
@@ -42,20 +47,16 @@ const MarketplaceIndexPage: React.FC = () => {
         useHeroMode={true}
         usePageLayout={false}
       >
-        <div className="bg-muted py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs
-              items={[
-                {
-                  name: t("navigation.marketplace", "Marketplace"),
-                  url: "/marketplace",
-                  isCurrentPage: true,
-                },
-              ]}
-            />
-            <SectionCards maxWidth="2xl" sections={marketplaceSections} />
-          </div>
-        </div>
+        <Breadcrumbs
+          items={[
+            {
+              name: t("navigation.marketplace", "Marketplace"),
+              url: "/marketplace",
+              isCurrentPage: true,
+            },
+          ]}
+        />
+        <SectionCards sections={marketplaceSections} />
       </MainPageLayout>
     </MarketplacePageSEO>
   );

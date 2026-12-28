@@ -35,17 +35,17 @@ const GuidesPage: React.FC = () => {
         title={text(LABELS.index)}
       />
       <AreaLinks area="guides" />
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <ul className="grid gap-2 sm:grid-cols-2 sm:gap-4">
         {GUIDES.map(({ slug, title, description }) => (
           <li key={slug}>
             <Link
-              className="block h-full rounded-xl border border-border bg-card p-5 hover:border-primary"
+              className="block h-full rounded-xl border border-border bg-card p-4 hover:border-primary sm:p-5"
               to={guidePath(language, slug)}
             >
-              <h2 className="mb-1 font-semibold text-lg text-primary">
+              <h2 className="mb-1 text-balance font-semibold text-base text-primary leading-snug sm:text-lg">
                 {text(title)}
               </h2>
-              <p className="text-muted-foreground text-sm">
+              <p className="text-muted-foreground text-sm max-sm:line-clamp-2">
                 {text(description)}
               </p>
             </Link>
