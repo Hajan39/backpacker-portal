@@ -8,6 +8,7 @@ import {
   Pager,
 } from "@/components/admin/admin-page";
 import { czechTime, problemOf } from "@/components/admin/admin-texts";
+import { FaqForm } from "@/components/admin/faq-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -16,6 +17,7 @@ import {
   getMessages,
   setMessage,
 } from "@/services/admin/admin-service";
+import { FAQ_LIMITS } from "@/services/faq/faq-service";
 
 const STATUSES = ["pending", "read", "responded", "all"] as const;
 type Status = (typeof STATUSES)[number];
@@ -30,6 +32,7 @@ const PAGE = 25;
 function Message({ message }: { message: ContactMessage }) {
   const queryClient = useQueryClient();
   const [asking, setAsking] = useState(false);
+  const [faq, setFaq] = useState<"form" | "saved" | null>(null);
   const move = useMutation({
     mutationFn: (status: Parameters<typeof setMessage>[1]) =>
       setMessage(message.id, status),
@@ -99,6 +102,15 @@ function Message({ message }: { message: ContactMessage }) {
             Vrátit mezi nové
           </Button>
         )}
+        {faq === null && (
+          <Button
+            onClick={() => setFaq("form")}
+            type="button"
+            variant="outline"
+          >
+            Vytvořit častý dotaz
+          </Button>
+        )}
         <Button
           disabled={move.isPending}
           onClick={() => setAsking(true)}
@@ -108,6 +120,31 @@ function Message({ message }: { message: ContactMessage }) {
           Smazat
         </Button>
       </div>
+      {faq === "form" && (
+        <FaqForm
+          onCancel={() => setFaq(null)}
+          onDone={() => setFaq("saved")}
+          question={message.message
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, FAQ_LIMITS.question)}
+        >
+          <p className="font-medium text-sm">
+            Vynechte jména, kontakty a vše, podle čeho by šlo pisatele poznat.
+          </p>
+        </FaqForm>
+      )}
+      {faq === "saved" && (
+        <output className="block">
+          Dotaz je uložený a čeká na zveřejnění.{" "}
+          <Link
+            className="text-primary underline underline-offset-2"
+            to="/admin/faq"
+          >
+            Časté dotazy
+          </Link>
+        </output>
+      )}
       <ConfirmDialog
         cancelLabel="Zrušit"
         confirmLabel="Smazat"
@@ -131,10 +168,7 @@ const MessagesPage: React.FC = () => {
   });
   return (
     <AdminPage
-      intro="Co lidé poslali přes stránku Kontakt."
-      title="Zprávy z webu"
-    >
-      <div className="mb-6">
+      filters={
         <Choices
           label="Stav"
           names={NAMES}
@@ -145,7 +179,9 @@ const MessagesPage: React.FC = () => {
           options={STATUSES}
           value={status}
         />
-      </div>
+      }
+      title="Zprávy z webu"
+    >
       <ListState empty={query.data?.length === 0} query={query} />
       <div className="space-y-4">
         {query.data?.map((message) => (

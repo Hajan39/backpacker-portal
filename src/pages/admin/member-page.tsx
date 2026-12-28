@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { AdminPage, Choices, ListState } from "@/components/admin/admin-page";
+import { AdminPage, ListState } from "@/components/admin/admin-page";
 import {
   CONTENT_NAMES,
   czechDate,
@@ -11,6 +11,7 @@ import { ContentList } from "@/components/admin/content-list";
 import { HistoryList } from "@/components/admin/history-list";
 import { MemberActions } from "@/components/admin/member-actions";
 import { Card } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
   CONTENT_TYPES,
@@ -85,28 +86,27 @@ function MemberContent({ member }: { member: MemberDetail }) {
   const kinds = CONTENT_TYPES.filter((type) => member.content[type].total > 0);
   const [picked, setPicked] = useState<ContentType | null>(null);
   const type = picked ?? kinds[0];
-  const names = Object.fromEntries(
-    kinds.map((kind) => [
-      kind,
-      `${CONTENT_NAMES[kind]} (${member.content[kind].total})`,
-    ])
-  ) as Record<ContentType, string>;
   return (
     <section className="space-y-4">
       <h2 className="font-semibold text-xl">Co zveřejnil</h2>
       {type ? (
         <>
-          <Choices
-            label="Druh obsahu"
-            names={names}
-            onChange={setPicked}
-            options={kinds}
+          <NativeSelect
+            aria-label="Druh obsahu"
+            className="sm:w-80"
+            onChange={(event) => setPicked(event.target.value as ContentType)}
             value={type}
-          />
+          >
+            {kinds.map((kind) => (
+              <option key={kind} value={kind}>
+                {CONTENT_NAMES[kind]} ({member.content[kind].total})
+              </option>
+            ))}
+          </NativeSelect>
           <ContentList member={member.id} state="all" type={type} />
         </>
       ) : (
-        <p>Zatím nic.</p>
+        <p className="text-muted-foreground">Zatím nic.</p>
       )}
     </section>
   );

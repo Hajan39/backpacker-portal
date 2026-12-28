@@ -5,10 +5,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { AdminPage } from "@/components/admin/admin-page";
+import { AdminPage, Choices, ListState } from "@/components/admin/admin-page";
 import { czechDate } from "@/components/admin/admin-texts";
+import { Field } from "@/components/admin/field";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import {
   CHECK_STATUSES,
   type CheckStatus,
@@ -69,7 +71,7 @@ function CheckItem({
   const button = (
     status: Exclude<CheckStatus, "pending">,
     label: string,
-    variant: "primary" | "outline"
+    variant: "default" | "outline"
   ) => (
     <Button
       disabled={decide.isPending || (status !== "approved" && !reason.trim())}
@@ -82,9 +84,9 @@ function CheckItem({
   );
   return (
     <Card className="gap-3 p-4" data-testid="employer-check">
-      <h3 className="wrap-anywhere font-semibold text-lg">
+      <h2 className="wrap-anywhere font-semibold text-lg">
         {check.name}, {check.town}, {countryName(check.country_code, "cs")}
-      </h3>
+      </h2>
       <p className="text-muted-foreground text-sm">
         <Link
           className={LINK}
@@ -140,17 +142,16 @@ function CheckItem({
       </ul>
       {(check.status === "pending" || check.status === "approved") && (
         <>
-          <label className="block text-sm">
-            <span className="font-medium">
-              Důvod (člen ho uvidí; bez něj jde jen schválit)
-            </span>
-            <input
-              className="mt-1 h-11 w-full rounded-md border border-input bg-card px-3 text-base sm:text-sm"
-              maxLength={500}
-              onChange={(event) => setReason(event.target.value)}
-              value={reason}
-            />
-          </label>
+          <Field label="Důvod (člen ho uvidí; bez něj jde jen schválit)">
+            {(id) => (
+              <Input
+                id={id}
+                maxLength={500}
+                onChange={(event) => setReason(event.target.value)}
+                value={reason}
+              />
+            )}
+          </Field>
           {decide.isError && (
             <p className="text-danger text-sm" role="alert">
               {(decide.error as { code?: string }).code === "P0002"
@@ -161,7 +162,7 @@ function CheckItem({
           <div className="flex flex-wrap gap-2">
             {check.status === "pending" ? (
               <>
-                {button("approved", "Schválit", "primary")}
+                {button("approved", "Schválit", "default")}
                 {button("rejected", "Zamítnout", "outline")}
               </>
             ) : (
@@ -175,10 +176,8 @@ function CheckItem({
 }
 
 function Signals() {
-  const { data, isPending, isError } = useQuery({
-    queryKey: ["job-signals"],
-    queryFn: jobSignals,
-  });
+  const query = useQuery({ queryKey: ["job-signals"], queryFn: jobSignals });
+  const { data } = query;
   const open = useMutation({
     mutationFn: ({ id, why }: { id: string; why: string }) =>
       sendReport("job", id, "scam", why),
@@ -193,17 +192,10 @@ function Signals() {
   return (
     <section className="mt-10">
       <h2 className="font-semibold text-xl">Inzeráty, na které se podívat</h2>
-      <p className="mb-4 text-foreground text-sm">
-        Našla je jednoduchá pravidla v inzerátech od členů. Samo se s nimi nic
-        nestane. O případu rozhodnete v části Nahlášení.
+      <p className="mb-4 text-muted-foreground text-sm">
+        O založeném případu rozhodnete v části Nahlášení.
       </p>
-      {isPending && <p>Načítám...</p>}
-      {isError && (
-        <p className="text-danger" role="alert">
-          Inzeráty se nepodařilo načíst.
-        </p>
-      )}
-      {data?.length === 0 && <p>Nic tu není.</p>}
+      <ListState empty={data?.length === 0} query={query} />
       <ul className="space-y-4">
         {[...jobs].map(([id, rows]) => {
           const why = rows.map(
@@ -247,7 +239,7 @@ function Signals() {
 
 const EmployerChecksPage: React.FC = () => {
   const [status, setStatus] = useState<CheckStatus>("pending");
-  const { data, isPending, isError } = useQuery({
+  const query = useQuery({
     queryKey: ["employer-checks", status],
     queryFn: async () => {
       const checks = await listEmployerChecks(status);
@@ -255,29 +247,21 @@ const EmployerChecksPage: React.FC = () => {
       return { checks, history };
     },
   });
+  const { data } = query;
   return (
-    <AdminPage title="Ověření firem">
-      <h2 className="mb-4 font-semibold text-xl">Kdo jedná za firmu</h2>
-      <div className="mb-4 flex flex-wrap gap-2">
-        {CHECK_STATUSES.map((value) => (
-          <Button
-            aria-pressed={status === value}
-            key={value}
-            onClick={() => setStatus(value)}
-            type="button"
-            variant={status === value ? "primary" : "outline"}
-          >
-            {STATUSES[value]}
-          </Button>
-        ))}
-      </div>
-      {isPending && <p>Načítám...</p>}
-      {isError && (
-        <p className="text-danger" role="alert">
-          Žádosti se nepodařilo načíst.
-        </p>
-      )}
-      {data?.checks.length === 0 && <p>Nic tu není.</p>}
+    <AdminPage
+      filters={
+        <Choices
+          label="Stav žádosti"
+          names={STATUSES}
+          onChange={setStatus}
+          options={CHECK_STATUSES}
+          value={status}
+        />
+      }
+      title="Ověření firem"
+    >
+      <ListState empty={data?.checks.length === 0} query={query} />
       <div className="space-y-4">
         {data?.checks.map((check) => (
           <CheckItem

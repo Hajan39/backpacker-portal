@@ -113,6 +113,14 @@ test("functions for members refuse everybody else", async () => {
     admin_content: { p_type: "story" },
     admin_hide: { p_type: "story", p_id: NOBODY, p_reason: "because" },
     admin_waiting_posts: {},
+    admin_faq: {},
+    admin_save_faq: { p_texts: { en: { question: "Q", answer: "A" } } },
+    admin_set_faq: {
+      p_id: NOBODY,
+      p_seen: "2026-01-01",
+      p_action: "deleted",
+    },
+    admin_move_faq: { p_id: NOBODY, p_up: true },
     admin_decide_post: {
       p_type: "story",
       p_id: NOBODY,

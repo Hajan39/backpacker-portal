@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import {
   blockMember,
@@ -13,7 +14,8 @@ import {
   unblockMember,
 } from "@/services/admin/admin-service";
 import { czechDate, problemOf } from "./admin-texts";
-import { fieldClass, ReasonForm } from "./reason-form";
+import { Field } from "./field";
+import { ReasonForm } from "./reason-form";
 
 const PARTS: Record<ProfilePart, string> = {
   picture: "Fotku",
@@ -66,15 +68,16 @@ export function MemberActions({ member }: { member: MemberDetail }) {
     onCancel: () => show(null),
   };
   const noteField = (
-    <label className="block text-sm">
-      <span className="font-medium">Poznámka jen pro správce (nepovinná)</span>
-      <input
-        className={`${fieldClass} h-11`}
-        maxLength={400}
-        onChange={(event) => setNote(event.target.value)}
-        value={note}
-      />
-    </label>
+    <Field label="Poznámka jen pro správce (nepovinná)">
+      {(id) => (
+        <Input
+          id={id}
+          maxLength={400}
+          onChange={(event) => setNote(event.target.value)}
+          value={note}
+        />
+      )}
+    </Field>
   );
 
   return (
@@ -164,8 +167,8 @@ export function MemberActions({ member }: { member: MemberDetail }) {
           {noteField}
           <ul className="list-disc space-y-1 pl-5 text-sm">
             <li>
-              Člen se přihlásí a uvidí důvod, ale nic nenapíše, nezveřejní ani
-              nenahraje. Může si stáhnout svá data, smazat účet a napsat vám.
+              Člen se přihlásí a uvidí důvod, ale nic nezveřejní ani nenapíše
+              jinému členovi.
             </li>
             <li>
               Rozjednaná předání, půjčky, nabídky a místa ve spolujízdách se
@@ -239,7 +242,7 @@ export function MemberActions({ member }: { member: MemberDetail }) {
             </p>
           )}
           <div className="flex flex-wrap gap-2">
-            <Button loading={act.isPending} type="submit" variant="primary">
+            <Button loading={act.isPending} type="submit">
               Potvrdit
             </Button>
             <Button onClick={() => show(null)} type="button" variant="outline">

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { problems } from "./accessibility";
 import { noteStorage, unlisted } from "./browser-storage";
 import { mockSite, PUBLIC_PAGES } from "./smoke-helpers";
 
@@ -219,6 +220,48 @@ test("the questions lead to the assistant and to the contact", async ({
   const main = page.locator("main");
   await expect(main.locator('a[href="/ai"]')).toBeVisible();
   await expect(main.locator('a[href="/info/contact"]')).toBeVisible();
+});
+
+test("added questions come after the fixed ones, in a language there is", async ({
+  page,
+}) => {
+  await page.route("**/rest/v1/faq_entries*", (route) =>
+    route.fulfill({
+      json: [
+        {
+          id: "1",
+          texts: {
+            cs: { question: "Jak dlouho?", answer: "Dva dny." },
+            en: { question: "How long?", answer: "<b>Two</b> days." },
+          },
+        },
+        { id: "2", texts: { cs: { question: "Kolik?", answer: "Nic." } } },
+      ],
+    })
+  );
+  await page.goto("/faq");
+  const questions = page.locator("main dt");
+  await expect(questions).toHaveCount(12);
+  await expect(questions.nth(10)).toHaveText("How long?");
+  // Plain text, whatever somebody wrote.
+  await expect(page.getByText("<b>Two</b> days.")).toBeVisible();
+  await expect(page.locator('main [lang="en"]')).toContainText("How long?");
+  await expect(page.locator('main [lang="cs"]')).toContainText("Kolik?");
+  expect(await problems(page)).toEqual([]);
+});
+
+test("the fixed questions stay when the added ones do not load", async ({
+  page,
+}) => {
+  await page.route("**/rest/v1/faq_entries*", (route) =>
+    route.fulfill({ status: 404, json: { code: "PGRST205", message: "none" } })
+  );
+  const asked = page.waitForResponse("**/rest/v1/faq_entries*");
+  await page.goto("/faq");
+  await asked;
+  await expect(page.locator("main dt")).toHaveCount(10);
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.locator("[data-sonner-toast]")).toHaveCount(0);
 });
 
 for (const choice of ["Accept All", "Essential Only"]) {

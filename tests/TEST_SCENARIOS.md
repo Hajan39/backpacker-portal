@@ -437,6 +437,7 @@ Detail nabídky je veřejný. Importované nabídky se vyřizují externím odka
 - [ ] Navigovat na /faq
 - [ ] Ověřit otázky a odkazy na AI asistenta a kontakt
 - [ ] Ověřit, že /info/help vede na /faq
+- [ ] Zveřejnit dotaz v /admin/faq a ověřit, že je na /faq za stálými
 
 ---
 

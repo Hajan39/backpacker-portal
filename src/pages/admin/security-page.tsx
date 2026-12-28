@@ -73,10 +73,7 @@ const SecurityPage: React.FC = () => {
   const factor = query.data?.factor;
   const problem = pair.error ?? remove.error;
   return (
-    <AdminPage
-      intro="S druhým ověřením nestačí k správě heslo. Databáze chce i kód z vašeho telefonu a bez něj každý zásah odmítne."
-      title="Zabezpečení"
-    >
+    <AdminPage title="Zabezpečení">
       <ListState empty={false} query={query} />
       {query.data && (
         <Card className="max-w-2xl gap-4 p-5">
@@ -84,21 +81,16 @@ const SecurityPage: React.FC = () => {
             {factor ? "Druhé ověření je zapnuté" : "Druhé ověření je vypnuté"}
           </h2>
           {factor && !removing && (
-            <>
-              <p>
-                Kód zadáte po každém přihlášení, když otevřete správu. Na web
-                samotný se dál přihlásíte jako dřív.
-              </p>
-              <Button
-                className="self-start"
-                onClick={() => setRemoving(true)}
-                type="button"
-                variant="outline"
-              >
-                Vypnout nebo změnit telefon
-              </Button>
-            </>
+            <Button
+              className="self-start"
+              onClick={() => setRemoving(true)}
+              type="button"
+              variant="outline"
+            >
+              Vypnout nebo změnit telefon
+            </Button>
           )}
+          {!(factor || pair.data) && <p>Bez něj správu chrání jen heslo.</p>}
           {factor && removing && (
             <>
               <p>
