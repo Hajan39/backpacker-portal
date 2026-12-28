@@ -83,7 +83,7 @@ export function FaqForm({
             {(id) => (
               // The whole of it has to be seen: a name may be at the end.
               <Textarea
-                className="min-h-16"
+                className="field-sizing-content"
                 id={id}
                 lang={code}
                 maxLength={FAQ_LIMITS.question}
