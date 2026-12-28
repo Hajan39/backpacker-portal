@@ -2,12 +2,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { AdminPage } from "@/components/admin/admin-page";
+import { AdminPage, Choices, ListState } from "@/components/admin/admin-page";
 import { czechTime, problemOf } from "@/components/admin/admin-texts";
+import { Field } from "@/components/admin/field";
 import { PhotoPicker } from "@/components/admin/photo-picker";
 import { ReasonForm } from "@/components/admin/reason-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import {
   decideReport,
@@ -176,15 +178,16 @@ function ReportItem({ report }: { report: Report }) {
           ))}
         </ul>
       )}
-      <label className="block text-sm">
-        <span className="font-medium">Poznámka jen pro správce</span>
-        <input
-          className="mt-1 h-11 w-full rounded-md border border-input bg-card px-3 text-base sm:text-sm"
-          maxLength={1000}
-          onChange={(event) => setNote(event.target.value)}
-          value={note}
-        />
-      </label>
+      <Field label="Poznámka jen pro správce">
+        {(id) => (
+          <Input
+            id={id}
+            maxLength={1000}
+            onChange={(event) => setNote(event.target.value)}
+            value={note}
+          />
+        )}
+      </Field>
       {decide.isError && !asking && (
         <p className="text-danger text-sm" role="alert">
           {problemOf(decide.error)}
@@ -263,44 +266,51 @@ function ReportItem({ report }: { report: Report }) {
 const ReportsPage: React.FC = () => {
   const [status, setStatus] = useState<ReportStatus>("open");
   const [type, setType] = useState<ReportTarget | "">("");
-  const { data, isPending, isError } = useQuery({
+  const query = useQuery({
     queryKey: ["reports", status, type],
     queryFn: () => listReports(status, type),
   });
+  const { data } = query;
   return (
-    <AdminPage title="Nahlášení">
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        {REPORT_STATUSES.map((value) => (
-          <Button
-            aria-pressed={status === value}
-            key={value}
-            onClick={() => setStatus(value)}
-            type="button"
-            variant={status === value ? "primary" : "outline"}
+    <AdminPage
+      filters={
+        <div className="flex flex-wrap items-center gap-3">
+          <Choices
+            label="Stav"
+            names={STATUSES}
+            onChange={setStatus}
+            options={REPORT_STATUSES}
+            value={status}
+          />
+          <NativeSelect
+            aria-label="Co bylo nahlášeno"
+            className="sm:w-56"
+            onChange={(event) =>
+              setType(event.target.value as ReportTarget | "")
+            }
+            value={type}
           >
-            {STATUSES[value]}
-          </Button>
-        ))}
-        <NativeSelect
-          aria-label="Co bylo nahlášeno"
-          onChange={(event) => setType(event.target.value as ReportTarget | "")}
-          value={type}
-        >
-          <option value="">Všechno</option>
-          {REPORT_TARGETS.map((value) => (
-            <option key={value} value={value}>
-              {TARGETS[value]}
-            </option>
-          ))}
-        </NativeSelect>
-      </div>
-      {isPending && <p>Načítám...</p>}
-      {isError && (
-        <p className="text-danger" role="alert">
-          Nahlášení se nepodařilo načíst.
-        </p>
-      )}
-      {data?.length === 0 && <p>Nic tu není.</p>}
+            <option value="">Všechno</option>
+            {REPORT_TARGETS.map((value) => (
+              <option key={value} value={value}>
+                {TARGETS[value]}
+              </option>
+            ))}
+          </NativeSelect>
+        </div>
+      }
+      title="Nahlášení"
+    >
+      <ListState
+        empty={data?.length === 0}
+        query={query}
+        // The number in the menu counts these too.
+        text={
+          status === "open" && !type
+            ? "Nic nového. Zkontrolujte ještě odložená."
+            : undefined
+        }
+      />
       <div className="space-y-4">
         {data?.map((report) => (
           <ReportItem

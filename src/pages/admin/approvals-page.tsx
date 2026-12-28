@@ -129,11 +129,12 @@ const ApprovalsPage: React.FC = () => {
     queryFn: getWaitingPosts,
   });
   return (
-    <AdminPage
-      intro="Příběhy, články a tipy k průvodcům se na webu objeví, až je schválíte. Když autor něco změní, čeká text znovu."
-      title="Ke schválení"
-    >
-      <ListState empty={query.data?.length === 0} query={query} />
+    <AdminPage title="Ke schválení">
+      <ListState
+        empty={query.data?.length === 0}
+        query={query}
+        text="Nic nečeká"
+      />
       <div className="space-y-6">
         {query.data?.map((post) => (
           <Post key={`${post.id}-${post.seen}`} post={post} />

@@ -124,6 +124,22 @@ const answers: Record<string, unknown> = {
       total: 1,
     },
   ],
+  admin_faq: [
+    {
+      id: OTHER,
+      position: 1,
+      published: true,
+      texts: { cs: { question: LONG, answer: LONG } },
+      updated_at: AT,
+    },
+    {
+      id: ID,
+      position: 2,
+      published: false,
+      texts: { de: { question: "Geht das?", answer: "Ja." } },
+      updated_at: AT,
+    },
+  ],
   admin_history: [
     {
       id: 1,
@@ -142,6 +158,21 @@ const answers: Record<string, unknown> = {
   ],
 };
 
+const IMPORTED = {
+  id: OTHER,
+  external_id: LONG,
+  source: "adzuna",
+  job_id: null,
+  title: LONG,
+  company: LONG,
+  location: "Hastings",
+  description: LONG,
+  raw_data: {},
+  imported_at: AT,
+  status: "failed",
+  error_message: LONG,
+};
+
 async function open(page: Page, role: string) {
   await mockSite(page);
   await signInMocked(page);
@@ -154,6 +185,9 @@ async function open(page: Page, role: string) {
     });
   await page.route("**/rest/v1/users?*", one);
   await page.route("**/rpc/get_my_profile*", one);
+  await page.route("**/rest/v1/imported_jobs?*", (route) =>
+    route.fulfill({ json: [IMPORTED] })
+  );
   await page.route("**/rpc/admin_*", (route) => {
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
     return route.fulfill({ json: answers[name ?? ""] ?? null });
@@ -161,7 +195,7 @@ async function open(page: Page, role: string) {
 }
 
 const pages: [string, string, string][] = [
-  ["/admin", "Administrace", "Nahlášení k vyřízení"],
+  ["/admin", "Přehled", "Nahlášení k vyřízení"],
   ["/admin/members", "Členové", LONG],
   [`/admin/members/${OTHER}`, "Člen", "Co zveřejnil"],
   ["/admin/content", "Obsah", LONG],
@@ -169,6 +203,8 @@ const pages: [string, string, string][] = [
   ["/admin/messages", "Zprávy z webu", LONG],
   ["/admin/feedback", "Zpětná vazba", LONG],
   ["/admin/log", "Záznam zásahů", LONG],
+  ["/admin/faq", "Časté dotazy", LONG],
+  ["/admin/imports", "Importované práce", LONG],
 ];
 for (const [path, title, text] of pages) {
   test(`${path} fits a phone and reads well`, async ({ page }) => {
@@ -325,4 +361,149 @@ test("a blocked member reads why, and why a form was refused", async ({
   await expect(
     page.locator("[data-sonner-toast]").getByText("Your account is blocked.")
   ).toBeVisible();
+});
+
+test("the overview starts with what waits and leads there", async ({ page }) => {
+  await open(page, "ADMIN");
+  await page.goto("/admin");
+  const main = page.locator("main");
+  const tasks = main.getByRole("listitem").filter({ has: page.locator("strong") });
+  await expect(tasks).toHaveText([
+    "Nahlášení k vyřízení2",
+    "Nové zprávy z webu12",
+    "Recenze firem ke schválení1",
+  ]);
+  await expect(page.getByTestId("waiting-feedback")).toHaveText("0");
+  await main.getByRole("link", { name: "3", exact: true }).click();
+  await expect(page).toHaveURL(/\/admin\/members\?filter=blocked$/);
+  await expect(
+    page.getByRole("button", { name: "Zablokovaní" })
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the pages are in sectors, with what waits next to them", async ({
+  page,
+}) => {
+  await open(page, "ADMIN");
+  await page.goto("/admin/log");
+  const nav = page.getByRole("navigation", { name: "Administrace" });
+  const work = nav.getByRole("list", { name: "K vyřízení" });
+  await expect(work.getByRole("link", { name: "Zprávy z webu 12" })).toBeVisible();
+  await expect(
+    nav.getByRole("link", { name: "Záznam zásahů" })
+  ).toHaveAttribute("aria-current", "page");
+
+  // On a phone the same list is behind one button with the sum.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(work).toBeHidden();
+  await nav.getByText("Administrace").click();
+  await expect(nav.getByText("15", { exact: true })).toBeVisible();
+  await work.getByRole("link", { name: "Zprávy z webu 12" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Zprávy z webu" })
+  ).toBeVisible();
+  await expect(work).toBeHidden();
+});
+
+test("a message becomes a question that nobody sees yet", async ({ page }) => {
+  // Tall enough that nothing is under the bars of the phone.
+  await page.setViewportSize({ width: 390, height: 2400 });
+  await open(page, "ADMIN");
+  const called: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/rpc/admin_")) {
+      called.push(request.url());
+    }
+  });
+  await page.goto("/admin/messages");
+  await page.getByRole("button", { name: "Vytvořit častý dotaz" }).click();
+  const czech = page.getByRole("group", { name: "čeština" });
+  await expect(czech.getByLabel("Otázka")).toHaveValue(LONG);
+  await expect(page.getByText("Vynechte jména, kontakty")).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+  const save = page.getByRole("button", { name: "Uložit bez zveřejnění" });
+  await save.click();
+  await expect(page.getByRole("alert")).toContainText("Doplňte otázku i odpověď");
+  await czech.getByLabel("Otázka").fill("Jak dlouho trvá schválení?");
+  await czech.getByLabel("Odpověď").fill("Dva dny.");
+  const request = page.waitForRequest("**/rpc/admin_save_faq");
+  await save.click();
+  expect((await request).postDataJSON()).toEqual({
+    p_texts: {
+      cs: { question: "Jak dlouho trvá schválení?", answer: "Dva dny." },
+    },
+  });
+  await expect(page.getByText("čeká na zveřejnění")).toBeVisible();
+  expect(called.filter((url) => url.includes("admin_set_faq"))).toEqual([]);
+});
+
+test("added questions are edited, hidden, moved and deleted", async ({
+  page,
+}) => {
+  await open(page, "ADMIN");
+  const sent = async (name: string, act: () => Promise<void>) => {
+    const request = page.waitForRequest(`**/rpc/${name}`);
+    await act();
+    return (await request).postDataJSON();
+  };
+  await page.goto("/admin/faq");
+  const [live, german] = [0, 1].map((n) => page.getByTestId("admin-faq").nth(n));
+  await expect(live.getByText("Na webu")).toBeVisible();
+  await expect(german.getByRole("button", { name: "Zveřejnit" })).toBeDisabled();
+  await expect(live.getByRole("button", { name: "Posunout výš" })).toBeDisabled();
+  expect(
+    await sent("admin_move_faq", () =>
+      german.getByRole("button", { name: "Posunout výš" }).click()
+    )
+  ).toEqual({ p_id: ID, p_up: true });
+  expect(
+    await sent("admin_set_faq", () =>
+      live.getByRole("button", { name: "Skrýt" }).click()
+    )
+  ).toEqual({ p_id: OTHER, p_seen: AT, p_action: "hidden" });
+
+  await live.getByRole("button", { name: "Upravit" }).click();
+  await live.getByLabel("Přidat jazyk").selectOption("pl");
+  const polish = live.getByRole("group", { name: "polština" });
+  await polish.getByLabel("Otázka").fill("Tak?");
+  await polish.getByLabel("Odpověď").fill("Tak.");
+  expect(await problems(page)).toEqual([]);
+  expect(
+    await sent("admin_save_faq", () =>
+      live.getByRole("button", { name: "Uložit změny" }).click()
+    )
+  ).toEqual({
+    p_id: OTHER,
+    p_seen: AT,
+    p_texts: {
+      cs: { question: LONG, answer: LONG },
+      pl: { question: "Tak?", answer: "Tak." },
+    },
+  });
+
+  await live.getByRole("button", { name: "Smazat" }).click();
+  expect(
+    await sent("admin_set_faq", () =>
+      page.getByRole("dialog").getByRole("button", { name: "Smazat" }).click()
+    )
+  ).toEqual({ p_id: OTHER, p_seen: AT, p_action: "deleted" });
+});
+
+test("a record of an import is deleted only after a question", async ({
+  page,
+}) => {
+  await open(page, "ADMIN");
+  let deleted = 0;
+  await page.route("**/rest/v1/imported_jobs?id=*", (route) => {
+    deleted += 1;
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto("/admin/imports");
+  await page.getByRole("button", { name: "Smazat" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Nabídka na webu zůstane.");
+  expect(deleted).toBe(0);
+  await dialog.getByRole("button", { name: "Smazat" }).click();
+  await expect(page.getByText("Záznam smazán")).toBeVisible();
+  expect(deleted).toBe(1);
 });

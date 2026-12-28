@@ -6,12 +6,12 @@ import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
   confirmCode,
   getSecondStep,
 } from "@/services/admin/second-step-service";
-import { fieldClass } from "./reason-form";
 
 const PROBLEMS: Record<string, string> = {
   mfa_verification_failed:
@@ -62,9 +62,9 @@ export function CodeForm({ factor, action, onDone }: CodeFormProps) {
       <label className="block font-medium text-sm" htmlFor={id}>
         Šestimístný kód z aplikace
       </label>
-      <input
+      <Input
         autoComplete="one-time-code"
-        className={`${fieldClass} h-12 max-w-48 font-mono tracking-widest`}
+        className="max-w-48 font-mono tracking-widest"
         id={id}
         inputMode="numeric"
         maxLength={7}

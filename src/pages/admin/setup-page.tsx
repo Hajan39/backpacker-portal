@@ -11,8 +11,7 @@ import {
   CircleDashed,
   CircleHelp,
 } from "lucide-react";
-import { AdminPage } from "@/components/admin/admin-page";
-import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { AdminPage, ListState } from "@/components/admin/admin-page";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getSetupState } from "@/services/admin/setup-service";
@@ -81,11 +80,12 @@ function Item({ item }: { item: SetupItem }) {
 }
 
 const SetupPage: React.FC = () => {
-  const { data, isFetching, isError, refetch } = useQuery({
+  const query = useQuery({
     queryKey: ["setup-state"],
     queryFn: getSetupState,
     retry: false,
   });
+  const { data, isFetching, refetch } = query;
   const items = data ? setupItems(data) : [];
   const open = items.filter(
     ({ state }) => state === "todo" || state === "broken"
@@ -97,45 +97,37 @@ const SetupPage: React.FC = () => {
     ["Hotovo", items.filter(({ state }) => state === "done")],
   ];
   return (
-    <AdminPage title="Co zbývá nastavit">
-      <div>
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <p aria-live="polite" className="text-foreground">
-            {data && `Hotovo ${groups[3][1].length} z ${items.length}.`}
-          </p>
-          <Button
-            loading={isFetching}
-            onClick={() => refetch()}
-            type="button"
-            variant="outline"
-          >
-            Zkontrolovat znovu
-          </Button>
-        </div>
-        <p className="mb-6 rounded-xl bg-info-soft p-4 text-foreground">
-          Klíče a hesla zadávejte jen do uvedených služeb. Neposílejte je
-          e-mailem ani v chatu. Tato stránka jejich hodnoty nezná.
-        </p>
-        {isFetching && !data && <LoadingSpinner />}
-        {isError && (
-          <p className="text-danger" role="alert">
-            Stav se nepodařilo načíst.
-          </p>
-        )}
-        {groups.map(
-          ([title, group]) =>
-            group.length > 0 && (
-              <section className="mb-8 space-y-3" key={title}>
-                <h2 className="font-semibold text-foreground text-xl">
-                  {title} ({group.length})
-                </h2>
-                {group.map((item) => (
-                  <Item item={item} key={item.id} />
-                ))}
-              </section>
-            )
-        )}
-      </div>
+    <AdminPage
+      action={
+        <Button
+          loading={isFetching}
+          onClick={() => refetch()}
+          type="button"
+          variant="outline"
+        >
+          Zkontrolovat znovu
+        </Button>
+      }
+      intro="Klíče a hesla zadávejte jen do uvedených služeb, nikdy do e-mailu ani chatu."
+      title="Nastavení webu"
+    >
+      <p aria-live="polite" className="mb-4 text-foreground">
+        {data && `Hotovo ${groups[3][1].length} z ${items.length}.`}
+      </p>
+      <ListState empty={false} query={query} />
+      {groups.map(
+        ([title, group]) =>
+          group.length > 0 && (
+            <section className="mb-8 space-y-3" key={title}>
+              <h2 className="font-semibold text-foreground text-xl">
+                {title} ({group.length})
+              </h2>
+              {group.map((item) => (
+                <Item item={item} key={item.id} />
+              ))}
+            </section>
+          )
+      )}
     </AdminPage>
   );
 };

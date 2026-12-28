@@ -3,9 +3,12 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { getHistory } from "@/services/admin/admin-service";
 import { ListState, Pager } from "./admin-page";
+import { AdminCell, AdminRow, AdminTable } from "./admin-table";
 import { czechTime } from "./admin-texts";
 
 const PAGE = 50;
+const WHOM = "Koho se týká";
+const HEAD = ["Kdy", "Co", WHOM, "Správce"];
 const ACTIONS: Record<string, string> = {
   blocked: "Účet zablokován",
   block_kept: "Blokace přešla na nový účet se stejnou adresou",
@@ -31,6 +34,11 @@ const ACTIONS: Record<string, string> = {
   message_responded: "Zpráva zodpovězena",
   message_deleted: "Zpráva smazána",
   feedback_status: "Stav zpětné vazby",
+  faq_saved: "Častý dotaz uložen",
+  faq_published: "Častý dotaz zveřejněn",
+  faq_hidden: "Častý dotaz skryt",
+  faq_deleted: "Častý dotaz smazán",
+  faq_moved: "Častý dotaz přesunut",
 };
 
 /** What was done, by whom and why. Nobody can change it. */
@@ -40,45 +48,53 @@ export function HistoryList({ member }: { member?: string }) {
     queryKey: ["admin-history", member, page],
     queryFn: () => getHistory(page, member),
   });
+  const total = query.data?.[0]?.total ?? 0;
   return (
     <>
       <ListState empty={query.data?.length === 0} query={query} />
-      <ol className="divide-y rounded-xl border bg-card empty:hidden">
-        {query.data?.map((entry) => (
-          <li className="space-y-1 p-4 text-sm" key={entry.id}>
-            <p className="wrap-anywhere">
-              <strong>{ACTIONS[entry.action] ?? entry.action}</strong>
-              {entry.title && `: ${entry.title}`}
-            </p>
-            {entry.note && (
-              <p className="wrap-anywhere whitespace-pre-line">{entry.note}</p>
-            )}
-            <p className="text-muted-foreground">
-              {czechTime(entry.created_at)},{" "}
-              {entry.actor_name ??
-                (entry.actor_id ? "bývalý správce" : "automaticky")}
-              {entry.member_id && !member && (
-                <>
-                  {", týká se: "}
-                  <Link
-                    className="text-primary underline underline-offset-2"
-                    params={{ id: entry.member_id }}
-                    to="/admin/members/$id"
-                  >
-                    {entry.member_name}
-                  </Link>
-                </>
+      {total > 0 && (
+        <AdminTable
+          head={member ? HEAD.filter((name) => name !== WHOM) : HEAD}
+          label="Záznam zásahů"
+        >
+          {query.data?.map((entry) => (
+            <AdminRow key={entry.id}>
+              <AdminCell className="text-muted-foreground lg:whitespace-nowrap">
+                {czechTime(entry.created_at)}
+              </AdminCell>
+              <AdminCell>
+                <p>
+                  <strong>{ACTIONS[entry.action] ?? entry.action}</strong>
+                  {entry.title && `: ${entry.title}`}
+                </p>
+                {entry.note && (
+                  <p className="whitespace-pre-line text-muted-foreground">
+                    {entry.note}
+                  </p>
+                )}
+              </AdminCell>
+              {!member && (
+                <AdminCell label={entry.member_id ? WHOM : undefined}>
+                  {entry.member_id && (
+                    <Link
+                      className="text-primary underline underline-offset-2"
+                      params={{ id: entry.member_id }}
+                      to="/admin/members/$id"
+                    >
+                      {entry.member_name}
+                    </Link>
+                  )}
+                </AdminCell>
               )}
-            </p>
-          </li>
-        ))}
-      </ol>
-      <Pager
-        onChange={setPage}
-        page={page}
-        size={PAGE}
-        total={query.data?.[0]?.total ?? 0}
-      />
+              <AdminCell label="Správce">
+                {entry.actor_name ??
+                  (entry.actor_id ? "bývalý správce" : "automaticky")}
+              </AdminCell>
+            </AdminRow>
+          ))}
+        </AdminTable>
+      )}
+      <Pager onChange={setPage} page={page} size={PAGE} total={total} />
     </>
   );
 }

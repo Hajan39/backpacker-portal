@@ -1,8 +1,10 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/common/page-header";
 import { FaqPageSEO } from "@/components/seo/seo-wrapper";
 import { Button } from "@/components/ui/button";
+import { faqIn, getPublishedFaq } from "@/services/faq/faq-service";
 
 /** What people ask most, in the order they are likely to ask it. */
 const QUESTIONS = [
@@ -19,7 +21,13 @@ const QUESTIONS = [
 ] as const;
 
 const FaqPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // The fixed questions stand on their own, so a failure is not shown.
+  const { data: added = [] } = useQuery({
+    queryKey: ["faq"],
+    queryFn: getPublishedFaq,
+    retry: false,
+  });
   return (
     <FaqPageSEO>
       <PageHeader title={t("faq.heading")} />
@@ -43,6 +51,21 @@ const FaqPage: React.FC = () => {
               </dd>
             </div>
           ))}
+          {added.map(({ id, texts }) => {
+            const text = faqIn(texts, i18n.language);
+            return (
+              text && (
+                <div className="py-4" key={id} lang={text.language}>
+                  <dt className="wrap-anywhere font-semibold text-foreground">
+                    {text.question}
+                  </dt>
+                  <dd className="wrap-anywhere mt-1 whitespace-pre-line text-muted-foreground">
+                    {text.answer}
+                  </dd>
+                </div>
+              )
+            );
+          })}
         </dl>
         <Button asChild className="mt-4">
           <Link to="/info/contact">{t("footer.about.contact")}</Link>

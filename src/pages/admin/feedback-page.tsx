@@ -157,10 +157,7 @@ const FeedbackAdminPage: React.FC = () => {
   });
   return (
     <AdminPage
-      intro="Chyby a návrhy od členů. Komentáře pod nimi najdete v části Obsah."
-      title="Zpětná vazba"
-    >
-      <div className="mb-6">
+      filters={
         <Choices
           label="Stav"
           names={STATE_NAMES}
@@ -171,7 +168,9 @@ const FeedbackAdminPage: React.FC = () => {
           options={STATES}
           value={state}
         />
-      </div>
+      }
+      title="Zpětná vazba"
+    >
       <ListState empty={query.data?.length === 0} query={query} />
       <div className="space-y-4">
         {query.data?.map((item) => (
