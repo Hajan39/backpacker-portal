@@ -46,7 +46,7 @@ export function Refs({
   label: string;
 }) {
   return src?.length ? (
-    <sup className="ml-0.5 text-[0.7em]">
+    <sup className="ml-0.5 text-xs">
       {src.map((id) => {
         const n = order.indexOf(id) + 1;
         return (

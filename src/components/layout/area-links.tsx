@@ -14,13 +14,13 @@ export function AreaLinks({ area }: { area: AreaId }) {
   }
   return (
     <ul
-      className="mb-1 flex flex-wrap items-center gap-x-5 sm:mb-3"
+      className="mb-1 flex flex-wrap items-center gap-x-3 sm:mb-3 sm:gap-x-5"
       data-testid="area-links"
     >
       {links.map(({ id, path, icon: Icon }) => (
         <li key={id}>
           <Link
-            className="inline-flex min-h-11 items-center gap-1.5 font-medium text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline"
+            className="inline-flex min-h-11 items-center gap-1 font-medium text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline max-sm:tracking-tight"
             // The registry lists only pages that exist.
             to={path as "/"}
           >

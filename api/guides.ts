@@ -189,7 +189,7 @@ table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.9
 th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}
 thead th{background:var(--tint);color:var(--link)}
 tbody th{font-weight:600}
-sup.ref{font-size:.7rem;margin-left:.15rem;line-height:0}
+sup.ref{font-size:.8rem;margin-left:.15rem;line-height:0}
 sup.ref a{padding:0 .1rem}
 .jobs,.cards{list-style:none;padding:0;display:grid;gap:.6rem}
 .jobs{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}

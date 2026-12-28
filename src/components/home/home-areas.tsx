@@ -20,18 +20,18 @@ export function HomeAreas() {
         id="home-areas"
         title={t("homepage.areas.title")}
       />
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
         {useMainAreas().map(({ id, to, Icon, label }) => (
           <li
-            className="rounded-2xl border border-border bg-card p-4 pb-2 shadow-xs sm:p-5 sm:pb-3"
+            className="rounded-2xl border border-border bg-card shadow-xs sm:p-5 sm:pb-3"
             key={id}
           >
             <Link
-              className="group flex items-center gap-3"
+              className="group flex h-full flex-wrap content-start items-center gap-x-2 gap-y-1.5 rounded-2xl p-3 sm:h-auto sm:gap-x-3 sm:p-0"
               data-testid="area"
               to={to}
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary sm:size-11">
                 <Icon aria-hidden="true" className="size-5" />
               </span>
               <span className="min-w-0">
@@ -39,8 +39,15 @@ export function HomeAreas() {
                   {label}
                 </span>
               </span>
+              {/* A phone has no room for the links; the page of the part has them. */}
+              <span className="w-full text-muted-foreground text-sm leading-snug sm:hidden">
+                {features
+                  .filter(({ area }) => area === id)
+                  .map((feature) => t(`areaLinks.${feature.id}`))
+                  .join(", ")}
+              </span>
             </Link>
-            <ul className="mt-1 flex flex-wrap gap-x-4 pl-14">
+            <ul className="mt-1 hidden flex-wrap gap-x-4 pl-14 sm:flex">
               {features
                 .filter(({ area }) => area === id)
                 .map((feature) => (

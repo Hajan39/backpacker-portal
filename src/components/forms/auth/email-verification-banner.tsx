@@ -94,10 +94,10 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
 
   return (
     <div
-      className={`rounded-lg border border-warning-line bg-warning-soft p-4 max-sm:py-1 ${className}`}
+      className={`rounded-lg border border-warning-line bg-warning-soft p-4 max-sm:px-3 max-sm:py-1 ${className}`}
     >
       <div className="flex items-center space-x-3">
-        <div className="flex-shrink-0">
+        <div className="shrink-0 max-sm:hidden">
           <svg
             className="h-5 w-5 text-warning"
             fill="none"
@@ -114,7 +114,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
           </svg>
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-2 sm:gap-x-3">
           <div className="min-w-0 sm:flex-1">
             <h3 className="font-medium text-sm text-warning">
               {t("auth.verifyEmailTitle")}
@@ -137,7 +137,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
           <CaptchaSlot />
           <div className="flex flex-wrap gap-2">
             <Button
-              className="h-8 px-3 py-1 text-xs"
+              className="h-8 px-3 py-1 text-xs max-sm:px-2"
               loading={loading}
               onClick={handleResendVerification}
               variant="outline"

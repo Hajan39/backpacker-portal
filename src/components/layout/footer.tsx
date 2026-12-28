@@ -1,5 +1,5 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, type LinkProps, useLocation } from "@tanstack/react-router";
 import {
   ChevronDown,
   Facebook,
@@ -39,6 +39,32 @@ const LANDING_COUNTRIES = [
 const LANDING_CLASS =
   "inline-flex min-h-11 items-center text-night-muted hover:text-white md:min-h-8";
 
+const SUMMARY_CLASS =
+  "flex min-h-11 w-fit cursor-pointer items-center gap-1 text-night-muted hover:text-white";
+
+type PhoneLinksProps = {
+  links: readonly { to: LinkProps["to"]; label: string; hash?: string }[];
+  className?: string;
+};
+
+function PhoneLinks({ links, className }: PhoneLinksProps) {
+  return (
+    <ul className={cn("flex flex-wrap gap-x-4 text-sm md:hidden", className)}>
+      {links.map(({ to, hash, label }) => (
+        <li key={label}>
+          <Link
+            className="inline-flex min-h-11 items-center text-night-muted hover:text-white"
+            hash={hash}
+            to={to}
+          >
+            {label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const Footer: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { currentUser } = useAuth();
@@ -48,9 +74,8 @@ const Footer: React.FC = () => {
   });
   const areas = useMainAreas();
   // The tabs at the bottom of a phone lead to the main parts.
-  const mobileLinks = [
+  const aboutLinks = [
     { to: "/info/about", label: t("footer.about.aboutUs") },
-    { to: "/info/contact", label: t("footer.about.contact") },
     {
       to: "/info/contact",
       hash: "advertising",
@@ -59,19 +84,23 @@ const Footer: React.FC = () => {
     { to: "/ai", label: t("homepage.ai.title") },
     { to: "/faq", label: t("faq.heading") },
     { to: "/feedback", label: t("navigation.feedback") },
+  ] as const;
+  // The law wants these in sight, see docs/legal-rules.md.
+  const legalLinks = [
+    { to: "/info/contact", label: t("footer.about.contact") },
     {
       to: "/info/contact",
       hash: "operator",
       label: t("footer.legal.operator"),
     },
-    { to: "/legal/privacy-policy", label: t("footer.legal.privacy") },
     { to: "/legal/terms-of-service", label: t("footer.legal.terms") },
+    { to: "/legal/privacy-policy", label: t("footer.legal.privacy") },
     { to: "/legal/cookies", label: t("footer.legal.cookies") },
   ] as const;
 
   return (
     <footer className="bg-night pb-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] text-white lg:pb-0">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-10 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 md:py-10 lg:px-8">
         <div className="hidden gap-8 md:grid md:grid-cols-4">
           {/* Company Info */}
           <div className="space-y-4">
@@ -267,63 +296,61 @@ const Footer: React.FC = () => {
           <NewsletterSignup />
         </div>
 
-        {/* Compact link row on phones */}
-        <ul
-          className={cn(
-            "grid grid-cols-2 gap-x-4 text-sm md:hidden",
-            !memberPage && "mt-4 border-night-line border-t pt-2"
-          )}
-        >
-          {mobileLinks.map((link) => (
-            <li key={link.label}>
-              <Link
-                className="inline-flex min-h-11 items-center text-night-muted hover:text-white"
-                hash={"hash" in link ? link.hash : undefined}
-                to={link.to}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {/* Compact links on phones */}
+        <PhoneLinks
+          className={cn(!memberPage && "mt-3 border-night-line border-t pt-1")}
+          links={legalLinks}
+        />
 
         {/* Closed, but the links are in the page for search engines. */}
-        <details
-          className={cn(
-            "group mt-4 border-night-line border-t pt-2 text-sm",
-            memberPage && "max-md:hidden"
-          )}
-        >
-          <summary className="flex min-h-11 w-fit cursor-pointer items-center gap-1 text-night-muted hover:text-white">
-            {t("footer.popular", "Popular job searches")}
-            <ChevronDown
-              aria-hidden="true"
-              className="size-4 group-open:rotate-180"
-            />
-          </summary>
-          <ul className="flex flex-wrap gap-x-4">
-            {LANDING_PERKS.map(({ slug, perk }) => (
-              <li key={slug}>
-                <a className={LANDING_CLASS} href={`/jobs/with/${slug}`}>
-                  {perkLabel(t, perk)}
-                </a>
-              </li>
-            ))}
-            {LANDING_COUNTRIES.map(({ slug, code }) => (
-              <li key={slug}>
-                <a className={LANDING_CLASS} href={`/jobs/in/${slug}`}>
-                  {countryName(code, i18n.language)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
+        <div className="flex flex-wrap gap-x-6 text-sm md:mt-4 md:border-night-line md:border-t md:pt-2">
+          <details className="group open:basis-full md:hidden">
+            <summary className={SUMMARY_CLASS}>
+              {t("footer.about.title")}
+              <ChevronDown
+                aria-hidden="true"
+                className="size-4 group-open:rotate-180"
+              />
+            </summary>
+            <PhoneLinks links={aboutLinks} />
+          </details>
+          <details
+            className={cn(
+              "group open:basis-full",
+              memberPage && "max-md:hidden"
+            )}
+          >
+            <summary className={SUMMARY_CLASS}>
+              {t("footer.popular", "Popular job searches")}
+              <ChevronDown
+                aria-hidden="true"
+                className="size-4 group-open:rotate-180"
+              />
+            </summary>
+            <ul className="flex flex-wrap gap-x-4">
+              {LANDING_PERKS.map(({ slug, perk }) => (
+                <li key={slug}>
+                  <a className={LANDING_CLASS} href={`/jobs/with/${slug}`}>
+                    {perkLabel(t, perk)}
+                  </a>
+                </li>
+              ))}
+              {LANDING_COUNTRIES.map(({ slug, code }) => (
+                <li key={slug}>
+                  <a className={LANDING_CLASS} href={`/jobs/in/${slug}`}>
+                    {countryName(code, i18n.language)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
 
         {/* On a phone it is in the menu. */}
         <ThemePicker className="mt-6 text-night-muted max-md:hidden" />
 
         {/* Bottom Bar */}
-        <div className="mt-2 text-night-muted md:mt-8 md:border-night-line md:border-t md:pt-6">
+        <div className="mt-1 text-night-muted md:mt-8 md:border-night-line md:border-t md:pt-6">
           <div className="flex flex-col items-start justify-between gap-1 text-xs md:flex-row md:items-center md:text-sm">
             <p>
               © {new Date().getFullYear()} BackpackerPortal.{" "}
