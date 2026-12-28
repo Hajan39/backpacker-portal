@@ -13,6 +13,7 @@ import {
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
@@ -79,15 +80,16 @@ function EmployerFields({
   return (
     <>
       <div>
-        <label className={labelClass} htmlFor="review-name">
+        <Label className="mb-1 leading-5" htmlFor="review-name" required>
           {t("form.name")}
-        </label>
+        </Label>
         <input
           autoComplete="off"
           className={fieldClass}
           id="review-name"
           maxLength={100}
           onChange={(e) => onChange({ ...employer, name: e.target.value })}
+          required
           value={employer.name}
         />
         {matches.length > 0 && (
@@ -121,25 +123,27 @@ function EmployerFields({
         )}
       </div>
       <div>
-        <label className={labelClass} htmlFor="review-town">
+        <Label className="mb-1 leading-5" htmlFor="review-town" required>
           {t("form.town")}
-        </label>
+        </Label>
         <input
           className={fieldClass}
           id="review-town"
           maxLength={80}
           onChange={(e) => onChange({ ...employer, town: e.target.value })}
+          required
           value={employer.town}
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className={labelClass} htmlFor="review-country">
+          <Label className="mb-1 leading-5" htmlFor="review-country" required>
             {t("list.country")}
-          </label>
+          </Label>
           <NativeSelect
             id="review-country"
             onChange={(e) => onChange({ ...employer, country: e.target.value })}
+            required
             value={employer.country}
           >
             <option value="">{t("form.choose")}</option>
@@ -151,12 +155,13 @@ function EmployerFields({
           </NativeSelect>
         </div>
         <div>
-          <label className={labelClass} htmlFor="review-kind">
+          <Label className="mb-1 leading-5" htmlFor="review-kind" required>
             {t("list.kind")}
-          </label>
+          </Label>
           <NativeSelect
             id="review-kind"
             onChange={(e) => onChange({ ...employer, kind: e.target.value })}
+            required
             value={employer.kind}
           >
             <option value="">{t("form.choose")}</option>
@@ -268,14 +273,15 @@ function ReviewForm({
               />
             </div>
             <div>
-              <label className={labelClass} htmlFor="review-role">
+              <Label className="mb-1 leading-5" htmlFor="review-role" required>
                 {t("form.role")}
-              </label>
+              </Label>
               <input
                 className={fieldClass}
                 id="review-role"
                 maxLength={80}
                 onChange={(e) => set({ role: e.target.value })}
+                required
                 value={draft.role}
               />
             </div>
@@ -287,6 +293,7 @@ function ReviewForm({
               name="pay"
               onChange={(ratingPay) => set({ ratingPay })}
               options={SCORES}
+              required
               value={draft.ratingPay}
             />
             <Choice
@@ -294,6 +301,7 @@ function ReviewForm({
               name="conditions"
               onChange={(ratingConditions) => set({ ratingConditions })}
               options={SCORES}
+              required
               value={draft.ratingConditions}
             />
             <Choice
@@ -311,18 +319,20 @@ function ReviewForm({
                 [true, t("ratings.yes")],
                 [false, t("ratings.no")],
               ]}
+              required
               value={draft.wouldReturn}
             />
             <div>
-              <label className={labelClass} htmlFor="review-text">
+              <Label className="mb-1 leading-5" htmlFor="review-text" required>
                 {t("form.text")}
-              </label>
+              </Label>
               <textarea
                 aria-describedby="review-text-hint"
                 className={`${fieldClass} h-40 py-2`}
                 id="review-text"
                 maxLength={TEXT_MAX}
                 onChange={(e) => set({ text: e.target.value })}
+                required
                 value={draft.text}
               />
               <p

@@ -77,7 +77,6 @@ const TravelBasicsForm: React.FC<TravelBasicsFormProps> = ({
             label={t("travel.basics.visibility", "Visibility")}
             name="visibility"
             options={visibilityOptions}
-            required
           />
         )}
       </form.AppField>

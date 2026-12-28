@@ -1,6 +1,7 @@
 import { Button } from "@ui/button";
 import { Card, CardContent } from "@ui/card";
 import { Input } from "@ui/input";
+import { Label } from "@ui/label";
 import { Textarea } from "@ui/textarea";
 import {
   Building,
@@ -173,12 +174,13 @@ const ContactPage: React.FC = () => {
                 <form className="space-y-4" onSubmit={handleSubmit}>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
-                      <label
-                        className="mb-1 block font-medium text-foreground text-sm"
+                      <Label
+                        className="mb-1 leading-5"
                         htmlFor="contact-name"
+                        required
                       >
-                        {t("contact.form.name", "Name")} *
-                      </label>
+                        {t("contact.form.name", "Name")}
+                      </Label>
                       <Input
                         id="contact-name"
                         onChange={(e) =>
@@ -193,12 +195,13 @@ const ContactPage: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label
-                        className="mb-1 block font-medium text-foreground text-sm"
+                      <Label
+                        className="mb-1 leading-5"
                         htmlFor="contact-email"
+                        required
                       >
-                        {t("contact.form.email", "Email")} *
-                      </label>
+                        {t("contact.form.email", "Email")}
+                      </Label>
                       <Input
                         id="contact-email"
                         onChange={(e) =>
@@ -215,12 +218,9 @@ const ContactPage: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <label
-                      className="mb-1 block font-medium text-foreground text-sm"
-                      htmlFor="contact-subject"
-                    >
+                    <Label className="mb-1 leading-5" htmlFor="contact-subject">
                       {t("contact.form.subject", "Subject")}
-                    </label>
+                    </Label>
                     <Input
                       id="contact-subject"
                       onChange={(e) =>
@@ -234,12 +234,13 @@ const ContactPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label
-                      className="mb-1 block font-medium text-foreground text-sm"
+                    <Label
+                      className="mb-1 leading-5"
                       htmlFor="contact-message"
+                      required
                     >
-                      {t("contact.form.message", "Message")} *
-                    </label>
+                      {t("contact.form.message", "Message")}
+                    </Label>
                     <Textarea
                       id="contact-message"
                       onChange={(e) =>

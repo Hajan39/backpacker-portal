@@ -222,12 +222,9 @@ const ResetPasswordPage: React.FC = () => {
 
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
-            <label
-              className="mb-1 block font-medium text-foreground text-sm"
-              htmlFor="password"
-            >
+            <Label className="mb-1 leading-5" htmlFor="password" required>
               {t("auth.newPassword", "New Password")}
-            </label>
+            </Label>
             <div className="relative">
               <input
                 aria-describedby="password-rules"
@@ -266,12 +263,13 @@ const ResetPasswordPage: React.FC = () => {
           </div>
 
           <div>
-            <label
-              className="mb-1 block font-medium text-foreground text-sm"
+            <Label
+              className="mb-1 leading-5"
               htmlFor="confirmPassword"
+              required
             >
               {t("auth.confirmPassword", "Confirm Password")}
-            </label>
+            </Label>
             <input
               autoComplete="new-password"
               className="w-full rounded-md border border-input px-3 py-2 text-base focus:border-accent focus:outline-none focus:ring-1 focus:ring-ring md:text-sm"
@@ -286,7 +284,9 @@ const ResetPasswordPage: React.FC = () => {
 
           {factor && (
             <div className="space-y-1">
-              <Label htmlFor="second-step">{t("auth.secondStepCode")}</Label>
+              <Label htmlFor="second-step" required>
+                {t("auth.secondStepCode")}
+              </Label>
               <Input
                 autoComplete="one-time-code"
                 autoFocus

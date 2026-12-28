@@ -33,5 +33,5 @@ test("the footer leads to the offer of advertising and it fills the form", async
   await expect(write).toBeInViewport();
   await write.click();
   await expect(page.getByLabel("Subject")).toHaveValue("Advertising");
-  await expect(page.getByLabel("Message *")).toBeFocused();
+  await expect(page.getByLabel("Message", { exact: true })).toBeFocused();
 });

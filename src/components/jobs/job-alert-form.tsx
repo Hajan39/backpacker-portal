@@ -113,6 +113,7 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
           </label>
           <input
             aria-invalid={status === "invalid"}
+            aria-required="true"
             autoComplete="email"
             className={FIELD_CLASS}
             id={`${id}-email`}

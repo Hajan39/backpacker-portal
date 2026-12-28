@@ -15,3 +15,34 @@ export async function nextStep(page: Page, name: string) {
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(stepHeading(page)).toContainText(name);
 }
+
+/**
+ * The names of the fields that show the star, that tell a screen reader they
+ * are required, and that are marked as wrong.
+ */
+export const fieldsOf = (page: Page) =>
+  page.locator("main form").evaluate((form) => {
+    const found = {
+      marked: [] as string[],
+      required: [] as string[],
+      refused: [] as string[],
+    };
+    for (const label of form.querySelectorAll("label")) {
+      const { control } = label;
+      if (!control?.checkVisibility()) {
+        continue;
+      }
+      const name = label.querySelector("span")?.textContent || label.innerText;
+      const mark = label.querySelector('[data-slot="required-mark"]');
+      if (mark?.checkVisibility()) {
+        found.marked.push(name);
+      }
+      if (control.matches(":required, [aria-required=true]")) {
+        found.required.push(name);
+      }
+      if (control.getAttribute("aria-invalid") === "true") {
+        found.refused.push(name);
+      }
+    }
+    return found;
+  });
