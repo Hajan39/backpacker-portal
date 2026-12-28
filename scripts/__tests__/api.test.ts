@@ -19,7 +19,8 @@ const isMail = (call: Call) =>
 function stubFetch(handler: (url: string, init?: RequestInit) => Response) {
   vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
     calls.push({ url, init });
-    return handler(url, init);
+    // Nothing was changed in the administration.
+    return url.includes("/mail_texts?") ? reply([]) : handler(url, init);
   });
 }
 

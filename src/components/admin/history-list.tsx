@@ -41,6 +41,8 @@ const ACTIONS: Record<string, string> = {
   faq_hidden: "Častý dotaz skryt",
   faq_deleted: "Častý dotaz smazán",
   faq_moved: "Častý dotaz přesunut",
+  mail_saved: "Text e-mailu uložen",
+  mail_test: "Zkušební e-mail",
 };
 
 /** What was done, by whom and why. Nobody can change it. */

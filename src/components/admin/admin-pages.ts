@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   type LucideIcon,
   Mail,
+  MailCheck,
   MessageSquare,
   ShieldCheck,
   SlidersHorizontal,
@@ -68,6 +69,7 @@ export const SECTORS: { title: string; pages: AdminPageLink[] }[] = [
     pages: [
       { to: "/admin/content", label: "Obsah", icon: Files },
       { to: "/admin/faq", label: "Časté dotazy", icon: CircleHelp },
+      { to: "/admin/emails", label: "E-maily", icon: MailCheck },
       { to: "/admin/imports", label: "Importované práce", icon: Download },
       {
         to: "/admin/boosts",

@@ -124,6 +124,13 @@ test("functions for members refuse everybody else", async () => {
       p_action: "deleted",
     },
     admin_move_faq: { p_id: NOBODY, p_up: true },
+    admin_mail_texts: {},
+    admin_save_mail_texts: {
+      p_language: "en",
+      p_texts: { open: "Go" },
+      p_seen: {},
+    },
+    admin_claim_test_mail: { p_mail: "digest", p_language: "en" },
     admin_decide_post: {
       p_type: "story",
       p_id: NOBODY,

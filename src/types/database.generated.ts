@@ -1745,6 +1745,28 @@ export type Database = {
           },
         ];
       };
+      mail_texts: {
+        Row: {
+          language: string;
+          name: string;
+          text: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          language: string;
+          name: string;
+          text: string;
+          updated_at?: string;
+        };
+        Update: {
+          language?: string;
+          name?: string;
+          text?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       member_blocks: {
         Row: {
           blocked_id: string;
@@ -3837,6 +3859,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      admin_claim_test_mail: {
+        Args: { p_language: string; p_mail: string };
+        Returns: undefined;
+      };
       admin_clean_profile: {
         Args: { p_member: string; p_parts: string[]; p_reason: string };
         Returns: undefined;
@@ -3923,6 +3949,14 @@ export type Database = {
           total: number;
         }[];
       };
+      admin_mail_texts: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          language: string;
+          name: string;
+          text: string;
+        }[];
+      };
       admin_member: { Args: { p_member: string }; Returns: Json };
       admin_members: {
         Args: { p_filter?: string; p_page?: number; p_search?: string };
@@ -3992,6 +4026,10 @@ export type Database = {
       admin_save_faq: {
         Args: { p_id?: string; p_seen?: string; p_texts: Json };
         Returns: string;
+      };
+      admin_save_mail_texts: {
+        Args: { p_language: string; p_seen: Json; p_texts: Json };
+        Returns: undefined;
       };
       admin_set_faq: {
         Args: { p_action: string; p_id: string; p_seen: string };

@@ -3,8 +3,10 @@ export const config = {
 };
 
 import { type Mail, mailService, sendMail } from "./_mail.js";
+import { mailAdmin } from "./_mail-admin.js";
 import { mailDocument, mailParagraph } from "./_mail-design.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
+import { signInMail } from "./_sign-in-mail.js";
 
 /**
  * Contact form email. Everything members do to each other goes through
@@ -14,6 +16,9 @@ import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
  *
  *   Authorization: Bearer <Supabase access token>   (members)
  *   { "type": "contact", "submissionId": "<uuid>" }
+ *
+ * It also answers for the e-mails of the administration (?do=texts) and those of
+ * Supabase (?do=sign-in), because the hosting plan allows no more functions.
  */
 
 const UUID_RE =
@@ -188,6 +193,14 @@ function buildMail(
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405, { Allow: "POST" });
+  }
+
+  const other = new URL(req.url).searchParams.get("do");
+  if (other === "texts") {
+    return mailAdmin(req);
+  }
+  if (other === "sign-in") {
+    return signInMail(req);
   }
 
   const adminEmail = process.env.ADMIN_EMAIL;

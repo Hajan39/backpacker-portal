@@ -11,6 +11,7 @@ import {
 } from "./_jobs.js";
 import { type Mail, mailService, sendMails } from "./_mail.js";
 import { mailDocument, mailLink, mailParagraph } from "./_mail-design.js";
+import { fill, mailTexts, type TextsIn } from "./_mail-texts.js";
 import { notificationTexts, type Texts } from "./_notification-texts.js";
 
 export const config = {
@@ -29,7 +30,7 @@ const TIMEOUT_MS = 20_000;
 // The week's new jobs a digest can choose from.
 const JOB_POOL = 1000;
 
-type SubRow = {
+export type SubRow = {
   id: string;
   email: string;
   unsubscribe_token: string;
@@ -37,8 +38,6 @@ type SubRow = {
   language: string | null;
   member: { contact: { language: string } | null } | null;
 };
-
-const PLACEHOLDER = /\{\{(\w+)\}\}/g;
 
 const contains = (haystack: string, needle: string): boolean =>
   haystack.toLowerCase().includes(needle.toLowerCase());
@@ -101,9 +100,6 @@ ${sub ? `<div style="color:#5a605c;font-size:14px;line-height:1.5;margin-top:4px
     .join("");
 }
 
-const fill = (text: string, values: Record<string, string>): string =>
-  text.replace(PLACEHOLDER, (_, name: string) => values[name] ?? "");
-
 /** The language of the account, else the one the address was confirmed in. */
 function languageOf(s: SubRow): string {
   const language = s.member?.contact?.language ?? s.language ?? "";
@@ -111,11 +107,15 @@ function languageOf(s: SubRow): string {
 }
 
 /** The subscriber's digest, or null when nothing new matches. */
-function digest(s: SubRow, jobs: JobRow[]): Mail | null {
+export function digest(
+  s: SubRow,
+  jobs: JobRow[],
+  textsIn: TextsIn
+): Mail | null {
   const params = new URLSearchParams(s.filters ?? {});
   const query = parseJobQuery(params);
   const language = languageOf(s);
-  const texts = notificationTexts[language];
+  const texts = textsIn(language);
   const label = describe(query, language, texts);
   const found = label ? jobs.filter((j) => matches(j, query)) : jobs;
   if (found.length === 0) {
@@ -186,6 +186,8 @@ async function sendDigests(
     nothingNew: 0,
   };
 
+  const textsIn = await mailTexts();
+
   const record = async (s: SubRow) => {
     try {
       await supabaseRequest(
@@ -210,7 +212,7 @@ async function sendDigests(
 
   const sendLot = async (lot: SubRow[]) => {
     const ready = lot.flatMap((s) => {
-      const mail = digest(s, jobs);
+      const mail = digest(s, jobs, textsIn);
       return mail ? [{ s, mail }] : [];
     });
     const accepted = await sendMails(ready.map(({ mail }) => mail));

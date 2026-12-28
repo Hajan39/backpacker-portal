@@ -65,6 +65,12 @@ const calls = (them: string, id: string): [string, object][] => [
   ["admin_save_faq", { p_texts: { en: { question: "Q", answer: "A" } } }],
   ["admin_set_faq", { p_id: id, p_seen: "2026-01-01", p_action: "deleted" }],
   ["admin_move_faq", { p_id: id, p_up: true }],
+  ["admin_mail_texts", {}],
+  [
+    "admin_save_mail_texts",
+    { p_language: "en", p_texts: { open: "Go" }, p_seen: {} },
+  ],
+  ["admin_claim_test_mail", { p_mail: "digest", p_language: "en" }],
   ["admin_decide_post", { p_type: "story", p_id: id, p_seen: "2026-01-01", p_approve: true }],
 ];
 

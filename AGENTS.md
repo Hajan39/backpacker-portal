@@ -97,7 +97,7 @@ throwaway Supabase and runs in CI. More, with hooks and CI, is in
 - After changing `activity` in `public/locales/*/translation.json` run
   `npm run i18n:notifications`. It writes the texts for e-mails and push. After
   `public/locales/*/auth-mail.json` run `npm run i18n:auth-mails`; the owner then
-  syncs them to Supabase.
+  syncs them to Supabase. A text changed in `/admin/emails` wins over both.
 - Privacy and terms are translated as a whole or not at all.
 - `/admin` is in Czech only, for the operator.
 - `public/` is published on the web and every folder in `public/locales` counts as

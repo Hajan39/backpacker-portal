@@ -66,14 +66,16 @@ works only when the widget in Cloudflare lists that host and the build has the k
 **Edge functions only** (Vercel project settings, secret):
 `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `ADMIN_EMAIL`, `CRON_SECRET`,
 `VAPID_PRIVATE_KEY`, and optionally `MAIL_FROM`
-(`BackpackerPortal <noreply@backpackerportal.com>` when unset).
+(`BackpackerPortal <noreply@backpackerportal.com>` when unset) and
+`SEND_EMAIL_HOOK_SECRET` (see [Sign-in e-mails](docs/administration.md#sign-in-e-mails)).
 
 E-mail goes through [Resend](https://resend.com) (`api/_mail.ts`); the domain
 of the sender must be verified there. Until `RESEND_API_KEY` is set, the old
 `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` and `BREVO_SENDER_NAME` still work.
 `/health` says which one is in use and `/health?mail` whether Resend accepts
 the sender. Sign-up and password e-mails are sent by
-Supabase with its own SMTP settings (Authentication).
+Supabase with its own SMTP settings (Authentication), unless its Send Email hook
+is on. The words of all e-mails can be changed in `/admin/emails`.
 
 Their texts are in `public/locales/*/auth-mail.json`. Supabase has one template
 for everybody, so `npm run i18n:auth-mails` writes all languages into

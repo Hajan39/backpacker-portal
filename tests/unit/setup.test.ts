@@ -10,6 +10,7 @@ const NOTHING: SetupState = {
   backup: { state: "off", at: "2027-01-10T01:41:00Z" },
   captcha: { siteKey: false, enforced: false },
   mail: "off",
+  signInMail: false,
   adminEmail: false,
   cron: false,
   push: false,
@@ -23,6 +24,7 @@ const EVERYTHING: SetupState = {
   backup: { state: "done", at: "2027-01-10T01:41:00Z" },
   captcha: { siteKey: true, enforced: true },
   mail: "verified",
+  signInMail: true,
   adminEmail: true,
   cron: true,
   push: true,
@@ -142,6 +144,7 @@ it("says what is set and never the value", async () => {
   }
   expect(JSON.parse(text)).toMatchObject({
     captcha: { siteKey: false, enforced: false },
+    signInMail: false,
     adminEmail: true,
     cron: true,
     push: true,

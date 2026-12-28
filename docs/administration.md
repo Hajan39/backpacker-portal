@@ -23,6 +23,7 @@ A page has a heading with its main action, then search and filters, then the lis
 | `/admin/boosts` | Paid adverts, see `boost.md` |
 | `/admin/imports` | Jobs from other sites |
 | `/admin/faq` | Questions added to `/faq` |
+| `/admin/emails` | The words of the e-mails, a preview and a trial |
 | `/admin/log` | Every step of every administrator |
 | `/admin/security` | The second step of signing in |
 | `/admin/setup` | What is left to set up |
@@ -101,6 +102,31 @@ The ten fixed questions of `/faq` are in `public/locales`. Others are added in
 needed to publish it; a visitor reads their language, else English, else what there
 is. The text is plain. Leave out names, contacts and whatever tells who asked: the
 page is public. The log keeps the words only of questions that were public.
+
+## E-mails
+
+The usual words of every e-mail are in `public/locales`. A text changed in
+`/admin/emails` is kept in `mail_texts` (`20261230100700_mail_texts.sql`) and takes
+its place in that language from the next e-mail on. The app and push notifications
+keep their own words. "Vrátit původní text" and saving deletes the row. When the
+table cannot be read, the usual words are sent.
+
+The preview and the trial are made by the code that makes the real e-mail, with
+examples in place of members (`api/_mail-admin.ts`). A trial has [TEST] in front of
+the subject, its links only open the site, and it can go to any address. The site
+sends at most 30 a day. The log keeps which e-mail and who, not the address.
+
+Where the usual text gives a reason for a hidden post or a blocked account, the
+changed one has to have `{{reason}}` as well.
+
+### Sign-in e-mails
+
+Supabase sends the e-mails for a registration, a new password and a new address
+from `supabase/templates`, whatever is in `/admin/emails`. With its Send Email hook
+on, it asks `/api/send-email?do=sign-in` to send them (`api/_sign-in-mail.ts`), and
+the changed words apply. The steps are in `/admin/setup`: first the secret
+`SEND_EMAIL_HOOK_SECRET` in Vercel and a new deployment, then the switch. When it
+does not work, switch the hook off and Supabase sends them itself again.
 
 ## Hiding
 

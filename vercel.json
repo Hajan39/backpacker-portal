@@ -48,6 +48,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/admin/emails",
+      "destination": "/app.html"
+    },
+    {
       "source": "/admin/faq",
       "destination": "/app.html"
     },

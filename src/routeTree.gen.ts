@@ -22,6 +22,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminApprovalsRouteImport } from './routes/admin/approvals'
 import { Route as AdminBoostsRouteImport } from './routes/admin/boosts'
 import { Route as AdminContentRouteImport } from './routes/admin/content'
+import { Route as AdminEmailsRouteImport } from './routes/admin/emails'
 import { Route as AdminEmployerChecksRouteImport } from './routes/admin/employer-checks'
 import { Route as AdminEmployerReviewsRouteImport } from './routes/admin/employer-reviews'
 import { Route as AdminFaqRouteImport } from './routes/admin/faq'
@@ -181,6 +182,11 @@ const AdminBoostsRoute = AdminBoostsRouteImport.update({
 const AdminContentRoute = AdminContentRouteImport.update({
   id: '/content',
   path: '/content',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminEmailsRoute = AdminEmailsRouteImport.update({
+  id: '/emails',
+  path: '/emails',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminEmployerChecksRoute = AdminEmployerChecksRouteImport.update({
@@ -622,6 +628,7 @@ export interface FileRoutesByFullPath {
   '/admin/approvals': typeof AdminApprovalsRoute
   '/admin/boosts': typeof AdminBoostsRoute
   '/admin/content': typeof AdminContentRoute
+  '/admin/emails': typeof AdminEmailsRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/faq': typeof AdminFaqRoute
@@ -715,6 +722,7 @@ export interface FileRoutesByTo {
   '/admin/approvals': typeof AdminApprovalsRoute
   '/admin/boosts': typeof AdminBoostsRoute
   '/admin/content': typeof AdminContentRoute
+  '/admin/emails': typeof AdminEmailsRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/faq': typeof AdminFaqRoute
@@ -807,6 +815,7 @@ export interface FileRoutesById {
   '/admin/approvals': typeof AdminApprovalsRoute
   '/admin/boosts': typeof AdminBoostsRoute
   '/admin/content': typeof AdminContentRoute
+  '/admin/emails': typeof AdminEmailsRoute
   '/admin/employer-checks': typeof AdminEmployerChecksRoute
   '/admin/employer-reviews': typeof AdminEmployerReviewsRoute
   '/admin/faq': typeof AdminFaqRoute
@@ -904,6 +913,7 @@ export interface FileRouteTypes {
     | '/admin/approvals'
     | '/admin/boosts'
     | '/admin/content'
+    | '/admin/emails'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
     | '/admin/faq'
@@ -997,6 +1007,7 @@ export interface FileRouteTypes {
     | '/admin/approvals'
     | '/admin/boosts'
     | '/admin/content'
+    | '/admin/emails'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
     | '/admin/faq'
@@ -1088,6 +1099,7 @@ export interface FileRouteTypes {
     | '/admin/approvals'
     | '/admin/boosts'
     | '/admin/content'
+    | '/admin/emails'
     | '/admin/employer-checks'
     | '/admin/employer-reviews'
     | '/admin/faq'
@@ -1334,6 +1346,13 @@ declare module '@tanstack/react-router' {
       path: '/content'
       fullPath: '/admin/content'
       preLoaderRoute: typeof AdminContentRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/emails': {
+      id: '/admin/emails'
+      path: '/emails'
+      fullPath: '/admin/emails'
+      preLoaderRoute: typeof AdminEmailsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/employer-checks': {
@@ -1896,6 +1915,7 @@ interface AdminRouteRouteChildren {
   AdminApprovalsRoute: typeof AdminApprovalsRoute
   AdminBoostsRoute: typeof AdminBoostsRoute
   AdminContentRoute: typeof AdminContentRoute
+  AdminEmailsRoute: typeof AdminEmailsRoute
   AdminEmployerChecksRoute: typeof AdminEmployerChecksRoute
   AdminEmployerReviewsRoute: typeof AdminEmployerReviewsRoute
   AdminFaqRoute: typeof AdminFaqRoute
@@ -1915,6 +1935,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminApprovalsRoute: AdminApprovalsRoute,
   AdminBoostsRoute: AdminBoostsRoute,
   AdminContentRoute: AdminContentRoute,
+  AdminEmailsRoute: AdminEmailsRoute,
   AdminEmployerChecksRoute: AdminEmployerChecksRoute,
   AdminEmployerReviewsRoute: AdminEmployerReviewsRoute,
   AdminFaqRoute: AdminFaqRoute,
