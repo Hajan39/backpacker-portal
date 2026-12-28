@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   formatPrice,
-  formatPriceWithNativeSymbol,
   getAllCurrencies,
   getCurrency,
-  getCurrencyName,
   getCurrencySymbolPosition,
   type CurrencyCode,
 } from "../currency";
@@ -96,37 +94,6 @@ describe("Currency Utils", () => {
     it("handles large numbers", () => {
       const formatted = formatPrice(1000000, "USD", "en-US");
       expect(formatted).toContain("1,000,000");
-    });
-  });
-
-  describe("formatPriceWithNativeSymbol", () => {
-    it("formats with native symbol", () => {
-      const formatted = formatPriceWithNativeSymbol(100, "USD", "en-US");
-      expect(formatted).toContain("$");
-      expect(formatted).toContain("100");
-    });
-
-    it("uses native Euro symbol", () => {
-      const formatted = formatPriceWithNativeSymbol(50, "EUR", "en-US");
-      expect(formatted).toContain("€");
-    });
-  });
-
-  describe("getCurrencyName", () => {
-    it("returns singular for amount of 1", () => {
-      const name = getCurrencyName(1, "USD");
-      expect(name).toBe("US Dollar");
-    });
-
-    it("returns plural for amount other than 1", () => {
-      // Note: Currency data uses lowercase "dollars" in plural
-      const name = getCurrencyName(5, "USD");
-      expect(name).toBe("US dollars");
-    });
-
-    it("returns plural for zero", () => {
-      const name = getCurrencyName(0, "USD");
-      expect(name).toBe("US dollars");
     });
   });
 

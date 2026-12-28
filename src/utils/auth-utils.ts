@@ -1,8 +1,7 @@
 import type { User } from "@supabase/supabase-js";
-import type { UserProfile, UserRole } from "@/types/user";
 
 /**
- * Role checking utilities for authorization
+ * Somebody may not do this
  */
 export class AuthorizationError extends Error {
   constructor(message = "Insufficient permissions") {
@@ -10,68 +9,6 @@ export class AuthorizationError extends Error {
     this.name = "AuthorizationError";
   }
 }
-
-/**
- * Check if user has required role
- */
-export const hasRole = (
-  userProfile: UserProfile | null,
-  requiredRole: UserRole
-): boolean => {
-  if (!userProfile) {
-    return false;
-  }
-
-  // ADMIN has access to everything
-  if (userProfile.role === "ADMIN") {
-    return true;
-  }
-
-  return userProfile.role === requiredRole;
-};
-
-/**
- * Check if user has any of the required roles
- */
-export const hasAnyRole = (
-  userProfile: UserProfile | null,
-  roles: UserRole[]
-): boolean => {
-  if (!userProfile) {
-    return false;
-  }
-
-  // ADMIN has access to everything
-  if (userProfile.role === "ADMIN") {
-    return true;
-  }
-
-  return roles.includes(userProfile.role as UserRole);
-};
-
-/**
- * Require user to have specific role, throws AuthorizationError if not
- */
-export const requireRole = (
-  userProfile: UserProfile | null,
-  requiredRole: UserRole
-): void => {
-  if (!hasRole(userProfile, requiredRole)) {
-    throw new AuthorizationError(`Role '${requiredRole}' required`);
-  }
-};
-
-/**
- * Require user to have any of the specified roles
- */
-export const requireAnyRole = (
-  userProfile: UserProfile | null,
-  roles: UserRole[]
-): void => {
-  if (!hasAnyRole(userProfile, roles)) {
-    throw new AuthorizationError(`One of roles [${roles.join(", ")}] required`);
-  }
-};
 
 /**
  * Check if user is authenticated
@@ -85,27 +22,6 @@ export const requireAuthentication = (user: User | null): void => {
   if (!isAuthenticated(user)) {
     throw new AuthorizationError("Authentication required");
   }
-};
-
-/**
- * Check if user can view content (authenticated or not)
- * Unauthenticated users can only view basic content
- */
-export const canViewContent = (
-  user: User | null,
-  contentType: "jobs" | "vehicles" | "community" | "feedback" | "travel"
-): boolean => {
-  // Unauthenticated users can only view jobs, vehicles, and travel
-  if (!isAuthenticated(user)) {
-    return (
-      contentType === "jobs" ||
-      contentType === "vehicles" ||
-      contentType === "travel"
-    );
-  }
-
-  // Authenticated users can view everything
-  return true;
 };
 
 /**

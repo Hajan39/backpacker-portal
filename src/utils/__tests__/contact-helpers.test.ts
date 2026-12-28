@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  getGeneralEmail,
   getLocalizedContactInfo,
-  getPrivacyEmail,
-  getSupportEmail,
 } from "../contact-helpers";
 
 describe("getLocalizedContactInfo", () => {
@@ -52,28 +49,5 @@ describe("getLocalizedContactInfo", () => {
     const info = getLocalizedContactInfo();
     expect(info.businessHours.weekdays).toContain("Mon-Fri");
     expect(info.businessHours.timezone).toBe("CET");
-  });
-});
-
-describe("getPrivacyEmail", () => {
-  it("returns privacy email address", () => {
-    const email = getPrivacyEmail();
-    expect(email).toContain("privacy");
-    expect(email).toContain("@");
-  });
-});
-
-describe("getSupportEmail", () => {
-  it("returns support email address", () => {
-    const email = getSupportEmail();
-    expect(email).toContain("support");
-    expect(email).toContain("@");
-  });
-});
-
-describe("getGeneralEmail", () => {
-  it("returns general email address", () => {
-    const email = getGeneralEmail();
-    expect(email).toContain("@");
   });
 });
