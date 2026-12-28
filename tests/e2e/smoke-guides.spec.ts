@@ -104,12 +104,20 @@ test("a guide shows the tips of travellers and asks guests to sign in", async ({
           : [],
     });
   });
+  // The button for a report loads its texts late. The page must not go away
+  // meanwhile, or the reader loses the place the link led to.
+  await page.route("**/locales/en/trust.json", async (route) => {
+    await new Promise((done) => setTimeout(done, 700));
+    await route.continue();
+  });
   // The link in a report leads to the guide.
   await page.goto(`/questions/${id}`);
   await expect(page).toHaveURL(/\/guides\/avoid-job-scams#tips$/);
   const tips = page.locator("#tips");
   await expect(tips).toBeInViewport();
   await expect(tips).toContainText("Ask for the address of the farm first.");
+  await expect(tips.getByRole("button", { name: "Report" })).toBeVisible();
+  await expect(tips).toBeInViewport();
   await expect(tips).toContainText("Sign in to add a tip");
   await expect(tips.getByLabel("Your tip")).toHaveCount(0);
   expect(await problems(page)).toEqual([]);
