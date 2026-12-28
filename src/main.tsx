@@ -1,4 +1,8 @@
-import { createRouter, RouterProvider } from "@tanstack/react-router";
+import {
+  createRouter,
+  lazyRouteComponent,
+  RouterProvider,
+} from "@tanstack/react-router";
 import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import "./index.css";
@@ -31,6 +35,10 @@ const router = createRouter({
   routeTree,
   // "Back" returns to the same place in a long list.
   scrollRestoration: true,
+  // Every address without a page, and every route that throws notFound().
+  defaultNotFoundComponent: lazyRouteComponent(
+    () => import("@/pages/not-found-page")
+  ),
 });
 
 const rootElement = document.getElementById("root");
