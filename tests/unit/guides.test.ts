@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type Block,
   GUIDES,
+  guideSources,
   guideSummaries,
   guideUrls,
   SOURCES,
@@ -102,6 +103,11 @@ describe("guide content", () => {
         url
       ).toBe(true);
     }
+  });
+
+  it("uses every source, and cites none that does not exist", () => {
+    const used = new Set(GUIDES.flatMap(guideSources));
+    expect([...used].sort()).toEqual(Object.keys(SOURCES).sort());
   });
 
   it("gives every numeric fact a source", () => {
@@ -216,7 +222,7 @@ describe("handler", () => {
     const index = await (await get("/cs/guides")).text();
     expect(index).toContain('href="/cs/guides/ski-season-jobs"');
     const markdown = await (await get(`${path}.md`)).text();
-    expect(markdown).toContain("## Časté otázky");
+    expect(markdown).toContain("## Zdroje");
 
     // Without the translation: English, under the English address, not kept.
     site(() => new Response("", { status: 500 }));
@@ -254,9 +260,20 @@ describe("handler", () => {
       expect(html).toContain(`Updated ${Number(guide.updated.slice(-2))} December 2026`);
       const [article, , faqPage] = jsonLd(html);
       expect(article.dateModified).toBe(guide.updated);
-      for (const q of faqPage.mainEntity) {
-        expect(html).toContain(`<h3>${escapeHtml(q.name)}</h3>`);
+      // Search engines are told the questions the page shows, no others.
+      expect(
+        (faqPage?.mainEntity ?? []).map((q: { name: string }) => q.name)
+      ).toEqual(guide.faq.map(({ q }) => q));
+      for (const { q } of guide.faq) {
+        expect(html).toContain(`<h3>${escapeHtml(q)}</h3>`);
       }
+      expect(html.includes('id="faq"')).toBe(guide.faq.length > 0);
+      const md = await (await get(`/api/guides?slug=${slug}.md`)).text();
+      expect(md.includes("## Common questions")).toBe(guide.faq.length > 0);
+      // Every reference has its source, and every source a reference.
+      const refs = [...html.matchAll(/href="#src-(\d+)"/g)].map(([, n]) => n);
+      const listed = [...html.matchAll(/id="src-(\d+)"/g)].map(([, n]) => n);
+      expect([...new Set(refs)].sort()).toEqual(listed.sort());
       // Every in-page anchor has a target.
       for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
         expect(html).toContain(`id="${id}"`);

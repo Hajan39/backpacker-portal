@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "Desteğe ulaş",
-      "description": "Çerezlerimizle ilgili sorun varsa veya ayarlarını değiştirmek istersen bize ulaşmaktan çekinme.",
+      "description": "Çerezlerle ilgili soruların için bize yaz.",
       "title": "Çerezlerle ilgili sorun mu var?"
     },
     "hero": {
