@@ -19,6 +19,7 @@ it("leads to the story that says the same", () => {
 
 it.each([
   [{ code: "23514", message: "text_empty" }, "text_empty"],
+  [{ code: "23514", message: "bad_photo" }, "bad_photo"],
   [{ code: "PT429", message: "too_many_writes" }, "limit"],
   [{ code: "23514", message: "new row violates check" }, "generic"],
 ])("%o is %s", (cause, key) => {

@@ -139,6 +139,9 @@ built from the repository; all are in order.
 | `private.waiting_posts` | Lists stories, articles and tips nobody approved yet, without those of blocked members | `admin_overview`, `admin_waiting_posts`, `admin_decide_post` |
 | `private.story_waits`, `private.tip_waits` | Triggers: what a member publishes or changes waits for approval | Writes to `travel_logs` and `question_answers` |
 | `private.check_story` | Trigger: refuses a story that is empty, repeated, mostly links or a copy, and too many of them | Writes to `travel_logs` |
+| `private.check_story_photos` | Trigger: a story sent for approval shows only stored photos of its author | Writes to `travel_logs` |
+| `private.photo_is_shown` | Whether a story of the caller that waits or is public shows this file. Members may run it, because the policy `shown_photo_add` asks it | Uploads |
+| `private.log_import` | Trigger: an administrator who deletes or takes a record of an import is in the log | Writes to `imported_jobs` |
 | `private.same_story` | Finds a public or own story with nearly the same text | `private.check_story` |
 | `private.keep_story_texts` | Trigger: keeps the samples that texts are compared by | Writes to `travel_logs` |
 | `private.check_member_links` | Trigger: a link of a member leads to the service it names | Writes to `users` |

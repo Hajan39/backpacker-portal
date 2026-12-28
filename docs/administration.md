@@ -58,7 +58,14 @@ approval, with a reason for the author, when
 - it is the 7th in an hour or 13th in a day (4th and 6th on the first day of an account),
 - it has less than 20 letters, repeats the same words or is mostly links,
 - it is nearly the same as a public story or another one of the author. The app
-  leads to that story.
+  leads to that story,
+- it shows a photo that is not stored here in the folder of its author.
+
+A photo a waiting or published story shows cannot be replaced by another file at the
+same address either: nobody overwrites a photo of a member, and the name of a deleted
+one is taken until the story stops showing it (`20261230100600_admin_gaps.sql`).
+The address of our storage is in `private.photo_path`; a new project needs a new
+migration.
 
 What a member saves only for themselves is not checked.
 

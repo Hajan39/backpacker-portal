@@ -39,10 +39,11 @@ select throws_ok(
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values ('profiles', 'c.jpg')$$,
   '42501', null, 'nor outside of any folder');
-select throws_ok(
-  $$update storage.objects set name = '00000000-0000-4000-8000-000000000002/a.jpg'
-    where name = '00000000-0000-4000-8000-000000000001/a.jpg'$$,
-  '42501', null, 'a photo cannot be moved to somebody else');
+update storage.objects set name = '00000000-0000-4000-8000-000000000002/a.jpg'
+  where name = '00000000-0000-4000-8000-000000000001/a.jpg';
+select is(
+  (select array_agg(name) from storage.objects where name like '%/a.jpg'),
+  array['00000000-0000-4000-8000-000000000001/a.jpg'], 'a photo cannot be moved to somebody else');
 update storage.objects set name = '00000000-0000-4000-8000-000000000001/mine.jpg'
   where name = '00000000-0000-4000-8000-000000000002/theirs.jpg';
 select is(

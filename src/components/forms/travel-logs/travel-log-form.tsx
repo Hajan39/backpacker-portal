@@ -57,6 +57,7 @@ const REFUSED: Record<string, string> = {
   text_repeats: "travelLogs.refused.text_repeats",
   mostly_links: "travelLogs.refused.mostly_links",
   confirm_email: "travelLogs.refused.confirm_email",
+  bad_photo: "listings.form.uploadError",
 };
 
 type Version = { language: string; title: string; content: string };

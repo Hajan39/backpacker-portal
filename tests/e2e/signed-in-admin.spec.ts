@@ -605,14 +605,32 @@ test("a photo is deleted for good, and only the one chosen", async ({
   ]);
   const title = `Photos ${author.id.slice(0, 8)}`;
   const id = await story(author, title);
+  // Members publish only their own photos; older stories may show others.
+  expect(
+    await message(
+      author.db
+        .from("travel_logs")
+        .update({ photos: [bad, good, foreign] })
+        .eq("id", id)
+    )
+  ).toContain("bad_photo");
   await done(
     author.db
       .from("travel_logs")
-      .update({ photos: [bad, good, foreign] })
+      .update({ photos: [bad, good] })
       .eq("id", id)
   );
-  // A changed story waits again.
-  ask(`update travel_logs set visibility = 'PUBLIC' where id = '${id}'`);
+  ask(
+    `update travel_logs set visibility = 'PUBLIC', photos = photos || '${foreign}'::text where id = '${id}'`
+  );
+  // Nor do they put another file where an approved photo was.
+  const again = await author.db.storage
+    .from("profiles")
+    .upload(`${author.id}/bad.png`, dot, {
+      contentType: "image/png",
+      upsert: true,
+    });
+  expect(again.error).not.toBeNull();
   const files = () =>
     ask(
       `select string_agg(split_part(name, '/', 2), ',' order by name) from storage.objects where name like '${author.id}/%'`

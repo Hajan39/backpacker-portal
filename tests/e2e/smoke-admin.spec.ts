@@ -1,6 +1,6 @@
 import { expect, type Page, type Route, test } from "@playwright/test";
 import { problems } from "./accessibility";
-import { mockSite } from "./smoke-helpers";
+import { CORS, mockSite } from "./smoke-helpers";
 import { ID, signInMocked, USER } from "./smoke-member";
 
 /** How the administration looks; what it may do is in signed-in-admin. */
@@ -204,7 +204,14 @@ async function open(page: Page, role: string) {
   await page.route("**/rest/v1/users?*", one);
   await page.route("**/rpc/get_my_profile*", one);
   await page.route("**/rest/v1/imported_jobs?*", (route) =>
-    route.fulfill({ json: [IMPORTED] })
+    route.request().method() === "HEAD"
+      ? route.fulfill({
+          headers: {
+            ...CORS,
+            "content-range": "*/2345",
+          },
+        })
+      : route.fulfill({ json: [IMPORTED] })
   );
   await page.route("**/rpc/admin_*", (route) => {
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
@@ -559,4 +566,29 @@ test("a record of an import is deleted only after a question", async ({
   await dialog.getByRole("button", { name: "Smazat" }).click();
   await expect(page.getByText("Záznam smazán")).toBeVisible();
   expect(deleted).toBe(1);
+});
+
+test("imports are counted past the thousand rows a request returns", async ({
+  page,
+}) => {
+  await open(page, "ADMIN");
+  await page.goto("/admin/imports");
+  await expect(page.getByRole("button", { name: "Vše (2345)" })).toBeVisible();
+});
+
+test("the links of a member can be taken off", async ({ page }) => {
+  await open(page, "ADMIN");
+  await page.goto(`/admin/members/${OTHER}`);
+  await page.getByRole("button", { name: "Smazat údaje z profilu" }).click();
+  await page.getByLabel("Odkazy na web a sociální sítě").check();
+  await page.getByLabel(/^Důvod/).last().fill("Reklama na cizí web");
+  const [request] = await Promise.all([
+    page.waitForRequest("**/rpc/admin_clean_profile"),
+    page.getByRole("button", { name: "Smazat z profilu" }).click(),
+  ]);
+  expect(request.postDataJSON()).toEqual({
+    p_member: OTHER,
+    p_parts: ["links"],
+    p_reason: "Reklama na cizí web",
+  });
 });

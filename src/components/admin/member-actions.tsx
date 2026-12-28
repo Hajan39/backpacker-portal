@@ -21,6 +21,7 @@ const PARTS: Record<ProfilePart, string> = {
   picture: "Fotku",
   bio: "Text o sobě",
   name: "Jméno (změní se na „Member“)",
+  links: "Odkazy na web a sociální sítě",
 };
 const LENGTHS: [string, string][] = [
   ["7", "Na týden"],
