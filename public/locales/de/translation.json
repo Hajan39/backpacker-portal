@@ -683,6 +683,12 @@
     "ai": {
       "title": "Funktioniert mit deinem KI-Assistenten",
       "text": "Verbinde ihn und er sucht für dich nach Jobs und Ausrüstung. Kostenlos und ohne Konto."
+    },
+    "community": {
+      "title": "Neues aus der Community",
+      "tip": "Tipp zu einem Ratgeber",
+      "question": "Frage",
+      "story": "Reisebericht"
     }
   },
   "jobs": {

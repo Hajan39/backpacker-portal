@@ -265,5 +265,12 @@ test("a member adds a tip to a guide and a guest reads it", async ({
   await expect(page.getByLabel("Your tip")).toHaveCount(0);
   await guest.goto("/guides/first-seasonal-job");
   await expect(guest.locator("#tips")).toContainText(tip);
+
+  // With three posts of members the home page shows them.
+  await Promise.all([ask(who), ask(who)]);
+  await guest.goto("/");
+  await expect(
+    guest.getByRole("region", { name: "New from the community" })
+  ).toContainText(tip);
   expectClean(page, guest);
 });

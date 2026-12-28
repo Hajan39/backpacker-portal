@@ -683,6 +683,12 @@
     "ai": {
       "title": "Funguje s vaším AI asistentem",
       "text": "Připojte si ho a může za vás hledat práci i vybavení. Zdarma a bez účtu."
+    },
+    "community": {
+      "title": "Co je nového od lidí",
+      "tip": "Tip k průvodci",
+      "question": "Otázka",
+      "story": "Příběh z cesty"
     }
   },
   "jobs": {

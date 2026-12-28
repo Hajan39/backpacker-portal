@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { AssistantTeaser } from "@/components/home/assistant-teaser";
+import { CommunityNews } from "@/components/home/community-news";
 import { GuidesTeaser } from "@/components/home/guides-teaser";
 import { HomeAreas } from "@/components/home/home-areas";
 import { HomeHero } from "@/components/home/home-hero";
@@ -63,6 +64,7 @@ const HomePage: React.FC = () => {
             <RecentJobs />
           </>
         )}
+        <CommunityNews />
         <div className={isMember ? "max-sm:hidden" : undefined}>
           <GuidesTeaser />
           <AssistantTeaser />
