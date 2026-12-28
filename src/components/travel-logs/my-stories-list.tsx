@@ -54,7 +54,7 @@ export function MyStoriesList({ logs, ratings, onDelete }: MyStoriesListProps) {
                     params={{ logId: log.id }}
                     to="/travel-logs/$logId/edit"
                   >
-                    <Pencil aria-hidden="true" />
+                    <Pencil aria-hidden="true" className="mr-2 size-4" />
                     {t("common.edit")}
                   </Link>
                 </Button>

@@ -109,7 +109,11 @@ export function PostSignals({ signals }: { signals?: PostSignal[] }) {
     return null;
   }
   if (signals.length === 0) {
-    return <Badge className="bg-success-soft text-success">Bez signálů</Badge>;
+    return (
+      <Badge className="w-fit self-start bg-success-soft text-success">
+        Bez signálů
+      </Badge>
+    );
   }
   return (
     <ul

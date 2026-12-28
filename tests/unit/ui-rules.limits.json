@@ -418,9 +418,6 @@
   "src/pages/travel/travel-plan-detail-page.tsx": {
     "card": 1
   },
-  "src/pages/user-public-profile-page.tsx": {
-    "size": 1
-  },
   "src/routes/__root.tsx": {
     "style": 1
   }

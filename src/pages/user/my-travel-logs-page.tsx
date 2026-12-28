@@ -87,7 +87,7 @@ const MyTravelLogsPage: React.FC = () => {
       action={
         <Button asChild>
           <Link to="/travel-logs/create">
-            <Plus aria-hidden="true" />
+            <Plus aria-hidden="true" className="mr-2 size-4" />
             {t("travelLogs.write")}
           </Link>
         </Button>
