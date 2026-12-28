@@ -5,7 +5,8 @@
 --
 -- Only adds things, so the previous version of the app does not notice, and the
 -- new one shows the fixed questions alone when the table is not there.
--- Back: drop the four functions admin_*faq*, the table public.faq_entries and the
+-- Back: drop the four functions admin_*faq*, private.log_faq, the table
+-- public.faq_entries and the
 -- function private.faq_texts_ok. The added questions are lost with the table.
 
 create function private.faq_texts_ok(p_texts jsonb) returns boolean
