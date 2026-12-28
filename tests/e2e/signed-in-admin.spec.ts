@@ -727,6 +727,9 @@ test("an article is read, sent back, approved and rated", async ({ browser }) =>
   await page.locator("#travel-log-0-language").selectOption("cs");
   await page.locator("#travel-log-0-title").fill(`${title} česky`);
   await page.locator("#travel-log-0-content").fill(`Platí se za bednu. ${author.id}`);
+  // Filling the last field scrolled the page and left the first buttons half under the
+  // header, where every button counts as too small.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   expect(await problems(page)).toEqual([]);
   await page.getByRole("button", { name: "Send for approval" }).click();
   await expect(page).toHaveURL(/\/user\/travel-logs$/);

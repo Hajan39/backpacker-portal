@@ -7,7 +7,7 @@ const at = (marked: string) => {
   const rest = marked.slice(0, start) + marked.slice(start + 1);
   const second = rest.indexOf("|");
   return {
-    text: rest.replace("|", ""),
+    text: rest.replaceAll("|", ""),
     start,
     end: second === -1 ? start : second,
   };
