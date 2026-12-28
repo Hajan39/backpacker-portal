@@ -600,6 +600,8 @@ test("a photo is deleted for good, and only the one chosen", async ({
       .update({ photos: [bad, good, foreign] })
       .eq("id", id)
   );
+  // A changed story waits again.
+  ask(`update travel_logs set visibility = 'PUBLIC' where id = '${id}'`);
   const files = () =>
     ask(
       `select string_agg(split_part(name, '/', 2), ',' order by name) from storage.objects where name like '${author.id}/%'`

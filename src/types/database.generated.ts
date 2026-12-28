@@ -3018,7 +3018,7 @@ export type Database = {
           photos: string[] | null;
           review_note: string | null;
           title: string;
-          translations: Json;
+          translations: NonNullable<Json>;
           updated_at: string | null;
           user_id: string;
           visibility: string | null;
@@ -3034,7 +3034,7 @@ export type Database = {
           photos?: string[] | null;
           review_note?: string | null;
           title: string;
-          translations?: Json;
+          translations?: NonNullable<Json>;
           updated_at?: string | null;
           user_id: string;
           visibility?: string | null;
@@ -3049,7 +3049,7 @@ export type Database = {
           photos?: string[] | null;
           review_note?: string | null;
           title?: string;
-          translations?: Json;
+          translations?: NonNullable<Json>;
           updated_at?: string | null;
           user_id?: string;
           visibility?: string | null;
