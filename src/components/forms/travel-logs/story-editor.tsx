@@ -75,7 +75,9 @@ export function StoryEditor({
 
   return (
     <div className="space-y-1.5">
-      <Label htmlFor={`${id}-content`}>{t("travelLogs.form.story")} *</Label>
+      <Label htmlFor={`${id}-content`} required>
+        {t("travelLogs.form.story")}
+      </Label>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Segmented>
           <SegmentedItem

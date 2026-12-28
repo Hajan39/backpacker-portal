@@ -128,7 +128,9 @@ function VersionFields({
         </NativeSelect>
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor={`${id}-title`}>{t("travelLogs.form.title")} *</Label>
+        <Label htmlFor={`${id}-title`} required>
+          {t("travelLogs.form.title")}
+        </Label>
         <Input
           id={`${id}-title`}
           lang={value.language}
