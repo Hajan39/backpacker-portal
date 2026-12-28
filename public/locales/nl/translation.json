@@ -683,6 +683,12 @@
     "ai": {
       "title": "Werkt met jouw AI-assistent",
       "text": "Koppel hem en hij kan voor je naar werk en spullen zoeken. Gratis en zonder account."
+    },
+    "community": {
+      "title": "Nieuw van de community",
+      "tip": "Tip bij een gids",
+      "question": "Vraag",
+      "story": "Reisverhaal"
     }
   },
   "jobs": {

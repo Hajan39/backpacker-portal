@@ -1,5 +1,5 @@
 import { Link, useParams } from "@tanstack/react-router";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
@@ -26,6 +26,13 @@ const GuidePage: React.FC = () => {
   const { t } = useTranslation("questions");
   const alternates = useMemo(() => guideAlternates(slug), [slug]);
   const guide = findGuide(slug);
+  // The browser looked for the place before the texts were there.
+  useEffect(() => {
+    const { hash } = window.location;
+    if (!loading && hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    }
+  }, [loading]);
   if (!guide) {
     return null;
   }

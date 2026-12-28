@@ -683,6 +683,12 @@
     "ai": {
       "title": "Działa z twoim asystentem AI",
       "text": "Połącz go, a poszuka za Ciebie pracy i sprzętu. Za darmo i bez konta."
+    },
+    "community": {
+      "title": "Nowości od społeczności",
+      "tip": "Wskazówka do poradnika",
+      "question": "Pytanie",
+      "story": "Relacja z podróży"
     }
   },
   "jobs": {

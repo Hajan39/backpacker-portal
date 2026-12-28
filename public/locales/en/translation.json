@@ -683,6 +683,12 @@
     "ai": {
       "title": "Works with your AI assistant",
       "text": "Connect it and it can search jobs and gear for you. Free, no account needed."
+    },
+    "community": {
+      "title": "New from the community",
+      "tip": "Tip under a guide",
+      "question": "Question",
+      "story": "Travel story"
     }
   },
   "jobs": {

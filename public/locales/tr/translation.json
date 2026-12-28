@@ -683,6 +683,12 @@
     "ai": {
       "title": "Yapay zekâ asistanınla çalışır",
       "text": "Bağla, senin yerine iş ve ekipman arasın. Ücretsiz, hesap gerekmez."
+    },
+    "community": {
+      "title": "Topluluktan yenilikler",
+      "tip": "Rehbere ipucu",
+      "question": "Soru",
+      "story": "Seyahat hikâyesi"
     }
   },
   "jobs": {

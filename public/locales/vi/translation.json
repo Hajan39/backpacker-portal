@@ -683,6 +683,12 @@
     "ai": {
       "title": "Dùng được với trợ lý AI của bạn",
       "text": "Kết nối để trợ lý tìm việc và đồ dùng giúp bạn. Miễn phí, không cần tài khoản."
+    },
+    "community": {
+      "title": "Mới từ cộng đồng",
+      "tip": "Mẹo trong cẩm nang",
+      "question": "Câu hỏi",
+      "story": "Câu chuyện du lịch"
     }
   },
   "jobs": {

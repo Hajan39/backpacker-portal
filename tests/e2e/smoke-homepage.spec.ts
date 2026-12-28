@@ -109,3 +109,55 @@ test("somebody can follow the guide and copy the address", async ({
   await expect(page.getByText("have not tried these ourselves")).toBeVisible();
   expect(await problems(page)).toEqual([]);
 });
+
+test("the home page shows what members wrote, once there is enough", async ({
+  page,
+}) => {
+  let stories = 0;
+  await page.route(
+    /rest\/v1\/(question_answers|public_questions|travel_logs)/,
+    (route) => {
+      const { pathname } = new URL(route.request().url());
+      const created_at = "2026-12-20T10:00:00Z";
+      const rows = {
+        question_answers: [
+          {
+            id: "t1",
+            body: "The camp by the lake takes cash only.",
+            created_at: "2026-12-21T10:00:00Z",
+            guide: { guide_slug: "avoid-job-scams" },
+          },
+        ],
+        public_questions: [{ id: "q1", title: "Where to camp?", created_at }],
+        travel_logs: Array.from({ length: stories }, (_, i) => ({
+          id: `s${i}`,
+          title: "Three weeks in Tasmania",
+          created_at,
+        })),
+      }[pathname.split("/").pop() ?? ""];
+      return route.fulfill({ json: rows });
+    }
+  );
+  const news = page.getByRole("region", { name: "New from the community" });
+  const answered = page.waitForResponse(/travel_logs/);
+  await page.goto("/");
+  await answered;
+  await expect(page.getByRole("heading", { name: "Working holiday guides" })).toBeVisible();
+  await expect(news).toHaveCount(0);
+
+  stories = 1;
+  await page.reload();
+  await expect(news.getByRole("link")).toHaveCount(3);
+  await expect(news.getByRole("link").first()).toContainText("cash only");
+  expect(await problems(page)).toEqual([]);
+  await news.getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/guides\/avoid-job-scams#tips$/);
+
+  // The same link in Czech, whose texts come later.
+  await page.evaluate(() => localStorage.setItem("i18nextLng", "cs"));
+  await page.goto("/guides/avoid-job-scams#tips");
+  await expect(page).toHaveURL(/\/cs\/guides\/avoid-job-scams#tips$/);
+  await expect(
+    page.getByRole("heading", { name: "Tipy od cestovatelů" })
+  ).toBeInViewport();
+});

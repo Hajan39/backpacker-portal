@@ -683,6 +683,12 @@
     "ai": {
       "title": "Funciona com seu assistente de IA",
       "text": "Liga-o e ele pode procurar trabalho e equipamento por ti. Grátis e sem conta."
+    },
+    "community": {
+      "title": "Novidades da comunidade",
+      "tip": "Dica em um guia",
+      "question": "Pergunta",
+      "story": "Relato de viagem"
     }
   },
   "jobs": {
