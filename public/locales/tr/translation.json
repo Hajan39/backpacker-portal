@@ -1512,8 +1512,6 @@
       "noPhoto": "Fotoğraf yok",
       "readMore": "Devamını oku"
     },
-    "create": "Seyahat günlüğü oluştur",
-    "creating": "Oluşturuluyor...",
     "delete": {
       "description": "Bu seyahat günlüğünü silmek istediğine emin misin? Bu işlem geri alınamaz.",
       "error": "Seyahat günlüğü silinemedi",
@@ -1524,8 +1522,7 @@
     "detail": {
       "author": "Yazar",
       "photos": "Fotoğraflar",
-      "title": "Seyahat Hikayesi",
-      "viewProfile": "Yazarın profilini gör"
+      "title": "Seyahat Hikayesi"
     },
     "edit": {
       "title": "Seyahat günlüğünü düzenle"
@@ -1536,7 +1533,6 @@
       "createFailed": "Seyahat günlüğü oluşturulamadı",
       "loadFailed": "Seyahat günlüğü yüklenemedi",
       "loadListFailed": "Seyahat günlükleri yüklenemedi",
-      "loginRequired": "Seyahat günlüğü oluşturmak için giriş yapmalısın",
       "notFound": "Seyahat günlüğü bulunamadı",
       "notOwner": "Yalnızca kendi seyahat günlüklerini düzenleyebilirsin",
       "titleRequired": "Başlık zorunlu",
@@ -1545,27 +1541,55 @@
     "form": {
       "location": "Konum",
       "locationPlaceholder": "örn. Reykjavik, İzlanda",
-      "private": "Gizli (yalnızca sen görürsün)",
-      "public": "Herkese açık (herkes görür)",
-      "story": "Hikaye",
+      "story": "Metin",
       "storyPlaceholder": "Deneyimini anlat...",
       "title": "Başlık",
       "titlePlaceholder": "örn. İzlanda maceram",
-      "visibility": "Görünürlük"
+      "kind": "Ne yazıyorsun?",
+      "storyHint": "Nereye gittin ve nasıldı.",
+      "articleHint": "Başkalarına öneriler: bir şey nasıl yapılır, kaça mal olur, neden kaçınmalı.",
+      "format": "Başlık için satıra ## ile, liste için - ile başla. Bağlantılar tıklanabilir olur.",
+      "language": "Dil",
+      "addLanguage": "Başka bir dil ekle (isteğe bağlı)",
+      "languageHint": "Okurlar, varsa kendi dillerindeki sürümü görür.",
+      "removeLanguage": "Bu sürümü kaldır",
+      "approval": "Yayımlamadan önce okuyoruz ve sana bildirim gönderiyoruz.",
+      "editWarning": "Bir değişikliği kaydettikten sonra yeniden onaylayana kadar sitede görünmez.",
+      "send": "Onaya gönder",
+      "keep": "Yalnızca benim için kaydet"
     },
     "loginToView": "Seyahat hikayelerini görmek için lütfen giriş yap",
     "myStories": "Hikayelerim",
     "myTravelStories": "Seyahat Hikayelerim",
     "noStories": "Henüz herkese açık seyahat hikayesi yok. İlk paylaşan sen ol!",
-    "shareDescription": "Nereye gittiğini ve başkalarının ne bilmesi gerektiğini yaz",
-    "shareStory": "Hikaye paylaş",
-    "shareYourStory": "Seyahat hikayeni paylaş",
-    "title": "Seyahat Hikayeleri",
+    "title": "Gezginlerden hikâyeler ve yazılar",
     "visibility": {
       "private": "Gizli",
-      "public": "Herkese açık"
+      "public": "Herkese açık",
+      "waiting": "Onay bekliyor"
     },
-    "noLogs": "Seyahat günlüğü bulunamadı"
+    "noLogs": "Seyahat günlüğü bulunamadı",
+    "write": "Bir şey yaz",
+    "invite": {
+      "title": "Başkalarının işine yarayacak bir şey biliyor musun?",
+      "text": "Bir çiftlik, bir iş, bir yol ya da farklı yapacağın şeyler hakkında yaz. Hangi dilde olursa olsun. Yayımlamadan önce hepsini okuyoruz."
+    },
+    "kind": {
+      "all": "Hepsi",
+      "stories": "Hikâyeler",
+      "articles": "Yazılar",
+      "story": "Hikâye",
+      "article": "Yazı"
+    },
+    "sent": "Teşekkürler. Okuyup sana haber vereceğiz.",
+    "kept": "Kaydedildi. Yalnızca sen görüyorsun.",
+    "returned": "Geri gönderdik: {{reason}}",
+    "readIn": "Okuma dili",
+    "rating": {
+      "question": "İşine yaradı mı?",
+      "up": "Yararlı",
+      "down": "Yararlı değil"
+    }
   },
   "ui": {
     "error": {
@@ -1710,13 +1734,6 @@
     },
     "allJobs": "“{{q}}” ile eşleşen tüm işler"
   },
-  "reactions": {
-    "like": "Beğendim",
-    "love": "Bayıldım",
-    "funny": "Komik",
-    "wish": "Oraya gitmek istiyorum",
-    "loginToReact": "Tepki vermek için giriş yap"
-  },
   "activity": {
     "offer_new": "“{{title}}” için yeni teklif: {{price}}",
     "offer_changed": "“{{title}}” için teklif değişti: {{price}}",
@@ -1792,7 +1809,10 @@
     "admin_role": "Sitenin yöneticileri değişti",
     "invite_reward": "Davet ettiğin arkadaşın etkin oldu. {{days}} gün ücretsiz öne çıkarman var.",
     "report_resolved": "Bildirdiğin konuyla ilgilendik. Teşekkürler.",
-    "report_dismissed": "Bildirdiğin içeriği inceledik, kurallara aykırı değil. Katılmıyor musun? Bize yaz."
+    "report_dismissed": "Bildirdiğin içeriği inceledik, kurallara aykırı değil. Katılmıyor musun? Bize yaz.",
+    "post_waiting": "Bir gönderi onay bekliyor",
+    "content_approved": "{{title}} onaylandı ve sitede",
+    "content_returned": "{{title}} henüz yayımlanmadı. Neden: {{reason}}"
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",

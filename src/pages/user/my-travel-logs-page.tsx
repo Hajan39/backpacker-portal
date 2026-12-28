@@ -100,7 +100,7 @@ const MyTravelLogsPage: React.FC = () => {
           onClick={() => navigate({ to: "/travel-logs/create" })}
         >
           <Plus className="h-5 w-5" />
-          {t("travelLogs.shareStory", "Share Story")}
+          {t("travelLogs.write")}
         </Button>
       }
       maxWidth="2xl"

@@ -56,7 +56,6 @@ export type MainPageLayoutProps = {
   children: React.ReactNode;
 
   // Additional content
-  headerExtra?: React.ReactNode;
   /** Above the search, for example links to related pages. */
   beforeSearch?: React.ReactNode;
   beforeContent?: React.ReactNode;
@@ -87,7 +86,6 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
   loading = false,
   error,
   children,
-  headerExtra,
   beforeSearch,
   beforeContent,
   afterContent,
@@ -122,7 +120,6 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
                 )}
               </div>
               <div className="flex items-center gap-3">
-                {headerExtra}
                 {createButton && (
                   <Button
                     className="flex items-center gap-2"
@@ -133,13 +130,6 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
                   </Button>
                 )}
               </div>
-            </div>
-          )}
-
-          {/* Header actions when using PageLayout - only headerExtra */}
-          {usePageLayout && headerExtra && (
-            <div className="mb-6 flex items-center justify-end gap-3">
-              {headerExtra}
             </div>
           )}
 

@@ -61,7 +61,9 @@
     "empty": "Pas encore de conseil.",
     "yours": "Ton conseil",
     "send": "Ajouter le conseil",
-    "signIn": "Connecte-toi pour ajouter un conseil, commenter ou marquer un conseil comme utile."
+    "signIn": "Connecte-toi pour ajouter un conseil, commenter ou marquer un conseil comme utile.",
+    "check": "Nous lisons les conseils avant de les publier.",
+    "waiting": "En attente d’approbation. Vous seul le voyez."
   },
   "share": {
     "title": "Tu sais quelque chose qui peut servir aux autres ?",

@@ -24,6 +24,10 @@ select throws_ok($$select public.save_question(
 select throws_ok($$update public.questions set guide_slug = 'x-y-z'$$, '42501', null,
   'nor move the tips elsewhere');
 
+reset role;
+-- Approved, see approve-posts.test.sql.
+update public.question_answers set waiting_since = null;
+set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
 select throws_ok($$select public.save_answer((select id from public.public_answers limit 1), null,
     'Something else that is long enough.')$$, '42501', null,

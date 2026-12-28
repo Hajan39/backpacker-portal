@@ -279,6 +279,12 @@ test("a member adds a tip to a guide and a guest reads it", async ({
   await page.keyboard.press("Enter");
   await expect(page.locator("#tips").getByTestId("answer")).toContainText(tip);
   await expect(page.getByLabel("Your tip")).toHaveCount(0);
+  await expect(page.locator("#tips")).toContainText("Waiting for approval");
+  await guest.goto("/guides/first-seasonal-job");
+  await expect(guest.locator("#tips")).toContainText("Tips from travellers");
+  await expect(guest.locator("#tips")).not.toContainText(tip);
+  // How it is approved is in signed-in-admin.spec.ts.
+  askDatabase("update question_answers set waiting_since = null");
   await guest.goto("/guides/first-seasonal-job");
   await expect(guest.locator("#tips")).toContainText(tip);
 

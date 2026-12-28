@@ -59,7 +59,9 @@
     "empty": "Chưa có mẹo nào.",
     "yours": "Mẹo của bạn",
     "send": "Thêm mẹo",
-    "signIn": "Đăng nhập để thêm mẹo, bình luận hoặc đánh dấu hữu ích."
+    "signIn": "Đăng nhập để thêm mẹo, bình luận hoặc đánh dấu hữu ích.",
+    "check": "Chúng tôi đọc mẹo trước khi đăng.",
+    "waiting": "Đang chờ duyệt. Chỉ bạn thấy."
   },
   "share": {
     "title": "Bạn biết điều gì có ích cho người khác?",

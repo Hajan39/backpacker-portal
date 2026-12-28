@@ -25,7 +25,7 @@ const TermsOfServicePage: React.FC = () => {
   const legal = useLegalLanguage("terms");
   const contact = getLocalizedContactInfo(i18n.language);
 
-  const lastUpdated = "2026-12-26";
+  const lastUpdated = "2026-12-28";
 
   const sections = [
     {
@@ -124,7 +124,14 @@ const TermsOfServicePage: React.FC = () => {
       icon: <Shield className="h-6 w-6 text-primary" />,
       title: t("terms.sections.moderation.title"),
       content: (
-        ["report", "decision", "reason", "appeal", "danger"] as const
+        [
+          "approval",
+          "report",
+          "decision",
+          "reason",
+          "appeal",
+          "danger",
+        ] as const
       ).map((name) => t(`terms.sections.moderation.${name}`)),
     },
     {

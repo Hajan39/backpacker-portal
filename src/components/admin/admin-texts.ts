@@ -35,6 +35,15 @@ export const REASONS = [
   "Osobní údaje jiného člověka",
 ];
 
+/** What the author can put right before sending it again. */
+export const RETURN_REASONS = [
+  "Text je moc krátký. Doplňte prosím víc podrobností.",
+  "Text je hlavně reklama.",
+  "Chybí zdroj u částek nebo pravidel, která uvádíte.",
+  "Fotky vypadají jako cizí. Použijte prosím vlastní.",
+  ...REASONS,
+];
+
 const PROBLEMS: Record<string, string> = {
   nothing_to_hide:
     "Věc už na webu není, takže není co skrýt. Vyřiďte nahlášení bez skrytí.",

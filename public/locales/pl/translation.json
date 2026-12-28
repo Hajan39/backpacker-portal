@@ -1518,8 +1518,6 @@
       "noPhoto": "Brak zdjęcia",
       "readMore": "Czytaj więcej"
     },
-    "create": "Utwórz dziennik podróży",
-    "creating": "Tworzenie...",
     "delete": {
       "description": "Na pewno usunąć ten dziennik podróży? Tej czynności nie można cofnąć.",
       "error": "Nie udało się usunąć dziennika podróży",
@@ -1530,8 +1528,7 @@
     "detail": {
       "author": "Autor",
       "photos": "Zdjęcia",
-      "title": "Historia z podróży",
-      "viewProfile": "Zobacz profil autora"
+      "title": "Historia z podróży"
     },
     "edit": {
       "title": "Edytuj dziennik podróży"
@@ -1542,7 +1539,6 @@
       "createFailed": "Nie udało się utworzyć dziennika podróży",
       "loadFailed": "Nie udało się wczytać dziennika podróży",
       "loadListFailed": "Nie udało się wczytać dzienników podróży",
-      "loginRequired": "Zaloguj się, aby utworzyć dziennik podróży",
       "notFound": "Nie znaleziono dziennika podróży",
       "notOwner": "Możesz edytować tylko własne dzienniki podróży",
       "titleRequired": "Tytuł jest wymagany",
@@ -1551,27 +1547,55 @@
     "form": {
       "location": "Lokalizacja",
       "locationPlaceholder": "np. Reykjavík, Islandia",
-      "private": "Prywatne (widoczne tylko dla Ciebie)",
-      "public": "Publiczne (widoczne dla wszystkich)",
-      "story": "Historia",
+      "story": "Tekst",
       "storyPlaceholder": "Opowiedz o swoich wrażeniach...",
       "title": "Tytuł",
       "titlePlaceholder": "np. Moja przygoda na Islandii",
-      "visibility": "Widoczność"
+      "kind": "Co piszesz?",
+      "storyHint": "Gdzie to było i jak było.",
+      "articleHint": "Rady dla innych: jak coś załatwić, ile to kosztuje i czego unikać.",
+      "format": "Zacznij wiersz od ##, aby zrobić nagłówek, albo od -, aby zrobić listę. Linki będą klikalne.",
+      "language": "Język",
+      "addLanguage": "Dodaj inny język (nieobowiązkowo)",
+      "languageHint": "Czytelnicy widzą wersję w swoim języku, jeśli istnieje.",
+      "removeLanguage": "Usuń tę wersję",
+      "approval": "Przeczytamy tekst przed publikacją i wyślemy ci powiadomienie.",
+      "editWarning": "Po zapisaniu zmiany tekst znika ze strony, dopóki znów go nie zatwierdzimy.",
+      "send": "Wyślij do zatwierdzenia",
+      "keep": "Zapisz tylko dla mnie"
     },
     "loginToView": "Zaloguj się, aby zobaczyć swoje historie z podróży",
     "myStories": "Moje historie",
     "myTravelStories": "Moje historie z podróży",
     "noStories": "Brak publicznych historii. Dodaj pierwszą!",
-    "shareDescription": "Napisz, gdzie to było i co inni powinni wiedzieć",
-    "shareStory": "Udostępnij historię",
-    "shareYourStory": "Podziel się historią z podróży",
-    "title": "Historie podróży",
+    "title": "Historie i artykuły podróżników",
     "visibility": {
       "private": "Prywatne",
-      "public": "Publiczne"
+      "public": "Publiczne",
+      "waiting": "Czeka na zatwierdzenie"
     },
-    "noLogs": "Nie znaleziono relacji z podróży"
+    "noLogs": "Nie znaleziono relacji z podróży",
+    "write": "Napisz coś",
+    "invite": {
+      "title": "Wiesz coś, co przyda się innym?",
+      "text": "Napisz o farmie, pracy, trasie albo o tym, co następnym razem zrobisz inaczej. W dowolnym języku. Wszystko czytamy przed publikacją."
+    },
+    "kind": {
+      "all": "Wszystko",
+      "stories": "Historie",
+      "articles": "Artykuły",
+      "story": "Historia",
+      "article": "Artykuł"
+    },
+    "sent": "Dziękujemy. Przeczytamy i damy ci znać.",
+    "kept": "Zapisano. Widzisz to tylko ty.",
+    "returned": "Odesłaliśmy to do ciebie: {{reason}}",
+    "readIn": "Czytaj w języku",
+    "rating": {
+      "question": "Czy to było przydatne?",
+      "up": "Przydatne",
+      "down": "Nieprzydatne"
+    }
   },
   "ui": {
     "error": {
@@ -1716,13 +1740,6 @@
     },
     "allJobs": "Wszystkie oferty pasujące do „{{q}}”"
   },
-  "reactions": {
-    "like": "Lubię to",
-    "love": "Super",
-    "funny": "Zabawne",
-    "wish": "Chcę tam pojechać",
-    "loginToReact": "Zaloguj się, aby zareagować"
-  },
   "activity": {
     "offer_new": "Nowa oferta na „{{title}}”: {{price}}",
     "offer_changed": "Oferta na „{{title}}” zmieniła się na {{price}}",
@@ -1798,7 +1815,10 @@
     "admin_role": "Zmienili się administratorzy strony",
     "invite_reward": "Zaproszona przez ciebie osoba zaczęła działać. Masz {{days}} dni darmowego wyróżnienia.",
     "report_resolved": "Zajęliśmy się Twoim zgłoszeniem. Dziękujemy.",
-    "report_dismissed": "Sprawdziliśmy Twoje zgłoszenie i treść nie łamie zasad. Nie zgadzasz się? Napisz do nas."
+    "report_dismissed": "Sprawdziliśmy Twoje zgłoszenie i treść nie łamie zasad. Nie zgadzasz się? Napisz do nas.",
+    "post_waiting": "Wpis czeka na zatwierdzenie",
+    "content_approved": "{{title}}: zatwierdzone i widoczne na stronie",
+    "content_returned": "{{title}}: jeszcze nie opublikowaliśmy. Powód: {{reason}}"
   },
   "reviews": {
     "rate": "Jak poszło z {{name}}?",

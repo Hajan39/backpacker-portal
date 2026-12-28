@@ -15,16 +15,19 @@ import {
   signIn,
 } from "./signed-in-helpers";
 
-const story = async (author: Member, title: string, visibility = "PUBLIC") =>
-  (
-    await must(
-      author.db
-        .from("travel_logs")
-        .insert({ user_id: author.id, title, content: "On the road", visibility })
-        .select("id")
-        .single()
-    )
-  ).id as string;
+/** Public ones are approved right away; approving has its own test below. */
+const story = async (author: Member, title: string, visibility = "PUBLIC") => {
+  const { id } = await must(
+    author.db
+      .from("travel_logs")
+      .insert({ user_id: author.id, title, content: "On the road", visibility })
+      .select("id")
+      .single()
+  );
+  ask(`update travel_logs set visibility = 'PUBLIC'
+    where id = '${id}' and visibility = 'WAITING'`);
+  return id as string;
+};
 const code = async (query: PromiseLike<{ error: unknown }>) =>
   ((await query).error as { code?: string } | null)?.code;
 const message = async (query: PromiseLike<{ error: unknown }>) =>
@@ -50,6 +53,8 @@ const calls = (them: string, id: string): [string, object][] => [
   ["admin_set_feedback", { p_id: id, p_status: "planned" }],
   ["admin_history", {}],
   ["run_admin_schedule", {}],
+  ["admin_waiting_posts", {}],
+  ["admin_decide_post", { p_type: "story", p_id: id, p_seen: "2026-01-01", p_approve: true }],
 ];
 
 test("the administration is closed to everybody else", async () => {
@@ -691,4 +696,68 @@ test("messages from the site are answered and deleted", async ({ browser }) => {
     ask(`select count(*) from contact_submissions where subject = '${subject}'`)
   ).toBe("0");
   expectClean(page);
+});
+
+test("an article is read, sent back, approved and rated", async ({ browser }) => {
+  const [author, moderator, reader] = await Promise.all([
+    member("Author"),
+    member("Moderator"),
+    member("Reader"),
+  ]);
+  makeAdmin(moderator.id);
+  const title = `Picking ${author.id.slice(0, 8)}`;
+  const page = await signIn(browser, author);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/travel-logs/create");
+  await page.getByRole("button", { name: "Article", exact: true }).click();
+  await page.locator("#travel-log-title").fill(title);
+  await page.locator("#travel-log-content").fill("## Money\n- Paid by the bin");
+  await page
+    .getByRole("button", { name: "Add another language (optional)" })
+    .click();
+  await page.locator("#travel-log-0-language").selectOption("cs");
+  await page.locator("#travel-log-0-title").fill(`${title} česky`);
+  await page.locator("#travel-log-0-content").fill("Platí se za bednu.");
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole("button", { name: "Send for approval" }).click();
+  await expect(page).toHaveURL(/\/user\/travel-logs$/);
+  const card = page.getByTestId("travel-log-card").filter({ hasText: title });
+  await expect(card).toContainText("Waiting for approval");
+  const [{ id }] = await must(
+    author.db.from("travel_logs").select("id").eq("user_id", author.id)
+  );
+  expect(await seenByGuests("travel_logs", id)).toBe(0);
+
+  // Sent back with a reason, then approved as it is.
+  const desk = await signIn(browser, moderator);
+  await desk.goto("/admin/approvals");
+  const post = desk.getByTestId("waiting-post").filter({ hasText: title });
+  await expect(post).toContainText("Platí se za bednu.");
+  expect(await problems(desk)).toEqual([]);
+  await post.getByRole("button", { name: "Vrátit s důvodem" }).click();
+  await post.getByLabel("Důvod (dotyčný člen ho uvidí)").fill("Say how much");
+  await post.getByRole("button", { name: "Vrátit autorovi" }).click();
+  await expect(post).toHaveCount(0);
+  await page.reload();
+  await expect(card).toContainText("Say how much");
+  await card.getByRole("button", { name: "Edit" }).click();
+  await page.getByRole("button", { name: "Send for approval" }).click();
+  await expect(card).toContainText("Waiting for approval");
+  await desk.reload();
+  await post.getByRole("button", { name: "Schválit a zveřejnit" }).click();
+  await expect(post).toHaveCount(0);
+  expect(await seenByGuests("travel_logs", id)).toBe(1);
+
+  const visit = await signIn(browser, reader);
+  await visit.goto(`/travel-logs/${id}`);
+  await expect(visit.getByRole("heading", { name: "Money" })).toBeVisible();
+  await visit.getByRole("button", { name: "Useful 0", exact: true }).click();
+  await expect(visit.getByRole("button", { name: "Useful 1", exact: true })).toBeVisible();
+  await visit.getByRole("button", { name: "Not useful 0", exact: true }).click();
+  await expect(visit.getByRole("button", { name: "Not useful 1", exact: true })).toBeVisible();
+  await expect(visit.getByRole("button", { name: "Useful 0", exact: true })).toBeVisible();
+  await visit.getByLabel("Read in").selectOption("cs");
+  await expect(visit.getByText("Platí se za bednu.")).toBeVisible();
+  expect(await problems(visit)).toEqual([]);
+  expectClean(page, desk, visit);
 });

@@ -60,7 +60,9 @@
     "empty": "Henüz ipucu yok.",
     "yours": "İpucun",
     "send": "İpucu ekle",
-    "signIn": "İpucu eklemek, yorum yapmak veya bir ipucunu yararlı bulmak için giriş yap."
+    "signIn": "İpucu eklemek, yorum yapmak veya bir ipucunu yararlı bulmak için giriş yap.",
+    "check": "İpuçlarını yayımlamadan önce okuyoruz.",
+    "waiting": "Onay bekliyor. Yalnızca sen görüyorsun."
   },
   "share": {
     "title": "Başkalarının işine yarayacak bir şey biliyor musun?",

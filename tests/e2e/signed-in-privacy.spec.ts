@@ -112,6 +112,13 @@ test("functions for members refuse everybody else", async () => {
     admin_member: { p_member: NOBODY },
     admin_content: { p_type: "story" },
     admin_hide: { p_type: "story", p_id: NOBODY, p_reason: "because" },
+    admin_waiting_posts: {},
+    admin_decide_post: {
+      p_type: "story",
+      p_id: NOBODY,
+      p_seen: "2026-01-01",
+      p_approve: true,
+    },
     admin_restore: { p_type: "story", p_id: NOBODY },
     admin_block_member: { p_member: NOBODY, p_reason: "because" },
     admin_unblock_member: { p_member: NOBODY },

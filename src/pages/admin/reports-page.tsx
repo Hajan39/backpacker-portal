@@ -39,6 +39,7 @@ const TARGETS: Record<ReportTarget, string> = {
   answer: "Odpověď",
   question_comment: "Komentář",
   experience: "Zkušenost v profilu",
+  story: "Příběh nebo článek",
 };
 const STATUSES: Record<ReportStatus, string> = {
   open: "Otevřená",
@@ -72,6 +73,7 @@ const TAKE_DOWN: Partial<Record<ReportTarget, string>> = {
   answer: "Odpověď zmizí všem i s komentáři.",
   question_comment: "Komentář zmizí všem.",
   experience: "Záznam uvidí už jen jeho autor.",
+  story: "Text uvidí už jen jeho autor.",
   listing: "Inzerát zmizí z tržiště i z půjčování. Majiteli zůstane.",
   job: "Nabídka práce se zavře.",
   ride: "Jízda se zruší a spolucestující dostanou zprávu. Vrátit se nedá.",

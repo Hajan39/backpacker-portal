@@ -60,7 +60,9 @@
     "empty": "Nog geen tips.",
     "yours": "Je tip",
     "send": "Tip toevoegen",
-    "signIn": "Log in om een tip toe te voegen, te reageren of een tip nuttig te noemen."
+    "signIn": "Log in om een tip toe te voegen, te reageren of een tip nuttig te noemen.",
+    "check": "We lezen tips voordat ze verschijnen.",
+    "waiting": "Wacht op goedkeuring. Alleen jij ziet hem."
   },
   "share": {
     "title": "Weet je iets waar anderen iets aan hebben?",

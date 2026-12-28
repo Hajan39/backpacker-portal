@@ -60,7 +60,9 @@
     "empty": "Noch keine Tipps.",
     "yours": "Dein Tipp",
     "send": "Tipp hinzufügen",
-    "signIn": "Melde dich an, um einen Tipp zu geben, zu kommentieren oder einen Tipp als hilfreich zu markieren."
+    "signIn": "Melde dich an, um einen Tipp zu geben, zu kommentieren oder einen Tipp als hilfreich zu markieren.",
+    "check": "Wir lesen Tipps, bevor sie erscheinen.",
+    "waiting": "Wartet auf Freigabe. Nur du siehst ihn."
   },
   "share": {
     "title": "Weißt du etwas, das anderen hilft?",

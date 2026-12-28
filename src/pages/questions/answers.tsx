@@ -331,6 +331,11 @@ export function AnswerCard({
           {t("accepted")}
         </p>
       )}
+      {answer.waiting && (
+        <p className="rounded-lg bg-warning-soft p-3 text-sm text-warning">
+          {t("tips.waiting")}
+        </p>
+      )}
       {editing && userId ? (
         <AnswerForm
           answer={answer}

@@ -6,6 +6,7 @@ import { getOverview, type Overview } from "@/services/admin/admin-service";
 type Waiting = keyof Overview["waiting"];
 const PAGES: [to: string, label: string, waiting?: Waiting][] = [
   ["/admin", "Přehled"],
+  ["/admin/approvals", "Ke schválení", "posts"],
   ["/admin/reports", "Nahlášení", "reports"],
   ["/admin/content", "Obsah"],
   ["/admin/members", "Členové"],
@@ -54,7 +55,7 @@ export function AdminNav() {
   });
   return (
     <nav aria-label="Administrace" className="mb-6">
-      {/* Thirteen links would fill the screen of a phone. */}
+      {/* Fourteen links would fill the screen of a phone. */}
       <details className="group rounded-xl border bg-card sm:hidden">
         <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 font-medium">
           {current?.[1] ?? "Administrace"}

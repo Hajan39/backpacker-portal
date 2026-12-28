@@ -1511,8 +1511,6 @@
       "noPhoto": "写真なし",
       "readMore": "もっと読む"
     },
-    "create": "旅行記を作成",
-    "creating": "作成中...",
     "delete": {
       "description": "この旅行記を削除してもよろしいですか？この操作は元に戻せません。",
       "error": "旅行記を削除できませんでした",
@@ -1523,8 +1521,7 @@
     "detail": {
       "author": "投稿者",
       "photos": "写真",
-      "title": "旅の物語",
-      "viewProfile": "投稿者のプロフィールを見る"
+      "title": "旅の物語"
     },
     "edit": {
       "title": "旅行記を編集"
@@ -1535,7 +1532,6 @@
       "createFailed": "旅行記を作成できませんでした",
       "loadFailed": "旅行記を読み込めませんでした",
       "loadListFailed": "旅行記の一覧を読み込めませんでした",
-      "loginRequired": "旅行記を作成するにはログインが必要です",
       "notFound": "旅行記が見つかりません",
       "notOwner": "編集できるのは自分の旅行記だけです",
       "titleRequired": "タイトルを入力してください",
@@ -1544,27 +1540,55 @@
     "form": {
       "location": "場所",
       "locationPlaceholder": "例：アイスランド、レイキャビク",
-      "private": "非公開（自分だけが閲覧できます）",
-      "public": "公開（誰でも閲覧できます）",
-      "story": "ストーリー",
+      "story": "本文",
       "storyPlaceholder": "あなたの体験を教えてください...",
       "title": "タイトル",
       "titlePlaceholder": "例：アイスランドでの冒険",
-      "visibility": "公開範囲"
+      "kind": "何を書きますか？",
+      "storyHint": "行った場所とその様子。",
+      "articleHint": "ほかの人へのアドバイス：やり方、費用、避けるべきこと。",
+      "format": "行の先頭に ## を付けると見出し、- を付けるとリストになります。リンクはクリックできます。",
+      "language": "言語",
+      "addLanguage": "別の言語を追加（任意）",
+      "languageHint": "読者の言語の版があれば、それが表示されます。",
+      "removeLanguage": "この版を削除",
+      "approval": "公開前に確認し、結果を通知でお知らせします。",
+      "editWarning": "変更を保存すると、再び承認されるまでサイトに表示されません。",
+      "send": "承認を依頼する",
+      "keep": "自分だけに保存"
     },
     "loginToView": "旅の物語を見るにはログインしてください",
     "myStories": "マイストーリー",
     "myTravelStories": "自分の旅の物語",
     "noStories": "公開されている旅の物語はまだありません。最初の投稿者になりましょう！",
-    "shareDescription": "行った場所と、ほかの人に伝えたいことを書いてください",
-    "shareStory": "ストーリーを共有",
-    "shareYourStory": "旅の物語を共有",
-    "title": "旅の物語",
+    "title": "旅行者の体験談と記事",
     "visibility": {
       "private": "非公開",
-      "public": "公開"
+      "public": "公開",
+      "waiting": "承認待ち"
     },
-    "noLogs": "旅行記が見つかりません"
+    "noLogs": "旅行記が見つかりません",
+    "write": "投稿を書く",
+    "invite": {
+      "title": "ほかの人の役に立つことを知っていますか？",
+      "text": "農場、仕事、道のり、次は変えたいことなどを書いてください。言語は問いません。公開前にすべて確認します。"
+    },
+    "kind": {
+      "all": "すべて",
+      "stories": "体験談",
+      "articles": "記事",
+      "story": "体験談",
+      "article": "記事"
+    },
+    "sent": "ありがとうございます。確認してお知らせします。",
+    "kept": "保存しました。表示されるのはあなただけです。",
+    "returned": "差し戻しました：{{reason}}",
+    "readIn": "表示する言語",
+    "rating": {
+      "question": "役に立ちましたか？",
+      "up": "役に立った",
+      "down": "役に立たなかった"
+    }
   },
   "ui": {
     "error": {
@@ -1709,13 +1733,6 @@
     },
     "allJobs": "「{{q}}」に一致するすべての求人"
   },
-  "reactions": {
-    "like": "いいね",
-    "love": "大好き",
-    "funny": "面白い",
-    "wish": "行ってみたい",
-    "loginToReact": "ログインしてリアクション"
-  },
   "activity": {
     "offer_new": "「{{title}}」に新しいオファーがあります：{{price}}",
     "offer_changed": "「{{title}}」のオファーが{{price}}に変わりました",
@@ -1791,7 +1808,10 @@
     "admin_role": "サイトの管理者が変更されました",
     "invite_reward": "招待した友達が参加しました。広告を{{days}}日間無料で目立たせることができます。",
     "report_resolved": "報告いただいた件に対応しました。ありがとうございます。",
-    "report_dismissed": "報告いただいた内容を確認しましたが、ルール違反ではありませんでした。ご意見があればお知らせください。"
+    "report_dismissed": "報告いただいた内容を確認しましたが、ルール違反ではありませんでした。ご意見があればお知らせください。",
+    "post_waiting": "承認待ちの投稿があります",
+    "content_approved": "「{{title}}」が承認され、サイトに掲載されました",
+    "content_returned": "「{{title}}」はまだ公開していません。理由：{{reason}}"
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",

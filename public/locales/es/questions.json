@@ -61,7 +61,9 @@
     "empty": "Todavía no hay consejos.",
     "yours": "Tu consejo",
     "send": "Añadir el consejo",
-    "signIn": "Inicia sesión para añadir un consejo, comentar o marcar un consejo como útil."
+    "signIn": "Inicia sesión para añadir un consejo, comentar o marcar un consejo como útil.",
+    "check": "Leemos los consejos antes de publicarlos.",
+    "waiting": "Pendiente de aprobación. Solo lo ves tú."
   },
   "share": {
     "title": "¿Sabes algo que pueda servir a otros?",

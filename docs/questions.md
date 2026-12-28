@@ -26,4 +26,5 @@
   with its address in `guide_slug` and without an author. `public_questions`
   leaves these rows out. A new guide needs such a row in a migration, or it has no
   place for tips; `tests/unit/guides.test.ts` checks it. Hiding the row closes
-  the tips of one guide.
+  the tips of one guide. A tip is published after an administrator approved it, see
+  [administration.md](administration.md).

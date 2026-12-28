@@ -61,7 +61,9 @@
     "empty": "Ainda não há dicas.",
     "yours": "Sua dica",
     "send": "Adicionar a dica",
-    "signIn": "Entre para adicionar uma dica, comentar ou marcar uma dica como útil."
+    "signIn": "Entre para adicionar uma dica, comentar ou marcar uma dica como útil.",
+    "check": "Lemos as dicas antes de as publicar.",
+    "waiting": "À espera de aprovação. Só você vê."
   },
   "share": {
     "title": "Você sabe algo que pode servir a outros?",

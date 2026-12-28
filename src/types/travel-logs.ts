@@ -1,7 +1,9 @@
 import type { Tables, TablesInsert, TablesUpdate } from "./database.types";
 
 // Travel log visibility type
-export type TravelLogVisibility = "PRIVATE" | "PUBLIC";
+/** WAITING until somebody of the administration has read it. */
+export type TravelLogVisibility = "PRIVATE" | "WAITING" | "PUBLIC";
+export type TravelLogKind = "story" | "article";
 
 // Type aliases for easier migration
 export type TravelLog = Tables<"travel_logs">;
@@ -32,6 +34,7 @@ export type TravelLogWithUser = Tables<"travel_logs"> & {
 export type TravelLogFilters = {
   user_id?: string;
   visibility?: TravelLogVisibility;
+  kind?: TravelLogKind;
   location?: string;
   search?: string;
 };

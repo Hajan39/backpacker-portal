@@ -1377,7 +1377,8 @@
           "employerChecks": "Lo que nos envías para mostrar que actúas en nombre de una empresa. Solo lo veis tú y la moderación; el público ve solo la fecha. Se borra cuando lo retiras o eliminas tu cuenta. De cada decisión guardamos el nombre de la empresa.",
           "trips": "Los viajes que planificas: las fechas, paradas, notas y costes que escribes, quién está en el plan y con qué rol, y quién cambió qué. Solo los ven las personas del plan, salvo que lo hagas público o crees un enlace; el enlace muestra una parte, termina solo y puedes terminarlo antes. El contacto de emergencia solo lo ves tú; pregunta a esa persona antes de añadirla. Todo se borra con el plan o con tu cuenta.",
           "questions": "Preguntas, respuestas y comentarios, que puede leer todo el mundo. Tu nombre se muestra solo si tu perfil es público. Las versiones anteriores de lo que cambiaste las veis tú y la moderación. Al eliminar tu cuenta se borran tus respuestas, comentarios y votos; una pregunta que otras personas respondieron queda solo con su título y sin tu nombre.",
-          "experience": "Tu experiencia (viajes, trabajo, voluntariado, habilidades). Los demás ven cada sección solo cuando la activas y mientras tu perfil sea público. Los buscadores pueden guardar tu perfil solo si lo permites."
+          "experience": "Tu experiencia (viajes, trabajo, voluntariado, habilidades). Los demás ven cada sección solo cuando la activas y mientras tu perfil sea público. Los buscadores pueden guardar tu perfil solo si lo permites.",
+          "stories": "Historias, artículos y consejos de las guías. Un moderador los lee antes de publicarlos y después de cada cambio. Lo que guardas solo para ti no lo lee nadie más. Cuando valoras algo, los demás ven el número de valoraciones, no tu nombre."
         },
         "purpose": "Para mostrarlo a los miembros indicados arriba. Puedes borrar tú estancias, opiniones y alertas; salvo el registro de los préstamos, todo desaparece con tu cuenta."
       }
@@ -1755,8 +1756,6 @@
       "noPhoto": "Sin foto",
       "readMore": "Leer más"
     },
-    "create": "Crear diario de viaje",
-    "creating": "Creando...",
     "delete": {
       "description": "¿Estás seguro de que quieres eliminar este diario de viaje? Esta acción no se puede deshacer.",
       "error": "No se pudo eliminar el diario de viaje",
@@ -1767,8 +1766,7 @@
     "detail": {
       "author": "Autor",
       "photos": "Fotos",
-      "title": "Historia de viaje",
-      "viewProfile": "Ver perfil del autor"
+      "title": "Historia de viaje"
     },
     "edit": {
       "title": "Editar diario de viaje"
@@ -1779,7 +1777,6 @@
       "createFailed": "No se pudo crear el diario de viaje",
       "loadFailed": "No se pudo cargar el diario de viaje",
       "loadListFailed": "No se pudieron cargar los diarios de viaje",
-      "loginRequired": "Debes iniciar sesión para crear un diario de viaje",
       "notFound": "Diario de viaje no encontrado",
       "notOwner": "Solo puedes editar tus propios diarios de viaje",
       "titleRequired": "El título es obligatorio",
@@ -1788,27 +1785,55 @@
     "form": {
       "location": "Ubicación",
       "locationPlaceholder": "ej., Barcelona, España",
-      "private": "Privado (Solo visible para ti)",
-      "public": "Público (Visible para todos)",
-      "story": "Historia",
+      "story": "Texto",
       "storyPlaceholder": "Cuéntanos sobre tu experiencia...",
       "title": "Título",
       "titlePlaceholder": "ej., Mi aventura en Barcelona",
-      "visibility": "Visibilidad"
+      "kind": "¿Qué escribes?",
+      "storyHint": "Adónde fuiste y cómo te fue.",
+      "articleHint": "Consejos para otros: cómo hacer algo, cuánto cuesta y qué evitar.",
+      "format": "Empieza una línea con ## para un título o con - para una lista. En los enlaces se podrá hacer clic.",
+      "language": "Idioma",
+      "addLanguage": "Añadir otro idioma (opcional)",
+      "languageHint": "Los lectores ven la versión en su idioma si existe.",
+      "removeLanguage": "Quitar esta versión",
+      "approval": "Lo leemos antes de publicarlo y te enviamos una notificación.",
+      "editWarning": "Después de guardar un cambio, desaparece del sitio hasta que lo aprobemos de nuevo.",
+      "send": "Enviar para aprobación",
+      "keep": "Guardar solo para mí"
     },
     "loginToView": "Inicia sesión para ver tus historias de viaje",
     "myStories": "Mis historias",
     "myTravelStories": "Mis historias de viaje",
     "noStories": "Aún no hay historias de viaje públicas. ¡Sé el primero en compartir!",
-    "shareDescription": "Cuenta dónde estuviste y qué deberían saber los demás",
-    "shareStory": "Compartir historia",
-    "shareYourStory": "Comparte tu historia de viaje",
-    "title": "Historias de viaje",
+    "title": "Historias y artículos de viajeros",
     "visibility": {
       "private": "Privado",
-      "public": "Público"
+      "public": "Público",
+      "waiting": "Pendiente de aprobación"
     },
-    "noLogs": "No se encontraron relatos de viaje"
+    "noLogs": "No se encontraron relatos de viaje",
+    "write": "Escribir algo",
+    "invite": {
+      "title": "¿Sabes algo que les sirva a otros?",
+      "text": "Escribe sobre una granja, un trabajo, una ruta o lo que harías de otra manera. En cualquier idioma. Leemos todo antes de publicarlo."
+    },
+    "kind": {
+      "all": "Todo",
+      "stories": "Historias",
+      "articles": "Artículos",
+      "story": "Historia",
+      "article": "Artículo"
+    },
+    "sent": "Gracias. Lo leeremos y te avisaremos.",
+    "kept": "Guardado. Solo lo ves tú.",
+    "returned": "Te lo devolvimos: {{reason}}",
+    "readIn": "Leer en",
+    "rating": {
+      "question": "¿Te ha sido útil?",
+      "up": "Útil",
+      "down": "No es útil"
+    }
   },
   "ui": {
     "error": {
@@ -1953,13 +1978,6 @@
     },
     "allJobs": "Todos los trabajos que coinciden con “{{q}}”"
   },
-  "reactions": {
-    "like": "Me gusta",
-    "love": "Me encanta",
-    "funny": "Divertido",
-    "wish": "Quiero ir",
-    "loginToReact": "Inicia sesión para reaccionar"
-  },
   "activity": {
     "offer_new": "Nueva oferta por «{{title}}»: {{price}}",
     "offer_changed": "La oferta por «{{title}}» ha cambiado a {{price}}",
@@ -2035,7 +2053,10 @@
     "admin_role": "Han cambiado los administradores del sitio",
     "invite_reward": "Alguien a quien invitaste ya participa. Tienes {{days}} días de anuncio destacado gratis.",
     "report_resolved": "Nos hemos ocupado de lo que denunciaste. Gracias.",
-    "report_dismissed": "Hemos revisado lo que denunciaste y no incumple las normas. ¿No estás de acuerdo? Escríbenos."
+    "report_dismissed": "Hemos revisado lo que denunciaste y no incumple las normas. ¿No estás de acuerdo? Escríbenos.",
+    "post_waiting": "Una publicación espera aprobación",
+    "content_approved": "{{title}} se ha aprobado y está en el sitio",
+    "content_returned": "Todavía no hemos publicado {{title}}. Motivo: {{reason}}"
   },
   "reviews": {
     "rate": "¿Qué tal con {{name}}?",
