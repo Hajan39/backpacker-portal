@@ -2,7 +2,7 @@ import { useAuth } from "@contexts/auth/auth-context";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Flag } from "lucide-react";
-import { type FormEvent, useId, useState } from "react";
+import { type FormEvent, Suspense, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -95,8 +95,7 @@ function ReportForm({ type, id }: Target) {
   );
 }
 
-/** Tells the moderators about something that breaks the rules. */
-export function ReportButton({ type, id }: Target) {
+function ReportDialog({ type, id }: Target) {
   const { t } = useTranslation("trust");
   const { currentUser } = useAuth();
   const [open, setOpen] = useState(false);
@@ -131,5 +130,17 @@ export function ReportButton({ type, id }: Target) {
         </DialogContent>
       </Dialog>
     </>
+  );
+}
+
+/**
+ * Tells the moderators about something that breaks the rules. Its texts load
+ * late: only the button waits for them, not the whole page around it.
+ */
+export function ReportButton(target: Target) {
+  return (
+    <Suspense fallback={<span className="inline-block min-h-11" />}>
+      <ReportDialog {...target} />
+    </Suspense>
   );
 }
