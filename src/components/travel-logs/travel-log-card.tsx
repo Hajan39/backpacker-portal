@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Calendar, ImageOff, MapPin, ThumbsUp, Trash2 } from "lucide-react";
+import { Calendar, ImageOff, MapPin, ThumbsUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,23 +9,13 @@ import type { Rating } from "@/services/travel-logs/ratings-service";
 import type { TravelLog } from "@/types/travel-logs";
 import { formatDate } from "@/utils/format-date";
 import { storyIn } from "@/utils/story-versions";
-import { ReturnedNote, StoryState } from "./story-state";
 
 type TravelLogCardProps = {
   log: TravelLog;
   rating?: Rating;
-  showActions?: boolean;
-  onEdit?: (log: TravelLog) => void;
-  onDelete?: (log: TravelLog) => void;
 };
 
-export function TravelLogCard({
-  log,
-  rating,
-  showActions = false,
-  onEdit,
-  onDelete,
-}: TravelLogCardProps) {
+export function TravelLogCard({ log, rating }: TravelLogCardProps) {
   const { t, i18n } = useTranslation();
   const text = storyIn(log, i18n.resolvedLanguage ?? "en");
   const firstPhoto = log.photos?.[0];
@@ -96,8 +86,6 @@ export function TravelLogCard({
         <p className="mb-3 flex items-center gap-1.5 text-muted-foreground text-xs">
           <Calendar aria-hidden="true" className="size-3.5 shrink-0" />
           {formatDate(log.created_at)}
-          {/* Everybody else sees only public stories. */}
-          {showActions && <StoryState log={log} />}
           {rating && (
             <span className="ml-auto inline-flex items-center gap-1.5">
               <ThumbsUp aria-hidden="true" className="size-3.5 shrink-0" />
@@ -106,44 +94,11 @@ export function TravelLogCard({
             </span>
           )}
         </p>
-        {showActions && log.review_note && (
-          <ReturnedNote className="mb-3" log={log} />
-        )}
-
-        {/* Actions */}
-        {showActions ? (
-          <div className="flex gap-2">
-            {onEdit && (
-              <Button
-                className="flex-1"
-                onClick={() => onEdit(log)}
-                type="button"
-                variant="outline"
-              >
-                {t("common.edit", "Edit")}
-              </Button>
-            )}
-            {onDelete && (
-              <Button
-                aria-label={t("common.delete", "Delete")}
-                className="text-danger hover:bg-danger-soft hover:text-danger"
-                onClick={() => onDelete(log)}
-                size="icon"
-                title={t("common.delete", "Delete")}
-                type="button"
-                variant="ghost"
-              >
-                <Trash2 aria-hidden="true" className="size-5" />
-              </Button>
-            )}
-          </div>
-        ) : (
-          <Button asChild className="w-full" variant="outline">
-            <Link params={{ logId: log.id }} to="/travel-logs/$logId">
-              {t("travelLogs.card.readMore", "Read More")}
-            </Link>
-          </Button>
-        )}
+        <Button asChild className="w-full" variant="outline">
+          <Link params={{ logId: log.id }} to="/travel-logs/$logId">
+            {t("travelLogs.card.readMore", "Read More")}
+          </Link>
+        </Button>
       </div>
     </Card>
   );

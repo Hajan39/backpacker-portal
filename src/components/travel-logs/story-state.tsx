@@ -13,11 +13,18 @@ export function StoryState({ log }: { log: TravelLog }) {
       </Badge>
     );
   }
-  return log.visibility === "WAITING" ? (
-    <Badge className="bg-warning-soft text-warning">
-      {t("travelLogs.visibility.waiting")}
-    </Badge>
-  ) : (
+  if (log.visibility === "WAITING" || log.review_note) {
+    return (
+      <Badge className="bg-warning-soft text-warning">
+        {t(
+          log.visibility === "WAITING"
+            ? "travelLogs.visibility.waiting"
+            : "travelLogs.visibility.returned"
+        )}
+      </Badge>
+    );
+  }
+  return (
     <Badge className="bg-muted text-foreground">
       {t("travelLogs.visibility.private")}
     </Badge>

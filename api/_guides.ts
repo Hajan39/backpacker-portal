@@ -385,6 +385,7 @@ export type Guide = {
   updated: string;
   answer: Block[];
   sections: Section[];
+  /** Only what the sections do not answer. Empty: no such part on the page. */
   faq: Faq[];
   jobs: JobLink[];
 };
@@ -416,8 +417,7 @@ const section = (id: string, heading: string, ...blocks: Block[]): Section => ({
 });
 const faq = (q: string, a: string, ...src: SourceId[]): Faq => ({ q, a, src });
 
-const SEASON_NOTE =
-  "A rough planning guide, not an official calendar. Start dates move with the weather and differ by region, so confirm them with the employer.";
+const SEASON_NOTE = "Dates are approximate. Confirm them with the employer.";
 
 function countryJobs(
   slug: string,
@@ -451,17 +451,8 @@ function countryJobs(
   ];
 }
 
-const FIRST_WEEK_SIM =
-  "Get a local SIM or eSIM. Employers and banks usually want a local number. Compare coverage where you will actually work, not only in the city.";
-const FIRST_WEEK_BANK =
-  "Open a local bank account. Ask the bank which identity and address documents it accepts before you go in.";
-
-const COMMON_SCAM_ITEMS = [
-  "Any fee to get a job, a place on a farm, or a visa “sponsorship”.",
-  "A job offer with no interview, a vague address and pay well above the local rate.",
-  "A request to send money or your passport before you have seen a contract.",
-  "Accommodation that must be paid up front and is tied to a job that has not been confirmed.",
-];
+const SCAM_WARNING =
+  "Do not pay for a job or a visa “sponsorship”, and do not send money or your passport before you have seen a contract. [More warning signs](/guides/avoid-job-scams).";
 
 const australia: Guide = {
   slug: "working-holiday-australia",
@@ -484,24 +475,19 @@ const australia: Guide = {
       "who",
       "Who can apply",
       p(
-        "Australia runs two visas with similar rules. Which one you use depends on your passport: subclass 462 (Work and Holiday) or subclass 417 (Working Holiday). The official pages list the eligible passports for each. Czechia is under 462.",
+        "Some passports use subclass 417 (Working Holiday) instead. The official pages list which.",
         "auFirst",
         "auCaps"
       ),
       table(
         ["Requirement (first 462 visa)", "Rule"],
         [
-          ["Age", "18 to 30 inclusive"],
-          ["Where you apply", "Outside Australia, online"],
           ["Children", "No dependent children with you"],
           [
             "Education (Czech passport)",
-            "A tertiary qualification, or 2 years of completed undergraduate study. Certificates I to IV and a senior secondary certificate do not count.",
+            "A tertiary qualification, or 2 years of completed undergraduate study.",
           ],
-          [
-            "English",
-            "A minimum level is required. See the official page for accepted evidence.",
-          ],
+          ["English", "A minimum level is required."],
         ],
         "auFirst"
       )
@@ -525,7 +511,6 @@ const australia: Guide = {
           "Check the current cap status for Czechia. The program year starts on 1 July.",
           "Collect your passport, proof of education, English evidence, bank statement and police certificates.",
           "Create an ImmiAccount and apply online while you are outside Australia.",
-          "Do health examinations or biometrics if you are asked to.",
           "Wait for the grant before you book anything you cannot cancel.",
         ],
         "auFirst",
@@ -555,9 +540,7 @@ const australia: Guide = {
       ul(
         [
           "Apply online for a tax file number (TFN) once you are in Australia. It is free and can take up to 28 days to arrive by post.",
-          FIRST_WEEK_BANK,
           "Choose or note your superannuation (pension) fund; your employer pays into it.",
-          FIRST_WEEK_SIM,
         ],
         "auTfn"
       )
@@ -617,20 +600,13 @@ const australia: Guide = {
       )
     ),
     section(
-      "jobs-typical",
-      "Typical jobs",
-      p(
-        "Fruit and vegetable picking and packing, farm hand work, bar and café work, hostel and resort roles, construction labouring, and warehouse or event shifts."
-      )
-    ),
-    section(
       "safety",
       "Scams and your rights",
       p(
         "Visa holders have the same workplace rights and minimum pay as other employees. The Fair Work Infoline is 13 13 94, and asking it about your pay or rights cannot get your visa cancelled.",
         "auRights"
       ),
-      ul(COMMON_SCAM_ITEMS),
+      p(SCAM_WARNING),
       p(
         "Never put your tax file number on a résumé. Report scams through [Scamwatch](https://www.scamwatch.gov.au/types-of-scams/jobs-employment/jobs-employment-scams).",
         "auScam"
@@ -639,20 +615,9 @@ const australia: Guide = {
   ],
   faq: [
     faq(
-      "Can Czech citizens get the Australian 417 visa?",
-      "Czech citizens use subclass 462, the Work and Holiday visa, not 417.",
-      "auFirst",
-      "auCaps"
-    ),
-    faq(
       "Is a Czech school-leaving certificate (maturita) enough?",
-      "The official page says a senior secondary certificate does not meet the education requirement. You need a tertiary qualification or 2 years of completed undergraduate study.",
+      "No. A senior secondary certificate does not count, and neither do Certificates I to IV.",
       "auFirst"
-    ),
-    faq(
-      "How long can I work for one employer?",
-      "Generally up to 6 months, with exemptions such as plant and animal cultivation. Otherwise ask for permission before the period ends.",
-      "auSixMonths"
     ),
   ],
   jobs: countryJobs("australia", "Australia", "AU"),
@@ -669,7 +634,7 @@ const newZealand: Guide = {
   updated: CHECKED_ON,
   answer: [
     p(
-      "**Czech citizens can apply for the Czech Working Holiday Visa.** You need to be 18 to 35, have at least NZD 4,200 for living costs and full medical insurance. It allows a stay of up to 12 months, and there are 1,200 places a year. You do not need a job offer.",
+      "**Czech citizens can apply for the Czech Working Holiday Visa.** You need to be 18 to 35, have at least NZD 4,200 for living costs and full medical insurance. It allows a stay of up to 12 months, and there are 1,200 places a year.",
       "nzCzech"
     ),
   ],
@@ -678,17 +643,7 @@ const newZealand: Guide = {
       "who",
       "Who can apply",
       p(
-        "New Zealand has a separate working holiday scheme for each partner country, with its own age limit, places and conditions. Find yours on [Immigration New Zealand](https://www.immigration.govt.nz/). The figures on this page are for Czech citizens.",
-        "nzCzech"
-      ),
-      table(
-        ["Requirement", "Czech Working Holiday Visa"],
-        [
-          ["Age", "18 to 35"],
-          ["Length of stay", "Up to 12 months"],
-          ["Places per year", "1,200"],
-          ["Insurance", "Full medical insurance for your whole stay"],
-        ],
+        "Other countries have their own schemes and conditions, listed by [Immigration New Zealand](https://www.immigration.govt.nz/).",
         "nzCzech"
       )
     ),
@@ -734,8 +689,6 @@ const newZealand: Guide = {
         [
           "Get your IRD (tax) number. You can apply for it when you apply for the work visa.",
           "Give each employer a tax code declaration (IR330). Without an IRD number or tax code you are taxed at the highest rate.",
-          FIRST_WEEK_BANK,
-          FIRST_WEEK_SIM,
         ],
         "nzIrd"
       )
@@ -752,7 +705,7 @@ const newZealand: Guide = {
       "tax",
       "Tax basics",
       p(
-        "Employers deduct tax from your pay (PAYE) according to your tax code. Each source of income needs its own declaration, so tell an employer if it is a second job. Check with [Inland Revenue](https://www.ird.govt.nz/situations/work-or-study-in-new-zealand) whether you are owed a refund or have tax to pay when you leave.",
+        "Each source of income needs its own declaration, so tell an employer if it is a second job. Check with [Inland Revenue](https://www.ird.govt.nz/situations/work-or-study-in-new-zealand) whether you are owed a refund or have tax to pay when you leave.",
         "nzIrd"
       )
     ),
@@ -760,7 +713,7 @@ const newZealand: Guide = {
       "seasons",
       "When and where seasonal work happens",
       p(
-        "The official [seasonal work calendar](https://www.workandincome.govt.nz/work/find-jobs/where-to-look-for-jobs/seasonal-work-calendar.html) lists crops and regions month by month. Ski field and ski town work runs from June to September, including in Central Otago and the Central Plateau.",
+        "The official [seasonal work calendar](https://www.workandincome.govt.nz/work/find-jobs/where-to-look-for-jobs/seasonal-work-calendar.html) lists crops and regions month by month.",
         "nzCalendar"
       ),
       p(SEASON_NOTE),
@@ -791,13 +744,6 @@ const newZealand: Guide = {
       )
     ),
     section(
-      "jobs-typical",
-      "Typical jobs",
-      p(
-        "Picking, packing and pruning, dairy and farm work, hospitality, hostel work, ski field operations and tour support."
-      )
-    ),
-    section(
       "safety",
       "Scams and your rights",
       p(
@@ -805,7 +751,7 @@ const newZealand: Guide = {
         "nzPremium",
         "nzHelp"
       ),
-      ul(COMMON_SCAM_ITEMS),
+      p(SCAM_WARNING),
       p(
         "Report scams to [New Zealand Police](https://www.police.govt.nz/use-105/fraud-scam-cyber) (105) or [Netsafe](https://netsafe.org.nz/). If you have paid money, call your bank first.",
         "nzPolice"
@@ -816,16 +762,6 @@ const newZealand: Guide = {
     faq(
       "Do I need a job offer before applying?",
       "No. The Czech Working Holiday Visa does not require one.",
-      "nzCzech"
-    ),
-    faq(
-      "What is the age limit for Czech citizens?",
-      "You need to be 18 to 35.",
-      "nzCzech"
-    ),
-    faq(
-      "Can I take a permanent job?",
-      "No. The visa is for temporary work.",
       "nzCzech"
     ),
   ],
@@ -853,7 +789,7 @@ const canada: Guide = {
       "who",
       "Who can apply",
       p(
-        "IEC is open to citizens of countries with a youth mobility agreement. Categories, age limits and how many times you can take part differ by country. Check yours on [Who can apply](https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/eligibility.html). For Czech citizens it lists Working Holiday, Young Professionals and International Co-op.",
+        "Categories, age limits and how many times you can take part differ by country. Check yours on [Who can apply](https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/eligibility.html). For Czech citizens it lists Working Holiday, Young Professionals and International Co-op.",
         "caEligibility"
       )
     ),
@@ -869,9 +805,6 @@ const canada: Guide = {
         ],
         "caAbout",
         "caFees"
-      ),
-      p(
-        "Fees can change between seasons, so check the amount shown in your account before paying."
       ),
       p(
         "Bring proof of about CAN$2,500 to cover your first three months, on a bank statement or bank letter dated no more than a week before you leave. You need money for the flight home on top.",
@@ -890,7 +823,6 @@ const canada: Guide = {
           "Create your IEC profile and enter the Working Holiday pool.",
           "Wait for an invitation to apply. Invitations are not guaranteed.",
           "Accept it, upload documents, pay the fees and submit before the deadline shown in your account.",
-          "Give biometrics if asked.",
           "Receive your port of entry letter of introduction, then buy insurance for the full stay.",
           "Show the letter, funds and insurance at the border and check the dates on the work permit before you leave the desk.",
         ],
@@ -902,7 +834,7 @@ const canada: Guide = {
       "limits",
       "Work limits",
       p(
-        "The Working Holiday permit is an open work permit, so it is not tied to one employer. Read the conditions printed on your permit.",
+        "The Working Holiday permit is an open work permit, so it is not tied to one employer.",
         "caAbout"
       )
     ),
@@ -912,9 +844,6 @@ const canada: Guide = {
       ul(
         [
           "Apply for a Social Insurance Number (SIN). You can start work once you have applied. Temporary residents' numbers begin with 9 and expire with the permit.",
-          FIRST_WEEK_BANK,
-          "Ask how provincial health coverage works where you are. Keep your private insurance.",
-          FIRST_WEEK_SIM,
         ],
         "caSin"
       )
@@ -922,9 +851,6 @@ const canada: Guide = {
     section(
       "pay",
       "Minimum wage by province",
-      p(
-        "Minimum wage is set by each province and territory. These are the general rates in force when checked:"
-      ),
       table(
         ["Province or territory", "Per hour"],
         [
@@ -953,7 +879,7 @@ const canada: Guide = {
       "tax",
       "Tax basics",
       p(
-        "Employers deduct income tax and contributions from each pay. File a Canadian tax return for the year; you may get part of the tax back. How you are taxed depends on your residency status for tax purposes."
+        "File a Canadian tax return for the year; you may get part of the tax back. How you are taxed depends on your residency status for tax purposes."
       )
     ),
     section(
@@ -987,42 +913,19 @@ const canada: Guide = {
       )
     ),
     section(
-      "jobs-typical",
-      "Typical jobs",
-      p(
-        "Lift operator, rental shop and hotel roles at ski resorts; servers, kitchen and bar staff; farm and orchard work; summer camp and tourism roles."
-      )
-    ),
-    section(
       "safety",
       "Scams and your rights",
       p(
         "Your employment rights come from the province you work in (or federal rules for some industries). Contact that province's employment standards office about unpaid wages."
       ),
-      ul(COMMON_SCAM_ITEMS),
+      p(SCAM_WARNING),
       p(
         "Report fraud to the Canadian Anti-Fraud Centre on 1-888-495-8501.",
         "caFraud"
       )
     ),
   ],
-  faq: [
-    faq(
-      "Is an IEC invitation guaranteed?",
-      "No. You enter a pool and can apply only if you are invited.",
-      "caAbout"
-    ),
-    faq(
-      "How old can a Czech applicant be?",
-      "18 to 35 inclusive on the date the application is submitted.",
-      "caTreaty"
-    ),
-    faq(
-      "How much money do I need to show?",
-      "About CAN$2,500, plus money for your flight home.",
-      "caArrival"
-    ),
-  ],
+  faq: [],
   jobs: countryJobs("canada", "Canada", "CA", [
     {
       href: "/marketplace/jobs?country=CA&perks=ski",
@@ -1042,7 +945,7 @@ const unitedKingdom: Guide = {
   updated: CHECKED_ON,
   answer: [
     p(
-      "**Czech citizens cannot use the Youth Mobility Scheme: the Czech Republic is not on the eligible list.** If you hold a listed nationality, the visa lets you live and work in the UK for up to 24 months. It costs GBP 340 plus a health surcharge, and you need GBP 2,530 in savings.",
+      "**Czech citizens cannot use the Youth Mobility Scheme: the Czech Republic is not on the eligible list.** If you hold a listed nationality, the visa lets you live and work in the UK for up to 24 months.",
       "ukEligibility",
       "ukOverview"
     ),
@@ -1089,10 +992,7 @@ const unitedKingdom: Guide = {
       "How to apply, step by step",
       ol(
         [
-          "Check that your nationality and age qualify, and whether a ballot applies.",
-          "Put the savings in your account early enough to meet the holding period.",
           "Apply online on GOV.UK and pay the fee and surcharge.",
-          "Prove your identity as instructed.",
           "After approval, set up access to your eVisa before you travel.",
         ],
         "ukOverview",
@@ -1114,8 +1014,6 @@ const unitedKingdom: Guide = {
         [
           "Get a share code from your eVisa to prove your right to work. A code lasts 90 days.",
           "Apply online for a National Insurance number once you are in the UK. It can take up to 4 weeks after you prove your identity.",
-          FIRST_WEEK_BANK,
-          FIRST_WEEK_SIM,
         ],
         "ukShare",
         "ukNino"
@@ -1141,7 +1039,7 @@ const unitedKingdom: Guide = {
       "tax",
       "Tax basics",
       p(
-        "Tax is taken from your pay through PAYE. For 2026 to 2027 the standard Personal Allowance is GBP 12,570, and in England, Wales and Northern Ireland the basic rate of 20% applies to the next GBP 37,700. Scotland has its own bands. National Insurance is deducted separately.",
+        "For 2026 to 2027 the standard Personal Allowance is GBP 12,570, and in England, Wales and Northern Ireland the basic rate of 20% applies to the next GBP 37,700. Scotland has its own bands. National Insurance is deducted separately.",
         "ukTax"
       )
     ),
@@ -1176,39 +1074,20 @@ const unitedKingdom: Guide = {
       )
     ),
     section(
-      "jobs-typical",
-      "Typical jobs",
-      p(
-        "Bar and restaurant work, hotel and hostel roles (some with a room), events, retail, warehouse and farm work."
-      )
-    ),
-    section(
       "safety",
       "Scams and your rights",
       p(
         "For pay and work rights, the Acas helpline is 0300 123 1100.",
         "ukRights"
       ),
-      ul(COMMON_SCAM_ITEMS),
+      p(SCAM_WARNING),
       p(
         "Report fraud in England, Wales and Northern Ireland to [Report Fraud](https://www.reportfraud.police.uk/reporting-a-fraud/) on 0300 123 2040. In Scotland, call Police Scotland on 101.",
         "ukFraud"
       )
     ),
   ],
-  faq: [
-    faq(
-      "Can Czech citizens apply for the UK Youth Mobility Scheme?",
-      "No. The Czech Republic is not on the list of eligible countries.",
-      "ukEligibility"
-    ),
-    faq("How long does the visa last?", "Up to 24 months.", "ukOverview"),
-    faq(
-      "Can I extend it?",
-      "Only if you are an Australian, Canadian or New Zealand national.",
-      "ukOverview"
-    ),
-  ],
+  faq: [],
   jobs: countryJobs("united-kingdom", "the United Kingdom", "GB"),
 };
 
@@ -1248,9 +1127,6 @@ const ireland: Guide = {
       p(
         "New Zealand applicants need NZD 2,500 plus a return ticket, or NZD 5,000 without one.",
         "ieNewZealand"
-      ),
-      p(
-        "Fees and funds differ too much to summarise safely. Use the page of the Irish embassy that serves your nationality."
       )
     ),
     section(
@@ -1271,8 +1147,7 @@ const ireland: Guide = {
       "limits",
       "Work limits",
       p(
-        "EU citizens have no working holiday time limit. Authorisation holders must follow the conditions of their own agreement, which can include a maximum time with one employer.",
-        "ieEu",
+        "Authorisation holders must follow the conditions of their own agreement, which can include a maximum time with one employer.",
         "ieWha"
       )
     ),
@@ -1283,8 +1158,6 @@ const ireland: Guide = {
         [
           "Apply for a Personal Public Service (PPS) number through MyWelfare. EU citizens use a passport or national ID card, plus proof of address and the reason you need it.",
           "Register for Revenue's myAccount and add your job.",
-          FIRST_WEEK_BANK,
-          FIRST_WEEK_SIM,
         ],
         "iePps",
         "ieTax"
@@ -1303,7 +1176,7 @@ const ireland: Guide = {
       "tax",
       "Tax basics",
       p(
-        "Until your employer has your PPS number, emergency tax applies at the higher rate of 40% with no tax credits. Registering your job in myAccount gets you off it, and overpaid tax can be refunded.",
+        "Until your employer has your PPS number, emergency tax applies at the higher rate of 40% with no tax credits.",
         "ieTax"
       )
     ),
@@ -1327,16 +1200,6 @@ const ireland: Guide = {
             "Cities",
           ],
         ]
-      ),
-      p(
-        "Ireland has no ski season to plan around. Accommodation can be hard to find, so sort it out before you accept a job."
-      )
-    ),
-    section(
-      "jobs-typical",
-      "Typical jobs",
-      p(
-        "Bar, café, hotel and hostel work, tour and visitor attraction roles, retail, care and farm work."
       )
     ),
     section(
@@ -1346,7 +1209,7 @@ const ireland: Guide = {
         "The Workplace Relations Commission handles employment rights questions on (059) 917 8990.",
         "ieRights"
       ),
-      ul(COMMON_SCAM_ITEMS),
+      p(SCAM_WARNING),
       p(
         "Report fraud at your local Garda station and tell your bank straight away if you sent money.",
         "ieFraud"
@@ -1355,13 +1218,8 @@ const ireland: Guide = {
   ],
   faq: [
     faq(
-      "Do Czech citizens need a work permit in Ireland?",
-      "No. EU citizens can work without an employment permit.",
-      "ieEu"
-    ),
-    faq(
       "Why is so much tax taken from my first pay?",
-      "Probably emergency tax. Give your employer your PPS number and register the job in Revenue's myAccount.",
+      "Probably emergency tax. Give your employer your PPS number and register the job in Revenue's myAccount. Overpaid tax can be refunded.",
       "ieTax"
     ),
   ],
@@ -1394,8 +1252,6 @@ const japan: Guide = {
       ),
       ul(
         [
-          "18 to 30 years old when you apply.",
-          "A valid Czech passport and residence in the Czech Republic.",
           "No dependants travelling with you.",
           "You have not had a Japanese working holiday visa before.",
           "Medical insurance, and a return ticket or money to buy one.",
@@ -1408,7 +1264,7 @@ const japan: Guide = {
       "cost",
       "Cost and proof of funds",
       p(
-        "There is no visa fee. The embassy page asks for about CZK 45,000 in funds if your flight is already booked, or about CZK 75,000 if not. Confirm the amount with the embassy, as the page has not necessarily been updated recently.",
+        "The embassy page asks for about CZK 45,000 in funds if your flight is already booked, or about CZK 75,000 if not. Confirm the amount with the embassy, as the page has not necessarily been updated recently.",
         "jpPrague"
       )
     ),
@@ -1417,7 +1273,6 @@ const japan: Guide = {
       "How to apply, step by step",
       ol(
         [
-          "Download the forms from the embassy page.",
           "Prepare passport, application form, photo, motivation letter, proof of funds and the other listed documents. Write the letter yourself: the embassy warns about letters written with AI.",
           "Hand the application in at the embassy in Prague. Post is not accepted.",
           "Allow about 5 working days; there is no express service.",
@@ -1441,8 +1296,6 @@ const japan: Guide = {
         [
           "Register your address at the municipal office within 14 days of settling on it. Bring your residence card (or your passport if it says the card will be issued later).",
           "Ask at the municipal office about your My Number and health insurance.",
-          FIRST_WEEK_BANK,
-          FIRST_WEEK_SIM,
         ],
         "jpArrival"
       )
@@ -1490,39 +1343,20 @@ const japan: Guide = {
       )
     ),
     section(
-      "jobs-typical",
-      "Typical jobs",
-      p(
-        "Ski resort and hotel work (some with staff rooms), hostel and guesthouse roles, restaurant kitchens, farm work and language-related jobs. Some Japanese helps a great deal."
-      )
-    ),
-    section(
       "safety",
       "Scams and your rights",
       p(
-        "The health ministry's Labour Standards Advice Hotline answers in English on 0120-531-401. Check its opening hours before you call.",
+        "The health ministry's Labour Standards Advice Hotline answers in English on 0120-531-401.",
         "jpRights"
       ),
-      ul(COMMON_SCAM_ITEMS),
+      p(SCAM_WARNING),
       p(
         "For suspected fraud that is not an emergency, the police consultation line is #9110.",
         "jpPolice"
       )
     ),
   ],
-  faq: [
-    faq(
-      "Can Czech citizens get a working holiday visa for Japan?",
-      "Yes, if aged 18 to 30 and resident in the Czech Republic, within a quota of 400 a year.",
-      "jpPrague",
-      "jpProgramme"
-    ),
-    faq(
-      "Can I work in a bar?",
-      "No. Bars, cabarets, nightclubs and similar venues are prohibited for working holiday visitors.",
-      "jpProgramme"
-    ),
-  ],
+  faq: [],
   jobs: countryJobs("japan", "Japan", "JP", [
     {
       href: "/marketplace/jobs?country=JP&perks=ski",
@@ -1551,7 +1385,7 @@ const firstJob: Guide = {
   updated: CHECKED_ON,
   answer: [
     p(
-      "**Apply early, apply to many employers, and make it easy to say yes:** state when you can start, how long you can stay, that you may legally work, and whether you need housing. Entry-level seasonal employers often value reliability and availability more than experience."
+      "**Apply early, apply to many employers, and make it easy to say yes:** state when you can start, how long you can stay, that you may legally work, and whether you need housing."
     ),
   ],
   sections: [
@@ -1573,7 +1407,6 @@ const firstJob: Guide = {
         "Dates you are available, at the top.",
         "Anything that shows you turn up and work: school jobs, volunteering, sport, caring duties.",
         "Practical facts: languages, driving licence, any food or safety certificates.",
-        "Two references with permission.",
         "Do not include passport, tax or bank numbers.",
       ])
     ),
@@ -1583,12 +1416,7 @@ const firstJob: Guide = {
       ul([
         "[Job listings](/marketplace/jobs), filtered for no experience and accommodation.",
         "Careers pages of resorts, hostels, farms and hotels.",
-        "In person, outside busy hours, once you are in town.",
-        "Official seasonal job calendars and public employment services.",
-      ]),
-      p(
-        "A short message works: who you are, the role, your dates, your visa status and one reason you would be useful."
-      )
+      ])
     ),
     section(
       "ask",
@@ -1607,10 +1435,10 @@ const firstJob: Guide = {
       "housing",
       "Accommodation deductions",
       p(
-        "Staff housing can help or can eat most of your pay. Work out the weekly amount left after tax and rent at the lowest likely hours."
+        "Work out the weekly amount left after tax and rent at the lowest likely hours."
       ),
       p(
-        "Deductions from wages are regulated, and the rules differ by country. Ask for the amount in writing, agree to it separately, and check the local labour authority's rules. Find out what happens to the room if the job ends."
+        "Ask for the amount in writing, agree to it separately, and check the local labour authority's rules. Find out what happens to the room if the job ends."
       )
     ),
     section(
@@ -1618,22 +1446,12 @@ const firstJob: Guide = {
       "Contract basics",
       ul([
         "Get the terms in writing before you travel: employer name and address, role, pay, hours, start and end date, deductions, notice.",
-        "Read the termination clause and any end-of-season bonus conditions.",
         "Keep your own record of hours worked, and keep your payslips.",
         "Piece rates depend on your speed and the crop. Ask what a new starter earns, and check how minimum pay applies.",
       ])
     ),
   ],
-  faq: [
-    faq(
-      "Can I get seasonal work with no experience?",
-      "Yes, many entry-level roles train on the job. Availability for the whole season helps most."
-    ),
-    faq(
-      "Should I accept a job without anything in writing?",
-      "Ask for written terms first. An email stating pay, hours, dates and deductions is far better than a phone promise."
-    ),
-  ],
+  faq: [],
   jobs: [
     {
       href: "/marketplace/jobs?perks=no_experience",
@@ -1672,7 +1490,10 @@ const scams: Guide = {
       "flags",
       "Red flags",
       ul([
-        ...COMMON_SCAM_ITEMS,
+        "Any fee to get a job, a place on a farm, or a visa “sponsorship”.",
+        "A job offer with no interview, a vague address and pay well above the local rate.",
+        "A request to send money or your passport before you have seen a contract.",
+        "Accommodation that must be paid up front and is tied to a job that has not been confirmed.",
         "Contact moves quickly to a private messaging app and you are pushed to decide today.",
         "The email domain or phone number does not match the business's own website.",
         "You are asked to receive or forward money, or to buy stock or “tasks” with your own funds.",
@@ -1778,11 +1599,6 @@ const scams: Guide = {
   ],
   faq: [
     faq(
-      "Is it ever normal to pay for a job?",
-      "Treat any fee for a job as a warning. In New Zealand, charging for a job is illegal.",
-      "nzPremium"
-    ),
-    faq(
       "I already sent money. What now?",
       "Call your bank immediately and ask for a recall, change any passwords you shared, and report it to the police or fraud service."
     ),
@@ -1810,7 +1626,7 @@ const ski: Guide = {
   updated: CHECKED_ON,
   answer: [
     p(
-      "**Apply several months before the snow.** As a rule of thumb, look from late northern summer for a December start, and from late southern summer and autumn for a June start. Each resort sets its own dates, and late openings come up when people drop out."
+      "**Apply several months before the snow.** As a rule of thumb, look from late northern summer for a December start, and from late southern summer and autumn for a June start."
     ),
   ],
   sections: [
@@ -1853,14 +1669,7 @@ const ski: Guide = {
         "Usually need certificates or experience: ski or snowboard instructor, ski patrol, snow groomer operator, chef, childcare.",
       ])
     ),
-    section(
-      "visa",
-      "Visa first",
-      p(
-        "Resorts generally cannot solve your right to work for you. Check the rules before you apply."
-      ),
-      ul(GENERAL_COUNTRY_GUIDES)
-    ),
+    section("visa", "Visa first", ul(GENERAL_COUNTRY_GUIDES)),
     section(
       "housing",
       "What to check in staff housing",
@@ -1882,16 +1691,7 @@ const ski: Guide = {
       )
     ),
   ],
-  faq: [
-    faq(
-      "Can I work a ski season without experience?",
-      "Yes, in roles such as lift operations, rentals, kitchens and housekeeping."
-    ),
-    faq(
-      "Is staff accommodation guaranteed?",
-      "No. Ask before accepting, because housing near resorts can be scarce."
-    ),
-  ],
+  faq: [],
   jobs: [
     { href: "/marketplace/jobs?perks=ski", label: "Ski season jobs" },
     {
@@ -1922,7 +1722,7 @@ const buyingCar: Guide = {
   updated: VEHICLES_CHECKED_ON,
   answer: [
     p(
-      "**Search the PPSR before you pay, then transfer the registration into your name within 14 days.** The 14 days apply to buyers in New South Wales, Queensland and Western Australia. What the seller must give you differs by state, so start with the state where the car is registered.",
+      "**Search the PPSR before you pay, then transfer the registration into your name within 14 days.** The 14 days apply to buyers in New South Wales, Queensland and Western Australia.",
       "qldUsed",
       "nswBuy",
       "qldBuy",
@@ -1941,7 +1741,7 @@ const buyingCar: Guide = {
         "Compare the vehicle identification number on the car with the one in the papers and in the search.",
         "Check that the name on the registration matches the seller's identity document.",
         "Drive it from a cold start. Try all gears, the brakes and the air conditioning.",
-        "Pay a mechanic to look at an older car or van. Sleep one night in a campervan if the seller lets you.",
+        "Pay a mechanic to look at an older car or van.",
         "Never send a deposit for a vehicle you have not seen.",
       ])
     ),
@@ -1974,7 +1774,7 @@ const buyingCar: Guide = {
         "waBuy"
       ),
       p(
-        "Do your part as a seller even if the buyer promises to handle it. In New South Wales the notice of disposal takes your name off the registration, so that you are not responsible for the new driver's tolls and fines.",
+        "In New South Wales the notice of disposal takes your name off the registration, so that you are not responsible for the new driver's tolls and fines.",
         "nswSell"
       )
     ),
@@ -2004,9 +1804,6 @@ const buyingCar: Guide = {
     section(
       "interstate",
       "A car registered in another state",
-      p(
-        "Travellers often sell a car far from the state where it is registered. Ask about this first, because it can cost you an inspection and a new registration."
-      ),
       ul(
         [
           "New South Wales: a car kept or garaged there needs NSW registration. A visitor's car that is in the state temporarily can keep its interstate registration.",
@@ -2045,7 +1842,7 @@ const buyingCar: Guide = {
       "selling",
       "Selling before you fly home",
       ul([
-        "Put the advert up several weeks before you leave. A buyer who knows your flight date will bargain harder.",
+        "Put the advert up several weeks before you leave.",
         "Say in the advert which state the car is registered in and how long the registration runs.",
         "Take photos of the papers, the tyres and any damage, but cover your address and document numbers.",
         "Keep a signed receipt with the date, the price, the mileage and both names.",
@@ -2065,14 +1862,9 @@ const buyingCar: Guide = {
   faq: [
     faq(
       "Can I buy a car in Australia on a working holiday visa?",
-      "The state pages we read ask for proof of identity and set no visa condition for the transfer. Take your passport and proof of your address, and ask the service centre what else it accepts.",
+      "The state pages we read ask for proof of identity and set no visa condition for the transfer.",
       "nswBuy",
       "waBuy"
-    ),
-    faq(
-      "Who pays for the transfer?",
-      "In Queensland the buyer pays the fees and the duty, and the seller pays nothing for the transfer. Elsewhere agree on it before you hand over money.",
-      "qldSell"
     ),
   ],
   jobs: [
@@ -2093,12 +1885,12 @@ const apps: Guide = {
   description:
     "Apps for finding a campsite, paying for parking, comparing fuel prices and getting help on a road trip in Australia and New Zealand.",
   summary:
-    "Which apps to use on a road trip in Australia and New Zealand: campsites (CamperMate, WikiCamps, Park4Night), parking by city, fuel prices by state, emergencies, hiking, offline maps and shared costs.",
+    "Which apps to use on a road trip in Australia and New Zealand: campsites (CamperMate, WikiCamps, Park4Night), parking by city, fuel prices by state, emergencies, hiking, offline maps and a budget calculator.",
   published: APPS_CHECKED_ON,
   updated: APPS_CHECKED_ON,
   answer: [
     p(
-      "**Before you drive off, install an app for campsites and one for fuel prices. In Australia add Emergency Plus.** Parking apps differ from city to city, so wait until you know where you will stop. Nobody pays us for the links here."
+      "**Before you drive off, install an app for campsites and one for fuel prices. In Australia add Emergency Plus.** Nobody pays us for the links here."
     ),
   ],
   sections: [
@@ -2165,7 +1957,7 @@ const apps: Guide = {
       "fuel",
       "Fuel prices",
       p(
-        "In New Zealand people use Gaspy. Drivers report the prices themselves, so some of them are wrong. In Australia it depends on the state:"
+        "In New Zealand people use Gaspy. Drivers report the prices themselves, so some of them are wrong."
       ),
       table(
         ["State", "Where to look"],
@@ -2196,7 +1988,7 @@ const apps: Guide = {
         "nzWalk"
       ),
       p(
-        "In the outback and in the mountains there is often no signal. Tell somebody where you are going, and read [the emergency numbers and official pages](/safety) before you leave."
+        "Tell somebody where you are going, and read [the emergency numbers and official pages](/safety) before you leave."
       )
     ),
     section(
@@ -2204,16 +1996,11 @@ const apps: Guide = {
       "Maps, money and company",
       ul([
         "Organic Maps works without a signal once you have downloaded the area. Google Maps can save an area too.",
-        "Splitwise keeps track of who paid for fuel and food.",
         "This site has [shared rides](/rides), [gear to borrow](/marketplace/rentals) and [a budget calculator](/tools/budget).",
       ])
     ),
   ],
   faq: [
-    faq(
-      "Which app finds free places to camp?",
-      "CamperMate and WikiCamps show them in both countries. Check the sign when you arrive, because the council or the park sets the rules and can change them."
-    ),
     faq(
       "Do I need a parking app?",
       "Often a card is enough. In Brisbane the meters take cards but no cash, and some zones can be paid only by app.",
@@ -2270,7 +2057,7 @@ export const LABELS = {
     "Figures were collected from these official sources on {{date}}. Rules and fees change, so confirm them on the linked page before you apply or pay.",
   noSources: "This guide is practical advice and quotes no official figures.",
   disclaimer:
-    "This is general information, not migration, tax or legal advice. Rules change; the official page decides.",
+    "This is general information, not migration, tax or legal advice.",
 } as const;
 
 /**

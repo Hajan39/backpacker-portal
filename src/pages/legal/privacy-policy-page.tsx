@@ -88,6 +88,7 @@ const PrivacyPolicyPage: React.FC = () => {
         t("privacy.data.profile.examples.skills"),
         t("privacy.data.profile.examples.preferences"),
         t("privacy.data.profile.examples.photo"),
+        t("privacy.data.profile.examples.links"),
       ],
       purpose: t("privacy.data.profile.purpose"),
     },

@@ -356,7 +356,7 @@ function guidePage(original: Guide, words: Locale = ENGLISH): Page {
   const order = guideSources(guide);
   const toc = [
     ...guide.sections.map((s) => [s.id, s.heading]),
-    ["faq", t(LABELS.questions)],
+    ...(guide.faq.length ? [["faq", t(LABELS.questions)]] : []),
     ["job-lists", t(LABELS.jobs)],
     ["sources", t(LABELS.sources)],
   ]
@@ -370,12 +370,15 @@ function guidePage(original: Guide, words: Locale = ENGLISH): Page {
           .join("")}</section>`
     )
     .join("");
-  const faqs = guide.faq
+  const questions = guide.faq
     .map(
       (f) =>
         `<h3>${escapeHtml(f.q)}</h3><p>${inlineHtml(f.a)}${refsHtml(f.src, order, source)}</p>`
     )
     .join("");
+  const faqHtml = questions
+    ? `<section id="faq"><h2>${label(LABELS.questions)}</h2>${questions}</section>`
+    : "";
   const jobs = guide.jobs
     .map(
       (j) =>
@@ -418,15 +421,17 @@ function guidePage(original: Guide, words: Locale = ENGLISH): Page {
         { name: guide.title, url },
       ])
     ),
-    jsonLdTag({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: guide.faq.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: plain(f.a) },
-      })),
-    }),
+    guide.faq.length
+      ? jsonLdTag({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: guide.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: plain(f.a) },
+          })),
+        })
+      : "",
   ].join("\n");
 
   const body = `<article>
@@ -436,7 +441,7 @@ function guidePage(original: Guide, words: Locale = ENGLISH): Page {
 <div class="answer">${guide.answer.map((b) => blockHtml(b, order, source)).join("")}</div>
 <nav class="toc" aria-label="${label(LABELS.onThisPage)}"><strong>${label(LABELS.onThisPage)}</strong><ul>${toc}</ul></nav>
 ${sections}
-<section id="faq"><h2>${label(LABELS.questions)}</h2>${faqs}</section>
+${faqHtml}
 <section id="job-lists"><h2>${label(LABELS.jobs)}</h2><ul class="jobs">${jobs}</ul></section>
 <section id="sources" class="sources"><h2>${label(LABELS.sources)}</h2>${sourcesHtml}</section>
 <p class="note">${label(LABELS.disclaimer)}</p>
@@ -530,7 +535,7 @@ export function renderGuideMarkdown(
       `## ${s.heading}`,
       ...s.blocks.map((b) => blockMarkdown(b, order, source)),
     ]),
-    `## ${t(LABELS.questions)}`,
+    ...(guide.faq.length ? [`## ${t(LABELS.questions)}`] : []),
     ...guide.faq.flatMap((f) => [
       `### ${f.q}`,
       blockMarkdown({ type: "p", text: f.a, src: f.src }, order, source),

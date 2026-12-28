@@ -48,7 +48,7 @@ const GuidePage: React.FC = () => {
   const source = text(LABELS.source);
   const contents = [
     ...guide.sections.map(({ id, heading }) => [id, text(heading)]),
-    ["faq", text(LABELS.questions)],
+    ...(guide.faq.length ? [["faq", text(LABELS.questions)]] : []),
     ["tips", t("tips.title")],
     ["job-lists", text(LABELS.jobs)],
     ["sources", text(LABELS.sources)],
@@ -103,18 +103,20 @@ const GuidePage: React.FC = () => {
             ))}
           </section>
         ))}
-        <section className="space-y-4" id="faq">
-          <h2 className={H2}>{text(LABELS.questions)}</h2>
-          {guide.faq.map(({ q, a, src }) => (
-            <div key={q}>
-              <h3 className="mb-1 font-semibold text-lg">{text(q)}</h3>
-              <p>
-                <Inline>{text(a)}</Inline>
-                <Refs label={source} order={order} src={src} />
-              </p>
-            </div>
-          ))}
-        </section>
+        {guide.faq.length > 0 && (
+          <section className="space-y-4" id="faq">
+            <h2 className={H2}>{text(LABELS.questions)}</h2>
+            {guide.faq.map(({ q, a, src }) => (
+              <div key={q}>
+                <h3 className="mb-1 font-semibold text-lg">{text(q)}</h3>
+                <p>
+                  <Inline>{text(a)}</Inline>
+                  <Refs label={source} order={order} src={src} />
+                </p>
+              </div>
+            ))}
+          </section>
+        )}
         <section className="space-y-4" id="tips">
           <h2 className={H2}>{t("tips.title")}</h2>
           <GuideTips path={guidePath(language, slug)} slug={slug} />

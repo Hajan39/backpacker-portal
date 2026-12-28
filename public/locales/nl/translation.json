@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "Contact met support",
-      "description": "Heb je vragen over onze cookies of wil je je instellingen wijzigen? Neem gerust contact met ons op.",
+      "description": "Heb je vragen over cookies, schrijf ons dan.",
       "title": "Vragen over cookies?"
     },
     "hero": {
@@ -1221,8 +1221,7 @@
     "uploadProfilePicture": "Klik op het icoon om een profielfoto te uploaden",
     "badge": "Jouw profiel",
     "loadError": "Profiel laden mislukt",
-    "notFound": "Gebruikersprofiel niet gevonden",
-    "usernamePlaceholder": "gebruikersnaam"
+    "notFound": "Gebruikersprofiel niet gevonden"
   },
   "settings": {
     "badge": "Voorkeuren",
@@ -1406,16 +1405,20 @@
       "title": "Titel",
       "titlePlaceholder": "bijv. Mijn avontuur in IJsland",
       "kind": "Wat schrijf je?",
-      "format": "## kop, - lijst",
       "language": "Taal",
       "addLanguage": "Nog een taal toevoegen (niet verplicht)",
       "removeLanguage": "Deze versie verwijderen",
       "approval": "Verschijnt na goedkeuring.",
       "editWarning": "Een gewijzigde tekst moet opnieuw worden goedgekeurd.",
       "send": "Ter goedkeuring sturen",
-      "keep": "Alleen voor mij opslaan"
+      "keep": "Alleen voor mij opslaan",
+      "preview": "Voorbeeld",
+      "tools": {
+        "heading": "Kop",
+        "list": "Lijst",
+        "link": "Link"
+      }
     },
-    "loginToView": "Log in om je reisverhalen te bekijken",
     "myStories": "Mijn verhalen",
     "myTravelStories": "Mijn reisverhalen",
     "noStories": "Hier staat nog niets.",
@@ -1423,7 +1426,8 @@
     "visibility": {
       "private": "Privé",
       "public": "Openbaar",
-      "waiting": "Wacht op goedkeuring"
+      "waiting": "Wacht op goedkeuring",
+      "returned": "Teruggestuurd"
     },
     "noLogs": "Geen reisverhalen gevonden",
     "write": "Iets schrijven",
@@ -1442,6 +1446,18 @@
       "question": "Had je hier iets aan?",
       "up": "Nuttig",
       "down": "Niet nuttig"
+    },
+    "similar": {
+      "title": "Al geschreven",
+      "editMine": "Mijn tekst bewerken",
+      "different": "Die van mij is anders"
+    },
+    "refused": {
+      "same_text": "Deze tekst bestaat al.",
+      "text_empty": "De tekst is te kort.",
+      "text_repeats": "In de tekst staan steeds dezelfde woorden.",
+      "mostly_links": "De tekst bestaat vooral uit links.",
+      "confirm_email": "Bevestig eerst je e-mailadres."
     }
   },
   "ui": {
@@ -1719,5 +1735,16 @@
     "required": "Vul dit veld in.",
     "wholeNumber": "Vul een heel getal in, 0 of hoger.",
     "yes": "Ja"
+  },
+  "memberLinks": {
+    "website": "Website",
+    "title": "Je links",
+    "hint": "Iedereen ziet ze op je profiel.",
+    "hidden": "Je profiel is privé, dus niemand ziet ze.",
+    "wrong": "Dit adres hoort niet bij deze dienst.",
+    "wrongWebsite": "Vul een volledig adres in dat begint met https://.",
+    "show": "Onder mijn artikelen tonen",
+    "hide": "Onder mijn artikelen verbergen",
+    "edit": "Links bewerken"
   }
 }

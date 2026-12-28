@@ -10,9 +10,6 @@ type TravelLogsListProps = {
   ratings?: Record<string, Rating>;
   loading?: boolean;
   emptyMessage?: string;
-  showActions?: boolean;
-  onEdit?: (log: TravelLog) => void;
-  onDelete?: (log: TravelLog) => void;
 };
 
 export function TravelLogsList({
@@ -20,9 +17,6 @@ export function TravelLogsList({
   ratings,
   loading = false,
   emptyMessage,
-  showActions = false,
-  onEdit,
-  onDelete,
 }: TravelLogsListProps) {
   const { t } = useTranslation();
 
@@ -35,14 +29,7 @@ export function TravelLogsList({
       layout="grid"
       loading={loading}
       renderItem={(log) => (
-        <TravelLogCard
-          key={log.id}
-          log={log}
-          onDelete={onDelete}
-          onEdit={onEdit}
-          rating={ratings?.[log.id]}
-          showActions={showActions}
-        />
+        <TravelLogCard key={log.id} log={log} rating={ratings?.[log.id]} />
       )}
       renderSkeleton={() => <ListItemSkeleton height="h-64" />}
       skeletonCount={3}

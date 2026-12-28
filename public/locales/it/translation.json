@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "Contatta l'assistenza",
-      "description": "Se hai domande sui nostri cookie o vuoi modificare le impostazioni, non esitare a contattarci.",
+      "description": "Se hai domande sui cookie, scrivici.",
       "title": "Domande sui cookie?"
     },
     "hero": {
@@ -1223,8 +1223,7 @@
     "uploadProfilePicture": "Clicca sull'icona per caricare la foto del profilo",
     "badge": "Il tuo profilo",
     "loadError": "Impossibile caricare il profilo",
-    "notFound": "Profilo utente non trovato",
-    "usernamePlaceholder": "nomeutente"
+    "notFound": "Profilo utente non trovato"
   },
   "settings": {
     "badge": "Preferenze",
@@ -1408,16 +1407,20 @@
       "title": "Titolo",
       "titlePlaceholder": "es. La mia avventura in Islanda",
       "kind": "Che cosa scrivi?",
-      "format": "## titolo, - elenco",
       "language": "Lingua",
       "addLanguage": "Aggiungi un’altra lingua (facoltativo)",
       "removeLanguage": "Rimuovi questa versione",
       "approval": "Pubblicato dopo l'approvazione.",
       "editWarning": "Un testo modificato va approvato di nuovo.",
       "send": "Invia per l’approvazione",
-      "keep": "Salva solo per me"
+      "keep": "Salva solo per me",
+      "preview": "Anteprima",
+      "tools": {
+        "heading": "Titolo",
+        "list": "Elenco",
+        "link": "Link"
+      }
     },
-    "loginToView": "Accedi per vedere le tue storie di viaggio",
     "myStories": "Le mie storie",
     "myTravelStories": "Le mie storie di viaggio",
     "noStories": "Qui non c'è ancora niente.",
@@ -1425,7 +1428,8 @@
     "visibility": {
       "private": "Privato",
       "public": "Pubblico",
-      "waiting": "In attesa di approvazione"
+      "waiting": "In attesa di approvazione",
+      "returned": "Rimandato"
     },
     "noLogs": "Nessun diario di viaggio trovato",
     "write": "Scrivi qualcosa",
@@ -1444,6 +1448,18 @@
       "question": "Ti è stato utile?",
       "up": "Utile",
       "down": "Non utile"
+    },
+    "similar": {
+      "title": "Già scritto",
+      "editMine": "Modifica il mio testo",
+      "different": "Il mio è diverso"
+    },
+    "refused": {
+      "same_text": "Questo testo esiste già.",
+      "text_empty": "Il testo è troppo corto.",
+      "text_repeats": "Nel testo si ripetono le stesse parole.",
+      "mostly_links": "Il testo è fatto soprattutto di link.",
+      "confirm_email": "Prima conferma il tuo indirizzo e-mail."
     }
   },
   "ui": {
@@ -1721,5 +1737,16 @@
     "required": "Compila questo campo.",
     "wholeNumber": "Inserisci un numero intero, 0 o più.",
     "yes": "Sì"
+  },
+  "memberLinks": {
+    "website": "Sito web",
+    "title": "I tuoi link",
+    "hint": "Tutti li vedono sul tuo profilo.",
+    "hidden": "Il tuo profilo è privato, quindi nessuno li vede.",
+    "wrong": "Questo indirizzo non appartiene al servizio.",
+    "wrongWebsite": "Inserisci un indirizzo completo che inizia con https://.",
+    "show": "Mostra sotto i miei articoli",
+    "hide": "Nascondi sotto i miei articoli",
+    "edit": "Modifica link"
   }
 }

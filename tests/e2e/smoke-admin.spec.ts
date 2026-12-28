@@ -93,6 +93,24 @@ const answers: Record<string, unknown> = {
       link: "/travel-logs/1",
     },
   ],
+  admin_post_signals: [
+    {
+      id: OTHER,
+      kind: "similar_text",
+      amount: 84,
+      words: null,
+      other_id: ID,
+      other_title: LONG,
+    },
+    {
+      id: OTHER,
+      kind: "phrases",
+      amount: 3,
+      words: [LONG, "skrytý klenot", "nezapomenutelný zážitek"],
+      other_id: null,
+      other_title: null,
+    },
+  ],
   admin_messages: [
     {
       id: OTHER,
@@ -361,6 +379,41 @@ test("a blocked member reads why, and why a form was refused", async ({
   await expect(
     page.locator("[data-sonner-toast]").getByText("Your account is blocked.")
   ).toBeVisible();
+});
+
+test("a waiting text says why it needs attention, or that nothing was found", async ({
+  page,
+}) => {
+  await open(page, "ADMIN");
+  const [post] = answers.admin_waiting_posts as object[];
+  await page.route("**/rpc/admin_waiting_posts*", (route) =>
+    route.fulfill({
+      json: [{ ...post, id: ID, title: "Plain diary", type: "tip" }, post],
+    })
+  );
+  await page.goto("/admin/approvals");
+  const posts = page.getByTestId("waiting-post");
+  await expect(posts).toHaveCount(2);
+  await expect(posts.first()).toContainText("Bez signálů");
+  await expect(posts.last()).toContainText("Text se z 84 % shoduje s jiným");
+  await expect(
+    posts.last().getByRole("list", { name: "Signály" }).getByRole("link")
+  ).toHaveAttribute("href", `/travel-logs/${ID}`);
+  await page.getByLabel("Řazení").selectOption("signals");
+  await expect(posts.last()).toContainText("Plain diary");
+  await page.getByRole("button", { name: "Bez signálu" }).click();
+  await expect(posts).toHaveCount(1);
+  await expect(posts).toContainText("Plain diary");
+});
+
+test("signals that did not load are not taken for none", async ({ page }) => {
+  await open(page, "ADMIN");
+  await page.route("**/rpc/admin_post_signals*", (route) =>
+    route.fulfill({ status: 404, json: { message: "not there" } })
+  );
+  await page.goto("/admin/approvals");
+  await expect(page.getByText("Signály se nenačetly")).toBeVisible();
+  await expect(page.getByTestId("waiting-post")).not.toContainText("Bez signálů");
 });
 
 test("the overview starts with what waits and leads there", async ({ page }) => {

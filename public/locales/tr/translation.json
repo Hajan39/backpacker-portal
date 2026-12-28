@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "Desteğe ulaş",
-      "description": "Çerezlerimizle ilgili sorun varsa veya ayarlarını değiştirmek istersen bize ulaşmaktan çekinme.",
+      "description": "Çerezlerle ilgili soruların için bize yaz.",
       "title": "Çerezlerle ilgili sorun mu var?"
     },
     "hero": {
@@ -1221,8 +1221,7 @@
     "uploadProfilePicture": "Profil fotoğrafı yüklemek için simgeye tıkla",
     "badge": "Profilin",
     "loadError": "Profil yüklenemedi",
-    "notFound": "Kullanıcı profili bulunamadı",
-    "usernamePlaceholder": "kullaniciadi"
+    "notFound": "Kullanıcı profili bulunamadı"
   },
   "settings": {
     "badge": "Tercihler",
@@ -1406,16 +1405,20 @@
       "title": "Başlık",
       "titlePlaceholder": "örn. İzlanda maceram",
       "kind": "Ne yazıyorsun?",
-      "format": "## başlık, - liste",
       "language": "Dil",
       "addLanguage": "Başka bir dil ekle (isteğe bağlı)",
       "removeLanguage": "Bu sürümü kaldır",
       "approval": "Onaydan sonra yayımlanır.",
       "editWarning": "Değiştirilen metin yeniden onaylanmalı.",
       "send": "Onaya gönder",
-      "keep": "Yalnızca benim için kaydet"
+      "keep": "Yalnızca benim için kaydet",
+      "preview": "Önizleme",
+      "tools": {
+        "heading": "Başlık",
+        "list": "Liste",
+        "link": "Bağlantı"
+      }
     },
-    "loginToView": "Seyahat hikayelerini görmek için lütfen giriş yap",
     "myStories": "Hikayelerim",
     "myTravelStories": "Seyahat Hikayelerim",
     "noStories": "Burada henüz bir şey yok.",
@@ -1423,7 +1426,8 @@
     "visibility": {
       "private": "Gizli",
       "public": "Herkese açık",
-      "waiting": "Onay bekliyor"
+      "waiting": "Onay bekliyor",
+      "returned": "Geri gönderildi"
     },
     "noLogs": "Seyahat günlüğü bulunamadı",
     "write": "Bir şey yaz",
@@ -1442,6 +1446,18 @@
       "question": "İşine yaradı mı?",
       "up": "Yararlı",
       "down": "Yararlı değil"
+    },
+    "similar": {
+      "title": "Zaten yazılmış",
+      "editMine": "Yazımı düzenle",
+      "different": "Benimki farklı"
+    },
+    "refused": {
+      "same_text": "Bu metin zaten var.",
+      "text_empty": "Metin çok kısa.",
+      "text_repeats": "Metinde aynı kelimeler tekrar ediyor.",
+      "mostly_links": "Metnin çoğu bağlantı.",
+      "confirm_email": "Önce e-posta adresini onayla."
     }
   },
   "ui": {
@@ -1719,5 +1735,16 @@
     "required": "Bu alanı doldur.",
     "wholeNumber": "0 veya daha büyük bir tam sayı gir.",
     "yes": "Evet"
+  },
+  "memberLinks": {
+    "website": "Web sitesi",
+    "title": "Bağlantıların",
+    "hint": "Profilinde herkes görür.",
+    "hidden": "Profilin gizli, bu yüzden kimse görmez.",
+    "wrong": "Bu adres o hizmete ait değil.",
+    "wrongWebsite": "https:// ile başlayan tam bir adres yaz.",
+    "show": "Yazılarımın altında göster",
+    "hide": "Yazılarımın altında gizle",
+    "edit": "Bağlantıları düzenle"
   }
 }

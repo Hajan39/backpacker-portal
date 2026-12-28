@@ -20,7 +20,13 @@ const story = async (author: Member, title: string, visibility = "PUBLIC") => {
   const { id } = await must(
     author.db
       .from("travel_logs")
-      .insert({ user_id: author.id, title, content: "On the road", visibility })
+      .insert({
+        user_id: author.id,
+        title,
+        // The site takes no text twice, and the database stays between tests.
+        content: `On the road. ${crypto.randomUUID()} ${crypto.randomUUID()}`,
+        visibility,
+      })
       .select("id")
       .single()
   );
@@ -54,6 +60,7 @@ const calls = (them: string, id: string): [string, object][] => [
   ["admin_history", {}],
   ["run_admin_schedule", {}],
   ["admin_waiting_posts", {}],
+  ["admin_post_signals", {}],
   ["admin_faq", {}],
   ["admin_save_faq", { p_texts: { en: { question: "Q", answer: "A" } } }],
   ["admin_set_faq", { p_id: id, p_seen: "2026-01-01", p_action: "deleted" }],
@@ -717,13 +724,16 @@ test("an article is read, sent back, approved and rated", async ({ browser }) =>
   await page.goto("/travel-logs/create");
   await page.getByRole("button", { name: "Article", exact: true }).click();
   await page.locator("#travel-log-title").fill(title);
-  await page.locator("#travel-log-content").fill("## Money\n- Paid by the bin");
+  await page.locator("#travel-log-content").fill(`## Money\n- Paid by the bin, says ${author.id}`);
   await page
     .getByRole("button", { name: "Add another language (optional)" })
     .click();
   await page.locator("#travel-log-0-language").selectOption("cs");
   await page.locator("#travel-log-0-title").fill(`${title} česky`);
-  await page.locator("#travel-log-0-content").fill("Platí se za bednu.");
+  await page.locator("#travel-log-0-content").fill(`Platí se za bednu. ${author.id}`);
+  // Filling the last field scrolled the page and left the first buttons half under the
+  // header, where every button counts as too small.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   expect(await problems(page)).toEqual([]);
   await page.getByRole("button", { name: "Send for approval" }).click();
   await expect(page).toHaveURL(/\/user\/travel-logs$/);
@@ -746,7 +756,7 @@ test("an article is read, sent back, approved and rated", async ({ browser }) =>
   await expect(post).toHaveCount(0);
   await page.reload();
   await expect(card).toContainText("Say how much");
-  await card.getByRole("button", { name: "Edit" }).click();
+  await card.getByRole("link", { name: "Edit" }).click();
   await page.getByRole("button", { name: "Send for approval" }).click();
   await expect(card).toContainText("Waiting for approval");
   await desk.reload();

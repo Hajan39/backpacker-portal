@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "联系客服",
-      "description": "如果你对我们的 Cookie 有任何疑问，或想更改设置，欢迎随时联系我们。",
+      "description": "如果你对 Cookie 有疑问，请写信给我们。",
       "title": "对 Cookie 有疑问？"
     },
     "hero": {
@@ -1221,8 +1221,7 @@
     "uploadProfilePicture": "点击图标上传头像",
     "badge": "你的资料",
     "loadError": "无法加载资料",
-    "notFound": "未找到用户资料",
-    "usernamePlaceholder": "用户名"
+    "notFound": "未找到用户资料"
   },
   "settings": {
     "badge": "偏好设置",
@@ -1405,16 +1404,20 @@
       "title": "标题",
       "titlePlaceholder": "例如：我的冰岛冒险",
       "kind": "你要写什么？",
-      "format": "## 标题，- 列表",
       "language": "语言",
       "addLanguage": "添加另一种语言（可选）",
       "removeLanguage": "删除此版本",
       "approval": "审核后发布。",
       "editWarning": "修改后的内容需要重新审核。",
       "send": "提交审核",
-      "keep": "仅为自己保存"
+      "keep": "仅为自己保存",
+      "preview": "预览",
+      "tools": {
+        "heading": "标题",
+        "list": "列表",
+        "link": "链接"
+      }
     },
-    "loginToView": "请登录查看你的旅行故事",
     "myStories": "我的故事",
     "myTravelStories": "我的旅行故事",
     "noStories": "这里还没有内容。",
@@ -1422,7 +1425,8 @@
     "visibility": {
       "private": "私密",
       "public": "公开",
-      "waiting": "等待审核"
+      "waiting": "等待审核",
+      "returned": "已退回"
     },
     "noLogs": "未找到游记",
     "write": "写点什么",
@@ -1441,6 +1445,18 @@
       "question": "有用吗？",
       "up": "有用",
       "down": "没用"
+    },
+    "similar": {
+      "title": "已有的文章",
+      "editMine": "编辑我的文章",
+      "different": "我的内容不同"
+    },
+    "refused": {
+      "same_text": "这篇文章已经存在。",
+      "text_empty": "内容太短。",
+      "text_repeats": "内容中一直重复相同的词。",
+      "mostly_links": "内容大部分是链接。",
+      "confirm_email": "请先确认你的邮箱地址。"
     }
   },
   "ui": {
@@ -1718,5 +1734,16 @@
     "required": "请填写此项。",
     "wholeNumber": "请输入 0 或更大的整数。",
     "yes": "是"
+  },
+  "memberLinks": {
+    "website": "网站",
+    "title": "你的链接",
+    "hint": "所有人都能在你的个人资料中看到。",
+    "hidden": "你的个人资料未公开，所以没有人能看到。",
+    "wrong": "这个地址不属于该服务。",
+    "wrongWebsite": "请输入以 https:// 开头的完整地址。",
+    "show": "显示在我的文章下方",
+    "hide": "在我的文章下方隐藏",
+    "edit": "编辑链接"
   }
 }

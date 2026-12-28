@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "Contact Support",
-      "description": "If you have any questions about our cookies or want to change your settings, don't hesitate to contact us.",
+      "description": "Write to us with questions about cookies.",
       "title": "Have questions about cookies?"
     },
     "details": {
@@ -1213,7 +1213,8 @@
           "bio": "Biography",
           "photo": "Profile photo",
           "preferences": "Travel preferences",
-          "skills": "Skills and qualifications"
+          "skills": "Skills and qualifications",
+          "links": "Links to your website and social networks, if you fill them in. Everybody sees them on your public profile, and under your articles when you switch that on"
         },
         "purpose": "To help you connect with other travelers and find relevant opportunities",
         "title": "Profile Information"
@@ -1247,7 +1248,7 @@
           "trips": "Trips you plan: the dates, stops, notes and costs you enter, who is on the plan and in which role, and who changed what. Only the people on the plan see them unless you make the plan public or create a link; a link shows a part of it, ends by itself and you can end it earlier. An emergency contact is visible to you alone; ask that person before you enter them. All of it is deleted with the plan or your account.",
           "questions": "Questions, answers and comments, which everybody can read. Your name is shown only when your profile is public. Earlier versions of what you changed are visible to you and the moderators. When you delete your account, your answers, comments and votes go too; a question that others answered stays with its title only, without your name.",
           "experience": "Your experience (travels, work, volunteering, skills). Others see a section only after you switch it on and only while your profile is public. Search engines may keep your profile only when you allow it.",
-          "stories": "Stories, articles and tips under guides. A moderator reads them before they are published, also after every change. What you save only for yourself nobody else reads. When you rate something, others see the number of ratings, not your name."
+          "stories": "Stories, articles and tips under guides. A moderator reads them before they are published, also after every change. What you save only for yourself nobody else reads. When you rate something, others see the number of ratings, not your name. We compare texts to find copies. Your browser also tells us how long you wrote and how much you pasted at once; only administrators see that, and it is deleted when the text is published."
         },
         "purpose": "To show it to the members described above. You can delete stays, reviews and alerts yourself; except for the record of loans, all of it goes with your account."
       }
@@ -1463,8 +1464,7 @@
     "uploadProfilePicture": "Click the icon to upload profile picture",
     "badge": "Your Profile",
     "loadError": "Failed to load profile",
-    "notFound": "User profile not found",
-    "usernamePlaceholder": "username"
+    "notFound": "User profile not found"
   },
   "settings": {
     "badge": "Preferences",
@@ -1807,16 +1807,20 @@
       "title": "Title",
       "titlePlaceholder": "e.g., My Adventure in Iceland",
       "kind": "What are you writing?",
-      "format": "## heading, - list",
       "language": "Language",
       "addLanguage": "Add another language (optional)",
       "removeLanguage": "Remove this version",
       "approval": "Published after approval.",
       "editWarning": "A changed text has to be approved again.",
       "send": "Send for approval",
-      "keep": "Save only for me"
+      "keep": "Save only for me",
+      "preview": "Preview",
+      "tools": {
+        "heading": "Heading",
+        "list": "List",
+        "link": "Link"
+      }
     },
-    "loginToView": "Please log in to view your travel stories",
     "myStories": "My Stories",
     "myTravelStories": "My Travel Stories",
     "noStories": "Nothing here yet.",
@@ -1824,7 +1828,8 @@
     "visibility": {
       "private": "Private",
       "public": "Public",
-      "waiting": "Waiting for approval"
+      "waiting": "Waiting for approval",
+      "returned": "Sent back"
     },
     "noLogs": "No travel logs found",
     "write": "Write something",
@@ -1843,6 +1848,18 @@
       "question": "Was this useful?",
       "up": "Useful",
       "down": "Not useful"
+    },
+    "similar": {
+      "title": "Already written",
+      "editMine": "Edit my text",
+      "different": "Mine is different"
+    },
+    "refused": {
+      "same_text": "This text exists already.",
+      "text_empty": "The text is too short.",
+      "text_repeats": "The same words keep repeating in the text.",
+      "mostly_links": "The text is mostly links.",
+      "confirm_email": "Confirm your email address first."
     }
   },
   "ui": {
@@ -2120,5 +2137,16 @@
     "required": "Fill this in.",
     "wholeNumber": "Enter a whole number, 0 or more.",
     "yes": "Yes"
+  },
+  "memberLinks": {
+    "website": "Website",
+    "title": "Your links",
+    "hint": "Everybody sees them on your profile.",
+    "hidden": "Your profile is private, so nobody sees them.",
+    "wrong": "This address does not belong to the service.",
+    "wrongWebsite": "Enter a whole address that starts with https://.",
+    "show": "Show under my articles",
+    "hide": "Hide under my articles",
+    "edit": "Edit links"
   }
 }

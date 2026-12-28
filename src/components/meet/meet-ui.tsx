@@ -83,6 +83,7 @@ export function MessageButton({ memberId }: { memberId: string }) {
             toast.error(t("messages.sendFailed", "Failed to send message"))
           );
       }}
+      type="button"
       variant="outline"
     >
       <MessageSquare aria-hidden className="size-4" />

@@ -21,8 +21,10 @@ import { useAppForm } from "@/components/forms/form-context";
 import { PHOTO_TYPES, uploadPhoto } from "@/services/photos-service";
 import type { UserProfile } from "@/types/user";
 import { sanitizeTags, sanitizeText } from "@/utils/sanitization";
+import { cleanLinks, type LinkService } from "@/utils/social-link";
 import { showToast } from "@/utils/toast";
 import { LocationSelect } from "./location-select";
+import { MemberLinksFields } from "./member-links-fields";
 
 type ProfileFormProps = {
   onSuccess?: () => void;
@@ -52,6 +54,7 @@ const LoadedProfileForm: React.FC<
   const { updateProfile, loading, refreshProfile } = useUser();
   const { currentUser } = useAuth();
   const [error, setError] = useState<string>("");
+  const [wrongLinks, setWrongLinks] = useState<LinkService[]>([]);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [profileImageUrl, setProfileImageUrl] = useState(
     profile?.profile_picture || ""
@@ -78,9 +81,16 @@ const LoadedProfileForm: React.FC<
       travelExperience: profile?.travel_experience || "beginner",
       isPublic: profile?.is_visible_in_community ?? true,
       socialMedia: profile?.profile_data?.social_media || {},
+      linksUnderStories: profile?.profile_data?.links_under_stories ?? false,
     },
     onSubmit: async ({ value }) => {
       setError("");
+      const checked = cleanLinks(value.socialMedia);
+      setWrongLinks(checked.wrong);
+      if (checked.wrong.length > 0) {
+        setError(t("memberLinks.wrong"));
+        return;
+      }
 
       try {
         const profileData = {
@@ -101,20 +111,8 @@ const LoadedProfileForm: React.FC<
             interests: sanitizeTags(
               value.interests.filter((interest) => interest.trim() !== "")
             ),
-            social_media: {
-              instagram: sanitizeText(value.socialMedia.instagram || "", {
-                maxLength: 100,
-                allowUrls: true,
-              }),
-              facebook: sanitizeText(value.socialMedia.facebook || "", {
-                maxLength: 100,
-                allowUrls: true,
-              }),
-              linkedin: sanitizeText(value.socialMedia.linkedin || "", {
-                maxLength: 100,
-                allowUrls: true,
-              }),
-            },
+            social_media: checked.links,
+            links_under_stories: value.linksUnderStories,
           },
         };
 
@@ -541,35 +539,26 @@ const LoadedProfileForm: React.FC<
           </div>
 
           <div className="space-y-4">
-            <form.AppField name="socialMedia.instagram">
+            <form.Field name="socialMedia">
               {(field) => (
-                <field.TextField
-                  label="Instagram"
-                  name="socialMedia.instagram"
-                  placeholder={`@${t("profile.usernamePlaceholder", "username")}`}
+                <MemberLinksFields
+                  onChange={field.handleChange}
+                  value={field.state.value}
+                  wrong={wrongLinks}
+                />
+              )}
+            </form.Field>
+            <form.AppField name="linksUnderStories">
+              {(field) => (
+                <field.Checkbox
+                  label={t("memberLinks.show")}
+                  name="linksUnderStories"
                 />
               )}
             </form.AppField>
-
-            <form.AppField name="socialMedia.facebook">
-              {(field) => (
-                <field.TextField
-                  label="Facebook"
-                  name="socialMedia.facebook"
-                  placeholder={`facebook.com/${t("profile.usernamePlaceholder", "username")}`}
-                />
-              )}
-            </form.AppField>
-
-            <form.AppField name="socialMedia.linkedin">
-              {(field) => (
-                <field.TextField
-                  label="LinkedIn"
-                  name="socialMedia.linkedin"
-                  placeholder={`linkedin.com/in/${t("profile.usernamePlaceholder", "username")}`}
-                />
-              )}
-            </form.AppField>
+            <p className="text-muted-foreground text-sm">
+              {t("memberLinks.hint")}
+            </p>
           </div>
         </Card>
 

@@ -249,7 +249,7 @@
   "cookies": {
     "contact": {
       "button": "Kontaktovat podporu",
-      "description": "Pokud máte nějaké otázky ohledně našich cookies nebo chcete změnit nastavení, neváhejte nás kontaktovat.",
+      "description": "S dotazy ke cookies nám napište.",
       "title": "Máte otázky ohledně cookies?"
     },
     "details": {
@@ -1216,7 +1216,8 @@
           "bio": "Text o vás",
           "photo": "Profilová fotografie",
           "preferences": "Cestovatelské preference",
-          "skills": "Dovednosti a kvalifikace"
+          "skills": "Dovednosti a kvalifikace",
+          "links": "Odkazy na váš web a sociální sítě, pokud je vyplníte. Na veřejném profilu je vidí všichni, pod vašimi články jen když to zapnete"
         },
         "purpose": "Abychom vám pomohli spojit se s ostatními cestovateli a najít vhodné nabídky",
         "title": "Profilové informace"
@@ -1250,7 +1251,7 @@
           "trips": "Cesty, které plánujete: data, zastávky, poznámky a ceny, které zadáte, kdo v plánu je a s jakou rolí a kdo co změnil. Vidí je jen lidé v plánu, pokud plán nezveřejníte nebo nevytvoříte odkaz; odkaz ukazuje jen část, sám skončí a můžete ho ukončit dřív. Nouzový kontakt vidíte jen vy; než ho zadáte, zeptejte se té osoby. Vše se smaže s plánem nebo účtem.",
           "questions": "Otázky, odpovědi a komentáře, které si přečte kdokoli. Vaše jméno se ukazuje, jen když máte veřejný profil. Dřívější verze toho, co jste změnili, vidíte vy a moderátoři. Když zrušíte účet, zmizí i vaše odpovědi, komentáře a hlasy; otázka, na kterou odpověděli jiní, zůstane jen s názvem a bez vašeho jména.",
           "experience": "Vaše zkušenosti (cesty, práce, dobrovolnictví, dovednosti). Ostatní vidí jednotlivou část, až když ji zapnete, a jen dokud máte veřejný profil. Vyhledávače smějí váš profil ukládat, jen když to povolíte.",
-          "stories": "Příběhy, články a tipy pod průvodci. Před zveřejněním a po každé změně je čte moderátor. Co si uložíte jen pro sebe, nikdo jiný nečte. Když něco ohodnotíte, ostatní vidí počet hodnocení, ne vaše jméno."
+          "stories": "Příběhy, články a tipy pod průvodci. Před zveřejněním a po každé změně je čte moderátor. Co si uložíte jen pro sebe, nikdo jiný nečte. Když něco ohodnotíte, ostatní vidí počet hodnocení, ne vaše jméno. Texty porovnáváme, abychom našli kopie. Váš prohlížeč nám také řekne, jak dlouho jste psali a kolik jste vložili najednou. Vidí to jen správci a smaže se to, jakmile se text zveřejní."
         },
         "purpose": "Abychom je ukázali výše uvedeným členům. Pobyty, recenze a hlídání můžete smazat sami, s účtem se kromě záznamů o zapůjčení smaže vše."
       }
@@ -1466,8 +1467,7 @@
     "uploadProfilePicture": "Klikněte na ikonu pro nahrání profilového obrázku",
     "badge": "Váš profil",
     "loadError": "Nepodařilo se načíst profil",
-    "notFound": "Profil uživatele nebyl nalezen",
-    "usernamePlaceholder": "uzivatel"
+    "notFound": "Profil uživatele nebyl nalezen"
   },
   "settings": {
     "badge": "Předvolby",
@@ -1812,16 +1812,20 @@
       "title": "Název",
       "titlePlaceholder": "např. Můj týden v Praze",
       "kind": "Co píšete?",
-      "format": "## nadpis, - seznam",
       "language": "Jazyk",
       "addLanguage": "Přidat další jazyk (nepovinné)",
       "removeLanguage": "Odebrat tuto verzi",
       "approval": "Zveřejníme po schválení.",
       "editWarning": "Změněný text musíme znovu schválit.",
       "send": "Odeslat ke schválení",
-      "keep": "Uložit jen pro mě"
+      "keep": "Uložit jen pro mě",
+      "preview": "Náhled",
+      "tools": {
+        "heading": "Nadpis",
+        "list": "Seznam",
+        "link": "Odkaz"
+      }
     },
-    "loginToView": "Své příběhy uvidíte po přihlášení",
     "myStories": "Mé příběhy",
     "myTravelStories": "Mé cestovatelské příběhy",
     "noStories": "Zatím tu nic není.",
@@ -1829,7 +1833,8 @@
     "visibility": {
       "private": "Soukromé",
       "public": "Veřejné",
-      "waiting": "Čeká na schválení"
+      "waiting": "Čeká na schválení",
+      "returned": "Vráceno"
     },
     "noLogs": "Žádné příběhy nenalezeny",
     "write": "Napsat příspěvek",
@@ -1848,6 +1853,18 @@
       "question": "Bylo to užitečné?",
       "up": "Užitečné",
       "down": "Neužitečné"
+    },
+    "similar": {
+      "title": "Už napsané",
+      "editMine": "Upravit můj text",
+      "different": "Můj je o něčem jiném"
+    },
+    "refused": {
+      "same_text": "Tento text už existuje.",
+      "text_empty": "Text je příliš krátký.",
+      "text_repeats": "V textu se pořád opakují stejná slova.",
+      "mostly_links": "Text tvoří hlavně odkazy.",
+      "confirm_email": "Nejdřív potvrďte svou e-mailovou adresu."
     }
   },
   "ui": {
@@ -2125,5 +2142,16 @@
     "required": "Vyplňte toto pole.",
     "wholeNumber": "Zadejte celé číslo, 0 nebo více.",
     "yes": "Ano"
+  },
+  "memberLinks": {
+    "website": "Web",
+    "title": "Vaše odkazy",
+    "hint": "Na vašem profilu je vidí všichni.",
+    "hidden": "Váš profil je soukromý, takže je nikdo neuvidí.",
+    "wrong": "Tato adresa k dané službě nepatří.",
+    "wrongWebsite": "Zadejte celou adresu, která začíná https://.",
+    "show": "Zobrazit pod mými články",
+    "hide": "Skrýt pod mými články",
+    "edit": "Upravit odkazy"
   }
 }

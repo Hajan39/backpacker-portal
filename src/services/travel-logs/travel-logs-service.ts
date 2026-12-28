@@ -26,7 +26,9 @@ export async function createTravelLog(
     .single();
 
   if (error) {
-    throw new Error(`Failed to create travel log: ${error.message}`);
+    throw new Error(`Failed to create travel log: ${error.message}`, {
+      cause: error,
+    });
   }
 
   return log;
@@ -185,7 +187,9 @@ export async function updateTravelLog(
     .single();
 
   if (error) {
-    throw new Error(`Failed to update travel log: ${error.message}`);
+    throw new Error(`Failed to update travel log: ${error.message}`, {
+      cause: error,
+    });
   }
 
   return log;
