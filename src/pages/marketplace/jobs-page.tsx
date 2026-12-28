@@ -5,6 +5,7 @@ import type React from "react";
 import { Fragment, lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfiniteScrollContainer } from "@/components/common/infinite-scroll-container";
+import { LoadFailed } from "@/components/common/load-failed";
 import { EmptyResults } from "@/components/jobs/empty-results";
 import { JobAlertForm } from "@/components/jobs/job-alert-form";
 import { JobCard } from "@/components/jobs/job-card";
@@ -82,7 +83,7 @@ const JobsPage: React.FC = () => {
     staleTime: 5 * 60 * 1000,
     placeholderData: keepPreviousData,
   });
-  const count = total ?? (isLoading ? undefined : jobs.length);
+  const count = total ?? (isLoading || isError ? undefined : jobs.length);
   useTrackSearch(
     "jobs",
     Object.values(filters).some(Boolean) ? JSON.stringify(filters) : null,
@@ -276,24 +277,10 @@ const JobsPage: React.FC = () => {
           )}
 
           {view === "list" && isError && (
-            <div
-              className="rounded-xl border border-danger-line bg-danger-soft p-4 text-danger"
-              role="alert"
-            >
-              <p>
-                {t(
-                  "jobs.browse.loadError",
-                  "The jobs could not be loaded. Check your connection."
-                )}
-              </p>
-              <button
-                className="mt-2 min-h-11 font-semibold underline"
-                onClick={() => refetch()}
-                type="button"
-              >
-                {t("common.retry", "Try again")}
-              </button>
-            </div>
+            <LoadFailed
+              onRetry={() => void refetch()}
+              text={t("jobs.browse.loadError")}
+            />
           )}
 
           {view === "list" && !isError && isLoading && (

@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/common/empty-state";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { Button } from "@/components/ui/button";
+import { LoadFailed } from "./load-failed";
 
 type MyItemsPageLayoutProps = {
   title: string;
@@ -56,19 +57,7 @@ export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
       useHeroMode={true}
     >
       {/* Error State */}
-      {error && (
-        <div
-          className="mb-4 rounded-lg border border-danger-line bg-danger-soft p-4 text-danger"
-          role="alert"
-        >
-          {error}
-          {onRetry && (
-            <button className="ml-3 underline" onClick={onRetry} type="button">
-              {t("common.retry", "Retry")}
-            </button>
-          )}
-        </div>
-      )}
+      {error && <LoadFailed className="mb-4" onRetry={onRetry} text={error} />}
 
       {/* Loading State */}
       {isLoading && (

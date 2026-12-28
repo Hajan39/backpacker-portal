@@ -6,6 +6,7 @@ import { ConfirmDialog } from "@ui/confirm-dialog";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import {
@@ -288,14 +289,7 @@ function Detail({ rideId, userId }: { rideId: string; userId: string }) {
   }
   if (query.isError && query.data === undefined) {
     return (
-      <div className="text-center">
-        <p className="mb-3 text-danger" role="alert">
-          {t("loadError")}
-        </p>
-        <Button onClick={() => void query.refetch()} variant="outline">
-          {t("translation:common.retry")}
-        </Button>
-      </div>
+      <LoadFailed onRetry={() => void query.refetch()} text={t("loadError")} />
     );
   }
   if (!query.data) {

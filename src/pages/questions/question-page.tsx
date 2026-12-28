@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, Navigate, useNavigate, useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { SignInNotice } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
 import { ReportButton } from "@/components/trust/report-button";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
@@ -68,12 +68,10 @@ const QuestionPage: React.FC = () => {
         <SEOHead description={t("intro")} noIndex title={t("title")} />
         {isPending && <p>{t("translation:common.loading")}</p>}
         {isError && (
-          <div role="alert">
-            <p className="mb-3 text-danger">{t("problems.failed")}</p>
-            <Button onClick={() => void refetch()} variant="outline">
-              {t("translation:common.retry")}
-            </Button>
-          </div>
+          <LoadFailed
+            onRetry={() => void refetch()}
+            text={t("problems.failed")}
+          />
         )}
         {guide === null && <p>{t("gone")}</p>}
       </PageLayout>

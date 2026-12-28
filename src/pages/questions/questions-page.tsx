@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
 import { FilterSelect } from "@/components/common/filter-select";
+import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { requestAuth } from "@/components/layout/auth-events";
 import { SEOHead } from "@/components/seo/seo-head";
@@ -135,12 +136,10 @@ const QuestionsPage: React.FC = () => {
 
       {isPending && <p>{t("translation:common.loading")}</p>}
       {isError && (
-        <div role="alert">
-          <p className="mb-3 text-danger">{t("problems.failed")}</p>
-          <Button onClick={() => void refetch()} variant="outline">
-            {t("translation:common.retry")}
-          </Button>
-        </div>
+        <LoadFailed
+          onRetry={() => void refetch()}
+          text={t("problems.failed")}
+        />
       )}
       {data?.questions.length === 0 && (
         <EmptyState

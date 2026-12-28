@@ -80,6 +80,25 @@ test("a failing server is not a job or an item that is gone", async ({
   await expect(page.getByText("secret detail")).toHaveCount(0);
 });
 
+// Every list says it the same way and does not count what it does not know.
+for (const [path, table] of [
+  ["/marketplace/jobs", "jobs"],
+  ["/questions", "public_questions"],
+  ["/employers", "public_employers"],
+]) {
+  test(`${path} says that it did not load`, async ({ page }) => {
+    await mockSite(page);
+    await fail(page, table);
+    await open(page, path);
+    const alert = page.getByRole("alert");
+    await expect(alert).toContainText("Something went wrong", {
+      timeout: 15_000,
+    });
+    await expect(alert.getByRole("button", { name: "Try again" })).toBeVisible();
+    await expect(page.getByText(/^0 job/)).toHaveCount(0);
+  });
+}
+
 test("signing out leaves a page for members", async ({ page }) => {
   await mockSite(page);
   await signInMocked(page);

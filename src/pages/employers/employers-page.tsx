@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
 import { FilterSelect } from "@/components/common/filter-select";
+import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { MyReviews } from "@/components/employers/my-reviews";
@@ -67,12 +68,7 @@ const EmployersPage: React.FC = () => {
     }
     if (isError) {
       return (
-        <div className="py-12 text-center" role="alert">
-          <p className="mb-4 text-danger">{t("errors.load")}</p>
-          <Button onClick={() => void refetch()} variant="outline">
-            {t("translation:common.retry")}
-          </Button>
-        </div>
+        <LoadFailed onRetry={() => void refetch()} text={t("errors.load")} />
       );
     }
     if (data.length === 0) {
