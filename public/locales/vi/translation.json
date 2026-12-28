@@ -1,34 +1,12 @@
 {
   "about": {
     "features": {
-      "community": {
-        "description": "Câu hỏi về địa điểm, kế hoạch chuyến đi và chuyện kể của thành viên.",
-        "title": "Cộng đồng lữ khách"
-      },
-      "jobs": {
-        "description": "Việc thời vụ và working holiday theo quốc gia, ngành và quyền lợi.",
-        "title": "Việc làm khắp thế giới"
-      },
       "safety": {
-        "title": "An toàn và tin cậy",
         "sourcesDescription": "Việc làm được tổng hợp từ các nguồn tin tuyển dụng công khai và bài đăng của thành viên, không được xác minh từng tin."
-      },
-      "vehicles": {
-        "title": "Xe cho lữ khách",
-        "buySellDescription": "Ô tô, xe van và đồ dùng do thành viên bán."
       }
     },
     "hero": {
-      "description": "Bạn có thể xem mà không cần tài khoản. Phần lớn việc làm lấy từ các trang khác và chúng tôi dẫn về tin gốc.",
-      "subtitle": "Việc làm, đồ dùng và xe cho người đi working holiday",
-      "title": "BackpackerPortal"
-    },
-    "mission": {
-      "description": "Phần lớn nhất là tin tuyển dụng. Thành viên đăng tin, đăng chuyến đi chung và trả lời câu hỏi của nhau.",
-      "title": "Ở đây có gì"
-    },
-    "story": {
-      "title": "Ai điều hành trang web"
+      "description": "Bạn có thể xem mà không cần tài khoản. Phần lớn việc làm lấy từ các trang khác và chúng tôi dẫn về tin gốc."
     }
   },
   "applications": {
@@ -36,8 +14,7 @@
       "badge": "Đơn ứng tuyển của bạn"
     },
     "myApplications": {
-      "description": "Theo dõi mọi đơn ứng tuyển của bạn tại một nơi",
-      "empty": "Bạn chưa ứng tuyển việc nào. Xem các tin tuyển dụng để bắt đầu!",
+      "empty": "Chưa có đơn ứng tuyển nào.",
       "loginRequired": "Bạn cần đăng nhập để xem đơn ứng tuyển",
       "title": "Đơn ứng tuyển của tôi"
     }
@@ -85,19 +62,15 @@
     "passwordsDoNotMatch": "Mật khẩu không khớp",
     "refreshStatus": "Làm mới trạng thái",
     "register": "Đăng ký",
-    "registrationInfo": "Đăng ký miễn phí và chỉ mất vài phút",
     "remainingAttempts": "Số lần thử còn lại: {{count}}",
     "required": "Cần đăng nhập",
     "resendVerificationEmail": "Gửi lại email",
     "sendResetEmail": "Gửi email đặt lại",
     "setNewPassword": "Đặt mật khẩu mới",
-    "setNewPasswordDescription": "Nhập mật khẩu mới của bạn bên dưới.",
     "signIn": "Đăng nhập",
-    "signInDescription": "Đăng nhập tài khoản để dùng các tính năng dành riêng",
     "signInWithGoogle": "Tiếp tục với Google",
     "signOut": "Đăng xuất",
     "signUp": "Đăng ký",
-    "signUpDescription": "Có tài khoản, bạn lưu được việc làm, nhắn cho thành viên và đăng tin của mình.",
     "tooManyAttempts": "Bạn đã thử đăng nhập quá nhiều lần. Vui lòng thử lại sau.",
     "tryAgainIn": "Thử lại sau {{time}}",
     "updatePassword": "Cập nhật mật khẩu",
@@ -188,7 +161,6 @@
     }
   },
   "community": {
-    "description": "Kết nối với những người du lịch bụi khác",
     "endOfList": "Bạn đã xem hết lữ khách trong cộng đồng",
     "filters": {
       "languages": "Ngôn ngữ",
@@ -240,14 +212,13 @@
       "send": "Gửi tin nhắn",
       "subject": "Chủ đề",
       "subjectPlaceholder": "Bạn muốn trao đổi về điều gì?",
-      "successMessage": "Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong vòng 24-48 giờ.",
+      "successMessage": "Đã gửi tin nhắn.",
       "title": "Viết cho chúng tôi",
       "errorMessage": "Không gửi được tin nhắn. Hãy thử lại hoặc gửi email cho chúng tôi.",
       "dataNote": "Chúng tôi chỉ dùng những gì bạn viết ở đây để trả lời bạn."
     },
     "hero": {
       "badge": "Liên hệ",
-      "subtitle": "Bạn có thắc mắc? Chúng tôi sẵn lòng giúp đỡ!",
       "title": "Liên hệ với chúng tôi"
     },
     "info": {
@@ -392,23 +363,48 @@
     "pushFailed": "Không bật hoặc tắt được thông báo. Hãy kiểm tra kết nối rồi thử lại."
   },
   "faq": {
-    "future": {
-      "languages": "Bạn hỗ trợ những ngôn ngữ nào?",
-      "languagesAnswer": "Trang web có 16 ngôn ngữ. Tiếng Anh và tiếng Séc do chúng tôi viết; các ngôn ngữ khác được dịch bằng máy, hãy báo cho chúng tôi nếu có chỗ nào chưa đúng.",
-      "mobileApp": "Sẽ có ứng dụng di động không?",
-      "mobileAppAnswer": "Không có ứng dụng trên các cửa hàng ứng dụng. Bạn có thể thêm trang web vào màn hình chính từ trình duyệt và trang sẽ mở như một ứng dụng."
-    },
-    "general": {
-      "howToUse": "Sử dụng nền tảng như thế nào?",
-      "howToUseAnswer": "Đăng ký, tạo hồ sơ rồi bắt đầu xem tin tuyển dụng, xe cộ hoặc tham gia cộng đồng. Mọi tính năng đều trực quan và dễ dùng.",
-      "safety": "Nền tảng có an toàn không?",
-      "whatIs": "Backpacker Portal là gì?",
-      "whatIsAnswer": "Backpacker Portal là nền tảng dành cho lữ khách, kết nối những người tìm việc, mua bán xe và xây dựng cộng đồng. Mục tiêu là tạo ra môi trường an toàn và hữu ích cho dân du lịch bụi.",
-      "securityAnswer": "Việc đăng nhập do Supabase Auth xử lý, dữ liệu được truyền qua kết nối mã hóa và bạn kiểm soát việc đồng ý dùng cookie."
-    },
-    "page": {
-      "subtitle": "Giải đáp câu hỏi thường gặp",
-      "heading": "Câu hỏi thường gặp"
+    "heading": "Câu hỏi thường gặp",
+    "items": {
+      "account": {
+        "question": "Tôi có cần tài khoản không?",
+        "answer": "Chỉ xem thì không. Để đăng tin, viết bài hay nhắn tin thì cần. Tài khoản miễn phí."
+      },
+      "price": {
+        "question": "Đăng tin tốn bao nhiêu?",
+        "answer": "Không mất gì. Tin tuyển dụng cũng miễn phí."
+      },
+      "contribute": {
+        "question": "Tôi có thể đóng góp thế nào?",
+        "answer": "Viết một câu chuyện hoặc bài viết, trả lời câu hỏi hoặc thêm mẹo dưới một cẩm nang. Chúng tôi duyệt bài trước khi đăng."
+      },
+      "agent": {
+        "question": "Tôi có thể kết nối trợ lý AI không?",
+        "answer": "Có. Trợ lý sẽ tìm được việc làm và đồ dùng ở đây."
+      },
+      "remove": {
+        "question": "Làm sao để xóa tài khoản?",
+        "answer": "Mở hồ sơ của bạn và chọn xóa tài khoản ở cuối trang."
+      },
+      "apply": {
+        "answer": "Mở việc làm và chọn nút ứng tuyển. Việc làm được nhập về sẽ tiếp tục trên trang gốc. Với việc do thành viên đăng, bạn ứng tuyển tại đây bằng tài khoản miễn phí.",
+        "question": "Làm sao để ứng tuyển?"
+      },
+      "deal": {
+        "answer": "Có, thành viên mua bán xe tại đây. Thỏa thuận và thanh toán là giữa bạn và người kia, vì vậy hãy kiểm tra xe và giấy tờ trước.",
+        "question": "Tôi có thể mua xe qua nền tảng không?"
+      },
+      "password": {
+        "question": "Làm sao để đổi mật khẩu?",
+        "answer": "Đăng xuất, mở trang Đăng nhập, chọn \"Quên mật khẩu\" rồi làm theo liên kết chúng tôi gửi qua email."
+      },
+      "phone": {
+        "question": "Sẽ có ứng dụng di động không?",
+        "answer": "Không có ứng dụng trên các cửa hàng ứng dụng. Bạn có thể thêm trang web vào màn hình chính từ trình duyệt và trang sẽ mở như một ứng dụng."
+      },
+      "languages": {
+        "question": "Bạn hỗ trợ những ngôn ngữ nào?",
+        "answer": "Trang web có 16 ngôn ngữ. Tiếng Anh và tiếng Séc do chúng tôi viết; các ngôn ngữ khác được dịch bằng máy, hãy báo cho chúng tôi nếu có chỗ nào chưa đúng."
+      }
     }
   },
   "feedback": {
@@ -432,7 +428,6 @@
     "loadError": "Không tải được phản hồi",
     "noFeedback": "Không tìm thấy phản hồi nào",
     "noFeedbackDescription": "Thử điều chỉnh từ khóa hoặc bộ lọc",
-    "pageDescription": "Giúp chúng tôi cải thiện BackpackerPortal bằng cách chia sẻ ý tưởng, báo lỗi hoặc đặt câu hỏi. Phản hồi của bạn quyết định ưu tiên phát triển.",
     "pageTitle": "Phản hồi",
     "priorities": {
       "critical": "Khẩn cấp",
@@ -462,7 +457,6 @@
     "submittedBy": "Người gửi",
     "submitting": "Đang gửi...",
     "submitTitle": "Gửi phản hồi",
-    "successMessage": "Cảm ơn bạn đã giúp cải thiện BackpackerPortal!",
     "successTitle": "Đã gửi phản hồi!",
     "tags": "Thẻ",
     "tagsHelp": "Thêm thẻ phù hợp để phân loại phản hồi tốt hơn",
@@ -490,11 +484,9 @@
     "about": {
       "aboutUs": "Về chúng tôi",
       "contact": "Liên hệ",
-      "help": "Trợ giúp",
       "title": "Về chúng tôi"
     },
     "company": {
-      "description": "Việc làm thời vụ và làm việc kết hợp kỳ nghỉ cho lữ khách.",
       "title": "BackpackerPortal"
     },
     "copyright": "Mọi quyền được bảo lưu.",
@@ -534,110 +526,18 @@
       }
     }
   },
-  "help": {
-    "categories": {
-      "account": {
-        "description": "Quản lý hồ sơ và cài đặt",
-        "title": "Tài khoản và cài đặt"
-      },
-      "communication": {
-        "description": "Tin nhắn và thông báo",
-        "title": "Liên lạc"
-      },
-      "community": {
-        "description": "Kết nối với những lữ khách khác",
-        "title": "Cộng đồng"
-      },
-      "gettingStarted": {
-        "description": "Thông tin cơ bản về cách dùng nền tảng",
-        "title": "Bắt đầu"
-      },
-      "jobs": {
-        "description": "Cách tìm và nhận việc",
-        "title": "Việc làm"
-      },
-      "vehicles": {
-        "title": "Xe cộ",
-        "buySellDescription": "Mua bán xe"
-      }
-    },
-    "contact": {
-      "button": "Liên hệ hỗ trợ",
-      "description": "Đội ngũ hỗ trợ luôn sẵn sàng. Hãy liên hệ, chúng tôi rất vui được giúp bạn.",
-      "title": "Không tìm thấy câu trả lời?"
-    },
-    "faq": {
-      "communityJoin": {
-        "question": "Làm sao để tham gia cộng đồng?",
-        "memberAnswer": "Đăng ký và điền hồ sơ. Cộng đồng là danh bạ thành viên, bạn có thể nhắn tin trực tiếp cho bất kỳ ai trong đó."
-      },
-      "howToStart": {
-        "answer": "Đăng ký, tạo hồ sơ rồi bắt đầu xem tin tuyển dụng, xe cộ hoặc tham gia cộng đồng lữ khách.",
-        "question": "Bắt đầu dùng BackpackerPortal như thế nào?"
-      },
-      "jobApplication": {
-        "answer": "Mở việc làm và chọn nút ứng tuyển. Việc làm được nhập về sẽ tiếp tục trên trang gốc. Với việc do thành viên đăng, bạn ứng tuyển tại đây bằng tài khoản miễn phí.",
-        "question": "Làm sao để ứng tuyển?"
-      },
-      "jobSearch": {
-        "answer": "Tìm theo địa điểm, loại công việc và phúc lợi như chỗ ở, trong danh sách hoặc trên bản đồ.",
-        "question": "Làm sao để tìm việc ở nước ngoài?"
-      },
-      "messaging": {
-        "answer": "Vào hồ sơ người dùng và bấm nút 'Gửi tin nhắn', hoặc vào mục Tin nhắn.",
-        "question": "Làm sao để nhắn tin cho người dùng khác?"
-      },
-      "passwordChange": {
-        "question": "Làm sao để đổi mật khẩu?",
-        "resetAnswer": "Đăng xuất, mở trang Đăng nhập, chọn \"Quên mật khẩu\" rồi làm theo liên kết chúng tôi gửi qua email."
-      },
-      "profileEdit": {
-        "answer": "Mở Hồ sơ trong menu và chọn nút chỉnh sửa.",
-        "question": "Làm sao để chỉnh sửa hồ sơ?"
-      },
-      "registration": {
-        "answer": "Có, đăng ký miễn phí.",
-        "question": "Đăng ký có miễn phí không?"
-      },
-      "vehiclePurchase": {
-        "answer": "Có, thành viên mua bán xe tại đây. Thỏa thuận và thanh toán là giữa bạn và người kia, vì vậy hãy kiểm tra xe và giấy tờ trước.",
-        "question": "Tôi có thể mua xe qua nền tảng không?"
-      }
-    },
-    "guides": {
-      "jobSearch": {
-        "description": "Mẹo và cách tìm việc hiệu quả ở nước ngoài.",
-        "title": "Cẩm nang tìm việc"
-      },
-      "safety": {
-        "description": "Thông tin quan trọng về an toàn khi làm việc và du lịch ở nước ngoài.",
-        "title": "An toàn khi du lịch"
-      },
-      "title": "Hướng dẫn sử dụng"
-    },
-    "hero": {
-      "subtitle": "Tìm câu trả lời và học cách sử dụng BackpackerPortal",
-      "title": "Chúng tôi có thể giúp gì cho bạn?"
-    },
-    "search": {
-      "placeholder": "Tìm trong trợ giúp..."
-    }
-  },
   "homepage": {
     "categories": {
       "agriculture": "Việc nông trại"
     },
     "finalCta": {
       "action": "Tạo tài khoản miễn phí",
-      "heading": "Tìm được thứ bạn thích?",
       "text": "Tạo tài khoản miễn phí để giữ các việc đã lưu trên mọi thiết bị."
     },
     "hero": {
-      "headline": "Làm việc, du lịch và sống ở nước ngoài.",
-      "headlineAccent": "Tất cả ở một nơi.",
+      "headline": "Working holiday: việc làm, đồ dùng và xe đi chung",
       "searchButton": "Tìm việc",
       "searchLabel": "Tìm việc",
-      "subline": "Việc thời vụ, đồ cũ và xe đi chung cho người đi working holiday. Nếu chưa rõ điều gì, bạn có thể hỏi người đã quen nơi đó.",
       "keywordPlaceholder": "Công việc, công ty hoặc địa điểm",
       "shortcuts": "Tìm nhanh"
     },
@@ -652,37 +552,17 @@
     },
     "guides": {
       "title": "Cẩm nang làm việc kết hợp kỳ nghỉ",
-      "text": "Tìm hiểu về visa và việc làm thời vụ trước khi lên đường.",
       "all": "Tất cả cẩm nang"
     },
     "how": {
-      "title": "Cách thức",
-      "titleAccent": "hoạt động",
-      "who": "Backpacker Portal do {{name}} (mã số doanh nghiệp {{id}}), Cộng hòa Séc, vận hành.",
-      "search": {
-        "title": "Tìm kiếm",
-        "text": "Lọc theo quốc gia, danh mục và những gì công việc mang lại. Miễn phí, không cần tài khoản."
-      },
-      "open": {
-        "title": "Mở tin gốc",
-        "text": "Phần lớn việc làm được thu thập từ các trang việc làm khác. Chúng tôi dẫn liên kết đến nơi đăng của từng tin."
-      },
-      "apply": {
-        "title": "Ứng tuyển trực tiếp",
-        "text": "Bạn ứng tuyển trên trang đó, gửi đến nhà tuyển dụng hoặc bên môi giới. Với việc do thành viên đăng, bạn cần tài khoản miễn phí."
-      }
+      "who": "Backpacker Portal do {{name}} (mã số doanh nghiệp {{id}}), Cộng hòa Séc, vận hành."
     },
     "areas": {
       "title": "Bạn có thể",
-      "titleAccent": "làm gì ở đây",
-      "jobs": "Việc thời vụ và working holiday, mỗi ngày đều có việc mới.",
-      "market": "Mua bán đồ dùng và xe với những người du lịch khác.",
-      "trips": "Lên kế hoạch cùng bạn bè và đọc trải nghiệm của người khác.",
-      "guides": "Tìm hiểu về visa và việc làm thời vụ trước khi lên đường."
+      "titleAccent": "làm gì ở đây"
     },
     "ai": {
-      "title": "Dùng được với trợ lý AI của bạn",
-      "text": "Kết nối để trợ lý tìm việc và đồ dùng giúp bạn. Miễn phí, không cần tài khoản."
+      "title": "Dùng được với trợ lý AI của bạn"
     },
     "community": {
       "title": "Mới từ cộng đồng",
@@ -713,9 +593,6 @@
     },
     "apply": {
       "coverLetter": "Thư xin việc",
-      "coverLetterHint": "Trình bày kinh nghiệm, kỹ năng và lý do bạn phù hợp.",
-      "coverLetterPlaceholder": "Cho chúng tôi biết vì sao bạn quan tâm đến vị trí này...",
-      "description": "Gửi đơn ứng tuyển cho vị trí này. Hãy nhớ viết thư xin việc chi tiết.",
       "errors": {
         "coverLetterRequired": "Vui lòng nhập thư xin việc",
         "failed": "Ứng tuyển không thành công",
@@ -804,8 +681,7 @@
     "endOfList": "Bạn đã xem hết việc làm hiện có",
     "error": {
       "backToList": "Xem tất cả việc làm",
-      "gone": "Việc này không còn nữa",
-      "goneHint": "Có lẽ vị trí đã đủ người hoặc tin đã hết hạn. Vẫn còn rất nhiều việc khác."
+      "gone": "Việc này không còn nữa"
     },
     "errors": {
       "jobNotFound": "Không tìm thấy tin tuyển dụng",
@@ -835,8 +711,6 @@
     },
     "my": {
       "badge": "Bảng điều khiển của bạn",
-      "description": "Quản lý tin tuyển dụng và đơn ứng tuyển",
-      "empty": "Bạn chưa có tin tuyển dụng nào.",
       "emptyTitle": "Không có tin tuyển dụng",
       "menu": "Tin tuyển dụng của tôi",
       "title": "Tin tuyển dụng của tôi",
@@ -1110,7 +984,6 @@
     },
     "my": {
       "badge": "Chợ của bạn",
-      "description": "Quản lý đồ và xe của bạn trên chợ",
       "empty": "Bạn chưa có tin đăng nào. Hãy đăng tin đầu tiên!",
       "emptyTitle": "Không có tin đăng",
       "title": "Tin của tôi",
@@ -1234,7 +1107,6 @@
       "noListingsWithLocation": "Không có tin đăng nào kèm dữ liệu vị trí",
       "viewDetails": "Xem chi tiết"
     },
-    "subtitle": "Đồ dùng và xe do người du lịch bán",
     "title": "Chợ của dân du lịch bụi",
     "viewToggle": {
       "combined": "Kết hợp",
@@ -1295,22 +1167,19 @@
     "menu": "Menu",
     "messages": "Tin nhắn",
     "myListings": "Tin của tôi",
-    "mySection": "Của tôi",
     "myTravelPlans": "Kế hoạch du lịch của tôi",
     "profile": "Hồ sơ",
     "settings": "Cài đặt",
     "vehicles": "Xe cộ",
     "favorites": "Yêu thích",
     "saved": "Việc đã lưu",
-    "more": "Thêm",
-    "guestNote": "Không cần tài khoản để tìm hay lưu việc làm."
+    "more": "Thêm"
   },
   "profile": {
     "addInterest": "Thêm sở thích",
     "addLanguage": "Thêm ngôn ngữ",
     "basicInfo": "Thông tin cơ bản",
     "bio": "Giới thiệu bản thân",
-    "bioPlaceholder": "Kể về bản thân và những ước mơ du lịch của bạn...",
     "dateOfBirth": "Ngày sinh",
     "displayName": "Tên hiển thị",
     "displayNamePlaceholder": "Tên người khác sẽ thấy",
@@ -1340,7 +1209,6 @@
     "noLanguages": "Chưa thêm ngôn ngữ nào",
     "privacy": "Cài đặt quyền riêng tư",
     "private": "Riêng tư",
-    "profileDescription": "Cho biết bạn là ai, sắp đi đâu và đang tìm gì.",
     "profileInfo": "Thông tin hồ sơ",
     "profileVisibility": "Hiển thị hồ sơ",
     "public": "Công khai",
@@ -1351,7 +1219,6 @@
     "updateSuccess": "Đã cập nhật hồ sơ",
     "uploadProfilePicture": "Nhấp vào biểu tượng để tải ảnh đại diện lên",
     "badge": "Hồ sơ của bạn",
-    "pageDescription": "Quản lý thông tin cá nhân và tùy chọn của bạn",
     "loadError": "Không tải được hồ sơ",
     "notFound": "Không tìm thấy hồ sơ người dùng",
     "usernamePlaceholder": "tennguoidung"
@@ -1430,7 +1297,6 @@
       "error": "Không xóa được kế hoạch du lịch. Vui lòng thử lại.",
       "confirm": "Bạn có chắc muốn xóa kế hoạch du lịch này?"
     },
-    "description": "Kế hoạch chuyến đi mà thành viên đã công khai",
     "duration": "Thời gian",
     "endOfList": "Bạn đã xem hết kế hoạch du lịch",
     "filters": {
@@ -1449,8 +1315,6 @@
     },
     "my": {
       "badge": "Chuyến đi của bạn",
-      "description": "Quản lý kế hoạch du lịch và lịch trình",
-      "empty": "Bạn chưa có kế hoạch du lịch nào.",
       "emptyTitle": "Không có kế hoạch du lịch",
       "title": "Kế hoạch du lịch của tôi"
     },
@@ -1489,7 +1353,6 @@
     "detail": {
       "title": "Kế hoạch du lịch",
       "notFound": "Không tìm thấy kế hoạch.",
-      "description": "Chi tiết và lịch trình chuyến đi",
       "basics": "Thông tin cơ bản",
       "noItems": "Chưa có mục nào."
     },
@@ -1517,7 +1380,6 @@
       "success": "Đã xóa nhật ký du lịch",
       "title": "Xóa nhật ký du lịch?"
     },
-    "description": "Chuyến đi do chính người đi kể lại",
     "detail": {
       "author": "Tác giả",
       "photos": "Ảnh",
@@ -1541,26 +1403,22 @@
       "location": "Địa điểm",
       "locationPlaceholder": "vd: Reykjavik, Iceland",
       "story": "Nội dung",
-      "storyPlaceholder": "Kể về trải nghiệm của bạn...",
       "title": "Tiêu đề",
       "titlePlaceholder": "vd: Chuyến phiêu lưu của tôi ở Iceland",
       "kind": "Bạn viết gì?",
-      "storyHint": "Bạn đã đi đâu và chuyến đi ra sao.",
-      "articleHint": "Lời khuyên cho người khác: cách làm, chi phí và điều nên tránh.",
-      "format": "Bắt đầu dòng bằng ## để tạo tiêu đề hoặc bằng - để tạo danh sách. Liên kết sẽ bấm được.",
+      "format": "## tiêu đề, - danh sách",
       "language": "Ngôn ngữ",
       "addLanguage": "Thêm ngôn ngữ khác (không bắt buộc)",
-      "languageHint": "Người đọc thấy bản bằng ngôn ngữ của họ nếu có.",
       "removeLanguage": "Xóa bản này",
-      "approval": "Chúng tôi đọc trước khi đăng và gửi thông báo cho bạn.",
-      "editWarning": "Sau khi bạn lưu thay đổi, bài sẽ không hiện trên trang cho đến khi chúng tôi duyệt lại.",
+      "approval": "Đăng sau khi được duyệt.",
+      "editWarning": "Bài đã sửa phải được duyệt lại.",
       "send": "Gửi để duyệt",
       "keep": "Chỉ lưu cho tôi"
     },
     "loginToView": "Vui lòng đăng nhập để xem câu chuyện du lịch của bạn",
     "myStories": "Chuyện của tôi",
     "myTravelStories": "Câu chuyện du lịch của tôi",
-    "noStories": "Chưa có câu chuyện du lịch công khai nào. Hãy là người đầu tiên chia sẻ!",
+    "noStories": "Chưa có gì ở đây.",
     "title": "Câu chuyện và bài viết của người du lịch",
     "visibility": {
       "private": "Riêng tư",
@@ -1569,10 +1427,6 @@
     },
     "noLogs": "Không tìm thấy nhật ký du lịch",
     "write": "Viết bài",
-    "invite": {
-      "title": "Bạn biết điều gì có ích cho người khác?",
-      "text": "Hãy viết về một nông trại, một công việc, một cung đường hoặc điều bạn sẽ làm khác đi. Bằng bất kỳ ngôn ngữ nào. Chúng tôi đọc mọi bài trước khi đăng."
-    },
     "kind": {
       "all": "Tất cả",
       "stories": "Câu chuyện",
@@ -1580,9 +1434,9 @@
       "story": "Câu chuyện",
       "article": "Bài viết"
     },
-    "sent": "Cảm ơn bạn. Chúng tôi sẽ đọc và báo cho bạn.",
+    "sent": "Đã gửi để duyệt.",
     "kept": "Đã lưu. Chỉ bạn thấy.",
-    "returned": "Chúng tôi đã gửi lại cho bạn: {{reason}}",
+    "returned": "Trả lại: {{reason}}",
     "readIn": "Đọc bằng",
     "rating": {
       "question": "Bài này có ích không?",
@@ -1636,7 +1490,6 @@
   },
   "user": {
     "myProfile": "Hồ sơ của tôi",
-    "profile": "Hồ sơ người dùng",
     "settings": "Cài đặt",
     "administration": "Quản trị"
   },
@@ -1662,8 +1515,6 @@
     "signUp": "Đăng ký",
     "help": "Trợ giúp",
     "about": "Giới thiệu",
-    "faq": "Câu hỏi thường gặp",
-    "helpCenter": "Trung tâm trợ giúp",
     "feedback": "Gửi phản hồi",
     "placeholder": "Tìm kiếm hoặc chuyển đến…",
     "empty": "Không có kết quả.",
@@ -1689,7 +1540,6 @@
   },
   "newsletter": {
     "title": "Nhận thông báo việc làm",
-    "subtitle": "Việc làm thời vụ và từ xa mới cùng mẹo du lịch, gửi thẳng đến email. Không spam.",
     "placeholder": "ban@email.com",
     "action": "Đăng ký",
     "loading": "…",
@@ -1720,7 +1570,6 @@
     "remove": "Bỏ khỏi yêu thích",
     "add": "Thêm vào yêu thích",
     "title": "Yêu thích",
-    "description": "Tin đăng và tin tuyển dụng bạn đã lưu",
     "badge": "Mục yêu thích của bạn",
     "empty": "Chưa có mục yêu thích",
     "emptyHint": "Nhấn trái tim trên tin đăng hoặc tin tuyển dụng để lưu vào đây.",

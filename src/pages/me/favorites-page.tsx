@@ -87,10 +87,6 @@ const FavoritesPage: React.FC = () => {
 
   return (
     <PageLayout
-      description={t(
-        "favorites.description",
-        "Your saved listings and job offers"
-      )}
       heroBadge={t("favorites.badge", "Your favorites")}
       maxWidth="2xl"
       title={t("favorites.title", "Favorites")}

@@ -1,43 +1,55 @@
+import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/common/page-header";
-import { FAQPageSEO } from "@/components/seo/seo-wrapper";
-import { Card } from "@/components/ui/card";
+import { FaqPageSEO } from "@/components/seo/seo-wrapper";
+import { Button } from "@/components/ui/button";
 
-const FAQPage: React.FC = () => {
+/** What people ask most, in the order they are likely to ask it. */
+const QUESTIONS = [
+  "account",
+  "price",
+  "apply",
+  "contribute",
+  "deal",
+  "agent",
+  "phone",
+  "languages",
+  "password",
+  "remove",
+] as const;
+
+const FaqPage: React.FC = () => {
   const { t } = useTranslation();
-
-  const items = [
-    [t("faq.general.whatIs"), t("faq.general.whatIsAnswer")],
-    [t("faq.general.howToUse"), t("faq.general.howToUseAnswer")],
-    [t("faq.general.safety"), t("faq.general.securityAnswer")],
-    [t("faq.future.languages"), t("faq.future.languagesAnswer")],
-    [t("faq.future.mobileApp"), t("faq.future.mobileAppAnswer")],
-  ];
-
   return (
-    <FAQPageSEO>
-      <div>
-        <PageHeader
-          description={t("faq.page.subtitle")}
-          title={t("faq.page.heading")}
-        />
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <div className="grid gap-3 sm:gap-6 md:grid-cols-2">
-            {items.map(([question, answer]) => (
-              <Card className="gap-2 px-4 sm:px-6" key={question}>
-                <h2 className="font-semibold text-foreground text-lg">
-                  {question}
-                </h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  {answer}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </div>
+    <FaqPageSEO>
+      <PageHeader title={t("faq.heading")} />
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+        <dl className="max-w-3xl divide-y divide-border">
+          {QUESTIONS.map((id) => (
+            <div className="py-4" key={id}>
+              <dt className="font-semibold text-foreground">
+                {t(`faq.items.${id}.question`)}
+              </dt>
+              <dd className="mt-1 text-muted-foreground">
+                {t(`faq.items.${id}.answer`)}
+                {id === "agent" && (
+                  <Link
+                    className="ml-1 text-primary underline underline-offset-2"
+                    to="/ai"
+                  >
+                    {t("homepage.ai.title")}
+                  </Link>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <Button asChild className="mt-4">
+          <Link to="/info/contact">{t("footer.about.contact")}</Link>
+        </Button>
       </div>
-    </FAQPageSEO>
+    </FaqPageSEO>
   );
 };
 
-export default FAQPage;
+export default FaqPage;

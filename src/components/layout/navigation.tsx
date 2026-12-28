@@ -30,11 +30,14 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
 
   const main = useMainAreas();
   const more = [
-    { to: "/saved", label: t("navigation.saved", "Saved") },
+    // Members have the same jobs under Favorites in their own menu.
+    ...(currentUser
+      ? []
+      : [{ to: "/saved", label: t("navigation.saved", "Saved") }]),
     ...(canAccessCommunity(currentUser)
       ? [{ to: "/community", label: t("navigation.community", "Community") }]
       : []),
-    { to: "/info/help", label: t("footer.about.help", "Help") },
+    { to: "/faq", label: t("faq.heading") },
     { to: "/info/about", label: t("footer.about.aboutUs", "About Us") },
   ] as const;
   const moreActive = more.some(({ to }) => pathname.startsWith(to));

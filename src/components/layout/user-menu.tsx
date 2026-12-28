@@ -8,7 +8,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -49,14 +48,18 @@ export function UserMenu({ onLogout }: { onLogout: () => void }) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
-        <DropdownMenuLabel>
-          <p className="truncate font-medium text-foreground">
-            {name || t("user.profile")}
-          </p>
-          <p className="truncate font-normal text-muted-foreground">
-            {currentUser.email}
-          </p>
-        </DropdownMenuLabel>
+        <DropdownMenuItem asChild>
+          <Link to="/me/profile">
+            <span className="min-w-0">
+              <span className="block truncate font-medium text-foreground">
+                {name || currentUser.email}
+              </span>
+              <span className="block text-muted-foreground">
+                {t("user.myProfile", "My Profile")}
+              </span>
+            </span>
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         {links.map(({ to, Icon, label }) => (
           <DropdownMenuItem asChild key={to}>

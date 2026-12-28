@@ -246,15 +246,9 @@ export function getCommandGroups(
       },
       {
         id: "faq",
-        label: t("commandPalette.faq", "FAQ"),
+        label: t("faq.heading", "FAQ"),
         icon: CircleHelp,
         to: "/faq",
-      },
-      {
-        id: "help-center",
-        label: t("commandPalette.helpCenter", "Help center"),
-        icon: CircleHelp,
-        to: "/info/help",
       },
       {
         id: "feedback",

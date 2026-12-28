@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { DataNote } from "@/components/common/data-note";
 import { useAppForm } from "@/components/forms/form-context";
 import { getAuthErrorMessage } from "./auth-error-messages";
-import { AuthDescription, AuthTitle } from "./auth-heading";
+import { AuthTitle } from "./auth-heading";
 import { CaptchaSlot } from "./captcha-slot";
 
 type LoginFormProps = {
@@ -125,9 +125,6 @@ const LoginForm: React.FC<LoginFormProps> = ({
         <AuthTitle className="font-bold text-2xl text-primary">
           {t("auth.signIn")}
         </AuthTitle>
-        <AuthDescription className="mt-2 text-primary text-sm">
-          {t("auth.signInDescription")}
-        </AuthDescription>
       </div>
 
       {error && (

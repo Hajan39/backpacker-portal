@@ -5,7 +5,6 @@ import { PageLayout } from "@/components/common/page-layout";
 import { AreaLinks } from "@/components/layout/area-links";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import {
   GUIDES,
   guideAlternates,
@@ -29,11 +28,7 @@ const GuidesPage: React.FC = () => {
     );
   }
   return (
-    <PageLayout
-      description={text(LABELS.intro)}
-      maxWidth="lg"
-      title={text(LABELS.index)}
-    >
+    <PageLayout maxWidth="lg" title={text(LABELS.index)}>
       <SEOHead
         alternates={ALTERNATES}
         description={text(LABELS.intro)}
@@ -57,20 +52,14 @@ const GuidesPage: React.FC = () => {
           </li>
         ))}
       </ul>
-      <Card className="mt-8 gap-3 p-5">
-        <h2 className="font-semibold text-foreground text-lg">
-          {t("share.title")}
-        </h2>
-        <p>{t("share.text")}</p>
-        <div className="flex flex-wrap gap-3">
-          <Button asChild>
-            <Link to="/travel-logs/create">{t("share.story")}</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link to="/questions/ask">{t("ask")}</Link>
-          </Button>
-        </div>
-      </Card>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Button asChild>
+          <Link to="/travel-logs/create">{t("share.story")}</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link to="/questions/ask">{t("ask")}</Link>
+        </Button>
+      </div>
       <OwnBook language={language} />
       <p className="mt-8 text-muted-foreground text-sm">
         {text(LABELS.disclaimer)}

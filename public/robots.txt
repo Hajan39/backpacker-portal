@@ -15,7 +15,6 @@ Allow: /travel-logs
 Allow: /community
 Allow: /info/about
 Allow: /info/contact
-Allow: /info/help
 Allow: /faq
 Allow: /feedback
 Allow: /legal/privacy-policy

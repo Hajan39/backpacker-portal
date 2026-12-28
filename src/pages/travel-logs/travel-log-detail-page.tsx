@@ -9,7 +9,6 @@ import { TravelLogDetailSEO } from "@/components/seo/seo-wrapper";
 import { StoryRating } from "@/components/travel-logs/story-rating";
 import { ReturnedNote, StoryState } from "@/components/travel-logs/story-state";
 import { StoryText } from "@/components/travel-logs/story-text";
-import { WriteInvite } from "@/components/travel-logs/write-invite";
 import { ReportButton } from "@/components/trust/report-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -223,7 +222,9 @@ const TravelLogDetailPage: React.FC = () => {
             )}
           </div>
         </Card>
-        <WriteInvite className="mt-8" />
+        <Button asChild className="mt-6" variant="outline">
+          <Link to="/travel-logs/create">{t("travelLogs.write")}</Link>
+        </Button>
       </PageLayout>
     </TravelLogDetailSEO>
   );

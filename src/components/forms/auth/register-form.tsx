@@ -153,9 +153,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <AuthTitle className="font-bold text-2xl text-foreground">
           {t("auth.signUp")}
         </AuthTitle>
-        <AuthDescription className="mt-2 text-muted-foreground text-sm">
-          {t("auth.signUpDescription")}
-        </AuthDescription>
       </div>
 
       <InviteWelcome />

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 export type EmptyStateProps = {
   icon: LucideIcon;
   title: string;
-  description: string;
+  description?: string;
   action?: {
     label: string;
     onClick: () => void;
@@ -26,9 +26,11 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       <Icon aria-hidden="true" className="size-6" />
     </div>
     <h3 className="mb-1 font-semibold text-foreground text-lg">{title}</h3>
-    <p className="mx-auto max-w-md text-muted-foreground text-sm">
-      {description}
-    </p>
+    {description && (
+      <p className="mx-auto max-w-md text-muted-foreground text-sm">
+        {description}
+      </p>
+    )}
     {action && (
       <Button className="mt-4" onClick={action.onClick}>
         {action.label}

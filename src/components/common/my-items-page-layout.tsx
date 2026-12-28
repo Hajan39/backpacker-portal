@@ -19,7 +19,6 @@ type MyItemsPageLayoutProps = {
   isEmpty: boolean;
   emptyIcon: React.ComponentType<{ className?: string }>;
   emptyTitle: string;
-  emptyDescription: string;
   children: React.ReactNode;
   // PageLayout hero props
   heroBadge?: string;
@@ -36,7 +35,6 @@ export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
   isEmpty,
   emptyIcon,
   emptyTitle,
-  emptyDescription,
   children,
   heroBadge,
 }) => {
@@ -77,7 +75,6 @@ export const MyItemsPageLayout: React.FC<MyItemsPageLayoutProps> = ({
               label: createLabel,
               onClick: onCreateClick,
             }}
-            description={emptyDescription}
             icon={emptyIcon as LucideIcon}
             title={emptyTitle}
           />

@@ -1,34 +1,12 @@
 {
   "about": {
     "features": {
-      "community": {
-        "description": "Otázky k místům, plány cest a zážitky, které píšou členové.",
-        "title": "Komunita cestovatelů"
-      },
-      "jobs": {
-        "description": "Sezónní a working holiday práce podle země, oboru a toho, co nabízí.",
-        "title": "Práce po celém světě"
-      },
       "safety": {
-        "title": "Bezpečnost a důvěra",
         "sourcesDescription": "Pracovní nabídky přebíráme z veřejných zdrojů a od členů a jednotlivě je neověřujeme."
-      },
-      "vehicles": {
-        "title": "Vozidla pro cestovatele",
-        "buySellDescription": "Auta, dodávky a vybavení, které prodávají členové."
       }
     },
     "hero": {
-      "description": "Prohlížet můžete bez účtu. Většina nabídek práce pochází z jiných webů a vždy odkazujeme na originál.",
-      "subtitle": "Práce, vybavení a auta pro lidi na working holiday",
-      "title": "BackpackerPortal"
-    },
-    "mission": {
-      "description": "Největší část webu tvoří nabídky práce. Členové přidávají inzeráty, jízdy a odpovědi na otázky ostatních.",
-      "title": "Co tu najdete"
-    },
-    "story": {
-      "title": "Kdo web provozuje"
+      "description": "Prohlížet můžete bez účtu. Většina nabídek práce pochází z jiných webů a vždy odkazujeme na originál."
     }
   },
   "applications": {
@@ -36,8 +14,7 @@
       "badge": "Vaše přihlášky"
     },
     "myApplications": {
-      "description": "Sledujte všechny své přihlášky na práci na jednom místě",
-      "empty": "Zatím jste se nepřihlásili na žádnou práci. Projděte si nabídky práce a začněte!",
+      "empty": "Zatím žádné přihlášky.",
       "loginRequired": "Pro zobrazení přihlášek musíte být přihlášeni",
       "title": "Moje přihlášky"
     }
@@ -85,19 +62,15 @@
     "passwordsDoNotMatch": "Hesla se neshodují",
     "refreshStatus": "Obnovit stav",
     "register": "Registrace",
-    "registrationInfo": "Registrace je zdarma a trvá jen pár minut",
     "remainingAttempts": "Zbývající pokusy: {{count}}",
     "required": "Je potřeba se přihlásit",
     "resendVerificationEmail": "Znovu odeslat e-mail",
     "sendResetEmail": "Poslat e-mail pro obnovení",
     "setNewPassword": "Nastavení nového hesla",
-    "setNewPasswordDescription": "Zadejte níže své nové heslo.",
     "signIn": "Přihlášení",
-    "signInDescription": "Po přihlášení můžete ukládat nabídky, psát členům a přidávat inzeráty.",
     "signInWithGoogle": "Pokračovat s Google",
     "signOut": "Odhlášení",
     "signUp": "Registrace",
-    "signUpDescription": "S účtem si můžete ukládat nabídky, psát členům a přidávat vlastní inzeráty.",
     "tooManyAttempts": "Příliš mnoho pokusů o přihlášení. Zkuste to prosím později.",
     "tryAgainIn": "Zkuste to znovu za {{time}}",
     "updatePassword": "Změnit heslo",
@@ -188,7 +161,6 @@
     }
   },
   "community": {
-    "description": "Spojte se s dalšími cestovateli",
     "endOfList": "To jsou všichni cestovatelé v komunitě",
     "filters": {
       "languages": "Jazyky",
@@ -240,14 +212,13 @@
       "send": "Odeslat zprávu",
       "subject": "Předmět",
       "subjectPlaceholder": "O čem se chcete bavit?",
-      "successMessage": "Děkujeme, že jste nás kontaktovali! Odpovíme vám do 24–48 hodin.",
+      "successMessage": "Zpráva je odeslaná.",
       "title": "Napište nám",
       "errorMessage": "Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo nám napište e-mail.",
       "dataNote": "Co sem napíšete, použijeme jen k odpovědi."
     },
     "hero": {
       "badge": "Kontakt",
-      "subtitle": "Máte otázky? Rádi vám pomůžeme!",
       "title": "Spojte se s námi"
     },
     "info": {
@@ -392,23 +363,48 @@
     "pushFailed": "Upozornění se nepodařilo zapnout ani vypnout. Zkontrolujte připojení a zkuste to znovu."
   },
   "faq": {
-    "future": {
-      "languages": "Jaké jazyky podporujete?",
-      "languagesAnswer": "Web je dostupný v 16 jazycích. Angličtinu a češtinu píšeme sami, ostatní jazyky jsou přeložené strojově, takže nám dejte vědět, když něco nesedí.",
-      "mobileApp": "Bude mobilní aplikace?",
-      "mobileAppAnswer": "V obchodech s aplikacemi nás nenajdete. Web si ale můžete z prohlížeče přidat na plochu telefonu a otevírá se jako aplikace."
-    },
-    "general": {
-      "howToUse": "Jak používat platformu?",
-      "howToUseAnswer": "Nabídky práce a inzeráty si můžete prohlížet hned, i bez účtu. Když chcete někomu napsat nebo něco přidat, zaregistrujte se a vyplňte profil.",
-      "safety": "Je platforma bezpečná?",
-      "whatIs": "Co je Backpacker Portal?",
-      "whatIsAnswer": "Backpacker Portal je web pro lidi na cestách. Najdete tu sezónní práci, vybavení a auta z druhé ruky, spolujízdy a rady ostatních cestovatelů.",
-      "securityAnswer": "Přihlášení zajišťuje Supabase Auth, data se přenášejí šifrovaně a souhlas s cookies máte pod kontrolou."
-    },
-    "page": {
-      "subtitle": "Odpovědi na časté dotazy",
-      "heading": "Časté dotazy"
+    "heading": "Časté dotazy",
+    "items": {
+      "account": {
+        "question": "Potřebuju účet?",
+        "answer": "Na prohlížení ne. K vložení inzerátu, psaní a zprávám ano, je zdarma."
+      },
+      "price": {
+        "question": "Kolik stojí inzerát?",
+        "answer": "Nic. Zdarma jsou i nabídky práce."
+      },
+      "contribute": {
+        "question": "Jak můžu přispět?",
+        "answer": "Napište příběh nebo článek, odpovězte na otázku nebo přidejte tip pod průvodce. Příspěvky před zveřejněním schvalujeme."
+      },
+      "agent": {
+        "question": "Můžu připojit svého AI asistenta?",
+        "answer": "Ano. Pak tu umí hledat práci a vybavení."
+      },
+      "remove": {
+        "question": "Jak smažu účet?",
+        "answer": "Otevřete svůj profil a dole zvolte Smazat účet."
+      },
+      "apply": {
+        "answer": "Otevřete nabídku a zvolte tlačítko pro odpověď. Převzaté nabídky pokračují na původním webu. Na nabídku od člena odpovíte přímo tady, s účtem zdarma.",
+        "question": "Jak se přihlásit na práci?"
+      },
+      "deal": {
+        "answer": "Ano, členové tu kupují a prodávají vozidla. Dohoda i platba jsou mezi vámi a druhou stranou, proto si vozidlo a doklady nejdřív prohlédněte.",
+        "question": "Můžu tu koupit nebo prodat auto?"
+      },
+      "password": {
+        "question": "Jak změnit heslo?",
+        "answer": "Odhlaste se, otevřete přihlášení, zvolte „Zapomenuté heslo“ a použijte odkaz, který vám pošleme e-mailem."
+      },
+      "phone": {
+        "question": "Bude mobilní aplikace?",
+        "answer": "V obchodech s aplikacemi nás nenajdete. Web si ale můžete z prohlížeče přidat na plochu telefonu a otevírá se jako aplikace."
+      },
+      "languages": {
+        "question": "Jaké jazyky podporujete?",
+        "answer": "Web je dostupný v 16 jazycích. Angličtinu a češtinu píšeme sami, ostatní jazyky jsou přeložené strojově, takže nám dejte vědět, když něco nesedí."
+      }
     }
   },
   "feedback": {
@@ -432,7 +428,6 @@
     "loadError": "Nepodařilo se načíst zpětnou vazbu",
     "noFeedback": "Nebyla nalezena žádná zpětná vazba",
     "noFeedbackDescription": "Zkuste upravit vyhledávání nebo filtry",
-    "pageDescription": "Pošlete nám nápad, nahlaste chybu nebo se zeptejte. Podle toho vybíráme, co uděláme dřív.",
     "pageTitle": "Zpětná vazba",
     "priorities": {
       "critical": "Kritická",
@@ -462,7 +457,6 @@
     "submittedBy": "Odeslal",
     "submitting": "Odesílání...",
     "submitTitle": "Odeslat zpětnou vazbu",
-    "successMessage": "Děkujeme za pomoc při vylepšování BackpackerPortal!",
     "successTitle": "Zpětná vazba odeslána!",
     "tags": "Štítky",
     "tagsHelp": "Podle štítků se zpětná vazba lépe hledá",
@@ -490,11 +484,9 @@
     "about": {
       "aboutUs": "O nás",
       "contact": "Kontakt",
-      "help": "Nápověda",
       "title": "O nás"
     },
     "company": {
-      "description": "Sezónní a working holiday práce pro cestovatele.",
       "title": "BackpackerPortal"
     },
     "copyright": "Všechna práva vyhrazena.",
@@ -534,110 +526,18 @@
       }
     }
   },
-  "help": {
-    "categories": {
-      "account": {
-        "description": "Správa profilu a nastavení",
-        "title": "Účet a nastavení"
-      },
-      "communication": {
-        "description": "Zprávy a notifikace",
-        "title": "Komunikace"
-      },
-      "community": {
-        "description": "Spojení s ostatními cestovateli",
-        "title": "Komunita"
-      },
-      "gettingStarted": {
-        "description": "Základní informace o používání platformy",
-        "title": "Začínáme"
-      },
-      "jobs": {
-        "description": "Jak najít a získat práci",
-        "title": "Práce"
-      },
-      "vehicles": {
-        "title": "Vozidla",
-        "buySellDescription": "Nákup a prodej vozidel"
-      }
-    },
-    "contact": {
-      "button": "Kontaktovat podporu",
-      "description": "Náš tým podpory je tu pro vás. Kontaktujte nás a rádi vám pomůžeme.",
-      "title": "Nenašli jste odpověď?"
-    },
-    "faq": {
-      "communityJoin": {
-        "question": "Jak se připojit ke komunitě?",
-        "memberAnswer": "Zaregistrujte se a vyplňte profil. Komunita je adresář členů a komukoli z nich můžete poslat přímou zprávu."
-      },
-      "howToStart": {
-        "answer": "Nabídky práce a inzeráty si můžete prohlížet hned, i bez účtu. Když chcete někomu napsat nebo něco přidat, zaregistrujte se a vyplňte profil.",
-        "question": "Jak začít používat BackpackerPortal?"
-      },
-      "jobApplication": {
-        "answer": "Otevřete nabídku a zvolte tlačítko pro odpověď. Převzaté nabídky pokračují na původním webu. Na nabídku od člena odpovíte přímo tady, s účtem zdarma.",
-        "question": "Jak se přihlásit na práci?"
-      },
-      "jobSearch": {
-        "answer": "Hledejte podle místa, druhu práce a výhod, třeba ubytování, v seznamu nebo na mapě.",
-        "question": "Jak najít práci v zahraničí?"
-      },
-      "messaging": {
-        "answer": "Přejděte na profil uživatele a použijte tlačítko „Poslat zprávu“ nebo jděte do sekce Zprávy.",
-        "question": "Jak poslat zprávu jinému uživateli?"
-      },
-      "passwordChange": {
-        "question": "Jak změnit heslo?",
-        "resetAnswer": "Odhlaste se, otevřete přihlášení, zvolte „Zapomenuté heslo“ a použijte odkaz, který vám pošleme e-mailem."
-      },
-      "profileEdit": {
-        "answer": "Otevřete v menu Profil a zvolte tlačítko pro úpravu.",
-        "question": "Jak upravit můj profil?"
-      },
-      "registration": {
-        "answer": "Ano, registrace je zdarma.",
-        "question": "Je registrace zdarma?"
-      },
-      "vehiclePurchase": {
-        "answer": "Ano, členové tu kupují a prodávají vozidla. Dohoda i platba jsou mezi vámi a druhou stranou, proto si vozidlo a doklady nejdřív prohlédněte.",
-        "question": "Můžu si koupit vozidlo přes platformu?"
-      }
-    },
-    "guides": {
-      "jobSearch": {
-        "description": "Tipy a triky pro efektivní hledání práce v zahraničí.",
-        "title": "Průvodce hledáním práce"
-      },
-      "safety": {
-        "description": "Důležité informace o bezpečnosti při práci a cestování v zahraničí.",
-        "title": "Bezpečnost při cestování"
-      },
-      "title": "Uživatelské průvodce"
-    },
-    "hero": {
-      "subtitle": "Odpovědi na otázky o tom, jak BackpackerPortal funguje",
-      "title": "Jak vám můžeme pomoci?"
-    },
-    "search": {
-      "placeholder": "Hledat v nápovědě..."
-    }
-  },
   "homepage": {
     "categories": {
       "agriculture": "Práce na farmě"
     },
     "finalCta": {
       "action": "Vytvořit účet zdarma",
-      "heading": "Zaujala vás nějaká nabídka?",
       "text": "S bezplatným účtem budete mít uložené nabídky na všech zařízeních."
     },
     "hero": {
-      "headline": "Práce, cestování a život v zahraničí.",
-      "headlineAccent": "Na jednom místě.",
+      "headline": "Working holiday: práce, vybavení a spolujízdy",
       "searchButton": "Hledat práci",
       "searchLabel": "Hledat práci",
-      "subline": "Sezónní práce, vybavení z druhé ruky a spolujízdy pro lidi na working holiday. A když si nevíte rady, zeptáte se někoho, kdo to tam zná.",
       "keywordPlaceholder": "Pozice, firma nebo místo",
       "shortcuts": "Rychlá hledání"
     },
@@ -652,37 +552,17 @@
     },
     "guides": {
       "title": "Průvodci working holiday",
-      "text": "Než vyrazíte, přečtěte si o vízech a sezónní práci.",
       "all": "Všichni průvodci"
     },
     "how": {
-      "title": "Jak to",
-      "titleAccent": "funguje",
-      "who": "Backpacker Portal provozuje {{name}} (IČO {{id}}), Česká republika.",
-      "search": {
-        "title": "Vyhledejte",
-        "text": "Filtrujte podle země, oboru a toho, co práce nabízí. Zdarma a bez účtu."
-      },
-      "open": {
-        "title": "Otevřete původní inzerát",
-        "text": "Většinu nabídek sbíráme z jiných pracovních webů. U každé najdete odkaz na původní inzerát."
-      },
-      "apply": {
-        "title": "Odpovězte přímo",
-        "text": "Odpovídáte na daném webu, zaměstnavateli nebo agentuře. Na nabídky od členů portálu potřebujete bezplatný účet."
-      }
+      "who": "Backpacker Portal provozuje {{name}} (IČO {{id}}), Česká republika."
     },
     "areas": {
       "title": "Co tu",
-      "titleAccent": "najdete",
-      "jobs": "Sezónní a working holiday práce, každý den nové nabídky.",
-      "market": "Kupujte a prodávejte vybavení a auta mezi cestovateli.",
-      "trips": "Naplánujte cestu s přáteli a čtěte, co zažili ostatní.",
-      "guides": "Než vyrazíte, přečtěte si o vízech a sezónní práci."
+      "titleAccent": "najdete"
     },
     "ai": {
-      "title": "Funguje s vaším AI asistentem",
-      "text": "Připojte si ho a může za vás hledat práci i vybavení. Zdarma a bez účtu."
+      "title": "Funguje s vaším AI asistentem"
     },
     "community": {
       "title": "Co je nového od lidí",
@@ -713,9 +593,6 @@
     },
     "apply": {
       "coverLetter": "Motivační dopis",
-      "coverLetterHint": "Popište své zkušenosti a dovednosti a proč se na tuto pozici hodíte.",
-      "coverLetterPlaceholder": "Řekněte nám, proč vás tato pozice zajímá...",
-      "description": "Odešlete svou přihlášku na tuto pozici. Nezapomeňte připojit podrobný motivační dopis.",
       "errors": {
         "coverLetterRequired": "Motivační dopis je povinný",
         "failed": "Nepodařilo se přihlásit na práci",
@@ -804,8 +681,7 @@
     "endOfList": "To jsou všechny dostupné práce",
     "error": {
       "backToList": "Procházet všechny nabídky",
-      "gone": "Tato nabídka už není dostupná",
-      "goneHint": "Nejspíš je obsazená nebo vypršela. Volných míst je ale spousta."
+      "gone": "Tato nabídka už není dostupná"
     },
     "errors": {
       "jobNotFound": "Pracovní nabídka nebyla nalezena",
@@ -835,8 +711,6 @@
     },
     "my": {
       "badge": "Váš přehled",
-      "description": "Spravujte své nabídky práce a přihlášky",
-      "empty": "Zatím nemáte žádné nabídky práce.",
       "emptyTitle": "Žádné nabídky práce",
       "menu": "Moje nabídky práce",
       "title": "Moje nabídky práce",
@@ -1113,7 +987,6 @@
     },
     "my": {
       "badge": "Vaše tržiště",
-      "description": "Spravujte své položky a vozidla na tržišti",
       "empty": "Zatím nemáte žádné inzeráty. Vytvořte svůj první inzerát!",
       "emptyTitle": "Žádné inzeráty",
       "title": "Moje inzeráty",
@@ -1237,7 +1110,6 @@
       "noListingsWithLocation": "Na mapě není žádný inzerát",
       "viewDetails": "Zobrazit detail"
     },
-    "subtitle": "Vybavení a auta, která prodávají cestovatelé",
     "title": "Tržiště backpackerů",
     "viewToggle": {
       "combined": "Kombinovaný",
@@ -1298,15 +1170,13 @@
     "menu": "Menu",
     "messages": "Zprávy",
     "myListings": "Moje inzeráty",
-    "mySection": "Moje",
     "myTravelPlans": "Moje plány cest",
     "profile": "Profil",
     "settings": "Nastavení",
     "vehicles": "Vozidla",
     "favorites": "Oblíbené",
     "saved": "Uložené nabídky",
-    "more": "Více",
-    "guestNote": "Hledat a ukládat nabídky můžete i bez účtu."
+    "more": "Více"
   },
   "privacy": {
     "contact": {
@@ -1555,7 +1425,6 @@
     "addLanguage": "Přidat jazyk",
     "basicInfo": "Základní informace",
     "bio": "O mně",
-    "bioPlaceholder": "Řekněte nám o sobě a svých cestovatelských snech...",
     "dateOfBirth": "Datum narození",
     "displayName": "Zobrazované jméno",
     "displayNamePlaceholder": "Jak vás uvidí ostatní",
@@ -1585,7 +1454,6 @@
     "noLanguages": "Zatím nebyly přidány žádné jazyky",
     "privacy": "Nastavení soukromí",
     "private": "Soukromý",
-    "profileDescription": "Napište, kdo jste, kam máte namířeno a co hledáte.",
     "profileInfo": "Informace o profilu",
     "profileVisibility": "Viditelnost profilu",
     "public": "Veřejný",
@@ -1596,7 +1464,6 @@
     "updateSuccess": "Profil byl úspěšně aktualizován",
     "uploadProfilePicture": "Klikněte na ikonu pro nahrání profilového obrázku",
     "badge": "Váš profil",
-    "pageDescription": "Spravujte své osobní údaje a předvolby",
     "loadError": "Nepodařilo se načíst profil",
     "notFound": "Profil uživatele nebyl nalezen",
     "usernamePlaceholder": "uzivatel"
@@ -1834,7 +1701,6 @@
       "error": "Nepodařilo se smazat cestovní plán. Zkuste to prosím znovu.",
       "confirm": "Opravdu chcete tento cestovní plán smazat?"
     },
-    "description": "Plány cest, které členové zveřejnili",
     "duration": "Doba trvání",
     "endOfList": "To jsou všechny cestovní plány",
     "filters": {
@@ -1853,8 +1719,6 @@
     },
     "my": {
       "badge": "Vaše cesty",
-      "description": "Spravujte své plány cest a itineráře",
-      "empty": "Zatím nemáte žádné cestovní plány.",
       "emptyTitle": "Žádné cestovní plány",
       "title": "Moje plány cest"
     },
@@ -1893,7 +1757,6 @@
     "detail": {
       "title": "Cestovní plán",
       "notFound": "Plán nebyl nalezen.",
-      "description": "Podrobnosti o cestě a itinerář",
       "basics": "Základní údaje",
       "noItems": "Žádné položky."
     },
@@ -1924,7 +1787,6 @@
       "success": "Cestovatelský příběh byl úspěšně smazán",
       "title": "Smazat cestovatelský příběh?"
     },
-    "description": "Cesty popsané lidmi, kteří je projeli",
     "detail": {
       "author": "Autor",
       "photos": "Fotografie",
@@ -1948,26 +1810,22 @@
       "location": "Místo",
       "locationPlaceholder": "např. Praha, Česko",
       "story": "Text",
-      "storyPlaceholder": "Napište svůj cestovatelský příběh...",
       "title": "Název",
       "titlePlaceholder": "např. Můj týden v Praze",
       "kind": "Co píšete?",
-      "storyHint": "Kde jste byli a jaké to bylo.",
-      "articleHint": "Rady pro ostatní: jak něco zařídit, kolik to stojí a na co si dát pozor.",
-      "format": "Řádek začínající ## bude nadpis, řádek začínající - položka seznamu. Na odkazy půjde kliknout.",
+      "format": "## nadpis, - seznam",
       "language": "Jazyk",
       "addLanguage": "Přidat další jazyk (nepovinné)",
-      "languageHint": "Čtenáři uvidí verzi ve svém jazyce, pokud existuje.",
       "removeLanguage": "Odebrat tuto verzi",
-      "approval": "Před zveřejněním si text přečteme a pošleme vám oznámení.",
-      "editWarning": "Po uložení změny text z webu zmizí, dokud ho znovu neschválíme.",
+      "approval": "Zveřejníme po schválení.",
+      "editWarning": "Změněný text musíme znovu schválit.",
       "send": "Odeslat ke schválení",
       "keep": "Uložit jen pro mě"
     },
     "loginToView": "Své příběhy uvidíte po přihlášení",
     "myStories": "Mé příběhy",
     "myTravelStories": "Mé cestovatelské příběhy",
-    "noStories": "Zatím žádné veřejné příběhy. Buďte první, kdo se podělí!",
+    "noStories": "Zatím tu nic není.",
     "title": "Příběhy a články od cestovatelů",
     "visibility": {
       "private": "Soukromé",
@@ -1976,10 +1834,6 @@
     },
     "noLogs": "Žádné příběhy nenalezeny",
     "write": "Napsat příspěvek",
-    "invite": {
-      "title": "Víte něco, co se bude hodit ostatním?",
-      "text": "Napište o farmě, práci, cestě nebo o tom, co byste příště udělali jinak. V jakémkoli jazyce. Všechno před zveřejněním čteme."
-    },
     "kind": {
       "all": "Vše",
       "stories": "Příběhy",
@@ -1987,9 +1841,9 @@
       "story": "Příběh",
       "article": "Článek"
     },
-    "sent": "Děkujeme. Přečteme si to a dáme vám vědět.",
+    "sent": "Odesláno ke schválení.",
     "kept": "Uloženo. Vidíte to jen vy.",
-    "returned": "Vrátili jsme vám to: {{reason}}",
+    "returned": "Vráceno: {{reason}}",
     "readIn": "Číst v jazyce",
     "rating": {
       "question": "Bylo to užitečné?",
@@ -2043,7 +1897,6 @@
   },
   "user": {
     "myProfile": "Můj profil",
-    "profile": "Uživatelský profil",
     "settings": "Nastavení",
     "administration": "Administrace"
   },
@@ -2069,8 +1922,6 @@
     "signUp": "Registrovat",
     "help": "Nápověda",
     "about": "O nás",
-    "faq": "Časté dotazy",
-    "helpCenter": "Centrum nápovědy",
     "feedback": "Poslat zpětnou vazbu",
     "placeholder": "Hledejte nebo přejděte…",
     "empty": "Nic nenalezeno.",
@@ -2096,7 +1947,6 @@
   },
   "newsletter": {
     "title": "Odběr nabídek práce",
-    "subtitle": "Nové nabídky sezónní práce i práce na dálku a tipy na cesty přímo do e-mailu. Žádný spam.",
     "placeholder": "vas@email.cz",
     "action": "Odebírat",
     "loading": "…",
@@ -2127,7 +1977,6 @@
     "remove": "Odebrat z oblíbených",
     "add": "Přidat do oblíbených",
     "title": "Oblíbené",
-    "description": "Vaše uložené inzeráty a pracovní nabídky",
     "badge": "Vaše oblíbené",
     "empty": "Zatím žádné oblíbené",
     "emptyHint": "Klikněte na srdíčko u inzerátu nebo pracovní nabídky.",

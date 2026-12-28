@@ -41,12 +41,7 @@ export const PAGE_TITLES = {
   "/faq": {
     title: "Frequently asked questions",
     description:
-      "How the site works, safety, languages and the app for your phone.",
-  },
-  "/info/help": {
-    title: "Help",
-    description:
-      "How to find a job, sell gear, plan a trip and set up your account.",
+      "Accounts, the price of an advert, how to contribute, AI assistants and the app for your phone.",
   },
   "/legal/privacy-policy": {
     title: "Privacy policy",

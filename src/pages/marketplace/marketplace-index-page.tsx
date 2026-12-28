@@ -38,10 +38,6 @@ const MarketplaceIndexPage: React.FC = () => {
   return (
     <MarketplacePageSEO>
       <MainPageLayout
-        description={t(
-          "marketplace.subtitle",
-          "Gear and vehicles sold by travellers"
-        )}
         title={t("marketplace.title", "Backpacker Marketplace")}
         useHeroMode={true}
         usePageLayout={false}

@@ -97,14 +97,10 @@ export function ApplyJobForm({
           onChange={(e) =>
             setFormData({ ...formData, cover_letter: e.target.value })
           }
-          placeholder={t("jobs.apply.coverLetterPlaceholder")}
           required
           rows={8}
           value={formData.cover_letter || ""}
         />
-        <p className="mt-1 text-muted-foreground text-xs">
-          {t("jobs.apply.coverLetterHint")}
-        </p>
       </div>
 
       {/* Resume URL */}

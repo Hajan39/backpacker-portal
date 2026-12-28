@@ -435,17 +435,8 @@ Detail nabídky je veřejný. Importované nabídky se vyřizují externím odka
 
 ### 10.3 FAQ
 - [ ] Navigovat na /faq
-- [ ] Ověřit zobrazení FAQ kategorií
-- [ ] Kliknout na otázku
-- [ ] Ověřit expand odpovědi
-- [ ] Vyhledat FAQ
-- [ ] Ověřit filtrované výsledky
-
-### 10.4 Help center
-- [ ] Navigovat na /info/help
-- [ ] Procházet help články
-- [ ] Vyhledat help topic
-- [ ] Ověřit zobrazení relevantních článků
+- [ ] Ověřit otázky a odkazy na AI asistenta a kontakt
+- [ ] Ověřit, že /info/help vede na /faq
 
 ---
 

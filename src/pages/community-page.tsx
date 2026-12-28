@@ -203,10 +203,6 @@ const CommunityPage: React.FC = () => {
     <CommunityPageSEO>
       <MainPageLayout
         activeFilters={activeFilters}
-        description={t(
-          "community.description",
-          "Connect with fellow travelers from around the world"
-        )}
         error={
           isError
             ? (error as Error)?.message || t("community.error.loadFailed")

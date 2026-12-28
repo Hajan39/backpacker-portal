@@ -12,14 +12,13 @@
   "ask": "Frage stellen",
   "askTitle": "Frage stellen",
   "empty": "Hier gibt es noch keine Fragen",
-  "emptyText": "Stell die erste. Vielleicht war schon jemand dort.",
   "solved": "gelöst",
   "pages": "Seiten",
   "previous": "Zurück",
   "next": "Weiter",
   "somebody": "Ein Mitglied",
   "edited": "bearbeitet {{date}}",
-  "public": "Das können alle lesen, auch über Suchmaschinen. Lass Telefonnummern, Adressen und Buchungsdaten weg.",
+  "public": "Das wird öffentlich. Keine Telefonnummern, Adressen oder Buchungsdaten.",
   "form": {
     "title": "Deine Frage",
     "place": "Ort oder Region (optional)",
@@ -57,11 +56,10 @@
   "tips": {
     "title": "Tipps von Reisenden",
     "text": "Warst du dort? Ergänze, was im Ratgeber fehlt oder sich geändert hat. Schreib in jeder Sprache.",
-    "empty": "Noch keine Tipps.",
     "yours": "Dein Tipp",
     "send": "Tipp hinzufügen",
-    "signIn": "Melde dich an, um einen Tipp zu geben, zu kommentieren oder einen Tipp als hilfreich zu markieren.",
-    "check": "Wir lesen Tipps, bevor sie erscheinen.",
+    "signIn": "Melde dich an, um einen Tipp hinzuzufügen.",
+    "check": "Erscheint nach Freigabe. Keine Telefonnummern oder Adressen.",
     "waiting": "Wartet auf Freigabe. Nur du siehst ihn."
   },
   "share": {

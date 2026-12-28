@@ -12,14 +12,13 @@
   "ask": "Zadaj pytanie",
   "askTitle": "Zadaj pytanie",
   "empty": "Nie ma tu jeszcze pytań",
-  "emptyText": "Zadaj pierwsze. Może ktoś tam był.",
   "solved": "rozwiązane",
   "pages": "Strony",
   "previous": "Poprzednia",
   "next": "Następna",
   "somebody": "Członek",
   "edited": "zmieniono {{date}}",
-  "public": "Może to przeczytać każdy, także przez wyszukiwarki. Nie podawaj telefonów, adresów ani danych rezerwacji.",
+  "public": "To będzie publiczne. Nie podawaj telefonów, adresów ani danych rezerwacji.",
   "form": {
     "title": "Twoje pytanie",
     "place": "Miejscowość lub region (opcjonalnie)",
@@ -59,11 +58,10 @@
   "tips": {
     "title": "Wskazówki od podróżnych",
     "text": "Znasz to z własnej podróży? Dopisz, czego brakuje w poradniku albo co się zmieniło. Pisz w dowolnym języku.",
-    "empty": "Nie ma jeszcze wskazówek.",
     "yours": "Twoja wskazówka",
     "send": "Dodaj wskazówkę",
-    "signIn": "Zaloguj się, aby dodać wskazówkę, skomentować lub oznaczyć wskazówkę jako pomocną.",
-    "check": "Czytamy wskazówki przed publikacją.",
+    "signIn": "Zaloguj się, aby dodać wskazówkę.",
+    "check": "Pojawi się po zatwierdzeniu. Bez telefonów i adresów.",
     "waiting": "Czeka na zatwierdzenie. Widzisz ją tylko ty."
   },
   "share": {

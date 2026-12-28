@@ -20,6 +20,11 @@
       "source": "/contact",
       "destination": "/info/contact",
       "permanent": true
+    },
+    {
+      "source": "/info/help",
+      "destination": "/faq",
+      "permanent": true
     }
   ],
   "buildCommand": "npm run build",
@@ -91,10 +96,6 @@
       "destination": "/pages/employers.html"
     },
     {
-      "source": "/faq",
-      "destination": "/pages/faq.html"
-    },
-    {
       "source": "/feedback",
       "destination": "/pages/feedback.html"
     },
@@ -107,8 +108,8 @@
       "destination": "/pages/info-contact.html"
     },
     {
-      "source": "/info/help",
-      "destination": "/pages/info-help.html"
+      "source": "/faq",
+      "destination": "/pages/faq.html"
     },
     {
       "source": "/legal/cookies",

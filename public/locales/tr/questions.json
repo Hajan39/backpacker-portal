@@ -12,14 +12,13 @@
   "ask": "Soru sor",
   "askTitle": "Soru sor",
   "empty": "Burada henüz soru yok",
-  "emptyText": "İlkini sen sor. Belki biri oraya gitmiştir.",
   "solved": "çözüldü",
   "pages": "Sayfalar",
   "previous": "Önceki",
   "next": "Sonraki",
   "somebody": "Bir üye",
   "edited": "{{date}} tarihinde düzenlendi",
-  "public": "Bunu arama motorları dahil herkes okuyabilir. Telefon, adres ve rezervasyon bilgisi yazma.",
+  "public": "Bu herkese açık olacak. Telefon, adres veya rezervasyon bilgisi yazma.",
   "form": {
     "title": "Sorun",
     "place": "Şehir veya bölge (isteğe bağlı)",
@@ -57,11 +56,10 @@
   "tips": {
     "title": "Gezginlerden ipuçları",
     "text": "Orada bulundun mu? Rehberde eksik olanı veya değişeni ekle. İstediğin dilde yaz.",
-    "empty": "Henüz ipucu yok.",
     "yours": "İpucun",
     "send": "İpucu ekle",
-    "signIn": "İpucu eklemek, yorum yapmak veya bir ipucunu yararlı bulmak için giriş yap.",
-    "check": "İpuçlarını yayımlamadan önce okuyoruz.",
+    "signIn": "İpucu eklemek için giriş yap.",
+    "check": "Onaydan sonra yayımlanır. Telefon ve adres yazma.",
     "waiting": "Onay bekliyor. Yalnızca sen görüyorsun."
   },
   "share": {

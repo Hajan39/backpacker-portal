@@ -218,9 +218,6 @@ const LoadedProfileForm: React.FC<
         <h2 className="font-semibold text-2xl text-foreground md:text-3xl">
           {t("profile.editProfile")}
         </h2>
-        <p className="mt-2 text-muted-foreground">
-          {t("profile.profileDescription")}
-        </p>
       </div>
 
       <form
@@ -321,12 +318,7 @@ const LoadedProfileForm: React.FC<
 
             <form.AppField name="bio">
               {(field) => (
-                <field.Textarea
-                  label={t("profile.bio")}
-                  name="bio"
-                  placeholder={t("profile.bioPlaceholder")}
-                  rows={4}
-                />
+                <field.Textarea label={t("profile.bio")} name="bio" rows={4} />
               )}
             </form.AppField>
           </div>

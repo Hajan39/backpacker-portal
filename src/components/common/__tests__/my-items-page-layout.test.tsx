@@ -14,7 +14,6 @@ const show = (error: string | null, onRetry = vi.fn()) => {
     <MyItemsPageLayout
       createLabel="Add"
       description=""
-      emptyDescription="You have none yet"
       emptyIcon={Briefcase}
       emptyTitle="No offers"
       error={error}

@@ -3,14 +3,13 @@ import EmailVerificationBanner from "@forms/auth/email-verification-banner";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import {
+  BookOpen,
   CircleHelp,
   Globe,
   Heart,
-  Info,
   LogIn,
   LogOut,
   Menu,
-  MessageSquare,
   Search,
   Smartphone,
   UserPlus,
@@ -22,14 +21,16 @@ import { useTranslation } from "react-i18next";
 import { OPEN_COMMAND_PALETTE_EVENT } from "@/components/common/command-palette";
 import { openPhoneApp } from "@/components/common/phone-app";
 import { Sheet } from "@/components/ui/sheet";
+import { MemberAvatar } from "@/components/user/member-avatar";
+import { useUser } from "@/contexts/user/user-context";
 import { useMergeGuestSavedJobs } from "@/hooks/use-favorites";
 import { useLeaveMemberPage } from "@/hooks/use-leave-member-page";
 import { cn } from "@/lib/utils";
 import { useInstallState } from "@/services/notifications/app-install";
 import { canAccessMessenger } from "@/utils/auth-utils";
+import { getUserDisplayName } from "@/utils/user-utils";
 import { AuthDialog } from "./auth-dialog";
 import LanguageModal, { languages } from "./language-modal";
-import { useMainAreas } from "./main-areas";
 import { OPEN_MOBILE_MENU_EVENT } from "./menu-events";
 import { MessagesLink } from "./messages-link";
 import Navigation from "./navigation";
@@ -80,8 +81,9 @@ const Header: React.FC = () => {
   });
 
   const [brandFirst, brandSecond] = t("brand.name").split(" ");
-  const mainAreas = useMainAreas();
   const memberLinks = useMemberLinks();
+  const { profile } = useUser();
+  const memberName = currentUser ? getUserDisplayName(currentUser) : "";
   const installState = useInstallState();
   const handOver = () => {
     handingOver.current = true;
@@ -272,12 +274,6 @@ const Header: React.FC = () => {
       >
         {!(isAuthenticated || loading) && (
           <div className="mb-4 space-y-2 border-border border-b pb-4">
-            <p className="text-muted-foreground text-sm">
-              {t(
-                "navigation.guestNote",
-                "No account needed to search or save jobs."
-              )}
-            </p>
             <Button
               className="h-11 w-full"
               onClick={() => {
@@ -306,31 +302,61 @@ const Header: React.FC = () => {
           </div>
         )}
 
+        {currentUser && (
+          <Link
+            className="mb-2 flex items-center gap-3 rounded-lg bg-muted p-3 hover:bg-muted-strong"
+            onClick={closeMenu}
+            to="/me/profile"
+          >
+            <MemberAvatar
+              className="size-11"
+              name={memberName || currentUser.email}
+              photo={
+                profile?.profile_picture ||
+                currentUser.user_metadata?.avatar_url
+              }
+            />
+            <span className="min-w-0">
+              <span className="block truncate font-semibold text-foreground">
+                {memberName || currentUser.email}
+              </span>
+              <span className="block text-muted-foreground text-sm">
+                {t("user.myProfile", "My Profile")}
+              </span>
+            </span>
+          </Link>
+        )}
+
         <nav aria-label={t("navigation.menu", "Menu")} className="space-y-1">
-          {mainAreas.map(({ id, to, Icon, label }) => (
+          {memberLinks.map(({ to, Icon, label }) => (
             <Link
-              className={MENU_LINK_CLASS}
-              key={id}
+              className={cn(
+                MENU_LINK_CLASS,
+                to === "/admin" &&
+                  "bg-primary-soft text-primary hover:bg-primary-soft"
+              )}
+              key={to}
               onClick={closeMenu}
               to={to}
             >
-              <Icon
-                aria-hidden="true"
-                className="h-5 w-5 text-muted-foreground"
-              />
+              <Icon aria-hidden="true" className="size-5 opacity-70" />
               {label}
             </Link>
           ))}
-          <hr className="my-2 border-border" />
-          <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/saved">
-            <Heart
-              aria-hidden="true"
-              className="h-5 w-5 text-muted-foreground"
-            />
-            {t("navigation.saved", "Saved")}
-          </Link>
-          {isAuthenticated && (
+          {isAuthenticated && <hr className="my-2 border-border" />}
+          {isAuthenticated ? (
             <>
+              <Link
+                className={MENU_LINK_CLASS}
+                onClick={closeMenu}
+                to="/guides"
+              >
+                <BookOpen
+                  aria-hidden="true"
+                  className="size-5 text-muted-foreground"
+                />
+                {t("nav.mobile.guides", "Guides")}
+              </Link>
               <Link
                 className={MENU_LINK_CLASS}
                 onClick={closeMenu}
@@ -338,40 +364,26 @@ const Header: React.FC = () => {
               >
                 <Users
                   aria-hidden="true"
-                  className="h-5 w-5 text-muted-foreground"
+                  className="size-5 text-muted-foreground"
                 />
                 {t("navigation.community", "Community")}
               </Link>
-              <Link
-                className={MENU_LINK_CLASS}
-                onClick={closeMenu}
-                to="/feedback"
-              >
-                <MessageSquare
-                  aria-hidden="true"
-                  className="h-5 w-5 text-muted-foreground"
-                />
-                {t("navigation.feedback", "Feedback")}
-              </Link>
             </>
+          ) : (
+            <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/saved">
+              <Heart
+                aria-hidden="true"
+                className="size-5 text-muted-foreground"
+              />
+              {t("navigation.saved", "Saved")}
+            </Link>
           )}
-          <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/info/help">
+          <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/faq">
             <CircleHelp
               aria-hidden="true"
-              className="h-5 w-5 text-muted-foreground"
+              className="size-5 text-muted-foreground"
             />
-            {t("footer.about.help", "Help")}
-          </Link>
-          <Link
-            className={MENU_LINK_CLASS}
-            onClick={closeMenu}
-            to="/info/about"
-          >
-            <Info
-              aria-hidden="true"
-              className="h-5 w-5 text-muted-foreground"
-            />
-            {t("footer.about.aboutUs", "About Us")}
+            {t("faq.heading")}
           </Link>
           {installState !== "app" && (
             <Button
@@ -390,47 +402,25 @@ const Header: React.FC = () => {
               {t("install.open", "Add to your phone")}
             </Button>
           )}
+          {isAuthenticated && (
+            <Button
+              className={cn(
+                MENU_ROW_CLASS,
+                "text-danger hover:bg-danger-soft hover:text-danger"
+              )}
+              data-testid="logout-button-mobile"
+              onClick={() => {
+                closeMenu();
+                handleLogout();
+              }}
+              type="button"
+              variant="ghost"
+            >
+              <LogOut aria-hidden="true" className="h-5 w-5" />
+              {t("auth.signOut", "Sign out")}
+            </Button>
+          )}
         </nav>
-
-        {isAuthenticated && (
-          <div className="mt-4 border-border border-t pt-4">
-            <h3 className="mb-2 px-3 font-semibold text-muted-foreground text-xs uppercase tracking-wide">
-              {t("navigation.mySection", "My")}
-            </h3>
-            <div className="space-y-1">
-              {memberLinks.map(({ to, Icon, label }) => (
-                <Link
-                  className={MENU_LINK_CLASS}
-                  key={to}
-                  onClick={closeMenu}
-                  to={to}
-                >
-                  <Icon
-                    aria-hidden="true"
-                    className="size-5 text-muted-foreground"
-                  />
-                  {label}
-                </Link>
-              ))}
-              <Button
-                className={cn(
-                  MENU_ROW_CLASS,
-                  "text-danger hover:bg-danger-soft hover:text-danger"
-                )}
-                data-testid="logout-button-mobile"
-                onClick={() => {
-                  closeMenu();
-                  handleLogout();
-                }}
-                type="button"
-                variant="ghost"
-              >
-                <LogOut aria-hidden="true" className="h-5 w-5" />
-                {t("auth.signOut", "Sign out")}
-              </Button>
-            </div>
-          </div>
-        )}
 
         {/* Language Switcher */}
         <div className="mt-4 border-border border-t pt-4">

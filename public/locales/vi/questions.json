@@ -12,14 +12,13 @@
   "ask": "Đặt câu hỏi",
   "askTitle": "Đặt câu hỏi",
   "empty": "Chưa có câu hỏi nào ở đây",
-  "emptyText": "Hãy hỏi câu đầu tiên. Có thể ai đó đã đến đó.",
   "solved": "đã giải đáp",
   "pages": "Trang",
   "previous": "Trước",
   "next": "Sau",
   "somebody": "Một thành viên",
   "edited": "sửa ngày {{date}}",
-  "public": "Ai cũng đọc được, kể cả qua công cụ tìm kiếm. Đừng ghi số điện thoại, địa chỉ hay thông tin đặt chỗ.",
+  "public": "Nội dung này sẽ công khai. Không ghi số điện thoại, địa chỉ hay thông tin đặt chỗ.",
   "form": {
     "title": "Câu hỏi của bạn",
     "place": "Thành phố hoặc vùng (không bắt buộc)",
@@ -56,11 +55,10 @@
   "tips": {
     "title": "Mẹo từ người đi trước",
     "text": "Bạn đã từng đến đó? Hãy bổ sung điều cẩm nang còn thiếu hoặc đã thay đổi. Viết bằng ngôn ngữ nào cũng được.",
-    "empty": "Chưa có mẹo nào.",
     "yours": "Mẹo của bạn",
     "send": "Thêm mẹo",
-    "signIn": "Đăng nhập để thêm mẹo, bình luận hoặc đánh dấu hữu ích.",
-    "check": "Chúng tôi đọc mẹo trước khi đăng.",
+    "signIn": "Đăng nhập để thêm mẹo.",
+    "check": "Đăng sau khi được duyệt. Không ghi số điện thoại hay địa chỉ.",
     "waiting": "Đang chờ duyệt. Chỉ bạn thấy."
   },
   "share": {

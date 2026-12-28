@@ -85,14 +85,6 @@ const MyJobsPage: React.FC = () => {
     <MyJobsPageSEO>
       <MyItemsPageLayout
         createLabel={t("jobs.create.new", "Create Offer")}
-        description={t(
-          "jobs.my.description",
-          "Manage your job offers and applications"
-        )}
-        emptyDescription={t(
-          "jobs.my.empty",
-          "You don't have any job offers yet."
-        )}
         emptyIcon={Briefcase}
         emptyTitle={t("jobs.my.emptyTitle", "No job offers")}
         error={isError ? t("error.loadFailed") : null}

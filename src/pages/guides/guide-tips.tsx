@@ -19,16 +19,12 @@ export function GuideTips({ slug, path }: { slug: string; path: string }) {
   });
   return (
     <>
-      <p>{t("tips.text")}</p>
       {isPending && <p>{t("translation:common.loading")}</p>}
       {isError && (
         <LoadFailed
           onRetry={() => void refetch()}
           text={t("problems.failed")}
         />
-      )}
-      {data?.answers.length === 0 && (
-        <p className="text-muted-foreground">{t("tips.empty")}</p>
       )}
       {data?.answers.map((tip) => (
         <AnswerCard
@@ -41,8 +37,8 @@ export function GuideTips({ slug, path }: { slug: string; path: string }) {
       ))}
       {data && me && !data.answers.some(({ mine }) => mine) && (
         <Card className="p-5">
-          <p>{t("tips.check")}</p>
           <AnswerForm
+            hint={t("tips.check")}
             label={t("tips.yours")}
             questionId={data.id}
             send={t("tips.send")}

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { mockSite } from "./smoke-helpers";
+import { signInMocked, USER } from "./smoke-member";
 
 // Polish has the longest words for the choice of light and dark.
 for (const [language, width] of [
@@ -77,3 +78,35 @@ test("the top menu fits its row in the longest language", async ({ page }) => {
     )
   ).toBeLessThanOrEqual(0);
 });
+
+for (const [role, first] of [
+  ["USER", "Moje inzeráty"],
+  ["ADMIN", "Administrace"],
+] as const) {
+  test(`the phone menu of a member starts with their own pages: ${role}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.addInitScript(() => localStorage.setItem("i18nextLng", "cs"));
+    await mockSite(page);
+    await signInMocked(page);
+    const user = { ...USER, name: "Jana", role };
+    await page.route("**/rest/v1/users?*", (route) =>
+      route.fulfill({
+        json: route.request().headers().accept?.includes("pgrst.object")
+          ? user
+          : [user],
+      })
+    );
+    await page.goto("/info/contact");
+    await page.getByRole("button", { name: "Více" }).click();
+    const menu = page.getByRole("dialog");
+    await expect(menu.getByRole("link", { name: "Můj profil" })).toBeVisible();
+    await expect(menu.locator("nav a").first()).toHaveText(first);
+    await expect(menu.getByRole("link", { name: "Administrace" })).toHaveCount(
+      role === "ADMIN" ? 1 : 0
+    );
+    // The tabs below lead there already.
+    await expect(menu.getByRole("link", { name: "Tržiště" })).toHaveCount(0);
+  });
+}

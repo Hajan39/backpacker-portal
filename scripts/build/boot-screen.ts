@@ -28,8 +28,6 @@ const SITE = "https://www.backpackerportal.com";
 
 type HeroText = [
   headline: string,
-  accent: string,
-  subline: string,
   placeholder: string,
   button: string,
 ];
@@ -39,8 +37,6 @@ function heroText(language: string, fallback?: HeroText): HeroText {
   const hero = JSON.parse(readFileSync(file, "utf8")).homepage?.hero ?? {};
   const keys = [
     "headline",
-    "headlineAccent",
-    "subline",
     "keywordPlaceholder",
     "searchButton",
   ];
@@ -57,9 +53,9 @@ var p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin=
 p.href="/locales/"+l+"/translation.json";document.head.appendChild(p)});
 if(location.pathname!=="/")return;
 var boot=document.getElementById("boot-template").content.firstElementChild.cloneNode(true),t=texts[lang];
-["h","a","s"].forEach(function(k,i){boot.querySelector("[data-t="+k+"]").textContent=t[i]});
-boot.querySelector("input").placeholder=t[3];boot.querySelector("input").setAttribute("aria-label",t[3]);
-boot.querySelector("button").textContent=t[4];
+boot.querySelector("[data-t=h]").textContent=t[0];
+boot.querySelector("input").placeholder=t[1];boot.querySelector("input").setAttribute("aria-label",t[1]);
+boot.querySelector("button").textContent=t[2];
 document.documentElement.lang=lang;
 try{if(localStorage.getItem("backpacker-portal-auth"))boot.lastElementChild.remove()}catch(e){}
 document.body.appendChild(boot);
@@ -70,8 +66,7 @@ const TEMPLATE = `<template id="boot-template"><div id="boot-screen" class="fixe
 <div class="mx-auto max-w-7xl pb-4 sm:px-6 sm:pt-4 lg:px-8"><div class="relative isolate overflow-hidden bg-night sm:rounded-xl">
 <img alt="" class="-z-20 absolute inset-0 size-full object-cover object-[50%_35%]" height="506" src="/images/fjord.webp" width="900"><div class="-z-10 absolute inset-0 bg-linear-to-b from-night/80 to-night/40 md:to-night/60 xl:bg-linear-to-r xl:via-night/60 xl:to-night/0"></div>
 <div class="px-4 pt-8 pb-5 sm:px-10 sm:pt-20 sm:pb-10">
-<p aria-level="1" role="heading" class="max-w-2xl text-balance font-semibold text-3xl text-white tracking-tight sm:text-5xl"><span data-t="h"></span> <span class="text-night-accent" data-t="a"></span></p>
-<p class="mt-3 max-w-xl text-pretty text-base text-white/90 sm:text-lg" data-t="s"></p>
+<p aria-level="1" role="heading" class="max-w-2xl text-balance font-semibold text-3xl text-white tracking-tight sm:text-5xl" data-t="h"></p>
 <form action="/marketplace/jobs" class="mt-6 flex max-w-3xl flex-wrap gap-2 rounded-xl border border-border bg-card p-2 shadow-lg sm:flex-nowrap sm:items-center"><input class="h-12 min-h-12 min-w-0 flex-1 basis-full bg-transparent sm:basis-0 px-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none sm:pl-9" name="q" type="search"><span class="h-12 flex-1 rounded-lg border border-input bg-card sm:w-56 sm:flex-none"></span><button class="min-h-12 shrink-0 rounded-lg bg-primary px-6 font-medium text-base text-primary-foreground" type="submit"></button></form>
 </div></div>
 </div></div></template>`;

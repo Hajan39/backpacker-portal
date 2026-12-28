@@ -31,7 +31,7 @@ const SafetyPage: React.FC = () => {
   const checked = t("checked", { date: formatDay(CHECKED_ON, locale) });
 
   return (
-    <PageLayout description={t("intro")} maxWidth="lg" title={t("title")}>
+    <PageLayout maxWidth="lg" title={t("title")}>
       <SEOHead description={t("intro")} title={t("title")} />
       <div className="space-y-6">
         <SafetyNote>{t("noWatch")}</SafetyNote>

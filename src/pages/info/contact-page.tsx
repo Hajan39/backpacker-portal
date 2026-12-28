@@ -159,10 +159,6 @@ const ContactPage: React.FC = () => {
         {/* Hero Section */}
         <PageHeader
           badge={t("contact.hero.badge", "Contact Us")}
-          description={t(
-            "contact.hero.subtitle",
-            "We're here to help and answer any questions you might have"
-          )}
           title={t("contact.hero.title", "Get in Touch")}
         />
 
