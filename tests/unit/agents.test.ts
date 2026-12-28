@@ -33,7 +33,7 @@ describe("addresses", () => {
     )?.[1];
     const paths = [...(routes ?? "").matchAll(/^ {2}'([^']+)'/gm)]
       .map(([, path]) => path)
-      .filter((path) => path !== "/" && path !== "/$splat")
+      .filter((path) => path !== "/")
       .map((path) =>
         path
           .replace(/\/$/, "")

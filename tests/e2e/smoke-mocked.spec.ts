@@ -100,14 +100,21 @@ test("the filter sheet returns focus to its button", async ({ page }) => {
   await expect(filters).toBeFocused();
 });
 
-test("unknown route shows the not-found page", async ({ page }) => {
-  await page.goto("/this-page-does-not-exist");
-  await expect(page.getByText("This page does not exist")).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-    "content",
-    /noindex/
-  );
-});
+for (const address of [
+  "/this-page-does-not-exist",
+  "/marketplace/nothing/here",
+  "/me/rentals",
+  "/guides/nope",
+]) {
+  test(`${address} shows the not-found page`, async ({ page }) => {
+    await page.goto(address);
+    await expect(page.getByText("This page does not exist")).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      /noindex/
+    );
+  });
+}
 
 test("a visitor who wants to report something is told how", async ({
   page,
