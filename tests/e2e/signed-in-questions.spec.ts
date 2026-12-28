@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { problems } from "./accessibility";
 import {
   anonymous,
+  ask as askDatabase,
   done,
   expectClean,
   type Member,
@@ -252,6 +253,10 @@ test("a reported question disappears and an old text stays private", async () =>
 test("a member adds a tip to a guide and a guest reads it", async ({
   browser,
 }) => {
+  // CI builds its database from the structure of the real one, without rows.
+  askDatabase(`insert into questions (guide_slug, title, country_code, language, search)
+    values ('first-seasonal-job', 'Tips for the guide', 'AU', 'en', '')
+    on conflict (guide_slug) do nothing`);
   const who = await newMember("Traveller");
   const [page, guest] = await Promise.all([
     signIn(browser, who),
