@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { Field, fieldClass, SafetyNote } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
@@ -281,12 +282,7 @@ function Editor({ userId }: { userId: string }) {
       )}
       {isPending && <p>{t("translation:common.loading")}</p>}
       {isError && (
-        <div role="alert">
-          <p className="mb-3 text-danger">{t("failed")}</p>
-          <Button onClick={() => void refetch()} variant="outline">
-            {t("translation:common.retry")}
-          </Button>
-        </div>
+        <LoadFailed onRetry={() => void refetch()} text={t("failed")} />
       )}
       {data?.map((entry) =>
         open === entry.id ? (

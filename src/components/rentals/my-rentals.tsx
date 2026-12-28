@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
-import { Button } from "@/components/ui/button";
 import { localToday } from "@/services/rentals/rental-days";
 import {
   getMyRentals,
@@ -61,14 +61,7 @@ export function MyRentals({ userId }: { userId: string }) {
   }
   if (query.data === undefined) {
     return (
-      <div className="text-center">
-        <p className="mb-3 text-danger" role="alert">
-          {t("loadError")}
-        </p>
-        <Button onClick={() => void query.refetch()} variant="outline">
-          {t("translation:common.retry")}
-        </Button>
-      </div>
+      <LoadFailed onRetry={() => void query.refetch()} text={t("loadError")} />
     );
   }
 

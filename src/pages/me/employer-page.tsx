@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { Field, fieldClass } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
@@ -169,12 +170,11 @@ const EmployerCheckPage: React.FC = () => {
         title={t("check.title")}
       />
       {isError && (
-        <div className="mb-6" role="alert">
-          <p className="mb-3 text-danger">{t("errors.load")}</p>
-          <Button onClick={() => void refetch()} variant="outline">
-            {t("translation:common.retry")}
-          </Button>
-        </div>
+        <LoadFailed
+          className="mb-6"
+          onRetry={() => void refetch()}
+          text={t("errors.load")}
+        />
       )}
       <ul className="mb-6 space-y-3">
         {checks.map((check) => (

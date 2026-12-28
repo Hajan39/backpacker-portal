@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/common/empty-state";
+import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
@@ -69,12 +70,10 @@ const WatchesPage: React.FC = () => {
   let list: React.ReactNode;
   if (isError) {
     list = (
-      <div className="py-8 text-center" role="alert">
-        <p className="mb-4 text-foreground">{t("watches:error.load")}</p>
-        <Button onClick={() => refetch()} variant="outline">
-          {t("translation:common.retry")}
-        </Button>
-      </div>
+      <LoadFailed
+        onRetry={() => void refetch()}
+        text={t("watches:error.load")}
+      />
     );
   } else if (!watches) {
     list = (

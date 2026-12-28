@@ -43,10 +43,18 @@ test.afterEach(() => {
   expect(pageErrors).toEqual([]);
 });
 
-test("every public page shows its own heading and fits a phone", async ({
+const SCREENS = [
+  { name: "a small phone", width: 360, height: 740 },
+  { name: "a phone", width: 375, height: 812 },
+  { name: "a tablet", width: 768, height: 1024 },
+  { name: "a computer", width: 1440, height: 900 },
+];
+
+for (const { name, ...size } of SCREENS) {
+  test(`every public page shows its own heading and fits ${name}`, async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
+  await page.setViewportSize(size);
   const headings = new Set<string>();
   for (const path of PUBLIC_PAGES) {
     await page.goto(path);
@@ -61,6 +69,7 @@ test("every public page shows its own heading and fits a phone", async ({
   // A not-found or error page would repeat.
   expect(headings.size).toBe(PUBLIC_PAGES.length);
 });
+}
 
 for (const path of ["/me/profile", "/me/messages", "/me/watches"]) {
   test(`a guest on ${path} is asked to sign in`, async ({ page }) => {

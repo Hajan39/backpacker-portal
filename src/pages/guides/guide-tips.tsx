@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
 import { SignInNotice } from "@/components/meet/meet-ui";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { AnswerCard, AnswerForm } from "@/pages/questions/answers";
@@ -22,12 +22,10 @@ export function GuideTips({ slug, path }: { slug: string; path: string }) {
       <p>{t("tips.text")}</p>
       {isPending && <p>{t("translation:common.loading")}</p>}
       {isError && (
-        <div role="alert">
-          <p className="mb-3 text-danger">{t("problems.failed")}</p>
-          <Button onClick={() => void refetch()} variant="outline">
-            {t("translation:common.retry")}
-          </Button>
-        </div>
+        <LoadFailed
+          onRetry={() => void refetch()}
+          text={t("problems.failed")}
+        />
       )}
       {data?.answers.length === 0 && (
         <p className="text-muted-foreground">{t("tips.empty")}</p>

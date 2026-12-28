@@ -6,6 +6,7 @@ import { Car } from "lucide-react";
 import { type FormEvent, type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
+import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import {
@@ -44,14 +45,7 @@ function State({
   }
   if (query.isError) {
     return (
-      <div>
-        <p className="mb-3 text-danger" role="alert">
-          {t("loadError")}
-        </p>
-        <Button onClick={() => void query.refetch()} variant="outline">
-          {t("translation:common.retry")}
-        </Button>
-      </div>
+      <LoadFailed onRetry={() => void query.refetch()} text={t("loadError")} />
     );
   }
   return <>{children}</>;

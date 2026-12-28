@@ -263,9 +263,20 @@ test("a member adds a tip to a guide and a guest reads it", async ({
     openPage(browser),
   ]);
   const tip = `Ask who pays for the bus ${randomUUID()}.`;
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/guides/first-seasonal-job");
-  await page.getByLabel("Your tip").fill(tip);
-  await page.getByRole("button", { name: "Add the tip" }).click();
+  await page.getByLabel("Your tip").focus();
+  // Written and sent without a mouse.
+  await page.keyboard.type(tip);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Add the tip" })).toBeFocused();
+  expect(await problems(page)).toEqual([]);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    )
+  ).toBeLessThanOrEqual(0);
+  await page.keyboard.press("Enter");
   await expect(page.locator("#tips").getByTestId("answer")).toContainText(tip);
   await expect(page.getByLabel("Your tip")).toHaveCount(0);
   await guest.goto("/guides/first-seasonal-job");

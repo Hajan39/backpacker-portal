@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -49,12 +50,11 @@ export function MyReviews({ userId }: { userId: string }) {
 
   if (isError) {
     return (
-      <p className="mb-6 text-danger" role="alert">
-        {t("errors.load")}{" "}
-        <Button onClick={() => void refetch()} variant="outline">
-          {t("translation:common.retry")}
-        </Button>
-      </p>
+      <LoadFailed
+        className="mb-6"
+        onRetry={() => void refetch()}
+        text={t("errors.load")}
+      />
     );
   }
   if (reviews.length === 0) {

@@ -8,6 +8,7 @@ import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/common/empty-state";
+import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import {
@@ -248,14 +249,7 @@ function MyStays({ userId }: { userId: string }) {
   // A failed reload must not take the form away from whoever is writing.
   if (stays.isError && !stays.data) {
     return (
-      <div className="text-center">
-        <p className="mb-3 text-danger" role="alert">
-          {t("loadError")}
-        </p>
-        <Button onClick={() => void stays.refetch()} variant="outline">
-          {t("translation:common.retry")}
-        </Button>
-      </div>
+      <LoadFailed onRetry={() => void stays.refetch()} text={t("loadError")} />
     );
   }
 

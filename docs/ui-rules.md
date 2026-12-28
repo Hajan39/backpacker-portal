@@ -79,6 +79,12 @@ A link looks like a button through `<Button asChild><Link …/></Button>`.
 - What is tapped is at least 44 px high on a phone.
 - Fields have 16 px text on phones, or an iPhone zooms in.
 
+## When something does not load
+
+`LoadFailed` from `src/components/common`, in the place where the content would
+be: a sentence on what is missing and one button to try again. No other box,
+link or colour for it.
+
 ## Buttons
 
 - One `default` button in a view: the main action. Others are `outline`, in

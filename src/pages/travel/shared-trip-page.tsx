@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { SafetyNote } from "@/components/meet/meet-ui";
 import { RideFacts } from "@/components/meet/ride-summary";
 import { SEOHead } from "@/components/seo/seo-head";
 import { BudgetSummary } from "@/components/travel/budget-summary";
-import { Button } from "@/components/ui/button";
 import { formatDay } from "@/pages/tools/format";
 import { sharedTrip } from "@/services/travel/trip-service";
 
@@ -39,12 +39,7 @@ const SharedTripPage: React.FC = () => {
       <SEOHead description={t("shared")} noIndex title={t("shared")} />
       {isPending && <p>{tr("common.loading")}</p>}
       {isError && (
-        <div role="alert">
-          <p className="mb-3 text-danger">{t("failed")}</p>
-          <Button onClick={() => void refetch()} variant="outline">
-            {tr("common.retry")}
-          </Button>
-        </div>
+        <LoadFailed onRetry={() => void refetch()} text={t("failed")} />
       )}
       {trip === null && <p className="text-foreground">{t("ended")}</p>}
       {trip && (

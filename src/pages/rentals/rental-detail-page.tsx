@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import {
@@ -443,14 +444,7 @@ const RentalDetailPage: React.FC = () => {
     content = <Detail {...query.data} userId={userId} />;
   } else if (query.isError) {
     content = (
-      <div className="text-center">
-        <p className="mb-3 text-danger" role="alert">
-          {t("loadError")}
-        </p>
-        <Button onClick={() => void query.refetch()} variant="outline">
-          {t("translation:common.retry")}
-        </Button>
-      </div>
+      <LoadFailed onRetry={() => void query.refetch()} text={t("loadError")} />
     );
   } else if (query.data === null) {
     content = <p className="text-center text-foreground">{t("notFound")}</p>;

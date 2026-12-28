@@ -34,7 +34,7 @@ it("does not claim there is nothing when loading failed", () => {
   const onRetry = show("Could not load");
   expect(screen.getByRole("alert")).toHaveTextContent("Could not load");
   expect(screen.queryByText("No offers")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+  fireEvent.click(screen.getByRole("button", { name: "common.retry" }));
   expect(onRetry).toHaveBeenCalledOnce();
 });
 
