@@ -81,11 +81,12 @@ for (const theme of ["light", "dark"]) {
     // One heading, and the buyer who waits comes before the form.
     await expect(page.getByText("Upravit inzerát")).toHaveCount(1);
     const offersTop = (await offers.boundingBox())?.y ?? 0;
-    const formTop = (await page.getByLabel("Název").boundingBox())?.y ?? 0;
+    const formTop =
+      (await page.getByLabel("Kategorie").boundingBox())?.y ?? 0;
     expect(offersTop).toBeLessThan(formTop);
 
-    // Nothing sticks out of the box it is in.
-    const outside = await page.locator("main").evaluate((main) =>
+    // Nothing sticks out of the box it is in, whichever step is open.
+    const sticksOut = () => page.locator("main").evaluate((main) =>
       [...main.querySelectorAll("button, input, select, textarea")]
         .filter((element) => {
           const card = element.closest('[data-slot="card"]');
@@ -94,7 +95,17 @@ for (const theme of ["light", "dark"]) {
         })
         .map((element) => element.textContent || element.id)
     );
-    expect(outside).toEqual([]);
+    for (const [step, field] of [
+      ["Fotky a kategorie", "Kategorie"],
+      ["Detaily vozidla", "Název"],
+      ["Výbava a popis", "Popis"],
+      ["Cena a místo", "Cena"],
+    ]) {
+      await page.getByRole("button", { name: step }).click();
+      await expect(page.getByLabel(field, { exact: true })).toBeVisible();
+      expect(await sticksOut(), step).toEqual([]);
+      expect(await problems(page), step).toEqual([]);
+    }
 
     const save = await page
       .getByRole("button", { name: "Uložit změny" })

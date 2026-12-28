@@ -77,7 +77,10 @@ const CreateListingPage: React.FC = () => {
       <ListingForm
         cancelLabel={t("common.cancel", "Cancel")}
         draftName={draftName}
-        initialValues={forRent ? { forSale: false } : undefined}
+        // Vehicles cannot be lent, so no step depends on the category here.
+        initialValues={
+          forRent ? { forSale: false, category: "other" } : undefined
+        }
         key={draftName}
         onCancel={() => {
           clearDraft(draftName, currentUser.id);

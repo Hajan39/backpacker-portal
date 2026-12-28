@@ -22,6 +22,7 @@ const CreateJobPage: React.FC = () => {
   const { profile } = useUser();
   const { createJob, loading } = useJobChanges();
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [cause, setCause] = useState<unknown>(null);
 
   const handleSubmit = useCallback(
     async (
@@ -56,6 +57,7 @@ const CreateJobPage: React.FC = () => {
         await createJob(jobData, currentUser, profile);
       } catch (err) {
         console.error("Failed to create job:", err);
+        setCause(err);
         setSubmitError(
           t(
             "jobs.errors.createFailed",
@@ -102,12 +104,13 @@ const CreateJobPage: React.FC = () => {
           variant="ghost"
         >
           <ArrowLeft className="h-4 w-4" />
-          {t("common.back", "Back")}
+          {t("commandPalette.myJobs", "My jobs")}
         </Button>
 
         {/* Form */}
         <JobForm
           cancelLabel={t("common.cancel", "Cancel")}
+          cause={cause}
           draftName={DRAFT}
           error={submitError}
           loading={loading}

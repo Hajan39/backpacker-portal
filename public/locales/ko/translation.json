@@ -325,7 +325,7 @@
         "analytics": "방문 수를 세요. 동의한 경우에만",
         "small": "읽은 메시지, 체크리스트, 초대한 사람, 설치 안내를 닫은 사실",
         "page": "로그인 후 돌아갈 페이지와 사이트 업데이트 후 복구",
-        "draft": "작성 중인 광고(페이지를 새로 고쳐도 사라지지 않도록)"
+        "draft": "작성 중인 내용(페이지를 새로 고쳐도 사라지지 않도록)"
       },
       "duration": {
         "untilSignOut": "로그아웃할 때까지",
@@ -618,10 +618,8 @@
     },
     "create": {
       "fields": {
-        "additionalOptions": "추가 옵션",
         "basicInfo": "기본 정보",
         "category": "카테고리",
-        "categoryDuration": "카테고리 및 기간",
         "company": "회사명",
         "currency": "통화",
         "description": "업무 설명",
@@ -963,7 +961,6 @@
       "photosHint": "사진은 최대 10장까지 올릴 수 있어요. 파일은 양식을 제출할 때 업로드돼요.",
       "price": "가격",
       "primaryLocation": "주요 위치",
-      "saleSettings": "판매 설정",
       "searchLocation": "나라 또는 도시 검색...",
       "title": "제목",
       "titlePlaceholder": "예: Toyota Camry 2015",
@@ -980,7 +977,11 @@
       "moreVehicle": "차량 추가 정보 (선택)",
       "onlySaveVehicle": "저장만 하기",
       "business": "사업자로 판매하거나 빌려줘요",
-      "businessHint": "사업자는 법에 따라 표시해야 해요. 개인이라면 비워 두세요."
+      "businessHint": "사업자는 법에 따라 표시해야 해요. 개인이라면 비워 두세요.",
+      "photosAndCategory": "사진과 카테고리",
+      "priceAndPlace": "가격과 위치",
+      "equipmentAndDescription": "장비와 설명",
+      "photosLost": "페이지를 새로 고치면서 새 사진이 사라졌어요. 다시 추가해 주세요."
     },
     "my": {
       "badge": "내 마켓",
@@ -1271,14 +1272,12 @@
       "title": "제목"
     },
     "create": {
-      "add": "추가",
       "create": "계획 만들기",
       "destinationPlaceholder": "목적지 추가...",
       "destinations": "목적지",
       "duration": "기간",
       "endDate": "종료일",
       "itinerary": "일정",
-      "notes": "메모 및 세부 정보",
       "notesLabel": "추가 메모",
       "notesPlaceholder": "여행 내용, 특별 요청 사항 등을 적어 주세요...",
       "participants": "참가자",
@@ -1710,5 +1709,14 @@
     "what": "사이트를 읽을 수는 있지만 글을 쓰거나 게시할 수 없습니다. 설정에서 데이터를 내려받거나 계정을 삭제할 수 있습니다.",
     "contact": "문의하기",
     "hidden": "관리자가 숨긴 항목이라 게시할 수 없습니다. 문의해 주세요."
+  },
+  "steps": {
+    "all": "단계",
+    "count": "{{total}}단계 중 {{current}}단계",
+    "next": "다음",
+    "check": "확인",
+    "required": "이 항목을 입력해 주세요.",
+    "wholeNumber": "0 이상의 정수를 입력해 주세요.",
+    "yes": "예"
   }
 }

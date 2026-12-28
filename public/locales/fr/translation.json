@@ -325,7 +325,7 @@
         "analytics": "Compte les visites. Seulement avec ton accord",
         "small": "Messages lus, ta liste de préparatifs, qui t'a invité et le fait d'avoir fermé la proposition d'installation",
         "page": "Où revenir après la connexion, et la reprise après une mise à jour du site",
-        "draft": "L’annonce que tu écris, pour ne pas la perdre si la page se recharge"
+        "draft": "Ce que tu écris, pour ne pas le perdre si la page se recharge"
       },
       "duration": {
         "untilSignOut": "Jusqu'à la déconnexion",
@@ -618,10 +618,8 @@
     },
     "create": {
       "fields": {
-        "additionalOptions": "Autres options",
         "basicInfo": "Informations de base",
         "category": "Catégorie",
-        "categoryDuration": "Catégorie et durée",
         "company": "Nom de l'entreprise",
         "currency": "Devise",
         "description": "Description du poste",
@@ -965,7 +963,6 @@
       "photosHint": "Tu peux ajouter jusqu'à 10 photos. Les fichiers seront importés à l'envoi du formulaire.",
       "price": "Prix",
       "primaryLocation": "Lieu principal",
-      "saleSettings": "Options de vente",
       "searchLocation": "Rechercher un pays ou une ville...",
       "title": "Titre",
       "titlePlaceholder": "ex. Toyota Camry 2015",
@@ -982,7 +979,11 @@
       "moreVehicle": "Plus de détails sur le véhicule (facultatif)",
       "onlySaveVehicle": "Seulement l’enregistrer",
       "business": "Je vends ou prête à titre professionnel",
-      "businessHint": "La loi demande aux professionnels de l'indiquer. Laisse vide si tu es un particulier."
+      "businessHint": "La loi demande aux professionnels de l'indiquer. Laisse vide si tu es un particulier.",
+      "photosAndCategory": "Photos et catégorie",
+      "priceAndPlace": "Prix et lieu",
+      "equipmentAndDescription": "Équipement et description",
+      "photosLost": "Les nouvelles photos ont été perdues au rechargement de la page. Ajoute-les à nouveau."
     },
     "my": {
       "badge": "Ton marché",
@@ -1273,14 +1274,12 @@
       "title": "Titre"
     },
     "create": {
-      "add": "Ajouter",
       "create": "Créer le plan",
       "destinationPlaceholder": "Ajouter une destination...",
       "destinations": "Destinations",
       "duration": "Durée",
       "endDate": "Date de fin",
       "itinerary": "Itinéraire",
-      "notes": "Notes et détails",
       "notesLabel": "Notes complémentaires",
       "notesPlaceholder": "Décris ton voyage, tes besoins particuliers ou tout autre détail...",
       "participants": "Participants",
@@ -1713,5 +1712,14 @@
     "what": "Tu peux lire le site, mais pas écrire ni publier. Dans les paramètres, tu peux télécharger tes données ou supprimer le compte.",
     "contact": "Écris-nous",
     "hidden": "Les administrateurs ont masqué ceci, impossible de le publier. Écris-nous."
+  },
+  "steps": {
+    "all": "Étapes",
+    "count": "Étape {{current}} sur {{total}}",
+    "next": "Suivant",
+    "check": "Vérifier",
+    "required": "Remplis ce champ.",
+    "wholeNumber": "Saisis un nombre entier, 0 ou plus.",
+    "yes": "Oui"
   }
 }
