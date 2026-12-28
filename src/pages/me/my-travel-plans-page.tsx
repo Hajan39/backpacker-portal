@@ -71,14 +71,6 @@ const MyTravelPlansPage: React.FC = () => {
     <MyTravelPlansPageSEO>
       <MyItemsPageLayout
         createLabel={t("travel.actions.create", "Create Plan")}
-        description={t(
-          "travel.my.description",
-          "Manage your travel plans and itineraries"
-        )}
-        emptyDescription={t(
-          "travel.my.empty",
-          "You don't have any travel plans yet."
-        )}
         emptyIcon={MapIcon}
         emptyTitle={t("travel.my.emptyTitle", "No travel plans")}
         error={isError ? t("error.loadFailed") : null}

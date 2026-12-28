@@ -196,7 +196,6 @@ const RidesPage: React.FC = () => {
           </Button>
         )
       }
-      description={t("subtitle")}
       title={t("title")}
       useHeroMode={true}
     >

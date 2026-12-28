@@ -81,13 +81,6 @@ const GuestRestrictionBanner: React.FC<GuestRestrictionBannerProps> = ({
           </Button>
         ) : null}
       </div>
-
-      <p className="mt-4 text-sm text-warning">
-        {t(
-          "auth.registrationInfo",
-          "Registration is free and takes just a few minutes"
-        )}
-      </p>
     </div>
   );
 };

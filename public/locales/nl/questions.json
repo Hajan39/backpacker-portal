@@ -12,14 +12,13 @@
   "ask": "Stel een vraag",
   "askTitle": "Stel een vraag",
   "empty": "Hier zijn nog geen vragen",
-  "emptyText": "Stel de eerste. Misschien is iemand er geweest.",
   "solved": "opgelost",
   "pages": "Pagina's",
   "previous": "Vorige",
   "next": "Volgende",
   "somebody": "Een lid",
   "edited": "bewerkt op {{date}}",
-  "public": "Iedereen kan dit lezen, ook via zoekmachines. Laat telefoonnummers, adressen en boekingsgegevens weg.",
+  "public": "Dit wordt openbaar. Geen telefoonnummers, adressen of boekingsgegevens.",
   "form": {
     "title": "Je vraag",
     "place": "Plaats of regio (optioneel)",
@@ -57,11 +56,10 @@
   "tips": {
     "title": "Tips van reizigers",
     "text": "Ben je er geweest? Vul aan wat in de gids ontbreekt of wat er veranderd is. Schrijf in elke taal.",
-    "empty": "Nog geen tips.",
     "yours": "Je tip",
     "send": "Tip toevoegen",
-    "signIn": "Log in om een tip toe te voegen, te reageren of een tip nuttig te noemen.",
-    "check": "We lezen tips voordat ze verschijnen.",
+    "signIn": "Log in om een tip toe te voegen.",
+    "check": "Verschijnt na goedkeuring. Geen telefoonnummers of adressen.",
     "waiting": "Wacht op goedkeuring. Alleen jij ziet hem."
   },
   "share": {

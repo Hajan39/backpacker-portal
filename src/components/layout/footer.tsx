@@ -57,7 +57,8 @@ const Footer: React.FC = () => {
       label: t("contact.advertising.title", "Advertising"),
     },
     { to: "/ai", label: t("homepage.ai.title") },
-    { to: "/info/help", label: t("footer.about.help") },
+    { to: "/faq", label: t("faq.heading") },
+    { to: "/feedback", label: t("navigation.feedback") },
     {
       to: "/info/contact",
       hash: "operator",
@@ -77,9 +78,6 @@ const Footer: React.FC = () => {
             <h3 className="font-semibold text-sm text-white">
               {t("footer.company.title")}
             </h3>
-            <p className="text-night-muted text-sm">
-              {t("footer.company.description")}
-            </p>
             <div className="flex space-x-4">
               <a
                 aria-label={t(
@@ -205,9 +203,9 @@ const Footer: React.FC = () => {
               <li>
                 <Link
                   className="text-night-muted transition-colors hover:text-white"
-                  to="/info/help"
+                  to="/faq"
                 >
-                  {t("footer.about.help")}
+                  {t("faq.heading")}
                 </Link>
               </li>
               <li>

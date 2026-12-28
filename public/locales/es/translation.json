@@ -1,34 +1,12 @@
 {
   "about": {
     "features": {
-      "community": {
-        "description": "Preguntas sobre lugares, planes de viaje e historias de los miembros.",
-        "title": "Comunidad viajera"
-      },
-      "jobs": {
-        "description": "Trabajos de temporada y working holiday por país, sector y lo que ofrecen.",
-        "title": "Trabajos en todo el mundo"
-      },
       "safety": {
-        "title": "Seguridad y confianza",
         "sourcesDescription": "Los trabajos se recopilan de fuentes públicas de empleo y de publicaciones de los miembros, y no se verifican uno por uno."
-      },
-      "vehicles": {
-        "title": "Vehículos para viajeros",
-        "buySellDescription": "Coches, furgonetas y equipo que venden los miembros."
       }
     },
     "hero": {
-      "description": "Puedes mirar sin cuenta. La mayoría de los trabajos vienen de otras webs y enlazamos al original.",
-      "subtitle": "Trabajo, equipo y coches para quienes hacen una working holiday",
-      "title": "BackpackerPortal"
-    },
-    "mission": {
-      "description": "La bolsa de trabajo es la parte más grande. Los miembros añaden anuncios, viajes y respuestas a las preguntas de otros.",
-      "title": "Qué hay aquí"
-    },
-    "story": {
-      "title": "Quién lleva la web"
+      "description": "Puedes mirar sin cuenta. La mayoría de los trabajos vienen de otras webs y enlazamos al original."
     }
   },
   "applications": {
@@ -36,8 +14,7 @@
       "badge": "Tus solicitudes"
     },
     "myApplications": {
-      "description": "Sigue todas tus solicitudes de trabajo en un solo lugar",
-      "empty": "Aún no has postulado a ningún trabajo. ¡Explora las ofertas para empezar!",
+      "empty": "Todavía no hay solicitudes.",
       "loginRequired": "Debes iniciar sesión para ver tus solicitudes",
       "title": "Mis solicitudes"
     }
@@ -85,19 +62,15 @@
     "passwordsDoNotMatch": "Las contraseñas no coinciden",
     "refreshStatus": "Actualizar estado",
     "register": "Registrarse",
-    "registrationInfo": "El registro es gratuito y solo toma unos minutos",
     "remainingAttempts": "Intentos restantes: {{count}}",
     "required": "Autenticación requerida",
     "resendVerificationEmail": "Reenviar correo",
     "sendResetEmail": "Enviar correo de restablecimiento",
     "setNewPassword": "Crear nueva contraseña",
-    "setNewPasswordDescription": "Ingresa tu nueva contraseña abajo.",
     "signIn": "Iniciar sesión",
-    "signInDescription": "Inicia sesión en tu cuenta para acceder a funciones exclusivas",
     "signInWithGoogle": "Continuar con Google",
     "signOut": "Cerrar sesión",
     "signUp": "Registrarse",
-    "signUpDescription": "Con una cuenta puedes guardar trabajos, escribir a miembros y publicar tus anuncios.",
     "tooManyAttempts": "Demasiados intentos de inicio de sesión. Por favor intenta más tarde.",
     "tryAgainIn": "Intenta de nuevo en {{time}}",
     "updatePassword": "Actualizar contraseña",
@@ -188,7 +161,6 @@
     }
   },
   "community": {
-    "description": "Conéctate con otros mochileros",
     "endOfList": "Ya has visto a todos los viajeros de la comunidad",
     "filters": {
       "languages": "Idiomas",
@@ -240,14 +212,13 @@
       "send": "Enviar mensaje",
       "subject": "Asunto",
       "subjectPlaceholder": "¿De qué quieres hablar?",
-      "successMessage": "¡Gracias por escribirnos! Responderemos en un plazo de 24 a 48 horas.",
+      "successMessage": "Tu mensaje se ha enviado.",
       "title": "Escríbenos",
       "errorMessage": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbenos por correo.",
       "dataNote": "Lo que escribas aquí lo usamos solo para responderte."
     },
     "hero": {
       "badge": "Contacto",
-      "subtitle": "¿Tienes preguntas? ¡Con gusto te ayudamos!",
       "title": "Ponte en contacto"
     },
     "info": {
@@ -392,23 +363,48 @@
     "pushFailed": "No se pudieron activar ni desactivar las notificaciones. Comprueba tu conexión e inténtalo de nuevo."
   },
   "faq": {
-    "future": {
-      "languages": "¿Qué idiomas admiten?",
-      "languagesAnswer": "El sitio está disponible en 16 idiomas. El inglés y el checo los escribimos nosotros; los demás son traducciones automáticas, así que avísanos si algo suena mal.",
-      "mobileApp": "¿Habrá una app móvil?",
-      "mobileAppAnswer": "No hay ninguna aplicación en las tiendas. Puedes añadir la web a la pantalla de inicio desde el navegador y se abre como una aplicación."
-    },
-    "general": {
-      "howToUse": "¿Cómo se usa la plataforma?",
-      "howToUseAnswer": "Regístrate, crea un perfil y empieza a explorar ofertas de trabajo y vehículos o únete a la comunidad. Todas las funciones son intuitivas y fáciles de usar.",
-      "safety": "¿Es segura la plataforma?",
-      "whatIs": "¿Qué es Backpacker Portal?",
-      "whatIsAnswer": "Backpacker Portal es una plataforma para viajeros que conecta a personas que buscan trabajo, compran y venden vehículos y crean comunidad. El objetivo es crear un entorno seguro y útil para mochileros.",
-      "securityAnswer": "El inicio de sesión lo gestiona Supabase Auth, los datos se envían por conexiones cifradas y tú controlas tu consentimiento de cookies."
-    },
-    "page": {
-      "subtitle": "Respuestas a las preguntas frecuentes",
-      "heading": "Preguntas frecuentes"
+    "heading": "Preguntas frecuentes",
+    "items": {
+      "account": {
+        "question": "¿Necesito una cuenta?",
+        "answer": "Para mirar, no. Para publicar, escribir o enviar mensajes, sí. Es gratis."
+      },
+      "price": {
+        "question": "¿Cuánto cuesta un anuncio?",
+        "answer": "Nada. Las ofertas de trabajo también son gratis."
+      },
+      "contribute": {
+        "question": "¿Cómo puedo colaborar?",
+        "answer": "Escribe una historia o un artículo, responde a una pregunta o añade un consejo en una guía. Aprobamos las publicaciones antes de mostrarlas."
+      },
+      "agent": {
+        "question": "¿Puedo conectar mi asistente de IA?",
+        "answer": "Sí. Podrá buscar aquí trabajo y equipo."
+      },
+      "remove": {
+        "question": "¿Cómo elimino mi cuenta?",
+        "answer": "Abre tu perfil y elige abajo la opción de eliminar la cuenta."
+      },
+      "apply": {
+        "answer": "Abre la oferta y usa el botón para postularte. Las ofertas importadas continúan en la web original. A las ofertas de un miembro te postulas aquí, con una cuenta gratuita.",
+        "question": "¿Cómo postulo a un trabajo?"
+      },
+      "deal": {
+        "answer": "Sí, los miembros compran y venden vehículos aquí. El acuerdo y el pago son entre tú y la otra persona, así que revisa antes el vehículo y sus papeles.",
+        "question": "¿Puedo comprar un vehículo en la plataforma?"
+      },
+      "password": {
+        "question": "¿Cómo cambio la contraseña?",
+        "answer": "Cierra sesión, abre Iniciar sesión, elige \"¿Olvidaste tu contraseña?\" y sigue el enlace que te enviamos por correo."
+      },
+      "phone": {
+        "question": "¿Habrá una app móvil?",
+        "answer": "No hay ninguna aplicación en las tiendas. Puedes añadir la web a la pantalla de inicio desde el navegador y se abre como una aplicación."
+      },
+      "languages": {
+        "question": "¿Qué idiomas admiten?",
+        "answer": "El sitio está disponible en 16 idiomas. El inglés y el checo los escribimos nosotros; los demás son traducciones automáticas, así que avísanos si algo suena mal."
+      }
     }
   },
   "feedback": {
@@ -432,7 +428,6 @@
     "loadError": "No se pudieron cargar los comentarios",
     "noFeedback": "No se encontraron comentarios",
     "noFeedbackDescription": "Prueba a ajustar la búsqueda o los filtros",
-    "pageDescription": "Ayúdanos a mejorar BackpackerPortal compartiendo tus ideas, informando de errores o haciendo preguntas. Tus comentarios marcan nuestras prioridades de desarrollo.",
     "pageTitle": "Comentarios",
     "priorities": {
       "critical": "Crítica",
@@ -462,7 +457,6 @@
     "submittedBy": "Enviado por",
     "submitting": "Enviando...",
     "submitTitle": "Enviar comentario",
-    "successMessage": "¡Gracias por ayudar a mejorar BackpackerPortal!",
     "successTitle": "¡Comentario enviado!",
     "tags": "Etiquetas",
     "tagsHelp": "Añade etiquetas para clasificar mejor tu comentario",
@@ -490,11 +484,9 @@
     "about": {
       "aboutUs": "Acerca de nosotros",
       "contact": "Contacto",
-      "help": "Ayuda",
       "title": "Acerca de nosotros"
     },
     "company": {
-      "description": "Tu puerta de entrada a trabajos, vehículos y comunidad de viajeros alrededor del mundo.",
       "title": "BackpackerPortal"
     },
     "copyright": "Todos los derechos reservados.",
@@ -534,110 +526,18 @@
       }
     }
   },
-  "help": {
-    "categories": {
-      "account": {
-        "description": "Gestión del perfil y configuración",
-        "title": "Cuenta y configuración"
-      },
-      "communication": {
-        "description": "Mensajes y notificaciones",
-        "title": "Comunicación"
-      },
-      "community": {
-        "description": "Conectar con otros viajeros",
-        "title": "Comunidad"
-      },
-      "gettingStarted": {
-        "description": "Información básica sobre cómo usar la plataforma",
-        "title": "Primeros pasos"
-      },
-      "jobs": {
-        "description": "Cómo encontrar y conseguir trabajo",
-        "title": "Trabajos"
-      },
-      "vehicles": {
-        "title": "Vehículos",
-        "buySellDescription": "Compra y venta de vehículos"
-      }
-    },
-    "contact": {
-      "button": "Contactar soporte",
-      "description": "Nuestro equipo de soporte está para ayudarte. Escríbenos y con gusto te echaremos una mano.",
-      "title": "¿No encontraste la respuesta?"
-    },
-    "faq": {
-      "communityJoin": {
-        "question": "¿Cómo me uno a la comunidad?",
-        "memberAnswer": "Regístrate y completa tu perfil. La comunidad es un directorio de miembros y puedes enviar un mensaje directo a cualquiera de ellos."
-      },
-      "howToStart": {
-        "answer": "Regístrate, crea un perfil y empieza a explorar ofertas de trabajo y vehículos o únete a la comunidad viajera.",
-        "question": "¿Cómo empiezo a usar BackpackerPortal?"
-      },
-      "jobApplication": {
-        "answer": "Abre la oferta y usa el botón para postularte. Las ofertas importadas continúan en la web original. A las ofertas de un miembro te postulas aquí, con una cuenta gratuita.",
-        "question": "¿Cómo postulo a un trabajo?"
-      },
-      "jobSearch": {
-        "answer": "Busca por lugar, tipo de trabajo y ventajas como el alojamiento, en una lista o en el mapa.",
-        "question": "¿Cómo encuentro trabajo en el extranjero?"
-      },
-      "messaging": {
-        "answer": "Ve al perfil del usuario y usa el botón 'Enviar mensaje', o entra en la sección Mensajes.",
-        "question": "¿Cómo envío un mensaje a otro usuario?"
-      },
-      "passwordChange": {
-        "question": "¿Cómo cambio la contraseña?",
-        "resetAnswer": "Cierra sesión, abre Iniciar sesión, elige \"¿Olvidaste tu contraseña?\" y sigue el enlace que te enviamos por correo."
-      },
-      "profileEdit": {
-        "answer": "Abre Perfil en el menú y elige el botón para editar.",
-        "question": "¿Cómo edito mi perfil?"
-      },
-      "registration": {
-        "answer": "Sí, el registro es gratuito.",
-        "question": "¿El registro es gratis?"
-      },
-      "vehiclePurchase": {
-        "answer": "Sí, los miembros compran y venden vehículos aquí. El acuerdo y el pago son entre tú y la otra persona, así que revisa antes el vehículo y sus papeles.",
-        "question": "¿Puedo comprar un vehículo en la plataforma?"
-      }
-    },
-    "guides": {
-      "jobSearch": {
-        "description": "Consejos y trucos para buscar trabajo en el extranjero con éxito.",
-        "title": "Guía para buscar trabajo"
-      },
-      "safety": {
-        "description": "Información importante sobre seguridad al trabajar y viajar en el extranjero.",
-        "title": "Seguridad en el viaje"
-      },
-      "title": "Guías de usuario"
-    },
-    "hero": {
-      "subtitle": "Encuentra respuestas a tus preguntas y aprende a usar BackpackerPortal",
-      "title": "¿Cómo podemos ayudarte?"
-    },
-    "search": {
-      "placeholder": "Buscar en la ayuda..."
-    }
-  },
   "homepage": {
     "categories": {
       "agriculture": "Trabajo en granjas"
     },
     "finalCta": {
       "action": "Crear una cuenta gratis",
-      "heading": "¿Encontraste algo que te gusta?",
       "text": "Crea una cuenta gratis para tener tus trabajos guardados en todos tus dispositivos."
     },
     "hero": {
-      "headline": "Trabajo, viajes y vida en el extranjero.",
-      "headlineAccent": "Todo en un solo lugar.",
+      "headline": "Working holiday: trabajo, equipo y viajes compartidos",
       "searchButton": "Buscar trabajos",
       "searchLabel": "Buscar trabajos",
-      "subline": "Trabajos de temporada, equipo de segunda mano y viajes compartidos para quienes hacen una working holiday. Y si tienes dudas, preguntas a alguien que conoce el lugar.",
       "keywordPlaceholder": "Puesto, empresa o lugar",
       "shortcuts": "Búsquedas rápidas"
     },
@@ -652,37 +552,17 @@
     },
     "guides": {
       "title": "Guías de working holiday",
-      "text": "Infórmate sobre visas y trabajo de temporada antes de partir.",
       "all": "Todas las guías"
     },
     "how": {
-      "title": "Cómo",
-      "titleAccent": "funciona",
-      "who": "Backpacker Portal está gestionado por {{name}} (número de empresa {{id}}), República Checa.",
-      "search": {
-        "title": "Busca",
-        "text": "Filtra por país, categoría y lo que ofrece el trabajo. Gratis y sin cuenta."
-      },
-      "open": {
-        "title": "Abre la oferta original",
-        "text": "La mayoría de los trabajos se recopilan de otros portales de empleo. Enlazamos al sitio donde se publicó cada uno."
-      },
-      "apply": {
-        "title": "Postula directamente",
-        "text": "Postulas en ese sitio, ante el empleador o el reclutador. Para los trabajos publicados por miembros necesitas una cuenta gratuita."
-      }
+      "who": "Backpacker Portal está gestionado por {{name}} (número de empresa {{id}}), República Checa."
     },
     "areas": {
       "title": "Qué puedes",
-      "titleAccent": "hacer aquí",
-      "jobs": "Trabajos de temporada y working holiday, nuevos cada día.",
-      "market": "Compra y vende equipo y vehículos entre viajeros.",
-      "trips": "Planea un viaje con amigos y lee lo que vivieron otros.",
-      "guides": "Infórmate sobre visas y trabajo de temporada antes de partir."
+      "titleAccent": "hacer aquí"
     },
     "ai": {
-      "title": "Funciona con tu asistente de IA",
-      "text": "Conéctalo y podrá buscar trabajo y equipo por ti. Gratis y sin cuenta."
+      "title": "Funciona con tu asistente de IA"
     },
     "community": {
       "title": "Novedades de la comunidad",
@@ -713,9 +593,6 @@
     },
     "apply": {
       "coverLetter": "Carta de presentación",
-      "coverLetterHint": "Explica tu experiencia, habilidades y por qué serías perfecto para este trabajo.",
-      "coverLetterPlaceholder": "Cuéntanos por qué te interesa esta posición...",
-      "description": "Envía tu solicitud para este puesto. Incluye una carta de presentación detallada.",
       "errors": {
         "coverLetterRequired": "La carta de presentación es obligatoria",
         "failed": "Error al postular al trabajo",
@@ -804,8 +681,7 @@
     "endOfList": "Ya has visto todos los trabajos disponibles",
     "error": {
       "backToList": "Ver todos los trabajos",
-      "gone": "Este trabajo ya no está disponible",
-      "goneHint": "Probablemente ya se haya cubierto o haya caducado. Hay muchas otras vacantes."
+      "gone": "Este trabajo ya no está disponible"
     },
     "errors": {
       "jobNotFound": "Oferta de trabajo no encontrada",
@@ -835,8 +711,6 @@
     },
     "my": {
       "badge": "Tu panel",
-      "description": "Administra tus ofertas de trabajo y solicitudes",
-      "empty": "Aún no tienes ofertas de trabajo.",
       "emptyTitle": "No hay ofertas de trabajo",
       "menu": "Mis ofertas de trabajo",
       "title": "Mis ofertas de trabajo",
@@ -1112,7 +986,6 @@
     },
     "my": {
       "badge": "Tu mercado",
-      "description": "Administra tus artículos y vehículos en el mercado",
       "empty": "Aún no tienes anuncios. ¡Crea tu primer anuncio!",
       "emptyTitle": "No hay anuncios",
       "title": "Mis anuncios",
@@ -1236,7 +1109,6 @@
       "noListingsWithLocation": "No hay anuncios con datos de ubicación",
       "viewDetails": "Ver detalles"
     },
-    "subtitle": "Equipo y vehículos que venden viajeros",
     "title": "Mercado de mochileros",
     "viewToggle": {
       "combined": "Combinada",
@@ -1297,15 +1169,13 @@
     "menu": "Menú",
     "messages": "Mensajes",
     "myListings": "Mis anuncios",
-    "mySection": "Mis",
     "myTravelPlans": "Mis planes de viaje",
     "profile": "Perfil",
     "settings": "Configuración",
     "vehicles": "Vehículos",
     "favorites": "Favoritos",
     "saved": "Trabajos guardados",
-    "more": "Más",
-    "guestNote": "No necesitas cuenta para buscar o guardar trabajos."
+    "more": "Más"
   },
   "privacy": {
     "contact": {
@@ -1554,7 +1424,6 @@
     "addLanguage": "Añadir idioma",
     "basicInfo": "Información básica",
     "bio": "Sobre mí",
-    "bioPlaceholder": "Cuéntanos sobre ti y tus sueños de viaje...",
     "dateOfBirth": "Fecha de nacimiento",
     "displayName": "Nombre visible",
     "displayNamePlaceholder": "Cómo te verán los demás",
@@ -1584,7 +1453,6 @@
     "noLanguages": "Aún no has añadido idiomas",
     "privacy": "Configuración de privacidad",
     "private": "Privado",
-    "profileDescription": "Di quién eres, adónde vas y qué buscas.",
     "profileInfo": "Información del perfil",
     "profileVisibility": "Visibilidad del perfil",
     "public": "Público",
@@ -1595,7 +1463,6 @@
     "updateSuccess": "Perfil actualizado correctamente",
     "uploadProfilePicture": "Haz clic en el icono para subir una foto de perfil",
     "badge": "Tu perfil",
-    "pageDescription": "Gestiona tu información personal y tus preferencias",
     "loadError": "No se pudo cargar el perfil",
     "notFound": "No se encontró el perfil de usuario",
     "usernamePlaceholder": "usuario"
@@ -1674,7 +1541,6 @@
       "error": "No se pudo eliminar el plan de viaje. Inténtalo de nuevo.",
       "confirm": "¿Seguro que quieres eliminar este plan de viaje?"
     },
-    "description": "Planes de viaje que los miembros han hecho públicos",
     "duration": "Duración",
     "endOfList": "Ya has visto todos los planes de viaje",
     "filters": {
@@ -1693,8 +1559,6 @@
     },
     "my": {
       "badge": "Tus viajes",
-      "description": "Administra tus planes de viaje e itinerarios",
-      "empty": "Aún no tienes planes de viaje.",
       "emptyTitle": "No hay planes de viaje",
       "title": "Mis planes de viaje"
     },
@@ -1733,7 +1597,6 @@
     "detail": {
       "title": "Plan de viaje",
       "notFound": "No se encontró el plan.",
-      "description": "Detalles e itinerario del viaje",
       "basics": "Datos básicos",
       "noItems": "No hay elementos."
     },
@@ -1762,7 +1625,6 @@
       "success": "Diario de viaje eliminado correctamente",
       "title": "¿Eliminar diario de viaje?"
     },
-    "description": "Viajes contados por quienes los hicieron",
     "detail": {
       "author": "Autor",
       "photos": "Fotos",
@@ -1786,26 +1648,22 @@
       "location": "Ubicación",
       "locationPlaceholder": "ej., Barcelona, España",
       "story": "Texto",
-      "storyPlaceholder": "Cuéntanos sobre tu experiencia...",
       "title": "Título",
       "titlePlaceholder": "ej., Mi aventura en Barcelona",
       "kind": "¿Qué escribes?",
-      "storyHint": "Adónde fuiste y cómo te fue.",
-      "articleHint": "Consejos para otros: cómo hacer algo, cuánto cuesta y qué evitar.",
-      "format": "Empieza una línea con ## para un título o con - para una lista. En los enlaces se podrá hacer clic.",
+      "format": "## título, - lista",
       "language": "Idioma",
       "addLanguage": "Añadir otro idioma (opcional)",
-      "languageHint": "Los lectores ven la versión en su idioma si existe.",
       "removeLanguage": "Quitar esta versión",
-      "approval": "Lo leemos antes de publicarlo y te enviamos una notificación.",
-      "editWarning": "Después de guardar un cambio, desaparece del sitio hasta que lo aprobemos de nuevo.",
+      "approval": "Se publica tras la aprobación.",
+      "editWarning": "Un texto modificado tiene que aprobarse de nuevo.",
       "send": "Enviar para aprobación",
       "keep": "Guardar solo para mí"
     },
     "loginToView": "Inicia sesión para ver tus historias de viaje",
     "myStories": "Mis historias",
     "myTravelStories": "Mis historias de viaje",
-    "noStories": "Aún no hay historias de viaje públicas. ¡Sé el primero en compartir!",
+    "noStories": "Todavía no hay nada.",
     "title": "Historias y artículos de viajeros",
     "visibility": {
       "private": "Privado",
@@ -1814,10 +1672,6 @@
     },
     "noLogs": "No se encontraron relatos de viaje",
     "write": "Escribir algo",
-    "invite": {
-      "title": "¿Sabes algo que les sirva a otros?",
-      "text": "Escribe sobre una granja, un trabajo, una ruta o lo que harías de otra manera. En cualquier idioma. Leemos todo antes de publicarlo."
-    },
     "kind": {
       "all": "Todo",
       "stories": "Historias",
@@ -1825,9 +1679,9 @@
       "story": "Historia",
       "article": "Artículo"
     },
-    "sent": "Gracias. Lo leeremos y te avisaremos.",
+    "sent": "Enviado para su aprobación.",
     "kept": "Guardado. Solo lo ves tú.",
-    "returned": "Te lo devolvimos: {{reason}}",
+    "returned": "Devuelto: {{reason}}",
     "readIn": "Leer en",
     "rating": {
       "question": "¿Te ha sido útil?",
@@ -1881,7 +1735,6 @@
   },
   "user": {
     "myProfile": "Mi perfil",
-    "profile": "Perfil de usuario",
     "settings": "Configuración",
     "administration": "Administración"
   },
@@ -1907,8 +1760,6 @@
     "signUp": "Registrarse",
     "help": "Ayuda",
     "about": "Acerca de",
-    "faq": "Preguntas frecuentes",
-    "helpCenter": "Centro de ayuda",
     "feedback": "Enviar comentarios",
     "placeholder": "Busca o salta a…",
     "empty": "Sin resultados.",
@@ -1934,7 +1785,6 @@
   },
   "newsletter": {
     "title": "Recibe alertas de trabajo",
-    "subtitle": "Nuevos trabajos de temporada y remotos y consejos de viaje, directo a tu correo. Sin spam.",
     "placeholder": "tu@email.com",
     "action": "Suscribirse",
     "loading": "…",
@@ -1965,7 +1815,6 @@
     "remove": "Quitar de favoritos",
     "add": "Añadir a favoritos",
     "title": "Favoritos",
-    "description": "Tus anuncios y ofertas de trabajo guardados",
     "badge": "Tus favoritos",
     "empty": "Aún no tienes favoritos",
     "emptyHint": "Toca el corazón en un anuncio u oferta de trabajo para guardarlo aquí.",

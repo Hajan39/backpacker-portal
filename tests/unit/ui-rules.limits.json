@@ -50,9 +50,6 @@
   "src/components/common/favorite-button.tsx": {
     "button": 1
   },
-  "src/components/common/feature-card.tsx": {
-    "card": 1
-  },
   "src/components/common/filter-input.tsx": {
     "input": 1,
     "card": 1
@@ -123,9 +120,6 @@
     "card": 1
   },
   "src/components/home/home-hero.tsx": {
-    "card": 1
-  },
-  "src/components/home/how-it-works.tsx": {
     "card": 1
   },
   "src/components/home/job-search-form.tsx": {
@@ -333,10 +327,6 @@
   },
   "src/pages/info/contact-page.tsx": {
     "card": 3
-  },
-  "src/pages/info/help-page.tsx": {
-    "button": 1,
-    "card": 4
   },
   "src/pages/legal/cookies-page.tsx": {
     "card": 1

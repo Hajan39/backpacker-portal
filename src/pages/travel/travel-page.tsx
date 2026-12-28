@@ -350,10 +350,6 @@ const TravelPage: React.FC = () => {
         activeFilters={activeFilters}
         beforeSearch={<AreaLinks area="trips" />}
         createButton={createButton}
-        description={t(
-          "travel.description",
-          "Trip plans that members made public"
-        )}
         error={isError || isMyPlansError ? t("error.loadFailed") : undefined}
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}

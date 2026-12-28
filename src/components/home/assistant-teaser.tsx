@@ -20,7 +20,6 @@ export function AssistantTeaser() {
             {t("homepage.ai.title")}
           </Link>
         </h2>
-        <p className="text-muted-foreground text-sm">{t("homepage.ai.text")}</p>
       </div>
     </section>
   );

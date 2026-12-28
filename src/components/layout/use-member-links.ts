@@ -5,10 +5,10 @@ import {
   Gift,
   Heart,
   Map as MapIcon,
+  PenLine,
   Settings,
   ShieldCheck,
   ShoppingBag,
-  User,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -25,38 +25,11 @@ export function useMemberLinks() {
     enabled: Boolean(currentUser),
     staleTime: Number.POSITIVE_INFINITY,
   });
+  // Without an account there is nothing of one's own to lead to.
+  if (!currentUser) {
+    return [];
+  }
   return [
-    { to: "/me/profile", Icon: User, label: t("user.myProfile", "My Profile") },
-    {
-      to: "/me/applications",
-      Icon: FileText,
-      label: t("applications.myApplications.title", "My Applications"),
-    },
-    {
-      to: "/me/invite",
-      Icon: Gift,
-      label: t("invite.menu", "Invite friends"),
-    },
-    {
-      to: "/me/jobs",
-      Icon: Briefcase,
-      label: t("jobs.my.menu", "My job offers"),
-    },
-    {
-      to: "/me/listings",
-      Icon: ShoppingBag,
-      label: t("navigation.myListings", "My Listings"),
-    },
-    {
-      to: "/me/travel",
-      Icon: MapIcon,
-      label: t("navigation.myTravelPlans", "My Travel Plans"),
-    },
-    {
-      to: "/me/favorites",
-      Icon: Heart,
-      label: t("navigation.favorites", "Favorites"),
-    },
     ...(admin
       ? [
           {
@@ -66,6 +39,41 @@ export function useMemberLinks() {
           } as const,
         ]
       : []),
+    {
+      to: "/me/listings",
+      Icon: ShoppingBag,
+      label: t("navigation.myListings", "My Listings"),
+    },
+    {
+      to: "/me/jobs",
+      Icon: Briefcase,
+      label: t("jobs.my.menu", "My job offers"),
+    },
+    {
+      to: "/me/applications",
+      Icon: FileText,
+      label: t("applications.myApplications.title", "My Applications"),
+    },
+    {
+      to: "/me/travel",
+      Icon: MapIcon,
+      label: t("navigation.myTravelPlans", "My Travel Plans"),
+    },
+    {
+      to: "/user/travel-logs",
+      Icon: PenLine,
+      label: t("travelLogs.myStories"),
+    },
+    {
+      to: "/me/favorites",
+      Icon: Heart,
+      label: t("navigation.favorites", "Favorites"),
+    },
+    {
+      to: "/me/invite",
+      Icon: Gift,
+      label: t("invite.menu", "Invite friends"),
+    },
     {
       to: "/me/settings",
       Icon: Settings,

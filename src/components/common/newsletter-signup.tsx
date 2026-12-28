@@ -47,12 +47,6 @@ export function NewsletterSignup() {
             <Mail className="h-5 w-5 text-night-primary" />
             {t("newsletter.title", "Get travel job alerts")}
           </h3>
-          <p className="mt-1 text-night-muted text-sm">
-            {t(
-              "newsletter.subtitle",
-              "New seasonal & remote jobs and travel tips, straight to your inbox. No spam."
-            )}
-          </p>
         </div>
 
         {done ? (

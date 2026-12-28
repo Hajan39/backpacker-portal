@@ -65,9 +65,6 @@ const NotFoundPage: React.FC = () => {
                     <span className="block font-semibold text-foreground text-lg group-hover:text-primary group-hover:underline">
                       {label}
                     </span>
-                    <span className="mt-1 block text-muted-foreground text-sm">
-                      {t(`homepage.areas.${id}`)}
-                    </span>
                   </span>
                 </Link>
               </li>

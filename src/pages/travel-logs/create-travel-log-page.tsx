@@ -12,13 +12,9 @@ const CreateTravelLogPage: React.FC = () => {
   const { currentUser } = useAuth();
 
   return (
-    <PageLayout
-      description={t("travelLogs.invite.text")}
-      maxWidth="lg"
-      title={t("travelLogs.write")}
-    >
+    <PageLayout maxWidth="lg" title={t("travelLogs.write")}>
       <SEOHead
-        description={t("travelLogs.invite.text")}
+        description={t("travelLogs.write")}
         noIndex={true}
         title={t("travelLogs.write")}
       />

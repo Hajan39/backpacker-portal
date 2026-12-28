@@ -81,7 +81,6 @@ const EmployersPage: React.FC = () => {
       ) : (
         <EmptyState
           action={{ label: t("list.write"), onClick: write }}
-          description={t("list.emptyText")}
           icon={MessageSquare}
           title={t("list.emptyTitle")}
         />
@@ -139,7 +138,6 @@ const EmployersPage: React.FC = () => {
           <Button onClick={write}>{t("list.write")}</Button>
         )
       }
-      description={t("list.subtitle")}
       title={t("list.title")}
       useHeroMode={true}
     >

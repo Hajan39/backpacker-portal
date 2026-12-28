@@ -405,12 +405,6 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
   const title = forRent
     ? t("rentals:title")
     : t("listings.title", "Marketplace");
-  const description = forRent
-    ? t("rentals:subtitle")
-    : t(
-        "listings.description",
-        "Browse vehicles, gear, and equipment for sale"
-      );
   const Page = forRent ? RentalsSEO : MarketplacePageSEO;
 
   return (
@@ -457,7 +451,6 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
           </>
         }
         createButton={createButton}
-        description={description}
         error={isError ? t("error.loadFailed") : undefined}
         filtersContent={filtersContent}
         hasActiveFilters={Boolean(hasActiveFilters)}

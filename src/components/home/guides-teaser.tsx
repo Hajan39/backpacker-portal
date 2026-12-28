@@ -21,12 +21,6 @@ export function GuidesTeaser() {
           <BookOpen aria-hidden="true" className="size-5 text-primary" />
           {t("homepage.guides.title", "Working holiday guides")}
         </h2>
-        <p className="mt-1 text-muted-foreground text-sm">
-          {t(
-            "homepage.guides.text",
-            "Read about visas and seasonal work before you go."
-          )}
-        </p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {COUNTRIES.map((code) => (
             <li key={code}>

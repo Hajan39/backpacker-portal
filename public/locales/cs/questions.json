@@ -12,14 +12,13 @@
   "ask": "Položit otázku",
   "askTitle": "Položit otázku",
   "empty": "Zatím tu není žádná otázka",
-  "emptyText": "Položte první. Někdo tam možná byl.",
   "solved": "vyřešeno",
   "pages": "Stránky",
   "previous": "Předchozí",
   "next": "Další",
   "somebody": "Člen",
   "edited": "upraveno {{date}}",
-  "public": "Přečte si to kdokoli, i přes vyhledávače. Nepište telefony, adresy ani údaje o rezervacích.",
+  "public": "Bude to veřejné. Nepište telefony, adresy ani údaje o rezervacích.",
   "form": {
     "title": "Vaše otázka",
     "place": "Město nebo oblast (nepovinné)",
@@ -59,11 +58,10 @@
   "tips": {
     "title": "Tipy od cestovatelů",
     "text": "Byli jste tam? Doplňte, co v průvodci chybí nebo co se změnilo. Pište v jakémkoli jazyce.",
-    "empty": "Zatím tu žádný tip není.",
     "yours": "Váš tip",
     "send": "Přidat tip",
-    "signIn": "Pro přidání tipu, komentář nebo označení užitečného tipu se přihlaste.",
-    "check": "Tipy před zveřejněním čteme.",
+    "signIn": "Přihlaste se a přidejte tip.",
+    "check": "Zveřejníme po schválení. Bez telefonů a adres.",
     "waiting": "Čeká na schválení. Vidíte ho jen vy."
   },
   "share": {

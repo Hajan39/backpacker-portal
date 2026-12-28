@@ -125,13 +125,7 @@ const TravelPlanDetailPage: React.FC = () => {
       noIndex={plan.visibility !== "PUBLIC"}
       title={plan.title}
     >
-      <PageLayout
-        description={t(
-          "travel.detail.description",
-          "Trip details and itinerary"
-        )}
-        title={plan.title}
-      >
+      <PageLayout title={plan.title}>
         <div className="mx-auto max-w-3xl space-y-6 p-4">
           <Section title={t("travel.detail.basics", "Basics")}>
             {(dates || Boolean(plan.destinations?.length)) && (

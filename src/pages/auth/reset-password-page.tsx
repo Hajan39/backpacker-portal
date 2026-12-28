@@ -206,12 +206,6 @@ const ResetPasswordPage: React.FC = () => {
           <h1 className="font-semibold text-2xl text-foreground">
             {t("auth.setNewPassword", "Set New Password")}
           </h1>
-          <p className="mt-2 text-muted-foreground text-sm">
-            {t(
-              "auth.setNewPasswordDescription",
-              "Enter your new password below."
-            )}
-          </p>
           <p className="wrap-anywhere mt-2 font-medium text-foreground">
             {account}
           </p>

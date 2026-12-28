@@ -214,6 +214,7 @@ export function AnswerForm({
   userId,
   answer,
   label,
+  hint,
   send,
   onDone,
 }: {
@@ -221,6 +222,7 @@ export function AnswerForm({
   userId: string;
   answer?: Answer;
   label?: string;
+  hint?: string;
   send?: string;
   onDone?: () => void;
 }) {
@@ -247,7 +249,7 @@ export function AnswerForm({
         save.mutate();
       }}
     >
-      <Field hint={t("public")} label={label ?? t("yourAnswer")}>
+      <Field hint={hint ?? t("public")} label={label ?? t("yourAnswer")}>
         <Textarea
           maxLength={5000}
           minLength={20}

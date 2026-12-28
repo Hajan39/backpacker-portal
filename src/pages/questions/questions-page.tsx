@@ -78,7 +78,6 @@ const QuestionsPage: React.FC = () => {
           <Button onClick={ask}>{t("ask")}</Button>
         )
       }
-      description={t("intro")}
       title={t("title")}
       useHeroMode={true}
     >
@@ -144,7 +143,6 @@ const QuestionsPage: React.FC = () => {
       {data?.questions.length === 0 && (
         <EmptyState
           action={{ label: t("ask"), onClick: ask }}
-          description={t("emptyText")}
           icon={MessageCircleQuestion}
           title={t("empty")}
         />

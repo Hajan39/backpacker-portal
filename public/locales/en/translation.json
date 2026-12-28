@@ -1,34 +1,12 @@
 {
   "about": {
     "features": {
-      "community": {
-        "description": "Questions about places, trip plans and stories written by members.",
-        "title": "Traveler Community"
-      },
-      "jobs": {
-        "description": "Seasonal and working-holiday jobs by country, category and what they offer.",
-        "title": "Jobs Around the World"
-      },
       "safety": {
-        "title": "Safety and Trust",
         "sourcesDescription": "Jobs are aggregated from public job feeds and members' postings and are not individually verified."
-      },
-      "vehicles": {
-        "title": "Vehicles for Travelers",
-        "buySellDescription": "Cars, vans and gear sold by members."
       }
     },
     "hero": {
-      "description": "You can look around without an account. Most jobs come from other job sites, and we link to the original.",
-      "subtitle": "Jobs, gear and cars for people on a working holiday",
-      "title": "BackpackerPortal"
-    },
-    "mission": {
-      "description": "The job board is the largest part. Members add adverts, rides and answers to each other's questions.",
-      "title": "What you will find here"
-    },
-    "story": {
-      "title": "Who runs the site"
+      "description": "You can look around without an account. Most jobs come from other job sites, and we link to the original."
     }
   },
   "applications": {
@@ -36,8 +14,7 @@
       "badge": "Your Applications"
     },
     "myApplications": {
-      "description": "Track all your job applications in one place",
-      "empty": "You haven't applied to any jobs yet. Browse job offers to get started!",
+      "empty": "No applications yet.",
       "loginRequired": "You must be logged in to view your applications",
       "title": "My Applications"
     }
@@ -85,19 +62,15 @@
     "passwordsDoNotMatch": "Passwords do not match",
     "refreshStatus": "Refresh Status",
     "register": "Register",
-    "registrationInfo": "Registration is free and takes just a few minutes",
     "remainingAttempts": "Remaining attempts: {{count}}",
     "required": "Authentication required",
     "resendVerificationEmail": "Resend Email",
     "sendResetEmail": "Send Reset Email",
     "setNewPassword": "Set New Password",
-    "setNewPasswordDescription": "Enter your new password below.",
     "signIn": "Sign In",
-    "signInDescription": "Sign in to your account to access exclusive features",
     "signInWithGoogle": "Continue with Google",
     "signOut": "Sign Out",
     "signUp": "Sign Up",
-    "signUpDescription": "With an account you can save jobs, write to members and add your own adverts.",
     "tooManyAttempts": "Too many login attempts. Please try again later.",
     "tryAgainIn": "Try again in {{time}}",
     "updatePassword": "Update Password",
@@ -188,7 +161,6 @@
     }
   },
   "community": {
-    "description": "Connect with fellow backpackers",
     "endOfList": "You've seen all travelers in the community",
     "filters": {
       "languages": "Languages",
@@ -240,14 +212,13 @@
       "send": "Send Message",
       "subject": "Subject",
       "subjectPlaceholder": "What would you like to discuss?",
-      "successMessage": "Thank you for contacting us! We'll respond within 24-48 hours.",
+      "successMessage": "Your message was sent.",
       "title": "Write to Us",
       "errorMessage": "Failed to send the message. Please try again or write to us by e-mail.",
       "dataNote": "We use what you write here only to answer you."
     },
     "hero": {
       "badge": "Contact",
-      "subtitle": "Have questions? We're happy to help!",
       "title": "Get in Touch"
     },
     "info": {
@@ -392,23 +363,48 @@
     "pushFailed": "Notifications could not be turned on or off. Check your connection and try again."
   },
   "faq": {
-    "future": {
-      "languages": "What languages do you support?",
-      "languagesAnswer": "The site is available in 16 languages. English and Czech are written by us; the other languages are machine-translated, so tell us if something reads wrong.",
-      "mobileApp": "Will there be a mobile app?",
-      "mobileAppAnswer": "There is no app in the app stores. You can add the site to your home screen from your browser and it opens like an app."
-    },
-    "general": {
-      "howToUse": "How to use the platform?",
-      "howToUseAnswer": "Register, create a profile and start browsing job offers, vehicles or join the community. All features are intuitive and easy to use.",
-      "safety": "Is the platform safe?",
-      "whatIs": "What is Backpacker Portal?",
-      "whatIsAnswer": "Backpacker Portal is a platform for travelers that connects people looking for jobs, buying and selling vehicles, and building community. The goal is to create a safe and useful environment for backpackers.",
-      "securityAnswer": "Sign-in is handled by Supabase Auth, data is sent over encrypted connections, and you control your cookie consent."
-    },
-    "page": {
-      "subtitle": "Answers to frequently asked questions",
-      "heading": "FAQ"
+    "heading": "FAQ",
+    "items": {
+      "account": {
+        "question": "Do I need an account?",
+        "answer": "Not for looking around. To post, write or send a message you need one. It is free."
+      },
+      "price": {
+        "question": "What does an advert cost?",
+        "answer": "Nothing. Job offers are free too."
+      },
+      "contribute": {
+        "question": "How can I contribute?",
+        "answer": "Write a story or an article, answer a question or add a tip under a guide. We approve posts before they are published."
+      },
+      "agent": {
+        "question": "Can I connect my AI assistant?",
+        "answer": "Yes. It can then search jobs and gear here."
+      },
+      "remove": {
+        "question": "How do I delete my account?",
+        "answer": "Open your profile and choose Delete account at the bottom."
+      },
+      "apply": {
+        "answer": "Open the job and choose Apply. Imported jobs continue on the original site. For a job posted by a member you apply here, with a free account.",
+        "question": "How to apply for a job?"
+      },
+      "deal": {
+        "answer": "Yes, members buy and sell vehicles here. The deal and the payment are between you and the other person, so check the vehicle and its papers first.",
+        "question": "Can I buy or sell a car here?"
+      },
+      "password": {
+        "question": "How to change password?",
+        "answer": "Sign out, open Sign in, choose \"Forgot password\" and follow the link we email you."
+      },
+      "phone": {
+        "question": "Will there be a mobile app?",
+        "answer": "There is no app in the app stores. You can add the site to your home screen from your browser and it opens like an app."
+      },
+      "languages": {
+        "question": "What languages do you support?",
+        "answer": "The site is available in 16 languages. English and Czech are written by us; the other languages are machine-translated, so tell us if something reads wrong."
+      }
     }
   },
   "feedback": {
@@ -432,7 +428,6 @@
     "loadError": "Failed to load feedback",
     "noFeedback": "No feedback found",
     "noFeedbackDescription": "Try adjusting your search or filters",
-    "pageDescription": "Help us improve BackpackerPortal by sharing your ideas, reporting bugs or asking questions. Your feedback drives our development priorities.",
     "pageTitle": "Feedback",
     "priorities": {
       "critical": "Critical",
@@ -462,7 +457,6 @@
     "submittedBy": "Submitted by",
     "submitting": "Submitting...",
     "submitTitle": "Submit Feedback",
-    "successMessage": "Thank you for helping improve BackpackerPortal!",
     "successTitle": "Feedback submitted!",
     "tags": "Tags",
     "tagsHelp": "Add relevant tags for better categorization of your feedback",
@@ -490,11 +484,9 @@
     "about": {
       "aboutUs": "About Us",
       "contact": "Contact",
-      "help": "Help",
       "title": "About Us"
     },
     "company": {
-      "description": "Seasonal and working-holiday jobs for travellers.",
       "title": "BackpackerPortal"
     },
     "copyright": "All rights reserved.",
@@ -534,110 +526,18 @@
       }
     }
   },
-  "help": {
-    "categories": {
-      "account": {
-        "description": "Profile management and settings",
-        "title": "Account and Settings"
-      },
-      "communication": {
-        "description": "Messages and notifications",
-        "title": "Communication"
-      },
-      "community": {
-        "description": "Connecting with other travelers",
-        "title": "Community"
-      },
-      "gettingStarted": {
-        "description": "Basic information about using the platform",
-        "title": "Getting Started"
-      },
-      "jobs": {
-        "description": "How to find and get jobs",
-        "title": "Jobs"
-      },
-      "vehicles": {
-        "title": "Vehicles",
-        "buySellDescription": "Buying and selling vehicles"
-      }
-    },
-    "contact": {
-      "button": "Contact Support",
-      "description": "Our support team is here for you. Contact us and we'll be happy to help.",
-      "title": "Couldn't find an answer?"
-    },
-    "faq": {
-      "communityJoin": {
-        "question": "How to join the community?",
-        "memberAnswer": "Sign up and fill in your profile. The community is a directory of members, and you can send any of them a direct message."
-      },
-      "howToStart": {
-        "answer": "Register, create a profile and start browsing job offers, vehicles or join the traveler community.",
-        "question": "How to start using BackpackerPortal?"
-      },
-      "jobApplication": {
-        "answer": "Open the job and choose Apply. Imported jobs continue on the original site. For a job posted by a member you apply here, with a free account.",
-        "question": "How to apply for a job?"
-      },
-      "jobSearch": {
-        "answer": "Search by place, type of work and perks such as accommodation, in a list or on a map.",
-        "question": "How to find work abroad?"
-      },
-      "messaging": {
-        "answer": "Go to the user's profile and use the 'Send Message' button or go to the Messages section.",
-        "question": "How to send a message to another user?"
-      },
-      "passwordChange": {
-        "question": "How to change password?",
-        "resetAnswer": "Sign out, open Sign in, choose \"Forgot password\" and follow the link we email you."
-      },
-      "profileEdit": {
-        "answer": "Open Profile in the menu and choose the button for editing.",
-        "question": "How to edit my profile?"
-      },
-      "registration": {
-        "answer": "Yes, registration is free.",
-        "question": "Is registration free?"
-      },
-      "vehiclePurchase": {
-        "answer": "Yes, members buy and sell vehicles here. The deal and the payment are between you and the other person, so check the vehicle and its papers first.",
-        "question": "Can I buy a vehicle through the platform?"
-      }
-    },
-    "guides": {
-      "jobSearch": {
-        "description": "Tips and tricks for effective job search abroad.",
-        "title": "Job Search Guide"
-      },
-      "safety": {
-        "description": "Important information about safety when working and traveling abroad.",
-        "title": "Travel Safety"
-      },
-      "title": "User Guides"
-    },
-    "hero": {
-      "subtitle": "Find answers to your questions and learn how to use BackpackerPortal",
-      "title": "How can we help you?"
-    },
-    "search": {
-      "placeholder": "Search in help..."
-    }
-  },
   "homepage": {
     "categories": {
       "agriculture": "Farm work"
     },
     "finalCta": {
       "action": "Create a free account",
-      "heading": "Found something you like?",
       "text": "Create a free account to keep your saved jobs on all your devices."
     },
     "hero": {
-      "headline": "Work, travel and life abroad.",
-      "headlineAccent": "All in one place.",
+      "headline": "Working holiday jobs, used gear and shared rides",
       "searchButton": "Search jobs",
       "searchLabel": "Search jobs",
-      "subline": "Seasonal jobs, second-hand gear and shared rides for people on a working holiday, and a place to ask somebody who already knows the town.",
       "keywordPlaceholder": "Job, company or place",
       "shortcuts": "Quick searches"
     },
@@ -652,37 +552,17 @@
     },
     "guides": {
       "title": "Working holiday guides",
-      "text": "Read about visas and seasonal work before you go.",
       "all": "All guides"
     },
     "how": {
-      "title": "How it",
-      "titleAccent": "works",
-      "who": "Backpacker Portal is run by {{name}} (company ID {{id}}), Czech Republic.",
-      "search": {
-        "title": "Search",
-        "text": "Filter by country, category and what the job offers. Free, no account needed."
-      },
-      "open": {
-        "title": "Open the original posting",
-        "text": "Most jobs are collected from other job sites. We link to where each one was published."
-      },
-      "apply": {
-        "title": "Apply directly",
-        "text": "You apply on that site, to the employer or recruiter. Jobs posted by members need a free account."
-      }
+      "who": "Backpacker Portal is run by {{name}} (company ID {{id}}), Czech Republic."
     },
     "areas": {
       "title": "What you can",
-      "titleAccent": "do here",
-      "jobs": "Seasonal and working-holiday jobs, new ones every day.",
-      "market": "Buy and sell gear and vehicles with other travellers.",
-      "trips": "Plan a trip with friends and read what others went through.",
-      "guides": "Read about visas and seasonal work before you go."
+      "titleAccent": "do here"
     },
     "ai": {
-      "title": "Works with your AI assistant",
-      "text": "Connect it and it can search jobs and gear for you. Free, no account needed."
+      "title": "Works with your AI assistant"
     },
     "community": {
       "title": "New from the community",
@@ -713,9 +593,6 @@
     },
     "apply": {
       "coverLetter": "Cover Letter",
-      "coverLetterHint": "Explain your experience, skills, and why you'd be a great fit.",
-      "coverLetterPlaceholder": "Tell us why you're interested in this position...",
-      "description": "Submit your application for this position. Make sure to provide a detailed cover letter.",
       "errors": {
         "coverLetterRequired": "Cover letter is required",
         "failed": "Failed to apply for job",
@@ -804,8 +681,7 @@
     "endOfList": "You've seen all available jobs",
     "error": {
       "backToList": "Browse all jobs",
-      "gone": "This job is no longer available",
-      "goneHint": "It has probably been filled or has expired. There are plenty of other openings."
+      "gone": "This job is no longer available"
     },
     "errors": {
       "jobNotFound": "Job posting not found",
@@ -835,8 +711,6 @@
     },
     "my": {
       "badge": "Your Dashboard",
-      "description": "Manage your job offers and applications",
-      "empty": "You don't have any job offers yet.",
       "emptyTitle": "No job offers",
       "menu": "My job offers",
       "title": "My Job Offers",
@@ -1110,7 +984,6 @@
     },
     "my": {
       "badge": "Your Marketplace",
-      "description": "Manage your items and vehicles in the marketplace",
       "empty": "You don't have any listings yet. Create your first listing!",
       "emptyTitle": "No listings",
       "title": "My Listings",
@@ -1234,7 +1107,6 @@
       "noListingsWithLocation": "No listings with location data available",
       "viewDetails": "View Details"
     },
-    "subtitle": "Gear and vehicles sold by travellers",
     "title": "Backpacker Marketplace",
     "viewToggle": {
       "combined": "Combined",
@@ -1295,15 +1167,13 @@
     "menu": "Menu",
     "messages": "Messages",
     "myListings": "My Listings",
-    "mySection": "My",
     "myTravelPlans": "My Travel Plans",
     "profile": "Profile",
     "settings": "Settings",
     "vehicles": "Vehicles",
     "favorites": "Favorites",
     "saved": "Saved jobs",
-    "more": "More",
-    "guestNote": "No account needed to search or save jobs."
+    "more": "More"
   },
   "privacy": {
     "contact": {
@@ -1552,7 +1422,6 @@
     "addLanguage": "Add Language",
     "basicInfo": "Basic Information",
     "bio": "About Me",
-    "bioPlaceholder": "Tell us about yourself and your travel dreams...",
     "dateOfBirth": "Date of Birth",
     "displayName": "Display Name",
     "displayNamePlaceholder": "How others will see you",
@@ -1582,7 +1451,6 @@
     "noLanguages": "No languages added yet",
     "privacy": "Privacy Settings",
     "private": "Private",
-    "profileDescription": "Say who you are, where you are heading and what you are looking for.",
     "profileInfo": "Profile Information",
     "profileVisibility": "Profile Visibility",
     "public": "Public",
@@ -1593,7 +1461,6 @@
     "updateSuccess": "Profile updated successfully",
     "uploadProfilePicture": "Click the icon to upload profile picture",
     "badge": "Your Profile",
-    "pageDescription": "Manage your personal information and preferences",
     "loadError": "Failed to load profile",
     "notFound": "User profile not found",
     "usernamePlaceholder": "username"
@@ -1831,7 +1698,6 @@
       "error": "Failed to delete travel plan. Please try again.",
       "confirm": "Are you sure you want to delete this travel plan?"
     },
-    "description": "Trip plans that members made public",
     "duration": "Duration",
     "endOfList": "You've seen all travel plans",
     "filters": {
@@ -1850,8 +1716,6 @@
     },
     "my": {
       "badge": "Your trips",
-      "description": "Manage your travel plans and itineraries",
-      "empty": "You don't have any travel plans yet.",
       "emptyTitle": "No travel plans",
       "title": "My Travel Plans"
     },
@@ -1890,7 +1754,6 @@
     "detail": {
       "title": "Travel Plan",
       "notFound": "Plan not found.",
-      "description": "Trip details and itinerary",
       "basics": "Basics",
       "noItems": "No items."
     },
@@ -1919,7 +1782,6 @@
       "success": "Travel log deleted successfully",
       "title": "Delete travel log?"
     },
-    "description": "Trips written up by the people who took them",
     "detail": {
       "author": "Author",
       "photos": "Photos",
@@ -1943,26 +1805,22 @@
       "location": "Location",
       "locationPlaceholder": "e.g., Reykjavik, Iceland",
       "story": "Text",
-      "storyPlaceholder": "Tell us about your experience...",
       "title": "Title",
       "titlePlaceholder": "e.g., My Adventure in Iceland",
       "kind": "What are you writing?",
-      "storyHint": "Where you went and how it was.",
-      "articleHint": "Advice for others: how to do something, what it costs, what to avoid.",
-      "format": "Start a line with ## for a heading or with - for a list. Links become clickable.",
+      "format": "## heading, - list",
       "language": "Language",
       "addLanguage": "Add another language (optional)",
-      "languageHint": "Readers see the version in their language when there is one.",
       "removeLanguage": "Remove this version",
-      "approval": "We read it before it is published and send you a notification.",
-      "editWarning": "After you save a change, it is off the site until we approve it again.",
+      "approval": "Published after approval.",
+      "editWarning": "A changed text has to be approved again.",
       "send": "Send for approval",
       "keep": "Save only for me"
     },
     "loginToView": "Please log in to view your travel stories",
     "myStories": "My Stories",
     "myTravelStories": "My Travel Stories",
-    "noStories": "No public travel stories yet. Be the first to share!",
+    "noStories": "Nothing here yet.",
     "title": "Stories and articles from travellers",
     "visibility": {
       "private": "Private",
@@ -1971,10 +1829,6 @@
     },
     "noLogs": "No travel logs found",
     "write": "Write something",
-    "invite": {
-      "title": "Do you know something others need?",
-      "text": "Write about a farm, a job, a road or what you would do differently. In any language. We read everything before it is published."
-    },
     "kind": {
       "all": "All",
       "stories": "Stories",
@@ -1982,9 +1836,9 @@
       "story": "Story",
       "article": "Article"
     },
-    "sent": "Thank you. We will read it and let you know.",
+    "sent": "Sent for approval.",
     "kept": "Saved. Only you see it.",
-    "returned": "We sent it back: {{reason}}",
+    "returned": "Sent back: {{reason}}",
     "readIn": "Read in",
     "rating": {
       "question": "Was this useful?",
@@ -2038,7 +1892,6 @@
   },
   "user": {
     "myProfile": "My Profile",
-    "profile": "User Profile",
     "settings": "Settings",
     "administration": "Administration"
   },
@@ -2064,8 +1917,6 @@
     "signUp": "Sign up",
     "help": "Help",
     "about": "About",
-    "faq": "FAQ",
-    "helpCenter": "Help center",
     "feedback": "Send feedback",
     "placeholder": "Search or jump to…",
     "empty": "No results found.",
@@ -2091,7 +1942,6 @@
   },
   "newsletter": {
     "title": "Get travel job alerts",
-    "subtitle": "New seasonal & remote jobs and travel tips, straight to your inbox. No spam.",
     "placeholder": "you@email.com",
     "action": "Subscribe",
     "loading": "…",
@@ -2122,7 +1972,6 @@
     "remove": "Remove from favorites",
     "add": "Add to favorites",
     "title": "Favorites",
-    "description": "Your saved listings and job offers",
     "badge": "Your favorites",
     "empty": "No favorites yet",
     "emptyHint": "Tap the heart on a listing or job offer to save it here.",

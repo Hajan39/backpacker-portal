@@ -157,14 +157,6 @@ const MyListingsPage: React.FC = () => {
   return (
     <MyItemsPageLayout
       createLabel={t("listings.create", "Create Listing")}
-      description={t(
-        "listings.my.description",
-        "Manage your items and vehicles in the marketplace"
-      )}
-      emptyDescription={t(
-        "listings.my.empty",
-        "You don't have any listings yet. Create your first listing!"
-      )}
       emptyIcon={Package}
       emptyTitle={t("listings.my.emptyTitle", "No listings")}
       error={error}

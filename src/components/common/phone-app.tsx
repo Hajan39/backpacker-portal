@@ -115,12 +115,6 @@ function Steps({ close }: { close: () => void }) {
 
   return (
     <div className="mx-auto max-w-md space-y-5 pb-4">
-      <p className="text-muted-foreground">
-        {t(
-          "install.text",
-          "The portal gets its own icon and opens like an app. You don't need an app store."
-        )}
-      </p>
       {install === "ready" && (
         <Button
           className="h-11 w-full"

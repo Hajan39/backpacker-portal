@@ -106,7 +106,6 @@ function VersionFields({ id, value, taken, onChange }: VersionFieldsProps) {
           lang={value.language}
           maxLength={MAX_TEXT}
           onChange={(event) => onChange({ content: event.target.value })}
-          placeholder={t("travelLogs.form.storyPlaceholder")}
           required
           rows={12}
           value={value.content}
@@ -252,9 +251,6 @@ export function TravelLogForm({
             </SegmentedItem>
           ))}
         </Segmented>
-        <p className="text-muted-foreground text-sm">
-          {t(`travelLogs.form.${values.kind}Hint`)}
-        </p>
       </fieldset>
 
       <VersionFields
@@ -320,9 +316,6 @@ export function TravelLogForm({
             <Plus aria-hidden="true" />
             {t("travelLogs.form.addLanguage")}
           </Button>
-          <p className="text-muted-foreground text-sm">
-            {t("travelLogs.form.languageHint")}
-          </p>
         </div>
       )}
 

@@ -1,34 +1,12 @@
 {
   "about": {
     "features": {
-      "community": {
-        "description": "場所についての質問、旅の計画、メンバーの旅行記。",
-        "title": "旅行者コミュニティ"
-      },
-      "jobs": {
-        "description": "国、職種、待遇で探せる季節の仕事とワーキングホリデーの求人。",
-        "title": "世界中の求人"
-      },
       "safety": {
-        "title": "安全と信頼",
         "sourcesDescription": "求人は公開されている求人フィードとメンバーの投稿から集めたもので、個別の確認はしていません。"
-      },
-      "vehicles": {
-        "title": "旅行者向けの車両",
-        "buySellDescription": "メンバーが売っている車、バン、道具。"
       }
     },
     "hero": {
-      "description": "アカウントなしで閲覧できます。求人の多くはほかの求人サイトのもので、元のページにリンクしています。",
-      "subtitle": "ワーキングホリデー中の人のための仕事、道具、車",
-      "title": "BackpackerPortal"
-    },
-    "mission": {
-      "description": "いちばん多いのは求人です。メンバーは広告や相乗りを載せ、ほかの人の質問に答えています。",
-      "title": "このサイトにあるもの"
-    },
-    "story": {
-      "title": "運営者"
+      "description": "アカウントなしで閲覧できます。求人の多くはほかの求人サイトのもので、元のページにリンクしています。"
     }
   },
   "applications": {
@@ -36,8 +14,7 @@
       "badge": "あなたの応募"
     },
     "myApplications": {
-      "description": "すべての応募状況をまとめて確認できます",
-      "empty": "まだ求人に応募していません。求人を探して始めましょう！",
+      "empty": "応募はまだありません。",
       "loginRequired": "応募を確認するにはログインが必要です",
       "title": "自分の応募"
     }
@@ -85,19 +62,15 @@
     "passwordsDoNotMatch": "パスワードが一致しません",
     "refreshStatus": "状態を更新",
     "register": "登録",
-    "registrationInfo": "登録は無料で、数分で完了します",
     "remainingAttempts": "残りの試行回数：{{count}}",
     "required": "認証が必要です",
     "resendVerificationEmail": "メールを再送",
     "sendResetEmail": "再設定メールを送信",
     "setNewPassword": "新しいパスワードを設定",
-    "setNewPasswordDescription": "下に新しいパスワードを入力してください。",
     "signIn": "サインイン",
-    "signInDescription": "ログインすると、会員限定の機能を利用できます",
     "signInWithGoogle": "Googleで続ける",
     "signOut": "サインアウト",
     "signUp": "サインアップ",
-    "signUpDescription": "アカウントがあると、求人の保存、メンバーへの連絡、広告の掲載ができます。",
     "tooManyAttempts": "ログインの試行回数が多すぎます。しばらくしてからもう一度お試しください。",
     "tryAgainIn": "{{time}}後にもう一度お試しください",
     "updatePassword": "パスワードを更新",
@@ -188,7 +161,6 @@
     }
   },
   "community": {
-    "description": "バックパッカー仲間とつながろう",
     "endOfList": "コミュニティの旅行者をすべて表示しました",
     "filters": {
       "languages": "言語",
@@ -240,14 +212,13 @@
       "send": "メッセージを送信",
       "subject": "件名",
       "subjectPlaceholder": "ご用件をご記入ください",
-      "successMessage": "お問い合わせありがとうございます！24〜48時間以内に返信いたします。",
+      "successMessage": "メッセージを送信しました。",
       "title": "お問い合わせフォーム",
       "errorMessage": "メッセージを送信できませんでした。もう一度試すか、メールでご連絡ください。",
       "dataNote": "ここに書かれた内容は、返信のためだけに使います。"
     },
     "hero": {
       "badge": "お問い合わせ",
-      "subtitle": "ご質問はありますか？お気軽にどうぞ！",
       "title": "お問い合わせ"
     },
     "info": {
@@ -392,23 +363,48 @@
     "pushFailed": "通知のオン・オフを切り替えられませんでした。接続を確認して、もう一度お試しください。"
   },
   "faq": {
-    "future": {
-      "languages": "どの言語に対応していますか？",
-      "languagesAnswer": "このサイトは16言語に対応しています。英語とチェコ語は私たちが書いており、その他の言語は機械翻訳です。おかしな表現があればお知らせください。",
-      "mobileApp": "モバイルアプリは出ますか？",
-      "mobileAppAnswer": "アプリストアにアプリはありません。ブラウザからこのサイトをホーム画面に追加すると、アプリのように開けます。"
-    },
-    "general": {
-      "howToUse": "このサイトはどう使いますか？",
-      "howToUseAnswer": "登録してプロフィールを作成したら、求人や車両を探したり、コミュニティに参加したりできます。どの機能も直感的で簡単に使えます。",
-      "safety": "このサイトは安全ですか？",
-      "whatIs": "Backpacker Portalとは？",
-      "whatIsAnswer": "Backpacker Portalは旅行者向けのプラットフォームで、仕事探し、車両の売買、コミュニティづくりをつなぎます。バックパッカーにとって安全で役立つ場をつくることを目指しています。",
-      "securityAnswer": "ログインはSupabase Authで処理され、データは暗号化された接続で送信されます。Cookieへの同意はご自身で管理できます。"
-    },
-    "page": {
-      "subtitle": "よくある質問への回答",
-      "heading": "よくある質問"
+    "heading": "よくある質問",
+    "items": {
+      "account": {
+        "question": "アカウントは必要ですか？",
+        "answer": "見るだけなら不要です。投稿やメッセージには必要です。無料です。"
+      },
+      "price": {
+        "question": "広告の掲載料はいくらですか？",
+        "answer": "無料です。求人の掲載も無料です。"
+      },
+      "contribute": {
+        "question": "どうすれば投稿できますか？",
+        "answer": "旅の話や記事を書く、質問に答える、ガイドにヒントを追加することができます。投稿は承認後に公開します。"
+      },
+      "agent": {
+        "question": "AIアシスタントを接続できますか？",
+        "answer": "はい。ここの求人や道具を検索できるようになります。"
+      },
+      "remove": {
+        "question": "アカウントを削除するには？",
+        "answer": "プロフィールを開き、一番下でアカウントの削除を選んでください。"
+      },
+      "apply": {
+        "answer": "求人を開いて応募ボタンを選んでください。外部から取り込んだ求人は元のサイトで続けます。メンバーが投稿した求人には、無料アカウントでここから応募できます。",
+        "question": "求人に応募するには？"
+      },
+      "deal": {
+        "answer": "はい、メンバー同士で車両を売買できます。取り決めと支払いは当事者間で行うため、先に車両と書類を確認してください。",
+        "question": "このサイトで車両を購入できますか？"
+      },
+      "password": {
+        "question": "パスワードを変更するには？",
+        "answer": "ログアウトしてログイン画面を開き、「パスワードをお忘れですか」を選んで、メールで届くリンクに従ってください。"
+      },
+      "phone": {
+        "question": "モバイルアプリは出ますか？",
+        "answer": "アプリストアにアプリはありません。ブラウザからこのサイトをホーム画面に追加すると、アプリのように開けます。"
+      },
+      "languages": {
+        "question": "どの言語に対応していますか？",
+        "answer": "このサイトは16言語に対応しています。英語とチェコ語は私たちが書いており、その他の言語は機械翻訳です。おかしな表現があればお知らせください。"
+      }
     }
   },
   "feedback": {
@@ -432,7 +428,6 @@
     "loadError": "フィードバックを読み込めませんでした",
     "noFeedback": "フィードバックが見つかりません",
     "noFeedbackDescription": "検索語や絞り込み条件を変えてみてください",
-    "pageDescription": "アイデア、不具合の報告、質問を寄せて、BackpackerPortalの改善にご協力ください。皆さまの声が開発の優先順位を決めます。",
     "pageTitle": "フィードバック",
     "priorities": {
       "critical": "緊急",
@@ -462,7 +457,6 @@
     "submittedBy": "投稿者",
     "submitting": "送信中...",
     "submitTitle": "フィードバックを送信",
-    "successMessage": "BackpackerPortalの改善にご協力いただき、ありがとうございます！",
     "successTitle": "フィードバックを送信しました！",
     "tags": "タグ",
     "tagsHelp": "分類しやすいように、関連するタグを追加してください",
@@ -490,11 +484,9 @@
     "about": {
       "aboutUs": "私たちについて",
       "contact": "お問い合わせ",
-      "help": "ヘルプ",
       "title": "私たちについて"
     },
     "company": {
-      "description": "旅行者向けの季節の仕事とワーキングホリデー求人。",
       "title": "BackpackerPortal"
     },
     "copyright": "全著作権所有。",
@@ -534,110 +526,18 @@
       }
     }
   },
-  "help": {
-    "categories": {
-      "account": {
-        "description": "プロフィールの管理と設定",
-        "title": "アカウントと設定"
-      },
-      "communication": {
-        "description": "メッセージと通知",
-        "title": "やり取り"
-      },
-      "community": {
-        "description": "他の旅行者とつながる",
-        "title": "コミュニティ"
-      },
-      "gettingStarted": {
-        "description": "サイトの使い方の基本",
-        "title": "はじめに"
-      },
-      "jobs": {
-        "description": "仕事の探し方と就き方",
-        "title": "求人"
-      },
-      "vehicles": {
-        "title": "車両",
-        "buySellDescription": "車両の売買"
-      }
-    },
-    "contact": {
-      "button": "サポートに問い合わせる",
-      "description": "サポートチームがお手伝いします。お気軽にお問い合わせください。",
-      "title": "答えが見つかりませんでしたか？"
-    },
-    "faq": {
-      "communityJoin": {
-        "question": "コミュニティに参加するには？",
-        "memberAnswer": "登録してプロフィールを入力してください。コミュニティはメンバー一覧になっていて、どのメンバーにもダイレクトメッセージを送れます。"
-      },
-      "howToStart": {
-        "answer": "登録してプロフィールを作成したら、求人や車両を探したり、旅行者コミュニティに参加したりできます。",
-        "question": "BackpackerPortalを使い始めるには？"
-      },
-      "jobApplication": {
-        "answer": "求人を開いて応募ボタンを選んでください。外部から取り込んだ求人は元のサイトで続けます。メンバーが投稿した求人には、無料アカウントでここから応募できます。",
-        "question": "求人に応募するには？"
-      },
-      "jobSearch": {
-        "answer": "場所、仕事の種類、住居などの待遇で、一覧または地図から検索できます。",
-        "question": "海外の仕事を見つけるには？"
-      },
-      "messaging": {
-        "answer": "相手のプロフィールで「メッセージを送信」ボタンを使うか、メッセージ画面を開いてください。",
-        "question": "他のユーザーにメッセージを送るには？"
-      },
-      "passwordChange": {
-        "question": "パスワードを変更するには？",
-        "resetAnswer": "ログアウトしてログイン画面を開き、「パスワードをお忘れですか」を選んで、メールで届くリンクに従ってください。"
-      },
-      "profileEdit": {
-        "answer": "メニューから「プロフィール」を開き、編集ボタンを選んでください。",
-        "question": "プロフィールを編集するには？"
-      },
-      "registration": {
-        "answer": "はい、登録は無料です。",
-        "question": "登録は無料ですか？"
-      },
-      "vehiclePurchase": {
-        "answer": "はい、メンバー同士で車両を売買できます。取り決めと支払いは当事者間で行うため、先に車両と書類を確認してください。",
-        "question": "このサイトで車両を購入できますか？"
-      }
-    },
-    "guides": {
-      "jobSearch": {
-        "description": "海外で効率よく仕事を探すためのコツ。",
-        "title": "仕事探しガイド"
-      },
-      "safety": {
-        "description": "海外で働き、旅するときの安全に関する大切な情報。",
-        "title": "旅の安全"
-      },
-      "title": "ユーザーガイド"
-    },
-    "hero": {
-      "subtitle": "質問の答えを探して、BackpackerPortalの使い方を確認しましょう",
-      "title": "何かお困りですか？"
-    },
-    "search": {
-      "placeholder": "ヘルプを検索..."
-    }
-  },
   "homepage": {
     "categories": {
       "agriculture": "ファームの仕事"
     },
     "finalCta": {
       "action": "無料アカウントを作成",
-      "heading": "気になるものは見つかりましたか？",
       "text": "無料アカウントを作成すると、保存した求人をどの端末でも確認できます。"
     },
     "hero": {
-      "headline": "海外で働く、旅する、暮らす。",
-      "headlineAccent": "すべてをひとつに。",
+      "headline": "ワーキングホリデーの求人・道具・相乗り",
       "searchButton": "求人を検索",
       "searchLabel": "求人を検索",
-      "subline": "ワーキングホリデー中の人のための、季節の仕事、中古の道具、相乗り。わからないことは、その町に詳しい人に聞けます。",
       "keywordPlaceholder": "職種・会社・地名",
       "shortcuts": "クイック検索"
     },
@@ -652,37 +552,17 @@
     },
     "guides": {
       "title": "ワーキングホリデーガイド",
-      "text": "出発前に、ビザや季節の仕事について確認しましょう。",
       "all": "すべてのガイド"
     },
     "how": {
-      "title": "ご利用の",
-      "titleAccent": "流れ",
-      "who": "Backpacker Portalは、チェコ共和国の{{name}}（企業ID {{id}}）が運営しています。",
-      "search": {
-        "title": "検索",
-        "text": "国、カテゴリー、求人の条件で絞り込めます。無料で、アカウントは不要です。"
-      },
-      "open": {
-        "title": "元の求人ページを開く",
-        "text": "ほとんどの求人は他の求人サイトから集めたものです。それぞれの掲載元へのリンクがあります。"
-      },
-      "apply": {
-        "title": "直接応募",
-        "text": "応募は掲載元のサイトで、雇用主や採用担当者に直接行います。メンバーが投稿した求人への応募には無料アカウントが必要です。"
-      }
+      "who": "Backpacker Portalは、チェコ共和国の{{name}}（企業ID {{id}}）が運営しています。"
     },
     "areas": {
       "title": "ここで",
-      "titleAccent": "できること",
-      "jobs": "季節の仕事やワーキングホリデーの求人を毎日追加しています。",
-      "market": "旅行者どうしで道具や車を売り買いできます。",
-      "trips": "友だちと旅を計画し、ほかの人の体験を読めます。",
-      "guides": "出発前に、ビザや季節の仕事について確認しましょう。"
+      "titleAccent": "できること"
     },
     "ai": {
-      "title": "お使いのAIアシスタントで使えます",
-      "text": "接続すると、仕事や装備を代わりに探してもらえます。無料、アカウント不要です。"
+      "title": "お使いのAIアシスタントで使えます"
     },
     "community": {
       "title": "みんなの新着投稿",
@@ -713,9 +593,6 @@
     },
     "apply": {
       "coverLetter": "カバーレター",
-      "coverLetterHint": "経験やスキル、この仕事に向いている理由を書いてください。",
-      "coverLetterPlaceholder": "この仕事に興味を持った理由を教えてください...",
-      "description": "この仕事に応募します。カバーレターは詳しく記入してください。",
       "errors": {
         "coverLetterRequired": "カバーレターは必須です",
         "failed": "求人に応募できませんでした",
@@ -804,8 +681,7 @@
     "endOfList": "掲載中の求人をすべて表示しました",
     "error": {
       "backToList": "すべての求人を見る",
-      "gone": "この求人は終了しました",
-      "goneHint": "募集が埋まったか、期限が切れた可能性があります。ほかにも多くの求人があります。"
+      "gone": "この求人は終了しました"
     },
     "errors": {
       "jobNotFound": "求人が見つかりません",
@@ -835,8 +711,6 @@
     },
     "my": {
       "badge": "ダッシュボード",
-      "description": "求人と応募を管理します",
-      "empty": "まだ求人がありません。",
       "emptyTitle": "求人はありません",
       "menu": "自分の求人",
       "title": "自分の求人",
@@ -1110,7 +984,6 @@
     },
     "my": {
       "badge": "あなたのマーケット",
-      "description": "マーケットの品物と車両を管理します",
       "empty": "まだ出品がありません。最初の出品をしてみましょう！",
       "emptyTitle": "出品はありません",
       "title": "自分の出品",
@@ -1234,7 +1107,6 @@
       "noListingsWithLocation": "位置情報のある出品はありません",
       "viewDetails": "詳細を見る"
     },
-    "subtitle": "旅行者が売っている道具と車",
     "title": "バックパッカーマーケット",
     "viewToggle": {
       "combined": "両方",
@@ -1295,22 +1167,19 @@
     "menu": "メニュー",
     "messages": "メッセージ",
     "myListings": "自分の出品",
-    "mySection": "マイページ",
     "myTravelPlans": "自分の旅行プラン",
     "profile": "プロフィール",
     "settings": "設定",
     "vehicles": "車両",
     "favorites": "お気に入り",
     "saved": "保存した求人",
-    "more": "その他",
-    "guestNote": "求人の検索や保存にアカウントは不要です。"
+    "more": "その他"
   },
   "profile": {
     "addInterest": "興味を追加",
     "addLanguage": "言語を追加",
     "basicInfo": "基本情報",
     "bio": "自己紹介",
-    "bioPlaceholder": "あなた自身や旅の夢について教えてください...",
     "dateOfBirth": "生年月日",
     "displayName": "表示名",
     "displayNamePlaceholder": "他の人に表示される名前",
@@ -1340,7 +1209,6 @@
     "noLanguages": "言語はまだ追加されていません",
     "privacy": "プライバシー設定",
     "private": "非公開",
-    "profileDescription": "自己紹介、行き先、探しているものを書いてください。",
     "profileInfo": "プロフィール情報",
     "profileVisibility": "プロフィールの公開範囲",
     "public": "公開",
@@ -1351,7 +1219,6 @@
     "updateSuccess": "プロフィールを更新しました",
     "uploadProfilePicture": "アイコンをクリックしてプロフィール写真をアップロード",
     "badge": "あなたのプロフィール",
-    "pageDescription": "個人情報と設定を管理",
     "loadError": "プロフィールを読み込めませんでした",
     "notFound": "ユーザープロフィールが見つかりません",
     "usernamePlaceholder": "ユーザー名"
@@ -1430,7 +1297,6 @@
       "error": "旅行プランを削除できませんでした。もう一度お試しください。",
       "confirm": "この旅行プランを削除してもよろしいですか？"
     },
-    "description": "メンバーが公開した旅の計画",
     "duration": "期間",
     "endOfList": "すべての旅行プランを表示しました",
     "filters": {
@@ -1449,8 +1315,6 @@
     },
     "my": {
       "badge": "あなたの旅",
-      "description": "旅行プランと旅程を管理します",
-      "empty": "まだ旅行プランがありません。",
       "emptyTitle": "旅行プランはありません",
       "title": "自分の旅行プラン"
     },
@@ -1489,7 +1353,6 @@
     "detail": {
       "title": "旅行プラン",
       "notFound": "プランが見つかりません。",
-      "description": "旅の詳細と行程",
       "basics": "基本情報",
       "noItems": "項目はありません。"
     },
@@ -1517,7 +1380,6 @@
       "success": "旅行記を削除しました",
       "title": "旅行記を削除しますか？"
     },
-    "description": "実際に旅した人が書いた記録",
     "detail": {
       "author": "投稿者",
       "photos": "写真",
@@ -1541,26 +1403,22 @@
       "location": "場所",
       "locationPlaceholder": "例：アイスランド、レイキャビク",
       "story": "本文",
-      "storyPlaceholder": "あなたの体験を教えてください...",
       "title": "タイトル",
       "titlePlaceholder": "例：アイスランドでの冒険",
       "kind": "何を書きますか？",
-      "storyHint": "行った場所とその様子。",
-      "articleHint": "ほかの人へのアドバイス：やり方、費用、避けるべきこと。",
-      "format": "行の先頭に ## を付けると見出し、- を付けるとリストになります。リンクはクリックできます。",
+      "format": "## 見出し、- リスト",
       "language": "言語",
       "addLanguage": "別の言語を追加（任意）",
-      "languageHint": "読者の言語の版があれば、それが表示されます。",
       "removeLanguage": "この版を削除",
-      "approval": "公開前に確認し、結果を通知でお知らせします。",
-      "editWarning": "変更を保存すると、再び承認されるまでサイトに表示されません。",
+      "approval": "承認後に公開します。",
+      "editWarning": "変更した文章は再度承認が必要です。",
       "send": "承認を依頼する",
       "keep": "自分だけに保存"
     },
     "loginToView": "旅の物語を見るにはログインしてください",
     "myStories": "マイストーリー",
     "myTravelStories": "自分の旅の物語",
-    "noStories": "公開されている旅の物語はまだありません。最初の投稿者になりましょう！",
+    "noStories": "まだ何もありません。",
     "title": "旅行者の体験談と記事",
     "visibility": {
       "private": "非公開",
@@ -1569,10 +1427,6 @@
     },
     "noLogs": "旅行記が見つかりません",
     "write": "投稿を書く",
-    "invite": {
-      "title": "ほかの人の役に立つことを知っていますか？",
-      "text": "農場、仕事、道のり、次は変えたいことなどを書いてください。言語は問いません。公開前にすべて確認します。"
-    },
     "kind": {
       "all": "すべて",
       "stories": "体験談",
@@ -1580,9 +1434,9 @@
       "story": "体験談",
       "article": "記事"
     },
-    "sent": "ありがとうございます。確認してお知らせします。",
+    "sent": "承認を依頼しました。",
     "kept": "保存しました。表示されるのはあなただけです。",
-    "returned": "差し戻しました：{{reason}}",
+    "returned": "差し戻し：{{reason}}",
     "readIn": "表示する言語",
     "rating": {
       "question": "役に立ちましたか？",
@@ -1636,7 +1490,6 @@
   },
   "user": {
     "myProfile": "マイプロフィール",
-    "profile": "ユーザープロフィール",
     "settings": "設定",
     "administration": "管理"
   },
@@ -1662,8 +1515,6 @@
     "signUp": "登録",
     "help": "ヘルプ",
     "about": "概要",
-    "faq": "よくある質問",
-    "helpCenter": "ヘルプセンター",
     "feedback": "フィードバックを送る",
     "placeholder": "検索または移動…",
     "empty": "結果がありません。",
@@ -1689,7 +1540,6 @@
   },
   "newsletter": {
     "title": "求人アラートを受け取る",
-    "subtitle": "新しい季節・リモートの求人と旅のヒントをメールで。スパムなし。",
     "placeholder": "you@email.com",
     "action": "登録",
     "loading": "…",
@@ -1720,7 +1570,6 @@
     "remove": "お気に入りから削除",
     "add": "お気に入りに追加",
     "title": "お気に入り",
-    "description": "保存した出品と求人",
     "badge": "あなたのお気に入り",
     "empty": "お気に入りはまだありません",
     "emptyHint": "出品や求人のハートをタップすると、ここに保存されます。",

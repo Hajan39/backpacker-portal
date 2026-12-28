@@ -42,13 +42,7 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
       <FeedbackPageSEO>
         <div>
           {/* Hero Section */}
-          <PageHeader
-            description={t(
-              "feedback.pageDescription",
-              "Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions."
-            )}
-            title={t("feedback.pageTitle", "Feedback")}
-          />
+          <PageHeader title={t("feedback.pageTitle", "Feedback")} />
 
           <div className="mx-auto max-w-7xl px-4 py-8">
             <GuestRestrictionBanner
@@ -72,13 +66,7 @@ const FeedbackPage: React.FC<FeedbackPageProps> = ({ className = "" }) => {
     <FeedbackPageSEO>
       <div className={className}>
         {/* Hero Section */}
-        <PageHeader
-          description={t(
-            "feedback.pageDescription",
-            "Help us improve BackpackerPortal by sharing your ideas, reporting bugs, or asking questions."
-          )}
-          title={t("feedback.pageTitle", "Feedback")}
-        />
+        <PageHeader title={t("feedback.pageTitle", "Feedback")} />
 
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
           {/* Submit Form */}

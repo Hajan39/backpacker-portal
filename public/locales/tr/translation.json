@@ -1,34 +1,12 @@
 {
   "about": {
     "features": {
-      "community": {
-        "description": "Yerler hakkında sorular, gezi planları ve üyelerin yazdığı hikâyeler.",
-        "title": "Gezgin Topluluğu"
-      },
-      "jobs": {
-        "description": "Ülkeye, alana ve sunulanlara göre sezonluk ve working holiday işleri.",
-        "title": "Dünyanın Dört Yanında İş"
-      },
       "safety": {
-        "title": "Güvenlik ve Güven",
         "sourcesDescription": "İlanlar herkese açık iş akışlarından ve üyelerin paylaşımlarından derlenir; tek tek doğrulanmaz."
-      },
-      "vehicles": {
-        "title": "Gezginler için Araçlar",
-        "buySellDescription": "Üyelerin sattığı araba, van ve ekipman."
       }
     },
     "hero": {
-      "description": "Hesap açmadan bakabilirsin. İşlerin çoğu başka iş sitelerinden gelir ve asıl ilana bağlantı veririz.",
-      "subtitle": "Working holiday yapanlar için iş, ekipman ve araba",
-      "title": "BackpackerPortal"
-    },
-    "mission": {
-      "description": "En büyük bölüm iş ilanları. Üyeler ilan ve yolculuk ekler, birbirlerinin sorularını yanıtlar.",
-      "title": "Burada ne var"
-    },
-    "story": {
-      "title": "Siteyi kim yönetiyor"
+      "description": "Hesap açmadan bakabilirsin. İşlerin çoğu başka iş sitelerinden gelir ve asıl ilana bağlantı veririz."
     }
   },
   "applications": {
@@ -36,8 +14,7 @@
       "badge": "Başvuruların"
     },
     "myApplications": {
-      "description": "Tüm iş başvurularını tek yerden takip et",
-      "empty": "Henüz hiçbir işe başvurmadın. Başlamak için iş ilanlarına göz at!",
+      "empty": "Henüz başvuru yok.",
       "loginRequired": "Başvurularını görmek için giriş yapmalısın",
       "title": "Başvurularım"
     }
@@ -85,19 +62,15 @@
     "passwordsDoNotMatch": "Şifreler eşleşmiyor",
     "refreshStatus": "Durumu yenile",
     "register": "Kayıt ol",
-    "registrationInfo": "Kayıt ücretsiz ve sadece birkaç dakika sürer",
     "remainingAttempts": "Kalan deneme: {{count}}",
     "required": "Kimlik doğrulama gerekli",
     "resendVerificationEmail": "E-postayı tekrar gönder",
     "sendResetEmail": "Sıfırlama e-postası gönder",
     "setNewPassword": "Yeni şifre belirle",
-    "setNewPasswordDescription": "Yeni şifreni aşağıya gir.",
     "signIn": "Giriş yap",
-    "signInDescription": "Özel özelliklere erişmek için hesabına giriş yap",
     "signInWithGoogle": "Google ile devam et",
     "signOut": "Çıkış yap",
     "signUp": "Kayıt ol",
-    "signUpDescription": "Hesabınla ilan kaydedebilir, üyelere yazabilir ve kendi ilanlarını ekleyebilirsin.",
     "tooManyAttempts": "Çok fazla giriş denemesi. Lütfen daha sonra tekrar dene.",
     "tryAgainIn": "Tekrar deneme süresi: {{time}}",
     "updatePassword": "Şifreyi güncelle",
@@ -188,7 +161,6 @@
     }
   },
   "community": {
-    "description": "Diğer sırt çantalılarla tanış",
     "endOfList": "Topluluktaki tüm gezginleri gördün",
     "filters": {
       "languages": "Diller",
@@ -240,14 +212,13 @@
       "send": "Mesaj gönder",
       "subject": "Konu",
       "subjectPlaceholder": "Ne hakkında konuşmak istersin?",
-      "successMessage": "Bize ulaştığın için teşekkürler! 24-48 saat içinde yanıt vereceğiz.",
+      "successMessage": "Mesajın gönderildi.",
       "title": "Bize yaz",
       "errorMessage": "Mesaj gönderilemedi. Tekrar dene veya bize e-posta yaz.",
       "dataNote": "Buraya yazdıklarını yalnızca sana yanıt vermek için kullanırız."
     },
     "hero": {
       "badge": "İletişim",
-      "subtitle": "Sorun mu var? Yardım etmekten memnuniyet duyarız!",
       "title": "Bize ulaş"
     },
     "info": {
@@ -392,23 +363,48 @@
     "pushFailed": "Bildirimler açılamadı veya kapatılamadı. Bağlantını kontrol edip tekrar dene."
   },
   "faq": {
-    "future": {
-      "languages": "Hangi dilleri destekliyorsunuz?",
-      "languagesAnswer": "Site 16 dilde kullanılabilir. İngilizce ve Çekçe metinleri biz yazıyoruz; diğer diller makine çevirisidir, bir şey yanlış görünüyorsa bize bildir.",
-      "mobileApp": "Mobil uygulama olacak mı?",
-      "mobileAppAnswer": "Uygulama mağazalarında bir uygulamamız yok. Siteyi tarayıcından ana ekranına ekleyebilirsin, uygulama gibi açılır."
-    },
-    "general": {
-      "howToUse": "Platform nasıl kullanılır?",
-      "howToUseAnswer": "Kayıt ol, profil oluştur ve iş ilanlarına, araçlara göz atmaya başla ya da topluluğa katıl. Tüm özellikler sezgisel ve kolay kullanılır.",
-      "safety": "Platform güvenli mi?",
-      "whatIs": "Backpacker Portal nedir?",
-      "whatIsAnswer": "Backpacker Portal, iş arayan, araç alıp satan ve topluluk kuran insanları buluşturan bir gezgin platformudur. Amaç, sırt çantalılar için güvenli ve faydalı bir ortam yaratmaktır.",
-      "securityAnswer": "Giriş işlemleri Supabase Auth ile yapılır, veriler şifreli bağlantılarla iletilir ve çerez onayın senin kontrolündedir."
-    },
-    "page": {
-      "subtitle": "Sık sorulan soruların yanıtları",
-      "heading": "SSS"
+    "heading": "SSS",
+    "items": {
+      "account": {
+        "question": "Hesap gerekli mi?",
+        "answer": "Gezinmek için hayır. İlan vermek, yazmak ve mesaj göndermek için evet. Ücretsizdir."
+      },
+      "price": {
+        "question": "İlan vermek ne kadar?",
+        "answer": "Ücretsiz. İş ilanları da ücretsiz."
+      },
+      "contribute": {
+        "question": "Nasıl katkıda bulunabilirim?",
+        "answer": "Bir hikâye ya da makale yaz, bir soruyu yanıtla veya bir rehberin altına ipucu ekle. Gönderileri yayımlamadan önce onaylıyoruz."
+      },
+      "agent": {
+        "question": "Yapay zekâ asistanımı bağlayabilir miyim?",
+        "answer": "Evet. Böylece burada iş ve ekipman arayabilir."
+      },
+      "remove": {
+        "question": "Hesabımı nasıl silerim?",
+        "answer": "Profilini aç ve en altta hesabı silmeyi seç."
+      },
+      "apply": {
+        "answer": "İlanı aç ve başvuru düğmesini kullan. İçe aktarılan ilanlar asıl sitede devam eder. Bir üyenin ilanına burada, ücretsiz hesapla başvurursun.",
+        "question": "Bir işe nasıl başvurulur?"
+      },
+      "deal": {
+        "answer": "Evet, üyeler burada araç alıp satıyor. Anlaşma ve ödeme seninle diğer kişi arasındadır, bu yüzden önce aracı ve belgelerini kontrol et.",
+        "question": "Platformdan araç satın alabilir miyim?"
+      },
+      "password": {
+        "question": "Şifre nasıl değiştirilir?",
+        "answer": "Çıkış yap, Giriş ekranını aç, \"Şifremi unuttum\" seçeneğini seç ve e-postayla gönderdiğimiz bağlantıyı izle."
+      },
+      "phone": {
+        "question": "Mobil uygulama olacak mı?",
+        "answer": "Uygulama mağazalarında bir uygulamamız yok. Siteyi tarayıcından ana ekranına ekleyebilirsin, uygulama gibi açılır."
+      },
+      "languages": {
+        "question": "Hangi dilleri destekliyorsunuz?",
+        "answer": "Site 16 dilde kullanılabilir. İngilizce ve Çekçe metinleri biz yazıyoruz; diğer diller makine çevirisidir, bir şey yanlış görünüyorsa bize bildir."
+      }
     }
   },
   "feedback": {
@@ -432,7 +428,6 @@
     "loadError": "Geri bildirimler yüklenemedi",
     "noFeedback": "Geri bildirim bulunamadı",
     "noFeedbackDescription": "Aramayı veya filtreleri değiştirmeyi dene",
-    "pageDescription": "Fikirlerini paylaşarak, hata bildirerek veya soru sorarak BackpackerPortal'ı geliştirmemize yardım et. Geri bildirimin geliştirme önceliklerimizi belirler.",
     "pageTitle": "Geri bildirim",
     "priorities": {
       "critical": "Kritik",
@@ -462,7 +457,6 @@
     "submittedBy": "Gönderen",
     "submitting": "Gönderiliyor...",
     "submitTitle": "Geri bildirim gönder",
-    "successMessage": "BackpackerPortal'ı geliştirmemize yardım ettiğin için teşekkürler!",
     "successTitle": "Geri bildirim gönderildi!",
     "tags": "Etiketler",
     "tagsHelp": "Geri bildirimin daha iyi sınıflandırılması için ilgili etiketler ekle",
@@ -490,11 +484,9 @@
     "about": {
       "aboutUs": "Hakkımızda",
       "contact": "İletişim",
-      "help": "Yardım",
       "title": "Hakkımızda"
     },
     "company": {
-      "description": "Gezginler için sezonluk ve working holiday işleri.",
       "title": "BackpackerPortal"
     },
     "copyright": "Tüm hakları saklıdır.",
@@ -534,110 +526,18 @@
       }
     }
   },
-  "help": {
-    "categories": {
-      "account": {
-        "description": "Profil yönetimi ve ayarlar",
-        "title": "Hesap ve Ayarlar"
-      },
-      "communication": {
-        "description": "Mesajlar ve bildirimler",
-        "title": "İletişim"
-      },
-      "community": {
-        "description": "Diğer gezginlerle bağlantı kurma",
-        "title": "Topluluk"
-      },
-      "gettingStarted": {
-        "description": "Platformun kullanımıyla ilgili temel bilgiler",
-        "title": "Başlarken"
-      },
-      "jobs": {
-        "description": "İş nasıl bulunur ve alınır",
-        "title": "İş İlanları"
-      },
-      "vehicles": {
-        "title": "Araçlar",
-        "buySellDescription": "Araç alım satımı"
-      }
-    },
-    "contact": {
-      "button": "Desteğe ulaş",
-      "description": "Destek ekibimiz yanında. Bize ulaş, memnuniyetle yardımcı olalım.",
-      "title": "Yanıt bulamadın mı?"
-    },
-    "faq": {
-      "communityJoin": {
-        "question": "Topluluğa nasıl katılınır?",
-        "memberAnswer": "Kayıt ol ve profilini doldur. Topluluk bir üye rehberidir; istediğin üyeye doğrudan mesaj gönderebilirsin."
-      },
-      "howToStart": {
-        "answer": "Kayıt ol, profil oluştur ve iş ilanlarına, araçlara göz atmaya başla ya da gezgin topluluğuna katıl.",
-        "question": "BackpackerPortal'ı kullanmaya nasıl başlanır?"
-      },
-      "jobApplication": {
-        "answer": "İlanı aç ve başvuru düğmesini kullan. İçe aktarılan ilanlar asıl sitede devam eder. Bir üyenin ilanına burada, ücretsiz hesapla başvurursun.",
-        "question": "Bir işe nasıl başvurulur?"
-      },
-      "jobSearch": {
-        "answer": "Yere, iş türüne ve konaklama gibi olanaklara göre listede veya haritada ara.",
-        "question": "Yurt dışında iş nasıl bulunur?"
-      },
-      "messaging": {
-        "answer": "Kullanıcının profiline gidip 'Mesaj gönder' düğmesini kullan veya Mesajlar bölümüne git.",
-        "question": "Başka bir kullanıcıya nasıl mesaj gönderilir?"
-      },
-      "passwordChange": {
-        "question": "Şifre nasıl değiştirilir?",
-        "resetAnswer": "Çıkış yap, Giriş ekranını aç, \"Şifremi unuttum\" seçeneğini seç ve e-postayla gönderdiğimiz bağlantıyı izle."
-      },
-      "profileEdit": {
-        "answer": "Menüden Profil'i aç ve düzenleme düğmesini seç.",
-        "question": "Profilimi nasıl düzenlerim?"
-      },
-      "registration": {
-        "answer": "Evet, üyelik ücretsiz.",
-        "question": "Kayıt ücretsiz mi?"
-      },
-      "vehiclePurchase": {
-        "answer": "Evet, üyeler burada araç alıp satıyor. Anlaşma ve ödeme seninle diğer kişi arasındadır, bu yüzden önce aracı ve belgelerini kontrol et.",
-        "question": "Platformdan araç satın alabilir miyim?"
-      }
-    },
-    "guides": {
-      "jobSearch": {
-        "description": "Yurt dışında etkili iş arama için ipuçları.",
-        "title": "İş Arama Rehberi"
-      },
-      "safety": {
-        "description": "Yurt dışında çalışırken ve seyahat ederken güvenlikle ilgili önemli bilgiler.",
-        "title": "Seyahat Güvenliği"
-      },
-      "title": "Kullanım Kılavuzları"
-    },
-    "hero": {
-      "subtitle": "Sorularının yanıtlarını bul ve BackpackerPortal'ı kullanmayı öğren",
-      "title": "Sana nasıl yardımcı olabiliriz?"
-    },
-    "search": {
-      "placeholder": "Yardımda ara..."
-    }
-  },
   "homepage": {
     "categories": {
       "agriculture": "Çiftlik işi"
     },
     "finalCta": {
       "action": "Ücretsiz hesap oluştur",
-      "heading": "Beğendiğin bir şey buldun mu?",
       "text": "Kaydettiğin işleri tüm cihazlarında tutmak için ücretsiz hesap oluştur."
     },
     "hero": {
-      "headline": "Yurt dışında iş, gezi ve yaşam.",
-      "headlineAccent": "Hepsi tek yerde.",
+      "headline": "Working holiday: iş, ekipman ve yolculuk",
       "searchButton": "İş ara",
       "searchLabel": "İş ara",
-      "subline": "Working holiday yapanlar için sezonluk işler, ikinci el ekipman ve yolculuk paylaşımı. Bilmediğin bir şey olursa orayı bilen birine sorarsın.",
       "keywordPlaceholder": "İş, şirket veya yer",
       "shortcuts": "Hızlı aramalar"
     },
@@ -652,37 +552,17 @@
     },
     "guides": {
       "title": "Working holiday rehberleri",
-      "text": "Yola çıkmadan önce vizeler ve sezonluk işler hakkında bilgi edin.",
       "all": "Tüm rehberler"
     },
     "how": {
-      "title": "Nasıl",
-      "titleAccent": "çalışır",
-      "who": "Backpacker Portal'ı Çek Cumhuriyeti'nden {{name}} (şirket sicil no: {{id}}) işletiyor.",
-      "search": {
-        "title": "Ara",
-        "text": "Ülkeye, kategoriye ve işin sunduklarına göre filtrele. Ücretsiz, hesap gerekmez."
-      },
-      "open": {
-        "title": "Orijinal ilanı aç",
-        "text": "İlanların çoğu diğer iş sitelerinden derlenir. Her birinin yayımlandığı yere bağlantı veriyoruz."
-      },
-      "apply": {
-        "title": "Doğrudan başvur",
-        "text": "O sitede, işverene veya işe alım uzmanına başvurursun. Üyelerin verdiği ilanlar için ücretsiz hesap gerekir."
-      }
+      "who": "Backpacker Portal'ı Çek Cumhuriyeti'nden {{name}} (şirket sicil no: {{id}}) işletiyor."
     },
     "areas": {
       "title": "Burada",
-      "titleAccent": "neler yapabilirsin",
-      "jobs": "Sezonluk ve working holiday işleri, her gün yenileri.",
-      "market": "Gezginlerle ekipman ve araç alıp sat.",
-      "trips": "Arkadaşlarınla gezi planla ve başkalarının yaşadıklarını oku.",
-      "guides": "Yola çıkmadan önce vizeler ve sezonluk işler hakkında bilgi edin."
+      "titleAccent": "neler yapabilirsin"
     },
     "ai": {
-      "title": "Yapay zekâ asistanınla çalışır",
-      "text": "Bağla, senin yerine iş ve ekipman arasın. Ücretsiz, hesap gerekmez."
+      "title": "Yapay zekâ asistanınla çalışır"
     },
     "community": {
       "title": "Topluluktan yenilikler",
@@ -713,9 +593,6 @@
     },
     "apply": {
       "coverLetter": "Ön yazı",
-      "coverLetterHint": "Deneyimini, becerilerini ve neden bu işe çok uygun olduğunu anlat.",
-      "coverLetterPlaceholder": "Bu pozisyonla neden ilgilendiğini anlat...",
-      "description": "Bu pozisyon için başvurunu gönder. Ayrıntılı bir ön yazı eklemeyi unutma.",
       "errors": {
         "coverLetterRequired": "Ön yazı zorunlu",
         "failed": "İşe başvurulamadı",
@@ -804,8 +681,7 @@
     "endOfList": "Mevcut tüm ilanları gördün",
     "error": {
       "backToList": "Tüm ilanlara göz at",
-      "gone": "Bu ilan artık yayında değil",
-      "goneHint": "Muhtemelen pozisyon dolmuş veya ilanın süresi bitmiş. Başka birçok açık iş var."
+      "gone": "Bu ilan artık yayında değil"
     },
     "errors": {
       "jobNotFound": "İş ilanı bulunamadı",
@@ -835,8 +711,6 @@
     },
     "my": {
       "badge": "Panelin",
-      "description": "İş ilanlarını ve başvuruları yönet",
-      "empty": "Henüz iş ilanın yok.",
       "emptyTitle": "İş ilanı yok",
       "menu": "İş ilanlarım",
       "title": "İş İlanlarım",
@@ -1110,7 +984,6 @@
     },
     "my": {
       "badge": "Pazar Yerin",
-      "description": "Pazar yerindeki ürünlerini ve araçlarını yönet",
       "empty": "Henüz ilanın yok. İlk ilanını oluştur!",
       "emptyTitle": "İlan yok",
       "title": "İlanlarım",
@@ -1234,7 +1107,6 @@
       "noListingsWithLocation": "Konum bilgisi olan ilan yok",
       "viewDetails": "Ayrıntıları gör"
     },
-    "subtitle": "Gezginlerin sattığı ekipman ve araçlar",
     "title": "Sırt Çantalı Pazarı",
     "viewToggle": {
       "combined": "Birlikte",
@@ -1295,22 +1167,19 @@
     "menu": "Menü",
     "messages": "Mesajlar",
     "myListings": "İlanlarım",
-    "mySection": "Benim",
     "myTravelPlans": "Seyahat Planlarım",
     "profile": "Profil",
     "settings": "Ayarlar",
     "vehicles": "Araçlar",
     "favorites": "Favoriler",
     "saved": "Kaydedilen işler",
-    "more": "Daha fazla",
-    "guestNote": "İş aramak ve kaydetmek için hesap gerekmez."
+    "more": "Daha fazla"
   },
   "profile": {
     "addInterest": "İlgi alanı ekle",
     "addLanguage": "Dil ekle",
     "basicInfo": "Temel bilgiler",
     "bio": "Hakkımda",
-    "bioPlaceholder": "Kendinden ve seyahat hayallerinden bahset...",
     "dateOfBirth": "Doğum tarihi",
     "displayName": "Görünen ad",
     "displayNamePlaceholder": "Başkaları seni nasıl görecek",
@@ -1340,7 +1209,6 @@
     "noLanguages": "Henüz dil eklenmedi",
     "privacy": "Gizlilik ayarları",
     "private": "Gizli",
-    "profileDescription": "Kim olduğunu, nereye gittiğini ve ne aradığını yaz.",
     "profileInfo": "Profil bilgileri",
     "profileVisibility": "Profil görünürlüğü",
     "public": "Herkese açık",
@@ -1351,7 +1219,6 @@
     "updateSuccess": "Profil güncellendi",
     "uploadProfilePicture": "Profil fotoğrafı yüklemek için simgeye tıkla",
     "badge": "Profilin",
-    "pageDescription": "Kişisel bilgilerini ve tercihlerini yönet",
     "loadError": "Profil yüklenemedi",
     "notFound": "Kullanıcı profili bulunamadı",
     "usernamePlaceholder": "kullaniciadi"
@@ -1430,7 +1297,6 @@
       "error": "Seyahat planı silinemedi. Lütfen tekrar dene.",
       "confirm": "Bu seyahat planını silmek istediğine emin misin?"
     },
-    "description": "Üyelerin herkese açtığı gezi planları",
     "duration": "Süre",
     "endOfList": "Tüm seyahat planlarını gördün",
     "filters": {
@@ -1449,8 +1315,6 @@
     },
     "my": {
       "badge": "Gezilerin",
-      "description": "Seyahat planlarını ve gezi programlarını yönet",
-      "empty": "Henüz seyahat planın yok.",
       "emptyTitle": "Seyahat planı yok",
       "title": "Seyahat Planlarım"
     },
@@ -1489,7 +1353,6 @@
     "detail": {
       "title": "Seyahat planı",
       "notFound": "Plan bulunamadı.",
-      "description": "Gezi detayları ve programı",
       "basics": "Temel bilgiler",
       "noItems": "Öğe yok."
     },
@@ -1518,7 +1381,6 @@
       "success": "Seyahat günlüğü silindi",
       "title": "Seyahat günlüğü silinsin mi?"
     },
-    "description": "Yapanların kaleminden geziler",
     "detail": {
       "author": "Yazar",
       "photos": "Fotoğraflar",
@@ -1542,26 +1404,22 @@
       "location": "Konum",
       "locationPlaceholder": "örn. Reykjavik, İzlanda",
       "story": "Metin",
-      "storyPlaceholder": "Deneyimini anlat...",
       "title": "Başlık",
       "titlePlaceholder": "örn. İzlanda maceram",
       "kind": "Ne yazıyorsun?",
-      "storyHint": "Nereye gittin ve nasıldı.",
-      "articleHint": "Başkalarına öneriler: bir şey nasıl yapılır, kaça mal olur, neden kaçınmalı.",
-      "format": "Başlık için satıra ## ile, liste için - ile başla. Bağlantılar tıklanabilir olur.",
+      "format": "## başlık, - liste",
       "language": "Dil",
       "addLanguage": "Başka bir dil ekle (isteğe bağlı)",
-      "languageHint": "Okurlar, varsa kendi dillerindeki sürümü görür.",
       "removeLanguage": "Bu sürümü kaldır",
-      "approval": "Yayımlamadan önce okuyoruz ve sana bildirim gönderiyoruz.",
-      "editWarning": "Bir değişikliği kaydettikten sonra yeniden onaylayana kadar sitede görünmez.",
+      "approval": "Onaydan sonra yayımlanır.",
+      "editWarning": "Değiştirilen metin yeniden onaylanmalı.",
       "send": "Onaya gönder",
       "keep": "Yalnızca benim için kaydet"
     },
     "loginToView": "Seyahat hikayelerini görmek için lütfen giriş yap",
     "myStories": "Hikayelerim",
     "myTravelStories": "Seyahat Hikayelerim",
-    "noStories": "Henüz herkese açık seyahat hikayesi yok. İlk paylaşan sen ol!",
+    "noStories": "Burada henüz bir şey yok.",
     "title": "Gezginlerden hikâyeler ve yazılar",
     "visibility": {
       "private": "Gizli",
@@ -1570,10 +1428,6 @@
     },
     "noLogs": "Seyahat günlüğü bulunamadı",
     "write": "Bir şey yaz",
-    "invite": {
-      "title": "Başkalarının işine yarayacak bir şey biliyor musun?",
-      "text": "Bir çiftlik, bir iş, bir yol ya da farklı yapacağın şeyler hakkında yaz. Hangi dilde olursa olsun. Yayımlamadan önce hepsini okuyoruz."
-    },
     "kind": {
       "all": "Hepsi",
       "stories": "Hikâyeler",
@@ -1581,9 +1435,9 @@
       "story": "Hikâye",
       "article": "Yazı"
     },
-    "sent": "Teşekkürler. Okuyup sana haber vereceğiz.",
+    "sent": "Onaya gönderildi.",
     "kept": "Kaydedildi. Yalnızca sen görüyorsun.",
-    "returned": "Geri gönderdik: {{reason}}",
+    "returned": "Geri gönderildi: {{reason}}",
     "readIn": "Okuma dili",
     "rating": {
       "question": "İşine yaradı mı?",
@@ -1637,7 +1491,6 @@
   },
   "user": {
     "myProfile": "Profilim",
-    "profile": "Kullanıcı profili",
     "settings": "Ayarlar",
     "administration": "Yönetim"
   },
@@ -1663,8 +1516,6 @@
     "signUp": "Kaydol",
     "help": "Yardım",
     "about": "Hakkımızda",
-    "faq": "SSS",
-    "helpCenter": "Yardım merkezi",
     "feedback": "Geri bildirim gönder",
     "placeholder": "Ara veya git…",
     "empty": "Sonuç yok.",
@@ -1690,7 +1541,6 @@
   },
   "newsletter": {
     "title": "İş uyarıları al",
-    "subtitle": "Yeni sezonluk ve uzaktan işler ve seyahat ipuçları doğrudan e-postana. Spam yok.",
     "placeholder": "sen@email.com",
     "action": "Abone ol",
     "loading": "…",
@@ -1721,7 +1571,6 @@
     "remove": "Favorilerden çıkar",
     "add": "Favorilere ekle",
     "title": "Favoriler",
-    "description": "Kaydettiğin ilanlar ve iş ilanları",
     "badge": "Favorilerin",
     "empty": "Henüz favori yok",
     "emptyHint": "Bir ilanı veya iş ilanını buraya kaydetmek için kalbe dokun.",

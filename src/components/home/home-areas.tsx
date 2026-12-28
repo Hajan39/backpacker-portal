@@ -26,16 +26,17 @@ export function HomeAreas() {
             className="rounded-2xl border border-border bg-card p-4 pb-2 shadow-xs sm:p-5 sm:pb-3"
             key={id}
           >
-            <Link className="group flex gap-3" data-testid="area" to={to}>
+            <Link
+              className="group flex items-center gap-3"
+              data-testid="area"
+              to={to}
+            >
               <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
                 <Icon aria-hidden="true" className="size-5" />
               </span>
               <span className="min-w-0">
                 <span className="block font-semibold text-base text-foreground group-hover:text-primary group-hover:underline">
                   {label}
-                </span>
-                <span className="block text-muted-foreground text-sm">
-                  {t(`homepage.areas.${id}`)}
                 </span>
               </span>
             </Link>

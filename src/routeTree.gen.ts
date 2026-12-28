@@ -98,7 +98,6 @@ const CommunityLazyRouteImport = createFileRoute('/community')()
 const FaqLazyRouteImport = createFileRoute('/faq')()
 const InfoAboutLazyRouteImport = createFileRoute('/info/about')()
 const InfoContactLazyRouteImport = createFileRoute('/info/contact')()
-const InfoHelpLazyRouteImport = createFileRoute('/info/help')()
 const LegalCookiesLazyRouteImport = createFileRoute('/legal/cookies')()
 const LegalPrivacyPolicyLazyRouteImport = createFileRoute(
   '/legal/privacy-policy',
@@ -284,11 +283,6 @@ const InfoContactLazyRoute = InfoContactLazyRouteImport.update({
   path: '/info/contact',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/info/contact.lazy').then((d) => d.Route))
-const InfoHelpLazyRoute = InfoHelpLazyRouteImport.update({
-  id: '/info/help',
-  path: '/info/help',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/info/help.lazy').then((d) => d.Route))
 const LegalCookiesLazyRoute = LegalCookiesLazyRouteImport.update({
   id: '/legal/cookies',
   path: '/legal/cookies',
@@ -675,7 +669,6 @@ export interface FileRoutesByFullPath {
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
   '/info/contact': typeof InfoContactLazyRoute
-  '/info/help': typeof InfoHelpLazyRoute
   '/legal/cookies': typeof LegalCookiesLazyRoute
   '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
   '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
@@ -765,7 +758,6 @@ export interface FileRoutesByTo {
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
   '/info/contact': typeof InfoContactLazyRoute
-  '/info/help': typeof InfoHelpLazyRoute
   '/legal/cookies': typeof LegalCookiesLazyRoute
   '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
   '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
@@ -862,7 +854,6 @@ export interface FileRoutesById {
   '/users/$uid': typeof UsersUidRoute
   '/info/about': typeof InfoAboutLazyRoute
   '/info/contact': typeof InfoContactLazyRoute
-  '/info/help': typeof InfoHelpLazyRoute
   '/legal/cookies': typeof LegalCookiesLazyRoute
   '/legal/privacy-policy': typeof LegalPrivacyPolicyLazyRoute
   '/legal/terms-of-service': typeof LegalTermsOfServiceLazyRoute
@@ -960,7 +951,6 @@ export interface FileRouteTypes {
     | '/users/$uid'
     | '/info/about'
     | '/info/contact'
-    | '/info/help'
     | '/legal/cookies'
     | '/legal/privacy-policy'
     | '/legal/terms-of-service'
@@ -1050,7 +1040,6 @@ export interface FileRouteTypes {
     | '/users/$uid'
     | '/info/about'
     | '/info/contact'
-    | '/info/help'
     | '/legal/cookies'
     | '/legal/privacy-policy'
     | '/legal/terms-of-service'
@@ -1146,7 +1135,6 @@ export interface FileRouteTypes {
     | '/users/$uid'
     | '/info/about'
     | '/info/contact'
-    | '/info/help'
     | '/legal/cookies'
     | '/legal/privacy-policy'
     | '/legal/terms-of-service'
@@ -1228,7 +1216,6 @@ export interface RootRouteChildren {
   UsersUidRoute: typeof UsersUidRoute
   InfoAboutLazyRoute: typeof InfoAboutLazyRoute
   InfoContactLazyRoute: typeof InfoContactLazyRoute
-  InfoHelpLazyRoute: typeof InfoHelpLazyRoute
   LegalCookiesLazyRoute: typeof LegalCookiesLazyRoute
   LegalPrivacyPolicyLazyRoute: typeof LegalPrivacyPolicyLazyRoute
   LegalTermsOfServiceLazyRoute: typeof LegalTermsOfServiceLazyRoute
@@ -1488,13 +1475,6 @@ declare module '@tanstack/react-router' {
       path: '/info/contact'
       fullPath: '/info/contact'
       preLoaderRoute: typeof InfoContactLazyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/info/help': {
-      id: '/info/help'
-      path: '/info/help'
-      fullPath: '/info/help'
-      preLoaderRoute: typeof InfoHelpLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/legal/cookies': {
@@ -2075,7 +2055,6 @@ const rootRouteChildren: RootRouteChildren = {
   UsersUidRoute: UsersUidRoute,
   InfoAboutLazyRoute: InfoAboutLazyRoute,
   InfoContactLazyRoute: InfoContactLazyRoute,
-  InfoHelpLazyRoute: InfoHelpLazyRoute,
   LegalCookiesLazyRoute: LegalCookiesLazyRoute,
   LegalPrivacyPolicyLazyRoute: LegalPrivacyPolicyLazyRoute,
   LegalTermsOfServiceLazyRoute: LegalTermsOfServiceLazyRoute,

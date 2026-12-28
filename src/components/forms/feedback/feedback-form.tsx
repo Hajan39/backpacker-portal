@@ -51,13 +51,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ onSuccess, onCancel }) => {
           ...value,
         });
 
-        showSuccess(
-          t("feedback.successTitle", "Feedback submitted!"),
-          t(
-            "feedback.successMessage",
-            "Thank you for helping improve BackpackerPortal!"
-          )
-        );
+        showSuccess(t("feedback.successTitle", "Feedback submitted!"));
         // Reset form after successful submission
         form.reset();
         onSuccess?.();

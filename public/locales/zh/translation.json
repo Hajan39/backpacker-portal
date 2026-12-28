@@ -1,34 +1,12 @@
 {
   "about": {
     "features": {
-      "community": {
-        "description": "关于各地的提问、行程计划和会员写的游记。",
-        "title": "旅行者社区"
-      },
-      "jobs": {
-        "description": "按国家、行业和待遇查找季节性和打工度假工作。",
-        "title": "世界各地的工作"
-      },
       "safety": {
-        "title": "安全与信任",
         "sourcesDescription": "工作信息汇集自公开招聘源和会员发布，未经逐一核实。"
-      },
-      "vehicles": {
-        "title": "旅行者的车辆",
-        "buySellDescription": "会员出售的汽车、面包车和装备。"
       }
     },
     "hero": {
-      "description": "无需账号即可浏览。大部分职位来自其他招聘网站，我们会链接到原始页面。",
-      "subtitle": "为打工度假的人提供工作、装备和车辆",
-      "title": "BackpackerPortal"
-    },
-    "mission": {
-      "description": "网站最大的部分是职位信息。会员发布广告和拼车，也回答其他人的问题。",
-      "title": "这里有什么"
-    },
-    "story": {
-      "title": "网站由谁运营"
+      "description": "无需账号即可浏览。大部分职位来自其他招聘网站，我们会链接到原始页面。"
     }
   },
   "applications": {
@@ -36,8 +14,7 @@
       "badge": "你的申请"
     },
     "myApplications": {
-      "description": "在一处查看你的所有求职申请",
-      "empty": "你还没有申请任何工作。浏览招聘信息，开始申请吧！",
+      "empty": "还没有申请。",
       "loginRequired": "登录后才能查看你的申请",
       "title": "我的申请"
     }
@@ -85,19 +62,15 @@
     "passwordsDoNotMatch": "两次输入的密码不一致",
     "refreshStatus": "刷新状态",
     "register": "注册",
-    "registrationInfo": "免费注册，只需几分钟",
     "remainingAttempts": "剩余尝试次数：{{count}}",
     "required": "需要登录",
     "resendVerificationEmail": "重新发送邮件",
     "sendResetEmail": "发送重置邮件",
     "setNewPassword": "设置新密码",
-    "setNewPasswordDescription": "请在下方输入新密码。",
     "signIn": "登录",
-    "signInDescription": "登录账号，使用专属功能",
     "signInWithGoogle": "使用 Google 登录",
     "signOut": "退出",
     "signUp": "注册",
-    "signUpDescription": "有了账号，您可以收藏职位、给会员写信并发布自己的广告。",
     "tooManyAttempts": "登录尝试次数过多，请稍后再试。",
     "tryAgainIn": "请在 {{time}} 后重试",
     "updatePassword": "更新密码",
@@ -188,7 +161,6 @@
     }
   },
   "community": {
-    "description": "与背包客同行者交流",
     "endOfList": "社区里的旅行者你都看完了",
     "filters": {
       "languages": "语言",
@@ -240,14 +212,13 @@
       "send": "发送留言",
       "subject": "主题",
       "subjectPlaceholder": "你想聊些什么？",
-      "successMessage": "感谢你的来信！我们会在 24-48 小时内回复。",
+      "successMessage": "消息已发送。",
       "title": "给我们写信",
       "errorMessage": "消息发送失败。请重试或给我们发送电子邮件。",
       "dataNote": "你在这里写的内容只用于回复你。"
     },
     "hero": {
       "badge": "联系我们",
-      "subtitle": "有疑问？我们很乐意帮忙！",
       "title": "与我们取得联系"
     },
     "info": {
@@ -392,23 +363,48 @@
     "pushFailed": "无法开启或关闭通知。请检查网络连接后重试。"
   },
   "faq": {
-    "future": {
-      "languages": "你们支持哪些语言？",
-      "languagesAnswer": "本网站提供16种语言。英语和捷克语由我们撰写，其他语言为机器翻译，如有不妥之处请告诉我们。",
-      "mobileApp": "会推出手机应用吗？",
-      "mobileAppAnswer": "应用商店中没有我们的应用。你可以在浏览器中把网站添加到主屏幕，打开时就像应用一样。"
-    },
-    "general": {
-      "howToUse": "如何使用本平台？",
-      "howToUseAnswer": "注册并创建个人资料，即可浏览招聘信息和车辆，或加入社区。所有功能都直观易用。",
-      "safety": "平台安全吗？",
-      "whatIs": "什么是 Backpacker Portal？",
-      "whatIsAnswer": "Backpacker Portal 是一个旅行者平台，连接找工作、买卖车辆和建立社区的人们。目标是为背包客打造安全实用的环境。",
-      "securityAnswer": "登录由 Supabase Auth 处理，数据通过加密连接传输，Cookie 授权由你掌控。"
-    },
-    "page": {
-      "subtitle": "常见问题解答",
-      "heading": "常见问题"
+    "heading": "常见问题",
+    "items": {
+      "account": {
+        "question": "需要注册账号吗？",
+        "answer": "浏览不需要。发布广告、写文章或发消息需要账号，免费。"
+      },
+      "price": {
+        "question": "发布广告要多少钱？",
+        "answer": "免费。发布招聘信息也免费。"
+      },
+      "contribute": {
+        "question": "我可以怎样参与？",
+        "answer": "写故事或文章、回答问题，或在指南下添加小贴士。内容审核后才会发布。"
+      },
+      "agent": {
+        "question": "可以连接我的 AI 助手吗？",
+        "answer": "可以。它就能在这里搜索工作和装备。"
+      },
+      "remove": {
+        "question": "如何删除账号？",
+        "answer": "打开个人资料，在底部选择删除账号。"
+      },
+      "apply": {
+        "answer": "打开职位并点击申请按钮。导入的职位会转到原网站继续。会员发布的职位可用免费账户在这里申请。",
+        "question": "如何申请工作？"
+      },
+      "deal": {
+        "answer": "可以，会员在这里买卖车辆。交易约定和付款由你与对方自行完成，请先检查车辆和证件。",
+        "question": "可以通过平台买车吗？"
+      },
+      "password": {
+        "question": "如何修改密码？",
+        "answer": "退出账号，打开登录页面，选择“忘记密码”，然后点击我们发到你邮箱的链接。"
+      },
+      "phone": {
+        "question": "会推出手机应用吗？",
+        "answer": "应用商店中没有我们的应用。你可以在浏览器中把网站添加到主屏幕，打开时就像应用一样。"
+      },
+      "languages": {
+        "question": "你们支持哪些语言？",
+        "answer": "本网站提供16种语言。英语和捷克语由我们撰写，其他语言为机器翻译，如有不妥之处请告诉我们。"
+      }
     }
   },
   "feedback": {
@@ -432,7 +428,6 @@
     "loadError": "反馈加载失败",
     "noFeedback": "未找到反馈",
     "noFeedbackDescription": "试试调整搜索或筛选条件",
-    "pageDescription": "分享想法、报告问题或提出疑问，帮助我们改进 BackpackerPortal。你的反馈决定我们的开发重点。",
     "pageTitle": "反馈",
     "priorities": {
       "critical": "紧急",
@@ -462,7 +457,6 @@
     "submittedBy": "提交者",
     "submitting": "提交中...",
     "submitTitle": "提交反馈",
-    "successMessage": "感谢你帮助改进 BackpackerPortal！",
     "successTitle": "反馈已提交！",
     "tags": "标签",
     "tagsHelp": "添加相关标签，便于更好地归类你的反馈",
@@ -490,11 +484,9 @@
     "about": {
       "aboutUs": "关于我们",
       "contact": "联系我们",
-      "help": "帮助",
       "title": "关于我们"
     },
     "company": {
-      "description": "为旅行者提供季节性工作和打工度假工作。",
       "title": "BackpackerPortal"
     },
     "copyright": "版权所有。",
@@ -534,110 +526,18 @@
       }
     }
   },
-  "help": {
-    "categories": {
-      "account": {
-        "description": "个人资料管理与设置",
-        "title": "账户与设置"
-      },
-      "communication": {
-        "description": "消息和通知",
-        "title": "沟通"
-      },
-      "community": {
-        "description": "结识其他旅行者",
-        "title": "社区"
-      },
-      "gettingStarted": {
-        "description": "平台使用基础知识",
-        "title": "新手入门"
-      },
-      "jobs": {
-        "description": "如何找到并拿到工作",
-        "title": "工作"
-      },
-      "vehicles": {
-        "title": "车辆",
-        "buySellDescription": "车辆买卖"
-      }
-    },
-    "contact": {
-      "button": "联系客服",
-      "description": "我们的客服团队随时为你服务。联系我们，我们很乐意帮忙。",
-      "title": "没找到答案？"
-    },
-    "faq": {
-      "communityJoin": {
-        "question": "如何加入社区？",
-        "memberAnswer": "注册并填写个人资料。社区是一个会员名录，你可以给任何一位会员发私信。"
-      },
-      "howToStart": {
-        "answer": "注册并创建个人资料，即可浏览招聘信息和车辆，或加入旅行者社区。",
-        "question": "如何开始使用 BackpackerPortal？"
-      },
-      "jobApplication": {
-        "answer": "打开职位并点击申请按钮。导入的职位会转到原网站继续。会员发布的职位可用免费账户在这里申请。",
-        "question": "如何申请工作？"
-      },
-      "jobSearch": {
-        "answer": "可按地点、工作类型和住宿等福利搜索，以列表或地图查看。",
-        "question": "如何在国外找工作？"
-      },
-      "messaging": {
-        "answer": "进入对方的个人资料页点击“发送消息”按钮，或前往“消息”板块。",
-        "question": "如何给其他用户发消息？"
-      },
-      "passwordChange": {
-        "question": "如何修改密码？",
-        "resetAnswer": "退出账号，打开登录页面，选择“忘记密码”，然后点击我们发到你邮箱的链接。"
-      },
-      "profileEdit": {
-        "answer": "在菜单中打开“个人资料”，然后选择编辑按钮。",
-        "question": "如何编辑个人资料？"
-      },
-      "registration": {
-        "answer": "是的，注册免费。",
-        "question": "注册免费吗？"
-      },
-      "vehiclePurchase": {
-        "answer": "可以，会员在这里买卖车辆。交易约定和付款由你与对方自行完成，请先检查车辆和证件。",
-        "question": "可以通过平台买车吗？"
-      }
-    },
-    "guides": {
-      "jobSearch": {
-        "description": "在国外高效找工作的技巧与窍门。",
-        "title": "求职指南"
-      },
-      "safety": {
-        "description": "在国外工作和旅行时的重要安全须知。",
-        "title": "旅行安全"
-      },
-      "title": "使用指南"
-    },
-    "hero": {
-      "subtitle": "查找问题答案，了解如何使用 BackpackerPortal",
-      "title": "需要什么帮助？"
-    },
-    "search": {
-      "placeholder": "搜索帮助内容..."
-    }
-  },
   "homepage": {
     "categories": {
       "agriculture": "农场工作"
     },
     "finalCta": {
       "action": "免费注册账号",
-      "heading": "看到喜欢的了？",
       "text": "免费注册账号，在所有设备上保留你收藏的工作。"
     },
     "hero": {
-      "headline": "在海外工作、旅行和生活。",
-      "headlineAccent": "一站全搞定。",
+      "headline": "打工度假：工作、装备和拼车",
       "searchButton": "搜索工作",
       "searchLabel": "搜索工作",
-      "subline": "为打工度假的人提供季节性工作、二手装备和拼车信息。有不清楚的地方，可以问问熟悉当地的人。",
       "keywordPlaceholder": "职位、公司或地点",
       "shortcuts": "快捷搜索"
     },
@@ -652,37 +552,17 @@
     },
     "guides": {
       "title": "打工度假指南",
-      "text": "出发前先了解签证和季节性工作。",
       "all": "全部指南"
     },
     "how": {
-      "title": "运作",
-      "titleAccent": "方式",
-      "who": "Backpacker Portal 由捷克的 {{name}}（公司注册号 {{id}}）运营。",
-      "search": {
-        "title": "搜索",
-        "text": "按国家、类别和工作提供的条件筛选。免费，无需账号。"
-      },
-      "open": {
-        "title": "打开原始招聘信息",
-        "text": "大多数工作收集自其他招聘网站。我们会链接到每条信息的发布处。"
-      },
-      "apply": {
-        "title": "直接申请",
-        "text": "在该网站上向雇主或招聘方申请。会员发布的工作需要免费账号才能申请。"
-      }
+      "who": "Backpacker Portal 由捷克的 {{name}}（公司注册号 {{id}}）运营。"
     },
     "areas": {
       "title": "您可以",
-      "titleAccent": "在这里做什么",
-      "jobs": "季节性和打工度假职位，每天更新。",
-      "market": "与其他旅行者买卖装备和车辆。",
-      "trips": "和朋友一起规划行程，阅读他人的经历。",
-      "guides": "出发前先了解签证和季节性工作。"
+      "titleAccent": "在这里做什么"
     },
     "ai": {
-      "title": "可与您的 AI 助手配合使用",
-      "text": "连接后，它可以替你搜索工作和装备。免费，无需账号。"
+      "title": "可与您的 AI 助手配合使用"
     },
     "community": {
       "title": "社区新内容",
@@ -713,9 +593,6 @@
     },
     "apply": {
       "coverLetter": "求职信",
-      "coverLetterHint": "介绍你的经验和技能，以及你为什么适合这份工作。",
-      "coverLetterPlaceholder": "说说你为什么对这个职位感兴趣...",
-      "description": "提交你对该职位的申请。请务必写一封详细的求职信。",
       "errors": {
         "coverLetterRequired": "请填写求职信",
         "failed": "工作申请失败",
@@ -804,8 +681,7 @@
     "endOfList": "所有工作你都看完了",
     "error": {
       "backToList": "浏览全部工作",
-      "gone": "这份工作已下架",
-      "goneHint": "可能已经招满或过期。还有很多其他职位等你看。"
+      "gone": "这份工作已下架"
     },
     "errors": {
       "jobNotFound": "未找到该招聘信息",
@@ -835,8 +711,6 @@
     },
     "my": {
       "badge": "你的控制台",
-      "description": "管理你的招聘信息和收到的申请",
-      "empty": "你还没有发布任何招聘信息。",
       "emptyTitle": "暂无招聘信息",
       "menu": "我的招聘信息",
       "title": "我的招聘信息",
@@ -1110,7 +984,6 @@
     },
     "my": {
       "badge": "你的市场",
-      "description": "管理你在市场中的物品和车辆",
       "empty": "你还没有发布任何信息。发布第一条吧！",
       "emptyTitle": "暂无信息",
       "title": "我的发布",
@@ -1234,7 +1107,6 @@
       "noListingsWithLocation": "暂无带位置数据的信息",
       "viewDetails": "查看详情"
     },
-    "subtitle": "旅行者出售的装备和车辆",
     "title": "背包客市场",
     "viewToggle": {
       "combined": "组合",
@@ -1295,22 +1167,19 @@
     "menu": "菜单",
     "messages": "消息",
     "myListings": "我的发布",
-    "mySection": "我的",
     "myTravelPlans": "我的旅行计划",
     "profile": "个人资料",
     "settings": "设置",
     "vehicles": "车辆",
     "favorites": "收藏",
     "saved": "收藏的工作",
-    "more": "更多",
-    "guestNote": "搜索和收藏工作无需账号。"
+    "more": "更多"
   },
   "profile": {
     "addInterest": "添加兴趣",
     "addLanguage": "添加语言",
     "basicInfo": "基本信息",
     "bio": "关于我",
-    "bioPlaceholder": "介绍一下你自己和你的旅行梦想...",
     "dateOfBirth": "出生日期",
     "displayName": "显示名称",
     "displayNamePlaceholder": "别人看到的你的名字",
@@ -1340,7 +1209,6 @@
     "noLanguages": "还没有添加语言",
     "privacy": "隐私设置",
     "private": "私密",
-    "profileDescription": "写下您是谁、要去哪里、在找什么。",
     "profileInfo": "资料信息",
     "profileVisibility": "资料可见性",
     "public": "公开",
@@ -1351,7 +1219,6 @@
     "updateSuccess": "个人资料已更新",
     "uploadProfilePicture": "点击图标上传头像",
     "badge": "你的资料",
-    "pageDescription": "管理你的个人信息和偏好",
     "loadError": "无法加载资料",
     "notFound": "未找到用户资料",
     "usernamePlaceholder": "用户名"
@@ -1430,7 +1297,6 @@
       "error": "旅行计划删除失败，请重试。",
       "confirm": "确定要删除这个旅行计划吗？"
     },
-    "description": "会员公开的行程计划",
     "duration": "时长",
     "endOfList": "所有旅行计划你都看完了",
     "filters": {
@@ -1449,8 +1315,6 @@
     },
     "my": {
       "badge": "您的旅程",
-      "description": "管理你的旅行计划和行程",
-      "empty": "你还没有旅行计划。",
       "emptyTitle": "暂无旅行计划",
       "title": "我的旅行计划"
     },
@@ -1489,7 +1353,6 @@
     "detail": {
       "title": "旅行计划",
       "notFound": "未找到计划。",
-      "description": "行程详情与安排",
       "basics": "基本信息",
       "noItems": "暂无项目。"
     },
@@ -1517,7 +1380,6 @@
       "success": "旅行日志已删除",
       "title": "删除旅行日志？"
     },
-    "description": "由亲历者写下的旅程",
     "detail": {
       "author": "作者",
       "photos": "照片",
@@ -1541,26 +1403,22 @@
       "location": "地点",
       "locationPlaceholder": "例如：冰岛雷克雅未克",
       "story": "正文",
-      "storyPlaceholder": "说说你的经历...",
       "title": "标题",
       "titlePlaceholder": "例如：我的冰岛冒险",
       "kind": "你要写什么？",
-      "storyHint": "你去了哪里，感觉如何。",
-      "articleHint": "给别人的建议：怎么做、花多少钱、要避免什么。",
-      "format": "以 ## 开头的行会成为标题，以 - 开头的行会成为列表。链接可以点击。",
+      "format": "## 标题，- 列表",
       "language": "语言",
       "addLanguage": "添加另一种语言（可选）",
-      "languageHint": "如果有读者所用语言的版本，就会显示该版本。",
       "removeLanguage": "删除此版本",
-      "approval": "我们会在发布前阅读，并向你发送通知。",
-      "editWarning": "保存修改后，内容会从网站上撤下，直到我们再次批准。",
+      "approval": "审核后发布。",
+      "editWarning": "修改后的内容需要重新审核。",
       "send": "提交审核",
       "keep": "仅为自己保存"
     },
     "loginToView": "请登录查看你的旅行故事",
     "myStories": "我的故事",
     "myTravelStories": "我的旅行故事",
-    "noStories": "还没有公开的旅行故事。成为第一个分享的人！",
+    "noStories": "这里还没有内容。",
     "title": "旅行者的故事和文章",
     "visibility": {
       "private": "私密",
@@ -1569,10 +1427,6 @@
     },
     "noLogs": "未找到游记",
     "write": "写点什么",
-    "invite": {
-      "title": "你知道对别人有用的事吗？",
-      "text": "可以写农场、工作、路线，或者下次会怎样做。任何语言都可以。发布前我们会逐篇阅读。"
-    },
     "kind": {
       "all": "全部",
       "stories": "故事",
@@ -1580,9 +1434,9 @@
       "story": "故事",
       "article": "文章"
     },
-    "sent": "谢谢。我们会阅读并通知你。",
+    "sent": "已提交审核。",
     "kept": "已保存。只有你能看到。",
-    "returned": "我们已退回：{{reason}}",
+    "returned": "已退回：{{reason}}",
     "readIn": "阅读语言",
     "rating": {
       "question": "有用吗？",
@@ -1636,7 +1490,6 @@
   },
   "user": {
     "myProfile": "我的资料",
-    "profile": "用户资料",
     "settings": "设置",
     "administration": "管理"
   },
@@ -1662,8 +1515,6 @@
     "signUp": "注册",
     "help": "帮助",
     "about": "关于",
-    "faq": "常见问题",
-    "helpCenter": "帮助中心",
     "feedback": "发送反馈",
     "placeholder": "搜索或前往…",
     "empty": "没有结果。",
@@ -1689,7 +1540,6 @@
   },
   "newsletter": {
     "title": "获取工作提醒",
-    "subtitle": "新的季节性和远程工作以及旅行贴士，直接发到你的邮箱。无垃圾邮件。",
     "placeholder": "you@email.com",
     "action": "订阅",
     "loading": "…",
@@ -1720,7 +1570,6 @@
     "remove": "取消收藏",
     "add": "加入收藏",
     "title": "收藏",
-    "description": "你收藏的市场信息和招聘信息",
     "badge": "你的收藏",
     "empty": "还没有收藏",
     "emptyHint": "点按市场信息或招聘信息上的爱心，即可收藏到这里。",

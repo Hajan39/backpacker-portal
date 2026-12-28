@@ -15,7 +15,6 @@ vi.mock('react-i18next', () => ({
       // Map specific keys to their expected values
       const translations: Record<string, string> = {
         'auth.signUp': 'Sign Up',
-        'auth.signUpDescription': 'Create your account',
         'auth.email': 'Email',
         'auth.password': 'Password',
         'auth.confirmPassword': 'Confirm Password',
@@ -98,11 +97,10 @@ describe('RegisterForm', () => {
     expect(form?.tagName).toBe('FORM');
   });
 
-  it('renders form title and description', () => {
+  it('renders form title', () => {
     render(<RegisterForm {...defaultProps} />);
 
     expect(screen.getByRole('heading', { name: 'Sign Up' })).toBeInTheDocument();
-    expect(screen.getByText('Create your account')).toBeInTheDocument();
   });
 
   it('renders email, password and confirm password fields', () => {

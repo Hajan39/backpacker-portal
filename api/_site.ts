@@ -167,7 +167,6 @@ const SECTIONS: { title: string; links: [label: string, path: string][] }[] = [
     links: [
       ["About", "/info/about"],
       ["Contact", "/info/contact"],
-      ["Help", "/info/help"],
       ["Questions and answers", "/faq"],
       ["Terms of service", "/legal/terms-of-service"],
       ["Privacy policy", "/legal/privacy-policy"],

@@ -34,7 +34,6 @@ const ROUTES = [
   "/travel-logs",
   "/info/about",
   "/info/contact",
-  "/info/help",
   "/faq",
   "/feedback",
   "/legal/privacy-policy",

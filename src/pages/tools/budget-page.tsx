@@ -197,7 +197,7 @@ const BudgetPage: React.FC = () => {
   const { tax } = result;
 
   return (
-    <PageLayout description={t("subtitle")} maxWidth="lg" title={t("title")}>
+    <PageLayout maxWidth="lg" title={t("title")}>
       <SEOHead description={t("subtitle")} title={t("title")} />
       <div className="space-y-6">
         <p className="rounded-lg border border-warning-line bg-warning-soft p-4 text-sm text-warning">

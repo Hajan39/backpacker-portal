@@ -80,11 +80,6 @@ test("a wrong address leads on, also on a small phone", async ({ page }) => {
   await expect(page).toHaveURL(/\/travel$/);
 });
 
-test("help explains how the job search works", async ({ page }) => {
-  await page.goto("/info/help");
-  await expect(page.getByText("Open the original posting")).toBeVisible();
-});
-
 test("somebody can follow the guide and copy the address", async ({
   context,
   page,

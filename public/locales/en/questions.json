@@ -12,14 +12,13 @@
   "ask": "Ask a question",
   "askTitle": "Ask a question",
   "empty": "No questions here yet",
-  "emptyText": "Ask the first one. Somebody may have been there.",
   "solved": "solved",
   "pages": "Pages",
   "previous": "Previous",
   "next": "Next",
   "somebody": "A member",
   "edited": "edited {{date}}",
-  "public": "Everybody can read this, also through search engines. Leave out phone numbers, addresses and booking details.",
+  "public": "This will be public. Leave out phone numbers, addresses and booking details.",
   "form": {
     "title": "Your question",
     "place": "Town or region (optional)",
@@ -57,11 +56,10 @@
   "tips": {
     "title": "Tips from travellers",
     "text": "Been there? Add what the guide leaves out or what has changed. Write in any language.",
-    "empty": "No tips yet.",
     "yours": "Your tip",
     "send": "Add the tip",
-    "signIn": "Sign in to add a tip, comment or mark a tip as helpful.",
-    "check": "We read tips before we publish them.",
+    "signIn": "Sign in to add a tip.",
+    "check": "Published after approval. No phone numbers or addresses.",
     "waiting": "Waiting for approval. Only you see it."
   },
   "share": {

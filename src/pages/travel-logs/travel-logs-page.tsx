@@ -83,7 +83,6 @@ const TravelLogsPage: React.FC = () => {
             </div>
           </div>
         }
-        description={t("travelLogs.description")}
         error={isError ? t("travelLogs.errors.loadListFailed") : undefined}
         loading={loading}
         resultsLabel=""

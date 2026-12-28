@@ -203,7 +203,7 @@ export const ContactPageSEO: React.FC<{
   </SEOWrapper>
 );
 
-export const FAQPageSEO: React.FC<{
+export const FaqPageSEO: React.FC<{
   children: React.ReactNode;
   title?: string;
   description?: string;
@@ -216,28 +216,6 @@ export const FAQPageSEO: React.FC<{
 }) => (
   <SEOWrapper
     breadcrumbs={[{ name: "FAQ", url: "/faq", isCurrentPage: true }]}
-    description={description}
-    keywords={keywords}
-    ogType="website"
-    title={title}
-  >
-    {children}
-  </SEOWrapper>
-);
-
-export const HelpPageSEO: React.FC<{
-  children: React.ReactNode;
-  title?: string;
-  description?: string;
-  keywords?: string[];
-}> = ({
-  children,
-  title = PAGE_TITLES["/info/help"].title,
-  description = PAGE_TITLES["/info/help"].description,
-  keywords = ["help", "support", "guides", "tutorials", "how to"],
-}) => (
-  <SEOWrapper
-    breadcrumbs={[{ name: "Help", url: "/info/help", isCurrentPage: true }]}
     description={description}
     keywords={keywords}
     ogType="website"

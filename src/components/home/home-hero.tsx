@@ -46,14 +46,8 @@ export function HomeHero() {
         <div className="-z-10 absolute inset-0 bg-linear-to-b from-night/80 to-night/40 md:to-night/60 xl:bg-linear-to-r xl:via-night/60 xl:to-night/0" />
         <div className="px-4 pt-8 pb-5 sm:px-10 sm:pt-20 sm:pb-10">
           <h1 className="max-w-2xl text-balance font-semibold text-3xl text-white tracking-tight sm:text-5xl">
-            {t("homepage.hero.headline")}{" "}
-            <span className="text-night-accent">
-              {t("homepage.hero.headlineAccent")}
-            </span>
+            {t("homepage.hero.headline")}
           </h1>
-          <p className="mt-3 max-w-xl text-pretty text-base text-white/90 sm:text-lg">
-            {t("homepage.hero.subline")}
-          </p>
           <JobSearchForm inputRef={inputRef} />
         </div>
       </div>

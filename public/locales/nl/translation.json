@@ -1,34 +1,12 @@
 {
   "about": {
     "features": {
-      "community": {
-        "description": "Vragen over plekken, reisplannen en verhalen van leden.",
-        "title": "Reiscommunity"
-      },
-      "jobs": {
-        "description": "Seizoens- en working-holidaybanen per land, soort werk en wat ze bieden.",
-        "title": "Banen over de hele wereld"
-      },
       "safety": {
-        "title": "Veiligheid en vertrouwen",
         "sourcesDescription": "Vacatures komen uit openbare vacaturefeeds en berichten van leden en worden niet afzonderlijk gecontroleerd."
-      },
-      "vehicles": {
-        "title": "Voertuigen voor reizigers",
-        "buySellDescription": "Auto's, busjes en spullen die leden verkopen."
       }
     },
     "hero": {
-      "description": "Je kunt rondkijken zonder account. De meeste banen komen van andere vacaturesites en we linken naar het origineel.",
-      "subtitle": "Banen, spullen en auto's voor mensen op working holiday",
-      "title": "BackpackerPortal"
-    },
-    "mission": {
-      "description": "De vacatures zijn het grootste deel. Leden plaatsen advertenties en ritten en beantwoorden vragen van anderen.",
-      "title": "Wat je hier vindt"
-    },
-    "story": {
-      "title": "Wie de site beheert"
+      "description": "Je kunt rondkijken zonder account. De meeste banen komen van andere vacaturesites en we linken naar het origineel."
     }
   },
   "applications": {
@@ -36,8 +14,7 @@
       "badge": "Jouw sollicitaties"
     },
     "myApplications": {
-      "description": "Volg al je sollicitaties op één plek",
-      "empty": "Je hebt nog nergens gesolliciteerd. Bekijk de vacatures om te beginnen!",
+      "empty": "Nog geen sollicitaties.",
       "loginRequired": "Je moet ingelogd zijn om je sollicitaties te bekijken",
       "title": "Mijn sollicitaties"
     }
@@ -85,19 +62,15 @@
     "passwordsDoNotMatch": "De wachtwoorden komen niet overeen",
     "refreshStatus": "Status vernieuwen",
     "register": "Registreren",
-    "registrationInfo": "Registreren is gratis en duurt maar een paar minuten",
     "remainingAttempts": "Resterende pogingen: {{count}}",
     "required": "Inloggen vereist",
     "resendVerificationEmail": "E-mail opnieuw sturen",
     "sendResetEmail": "Resetmail sturen",
     "setNewPassword": "Nieuw wachtwoord instellen",
-    "setNewPasswordDescription": "Vul hieronder je nieuwe wachtwoord in.",
     "signIn": "Inloggen",
-    "signInDescription": "Log in voor toegang tot exclusieve functies",
     "signInWithGoogle": "Doorgaan met Google",
     "signOut": "Uitloggen",
     "signUp": "Registreren",
-    "signUpDescription": "Met een account kun je banen bewaren, leden schrijven en eigen advertenties plaatsen.",
     "tooManyAttempts": "Te veel inlogpogingen. Probeer het later opnieuw.",
     "tryAgainIn": "Probeer het opnieuw over {{time}}",
     "updatePassword": "Wachtwoord bijwerken",
@@ -188,7 +161,6 @@
     }
   },
   "community": {
-    "description": "Kom in contact met andere backpackers",
     "endOfList": "Je hebt alle reizigers in de community gezien",
     "filters": {
       "languages": "Talen",
@@ -240,14 +212,13 @@
       "send": "Bericht versturen",
       "subject": "Onderwerp",
       "subjectPlaceholder": "Waar wil je het over hebben?",
-      "successMessage": "Bedankt voor je bericht! We reageren binnen 24-48 uur.",
+      "successMessage": "Je bericht is verstuurd.",
       "title": "Schrijf ons",
       "errorMessage": "Het bericht kon niet worden verzonden. Probeer het opnieuw of stuur ons een e-mail.",
       "dataNote": "Wat je hier schrijft, gebruiken we alleen om je te antwoorden."
     },
     "hero": {
       "badge": "Contact",
-      "subtitle": "Heb je vragen? We helpen je graag!",
       "title": "Neem contact op"
     },
     "info": {
@@ -392,23 +363,48 @@
     "pushFailed": "Meldingen konden niet worden in- of uitgeschakeld. Check je verbinding en probeer het opnieuw."
   },
   "faq": {
-    "future": {
-      "languages": "Welke talen ondersteunen jullie?",
-      "languagesAnswer": "De site is beschikbaar in 16 talen. Engels en Tsjechisch schrijven we zelf; de andere talen zijn machinaal vertaald, dus laat het ons weten als iets niet klopt.",
-      "mobileApp": "Komt er een mobiele app?",
-      "mobileAppAnswer": "Er is geen app in de appstores. Je kunt de site vanuit je browser aan je startscherm toevoegen, dan opent hij als een app."
-    },
-    "general": {
-      "howToUse": "Hoe gebruik ik het platform?",
-      "howToUseAnswer": "Registreer je, maak een profiel en bekijk vacatures en voertuigen of word lid van de community. Alle functies zijn intuïtief en makkelijk te gebruiken.",
-      "safety": "Is het platform veilig?",
-      "whatIs": "Wat is Backpacker Portal?",
-      "whatIsAnswer": "Backpacker Portal is een platform voor reizigers dat mensen verbindt die werk zoeken, voertuigen kopen en verkopen en een community opbouwen. Het doel is een veilige en nuttige omgeving voor backpackers.",
-      "securityAnswer": "Inloggen verloopt via Supabase Auth, gegevens worden via versleutelde verbindingen verstuurd en jij beheert je cookietoestemming."
-    },
-    "page": {
-      "subtitle": "Antwoorden op veelgestelde vragen",
-      "heading": "FAQ"
+    "heading": "FAQ",
+    "items": {
+      "account": {
+        "question": "Heb ik een account nodig?",
+        "answer": "Om rond te kijken niet. Om te plaatsen, te schrijven of berichten te sturen wel. Het is gratis."
+      },
+      "price": {
+        "question": "Wat kost een advertentie?",
+        "answer": "Niets. Vacatures zijn ook gratis."
+      },
+      "contribute": {
+        "question": "Hoe kan ik bijdragen?",
+        "answer": "Schrijf een verhaal of artikel, beantwoord een vraag of voeg een tip toe onder een gids. We keuren bijdragen goed voordat ze verschijnen."
+      },
+      "agent": {
+        "question": "Kan ik mijn AI-assistent koppelen?",
+        "answer": "Ja. Die kan hier dan werk en spullen zoeken."
+      },
+      "remove": {
+        "question": "Hoe verwijder ik mijn account?",
+        "answer": "Open je profiel en kies onderaan voor het verwijderen van je account."
+      },
+      "apply": {
+        "answer": "Open de vacature en gebruik de knop om te solliciteren. Overgenomen vacatures gaan verder op de oorspronkelijke site. Op een vacature van een lid solliciteer je hier, met een gratis account.",
+        "question": "Hoe solliciteer ik op een baan?"
+      },
+      "deal": {
+        "answer": "Ja, leden kopen en verkopen hier voertuigen. De afspraak en de betaling zijn tussen jou en de ander, dus controleer eerst het voertuig en de papieren.",
+        "question": "Kan ik via het platform een voertuig kopen?"
+      },
+      "password": {
+        "question": "Hoe wijzig ik mijn wachtwoord?",
+        "answer": "Log uit, open Inloggen, kies \"Wachtwoord vergeten\" en volg de link die we je mailen."
+      },
+      "phone": {
+        "question": "Komt er een mobiele app?",
+        "answer": "Er is geen app in de appstores. Je kunt de site vanuit je browser aan je startscherm toevoegen, dan opent hij als een app."
+      },
+      "languages": {
+        "question": "Welke talen ondersteunen jullie?",
+        "answer": "De site is beschikbaar in 16 talen. Engels en Tsjechisch schrijven we zelf; de andere talen zijn machinaal vertaald, dus laat het ons weten als iets niet klopt."
+      }
     }
   },
   "feedback": {
@@ -432,7 +428,6 @@
     "loadError": "Feedback laden mislukt",
     "noFeedback": "Geen feedback gevonden",
     "noFeedbackDescription": "Pas je zoekopdracht of filters aan",
-    "pageDescription": "Help ons BackpackerPortal te verbeteren door ideeën te delen, bugs te melden of vragen te stellen. Jouw feedback bepaalt onze prioriteiten in de ontwikkeling.",
     "pageTitle": "Feedback",
     "priorities": {
       "critical": "Kritiek",
@@ -462,7 +457,6 @@
     "submittedBy": "Ingediend door",
     "submitting": "Versturen...",
     "submitTitle": "Feedback geven",
-    "successMessage": "Bedankt dat je helpt BackpackerPortal te verbeteren!",
     "successTitle": "Feedback verstuurd!",
     "tags": "Tags",
     "tagsHelp": "Voeg passende tags toe om je feedback beter in te delen",
@@ -490,11 +484,9 @@
     "about": {
       "aboutUs": "Over ons",
       "contact": "Contact",
-      "help": "Help",
       "title": "Over ons"
     },
     "company": {
-      "description": "Seizoenswerk en working-holidaybanen voor reizigers.",
       "title": "BackpackerPortal"
     },
     "copyright": "Alle rechten voorbehouden.",
@@ -534,110 +526,18 @@
       }
     }
   },
-  "help": {
-    "categories": {
-      "account": {
-        "description": "Profielbeheer en instellingen",
-        "title": "Account en instellingen"
-      },
-      "communication": {
-        "description": "Berichten en meldingen",
-        "title": "Communicatie"
-      },
-      "community": {
-        "description": "In contact komen met andere reizigers",
-        "title": "Community"
-      },
-      "gettingStarted": {
-        "description": "Basisinformatie over het gebruik van het platform",
-        "title": "Aan de slag"
-      },
-      "jobs": {
-        "description": "Hoe je banen vindt en krijgt",
-        "title": "Banen"
-      },
-      "vehicles": {
-        "title": "Voertuigen",
-        "buySellDescription": "Voertuigen kopen en verkopen"
-      }
-    },
-    "contact": {
-      "button": "Contact met support",
-      "description": "Ons supportteam staat voor je klaar. Neem contact op, we helpen je graag.",
-      "title": "Geen antwoord gevonden?"
-    },
-    "faq": {
-      "communityJoin": {
-        "question": "Hoe word ik lid van de community?",
-        "memberAnswer": "Registreer je en vul je profiel in. De community is een ledenoverzicht en je kunt iedereen een privébericht sturen."
-      },
-      "howToStart": {
-        "answer": "Registreer je, maak een profiel en bekijk vacatures en voertuigen of word lid van de reiscommunity.",
-        "question": "Hoe begin ik met BackpackerPortal?"
-      },
-      "jobApplication": {
-        "answer": "Open de vacature en gebruik de knop om te solliciteren. Overgenomen vacatures gaan verder op de oorspronkelijke site. Op een vacature van een lid solliciteer je hier, met een gratis account.",
-        "question": "Hoe solliciteer ik op een baan?"
-      },
-      "jobSearch": {
-        "answer": "Zoek op plaats, soort werk en extra's zoals onderdak, in een lijst of op de kaart.",
-        "question": "Hoe vind ik werk in het buitenland?"
-      },
-      "messaging": {
-        "answer": "Ga naar het profiel van de gebruiker en klik op 'Bericht sturen', of ga naar Berichten.",
-        "question": "Hoe stuur ik een bericht aan een andere gebruiker?"
-      },
-      "passwordChange": {
-        "question": "Hoe wijzig ik mijn wachtwoord?",
-        "resetAnswer": "Log uit, open Inloggen, kies \"Wachtwoord vergeten\" en volg de link die we je mailen."
-      },
-      "profileEdit": {
-        "answer": "Open Profiel in het menu en kies de knop om te bewerken.",
-        "question": "Hoe bewerk ik mijn profiel?"
-      },
-      "registration": {
-        "answer": "Ja, registreren is gratis.",
-        "question": "Is registreren gratis?"
-      },
-      "vehiclePurchase": {
-        "answer": "Ja, leden kopen en verkopen hier voertuigen. De afspraak en de betaling zijn tussen jou en de ander, dus controleer eerst het voertuig en de papieren.",
-        "question": "Kan ik via het platform een voertuig kopen?"
-      }
-    },
-    "guides": {
-      "jobSearch": {
-        "description": "Tips en trucs om effectief werk te zoeken in het buitenland.",
-        "title": "Gids voor werk zoeken"
-      },
-      "safety": {
-        "description": "Belangrijke informatie over veiligheid bij werken en reizen in het buitenland.",
-        "title": "Veilig reizen"
-      },
-      "title": "Gebruikersgidsen"
-    },
-    "hero": {
-      "subtitle": "Vind antwoorden op je vragen en ontdek hoe je BackpackerPortal gebruikt",
-      "title": "Hoe kunnen we je helpen?"
-    },
-    "search": {
-      "placeholder": "Zoeken in help..."
-    }
-  },
   "homepage": {
     "categories": {
       "agriculture": "Werk op de boerderij"
     },
     "finalCta": {
       "action": "Maak een gratis account",
-      "heading": "Iets leuks gevonden?",
       "text": "Maak een gratis account en houd je opgeslagen vacatures op al je apparaten."
     },
     "hero": {
-      "headline": "Werk, reizen en leven in het buitenland.",
-      "headlineAccent": "Alles op één plek.",
+      "headline": "Working holiday: werk, spullen en ritten",
       "searchButton": "Banen zoeken",
       "searchLabel": "Banen zoeken",
-      "subline": "Seizoenswerk, tweedehands spullen en ritten voor mensen op working holiday. En als je iets niet weet, vraag je het aan iemand die de plek kent.",
       "keywordPlaceholder": "Functie, bedrijf of plaats",
       "shortcuts": "Snel zoeken"
     },
@@ -652,37 +552,17 @@
     },
     "guides": {
       "title": "Working-holidaygidsen",
-      "text": "Lees je in over visa en seizoenswerk voordat je vertrekt.",
       "all": "Alle gidsen"
     },
     "how": {
-      "title": "Hoe het",
-      "titleAccent": "werkt",
-      "who": "Backpacker Portal wordt beheerd door {{name}} (bedrijfsnummer {{id}}), Tsjechië.",
-      "search": {
-        "title": "Zoeken",
-        "text": "Filter op land, categorie en wat de baan biedt. Gratis, geen account nodig."
-      },
-      "open": {
-        "title": "Open de originele vacature",
-        "text": "De meeste banen komen van andere vacaturesites. We linken naar de plek waar elke vacature is gepubliceerd."
-      },
-      "apply": {
-        "title": "Solliciteer direct",
-        "text": "Je solliciteert op die site, bij de werkgever of recruiter. Voor vacatures van leden heb je een gratis account nodig."
-      }
+      "who": "Backpacker Portal wordt beheerd door {{name}} (bedrijfsnummer {{id}}), Tsjechië."
     },
     "areas": {
       "title": "Wat je hier",
-      "titleAccent": "kunt doen",
-      "jobs": "Seizoenswerk en working-holidaybanen, elke dag nieuwe.",
-      "market": "Koop en verkoop spullen en voertuigen onder reizigers.",
-      "trips": "Plan een reis met vrienden en lees wat anderen meemaakten.",
-      "guides": "Lees je in over visa en seizoenswerk voordat je vertrekt."
+      "titleAccent": "kunt doen"
     },
     "ai": {
-      "title": "Werkt met jouw AI-assistent",
-      "text": "Koppel hem en hij kan voor je naar werk en spullen zoeken. Gratis en zonder account."
+      "title": "Werkt met jouw AI-assistent"
     },
     "community": {
       "title": "Nieuw van de community",
@@ -713,9 +593,6 @@
     },
     "apply": {
       "coverLetter": "Motivatiebrief",
-      "coverLetterHint": "Vertel over je ervaring, je vaardigheden en waarom je goed past.",
-      "coverLetterPlaceholder": "Vertel ons waarom deze functie je interesseert...",
-      "description": "Solliciteer op deze functie. Zorg voor een uitgebreide motivatiebrief.",
       "errors": {
         "coverLetterRequired": "Een motivatiebrief is verplicht",
         "failed": "Solliciteren mislukt",
@@ -804,8 +681,7 @@
     "endOfList": "Je hebt alle beschikbare banen gezien",
     "error": {
       "backToList": "Alle banen bekijken",
-      "gone": "Deze baan is niet meer beschikbaar",
-      "goneHint": "De plek is waarschijnlijk vervuld of de vacature is verlopen. Er zijn genoeg andere banen."
+      "gone": "Deze baan is niet meer beschikbaar"
     },
     "errors": {
       "jobNotFound": "Vacature niet gevonden",
@@ -835,8 +711,6 @@
     },
     "my": {
       "badge": "Jouw dashboard",
-      "description": "Beheer je vacatures en sollicitaties",
-      "empty": "Je hebt nog geen vacatures.",
       "emptyTitle": "Geen vacatures",
       "menu": "Mijn vacatures",
       "title": "Mijn vacatures",
@@ -1110,7 +984,6 @@
     },
     "my": {
       "badge": "Jouw marktplaats",
-      "description": "Beheer je items en voertuigen op de marktplaats",
       "empty": "Je hebt nog geen advertenties. Plaats je eerste advertentie!",
       "emptyTitle": "Geen advertenties",
       "title": "Mijn advertenties",
@@ -1234,7 +1107,6 @@
       "noListingsWithLocation": "Geen advertenties met locatiegegevens beschikbaar",
       "viewDetails": "Details bekijken"
     },
-    "subtitle": "Spullen en voertuigen die reizigers verkopen",
     "title": "Backpackersmarktplaats",
     "viewToggle": {
       "combined": "Gecombineerd",
@@ -1295,22 +1167,19 @@
     "menu": "Menu",
     "messages": "Berichten",
     "myListings": "Mijn advertenties",
-    "mySection": "Mijn",
     "myTravelPlans": "Mijn reisplannen",
     "profile": "Profiel",
     "settings": "Instellingen",
     "vehicles": "Voertuigen",
     "favorites": "Favorieten",
     "saved": "Opgeslagen banen",
-    "more": "Meer",
-    "guestNote": "Je hebt geen account nodig om banen te zoeken of op te slaan."
+    "more": "Meer"
   },
   "profile": {
     "addInterest": "Interesse toevoegen",
     "addLanguage": "Taal toevoegen",
     "basicInfo": "Basisgegevens",
     "bio": "Over mij",
-    "bioPlaceholder": "Vertel ons over jezelf en je reisdromen...",
     "dateOfBirth": "Geboortedatum",
     "displayName": "Weergavenaam",
     "displayNamePlaceholder": "Zo zien anderen je",
@@ -1340,7 +1209,6 @@
     "noLanguages": "Nog geen talen toegevoegd",
     "privacy": "Privacyinstellingen",
     "private": "Privé",
-    "profileDescription": "Schrijf wie je bent, waar je heen gaat en wat je zoekt.",
     "profileInfo": "Profielgegevens",
     "profileVisibility": "Zichtbaarheid van profiel",
     "public": "Openbaar",
@@ -1351,7 +1219,6 @@
     "updateSuccess": "Profiel bijgewerkt",
     "uploadProfilePicture": "Klik op het icoon om een profielfoto te uploaden",
     "badge": "Jouw profiel",
-    "pageDescription": "Beheer je persoonlijke gegevens en voorkeuren",
     "loadError": "Profiel laden mislukt",
     "notFound": "Gebruikersprofiel niet gevonden",
     "usernamePlaceholder": "gebruikersnaam"
@@ -1430,7 +1297,6 @@
       "error": "Reisplan verwijderen mislukt. Probeer het opnieuw.",
       "confirm": "Weet je zeker dat je dit reisplan wilt verwijderen?"
     },
-    "description": "Reisplannen die leden openbaar hebben gemaakt",
     "duration": "Duur",
     "endOfList": "Je hebt alle reisplannen gezien",
     "filters": {
@@ -1449,8 +1315,6 @@
     },
     "my": {
       "badge": "Jouw reizen",
-      "description": "Beheer je reisplannen en reisschema's",
-      "empty": "Je hebt nog geen reisplannen.",
       "emptyTitle": "Geen reisplannen",
       "title": "Mijn reisplannen"
     },
@@ -1489,7 +1353,6 @@
     "detail": {
       "title": "Reisplan",
       "notFound": "Plan niet gevonden.",
-      "description": "Reisdetails en reisschema",
       "basics": "Basisgegevens",
       "noItems": "Geen items."
     },
@@ -1518,7 +1381,6 @@
       "success": "Reisverslag verwijderd",
       "title": "Reisverslag verwijderen?"
     },
-    "description": "Reizen, opgeschreven door wie ze maakte",
     "detail": {
       "author": "Auteur",
       "photos": "Foto's",
@@ -1542,26 +1404,22 @@
       "location": "Locatie",
       "locationPlaceholder": "bijv. Reykjavik, IJsland",
       "story": "Tekst",
-      "storyPlaceholder": "Vertel ons over je ervaring...",
       "title": "Titel",
       "titlePlaceholder": "bijv. Mijn avontuur in IJsland",
       "kind": "Wat schrijf je?",
-      "storyHint": "Waar je was en hoe het was.",
-      "articleHint": "Advies voor anderen: hoe je iets regelt, wat het kost en wat je beter vermijdt.",
-      "format": "Begin een regel met ## voor een kop of met - voor een lijst. Links worden klikbaar.",
+      "format": "## kop, - lijst",
       "language": "Taal",
       "addLanguage": "Nog een taal toevoegen (niet verplicht)",
-      "languageHint": "Lezers zien de versie in hun taal als die er is.",
       "removeLanguage": "Deze versie verwijderen",
-      "approval": "We lezen het voordat het verschijnt en sturen je een melding.",
-      "editWarning": "Na een wijziging staat het niet op de site tot we het weer goedkeuren.",
+      "approval": "Verschijnt na goedkeuring.",
+      "editWarning": "Een gewijzigde tekst moet opnieuw worden goedgekeurd.",
       "send": "Ter goedkeuring sturen",
       "keep": "Alleen voor mij opslaan"
     },
     "loginToView": "Log in om je reisverhalen te bekijken",
     "myStories": "Mijn verhalen",
     "myTravelStories": "Mijn reisverhalen",
-    "noStories": "Nog geen openbare reisverhalen. Wees de eerste die er een deelt!",
+    "noStories": "Hier staat nog niets.",
     "title": "Verhalen en artikelen van reizigers",
     "visibility": {
       "private": "Privé",
@@ -1570,10 +1428,6 @@
     },
     "noLogs": "Geen reisverhalen gevonden",
     "write": "Iets schrijven",
-    "invite": {
-      "title": "Weet je iets waar anderen wat aan hebben?",
-      "text": "Schrijf over een boerderij, een baan, een route of wat je anders zou doen. In elke taal. We lezen alles voordat het verschijnt."
-    },
     "kind": {
       "all": "Alles",
       "stories": "Verhalen",
@@ -1581,9 +1435,9 @@
       "story": "Verhaal",
       "article": "Artikel"
     },
-    "sent": "Bedankt. We lezen het en laten het je weten.",
+    "sent": "Verstuurd ter goedkeuring.",
     "kept": "Opgeslagen. Alleen jij ziet het.",
-    "returned": "We hebben het teruggestuurd: {{reason}}",
+    "returned": "Teruggestuurd: {{reason}}",
     "readIn": "Lezen in",
     "rating": {
       "question": "Had je hier iets aan?",
@@ -1637,7 +1491,6 @@
   },
   "user": {
     "myProfile": "Mijn profiel",
-    "profile": "Gebruikersprofiel",
     "settings": "Instellingen",
     "administration": "Beheer"
   },
@@ -1663,8 +1516,6 @@
     "signUp": "Registreren",
     "help": "Help",
     "about": "Over ons",
-    "faq": "FAQ",
-    "helpCenter": "Helpcentrum",
     "feedback": "Feedback sturen",
     "placeholder": "Zoek of ga naar…",
     "empty": "Geen resultaten.",
@@ -1690,7 +1541,6 @@
   },
   "newsletter": {
     "title": "Ontvang vacaturemeldingen",
-    "subtitle": "Nieuwe seizoens- en remote banen en reistips, direct in je inbox. Geen spam.",
     "placeholder": "jij@email.com",
     "action": "Aanmelden",
     "loading": "…",
@@ -1721,7 +1571,6 @@
     "remove": "Uit favorieten verwijderen",
     "add": "Aan favorieten toevoegen",
     "title": "Favorieten",
-    "description": "Je opgeslagen advertenties en vacatures",
     "badge": "Jouw favorieten",
     "empty": "Nog geen favorieten",
     "emptyHint": "Tik op het hartje bij een advertentie of vacature om die hier op te slaan.",

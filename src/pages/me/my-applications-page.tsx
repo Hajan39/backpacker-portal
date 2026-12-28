@@ -80,10 +80,6 @@ const MyApplicationsPage: React.FC = () => {
 
   return (
     <PageLayout
-      description={t(
-        "applications.myApplications.description",
-        "Track all your job applications in one place"
-      )}
       heroBadge={t("applications.my.badge", "Your Applications")}
       maxWidth="2xl"
       title={t("applications.myApplications.title", "My Applications")}

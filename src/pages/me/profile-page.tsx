@@ -8,10 +8,6 @@ const ProfilePage: React.FC = () => {
 
   return (
     <PageLayout
-      description={t(
-        "profile.pageDescription",
-        "Manage your personal information and preferences"
-      )}
       heroBadge={t("profile.badge", "Your Profile")}
       title={t("navigation.profile", "Profile")}
       useHeroMode={true}

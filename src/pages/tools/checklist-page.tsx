@@ -110,7 +110,7 @@ const ChecklistPage: React.FC = () => {
   return (
     // Wraps the heading too, so that it is printed with the list.
     <div id="checklist-print">
-      <PageLayout description={t("subtitle")} maxWidth="lg" title={t("title")}>
+      <PageLayout maxWidth="lg" title={t("title")}>
         <SEOHead description={t("subtitle")} title={t("title")} />
         <style>{PRINT_CSS}</style>
         <div className="space-y-6">

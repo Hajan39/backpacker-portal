@@ -12,14 +12,13 @@
   "ask": "Fai una domanda",
   "askTitle": "Fai una domanda",
   "empty": "Qui non ci sono ancora domande",
-  "emptyText": "Fai la prima. Forse qualcuno c'è stato.",
   "solved": "risolta",
   "pages": "Pagine",
   "previous": "Precedente",
   "next": "Successiva",
   "somebody": "Un membro",
   "edited": "modificato il {{date}}",
-  "public": "Tutti possono leggerlo, anche dai motori di ricerca. Non scrivere telefoni, indirizzi o dati di prenotazione.",
+  "public": "Sarà pubblico. Non scrivere telefoni, indirizzi o dati di prenotazioni.",
   "form": {
     "title": "La tua domanda",
     "place": "Città o regione (facoltativo)",
@@ -58,11 +57,10 @@
   "tips": {
     "title": "Consigli dei viaggiatori",
     "text": "Conosci già il posto? Aggiungi quello che manca nella guida o che è cambiato. Scrivi in qualsiasi lingua.",
-    "empty": "Ancora nessun consiglio.",
     "yours": "Il tuo consiglio",
     "send": "Aggiungi il consiglio",
-    "signIn": "Accedi per aggiungere un consiglio, commentare o segnare un consiglio come utile.",
-    "check": "Leggiamo i consigli prima di pubblicarli.",
+    "signIn": "Accedi per aggiungere un consiglio.",
+    "check": "Pubblicato dopo l'approvazione. Niente telefoni né indirizzi.",
     "waiting": "In attesa di approvazione. Lo vedi solo tu."
   },
   "share": {

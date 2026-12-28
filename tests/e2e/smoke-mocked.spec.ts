@@ -21,7 +21,7 @@ const searchInput = (page: Page) =>
 test("home renders the headline and search", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "All in one place"
+    "Working holiday jobs, used gear and shared rides"
   );
   await expect(searchInput(page)).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(

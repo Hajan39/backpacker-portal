@@ -32,7 +32,6 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -244,12 +243,6 @@ const JobDetailPage: React.FC = () => {
             <h1 className="mb-2 font-semibold text-2xl text-foreground">
               {t("jobs.error.gone", "This job is no longer available")}
             </h1>
-            <p className="mb-6 text-muted-foreground">
-              {t(
-                "jobs.error.goneHint",
-                "It has probably been filled or has expired. There are plenty of other openings."
-              )}
-            </p>
             <Button asChild size="lg">
               <Link to="/marketplace/jobs">
                 {t("jobs.error.backToList", "Browse all jobs")}
@@ -664,17 +657,14 @@ const JobDetailPage: React.FC = () => {
 
         {/* Apply dialog (member-posted jobs) */}
         <Dialog onOpenChange={setShowApplyDialog} open={showApplyDialog}>
-          <DialogContent className="sm:max-w-[600px]">
+          <DialogContent
+            aria-describedby={undefined}
+            className="sm:max-w-[600px]"
+          >
             <DialogHeader>
               <DialogTitle>
                 {t("jobs.apply.title", "Apply for Job")}
               </DialogTitle>
-              <DialogDescription>
-                {t(
-                  "jobs.apply.description",
-                  "Submit your application for this position. Make sure to provide a detailed cover letter."
-                )}
-              </DialogDescription>
             </DialogHeader>
             <ApplyJobForm
               jobId={jobId}

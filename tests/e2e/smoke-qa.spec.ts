@@ -137,9 +137,8 @@ test("page titles and the path above the page are translated", async ({
   await page.setViewportSize({ width: 1200, height: 800 });
   await speak(page, "cs");
   for (const [path, name] of [
-    ["/info/help", "Nápověda"],
-    ["/info/contact", "Kontakt"],
     ["/faq", "Časté dotazy"],
+    ["/info/contact", "Kontakt"],
     ["/marketplace/jobs", "Pracovní nabídky"],
   ]) {
     await page.goto(path);
@@ -212,15 +211,14 @@ test("the job list counts only offers that still run", async ({ page }) => {
   expect(rules[0]).toContain("valid_until");
 });
 
-test("the guides offered in Help lead somewhere", async ({ page }) => {
-  await page.goto("/info/help");
-  const guides = page.locator('main a[href^="/guides/"]');
-  await expect(guides).toHaveCount(2);
-  expect(
-    await guides.evaluateAll((links) =>
-      links.map((link) => link.getAttribute("href"))
-    )
-  ).toEqual(["/guides/first-seasonal-job", "/guides/avoid-job-scams"]);
+test("the questions lead to the assistant and to the contact", async ({
+  page,
+}) => {
+  await page.goto("/faq");
+  await expect(page.getByText("What does an advert cost?")).toBeVisible();
+  const main = page.locator("main");
+  await expect(main.locator('a[href="/ai"]')).toBeVisible();
+  await expect(main.locator('a[href="/info/contact"]')).toBeVisible();
 });
 
 for (const choice of ["Accept All", "Essential Only"]) {
