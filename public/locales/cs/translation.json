@@ -383,7 +383,7 @@
       },
       "remove": {
         "question": "Jak smažu účet?",
-        "answer": "Otevřete svůj profil a dole zvolte Smazat účet."
+        "answer": "Otevřete Nastavení a dole zvolte Smazat účet."
       },
       "apply": {
         "answer": "Otevřete nabídku a zvolte tlačítko pro odpověď. Převzaté nabídky pokračují na původním webu. Na nabídku od člena odpovíte přímo tady, s účtem zdarma.",
@@ -1174,7 +1174,6 @@
     "myTravelPlans": "Moje plány cest",
     "profile": "Profil",
     "settings": "Nastavení",
-    "vehicles": "Vozidla",
     "favorites": "Oblíbené",
     "saved": "Uložené nabídky",
     "more": "Více"

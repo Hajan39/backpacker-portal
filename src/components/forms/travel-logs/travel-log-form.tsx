@@ -380,7 +380,7 @@ export function TravelLogForm({
             type="button"
             variant="outline"
           >
-            <Plus aria-hidden="true" />
+            <Plus aria-hidden="true" className="mr-2 size-4" />
             {t("travelLogs.form.addLanguage")}
           </Button>
         </div>

@@ -120,3 +120,11 @@ it("Czech texts do without words nobody says", () => {
     }
   }
 });
+
+// The answer once sent people to their profile, where there is no such button.
+it.each(languages)("says in %s where to delete the account", (language) => {
+  const texts = read(language, "translation.json");
+  const answer = texts.get("faq.items.remove.answer");
+  expect(answer).toContain(texts.get("settings.title"));
+  expect(answer).toContain(texts.get("settings.account.delete"));
+});

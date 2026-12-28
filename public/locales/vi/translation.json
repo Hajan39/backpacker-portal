@@ -383,7 +383,7 @@
       },
       "remove": {
         "question": "Làm sao để xóa tài khoản?",
-        "answer": "Mở hồ sơ của bạn và chọn xóa tài khoản ở cuối trang."
+        "answer": "Mở \"Cài đặt\" rồi chọn \"Xóa tài khoản\" ở cuối trang."
       },
       "apply": {
         "answer": "Mở việc làm và chọn nút ứng tuyển. Việc làm được nhập về sẽ tiếp tục trên trang gốc. Với việc do thành viên đăng, bạn ứng tuyển tại đây bằng tài khoản miễn phí.",
@@ -1171,7 +1171,6 @@
     "myTravelPlans": "Kế hoạch du lịch của tôi",
     "profile": "Hồ sơ",
     "settings": "Cài đặt",
-    "vehicles": "Xe cộ",
     "favorites": "Yêu thích",
     "saved": "Việc đã lưu",
     "more": "Thêm"

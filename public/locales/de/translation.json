@@ -383,7 +383,7 @@
       },
       "remove": {
         "question": "Wie lösche ich mein Konto?",
-        "answer": "Öffne dein Profil und wähle unten „Konto löschen“."
+        "answer": "Öffne „Einstellungen“ und wähle unten „Konto löschen“."
       },
       "apply": {
         "answer": "Öffne das Angebot und bewirb dich über die Schaltfläche. Übernommene Angebote führen zur ursprünglichen Seite. Auf Angebote von Mitgliedern bewirbst du dich hier, mit einem kostenlosen Konto.",
@@ -1171,7 +1171,6 @@
     "myTravelPlans": "Meine Reisepläne",
     "profile": "Profil",
     "settings": "Einstellungen",
-    "vehicles": "Fahrzeuge",
     "favorites": "Favoriten",
     "saved": "Gespeicherte Jobs",
     "more": "Mehr"

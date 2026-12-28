@@ -383,7 +383,7 @@
       },
       "remove": {
         "question": "Hesabımı nasıl silerim?",
-        "answer": "Profilini aç ve en altta hesabı silmeyi seç."
+        "answer": "\"Ayarlar\" sayfasını aç ve en altta \"Hesabı sil\" seçeneğini seç."
       },
       "apply": {
         "answer": "İlanı aç ve başvuru düğmesini kullan. İçe aktarılan ilanlar asıl sitede devam eder. Bir üyenin ilanına burada, ücretsiz hesapla başvurursun.",
@@ -1171,7 +1171,6 @@
     "myTravelPlans": "Seyahat Planlarım",
     "profile": "Profil",
     "settings": "Ayarlar",
-    "vehicles": "Araçlar",
     "favorites": "Favoriler",
     "saved": "Kaydedilen işler",
     "more": "Daha fazla"
