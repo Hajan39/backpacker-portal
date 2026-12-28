@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { problems } from "./accessibility";
-import { nextStep, stepHeading } from "./form-steps";
+import { chooseCategory, nextStep, stepHeading } from "./form-steps";
 import { CORS, mockSite } from "./smoke-helpers";
 import { ID, signInMocked } from "./smoke-member";
 
@@ -82,8 +82,7 @@ async function shot(page: Page, name: string) {
 }
 
 async function chooseVehicle(page: Page) {
-  await page.getByLabel("Category").click();
-  await page.getByRole("option", { name: "Vehicle", exact: true }).click();
+  await chooseCategory(page, "Vehicle");
   await nextStep(page, "Vehicle Details");
 }
 
@@ -156,8 +155,28 @@ test("a car is sent as before, after five short steps", async ({ page }) => {
   // Nothing is left of it, and "back" does not walk through empty steps.
   await page.goBack();
   await expect(stepHeading(page)).toContainText("Step 1 of 4");
+  await chooseCategory(page, "Other");
   await nextStep(page, "Basic Information");
   await expect(page.getByLabel("Title")).toHaveValue("");
+});
+
+test("a new advert asks what it is, and a car gets its own steps", async ({
+  page,
+}) => {
+  await open(page, "/me/listings/create");
+  const category = page.getByLabel("Category");
+  await expect(category).toHaveText("Select category");
+  await button(page, "Next").click();
+  await expect(stepHeading(page)).toContainText("Step 1 of 4");
+  await expect(category).toBeFocused();
+  await expect(category).toHaveAccessibleDescription("Choose a category.");
+  expect(await problems(page)).toEqual([]);
+  await shot(page, "steps-category");
+
+  await chooseCategory(page, "Vehicle");
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(stepHeading(page)).toContainText("Step 1 of 5");
+  await nextStep(page, "Vehicle Details");
 });
 
 test("next stops at the first wrong field of this step", async ({ page }) => {
@@ -249,6 +268,7 @@ test("photos that were not uploaded open their step", async ({ page }) => {
   await page.route("**/api/**", (route) => route.fulfill({ status: 500 }));
   await open(page, "/me/listings/create");
   await page.locator('input[type="file"]').setInputFiles(PHOTO);
+  await chooseCategory(page, "Other");
   await nextStep(page, "Basic Information");
   await page.getByLabel("Title").fill("Tent");
   await page.getByLabel("Description").fill("For two");

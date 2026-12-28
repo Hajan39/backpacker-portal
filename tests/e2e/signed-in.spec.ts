@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
-import { nextStep } from "./form-steps";
+import { chooseCategory, nextStep } from "./form-steps";
 import {
   anonymous,
   type Member,
@@ -637,8 +637,7 @@ test("adds photos to a car, a story and the profile", async ({ browser }) => {
 
   await page.goto("/me/listings/create");
   await page.locator('input[type="file"]').setInputFiles(PHOTO);
-  await page.getByLabel("Category").click();
-  await page.getByRole("option", { name: "Vehicle", exact: true }).click();
+  await chooseCategory(page, "Vehicle");
   await nextStep(page, "Vehicle Details");
   await page.locator('input[name="title"]').fill("Camper van");
   await page.getByLabel("Make").fill("Toyota");

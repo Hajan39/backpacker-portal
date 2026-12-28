@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { problems } from "./accessibility";
-import { nextStep } from "./form-steps";
+import { chooseCategory, nextStep } from "./form-steps";
 import { mockSite } from "./smoke-helpers";
 import { signInMocked } from "./smoke-member";
 
@@ -16,7 +16,10 @@ async function openForm(page: Page, query = "") {
 }
 
 /** Fills in what a thing needs and opens the step with the price. */
-async function toPrice(page: Page) {
+async function toPrice(page: Page, category?: string) {
+  if (category) {
+    await chooseCategory(page, category);
+  }
   await nextStep(page, "Basic Information");
   await page.getByLabel("Title").fill("Tent");
   await page.getByLabel("Description").fill("For two");
@@ -25,8 +28,7 @@ async function toPrice(page: Page) {
 
 test("a new advert is for sale and asks for a price", async ({ page }) => {
   await openForm(page);
-  await page.getByLabel("Category").click();
-  await page.getByRole("option", { name: "Vehicle", exact: true }).click();
+  await chooseCategory(page, "Vehicle");
   await nextStep(page, "Vehicle Details");
   await page.getByLabel("Title").fill("Camper van");
   await page.getByLabel("Make").fill("Toyota");
@@ -54,7 +56,7 @@ test("the currency follows the country until somebody chooses", async ({
   page,
 }) => {
   await openForm(page);
-  await toPrice(page);
+  await toPrice(page, "Other");
   const currency = page.getByRole("combobox", { name: "Currency" });
   await expect(currency).toContainText("CZK");
   await page.getByRole("combobox", { name: /Location/ }).click();
@@ -78,7 +80,7 @@ test("who comes to lend does not have to sell", async ({ page }) => {
 
 test("an advert says whether a business sells", async ({ page }) => {
   await openForm(page);
-  await toPrice(page);
+  await toPrice(page, "Other");
   const box = page.getByLabel("I sell or lend as a business");
   await expect(box).not.toBeChecked();
   await box.check();
@@ -126,6 +128,7 @@ test("a reload does not lose an advert, giving it up does", async ({
 }) => {
   await openForm(page);
   const title = page.getByLabel("Title");
+  await chooseCategory(page, "Other");
   await nextStep(page, "Basic Information");
   await title.fill("Tent for two");
   await page.getByLabel("Description").fill("Green");
@@ -148,6 +151,7 @@ test("a reload does not lose an advert, giving it up does", async ({
   await page.getByRole("button", { name: "Cancel" }).click();
   await expect(page).toHaveURL(/\/me\/listings$/);
   await page.goto("/me/listings/create");
+  await chooseCategory(page, "Other");
   await nextStep(page, "Basic Information");
   await expect(title).toHaveValue("");
 });

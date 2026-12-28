@@ -64,6 +64,7 @@ describe("every field belongs to exactly one step", () => {
 describe("what is wrong", () => {
   const listing = (change: Partial<ListingValues> = {}): ListingValues => ({
     ...emptyListing(),
+    category: "other",
     title: "Van",
     description: "Good",
     price: 10,
@@ -88,6 +89,7 @@ describe("what is wrong", () => {
   it("in an advert", () => {
     expect(listingProblems(t, listing())).toEqual({});
     expect(Object.keys(listingProblems(t, emptyListing()))).toEqual([
+      "category",
       "title",
       "description",
       "price",
@@ -135,6 +137,15 @@ describe("what is wrong", () => {
       Object.keys(travelPlanProblems(t, { ...trip, end_date: "2027-06-09" }))
     ).toEqual(["end_date"]);
   });
+});
+
+it("asks for the category of a new advert on the first step", () => {
+  const steps = listingSteps(t, false, false);
+  const written = { ...emptyListing(), title: "Tent", description: "Green" };
+  expect(furthestStep(steps, listingProblems(t, written))).toBe(0);
+  expect(
+    furthestStep(steps, listingProblems(t, { ...written, category: "other" }))
+  ).toBe(stepOf(steps, "price"));
 });
 
 it("opens no step after one with a mistake", () => {

@@ -399,6 +399,7 @@ export function ListingForm({
     editing,
     resumed: Boolean(draft),
   });
+  const categoryProblem = steps.problem("category");
   const photosLost = values.newPhotos > 0 && photoFiles.length === 0;
 
   const photosStep = (
@@ -448,8 +449,18 @@ export function ListingForm({
               onValueChange={(value) => field.handleChange(value)}
               value={field.state.value}
             >
-              <SelectTrigger className="w-full" id="listing-category">
-                <SelectValue />
+              <SelectTrigger
+                aria-describedby={categoryProblem && "listing-category-error"}
+                aria-invalid={Boolean(categoryProblem)}
+                className="w-full"
+                id="listing-category"
+              >
+                <SelectValue
+                  placeholder={t(
+                    "jobs.create.placeholders.category",
+                    "Select category"
+                  )}
+                />
               </SelectTrigger>
               <SelectContent>
                 {Object.entries(LISTING_CATEGORIES).map(([key, value]) => (
@@ -459,6 +470,15 @@ export function ListingForm({
                 ))}
               </SelectContent>
             </Select>
+            {categoryProblem && (
+              <p
+                className="text-danger text-sm"
+                id="listing-category-error"
+                role="alert"
+              >
+                {categoryProblem}
+              </p>
+            )}
           </div>
         )}
       </form.AppField>
@@ -794,7 +814,6 @@ export function ListingForm({
                   setCurrencyChosen(true);
                   field.handleChange(value);
                 }}
-                required
                 value={field.state.value as CurrencyCode}
               />
             )}

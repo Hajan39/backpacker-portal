@@ -51,7 +51,8 @@ export const NO_PLACE: LocationData = {
 export const emptyListing = (): ListingValues => ({
   title: "",
   description: "",
-  category: "other",
+  // Chosen by the member: a car needs steps that nothing else has.
+  category: "",
   condition: "good",
   photos: [],
   newPhotos: 0,
@@ -139,6 +140,9 @@ export function listingProblems(
   value: ListingValues
 ): Problems<ListingField> {
   const problems: Problems<ListingField> = {};
+  if (!value.category) {
+    problems.category = t("jobs.create.categoryRequired");
+  }
   if (!value.title) {
     problems.title = t("steps.required");
   }
