@@ -7,6 +7,8 @@ export type ServerState = {
   };
   /** From `mailState()`: "off", "verified" or what the service says. */
   mail: string;
+  /** Whether the key for sending the sign-in e-mails from here is there. */
+  signInMail: boolean;
   adminEmail: boolean;
   cron: boolean;
   push: boolean;

@@ -142,6 +142,10 @@ const answers: Record<string, unknown> = {
       total: 1,
     },
   ],
+  admin_mail_texts: [
+    { language: "cs", name: "confirm_title", text: "Potvrďte odběr" },
+    { language: "de", name: "confirm_title", text: "Abo" },
+  ],
   admin_faq: [
     {
       id: OTHER,
@@ -213,11 +217,41 @@ async function open(page: Page, role: string) {
         })
       : route.fulfill({ json: [IMPORTED] })
   );
+  await page.route("**/api/send-email?do=texts", (route) => {
+    const { do: action } = route.request().postDataJSON();
+    return route.fulfill({ json: MAIL_ANSWERS[action] });
+  });
   await page.route("**/rpc/admin_*", (route) => {
     const name = new URL(route.request().url()).pathname.split("/").at(-1);
     return route.fulfill({ json: answers[name ?? ""] ?? null });
   });
 }
+
+/** Answers of /api/send-email?do=texts by what was asked. */
+const MAIL_ANSWERS: Record<string, unknown> = {
+  list: {
+    signInHere: false,
+    mails: [
+      {
+        id: "confirmation",
+        group: "sign_in",
+        name: LONG,
+        texts: { auth_confirmation_title: LONG, auth_ignore: "Nic nedělejte." },
+      },
+      {
+        id: "newsletter",
+        group: "jobs",
+        name: "Potvrďte odběr nabídek práce",
+        texts: { confirm_title: "Potvrďte {{title}}", confirm_action: "Ano" },
+      },
+    ],
+  },
+  preview: {
+    subject: LONG,
+    html: `<!DOCTYPE html><html lang="cs"><head><title>x</title></head><body><h1>${LONG}</h1></body></html>`,
+  },
+  send: { ok: true },
+};
 
 const pages: [string, string, string][] = [
   ["/admin", "Přehled", "Nahlášení k vyřízení"],
@@ -229,6 +263,7 @@ const pages: [string, string, string][] = [
   ["/admin/feedback", "Zpětná vazba", LONG],
   ["/admin/log", "Záznam zásahů", LONG],
   ["/admin/faq", "Časté dotazy", LONG],
+  ["/admin/emails", "E-maily", "zatím posílá Supabase"],
   ["/admin/imports", "Importované práce", LONG],
 ];
 for (const [path, title, text] of pages) {
@@ -547,6 +582,82 @@ test("added questions are edited, hidden, moved and deleted", async ({
       page.getByRole("dialog").getByRole("button", { name: "Smazat" }).click()
     )
   ).toEqual({ p_id: OTHER, p_seen: AT, p_action: "deleted" });
+});
+
+test("an e-mail is changed, tried out and put back", async ({ page }) => {
+  await open(page, "ADMIN");
+  const asked = (action: string) =>
+    page.waitForRequest(
+      (request) =>
+        request.url().includes("do=texts") &&
+        request.postDataJSON().do === action
+    );
+  await page.goto("/admin/emails");
+  await page.getByLabel("E-mail", { exact: true }).selectOption("newsletter");
+  await expect(page.getByText("zatím posílá Supabase")).toBeHidden();
+  const title = page.getByLabel("Předmět a nadpis");
+  await expect(title).toHaveValue("Potvrďte odběr");
+  await expect(
+    page.frameLocator('iframe[title="Náhled e-mailu"]').getByRole("heading")
+  ).toHaveText(LONG);
+  const save = page.getByRole("button", { name: "Uložit" });
+  await expect(save).toBeDisabled();
+
+  await title.fill("Potvrďte {{name}}");
+  await expect(page.getByRole("alert")).toContainText("{{name}}");
+  await expect(save).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Poslat" })).toBeDisabled();
+
+  const preview = asked("preview");
+  await title.fill("Ještě krok");
+  const texts = { confirm_title: "Ještě krok", confirm_action: "Ano" };
+  expect((await preview).postDataJSON()).toEqual({
+    do: "preview",
+    mail: "newsletter",
+    language: "cs",
+    texts,
+  });
+
+  // The unsaved words go out, and only where the administrator says.
+  await page.getByLabel("Poslat zkušební e-mail").fill("me@example.com");
+  const trial = asked("send");
+  await page.getByRole("button", { name: "Poslat" }).click();
+  expect((await trial).postDataJSON()).toEqual({
+    do: "send",
+    mail: "newsletter",
+    language: "cs",
+    texts,
+    to: "me@example.com",
+  });
+  await expect(page.getByText("Odesláno na me@example.com.")).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+
+  const saved = page.waitForRequest("**/rpc/admin_save_mail_texts");
+  await save.click();
+  expect((await saved).postDataJSON()).toEqual({
+    p_language: "cs",
+    p_texts: { confirm_title: "Ještě krok" },
+    p_seen: { confirm_title: "Potvrďte odběr" },
+  });
+  await expect(page.getByText("Uloženo.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Vrátit původní text" }).click();
+  const back = page.waitForRequest("**/rpc/admin_save_mail_texts");
+  await save.click();
+  expect((await back).postDataJSON().p_texts).toEqual({ confirm_title: null });
+});
+
+test("a refused trial says why", async ({ page }) => {
+  await open(page, "ADMIN");
+  await page.route("**/api/send-email?do=texts", (route) =>
+    route.request().postDataJSON().do === "send"
+      ? route.fulfill({ status: 429, json: { error: "mail_limit" } })
+      : route.fallback()
+  );
+  await page.goto("/admin/emails");
+  await page.getByLabel("Poslat zkušební e-mail").fill("me@example.com");
+  await page.getByRole("button", { name: "Poslat" }).click();
+  await expect(page.getByRole("alert")).toContainText("nejvýš 30");
 });
 
 test("a record of an import is deleted only after a question", async ({

@@ -1,7 +1,8 @@
 import { boost } from "./_boost.js";
 import { escapeHtml } from "./_jobs.js";
 import { mailService, sendMail } from "./_mail.js";
-import { mailDocument, mailParagraph } from "./_mail-design.js";
+import { newsletterMail } from "./_mail-letters.js";
+import { mailTexts } from "./_mail-texts.js";
 import { notificationTexts } from "./_notification-texts.js";
 import { page } from "./_page.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
@@ -72,20 +73,15 @@ async function sendConfirmation(
     // Unknown, confirmed or asked today.
     return;
   }
-  const texts = notificationTexts[language];
-  const sent = await sendMail({
-    to: email,
-    subject: texts.confirm_title,
-    html: mailDocument({
+  const textsIn = await mailTexts();
+  const sent = await sendMail(
+    newsletterMail(
+      email,
       language,
-      title: escapeHtml(texts.confirm_title),
-      body: mailParagraph(escapeHtml(texts.confirm_text)),
-      action: {
-        label: escapeHtml(texts.confirm_action),
-        url: SITE + escapeHtml(confirmUrl(token, language)),
-      },
-    }),
-  });
+      textsIn(language),
+      SITE + confirmUrl(token, language)
+    )
+  );
   if (!sent) {
     // Let the next attempt try again today.
     await database(

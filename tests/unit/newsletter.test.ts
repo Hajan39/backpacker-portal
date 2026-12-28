@@ -30,9 +30,10 @@ describe("newsletter confirmation", () => {
   it("mails the link in the reader's language", async () => {
     fetchMock
       .mockResolvedValueOnce(Response.json(TOKEN))
+      .mockResolvedValueOnce(Response.json([]))
       .mockResolvedValueOnce(new Response("{}"));
     expect((await ask()).status).toBe(200);
-    const [mail] = JSON.parse(fetchMock.mock.calls[1][1].body);
+    const [mail] = JSON.parse(fetchMock.mock.calls[2][1].body);
     expect(mail.to).toEqual(["a@example.test"]);
     expect(mail.subject).toBe("Potvrďte odběr nabídek práce");
     expect(mail.html).toContain(`token=${TOKEN}&amp;lang=cs`);
@@ -56,11 +57,12 @@ describe("newsletter confirmation", () => {
   it("allows another try after a refused mail", async () => {
     fetchMock
       .mockResolvedValueOnce(Response.json(TOKEN))
+      .mockResolvedValueOnce(Response.json([]))
       .mockResolvedValueOnce(new Response("{}", { status: 500 }))
       .mockResolvedValueOnce(Response.json([]));
     vi.spyOn(console, "error").mockReturnValue(undefined);
     expect((await ask()).status).toBe(200);
-    expect(JSON.parse(fetchMock.mock.calls[2][1].body)).toEqual({
+    expect(JSON.parse(fetchMock.mock.calls[3][1].body)).toEqual({
       confirm_sent_at: null,
     });
   });

@@ -35,7 +35,7 @@
     "db:test": "node scripts/db/local.mjs test",
     "db:types": "node scripts/db/local.mjs types",
     "i18n:notifications": "node scripts/build/notification-texts.mjs",
-    "i18n:auth-mails": "node scripts/build/auth-mails.mjs",
+    "i18n:auth-mails": "node scripts/build/auth-mails.mjs && npm run i18n:notifications",
     "i18n:unused": "node scripts/build/unused-texts.mjs"
   },
   "dependencies": {

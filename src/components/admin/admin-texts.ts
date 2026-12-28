@@ -62,6 +62,13 @@ const PROBLEMS: Record<string, string> = {
   faq_texts: "Zkontrolujte délku otázky a odpovědi.",
   faq_language: "Ke zveřejnění je potřeba čeština nebo angličtina.",
   faq_full: "Víc než sto dotazů přidat nejde. Nejdřív nějaký smažte.",
+  mail_texts: "Žádné pole nesmí být prázdné ani delší než 600 znaků.",
+  mail_address: "Zkontrolujte adresu pro zkušební e-mail.",
+  mail_limit:
+    "Za den jde poslat nejvýš 30 zkušebních e-mailů. Zkuste to zítra.",
+  mail_off: "Služba pro e-maily není nastavená.",
+  mail_failed:
+    "Služba pro e-maily zprávu odmítla. Zkontrolujte adresu, nebo to zkuste později.",
   days: "Délka blokace je 1 až 365 dní.",
 };
 

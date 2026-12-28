@@ -2,6 +2,7 @@ import type { ServerState } from "../src/services/admin/setup-state.js";
 import { boostSetup } from "./_boost-settings.js";
 import { mailState } from "./_mail.js";
 import { rows } from "./_member.js";
+import { signInMailReady } from "./_sign-in-mail.js";
 
 /**
  * What the owner still has to set up, for /admin/setup. Only whether a thing
@@ -66,6 +67,7 @@ export async function setupState(): Promise<ServerState> {
       enforced,
     },
     mail,
+    signInMail: signInMailReady(),
     adminEmail: Boolean(process.env.ADMIN_EMAIL),
     cron: Boolean(process.env.CRON_SECRET),
     push: Boolean(

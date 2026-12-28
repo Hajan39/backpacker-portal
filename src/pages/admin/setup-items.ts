@@ -344,6 +344,30 @@ export const setupItems = (
     ],
   },
   {
+    id: "sign-in-mail",
+    title: "Přihlašovací e-maily z administrace",
+    optional: true,
+    ...(state.signInMail
+      ? {
+          state: "done" as const,
+          found:
+            "Klíč je na webu. Jestli je Send Email Hook zapnutý, odsud zjistit nejde.",
+        }
+      : {
+          state: "todo" as const,
+          found: "Posílá je Supabase podle vlastních šablon.",
+        }),
+    why: "Potvrzení registrace, nové heslo a změna adresy pak půjdou upravit v administraci jako ostatní e-maily.",
+    steps: [
+      "V Supabase otevřete Authentication, Hooks a přidejte Send Email hook typu HTTPS s adresou https://www.backpackerportal.com/api/send-email?do=sign-in. Nechte ho zatím vypnutý.",
+      "Vygenerujte tam secret a uložte ho do Vercelu jako SEND_EMAIL_HOOK_SECRET.",
+      REDEPLOY,
+      "Teprve potom hook zapněte. V opačném pořadí by se nikdo nezaregistroval.",
+      "Zkuste registraci a obnovu hesla. Kdyby e-mail nepřišel, hook vypněte a Supabase je pošle samo jako dřív.",
+    ],
+    links: [SUPABASE, VERCEL, ["E-maily", "/admin/emails"]],
+  },
+  {
     id: "passwords",
     title: "Kontrola uniklých hesel",
     optional: true,

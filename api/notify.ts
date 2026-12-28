@@ -2,7 +2,8 @@ import { fromScheduler } from "./_cron.js";
 import { escapeHtml } from "./_jobs.js";
 import { type Mail, mailService, sendMails } from "./_mail.js";
 import { mailDocument, mailLink } from "./_mail-design.js";
-import { notificationTexts, type Texts } from "./_notification-texts.js";
+import { fill, mailTexts } from "./_mail-texts.js";
+import type { Texts } from "./_notification-texts.js";
 import { sendPush, type Vapid } from "./_push.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 
@@ -28,9 +29,8 @@ const LOTS_MS = 10_000;
 const HEAD_START_MS = 4000;
 const BEARER_RE = /^Bearer\s+(\S+)$/i;
 const LINE_BREAKS = /[\r\n]+/g;
-const PLACEHOLDER = /\{\{(\w+)\}\}/g;
 
-type Notification = {
+export type Notification = {
   id: string;
   kind: string;
   params: {
@@ -127,9 +127,7 @@ export function notificationText(
     reason: params.reason ?? "",
     days: String(params.days ?? ""),
   };
-  return texts[kind]
-    .replace(PLACEHOLDER, (_, name: string) => values[name] ?? "")
-    .replace(LINE_BREAKS, " ");
+  return fill(texts[kind], values).replace(LINE_BREAKS, " ");
 }
 
 function mailHtml(texts: Texts, text: string, item: Notification): string {
@@ -148,8 +146,10 @@ function mailHtml(texts: Texts, text: string, item: Notification): string {
 const unsubscribeUrl = (item: Notification): string =>
   `${SITE}/api/unsubscribe?member=${item.unsubscribe_token}`;
 
-function toMail(item: Notification & { email: string }): Mail {
-  const texts = notificationTexts[item.language] ?? notificationTexts.en;
+export function notificationMail(
+  item: Notification & { email: string },
+  texts: Texts
+): Mail {
   const text = notificationText(texts, item);
   return {
     to: item.email,
@@ -203,8 +203,17 @@ async function deliverLot(env: Env, freshOnly: boolean) {
         Boolean(item.email)
       )
     : [];
+  const mailAll = async () => {
+    if (mailed.length === 0) {
+      return [];
+    }
+    const textsIn = await mailTexts();
+    return sendMails(
+      mailed.map((item) => notificationMail(item, textsIn(item.language)))
+    );
+  };
   const [accepted] = await Promise.all([
-    sendMails(mailed.map(toMail)),
+    mailAll(),
     ...items.map(async (item) => {
       counts.pushed += await pushAll(env, item).catch(() => 0);
     }),

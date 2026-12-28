@@ -19,6 +19,7 @@ async function openAs(page: Page, role: string) {
       json: {
         captcha: { siteKey: false, enforced: false },
         mail: "restricted_api_key",
+        signInMail: false,
         adminEmail: true,
         cron: true,
         push: true,
@@ -72,7 +73,7 @@ for (const mode of ["light", "dark"] as const) {
       await page.setViewportSize({ width, height: 900 });
       await openAs(page, "ADMIN");
       await page.goto("/admin/setup");
-      await expect(page.getByText("Hotovo 5 z 12.")).toBeVisible();
+      await expect(page.getByText("Hotovo 5 z 13.")).toBeVisible();
       // The backup job ends well even when it has nowhere to save.
       await expect(page.getByTestId("setup-backup")).toContainText(
         "Data se nezálohují."
