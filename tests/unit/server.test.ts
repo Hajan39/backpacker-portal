@@ -8,7 +8,7 @@ import { globSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import vercel from "../../vercel.json";
 import { filesIn } from "../../server/files.ts";
-import { callerOf, serve } from "../../server/http.ts";
+import { callerOf, originOf, serve } from "../../server/http.ts";
 import { pageCache } from "../../server/page-cache.ts";
 import { compile, headersFor, redirectFor, rewriteFor } from "../../server/rules.ts";
 import { functions, site } from "../../server/site.ts";
@@ -94,6 +94,12 @@ it("a function that knows methods refuses the others", async () => {
     });
   expect((await photo("GET")).status).toBe(405);
   expect((await photo("POST")).status).not.toBe(405);
+});
+
+it("takes the address of the site with or without https", () => {
+  expect(originOf("trial.test")).toBe("https://trial.test");
+  expect(originOf("https://trial.test/")).toBe("https://trial.test");
+  expect(originOf("http://127.0.0.1:4199")).toBe("http://127.0.0.1:4199");
 });
 
 describe("who calls", () => {

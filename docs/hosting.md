@@ -21,7 +21,8 @@ The database, sign-in, e-mails, the job import and the migrations do not change.
 ## Settings
 
 Build with `npm run build:server`, start with `npm start`. The entry file is
-`dist-server/index.js`, Node 22. The build needs the development packages.
+`dist-server/index.js`, Node 22. It installs the
+development packages itself, because a host may leave them out.
 
 All variables in [README.md](../README.md) are needed here too, the ones starting
 with `VITE_` already during the build. In addition:
@@ -38,13 +39,13 @@ Nic z toho neruší dnešní web. Doména se přepíná až v kroku 8.
 
 1. V hPanelu přidejte nový web jako **Node.js** aplikaci na zkušební adrese, datové
    centrum v EU. Když tam Node.js není, tarif ho nemá a dál nepokračujte.
-2. Připojte repozitář z GitHubu a dejte přístup jen k němu. Typ projektu zvolte
-   obecný Node.js nebo Express, ne Vite: jinak by se nahrály jen stránky bez serveru.
-3. Nastavte Node 22, sestavení `npm run build:server`, vstupní soubor
-   `dist-server/index.js`.
+2. Připojte repozitář z GitHubu a dejte přístup jen k němu. Jako
+   Framework preset zvolte **Other**. S Vite by se nahrály jen stránky bez serveru a
+   Express nemá pole pro sestavení.
+3. Nastavte Node 22, Build command `npm run build:server`, Entry file
+   `dist-server/index.js`, Output directory nechte prázdné.
 4. Doplňte proměnné prostředí. Hodnoty kopírujte přímo z Vercelu do hPanelu, ne přes
-   chat ani e-mail. Navíc `SITE_URL` se zkušební adresou. `NODE_ENV` nenastavujte,
-   jinak se nenainstalují balíčky pro sestavení.
+   chat ani e-mail. Navíc `SITE_URL` se zkušební adresou.
 5. Pokud se na zkušební adrese chcete přihlásit, přidejte ji v Supabase mezi povolené
    adresy pro přesměrování a v Cloudflare Turnstile mezi povolené domény.
 6. Zkuste úvod, práci, detail inzerátu, průvodce, přihlášení, fotku, zprávu, `/health`

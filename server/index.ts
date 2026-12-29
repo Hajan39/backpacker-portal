@@ -5,11 +5,11 @@
 import { resolve } from "node:path";
 import { SITE } from "../api/_site.js";
 import { filesIn } from "./files.js";
-import { serve } from "./http.js";
+import { originOf, serve } from "./http.js";
 import { site } from "./site.js";
 
-const { SITE_URL = SITE, PORT = "3000", PROXIES = "1" } = process.env;
-const { origin } = new URL(SITE_URL);
+const { SITE_URL, PORT = "3000", PROXIES = "1" } = process.env;
+const origin = originOf(SITE_URL?.trim() || SITE);
 const files = filesIn(resolve(import.meta.dirname, "..", "dist"));
 
 // The functions load the pages they fill in from the site itself. Here these
@@ -25,6 +25,9 @@ const server = serve(site(files), {
   origin,
   proxies: Number(PROXIES),
   listed: origin === SITE,
-}).listen(Number(PORT), () => console.log(`Serving ${origin} on ${PORT}`));
+  // Some hosts give the path of a socket instead of a number.
+}).listen(Number(PORT) || PORT, () =>
+  console.log(`Serving ${origin} on ${PORT}`)
+);
 
 process.on("SIGTERM", () => server.close(() => process.exit(0)));

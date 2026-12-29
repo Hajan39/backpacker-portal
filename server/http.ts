@@ -27,6 +27,10 @@ export type Settings = {
   listed: boolean;
 };
 
+/** People type the address of a site without https:// too. */
+export const originOf = (address: string): string =>
+  new URL(address.includes("://") ? address : `https://${address}`).origin;
+
 /**
  * The address of the visitor. Whoever calls can send any beginning of
  * x-forwarded-for, so only the entries our own proxies added are counted.
