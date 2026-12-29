@@ -56,7 +56,9 @@ Nic z toho neruší dnešní web. Doména se přepíná až v kroku 8.
 8. Změňte `SITE_URL` na `https://www.backpackerportal.com`, sestavte znovu a přepněte
    v DNS jen záznamy webu (`www` a hlavní doménu). Záznamy pro e-mail (MX, TXT, DKIM)
    nechte být. Zapněte SSL a přesměrování na https.
-9. Vypněte úlohy na Vercelu (Settings → Cron Jobs). Projekt tam pár týdnů nechte:
+9. Ve stejný den změňte texty: v zásadách soukromí (`privacy.sharing.serviceProviders`)
+   a u cookies (`cookies.details.note`) je jako hostitel uvedený Vercel.
+10. Vypněte úlohy na Vercelu (Settings → Cron Jobs). Projekt tam pár týdnů nechte:
    návrat znamená vrátit záznamy DNS.
 
 Zkušební adresa pracuje s ostrou databází. Inzeráty a zprávy, které na ní vytvoříte,

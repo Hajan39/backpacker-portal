@@ -1340,10 +1340,10 @@
         "title": "Právní požadavky"
       },
       "backups": {
-        "title": "Zálohy (Vercel)",
+        "title": "Zálohy (Hostinger)",
         "purpose": "Abychom mohli web obnovit, kdyby se data ztratila nebo poškodila",
         "data": "Každodenní šifrovaná kopie databáze, účtů a nahraných fotek",
-        "safeguards": "Kopie se šifruje před odesláním a leží v soukromém úložišti. Vercel ji uchovává, ale nemá klíč, kterým by ji přečetl. Používáme ji jen k obnově."
+        "safeguards": "Kopie se šifruje před odesláním a leží v soukromém úložišti. Hostinger ji uchovává, ale nemá klíč, kterým by ji přečetl. Používáme ji jen k obnově."
       },
       "serviceProviders": {
         "data": "Co na webu zadáte, IP adresa",

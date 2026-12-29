@@ -1353,10 +1353,10 @@
         "safeguards": "Se carga solo al enviar uno de estos formularios"
       },
       "backups": {
-        "title": "Copias de seguridad (Vercel)",
+        "title": "Copias de seguridad (Hostinger)",
         "purpose": "Para poder restaurar el sitio si los datos se pierden o se dañan",
         "data": "Una copia cifrada diaria de la base de datos, las cuentas y las fotos subidas",
-        "safeguards": "Se cifra antes de enviarla y se guarda en un almacenamiento privado. Vercel guarda la copia, pero no tiene la clave para leerla. Solo la usamos para restaurar."
+        "safeguards": "Se cifra antes de enviarla y se guarda en un almacenamiento privado. Hostinger guarda la copia, pero no tiene la clave para leerla. Solo la usamos para restaurar."
       },
       "email": {
         "title": "Resend",
