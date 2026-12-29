@@ -34,13 +34,16 @@ function robotsGroups() {
 }
 
 describe("robots.txt", () => {
-  it.each([...robotsGroups()])("keeps %s out of private parts", (_, rules) => {
+  it.each([...robotsGroups()])("keeps %s out of private parts", (name, rules) => {
     const blocked = (path: string) => rules.some((rule) => path.startsWith(rule));
     for (const path of ["/admin", "/admin/members", "/me/messages", "/auth/callback", "/api/notify"]) {
       expect(blocked(path), path).toBe(true);
     }
-    // A crawler has to read "noindex" on a profile to obey it.
-    for (const path of ["/users/1", "/", "/marketplace/jobs/1", "/cs/guides"]) {
+    // A search engine has to read "noindex" on a profile to obey it. Members
+    // allow profiles to search engines only, not to AI.
+    const search = ["*", "Googlebot", "Bingbot"].includes(name);
+    expect(blocked("/users/1")).toBe(!search);
+    for (const path of ["/", "/marketplace/jobs/1", "/cs/guides"]) {
       expect(blocked(path), path).toBe(false);
     }
   });

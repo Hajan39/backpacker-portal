@@ -6,21 +6,19 @@
 export const SITE = "https://www.backpackerportal.com";
 export const SITE_NAME = "Backpacker Portal";
 
-// Same facts as src/settings/contact-config.ts; tests/unit/agents.test.ts
+// Without the street and the phone: by decision of the owner they are only on
+// /info/contact#operator. Same facts as src/settings/contact-config.ts; tests/unit/agents.test.ts
 // compares them (edge functions cannot import from src).
 export const OPERATOR = {
   name: "BackpackerPortal",
   legalName: "Jan Hanč",
   registrationNumber: "06328229",
-  street: "Ústecká 94/9",
   postalCode: "403 32",
   city: "Povrly",
   country: "Czech Republic",
   countryCode: "CZ",
   email: "contact@backpackerportal.com",
-  phone: "+420 734 839 007",
 };
-export const OPERATOR_ADDRESS = `${OPERATOR.street}, ${OPERATOR.postalCode} ${OPERATOR.city}, ${OPERATOR.country}`;
 
 const DESCRIPTION =
   "Jobs, gear and shared rides for people who work and live abroad for a while: working-holiday, seasonal, hospitality, farm, ski and tourism jobs, mostly in New Zealand, Australia, Canada, the United Kingdom and the United States, second-hand gear and vehicles, gear to borrow, trip plans and answers from travellers.";
@@ -46,10 +44,8 @@ const organization = {
   image: `${SITE}/images/og-card.png`,
   description: DESCRIPTION,
   email: OPERATOR.email,
-  telephone: OPERATOR.phone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: OPERATOR.street,
     postalCode: OPERATOR.postalCode,
     addressLocality: OPERATOR.city,
     addressCountry: OPERATOR.countryCode,
@@ -63,7 +59,6 @@ const organization = {
     "@type": "ContactPoint",
     contactType: "customer service",
     email: OPERATOR.email,
-    telephone: OPERATOR.phone,
     url: `${SITE}/info/contact`,
   },
   sameAs: SAME_AS,
@@ -175,7 +170,7 @@ const SECTIONS: { title: string; links: [label: string, path: string][] }[] = [
   },
 ];
 
-const IMPRINT = `${SITE_NAME} is run by ${OPERATOR.legalName}, registration number ${OPERATOR.registrationNumber}, ${OPERATOR_ADDRESS}.`;
+const IMPRINT = `${SITE_NAME} is run by ${OPERATOR.legalName}, registration number ${OPERATOR.registrationNumber}, ${OPERATOR.city}, ${OPERATOR.country}.`;
 
 /**
  * What the home page says before (or without) JavaScript; React replaces it.
@@ -211,7 +206,7 @@ export function homeMarkdown(): string {
     INTRO,
     ...sections,
     "## Contact",
-    `${IMPRINT} E-mail: [${OPERATOR.email}](mailto:${OPERATOR.email}). Phone: ${OPERATOR.phone}.`,
+    `${IMPRINT} E-mail: [${OPERATOR.email}](mailto:${OPERATOR.email}). [Full address](${SITE}/info/contact#operator).`,
     "",
   ].join("\n\n");
 }
