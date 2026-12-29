@@ -17,6 +17,7 @@ host such as the Business plan of Hostinger. Vercel does not use this folder.
 new kind of rule in `vercel.json` stops the start with an error.
 
 The database, sign-in, e-mails, the job import and the migrations do not change.
+Backups go to the same hosting, see README, "Backup and restore".
 
 ## Settings
 
@@ -55,7 +56,9 @@ Nic z toho neruší dnešní web. Doména se přepíná až v kroku 8.
 8. Změňte `SITE_URL` na `https://www.backpackerportal.com`, sestavte znovu a přepněte
    v DNS jen záznamy webu (`www` a hlavní doménu). Záznamy pro e-mail (MX, TXT, DKIM)
    nechte být. Zapněte SSL a přesměrování na https.
-9. Vypněte úlohy na Vercelu (Settings → Cron Jobs). Projekt tam pár týdnů nechte:
+9. Ve stejný den změňte texty: v zásadách soukromí (`privacy.sharing.serviceProviders`)
+   a u cookies (`cookies.details.note`) je jako hostitel uvedený Vercel.
+10. Vypněte úlohy na Vercelu (Settings → Cron Jobs). Projekt tam pár týdnů nechte:
    návrat znamená vrátit záznamy DNS.
 
 Zkušební adresa pracuje s ostrou databází. Inzeráty a zprávy, které na ní vytvoříte,
@@ -84,7 +87,5 @@ address of the site does not send this header.
 
 - Sign-in, uploads, e-mails and scheduled jobs on Hostinger. Reading works there.
 - Protection against bots as on Vercel. Turnstile and the limits in the functions stay.
-- `data-backup.yml` keeps backups in Vercel Blob. The store can stay there or needs
-  another place, in both cases it is independent of where the site runs.
 - The mobile app and the texts in `/admin/setup` name Vercel.
 - `VERCEL_GIT_COMMIT_SHA` is missing, so errors in Sentry carry `VITE_APP_VERSION`.

@@ -40,3 +40,7 @@ api/.env
 .claude/*
 !.claude/settings.json
 .claude/worktrees/
+
+# Keys made by scripts/backup/setup-store.sh
+backup-store
+backup-key.txt
