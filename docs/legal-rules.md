@@ -14,7 +14,8 @@ legal advice: a lawyer has not read it yet (issue #35).
   and to who runs the site (T). It shows an e-mail address and, by decision of
   the owner, no postal address and no phone number.
 - `/info/contact#operator` gives the full name, company ID and address of the
-  operator (T). Section 435 of the Czech Civil Code asks for them on the site.
+  operator (T). The street and the phone are nowhere else, also not in structured
+  data (`api/_site.ts`). Section 435 of the Czech Civil Code asks for them on the site.
   They come from `src/settings/contact-config.ts` and from nowhere else.
 
 ## Forms

@@ -448,15 +448,8 @@ const JobDetailPage: React.FC = () => {
   return (
     <JobDetailSEO
       company={job.company || undefined}
-      datePosted={job.created_at?.split("T")[0] || undefined}
       description={job.description?.substring(0, 160) || undefined}
-      employmentType={job.employment_type || undefined}
-      location={job.location || undefined}
-      salaryAmount={job.salary_amount ?? undefined}
-      salaryCurrency={job.salary_currency || undefined}
-      salaryFrequency={job.salary_frequency || undefined}
       title={job.title}
-      validThrough={job.valid_until || undefined}
     >
       <Shell>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">

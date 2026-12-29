@@ -4,6 +4,8 @@
 # Content-Signal (contentsignals.org): the pages may be used in search results
 # and to answer a person's question. Training of AI models is not stated.
 
+# Profiles under /users/ are open to crawlers on purpose. A member who did not allow
+# search engines gets "noindex", which a crawler has to be able to read.
 User-agent: *
 Content-Signal: search=yes, ai-input=yes
 Allow: /
@@ -20,17 +22,16 @@ Allow: /feedback
 Allow: /legal/privacy-policy
 Allow: /legal/terms-of-service
 Allow: /legal/cookies
-Disallow: /admin/
+Disallow: /admin
 Disallow: /api/
 Disallow: /me/
 Disallow: /auth/
-Disallow: /users/
 Crawl-delay: 1
 
 User-agent: Googlebot
 Content-Signal: search=yes, ai-input=yes
 Allow: /
-Disallow: /admin/
+Disallow: /admin
 Disallow: /api/
 Disallow: /me/
 Disallow: /auth/
@@ -39,13 +40,14 @@ Crawl-delay: 0.5
 User-agent: Bingbot
 Content-Signal: search=yes, ai-input=yes
 Allow: /
-Disallow: /admin/
+Disallow: /admin
 Disallow: /api/
 Disallow: /me/
 Disallow: /auth/
 Crawl-delay: 1
 
 # AI assistants and answer engines are welcome. See /llms.txt for a guide.
+# Not on profiles: members allow search engines there, nobody else.
 User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
@@ -59,10 +61,11 @@ User-agent: Applebot-Extended
 User-agent: CCBot
 Content-Signal: search=yes, ai-input=yes
 Allow: /
-Disallow: /admin/
+Disallow: /admin
 Disallow: /api/
 Disallow: /me/
 Disallow: /auth/
+Disallow: /users/
 
 # Sitemap
 Sitemap: https://www.backpackerportal.com/sitemap.xml

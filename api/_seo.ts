@@ -284,10 +284,15 @@ function employmentTypes(e: Record<string, unknown>): string[] {
   return types;
 }
 
+/** The last day is still open, as in src/utils/job-expiry.ts. */
+const hasExpired = (e: Record<string, unknown>): boolean =>
+  Boolean(e.valid_until) &&
+  String(e.valid_until) < new Date().toISOString().slice(0, 10);
+
 const TRUNCATED = /(?:…|\.\.\.)\s*$/;
 
 /**
- * Google wants the complete advert, a named employer and a place. A job without
+ * Google wants the complete advert, a named employer, a country and a date. A job without
  * them gets no JobPosting markup rather than invented values: incomplete
  * postings put the whole site's job markup at risk.
  */
@@ -296,6 +301,10 @@ function qualifiesForJobPosting(e: Record<string, unknown>): boolean {
   return Boolean(
     e.company &&
       e.listed !== false &&
+      !hasExpired(e) &&
+      e.created_at &&
+      // Also for remote work: Google asks from where people may apply.
+      e.country &&
       description.length > 100 &&
       !TRUNCATED.test(description) &&
       (e.location || e.category === "remote")
@@ -312,6 +321,7 @@ function jobJsonLd(
   const location = (e.location as string) || "";
   const country = (e.country as string) || "";
   const types = employmentTypes(e);
+  const payUnit = SALARY_UNIT_MAP[(e.salary_frequency as string) ?? ""];
 
   const base: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -331,7 +341,7 @@ function jobJsonLd(
     directApply: false,
     datePosted: ((e.created_at as string) ?? "").split("T")[0],
     ...(e.valid_until ? { validThrough: e.valid_until } : {}),
-    ...(salaryAmount && e.salary_currency
+    ...(salaryAmount && e.salary_currency && payUnit
       ? {
           baseSalary: {
             "@type": "MonetaryAmount",
@@ -339,8 +349,7 @@ function jobJsonLd(
             value: {
               "@type": "QuantitativeValue",
               value: salaryAmount,
-              unitText:
-                SALARY_UNIT_MAP[(e.salary_frequency as string) ?? ""] ?? "HOUR",
+              unitText: payUnit,
             },
           },
         }
@@ -351,19 +360,17 @@ function jobJsonLd(
   // when we actually have a place. Non-remote roles always carry a location.
   if (isRemote) {
     base.jobLocationType = "TELECOMMUTE";
-    if (country) {
-      base.applicantLocationRequirements = {
-        "@type": "Country",
-        name: countryName(country),
-      };
-    }
+    base.applicantLocationRequirements = {
+      "@type": "Country",
+      name: countryName(country),
+    };
   } else {
     base.jobLocation = {
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
         addressLocality: location,
-        ...(country ? { addressCountry: country } : {}),
+        addressCountry: country,
       },
     };
   }
@@ -467,6 +474,7 @@ export function buildMeta(
         : {}),
       noindex:
         entity.listed === false ||
+        hasExpired(entity) ||
         !isWorthASearchResult({
           title,
           source: entity.source as string | null,
