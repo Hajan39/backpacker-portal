@@ -27,33 +27,65 @@ function fromBase64Url(text: string): Uint8Array {
 const encodeJson = (value: unknown): string =>
   toBase64Url(new TextEncoder().encode(JSON.stringify(value)));
 
+const CURVE = { name: "ECDSA", namedCurve: "P-256" };
+const SIGNATURE = { name: "ECDSA", hash: "SHA-256" };
+
+function signingKey(publicKey: string, privateKey: string) {
+  const point = fromBase64Url(publicKey);
+  return crypto.subtle.importKey(
+    "jwk",
+    {
+      kty: "EC",
+      crv: "P-256",
+      d: privateKey,
+      x: toBase64Url(point.slice(1, 33)),
+      y: toBase64Url(point.slice(33, 65)),
+    },
+    CURVE,
+    false,
+    ["sign"]
+  );
+}
+
+/** Whether both keys are set and belong together. */
+export async function isPair(
+  publicKey: string | undefined,
+  privateKey: string | undefined
+): Promise<boolean> {
+  if (!(publicKey && privateKey)) {
+    return false;
+  }
+  try {
+    const text = new TextEncoder().encode("test");
+    const signed = await crypto.subtle.sign(
+      SIGNATURE,
+      await signingKey(publicKey, privateKey),
+      text
+    );
+    const point = new Uint8Array(fromBase64Url(publicKey));
+    const reader = await crypto.subtle.importKey("raw", point, CURVE, false, [
+      "verify",
+    ]);
+    return await crypto.subtle.verify(SIGNATURE, reader, signed, text);
+  } catch {
+    return false;
+  }
+}
+
 /** Signed statement of who is sending, valid for one push service. */
 export async function vapidHeader(
   endpoint: string,
   vapid: Vapid,
   now = Date.now()
 ): Promise<string> {
-  const point = fromBase64Url(vapid.publicKey);
-  const key = await crypto.subtle.importKey(
-    "jwk",
-    {
-      kty: "EC",
-      crv: "P-256",
-      d: vapid.privateKey,
-      x: toBase64Url(point.slice(1, 33)),
-      y: toBase64Url(point.slice(33, 65)),
-    },
-    { name: "ECDSA", namedCurve: "P-256" },
-    false,
-    ["sign"]
-  );
+  const key = await signingKey(vapid.publicKey, vapid.privateKey);
   const unsigned = `${encodeJson({ typ: "JWT", alg: "ES256" })}.${encodeJson({
     aud: new URL(endpoint).origin,
     exp: Math.floor(now / 1000) + TOKEN_LIFETIME_S,
     sub: vapid.subject,
   })}`;
   const signature = await crypto.subtle.sign(
-    { name: "ECDSA", hash: "SHA-256" },
+    SIGNATURE,
     key,
     new TextEncoder().encode(unsigned)
   );
