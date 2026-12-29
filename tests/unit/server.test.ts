@@ -211,6 +211,12 @@ describe("the server", () => {
       }
     );
 
+  it("shows on a trial address whom the limits count", async () => {
+    const chain = "198.51.100.1, 203.0.113.9";
+    const { headers } = await get("/", { "x-forwarded-for": chain });
+    expect(headers["x-visitor"]).toBe(`203.0.113.9 of ${chain}`);
+  });
+
   it("sends files with the headers of the site", async () => {
     const home = await get("/");
     expect(home.status).toBe(200);

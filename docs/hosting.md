@@ -31,7 +31,7 @@ with `VITE_` already during the build. In addition:
 | --- | --- |
 | `SITE_URL` | Address the site runs on. `https://www.backpackerportal.com` when unset. With any other address search engines are told not to list the site. |
 | `PORT` | Usually set by the host, otherwise 3000. |
-| `PROXIES` | How many proxies stand in front of the process, 2 when unset: the network of Hostinger and its web server. Too high and a caller can invent an address and pass the limits, too low and all visitors share one. |
+| `PROXIES` | How many proxies stand in front of the process, 1 when unset, as Hostinger says about its network. Too high and a caller can invent an address and pass the limits, too low and all visitors share one. |
 
 ## Moving to Hostinger (kroky pro provozovatele)
 
@@ -75,14 +75,14 @@ you can read (`chmod 600`), so that the secret is not in the list of jobs:
 
 ### Checking `PROXIES`
 
-From one computer send a wrong request to the contact form more often than its limit
-allows, each time with another invented `X-Forwarded-For`. It has to answer 429 at
-some point. From a second connection, such as a phone without Wi-Fi, it must still
-answer. When the first one fails, lower the number, when the second one fails, raise it.
+On a trial address every answer has a header `X-Visitor`: the address the limits
+count, then everything the proxies sent. The first one has to be your own public
+address, and stay so when you send an invented `X-Forwarded-For` yourself. The real
+address of the site does not send this header.
 
 ## Not tried yet
 
-- Hostinger itself: the plan, its build and its proxy were only read about.
+- Sign-in, uploads, e-mails and scheduled jobs on Hostinger. Reading works there.
 - Protection against bots as on Vercel. Turnstile and the limits in the functions stay.
 - `data-backup.yml` keeps backups in Vercel Blob. The store can stay there or needs
   another place, in both cases it is independent of where the site runs.

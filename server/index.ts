@@ -8,7 +8,7 @@ import { filesIn } from "./files.js";
 import { originOf, serve } from "./http.js";
 import { site } from "./site.js";
 
-const { SITE_URL, PORT = "3000", PROXIES = "2" } = process.env;
+const { SITE_URL, PORT = "3000", PROXIES = "1" } = process.env;
 const origin = originOf(SITE_URL?.trim() || SITE);
 const files = filesIn(resolve(import.meta.dirname, "..", "dist"));
 

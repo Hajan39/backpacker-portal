@@ -159,7 +159,15 @@ export function serve(
         res.writeHead(413, { Connection: "close" }).end("Too large");
         return;
       }
-      const response = await answer(toRequest(req, body, settings));
+      const request = toRequest(req, body, settings);
+      const response = await answer(request);
+      if (!settings.listed) {
+        // On a trial address, to see whether the number of proxies is right.
+        res.setHeader(
+          "X-Visitor",
+          `${request.headers.get("x-forwarded-for")} of ${req.headers["x-forwarded-for"] ?? "none"}`
+        );
+      }
       await send(req, res, response, settings.listed);
     } catch (error) {
       // An address or a header no request can be made of.
