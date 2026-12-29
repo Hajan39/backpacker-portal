@@ -56,9 +56,9 @@ sees() {
   cat "$screens/$name.txt" "$screens/console.log" >&2
   exit 1
 }
-sees home 'Backpacker'
+sees home 'What you can'
 xcrun simctl ui "$phone" appearance dark
-sees home-dark 'Backpacker'
+sees home-dark 'What you can'
 
 if grep -E 'Refused to (load|connect|execute)|UNIMPLEMENTED|Fatal error' "$screens/console.log"; then
   echo "The app reported an error" >&2

@@ -70,6 +70,9 @@ once the file is in `main`). It never sends an app to review and never publishes
 | iOS build | Builds for an iPhone; the file cannot be installed without signing | `ios-unsigned` |
 | iOS start | Starts the app on a simulator and reads what is on the screen, dark mode | `ios-screens` |
 
+A job for iOS can end as cancelled when GitHub has no free Mac for a quarter of an
+hour. Run it again.
+
 Files stay for 30 days. The repository is public, so any signed-in user of GitHub
 can download them. A name that ends in `-without-backend` was built without
 `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`: the app starts and shows no data.

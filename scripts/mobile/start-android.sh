@@ -82,22 +82,23 @@ open_link() {
 }
 
 adb shell am start -W -n "$app/.MainActivity"
-sees home 'Backpacker'
+# Each text is on that one page only.
+sees home 'What you can'
 inside_the_bars
 open_link https://www.backpackerportal.com/questions
-sees link-while-running 'question'
+sees link-while-running 'Ask about a place'
 # The app does not close on the way back.
 adb shell input keyevent BACK
-sees back 'Backpacker'
+sees back 'What you can'
 
 adb shell am force-stop "$app"
 open_link https://www.backpackerportal.com/rides
-sees link-that-starts-it 'ride'
+sees link-that-starts-it 'Sign in to see rides'
 
 adb shell cmd uimode night yes
 adb shell am force-stop "$app"
 adb shell am start -W -n "$app/.MainActivity"
-sees home-dark 'Backpacker'
+sees home-dark 'What you can'
 
 if adb logcat -d | grep -E "FATAL EXCEPTION|Refused to (load|connect|execute)"; then
   echo "The app crashed or its rules for content refused something" >&2
