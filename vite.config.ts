@@ -28,6 +28,7 @@ export default defineConfig({
     exclude: [
       "**/node_modules/**",
       "**/dist/**",
+      "**/dist-server/**",
       "**/tests/e2e/**",
       "**/.claude/**",
       "**/*.spec.ts",
