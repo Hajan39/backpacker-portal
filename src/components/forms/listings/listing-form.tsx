@@ -1,8 +1,9 @@
 import { useStore } from "@tanstack/react-form";
-import { ChevronDown, Plus, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { lazy, type ReactNode, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CurrencySelect } from "@/components/forms/currency-select";
+import { Fold } from "@/components/forms/fold";
 import { useAppForm } from "@/components/forms/form-context";
 import { withTyped } from "@/components/forms/steps/form-step";
 import { StepForm } from "@/components/forms/steps/step-form";
@@ -150,19 +151,15 @@ function VehicleExtras({
   // Decided once: it must not close while the last field is being emptied.
   const [startsOpen] = useState(open);
   return (
-    <details
-      className="group rounded-xl border border-border px-4"
+    <Fold
       open={startsOpen}
+      title={t(
+        "listings.form.moreVehicle",
+        "More about the vehicle (optional)"
+      )}
     >
-      <summary className="flex min-h-12 cursor-pointer items-center gap-2 font-medium text-foreground">
-        {t("listings.form.moreVehicle", "More about the vehicle (optional)")}
-        <ChevronDown
-          aria-hidden="true"
-          className="size-4 group-open:rotate-180"
-        />
-      </summary>
-      <div className="space-y-4 pt-2 pb-4">{children}</div>
-    </details>
+      {children}
+    </Fold>
   );
 }
 
