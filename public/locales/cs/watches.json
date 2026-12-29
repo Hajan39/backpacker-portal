@@ -6,9 +6,10 @@
     "hint": "Vyplňte alespoň jedno pole.",
     "search": "Hledaná slova",
     "category": "Kategorie",
+    "minPrice": "Nejnižší cena",
     "maxPrice": "Nejvyšší cena",
     "currency": "Měna",
-    "currencyNote": "Pokud zadáte nejvyšší cenu, najdou se jen inzeráty s cenou ve stejné měně.",
+    "currencyNote": "Když zadáte cenu, najdou se jen inzeráty s cenou ve stejné měně.",
     "place": "Město nebo země",
     "submit": "Vytvořit hlídání",
     "kind": "Co hledáte?",
@@ -36,14 +37,14 @@
   "button": {
     "create": "Upozorněte mě na nové",
     "created": "Hotovo. O nových inzerátech vám dáme vědět.",
-    "manage": "Spravovat hlídání",
-    "leftOut": "Stav a nejnižší cena se do hlídání nezahrnují."
+    "manage": "Spravovat hlídání"
   },
   "summary": {
     "search": "„{{search}}“",
     "price": "do {{price}}",
     "place": "místo: {{place}}",
-    "priceDay": "do {{price}} za den"
+    "priceDay": "do {{price}} za den",
+    "priceFrom": "od {{price}}"
   },
   "error": {
     "empty": "Vyplňte alespoň jedno pole.",

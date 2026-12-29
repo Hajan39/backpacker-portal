@@ -6,9 +6,10 @@
     "hint": "Remplissez au moins un champ.",
     "search": "Mots recherchés",
     "category": "Catégorie",
+    "minPrice": "Prix minimum",
     "maxPrice": "Prix maximum",
     "currency": "Devise",
-    "currencyNote": "Avec un prix maximum, seules les annonces affichées dans la même devise correspondent.",
+    "currencyNote": "Avec un prix, seules les annonces dans la même devise correspondent.",
     "place": "Ville ou pays",
     "submit": "Créer l’alerte",
     "kind": "Que cherches-tu ?",
@@ -36,14 +37,14 @@
   "button": {
     "create": "Prévenez-moi des nouveautés",
     "created": "C’est fait. Vous serez prévenu des nouveautés.",
-    "manage": "Gérer les alertes",
-    "leftOut": "L’état et le prix minimum ne font pas partie de l’alerte."
+    "manage": "Gérer les alertes"
   },
   "summary": {
     "search": "« {{search}} »",
     "price": "jusqu’à {{price}}",
     "place": "lieu : {{place}}",
-    "priceDay": "jusqu'à {{price}} par jour"
+    "priceDay": "jusqu'à {{price}} par jour",
+    "priceFrom": "à partir de {{price}}"
   },
   "error": {
     "empty": "Remplissez au moins un champ.",

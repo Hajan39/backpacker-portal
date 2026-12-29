@@ -6,9 +6,10 @@
     "hint": "请至少填写一项。",
     "search": "搜索词",
     "category": "类别",
+    "minPrice": "最低价格",
     "maxPrice": "最高价格",
     "currency": "货币",
-    "currencyNote": "设置最高价格后，只匹配以相同货币标价的信息。",
+    "currencyNote": "设置价格后，只匹配以相同货币标价的信息。",
     "place": "城市或国家",
     "submit": "创建提醒",
     "kind": "您在找什么？",
@@ -36,14 +37,14 @@
   "button": {
     "create": "有新的请通知我",
     "created": "设置好了。有新信息时会通知您。",
-    "manage": "管理提醒",
-    "leftOut": "成色和最低价格不包含在提醒中。"
+    "manage": "管理提醒"
   },
   "summary": {
     "search": "“{{search}}”",
     "price": "{{price}}以内",
     "place": "地点：{{place}}",
-    "priceDay": "每天不超过 {{price}}"
+    "priceDay": "每天不超过 {{price}}",
+    "priceFrom": "{{price}}起"
   },
   "error": {
     "empty": "请至少填写一项。",

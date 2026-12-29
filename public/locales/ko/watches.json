@@ -6,9 +6,10 @@
     "hint": "하나 이상의 항목을 입력하세요.",
     "search": "검색어",
     "category": "카테고리",
+    "minPrice": "최저 가격",
     "maxPrice": "최고 가격",
     "currency": "통화",
-    "currencyNote": "최고 가격을 정하면 같은 통화로 가격이 표시된 게시물만 해당됩니다.",
+    "currencyNote": "가격을 정하면 같은 통화로 가격이 표시된 게시물만 해당됩니다.",
     "place": "도시 또는 국가",
     "submit": "알림 만들기",
     "kind": "무엇을 찾나요?",
@@ -36,14 +37,14 @@
   "button": {
     "create": "새 물건 알려 주기",
     "created": "완료되었습니다. 새 물건이 나오면 알려 드립니다.",
-    "manage": "알림 관리",
-    "leftOut": "상태와 최저 가격은 알림 조건에 포함되지 않습니다."
+    "manage": "알림 관리"
   },
   "summary": {
     "search": "“{{search}}”",
     "price": "{{price}} 이하",
     "place": "지역: {{place}}",
-    "priceDay": "하루 {{price}}까지"
+    "priceDay": "하루 {{price}}까지",
+    "priceFrom": "{{price}} 이상"
   },
   "error": {
     "empty": "하나 이상의 항목을 입력하세요.",

@@ -6,9 +6,10 @@
     "hint": "Compila almeno un campo.",
     "search": "Parole da cercare",
     "category": "Categoria",
+    "minPrice": "Prezzo minimo",
     "maxPrice": "Prezzo massimo",
     "currency": "Valuta",
-    "currencyNote": "Con un prezzo massimo, corrispondono solo gli annunci con il prezzo nella stessa valuta.",
+    "currencyNote": "Con un prezzo, corrispondono solo gli annunci nella stessa valuta.",
     "place": "Città o paese",
     "submit": "Crea avviso",
     "kind": "Che cosa cerchi?",
@@ -36,14 +37,14 @@
   "button": {
     "create": "Avvisami dei nuovi",
     "created": "Fatto. Ti avviseremo dei nuovi annunci.",
-    "manage": "Gestisci avvisi",
-    "leftOut": "Condizioni e prezzo minimo non fanno parte dell’avviso."
+    "manage": "Gestisci avvisi"
   },
   "summary": {
     "search": "“{{search}}”",
     "price": "fino a {{price}}",
     "place": "luogo: {{place}}",
-    "priceDay": "fino a {{price}} al giorno"
+    "priceDay": "fino a {{price}} al giorno",
+    "priceFrom": "da {{price}}"
   },
   "error": {
     "empty": "Compila almeno un campo.",

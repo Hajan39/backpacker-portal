@@ -1,4 +1,8 @@
-import { LISTING_CATEGORIES, type ListingFilters } from "@/types/listings";
+import {
+  LISTING_CATEGORIES,
+  LISTING_CONDITION,
+  type ListingFilters,
+} from "@/types/listings";
 import { isJobPerk, type JobSearch } from "@/utils/job-search";
 import { cleanSearchTerm } from "@/utils/postgrest";
 
@@ -15,6 +19,8 @@ export type WatchCriteria = {
   kind: WatchKind;
   search: string | null;
   category: string | null;
+  condition: string | null;
+  min_price: number | null;
   max_price: number | null;
   currency: string | null;
   /** For a ride: where from. */
@@ -31,6 +37,8 @@ export type CriteriaInput = {
   kind: WatchKind;
   search?: string;
   category?: string;
+  condition?: string;
+  minPrice?: number;
   maxPrice?: number;
   currency?: string;
   place?: string;
@@ -45,17 +53,21 @@ export type CriteriaInput = {
 const text = (value = "", length = MAX_TEXT) =>
   value.trim().slice(0, length).trim() || null;
 
+const price = (value = 0) => (value > 0 && value <= MAX_PRICE ? value : null);
+
+const oneOf = (values: Record<string, string>, wanted?: string) =>
+  Object.values(values).find((value) => value === wanted) ?? null;
+
 const thing = (input: CriteriaInput): Partial<WatchCriteria> => {
-  const price = input.maxPrice ?? 0;
-  const max_price = price > 0 && price <= MAX_PRICE ? price : null;
+  const [min_price, max_price] = [price(input.minPrice), price(input.maxPrice)];
+  const swapped = min_price && max_price && min_price > max_price;
   return {
     search: text(input.search),
-    category:
-      Object.values<string>(LISTING_CATEGORIES).find(
-        (value) => value === input.category
-      ) ?? null,
-    max_price,
-    currency: max_price === null ? null : (input.currency ?? "CZK"),
+    category: oneOf(LISTING_CATEGORIES, input.category),
+    condition: oneOf(LISTING_CONDITION, input.condition),
+    min_price: swapped ? max_price : min_price,
+    max_price: swapped ? min_price : max_price,
+    currency: min_price || max_price ? (input.currency ?? "CZK") : null,
     place: text(input.place),
   };
 };
@@ -88,6 +100,8 @@ export function toWatchCriteria(input: CriteriaInput): WatchCriteria | null {
     kind: input.kind,
     search: null,
     category: null,
+    condition: null,
+    min_price: null,
     max_price: null,
     currency: null,
     place: null,
@@ -99,23 +113,21 @@ export function toWatchCriteria(input: CriteriaInput): WatchCriteria | null {
     date_to: null,
     ...FIELDS[input.kind](input),
   };
-  const { search, category, max_price, place, country, duration, to_place } =
-    criteria;
-  const asked = [
-    search,
-    category,
-    max_price,
-    place,
-    country,
-    duration,
-    to_place,
-  ];
-  return asked.some((value) => value !== null) || criteria.perks.length > 0
+  // Days alone would be every ride there is.
+  const {
+    kind: _kind,
+    perks,
+    date_from: _from,
+    date_to: _to,
+    ...asked
+  } = criteria;
+  return Object.values(asked).some((value) => value !== null) ||
+    perks.length > 0
     ? criteria
     : null;
 }
 
-/** The marketplace filters a saved search can follow; condition and lowest price are not among them. */
+/** All filters of the marketplace. */
 export function watchFromFilters(
   filters: ListingFilters,
   search: string,
@@ -125,6 +137,8 @@ export function watchFromFilters(
     kind,
     search: cleanSearchTerm(search),
     category: filters.category,
+    condition: filters.condition,
+    minPrice: filters.min_price,
     maxPrice: filters.max_price,
     // The page shows a price without a chosen currency as CZK.
     currency: filters.currency,

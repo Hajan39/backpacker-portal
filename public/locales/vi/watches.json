@@ -6,9 +6,10 @@
     "hint": "Điền ít nhất một ô.",
     "search": "Từ khóa",
     "category": "Danh mục",
+    "minPrice": "Giá thấp nhất",
     "maxPrice": "Giá cao nhất",
     "currency": "Loại tiền",
-    "currencyNote": "Khi đặt giá cao nhất, chỉ những tin đăng giá bằng cùng loại tiền mới khớp.",
+    "currencyNote": "Khi đặt giá, chỉ những tin dùng cùng loại tiền mới khớp.",
     "place": "Thành phố hoặc quốc gia",
     "submit": "Tạo thông báo",
     "kind": "Bạn đang tìm gì?",
@@ -36,14 +37,14 @@
   "button": {
     "create": "Báo cho tôi khi có tin mới",
     "created": "Đã xong. Bạn sẽ được báo khi có tin mới.",
-    "manage": "Quản lý thông báo",
-    "leftOut": "Tình trạng và giá thấp nhất không nằm trong thông báo."
+    "manage": "Quản lý thông báo"
   },
   "summary": {
     "search": "“{{search}}”",
     "price": "tối đa {{price}}",
     "place": "địa điểm: {{place}}",
-    "priceDay": "tối đa {{price}} mỗi ngày"
+    "priceDay": "tối đa {{price}} mỗi ngày",
+    "priceFrom": "từ {{price}}"
   },
   "error": {
     "empty": "Điền ít nhất một ô.",

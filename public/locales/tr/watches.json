@@ -6,9 +6,10 @@
     "hint": "En az bir alanı doldurun.",
     "search": "Arama sözcükleri",
     "category": "Kategori",
+    "minPrice": "En düşük fiyat",
     "maxPrice": "En yüksek fiyat",
     "currency": "Para birimi",
-    "currencyNote": "En yüksek fiyat girildiğinde yalnızca aynı para biriminde fiyatlandırılmış ilanlar eşleşir.",
+    "currencyNote": "Fiyat girildiğinde yalnızca aynı para birimindeki ilanlar eşleşir.",
     "place": "Şehir veya ülke",
     "submit": "Uyarı oluştur",
     "kind": "Ne arıyorsun?",
@@ -36,14 +37,14 @@
   "button": {
     "create": "Yenilerini bana bildir",
     "created": "Tamam. Yeni ilanlardan haberdar edileceksiniz.",
-    "manage": "Uyarıları yönet",
-    "leftOut": "Durum ve en düşük fiyat uyarıya dahil değildir."
+    "manage": "Uyarıları yönet"
   },
   "summary": {
     "search": "“{{search}}”",
     "price": "en fazla {{price}}",
     "place": "yer: {{place}}",
-    "priceDay": "günlük en fazla {{price}}"
+    "priceDay": "günlük en fazla {{price}}",
+    "priceFrom": "en az {{price}}"
   },
   "error": {
     "empty": "En az bir alanı doldurun.",

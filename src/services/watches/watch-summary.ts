@@ -3,6 +3,7 @@ import { categoryLabel, perkLabel } from "@/components/jobs/labels";
 import { formatPrice } from "@/utils/currency";
 import { countryName } from "@/utils/job-format";
 import { isJobPerk } from "@/utils/job-search";
+import { getListingConditionLabel } from "@/utils/listing-labels";
 import type { WatchCriteria } from "./watch-criteria";
 
 const CATEGORY_KEYS: Record<string, string> = { camping_gear: "campingGear" };
@@ -20,7 +21,15 @@ export function useDescribeWatch(): (watch: WatchCriteria) => string {
     new Date(`${value}T12:00:00`).toLocaleDateString(locale);
 
   return (watch) => {
-    const { search, category, max_price, currency, place } = watch;
+    const {
+      search,
+      category,
+      condition,
+      min_price,
+      max_price,
+      currency,
+      place,
+    } = watch;
     if (watch.kind === "ride") {
       const { date_from, date_to } = watch;
       return [
@@ -36,6 +45,11 @@ export function useDescribeWatch(): (watch: WatchCriteria) => string {
       search && t("watches:summary.search", { search }),
       category &&
         (isJob ? categoryLabel(shared, category) : t(categoryKey(category))),
+      condition && getListingConditionLabel(shared, condition),
+      min_price !== null &&
+        t("watches:summary.priceFrom", {
+          price: formatPrice(min_price, currency, locale),
+        }),
       max_price !== null &&
         t(
           watch.kind === "rental"

@@ -6,9 +6,10 @@
     "hint": "少なくとも1つの項目を入力してください。",
     "search": "検索ワード",
     "category": "カテゴリー",
+    "minPrice": "下限価格",
     "maxPrice": "上限価格",
     "currency": "通貨",
-    "currencyNote": "上限価格を指定すると、同じ通貨で価格が設定された出品だけが対象になります。",
+    "currencyNote": "価格を指定すると、同じ通貨の出品だけが対象になります。",
     "place": "都市または国",
     "submit": "アラートを作成",
     "kind": "何をお探しですか？",
@@ -36,14 +37,14 @@
   "button": {
     "create": "新着を知らせてもらう",
     "created": "設定しました。新着があればお知らせします。",
-    "manage": "アラートを管理",
-    "leftOut": "状態と下限価格はアラートの条件に含まれません。"
+    "manage": "アラートを管理"
   },
   "summary": {
     "search": "「{{search}}」",
     "price": "{{price}}まで",
     "place": "場所：{{place}}",
-    "priceDay": "1日{{price}}まで"
+    "priceDay": "1日{{price}}まで",
+    "priceFrom": "{{price}}から"
   },
   "error": {
     "empty": "少なくとも1つの項目を入力してください。",

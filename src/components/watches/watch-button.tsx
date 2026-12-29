@@ -20,11 +20,9 @@ import {
 type WatchButtonProps = {
   /** Null when the page is not filtered. */
   criteria: WatchCriteria | null;
-  /** Some filter of the page is not part of the saved search. */
-  leftOut?: boolean;
 };
 
-function Offer({ criteria, leftOut }: WatchButtonProps) {
+function Offer({ criteria }: WatchButtonProps) {
   const { t } = useTranslation("watches");
   const describe = useDescribeWatch();
   const { currentUser, isSessionReady } = useAuth();
@@ -70,7 +68,6 @@ function Offer({ criteria, leftOut }: WatchButtonProps) {
         </Button>
         <p className="min-w-0 break-words text-muted-foreground text-sm">
           {describe(criteria)}
-          {leftOut && <span className="block">{t("button.leftOut")}</span>}
         </p>
       </div>
       <p aria-live="polite" className="text-sm">

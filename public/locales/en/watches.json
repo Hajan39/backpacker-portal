@@ -6,9 +6,10 @@
     "hint": "Fill in at least one field.",
     "search": "Search words",
     "category": "Category",
+    "minPrice": "Lowest price",
     "maxPrice": "Highest price",
     "currency": "Currency",
-    "currencyNote": "With a highest price, only listings priced in the same currency match.",
+    "currencyNote": "With a price, only listings in the same currency match.",
     "place": "City or country",
     "submit": "Create alert",
     "kind": "What are you looking for?",
@@ -36,14 +37,14 @@
   "button": {
     "create": "Tell me about new ones",
     "created": "Done. You will be told about new ones.",
-    "manage": "Manage alerts",
-    "leftOut": "Condition and lowest price are not part of the alert."
+    "manage": "Manage alerts"
   },
   "summary": {
     "search": "“{{search}}”",
     "price": "up to {{price}}",
     "place": "in {{place}}",
-    "priceDay": "up to {{price}} a day"
+    "priceDay": "up to {{price}} a day",
+    "priceFrom": "from {{price}}"
   },
   "error": {
     "empty": "Fill in at least one field.",
