@@ -137,7 +137,9 @@ test("the HTML itself says who runs the site, once per page", async ({
   expect(other).toContain("https://www.backpackerportal.com/info/about");
   const member = await (await request.get("/me/listings")).text();
   expect(member).not.toContain('rel="canonical"');
-  expect(other).not.toContain("<h1");
+  expect(other.match(/<h1[^>]*>[^<]*/g)).toEqual([
+    expect.stringMatching(/>About us$/),
+  ]);
   expect(await (await request.get("/404.html")).text()).toContain("noindex");
 
   await page.goto("/");
@@ -154,4 +156,30 @@ test.describe("a browser in a language the site does not have", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("button", { name: "Essential only" })).toBeVisible();
   });
+});
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 412, height: 839 } });
+
+  for (const address of ["/safety", "/marketplace/rentals", "/travel-logs"]) {
+    test(`${address} does not jump while it loads`, async ({ page }) => {
+      await page.addInitScript(() => {
+        const seen = window as unknown as { shifted: number };
+        seen.shifted = 0;
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            seen.shifted += (entry as unknown as { value: number }).value;
+          }
+        }).observe({ type: "layout-shift", buffered: true });
+      });
+      await page.goto(address);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await page.waitForLoadState("networkidle");
+      const shifted = await page.evaluate(
+        () => (window as unknown as { shifted: number }).shifted
+      );
+      // Google calls 0.1 good.
+      expect(shifted).toBeLessThan(0.1);
+    });
+  }
 });

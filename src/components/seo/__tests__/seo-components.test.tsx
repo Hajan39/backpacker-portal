@@ -2,10 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { Breadcrumbs } from '../breadcrumbs';
 import { SEOHead } from '../seo-head';
-import { SEOWrapper } from '../seo-wrapper';
-import {
-    JobStructuredData,
-} from '../structured-data';
+import { JobDetailSEO, SEOWrapper } from '../seo-wrapper';
 
 // Mock @tanstack/react-router
 vi.mock('@tanstack/react-router', () => ({
@@ -83,19 +80,40 @@ describe('SEO Components', () => {
     });
   });
 
-  describe('JobStructuredData', () => {
-    it('renders job posting schema', () => {
-      const jobData = {
-        title: 'Test Job',
-        description: 'Test job description',
-        companyName: 'Test Company',
-        location: 'Test Location',
-        datePosted: '2024-01-01',
-      };
+  it('keeps the noindex of the server for its address only', async () => {
+    const robots = () =>
+      document.querySelector('meta[name="robots"]')?.getAttribute('content');
+    document.head.innerHTML = '<meta name="robots" content="noindex, follow">';
+    window.history.pushState({}, '', '/marketplace/jobs/expired');
+    vi.resetModules();
+    const { SEOHead: Fresh } = await import('../seo-head');
+    const { unmount } = render(<Fresh description="d" title="t" />);
+    expect(robots()).toBe('noindex, follow');
+    unmount();
+    window.history.pushState({}, '', '/marketplace/jobs');
+    render(<Fresh description="d" title="t" />);
+    expect(robots()).toBe('index, follow');
+    window.history.pushState({}, '', '/');
+  });
 
-      render(<JobStructuredData {...jobData} />);
-      const scriptElement = document.querySelector('script[type="application/ld+json"]');
-      expect(scriptElement).toBeInTheDocument();
+  describe('structured data', () => {
+    const data = () =>
+      [...document.querySelectorAll('script[type="application/ld+json"]')].map(
+        (script) => JSON.parse(script.textContent ?? '{}')
+      );
+
+    it('leaves the markup of a job to the server, which checks it', () => {
+      render(<JobDetailSEO title="Picker">text</JobDetailSEO>);
+      expect(data().map((item) => item['@type'])).toEqual(['BreadcrumbList']);
+    });
+
+    it('names the whole trail, the page itself without an address', () => {
+      render(<JobDetailSEO title="Picker">text</JobDetailSEO>);
+      expect(data()[0].itemListElement).toEqual([
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.backpackerportal.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Jobs', item: 'https://www.backpackerportal.com/marketplace/jobs' },
+        { '@type': 'ListItem', position: 3, name: 'Picker' },
+      ]);
     });
   });
 

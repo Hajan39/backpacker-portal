@@ -18,6 +18,7 @@ import {
   jobMarkdown,
   jobUrl,
   MAX_JOB_OFFSET,
+  MIN_LANDING_JOBS,
   PERKS,
   parseJobQuery,
   parseOffset,
@@ -28,6 +29,7 @@ import {
   publicJob,
   SITE,
 } from "./_jobs.js";
+import { page } from "./_page.js";
 import { THEME_SCRIPT, THEME_STYLE } from "./_site.js";
 
 export const config = {
@@ -241,7 +243,7 @@ function renderPage(opts: {
   query: JobQuery;
   related?: Landing["related"];
   guide?: string | null;
-  /** Search results: useful to readers and agents, not worth indexing. */
+  /** Search results and thin pages: useful to readers, not worth indexing. */
   noindex?: boolean;
 }): Response {
   const { h1, intro, url, jobs, total, query } = opts;
@@ -384,6 +386,19 @@ async function exportSearch(url: URL, format: string): Promise<Response> {
 const redirectToJobs = (path = "/marketplace/jobs"): Response =>
   Response.redirect(`${SITE}${path}`, 302);
 
+/** A redirect would tell a search engine that the page is gone. */
+function unavailable(): Response {
+  const response = page(
+    "These jobs cannot be loaded now",
+    "Please try again in a few minutes.",
+    503,
+    '<p><a href="/marketplace/jobs">All jobs</a></p>'
+  );
+  response.headers.set("Retry-After", "300");
+  response.headers.set("Cache-Control", "no-store");
+  return response;
+}
+
 export default async function handler(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const type = url.searchParams.get("type");
@@ -439,9 +454,10 @@ export default async function handler(req: Request): Promise<Response> {
       jobs,
       total,
       guide: place && GUIDES.has(place) ? place : null,
+      noindex: total < MIN_LANDING_JOBS,
     });
   } catch (error) {
     console.error("Job landing page failed:", error);
-    return redirectToJobs();
+    return unavailable();
   }
 }

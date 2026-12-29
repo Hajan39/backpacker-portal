@@ -45,10 +45,10 @@ const rows = (items: Row[]) =>
 const ENGLISH_ONLY = `<script>try{/^en/.test(localStorage.getItem("i18nextLng")||navigator.language||"en")||document.getElementById("list").remove()}catch(e){}</script>`;
 
 /** Looks like the page of the app, which takes its place in a moment. */
-function page(
+export function page(
   heading: string,
   intro: string,
-  sections: [heading: string, items: Row[]][]
+  sections: [heading: string, items: Row[]][] = []
 ): string {
   const parts = sections
     .filter(([, items]) => items.length > 0)

@@ -24,6 +24,13 @@ const OG_LOCALE_MAP: Record<string, string> = {
 
 const SITE_ORIGIN = "https://www.backpackerportal.com";
 const PRIVATE_PATH_REGEX = /^\/(?:me|admin|auth)(?:\/|$)/;
+// The address the server sent with "noindex": an expired or missing advert, or
+// one not worth a search result. The app must not open it to search engines.
+const closedByServer = document
+  .querySelector<HTMLMetaElement>('meta[name="robots"]')
+  ?.content.includes("noindex")
+  ? window.location.pathname
+  : null;
 const TRAILING_SLASHES_REGEX = /\/+$/;
 
 // Canonical used when a page does not pass one: production host + path, without
@@ -107,7 +114,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   const { pathname } = window.location;
   const pageUrl = canonicalUrl || defaultCanonicalUrl(pathname);
   // Private areas are never indexable, whatever the page passes in.
-  const blockIndexing = noIndex || PRIVATE_PATH_REGEX.test(pathname);
+  const blockIndexing =
+    noIndex || pathname === closedByServer || PRIVATE_PATH_REGEX.test(pathname);
 
   useEffect(() => {
     // Update document title

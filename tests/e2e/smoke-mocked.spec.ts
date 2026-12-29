@@ -131,3 +131,34 @@ test("a visitor who wants to report something is told how", async ({
     0
   );
 });
+
+test("a job page keeps to the markup and the noindex of the server", async ({
+  page,
+}) => {
+  const address = `/marketplace/jobs/${JOBS[0].id}`;
+  await page.route(`**${address}`, async (route) => {
+    const response = await route.fetch();
+    const html = await response.text();
+    await route.fulfill({
+      response,
+      body: html.replace(
+        /<meta name="robots"[^>]*>/,
+        '<meta name="robots" content="noindex, follow">'
+      ),
+    });
+  });
+  await page.goto(address);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    JOBS[0].title
+  );
+  await expect(page).toHaveTitle(/Mock fruit picker/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    "noindex, follow"
+  );
+  const markup = await page
+    .locator('script[type="application/ld+json"]')
+    .allTextContents();
+  expect(markup.join()).toContain("BreadcrumbList");
+  expect(markup.join()).not.toContain("JobPosting");
+});

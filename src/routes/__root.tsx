@@ -68,8 +68,9 @@ export const Route = createRootRoute({
                 <div className="flex min-h-dvh flex-col bg-background">
                   <Header />
                   <BlockedNotice />
+                  {/* A screen high from the start, or the footer jumps when a page loads. */}
                   <main
-                    className="flex-1 outline-none"
+                    className="min-h-svh flex-1 outline-none"
                     id="main-content"
                     tabIndex={-1}
                   >
