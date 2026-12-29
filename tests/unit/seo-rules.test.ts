@@ -171,3 +171,9 @@ describe("a page of jobs", () => {
     expect(xml).toContain(`/legal/${name}</loc><lastmod>${changed}</lastmod>`);
   });
 });
+
+it("does not stop a deployment when Vercel has no browser to prerender with", () => {
+  // Vercel runs this script for functions on Node, besides its buildCommand.
+  const { scripts } = JSON.parse(readFileSync("package.json", "utf8"));
+  expect(scripts["vercel-build"]).toMatch(/\(npm run prerender \|\| echo .*\)$/);
+});
