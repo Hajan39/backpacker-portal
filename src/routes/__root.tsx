@@ -4,8 +4,6 @@ import { UserProvider } from "@contexts/user/user-context";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
-import type { CSSProperties } from "react";
-import { Toaster } from "sonner";
 import { BlockedNotice } from "@/components/account/blocked-notice";
 import CookieBanner from "@/components/banners/cookie-banner";
 import { CommandPalette } from "@/components/common/command-palette";
@@ -16,6 +14,7 @@ import { NotificationsSync } from "@/components/common/notifications-sync";
 import PageFade from "@/components/common/page-fade";
 import { PhoneApp } from "@/components/common/phone-app";
 import { ReferralCapture } from "@/components/common/referral-capture";
+import { Toasts } from "@/components/common/toasts";
 import { WriteLimitNotice } from "@/components/common/write-limit-notice";
 import Footer from "@/components/layout/footer";
 import Header from "@/components/layout/header";
@@ -87,14 +86,7 @@ export const Route = createRootRoute({
                   <WriteLimitNotice />
                   {import.meta.env.DEV && <TanStackRouterDevtools />}
                 </div>
-                <Toaster
-                  position="top-right"
-                  richColors
-                  // The green of the library is too pale to read.
-                  style={
-                    { "--success-text": "var(--success-text)" } as CSSProperties
-                  }
-                />
+                <Toasts />
               </AnalyticsProvider>
             </MessagesProvider>
           </UserProvider>

@@ -418,9 +418,19 @@ test("a blocked member reads why, and why a form was refused", async ({
     })
   );
   await page.goto("/travel-logs");
-  await expect(
-    page.locator("[data-sonner-toast]").getByText("Your account is blocked.")
-  ).toBeVisible();
+  const message = page.locator("[data-sonner-toast]");
+  await expect(message.getByText("Your account is blocked.")).toBeVisible();
+  // It stays while the pointer is on it. The kind only decides the colours.
+  await message.hover();
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    for (const kind of ["success", "error", "warning", "info"]) {
+      await message.evaluate((box, type) => {
+        box.dataset.type = type;
+      }, kind);
+      expect(await problems(page), `${kind}, ${colorScheme}`).toEqual([]);
+    }
+  }
 });
 
 test("a waiting text says why it needs attention, or that nothing was found", async ({
