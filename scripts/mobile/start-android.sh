@@ -82,18 +82,18 @@ open_link() {
 }
 
 adb shell am start -W -n "$app/.MainActivity"
-# Each text is on that one page only.
+# Texts that only the one page has, here and in the titles below.
 sees home 'What you can'
 inside_the_bars
 open_link https://www.backpackerportal.com/questions
-sees link-while-running 'Ask about a place'
+sees link-while-running 'Questions and answers | Backpacker'
 # The app does not close on the way back.
 adb shell input keyevent BACK
 sees back 'What you can'
 
 adb shell am force-stop "$app"
 open_link https://www.backpackerportal.com/rides
-sees link-that-starts-it 'Sign in to see rides'
+sees link-that-starts-it 'Shared rides | Backpacker'
 
 adb shell cmd uimode night yes
 adb shell am force-stop "$app"
