@@ -1,0 +1,17 @@
+{
+  "photo": {
+    "title": "Aggiungi una foto",
+    "camera": "Scatta una foto",
+    "gallery": "Scegli dal telefono"
+  },
+  "push": {
+    "description": "Ricevi una notifica quando qualcuno ti fa un'offerta o ti scrive, anche se l'app è chiusa.",
+    "blocked": "Le notifiche sono disattivate nelle impostazioni del telefono."
+  },
+  "google": "Di solito accedi con Google? Scegli «{{link}}» qui sotto e imposta una password per lo stesso indirizzo e-mail.",
+  "refused": "Il server ha rifiutato la richiesta dell'app. Riprova più tardi o fallo sul sito.",
+  "native": {
+    "camera": "Puoi scattare foto per i tuoi annunci, il profilo e i racconti.",
+    "location": "La mappa può mostrarti i lavori vicino a te."
+  }
+}

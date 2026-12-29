@@ -1382,6 +1382,12 @@
         "data": "IP adresa a část mapy, na kterou se díváte",
         "safeguards": "O vašem účtu se nic neposílá"
       },
+      "push": {
+        "title": "Google (Firebase) a Apple",
+        "purpose": "Oznámení v aplikaci pro telefon, pokud je zapnete",
+        "data": "Token aplikace ve vašem telefonu a věta, že máte něco nového. Ne kdo vám píše ani co",
+        "safeguards": "Jen s vaším souhlasem. Token smažeme, když oznámení vypnete nebo se odhlásíte"
+      },
       "members": {
         "title": "Ostatní členové",
         "purpose": "Co zveřejníte nebo jim pošlete",

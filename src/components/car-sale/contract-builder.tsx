@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { printPage } from "@/utils/print-page";
 import {
   type Contract,
   type ContractField,
@@ -101,7 +102,7 @@ export const ContractBuilder: React.FC<{ prefill: Prefill }> = ({
             className="space-y-6"
             onSubmit={(event) => {
               event.preventDefault();
-              window.print();
+              void printPage();
             }}
           >
             {GROUPS.map((group) => (

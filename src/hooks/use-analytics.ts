@@ -10,6 +10,7 @@ import {
   type GAEventParams,
 } from "@/services/analytics/analytics-service";
 import { gdprService } from "@/services/gdpr/gdpr-service";
+import { hasAnalytics } from "@/settings/platform";
 
 // Production GA4 property. Env vars (VITE_MEASUREMENT_ID /
 // VITE_GA_MEASUREMENT_ID) take precedence so a different property can be used
@@ -21,6 +22,9 @@ export const useAnalytics = () => {
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
+    if (!hasAnalytics) {
+      return;
+    }
     // Initialize analytics with consent status
     const initializeAnalytics = async (): Promise<void> => {
       try {

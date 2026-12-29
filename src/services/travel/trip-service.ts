@@ -1,6 +1,7 @@
 import { deliverNotifications } from "@/services/notifications/notifications-service";
 import type { TripBudget } from "@/services/travel/trip-budget";
 import type { RideOnPlan } from "@/services/travel/trip-rides";
+import { siteOrigin } from "@/settings/platform";
 import { supabase } from "@/settings/supabase";
 import type { Tables } from "@/types/database.types";
 
@@ -66,7 +67,7 @@ export function costTotals(
 
 /** The secret stays behind the #, which no browser sends to a server. */
 export const linkAddress = (kind: LinkKind, secret: string): string =>
-  `${window.location.origin}/trip${kind === "invite" ? "/join" : ""}#${secret}`;
+  `${siteOrigin()}/trip${kind === "invite" ? "/join" : ""}#${secret}`;
 
 export function check<T>(result: { data: T; error: unknown }): NonNullable<T> {
   if (result.error) {

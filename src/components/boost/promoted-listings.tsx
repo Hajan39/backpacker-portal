@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ListingCard } from "@/components/listings/listing-card";
 import { analyticsService } from "@/services/analytics/analytics-service";
 import { getPromotedListings } from "@/services/listings/listings-service";
+import { hasPaidPromotion } from "@/settings/platform";
 import type { ListingFilters, ListingWithDetails } from "@/types/listings";
 
 const FRESH_MS = 300_000;
@@ -28,7 +29,9 @@ function Box({ listings }: { listings: ListingWithDetails[] }) {
       >
         {t("slot")}
       </h2>
-      <p className="mb-4 text-foreground text-sm">{t("slotNote")}</p>
+      {hasPaidPromotion && (
+        <p className="mb-4 text-foreground text-sm">{t("slotNote")}</p>
+      )}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {listings.map((listing) => (
           <ListingCard

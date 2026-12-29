@@ -1,3 +1,4 @@
+import { phone } from "@/settings/platform";
 import { supabase } from "@/settings/supabase";
 import { isAppleMobile } from "./app-install";
 
@@ -21,6 +22,9 @@ async function currentSubscription(): Promise<PushSubscription | null> {
 }
 
 export async function getPushState(): Promise<PushState> {
+  if (phone) {
+    return (await phone.push()).getAppPushState();
+  }
   if (!PUBLIC_KEY) {
     return "unavailable";
   }
@@ -52,6 +56,9 @@ async function register(): Promise<string | null> {
 
 /** Call from a click: browsers only then show the permission question. */
 export async function enablePush(): Promise<PushState> {
+  if (phone) {
+    return (await phone.push()).enableAppPush();
+  }
   if ((await Notification.requestPermission()) !== "granted") {
     return getPushState();
   }
@@ -65,6 +72,9 @@ export async function enablePush(): Promise<PushState> {
 }
 
 export async function disablePush(): Promise<PushState> {
+  if (phone) {
+    return (await phone.push()).disableAppPush();
+  }
   const subscription = await currentSubscription();
   if (subscription) {
     await supabase.rpc("delete_push_subscription", {
@@ -78,7 +88,7 @@ export async function disablePush(): Promise<PushState> {
 /** On a shared device the next person must not get this member's news. */
 export async function forgetPushOnSignOut(): Promise<void> {
   try {
-    if (isSupported()) {
+    if (phone || isSupported()) {
       await disablePush();
     }
   } catch {

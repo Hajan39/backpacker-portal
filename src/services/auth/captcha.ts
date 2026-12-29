@@ -1,3 +1,5 @@
+import { phone } from "@/settings/platform";
+
 /**
  * Cloudflare Turnstile, off until VITE_TURNSTILE_SITE_KEY is set. Most people
  * see nothing; a suspicious visitor gets a checkbox in `CaptchaSlot`.
@@ -64,6 +66,11 @@ export async function getCaptchaToken(): Promise<string | undefined> {
     return;
   }
   try {
+    if (phone) {
+      const { checkOnWebsite } = await phone.captcha();
+      const place = findSlot();
+      return place ? await checkOnWebsite(place, SITE_KEY) : undefined;
+    }
     const api = await load();
     const slot = findSlot();
     if (!slot) {

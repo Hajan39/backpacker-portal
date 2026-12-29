@@ -1,3 +1,5 @@
+import { SITE } from "@/settings/app-addresses";
+import { siteOrigin } from "@/settings/platform";
 import { supabase } from "@/settings/supabase";
 
 /**
@@ -95,10 +97,7 @@ export async function acceptInvite(user: {
 
 /** Build the current user's shareable invite link (with UTM for GA4). */
 export function buildInviteUrl(userId: string): string {
-  const origin =
-    typeof window === "undefined"
-      ? "https://www.backpackerportal.com"
-      : window.location.origin;
+  const origin = typeof window === "undefined" ? SITE : siteOrigin();
   const u = new URL("/", origin);
   u.searchParams.set("ref", userId);
   u.searchParams.set("utm_source", "referral");

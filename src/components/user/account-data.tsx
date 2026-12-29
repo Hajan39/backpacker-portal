@@ -6,11 +6,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { deleteMyAccount, exportMyData } from "@/services/user/account-service";
+import { phone } from "@/settings/platform";
 
-function save(blob: Blob): void {
+const FILE = "backpacker-portal-data.json";
+
+async function save(blob: Blob): Promise<void> {
+  if (phone) {
+    await (await phone.share()).shareTextFile(FILE, blob);
+    return;
+  }
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = "backpacker-portal-data.json";
+  link.download = FILE;
   link.click();
   URL.revokeObjectURL(link.href);
 }

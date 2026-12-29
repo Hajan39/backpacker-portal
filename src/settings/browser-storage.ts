@@ -85,3 +85,14 @@ export const BROWSER_STORAGE: StoredItem[] = [
     duration: "twoYears",
   },
 ];
+
+/** Only in the apps, on a phone where notifications are on. */
+export const APP_STORAGE: StoredItem[] = [
+  {
+    names: ["bp_app_push"],
+    where: "localStorage",
+    provider: "BackpackerPortal",
+    purpose: "signIn",
+    duration: "untilSignOut",
+  },
+];

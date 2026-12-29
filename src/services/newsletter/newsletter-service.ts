@@ -1,4 +1,5 @@
 import i18n from "i18next";
+import { askServer } from "@/services/ask-server";
 import { supabase } from "@/settings/supabase";
 import type { Json } from "@/types/database.types";
 
@@ -53,7 +54,7 @@ export async function subscribeToNewsletter(
   }
   const result = toResult(data);
   if (result === "confirm") {
-    const sent = await fetch("/api/newsletter", {
+    const sent = await askServer("/api/newsletter", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

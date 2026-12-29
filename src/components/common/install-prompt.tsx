@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { openPhoneApp } from "@/components/common/phone-app";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { usePushTexts } from "@/hooks/use-push-texts";
 import { useInstallState } from "@/services/notifications/app-install";
 import {
   enablePush,
@@ -104,6 +105,7 @@ function Offer({
  */
 export function InstallPrompt() {
   const { t } = useTranslation();
+  const texts = usePushTexts();
   const { currentUser } = useAuth();
   const install = useInstallState();
   const [pushIsOff, setPushIsOff] = useState(false);
@@ -144,10 +146,7 @@ export function InstallPrompt() {
           enablePush().catch(() => showError(t("error.pushFailed")))
         }
         storageKey={DISMISS_PUSH_KEY}
-        text={t(
-          "activity.push.description",
-          "Get a notification when someone makes an offer or writes to you, even when the site is closed."
-        )}
+        text={texts.description}
         title={t("activity.push.title", "Notifications on this device")}
       />
     );

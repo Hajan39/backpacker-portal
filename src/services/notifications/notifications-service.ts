@@ -1,3 +1,4 @@
+import { serverUrl } from "@/settings/platform";
 import { supabase } from "@/settings/supabase";
 import type { Tables } from "@/types/database.types";
 
@@ -24,7 +25,7 @@ export function deliverNotifications(): void {
     try {
       const { data } = await supabase.auth.getSession();
       if (data.session) {
-        await fetch("/api/notify", {
+        await fetch(serverUrl("/api/notify"), {
           method: "POST",
           headers: { Authorization: `Bearer ${data.session.access_token}` },
           keepalive: true,

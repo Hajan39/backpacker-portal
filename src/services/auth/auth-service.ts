@@ -6,6 +6,7 @@ import type {
   User,
 } from "@supabase/supabase-js";
 import { getStoredRef } from "@/services/referrals/referrals-service";
+import { phone, siteOrigin } from "@/settings/platform";
 import { supabase } from "@/settings/supabase";
 import { getCaptchaToken } from "./captcha";
 import { noteGoogleStart } from "./google-start";
@@ -41,7 +42,7 @@ export const authService = {
       password,
       options: {
         captchaToken: await getCaptchaToken(),
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        emailRedirectTo: `${siteOrigin()}/auth/callback`,
         data: {
           email_verified: false,
           // The e-mail may be confirmed on another device.
@@ -64,10 +65,14 @@ export const authService = {
    */
   async signInWithGoogle(): Promise<OAuthResponse> {
     noteGoogleStart();
+    if (phone) {
+      const { signInWithGoogleInBrowser } = await phone.google();
+      return signInWithGoogleInBrowser();
+    }
     const result = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: `${siteOrigin()}/auth/callback`,
         queryParams: {
           access_type: "offline",
           prompt: "consent",
@@ -103,7 +108,7 @@ export const authService = {
   ): Promise<{ error: AuthError | null }> {
     const result = await supabase.auth.resetPasswordForEmail(email, {
       captchaToken: await getCaptchaToken(),
-      redirectTo: `${window.location.origin}/auth/reset-password`,
+      redirectTo: `${siteOrigin()}/auth/reset-password`,
     });
 
     if (result.error) {
@@ -199,7 +204,7 @@ export const authService = {
       email,
       options: {
         captchaToken: await getCaptchaToken(),
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        emailRedirectTo: `${siteOrigin()}/auth/callback`,
       },
     });
 

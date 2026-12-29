@@ -1,0 +1,17 @@
+{
+  "photo": {
+    "title": "Fotoğraf ekle",
+    "camera": "Fotoğraf çek",
+    "gallery": "Telefondan seç"
+  },
+  "push": {
+    "description": "Biri sana teklif verdiğinde veya yazdığında, uygulama kapalıyken bile bildirim al.",
+    "blocked": "Bildirimler telefonun ayarlarında kapalı."
+  },
+  "google": "Genelde Google ile mi giriş yapıyorsun? Aşağıdan “{{link}}” seçeneğine dokun ve aynı e-posta adresi için bir şifre belirle.",
+  "refused": "Sunucu uygulamanın isteğini reddetti. Daha sonra tekrar dene veya bunu web sitesinde yap.",
+  "native": {
+    "camera": "İlanların, profilin ve hikâyelerin için fotoğraf çekebilirsin.",
+    "location": "Harita yakınındaki işleri gösterebilir."
+  }
+}

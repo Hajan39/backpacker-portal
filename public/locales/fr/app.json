@@ -1,0 +1,17 @@
+{
+  "photo": {
+    "title": "Ajouter une photo",
+    "camera": "Prendre une photo",
+    "gallery": "Choisir sur le téléphone"
+  },
+  "push": {
+    "description": "Reçois une notification quand quelqu'un te fait une offre ou t'écrit, même si l'application est fermée.",
+    "blocked": "Les notifications sont désactivées dans les réglages du téléphone."
+  },
+  "google": "Tu te connectes d'habitude avec Google ? Choisis « {{link}} » ci-dessous et crée un mot de passe pour la même adresse e-mail.",
+  "refused": "Le serveur a refusé la demande de l'application. Réessaie plus tard ou fais-le sur le site.",
+  "native": {
+    "camera": "Tu peux prendre des photos pour tes annonces, ton profil et tes récits.",
+    "location": "La carte peut te montrer les emplois près de toi."
+  }
+}

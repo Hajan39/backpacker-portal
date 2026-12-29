@@ -8,7 +8,7 @@ import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
 
-const LAST_UPDATED = "2026-12-28";
+const LAST_UPDATED = "2026-12-29";
 const { company } = CONTACT_CONFIG;
 
 function PolicySection({ title, items }: { title: string; items: string[] }) {
@@ -142,12 +142,14 @@ const PrivacyPolicyPage: React.FC = () => {
       data: t("privacy.sharing.serviceProviders.data"),
       safeguards: t("privacy.sharing.serviceProviders.safeguards"),
     },
-    ...(["email", "errors", "maps", "members"] as const).map((name) => ({
-      partner: t(`privacy.sharing.${name}.title`),
-      purpose: t(`privacy.sharing.${name}.purpose`),
-      data: t(`privacy.sharing.${name}.data`),
-      safeguards: t(`privacy.sharing.${name}.safeguards`),
-    })),
+    ...(["email", "errors", "maps", "push", "members"] as const).map(
+      (name) => ({
+        partner: t(`privacy.sharing.${name}.title`),
+        purpose: t(`privacy.sharing.${name}.purpose`),
+        data: t(`privacy.sharing.${name}.data`),
+        safeguards: t(`privacy.sharing.${name}.safeguards`),
+      })
+    ),
     {
       partner: t("privacy.sharing.backups.title"),
       purpose: t("privacy.sharing.backups.purpose"),

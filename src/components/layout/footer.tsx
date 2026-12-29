@@ -16,8 +16,10 @@ import { perkLabel } from "@/components/jobs/labels";
 import { isMemberPage } from "@/hooks/use-leave-member-page";
 import { cn } from "@/lib/utils";
 import { CONTACT_CONFIG } from "@/settings/contact-config";
+import { isApp } from "@/settings/platform";
 import { canAccessCommunity, canSubmitFeedback } from "@/utils/auth-utils";
 import { countryName } from "@/utils/job-format";
+import { jobSearchHref } from "@/utils/job-search";
 import { useMainAreas } from "./main-areas";
 import { ThemePicker } from "./theme-picker";
 
@@ -330,14 +332,28 @@ const Footer: React.FC = () => {
             <ul className="flex flex-wrap gap-x-4">
               {LANDING_PERKS.map(({ slug, perk }) => (
                 <li key={slug}>
-                  <a className={LANDING_CLASS} href={`/jobs/with/${slug}`}>
+                  <a
+                    className={LANDING_CLASS}
+                    href={
+                      isApp
+                        ? jobSearchHref({ perks: [perk] })
+                        : `/jobs/with/${slug}`
+                    }
+                  >
                     {perkLabel(t, perk)}
                   </a>
                 </li>
               ))}
               {LANDING_COUNTRIES.map(({ slug, code }) => (
                 <li key={slug}>
-                  <a className={LANDING_CLASS} href={`/jobs/in/${slug}`}>
+                  <a
+                    className={LANDING_CLASS}
+                    href={
+                      isApp
+                        ? jobSearchHref({ country: code })
+                        : `/jobs/in/${slug}`
+                    }
+                  >
                     {countryName(code, i18n.language)}
                   </a>
                 </li>

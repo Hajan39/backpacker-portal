@@ -18,6 +18,7 @@ import {
   startBoost,
 } from "@/services/boost/boost-service";
 import { getListingWithDetails } from "@/services/listings/listings-service";
+import { hasPaidPromotion } from "@/settings/platform";
 
 const route = getRouteApi("/me/boost/$id");
 const LINK = "font-medium text-primary underline underline-offset-2";
@@ -85,7 +86,7 @@ const BoostPage: React.FC = () => {
   });
 
   const until = listing.data?.promoted_until;
-  const state = stateText(newest, back);
+  const state = hasPaidPromotion ? stateText(newest, back) : null;
   const forSale = listing.data?.status === "for_sale";
   const refusal = pay.isError ? pay.error.message : null;
 

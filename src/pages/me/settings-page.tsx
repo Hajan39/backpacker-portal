@@ -20,6 +20,7 @@ import { AccountData } from "@/components/user/account-data";
 import { BlockedMembers } from "@/components/user/blocked-members";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useUser } from "@/contexts/user/user-context";
+import { hasAnalytics } from "@/settings/platform";
 import { showError, showSuccess } from "@/utils/toast";
 
 const SettingsPage: React.FC = () => {
@@ -168,59 +169,61 @@ const SettingsPage: React.FC = () => {
         <div className="max-w-3xl pt-2">
           <div className="space-y-4 sm:space-y-6">
             {/* Cookies & Privacy Section */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">
-                  {t("settings.cookies.title", "Cookies & Privacy")}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <h3 className="font-medium text-foreground">
-                      {t("settings.cookies.essential", "Essential Cookies")}
-                    </h3>
-                    <p className="text-muted-foreground text-sm">
-                      {t(
-                        "settings.cookies.essentialDesc",
-                        "Required for the site to function"
+            {hasAnalytics && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">
+                    {t("settings.cookies.title", "Cookies & Privacy")}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <h3 className="font-medium text-foreground">
+                        {t("settings.cookies.essential", "Essential Cookies")}
+                      </h3>
+                      <p className="text-muted-foreground text-sm">
+                        {t(
+                          "settings.cookies.essentialDesc",
+                          "Required for the site to function"
+                        )}
+                      </p>
+                    </div>
+                    <Switch
+                      aria-label={t(
+                        "settings.cookies.essential",
+                        "Essential Cookies"
                       )}
-                    </p>
+                      checked={cookies.essential}
+                      disabled
+                      onCheckedChange={() => handleCookieChange("essential")}
+                    />
                   </div>
-                  <Switch
-                    aria-label={t(
-                      "settings.cookies.essential",
-                      "Essential Cookies"
-                    )}
-                    checked={cookies.essential}
-                    disabled
-                    onCheckedChange={() => handleCookieChange("essential")}
-                  />
-                </div>
 
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <h3 className="font-medium text-foreground">
-                      {t("settings.cookies.analytics", "Analytics Cookies")}
-                    </h3>
-                    <p className="text-muted-foreground text-sm">
-                      {t(
-                        "settings.cookies.analyticsDesc",
-                        "Help us improve the site"
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <h3 className="font-medium text-foreground">
+                        {t("settings.cookies.analytics", "Analytics Cookies")}
+                      </h3>
+                      <p className="text-muted-foreground text-sm">
+                        {t(
+                          "settings.cookies.analyticsDesc",
+                          "Help us improve the site"
+                        )}
+                      </p>
+                    </div>
+                    <Switch
+                      aria-label={t(
+                        "settings.cookies.analytics",
+                        "Analytics Cookies"
                       )}
-                    </p>
+                      checked={cookies.analytics}
+                      onCheckedChange={() => handleCookieChange("analytics")}
+                    />
                   </div>
-                  <Switch
-                    aria-label={t(
-                      "settings.cookies.analytics",
-                      "Analytics Cookies"
-                    )}
-                    checked={cookies.analytics}
-                    onCheckedChange={() => handleCookieChange("analytics")}
-                  />
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            )}
 
             {/* Notifications Section */}
             {currentUser && (

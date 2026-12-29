@@ -9,6 +9,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { isFeatureEnabled } from "@/settings/features";
+import { printPage } from "@/utils/print-page";
 import {
   GROUPS,
   type Group,
@@ -175,7 +176,7 @@ const ChecklistPage: React.FC = () => {
               {t("counter", { done, total: items.length })}
             </p>
             <div className="flex flex-wrap gap-2 print:hidden">
-              <Button onClick={() => window.print()} variant="outline">
+              <Button onClick={() => void printPage()} variant="outline">
                 {t("print")}
               </Button>
               <Button

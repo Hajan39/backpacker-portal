@@ -16,8 +16,17 @@ import { PageHeader } from "@/components/common/page-header";
 import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
 import { CookiesPageSEO } from "@/components/seo/seo-wrapper";
 import { OPEN_COOKIE_SETTINGS } from "@/services/gdpr/gdpr-service";
-import { BROWSER_STORAGE } from "@/settings/browser-storage";
+import { APP_STORAGE, BROWSER_STORAGE } from "@/settings/browser-storage";
+import { hasAnalytics, isApp } from "@/settings/platform";
 import { generateId } from "@/utils/utils";
+
+/** The apps have no statistics, so nothing of Google is stored there. */
+const STORED = isApp
+  ? [
+      ...BROWSER_STORAGE.filter((i) => i.purpose !== "analytics"),
+      ...APP_STORAGE,
+    ]
+  : BROWSER_STORAGE;
 
 const CookiesPage: React.FC = () => {
   const { t } = useTranslation();
@@ -170,11 +179,13 @@ const CookiesPage: React.FC = () => {
                   },
                 ]}
               />
-              <div className="pt-4 text-center">
-                <Button onClick={manageCookies} size="lg">
-                  {t("cookies.management.button")}
-                </Button>
-              </div>
+              {hasAnalytics && (
+                <div className="pt-4 text-center">
+                  <Button onClick={manageCookies} size="lg">
+                    {t("cookies.management.button")}
+                  </Button>
+                </div>
+              )}
             </div>
           </ContentCard>
 
@@ -216,7 +227,7 @@ const CookiesPage: React.FC = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {BROWSER_STORAGE.map((item) => (
+                      {STORED.map((item) => (
                         <tr
                           className="border-border border-b"
                           key={item.purpose}

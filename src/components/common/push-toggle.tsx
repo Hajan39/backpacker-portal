@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Switch } from "@/components/ui/switch";
+import { usePushTexts } from "@/hooks/use-push-texts";
 import {
   disablePush,
   enablePush,
@@ -12,6 +13,7 @@ import { showError } from "@/utils/toast";
 /** Push on this device. Renders nothing where push cannot work. */
 export function PushToggle({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
+  const texts = usePushTexts();
   const [state, setState] = useState<PushState>("unavailable");
   const [busy, setBusy] = useState(false);
 
@@ -39,10 +41,7 @@ export function PushToggle({ className = "" }: { className?: string }) {
       "activity.push.iosHint",
       "On an iPhone, first add the site to your home screen."
     ),
-    blocked: t(
-      "activity.push.blocked",
-      "Notifications are blocked in your browser settings."
-    ),
+    blocked: texts.blocked,
     off: null,
     on: null,
   }[state];
@@ -54,11 +53,7 @@ export function PushToggle({ className = "" }: { className?: string }) {
           {t("activity.push.title", "Notifications on this device")}
         </h3>
         <p className="text-muted-foreground text-sm">
-          {hint ??
-            t(
-              "activity.push.description",
-              "Get a notification when someone makes an offer or writes to you, even when the site is closed."
-            )}
+          {hint ?? texts.description}
         </p>
       </div>
       {!hint && (

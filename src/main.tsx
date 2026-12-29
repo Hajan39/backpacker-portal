@@ -7,6 +7,7 @@ import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import "./index.css";
 import "./settings/i18n.ts";
+import { isApp, phone } from "@/settings/platform";
 import { initSentry } from "@/settings/sentry";
 import { installChunkReload } from "@/utils/chunk-reload";
 import { installWebMcp } from "@/utils/web-mcp";
@@ -19,10 +20,12 @@ initSentry();
 installChunkReload();
 
 // Tools for an assistant built into the browser.
-void installWebMcp();
+if (!isApp) {
+  void installWebMcp();
+}
 
 // Offline page and push notifications (public/sw.js). It caches no app files.
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
+if (import.meta.env.PROD && !isApp && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").catch((error: unknown) => {
       console.warn("Service worker registration failed:", error);
@@ -40,6 +43,10 @@ const router = createRouter({
     () => import("@/pages/not-found-page")
   ),
 });
+
+if (phone) {
+  phone.start().then(({ startApp }) => startApp(router));
+}
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {

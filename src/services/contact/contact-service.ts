@@ -1,3 +1,4 @@
+import { serverUrl } from "@/settings/platform";
 import { supabase } from "@/settings/supabase";
 import type { TablesInsert } from "@/types/database.types";
 
@@ -16,7 +17,7 @@ async function notifyByEmail(submissionId: string): Promise<void> {
   const {
     data: { session },
   } = await supabase.auth.getSession();
-  const response = await fetch("/api/send-email", {
+  const response = await fetch(serverUrl("/api/send-email"), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

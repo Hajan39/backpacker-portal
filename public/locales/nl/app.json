@@ -1,0 +1,17 @@
+{
+  "photo": {
+    "title": "Foto toevoegen",
+    "camera": "Foto maken",
+    "gallery": "Kiezen uit telefoon"
+  },
+  "push": {
+    "description": "Krijg een melding als iemand een bod doet of je een bericht stuurt, ook als de app dicht is.",
+    "blocked": "Meldingen staan uit in de instellingen van je telefoon."
+  },
+  "google": "Log je meestal in met Google? Kies hieronder “{{link}}” en stel een wachtwoord in voor hetzelfde e-mailadres.",
+  "refused": "De server heeft het verzoek van de app geweigerd. Probeer het later opnieuw of doe het op de website.",
+  "native": {
+    "camera": "Je kunt foto's maken voor je advertenties, profiel en verhalen.",
+    "location": "De kaart kan banen bij jou in de buurt tonen."
+  }
+}

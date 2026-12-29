@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { analyticsService } from "@/services/analytics/analytics-service";
+import { phone, siteHref } from "@/settings/platform";
 
 type ShareButtonProps = {
   title: string;
@@ -48,7 +49,7 @@ export function ShareButton({
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const baseUrl = url ?? window.location.href;
+  const baseUrl = url ?? siteHref();
   const campaign = `share_${contentType}`;
 
   const track = (method: string) => {
@@ -60,9 +61,12 @@ export function ShareButton({
   };
 
   const handleShare = async () => {
-    if (navigator.share) {
+    if (phone || navigator.share) {
       try {
-        await navigator.share({
+        const share = phone
+          ? (await phone.share()).sharePage
+          : navigator.share.bind(navigator);
+        await share({
           title,
           text,
           url: withUtm(baseUrl, "web_share", campaign),

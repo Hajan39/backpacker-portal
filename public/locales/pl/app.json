@@ -1,0 +1,17 @@
+{
+  "photo": {
+    "title": "Dodaj zdjęcie",
+    "camera": "Zrób zdjęcie",
+    "gallery": "Wybierz z telefonu"
+  },
+  "push": {
+    "description": "Dostawaj powiadomienia, gdy ktoś złoży ci ofertę lub do ciebie napisze, nawet gdy aplikacja jest zamknięta.",
+    "blocked": "Powiadomienia są wyłączone w ustawieniach telefonu."
+  },
+  "google": "Zwykle logujesz się przez Google? Wybierz poniżej „{{link}}” i ustaw hasło dla tego samego adresu e-mail.",
+  "refused": "Serwer odrzucił żądanie aplikacji. Spróbuj ponownie później albo zrób to na stronie.",
+  "native": {
+    "camera": "Możesz robić zdjęcia do ogłoszeń, profilu i relacji.",
+    "location": "Mapa może pokazać oferty pracy w pobliżu."
+  }
+}

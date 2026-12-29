@@ -1379,6 +1379,12 @@
         "data": "IP address and the part of the map you look at",
         "safeguards": "Nothing about your account is sent"
       },
+      "push": {
+        "title": "Google (Firebase) and Apple",
+        "purpose": "Notifications in the app for a phone, once you switch them on",
+        "data": "A token of the app on your phone and a sentence that you have news. Not who wrote to you or what",
+        "safeguards": "Only with your consent. We delete the token when you switch notifications off or sign out"
+      },
       "members": {
         "title": "Other members",
         "purpose": "What you publish or send to them",

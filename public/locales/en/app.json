@@ -1,0 +1,17 @@
+{
+  "photo": {
+    "title": "Add a photo",
+    "camera": "Take a photo",
+    "gallery": "Choose from the phone"
+  },
+  "push": {
+    "description": "Get a notification when someone makes an offer or writes to you, even when the app is closed.",
+    "blocked": "Notifications are turned off in the settings of the phone."
+  },
+  "google": "Do you usually sign in with Google? Choose “{{link}}” below and set a password for the same e-mail address.",
+  "refused": "The server refused the request from the app. Please try again in a while, or do it on the website.",
+  "native": {
+    "camera": "You can take photos for your adverts, profile and stories.",
+    "location": "The map can show jobs near you."
+  }
+}

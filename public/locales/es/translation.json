@@ -1376,6 +1376,12 @@
         "data": "Dirección IP y la parte del mapa que miras",
         "safeguards": "No se envía nada sobre tu cuenta"
       },
+      "push": {
+        "title": "Google (Firebase) y Apple",
+        "purpose": "Notificaciones en la aplicación para el teléfono, si las activas",
+        "data": "Un token de la aplicación en tu teléfono y una frase que dice que hay novedades. No quién te escribe ni qué",
+        "safeguards": "Solo con tu consentimiento. Borramos el token cuando desactivas las notificaciones o cierras la sesión"
+      },
       "members": {
         "title": "Otros miembros",
         "purpose": "Lo que publicas o les envías",
