@@ -23,6 +23,7 @@ them work, and what has to be set up by hand.
 | Push | Types and build, unit tests, side by side | `pre-push` |
 | Pull request | `check:ci`, unit tests with coverage, database, build, browser tests | `ci.yml` |
 | Pull request | Signed-in browser tests | `signed-in-tests.yml` |
+| Push to the branch of the apps, tag `app-v*` | Builds and starts the apps | `mobile.yml` |
 
 A check that passed for exactly the same content does not run again before a push.
 The results are in `node_modules/.cache/checks`.

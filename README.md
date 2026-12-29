@@ -21,6 +21,8 @@ Production: <https://www.backpackerportal.com>.
   as shop help or office work; `isWorthASearchResult` in `api/_jobs.ts` decides.
 - **GitHub Actions**: job import, cleanup, database migrations, schema
   backup and CI.
+- **Apps** for Android and iOS: the same pages in Capacitor, see
+  [docs/mobile-app.md](docs/mobile-app.md).
 - **Static data**: city lists per country in `public/data/cities/`.
 
 ## Prerequisites
