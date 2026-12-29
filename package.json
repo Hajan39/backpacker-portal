@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:app": "vite build --mode app",
+    "app:screens": "playwright test --config playwright.screens.config.ts",
     "app:sync": "npm run build:app && cap sync",
     "preview": "vite preview",
     "prerender": "node scripts/prerender/prerender.mjs",
