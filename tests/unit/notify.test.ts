@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { notificationTexts } from "../../api/_notification-texts";
-import { sendPush, vapidHeader } from "../../api/_push";
+import { createPushKeys } from "../../src/utils/push-keys";
+import { isPair, sendPush, vapidHeader } from "../../api/_push";
 import handler from "../../api/notify";
 import { collectNotificationTexts } from "../../scripts/build/notification-texts.mjs";
 
@@ -337,6 +338,14 @@ describe("push", () => {
       },
     };
   }
+
+  it("knows two keys that belong together", async () => {
+    const [one, other] = await Promise.all([createPushKeys(), createPushKeys()]);
+    expect(await isPair(one.publicKey, one.privateKey)).toBe(true);
+    expect(await isPair(one.publicKey, other.privateKey)).toBe(false);
+    expect(await isPair(one.publicKey, "nonsense")).toBe(false);
+    expect(await isPair(one.publicKey, undefined)).toBe(false);
+  });
 
   it("signs for the push service that will receive it", async () => {
     const { vapid, verifyKey } = await newVapid();

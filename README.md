@@ -88,9 +88,10 @@ puts the templates and subjects into production and needs the secret
 `SUPABASE_ACCESS_TOKEN`, a token of Supabase that may change the Auth settings of
 this project. Give it a short life and remove it afterwards.
 
-Create the push key pair once with `npx web-push generate-vapid-keys` and put
-both halves straight into Vercel. A new pair silently ends every existing push
-subscription.
+Create the push key pair once with the button in `/admin/setup` or with
+`npx web-push generate-vapid-keys`, and put both halves straight into the variables
+of the host. After a new pair each browser subscribes again when its member next
+opens the site; until then it gets no push.
 
 `VERCEL_GIT_COMMIT_SHA` is provided by Vercel and becomes the Sentry release.
 

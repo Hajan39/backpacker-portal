@@ -7,6 +7,7 @@ import { useUser } from "@/contexts/user/user-context";
 import { useNotifications } from "@/hooks/use-notifications";
 import { authService } from "@/services/auth/auth-service";
 import { saveContactLanguage } from "@/services/notifications/notifications-service";
+import { renewPush } from "@/services/notifications/push-service";
 import { supabase } from "@/settings/supabase";
 
 // What another member's action can change on the page that is open now.
@@ -58,6 +59,12 @@ export function NotificationsSync() {
       void supabase.removeChannel(channel);
     };
   }, [userId, queryClient]);
+
+  useEffect(() => {
+    if (userId) {
+      renewPush().catch(console.warn);
+    }
+  }, [userId]);
 
   // On the first sign-in the profile row appears a moment later.
   const memberId = profile?.id === userId ? userId : undefined;
