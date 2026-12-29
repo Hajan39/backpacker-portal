@@ -71,7 +71,8 @@ inside_the_bars() {
   first=$(sort -n "$screens/buttons.txt" | head -1 | cut -d' ' -f1)
   last=$(sort -k2 -n "$screens/buttons.txt" | tail -1 | cut -d' ' -f2)
   echo "screen $size, bars end at $top and start at $bottom, buttons from $first to $last"
-  if [ "$first" -lt "$top" ] || [ "$last" -gt "$bottom" ]; then
+  # The page counts in units of 2.625 pixels here, so an edge may be off by one unit.
+  if [ "$first" -lt $((top - 3)) ] || [ "$last" -gt $((bottom + 3)) ]; then
     echo "Something to tap lies under the bars of the system" >&2
     exit 1
   fi
