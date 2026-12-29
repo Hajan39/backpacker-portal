@@ -18,6 +18,7 @@
   "include": [
     "api/**/*.ts",
     "middleware.ts",
+    "server/**/*.ts",
     "src/services/admin/setup-state.ts",
     "src/services/admin/mail-types.ts"
   ]

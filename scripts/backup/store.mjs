@@ -1,22 +1,21 @@
 // Which backups to keep, and how a new one gets to the store. The store itself
-// comes from blob.mjs, so that this can be tested without one.
+// comes from remote.mjs, so that this can be tested without one.
 import { createHash } from "node:crypto";
 
-export const PREFIX = "backups/";
-const NAME = /^backups\/\d{8}T\d{6}Z\.tar\.age$/;
+const NAME = /^\d{8}T\d{6}Z\.tar\.age$/;
 
 export const LIMITS = {
   /** The newest ones, the new one included. */
   keep: 3,
   /**
-   * The free plan of Vercel has 1 GB, and whoever exceeds it cannot reach their
-   * files for 30 days. That must not happen to backups, so it stops before.
+   * The websites share the space of the host. Backups must not fill it, so it
+   * stops before.
    */
-  maxTotal: 800_000_000,
+  maxTotal: 2_000_000_000,
 };
 
 export const nameFor = (time) =>
-  `${PREFIX}${time.toISOString().replace(/[-:]|\.\d+/g, "")}.tar.age`;
+  `${time.toISOString().replace(/[-:]|\.\d+/g, "")}.tar.age`;
 
 /** The backups that go once a new one of this size is safe. */
 export function outdated(stored, size, limits = LIMITS) {
@@ -28,8 +27,8 @@ export function outdated(stored, size, limits = LIMITS) {
     );
   }
   return stored
-    .map(({ pathname }) => pathname)
-    .filter((pathname) => NAME.test(pathname))
+    .map(({ name }) => name)
+    .filter((name) => NAME.test(name))
     .sort()
     .reverse()
     .slice(limits.keep - 1);

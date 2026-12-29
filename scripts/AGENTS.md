@@ -1,8 +1,7 @@
 # scripts: import, backup, build
 
-- `scripts/job-scrapers`, `scripts/backpackerboard-scraper` and `scripts/backup`
-  have their own `package.json`. Install there with `npm ci`. Shared code is in
-  `scripts/shared`.
+- `scripts/job-scrapers` and `scripts/backpackerboard-scraper` have their own
+  `package.json`. Install there with `npm ci`. Shared code is in `scripts/shared`.
 - Never run an import, a clean-up or a restore against production by hand. The
   workflows in `.github/workflows` do that with their own secrets.
 - Try an import with `--dry-run`, which writes nothing:

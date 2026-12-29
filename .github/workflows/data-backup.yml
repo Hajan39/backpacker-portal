@@ -1,8 +1,8 @@
 name: Data Backup
 
 # Rows, accounts and files, encrypted for a key that GitHub does not have and
-# sent to a private store of Vercel Blob. Off until the owner has set it up (README, "Backup
-# and restore"). Nothing goes to artifacts: anybody can download those.
+# sent to the hosting of the owner. Off until the owner has set it up (README,
+# "Backup and restore"). Nothing goes to artifacts: anybody can download those.
 on:
   schedule:
     - cron: "41 1 * * *" # every day at 01:41 UTC, before the import
@@ -23,30 +23,32 @@ jobs:
     timeout-minutes: 45
     env:
       AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
-      BACKUP_BLOB_TOKEN: ${{ secrets.BACKUP_BLOB_TOKEN }}
+      BACKUP_SSH_ADDRESS: ${{ secrets.BACKUP_SSH_ADDRESS }}
+      BACKUP_SSH_KEY: ${{ secrets.BACKUP_SSH_KEY }}
+      BACKUP_SSH_KNOWN_HOSTS: ${{ secrets.BACKUP_SSH_KNOWN_HOSTS }}
     steps:
       - name: Is it set up?
         id: setup
         run: |
           missing=0
-          for name in AGE_RECIPIENT BACKUP_BLOB_TOKEN; do
+          for name in AGE_RECIPIENT BACKUP_SSH_ADDRESS BACKUP_SSH_KEY BACKUP_SSH_KNOWN_HOSTS; do
             [ -n "${!name}" ] || missing=$((missing + 1))
           done
-          if [ "$missing" = 2 ]; then
+          if [ "$missing" = 4 ]; then
             echo "::warning::Data is NOT backed up: the destination is not set up yet."
             {
               echo "## Encrypted data backup"
               echo
               echo "**Not set up: no backup was created.**"
               echo
-              echo 'Set the variable `BACKUP_AGE_RECIPIENT` and the secret `BACKUP_BLOB_TOKEN` (see README, "Setting it up").'
+              echo 'Set the variable `BACKUP_AGE_RECIPIENT` and the three secrets `BACKUP_SSH_...` (see README, "Setting it up").'
             } >>"$GITHUB_STEP_SUMMARY"
           elif [ "$missing" != 0 ]; then
-            echo "::error::One of the two backup settings is missing."
+            echo "::error::$missing of the four backup settings are missing."
             {
               echo "## Encrypted data backup"
               echo
-              echo "**Failed: one of the two settings is missing. No backup was created.**"
+              echo "**Failed: some of the four settings are missing. No backup was created.**"
             } >>"$GITHUB_STEP_SUMMARY"
             exit 1
           else
@@ -63,9 +65,7 @@ jobs:
 
       - name: Install tools
         if: steps.setup.outputs.ready
-        run: |
-          scripts/backup/install-tools.sh
-          npm ci --prefix scripts/backup --ignore-scripts
+        run: scripts/backup/install-tools.sh
 
       - name: Back up
         if: steps.setup.outputs.ready
@@ -74,7 +74,7 @@ jobs:
           DB_URL=$(printf '%s' "$DB_URL" | tr -d '\r\n')
           export DB_URL
           scripts/backup/create.sh "$RUNNER_TEMP/backup.tar.age"
-          node scripts/backup/blob.mjs store "$RUNNER_TEMP/backup.tar.age"
+          node scripts/backup/remote.mjs store "$RUNNER_TEMP/backup.tar.age"
         env:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           PGSSLMODE: require

@@ -31,6 +31,7 @@ Ultracite, Vitest 5, Playwright 1.
 | --- | --- |
 | `src/` | The browser app |
 | `api/`, `middleware.ts` | Vercel functions and middleware |
+| `server/` | The same functions and pages on another host, see [docs/hosting.md](docs/hosting.md) |
 | `supabase/migrations/` | The only place where the database changes |
 | `android/`, `ios/`, `store/` | The apps around the same pages, see [docs/mobile-app.md](docs/mobile-app.md) |
 | `public/locales/` | Texts in 16 languages |
@@ -51,9 +52,9 @@ Ultracite, Vitest 5, Playwright 1.
 | `npx vitest run tests/unit/mail.test.ts` | One unit test file |
 | `npm run test:coverage` | Unit tests with the limits for coverage |
 | `npm run test:e2e`, `npm run test:e2e:ui` | Browser tests on a build, backend mocked |
-| `npm run build` | Types and production build |
 | `npm run build:app`, `npm run app:sync` | Pages for the apps; and copied into `android/` and `ios/` |
 | `npm run test:e2e:app` | Browser tests on the build for the apps, phone mocked |
+| `npm run build`, `npm run build:server` | Types and production build, the second one with `server/` |
 | `npm run check` | Lint, format, types and unit tests. **Run it before you finish** |
 | `npm run verify` | `check`, order of migrations, build and browser tests |
 | `npm run db:start`, `npm run db:reset`, `npm run db:stop` | Local database in Docker, without data |

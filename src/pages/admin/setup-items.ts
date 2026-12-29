@@ -190,10 +190,11 @@ export const setupItems = (
     ...backup(state, now),
     why: "Bez nich by se po chybě nebo smazání databáze nedaly obnovit účty, inzeráty ani zprávy.",
     steps: [
-      "Ve Vercelu založte v části Storage úložiště Blob s přístupem Private, jen pro zálohy. Nechte si vytvořit token pro čtení a zápis.",
       "Na svém počítači spusťte age-keygen -o backup-key.txt. Soubor uložte do správce hesel a ještě na druhé místo. Bez něj zálohu nikdo neotevře.",
-      "Na GitHubu přidejte proměnnou BACKUP_AGE_RECIPIENT (řádek začínající age1) a tajný údaj BACKUP_BLOB_TOKEN (token z prvního kroku).",
-      "V Actions spusťte ručně Data Backup a zkontrolujte, že v úložišti přibyl soubor.",
+      "V hPanelu v části Advanced → SSH Access zapněte SSH, nastavte heslo a opište uživatele, adresu a port.",
+      "Na počítači spusťte scripts/backup/setup-store.sh uživatel@adresa:port. Skript připraví složku a klíč, který umí jen zálohy.",
+      "Na GitHubu přidejte proměnnou BACKUP_AGE_RECIPIENT (řádek začínající age1) a tajné údaje BACKUP_SSH_ADDRESS, BACKUP_SSH_KEY a BACKUP_SSH_KNOWN_HOSTS, které skript vypíše. Složku backup-store pak smažte.",
+      "V Actions spusťte ručně Data Backup a zkontrolujte, že ve složce backups v hPanelu přibyl soubor.",
       "Vyzkoušejte obnovu do prázdného projektu podle README a uzavřete úkol #30.",
     ],
     links: [

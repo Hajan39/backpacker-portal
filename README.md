@@ -131,7 +131,7 @@ themselves.
 | `npm run db:start` | Local database in Docker, without data; see [docs/development-standard.md](docs/development-standard.md) |
 | `npm run test:e2e:signed-in` | Sign-in, jobs, messages, sales and feedback on a local Supabase (`scripts/e2e/start-supabase.sh`; runs in CI) |
 
-The importers and the backup have their own `package.json`.
+The importers have their own `package.json`.
 
 The rules for changing the code are in [AGENTS.md](AGENTS.md).
 
@@ -150,6 +150,8 @@ in `vercel.json`. To look at one of them on a phone, add its name there with `tr
 - If the ledger table is missing, the workflow stops. Run it manually with
   `baseline_through` set to the last file already present in the database, then
   run it again. Choose the branch `main`; on any other the job is skipped.
+
+To run the site on another host than Vercel, see [docs/hosting.md](docs/hosting.md).
 
 The two deployments are independent, so keep schema changes compatible with the
 previous app version.
@@ -230,32 +232,36 @@ private one is never on GitHub.
 | Not in it | Settings of the Supabase project (sign-in providers, e-mail texts, keys), secrets of GitHub and Vercel, linked second factors. Members sign in again |
 | Lost at worst | One day |
 | Kept | The newest three. Damage nobody notices for three days is then in all of them |
-| Space | The script stops at 800 MB, so one backup may have about 200 MB. The free 1 GB of Vercel must not be exceeded, or the files cannot be reached for 30 days |
+| Where | In `~/backups` of the owner's hosting at Hostinger, outside the public folders and apart from Supabase |
+| Space | The script stops at 2 GB, so that backups never fill the space of the websites |
+| The key on GitHub | Can only list, store, read and remove backups. It opens no shell and no other file, see `scripts/backup/gate.sh` |
 | When it fails | GitHub e-mails whoever last changed the schedule; the runs are under Actions → Data Backup |
 
 #### Setting it up
 
-1. In Vercel under Storage → Create → Blob make a new store with **Private**
-   access, only for backups; if a region is offered, one in the EU. Have it add a
-   read-write token and copy that token.
-2. On your own computer run `age-keygen -o backup-key.txt`
+1. On your own computer run `age-keygen -o backup-key.txt`
    ([age](https://github.com/FiloSottile/age)). Keep the file in the password
    manager and in a second place. **Without it no backup can be opened.**
-3. In GitHub under Settings → Secrets and variables → Actions add the variable
-   `BACKUP_AGE_RECIPIENT` (the line `age1...`, which is public) and the secret
-   `BACKUP_BLOB_TOKEN` (the token from step 1).
-4. Start Actions → Data Backup by hand and check that a file arrived.
+2. In hPanel under Advanced → SSH Access switch SSH on, set a password and note the
+   user, the address and the port.
+3. On your own computer, on Windows in Git Bash, run
+   `scripts/backup/setup-store.sh user@address:port` and type the password. It
+   prepares the folder and a key for backups alone.
+4. In GitHub under Settings → Secrets and variables → Actions add the variable
+   `BACKUP_AGE_RECIPIENT` (the line `age1...`, which is public) and the secrets the
+   script names: `BACKUP_SSH_ADDRESS`, `BACKUP_SSH_KEY`, `BACKUP_SSH_KNOWN_HOSTS`.
+   Then delete the folder `backup-store`.
+5. Start Actions → Data Backup by hand and check that a file arrived.
 
 #### Restoring
 
-Only into a **new, empty** Supabase project or a local stack; the script refuses
+Download the newest file from the folder `backups` in the file manager of hPanel.
+
+Restore only into a **new, empty** Supabase project or a local stack; the script refuses
 anything else. With `DB_URL`, `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` of
 the target in the environment, and `pg_restore` 17, `age` and Node 22 installed:
 
 ```bash
-npm ci --prefix scripts/backup
-node scripts/backup/blob.mjs list      # needs BACKUP_BLOB_TOKEN
-node scripts/backup/blob.mjs download backups/20270101T014100Z.tar.age 20270101T014100Z.tar.age
 scripts/backup/restore.sh 20270101T014100Z.tar.age backup-key.txt
 ```
 

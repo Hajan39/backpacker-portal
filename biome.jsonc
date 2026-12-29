@@ -18,6 +18,7 @@
       "!dist-app",
       "!android",
       "!ios",
+      "!dist-server",
       "!coverage",
       "!playwright-report",
       "!test-results",

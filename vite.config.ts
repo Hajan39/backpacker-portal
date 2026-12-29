@@ -35,6 +35,7 @@ export default defineConfig(({ mode }) => ({
       "**/dist-app/**",
       "android/**",
       "ios/**",
+      "**/dist-server/**",
       "**/tests/e2e/**",
       "**/.claude/**",
       "**/*.spec.ts",

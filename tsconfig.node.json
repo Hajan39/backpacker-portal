@@ -16,6 +16,7 @@
   "include": [
     "vite.config.ts",
     "capacitor.config.ts",
+    "vite.server.config.ts",
     "scripts/build",
     "api/_jobs.ts",
     "api/_seo.ts",

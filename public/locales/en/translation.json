@@ -1337,10 +1337,10 @@
         "title": "Legal Requirements"
       },
       "backups": {
-        "title": "Backups (Vercel)",
+        "title": "Backups (Hostinger)",
         "purpose": "To be able to restore the site if data is lost or damaged",
         "data": "A daily encrypted copy of the database, accounts and uploaded photos",
-        "safeguards": "Encrypted before it is sent, in private storage. Vercel stores the copy but has no key to read it. We use it only for restoring."
+        "safeguards": "Encrypted before it is sent, in private storage. Hostinger stores the copy but has no key to read it. We use it only for restoring."
       },
       "serviceProviders": {
         "data": "What you enter on the site, IP address",
