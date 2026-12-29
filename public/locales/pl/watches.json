@@ -6,9 +6,10 @@
     "hint": "Wypełnij co najmniej jedno pole.",
     "search": "Szukane słowa",
     "category": "Kategoria",
+    "minPrice": "Najniższa cena",
     "maxPrice": "Najwyższa cena",
     "currency": "Waluta",
-    "currencyNote": "Przy najwyższej cenie pasują tylko ogłoszenia z ceną w tej samej walucie.",
+    "currencyNote": "Po podaniu ceny pasują tylko ogłoszenia w tej samej walucie.",
     "place": "Miasto lub kraj",
     "submit": "Utwórz powiadomienie",
     "kind": "Czego szukasz?",
@@ -36,14 +37,14 @@
   "button": {
     "create": "Powiadamiaj mnie o nowych",
     "created": "Gotowe. Damy znać o nowych ogłoszeniach.",
-    "manage": "Zarządzaj powiadomieniami",
-    "leftOut": "Stan i najniższa cena nie są częścią powiadomienia."
+    "manage": "Zarządzaj powiadomieniami"
   },
   "summary": {
     "search": "„{{search}}”",
     "price": "do {{price}}",
     "place": "miejsce: {{place}}",
-    "priceDay": "do {{price}} za dzień"
+    "priceDay": "do {{price}} za dzień",
+    "priceFrom": "od {{price}}"
   },
   "error": {
     "empty": "Wypełnij co najmniej jedno pole.",

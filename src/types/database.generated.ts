@@ -1621,6 +1621,7 @@ export type Database = {
           armed_at: string;
           category: string | null;
           checked_at: string;
+          condition: string | null;
           country: string | null;
           created_at: string;
           currency: string | null;
@@ -1631,6 +1632,7 @@ export type Database = {
           kind: string;
           last_used_at: string | null;
           max_price: number | null;
+          min_price: number | null;
           name: string | null;
           owner_id: string;
           paused_at: string | null;
@@ -1644,6 +1646,7 @@ export type Database = {
           armed_at?: string;
           category?: string | null;
           checked_at?: string;
+          condition?: string | null;
           country?: string | null;
           created_at?: string;
           currency?: string | null;
@@ -1654,6 +1657,7 @@ export type Database = {
           kind?: string;
           last_used_at?: string | null;
           max_price?: number | null;
+          min_price?: number | null;
           name?: string | null;
           owner_id: string;
           paused_at?: string | null;
@@ -1666,6 +1670,7 @@ export type Database = {
           armed_at?: string;
           category?: string | null;
           checked_at?: string;
+          condition?: string | null;
           country?: string | null;
           created_at?: string;
           currency?: string | null;
@@ -1676,6 +1681,7 @@ export type Database = {
           kind?: string;
           last_used_at?: string | null;
           max_price?: number | null;
+          min_price?: number | null;
           name?: string | null;
           owner_id?: string;
           paused_at?: string | null;
@@ -4159,6 +4165,7 @@ export type Database = {
           language: string;
           link: string;
           params: Json;
+          preview: Json;
           unsubscribe_token: string;
         }[];
       };

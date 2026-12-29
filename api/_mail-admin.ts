@@ -10,6 +10,7 @@ import {
   type SignInKind,
   signInLetter,
 } from "./_mail-letters.js";
+import type { MatchPreview } from "./_match-preview.js";
 import { database, memberOf } from "./_member.js";
 import {
   notificationKinds,
@@ -37,6 +38,40 @@ const MAX_TEXT = 600;
 const EMAIL_RE = /^[^\s@,;<>"]{1,64}@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/;
 const NOBODY = "00000000-0000-4000-8000-000000000000";
 
+const EXAMPLE_ADVERT: MatchPreview = {
+  watch: "Campervan",
+  photo: `${SITE}/icons/icon-512.png`,
+  condition: "good",
+  place: "Perth, Australia",
+  text: "Two beds, a gas cooker and a fridge. New tyres in May, serviced every 10,000 km. We fly home in March and can hand it over anywhere around Perth.",
+};
+/** What the e-mails about saved searches show of a match. */
+const EXAMPLE_PREVIEWS: Record<string, MatchPreview> = {
+  listing_match: EXAMPLE_ADVERT,
+  rental_match: EXAMPLE_ADVERT,
+  ride_match: {
+    watch: "Perth",
+    date: "2027-03-14",
+    time: "08:30",
+    text: "Two seats, one stop on the way.",
+  },
+  job_match: {
+    jobs: [
+      {
+        id: NOBODY,
+        title: "Apple picker",
+        company: "Orchard Farm",
+        location: "Hastings",
+      },
+      {
+        id: NOBODY,
+        title: "Vineyard worker",
+        company: "Hill Estate",
+        location: "Blenheim",
+      },
+    ],
+  },
+};
 const SIGN_IN: SignInKind[] = ["confirmation", "recovery", "email_change"];
 const MAILS: { id: string; group: MailGroup; names: string[] }[] = [
   ...SIGN_IN.map((kind) => ({
@@ -69,7 +104,15 @@ const MAILS: { id: string; group: MailGroup; names: string[] }[] = [
   ...notificationKinds.map((kind) => ({
     id: kind,
     group: "notice" as const,
-    names: [kind, "open", "reason", "stop"],
+    names: [
+      kind,
+      ...(Object.hasOwn(EXAMPLE_PREVIEWS, kind) && kind !== "job_match"
+        ? ["digest_search"]
+        : []),
+      "open",
+      "reason",
+      "stop",
+    ],
   })),
 ];
 
@@ -134,6 +177,7 @@ function compose(id: string, to: string, language: string, texts: Texts): Mail {
       language,
       unsubscribe_token: NOBODY,
       endpoints: [],
+      preview: EXAMPLE_PREVIEWS[id],
     },
     texts
   );

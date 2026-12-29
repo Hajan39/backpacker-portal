@@ -6,9 +6,10 @@
     "hint": "Vul minstens één veld in.",
     "search": "Zoekwoorden",
     "category": "Categorie",
+    "minPrice": "Laagste prijs",
     "maxPrice": "Hoogste prijs",
     "currency": "Valuta",
-    "currencyNote": "Met een hoogste prijs komen alleen advertenties met een prijs in dezelfde valuta in aanmerking.",
+    "currencyNote": "Met een prijs komen alleen advertenties in dezelfde valuta in aanmerking.",
     "place": "Stad of land",
     "submit": "Melding maken",
     "kind": "Wat zoek je?",
@@ -36,14 +37,14 @@
   "button": {
     "create": "Meld me nieuwe advertenties",
     "created": "Klaar. Je hoort het als er iets nieuws is.",
-    "manage": "Meldingen beheren",
-    "leftOut": "Staat en laagste prijs horen niet bij de melding."
+    "manage": "Meldingen beheren"
   },
   "summary": {
     "search": "“{{search}}”",
     "price": "tot {{price}}",
     "place": "plaats: {{place}}",
-    "priceDay": "tot {{price}} per dag"
+    "priceDay": "tot {{price}} per dag",
+    "priceFrom": "vanaf {{price}}"
   },
   "error": {
     "empty": "Vul minstens één veld in.",

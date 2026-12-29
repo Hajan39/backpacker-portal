@@ -6,9 +6,10 @@
     "hint": "Fülle mindestens ein Feld aus.",
     "search": "Suchbegriffe",
     "category": "Kategorie",
+    "minPrice": "Mindestpreis",
     "maxPrice": "Höchstpreis",
     "currency": "Währung",
-    "currencyNote": "Mit einem Höchstpreis passen nur Anzeigen mit einem Preis in derselben Währung.",
+    "currencyNote": "Mit einem Preis passen nur Anzeigen in derselben Währung.",
     "place": "Stadt oder Land",
     "submit": "Benachrichtigung erstellen",
     "kind": "Was suchst du?",
@@ -36,14 +37,14 @@
   "button": {
     "create": "Über neue Angebote informieren",
     "created": "Erledigt. Du erfährst von neuen Angeboten.",
-    "manage": "Benachrichtigungen verwalten",
-    "leftOut": "Zustand und Mindestpreis gehören nicht zur Benachrichtigung."
+    "manage": "Benachrichtigungen verwalten"
   },
   "summary": {
     "search": "„{{search}}“",
     "price": "bis {{price}}",
     "place": "Ort: {{place}}",
-    "priceDay": "bis {{price}} pro Tag"
+    "priceDay": "bis {{price}} pro Tag",
+    "priceFrom": "ab {{price}}"
   },
   "error": {
     "empty": "Fülle mindestens ein Feld aus.",

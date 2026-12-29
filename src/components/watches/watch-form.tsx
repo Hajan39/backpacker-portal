@@ -27,14 +27,17 @@ import {
   type WatchError,
 } from "@/services/watches/watches-service";
 import type { JobPerk } from "@/types/jobs";
-import { LISTING_CATEGORIES } from "@/types/listings";
+import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 import { JOB_CATEGORIES } from "@/utils/constants";
+import { getListingConditionLabel } from "@/utils/listing-labels";
 import { earliestToday } from "@/utils/local-date";
 
 const EMPTY = {
   name: "",
   search: "",
   category: "",
+  condition: "",
+  minPrice: "",
   maxPrice: "",
   currency: "CZK",
   place: "",
@@ -51,6 +54,8 @@ const valuesOf = (watch: ListingWatch): Values => ({
   name: watch.name ?? "",
   search: watch.search ?? "",
   category: watch.category ?? "",
+  condition: watch.condition ?? "",
+  minPrice: String(watch.min_price ?? ""),
   maxPrice: String(watch.max_price ?? ""),
   currency: watch.currency ?? "CZK",
   place: watch.place ?? "",
@@ -73,6 +78,7 @@ function ThingFields({
   kind,
 }: FieldsProps & { kind: "listing" | "rental" }) {
   const { t } = useTranslation(["watches", "translation"]);
+  const { t: shared } = useTranslation();
   const id = useId();
   return (
     <>
@@ -82,23 +88,44 @@ function ThingFields({
         onChange={(search) => set({ search })}
         value={values.search}
       />
-      <FilterSelect
-        id={`${id}-category`}
-        label={t("watches:form.category")}
-        onChange={(category) => set({ category })}
-        options={Object.values(LISTING_CATEGORIES)
-          // Vehicles are not lent here.
-          .filter((value) => kind === "listing" || value !== "vehicle")
-          .map((value) => ({ value, label: t(categoryKey(value)) }))}
-        value={values.category}
-      />
-      <FilterInput
-        id={`${id}-price`}
-        label={t("watches:form.maxPrice")}
-        onChange={(maxPrice) => set({ maxPrice })}
-        type="number"
-        value={values.maxPrice}
-      />
+      <div className="grid grid-cols-2 items-end gap-3 sm:col-span-2 sm:gap-4">
+        <FilterSelect
+          id={`${id}-category`}
+          label={t("watches:form.category")}
+          onChange={(category) => set({ category })}
+          options={Object.values(LISTING_CATEGORIES)
+            // Vehicles are not lent here.
+            .filter((value) => kind === "listing" || value !== "vehicle")
+            .map((value) => ({ value, label: t(categoryKey(value)) }))}
+          value={values.category}
+        />
+        <FilterSelect
+          id={`${id}-condition`}
+          label={t("translation:listings.filters.condition")}
+          onChange={(condition) => set({ condition })}
+          options={Object.values(LISTING_CONDITION).map((value) => ({
+            value,
+            label: getListingConditionLabel(shared, value),
+          }))}
+          value={values.condition}
+        />
+      </div>
+      <div className="grid grid-cols-2 items-end gap-3 sm:col-span-2 sm:gap-4">
+        <FilterInput
+          id={`${id}-min-price`}
+          label={t("watches:form.minPrice")}
+          onChange={(minPrice) => set({ minPrice })}
+          type="number"
+          value={values.minPrice}
+        />
+        <FilterInput
+          id={`${id}-price`}
+          label={t("watches:form.maxPrice")}
+          onChange={(maxPrice) => set({ maxPrice })}
+          type="number"
+          value={values.maxPrice}
+        />
+      </div>
       <CurrencySelect
         className="min-w-0 [&_button]:min-h-11"
         label={t("watches:form.currency")}
@@ -106,7 +133,6 @@ function ThingFields({
         value={values.currency as "CZK"}
       />
       <FilterInput
-        className="sm:col-span-2"
         id={`${id}-place`}
         label={t("watches:form.place")}
         onChange={(place) => set({ place })}
@@ -246,6 +272,7 @@ export function WatchForm({ ownerId, watch, full, onSaved }: WatchFormProps) {
     const criteria = toWatchCriteria({
       kind,
       ...values,
+      minPrice: Number(values.minPrice),
       maxPrice: Number(values.maxPrice),
     });
     if (criteria) {

@@ -419,7 +419,6 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
                 searchQuery,
                 forRent ? "rental" : "listing"
               )}
-              leftOut={Boolean(filters.condition || filters.min_price)}
             />
           )
         }

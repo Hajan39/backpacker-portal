@@ -3,6 +3,7 @@ import { escapeHtml } from "./_jobs.js";
 import { type Mail, mailService, sendMails } from "./_mail.js";
 import { mailDocument, mailLink } from "./_mail-design.js";
 import { fill, mailTexts } from "./_mail-texts.js";
+import { type MatchPreview, matchBody } from "./_match-preview.js";
 import type { Texts } from "./_notification-texts.js";
 import { sendPush, type Vapid } from "./_push.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
@@ -47,6 +48,8 @@ export type Notification = {
   language: string;
   unsubscribe_token: string;
   endpoints: string[];
+  /** A part of what a saved search found. Missing for everything else. */
+  preview?: MatchPreview | null;
 };
 
 type Env = {
@@ -135,6 +138,9 @@ function mailHtml(texts: Texts, text: string, item: Notification): string {
   return mailDocument({
     language: escapeHtml(item.language),
     title: escapeHtml(text),
+    body: item.preview
+      ? matchBody(item.preview, texts, item.language, item.link)
+      : "",
     action: {
       label: escapeHtml(texts.open),
       url: escapeHtml(SITE + item.link),

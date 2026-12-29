@@ -10,6 +10,8 @@ const nothing = {
   kind: "listing",
   search: null,
   category: null,
+  condition: null,
+  min_price: null,
   max_price: null,
   currency: null,
   place: null,
@@ -52,6 +54,24 @@ describe("toWatchCriteria", () => {
 });
 
 describe("watchFromFilters", () => {
+  it("follows the condition and the lowest price too", () => {
+    expect(
+      watchFromFilters({ condition: "good", min_price: 100, currency: "EUR" }, "")
+    ).toEqual({
+      ...nothing,
+      condition: "good",
+      min_price: 100,
+      currency: "EUR",
+    });
+    expect(watchFromFilters({ condition: "broken" }, "")).toBeNull();
+  });
+
+  it("turns prices around that were typed the wrong way", () => {
+    expect(
+      watchFromFilters({ min_price: 500, max_price: 100 }, "")
+    ).toMatchObject({ min_price: 100, max_price: 500 });
+  });
+
   it("takes the search, category, highest price and place", () => {
     expect(
       watchFromFilters(
@@ -68,13 +88,8 @@ describe("watchFromFilters", () => {
     });
   });
 
-  it("has nothing to follow with other filters only", () => {
-    expect(
-      watchFromFilters(
-        { condition: "good", min_price: 100, currency: "EUR" },
-        ""
-      )
-    ).toBeNull();
+  it("has nothing to follow with a currency only", () => {
+    expect(watchFromFilters({ currency: "EUR" }, "")).toBeNull();
   });
 });
 

@@ -96,6 +96,56 @@ describe("api/notify", () => {
     expect(mail.headers["List-Unsubscribe"]).toContain(`member=${TOKEN}`);
   });
 
+  it("shows a part of the advert a saved search found, escaped", async () => {
+    const photo = "https://db.test/storage/v1/object/public/listings/a/b.jpg";
+    const text = `Two beds <script>\n${"and a cooker ".repeat(40)}`;
+    const preview = {
+      ...{ photo, text, condition: "good", place: "Perth, Australia" },
+      watch: 'Van "A"',
+    };
+    const match = { ...item, kind: "listing_match", language: "cs" };
+    serve([
+      { ...match, preview },
+      { ...match, preview: { photo: "https://elsewhere.test/count.gif" } },
+      { ...match, preview: null },
+    ]);
+    await cron();
+    const [first, second, third] = JSON.parse(
+      calls("api.resend.com")[0][1].body
+    );
+    expect(first.html).toContain(photo);
+    expect(first.html).toContain("Perth, Australia · Dobrý");
+    expect(first.html).toContain("Two beds &lt;script&gt; and a cooker");
+    expect(first.html).toContain("cooker…");
+    expect(first.html).toContain("Vaše hledání: Van &quot;A&quot;");
+    expect(first.html).toContain("/me/watches");
+    expect(second.html).not.toContain("elsewhere.test");
+    expect(third.html).toContain(notificationTexts.cs.open);
+  });
+
+  it("lists the jobs a saved search found, and when a ride leaves", async () => {
+    const job = { id: "7", title: "Picker", company: "Farm & Co", location: null };
+    serve([
+      {
+        ...item,
+        kind: "job_match",
+        params: { title: "Farm work", total: 1 },
+        preview: { jobs: [job] },
+      },
+      {
+        ...item,
+        kind: "ride_match",
+        language: "en",
+        preview: { date: "2027-03-14", time: "08:30" },
+      },
+    ]);
+    await cron();
+    const [jobs, ride] = JSON.parse(calls("api.resend.com")[0][1].body);
+    expect(jobs.html).toContain("/marketplace/jobs/7");
+    expect(jobs.html).toContain("Farm &amp; Co");
+    expect(ride.html).toContain("Sun, March 14 · 08:30");
+  });
+
   it("says how many jobs a saved search found", async () => {
     const params = { title: "Farm work", total: 3 };
     serve([{ ...item, kind: "job_match", language: "en", params }]);
