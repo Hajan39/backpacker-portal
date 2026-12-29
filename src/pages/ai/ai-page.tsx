@@ -83,8 +83,8 @@ const AiPage: React.FC = () => {
           </p>
           <p className="text-foreground">{t("code")}</p>
           <Copyable label="Claude Code" text={COMMAND} />
+          <p className="mt-3 text-foreground">{t("others.intro")}</p>
           <Fold open={false} title={t("others.title")}>
-            <p className="text-foreground">{t("others.intro")}</p>
             <ul className="space-y-3 text-foreground">
               {OTHERS.map(({ key, help }) => (
                 <li key={key}>
