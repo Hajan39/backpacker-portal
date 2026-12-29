@@ -332,7 +332,7 @@
         "twoYears": "2年",
         "untilTabClosed": "タブを閉じるまで"
       },
-      "note": "Cookieを使用するのはGoogle Analyticsだけです。それ以外はブラウザのストレージに保存されます。ホスティング会社のVercelは、ボットを確認する際に技術的なCookieを設定することがあります。"
+      "note": "Cookieを使用するのはGoogle Analyticsだけです。それ以外はブラウザのストレージに保存されます。ホスティング会社のHostingerは、ボットを確認する際に技術的なCookieを設定することがあります。"
     }
   },
   "error": {

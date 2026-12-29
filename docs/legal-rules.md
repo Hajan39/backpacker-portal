@@ -84,7 +84,7 @@ Write only what the code does. "Anonymous" is not true for data under a number.
 | Payments for promotion | Order, amount | Contract, legal duty | As tax law asks |
 | Backups | Encrypted copy of all of it | Legitimate interest | The last three |
 
-Processors: Supabase, Vercel, Hostinger for backups, Resend, Sentry, Google, and
+Processors: Supabase, Hostinger for the site and its backups, Resend, Sentry, Google, and
 Cloudflare and Stripe once they are switched on. The owner keeps the agreements with them (Article 28).
 
 ## Terms and marketplace

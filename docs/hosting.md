@@ -56,17 +56,22 @@ Nic z toho neruší dnešní web. Doména se přepíná až v kroku 8.
 8. Změňte `SITE_URL` na `https://www.backpackerportal.com`, sestavte znovu a přepněte
    v DNS jen záznamy webu (`www` a hlavní doménu). Záznamy pro e-mail (MX, TXT, DKIM)
    nechte být. Zapněte SSL a přesměrování na https.
-9. Ve stejný den změňte texty: v zásadách soukromí (`privacy.sharing.serviceProviders`)
-   a u cookies (`cookies.details.note`) je jako hostitel uvedený Vercel.
-10. Vypněte úlohy na Vercelu (Settings → Cron Jobs). Projekt tam pár týdnů nechte:
-   návrat znamená vrátit záznamy DNS.
+9. Ve stejný den slučte větev `claude/hostinger-switch`. Mění hostitele v zásadách
+   soukromí, u cookies a v administraci a vypíná úlohy na Vercelu.
+10. Zkontrolujte `https://www.backpackerportal.com/robots.txt`. Na zkušební adrese
+   místo něj Hostinger posílá vlastní soubor, který Googlebot zakazuje. Na doméně
+   musí být náš, jinak by web vypadl z vyhledávání.
+11. Projekt na Vercelu pár týdnů nechte: návrat znamená vrátit záznamy DNS a tuto
+   větev (`git revert`), aby se vrátily i úlohy.
+
+V hPanelu v části Databases nic nevytvářejte. Web používá Supabase přes proměnné.
 
 Zkušební adresa pracuje s ostrou databází. Inzeráty a zprávy, které na ní vytvoříte,
 jsou skutečné.
 
 ### Scheduled jobs
 
-They are in `vercel.json` under `crons`, times in UTC. Put the line
+Times are in UTC. Put the line
 `Authorization: Bearer <CRON_SECRET>` into a file outside the public folder that only
 you can read (`chmod 600`), so that the secret is not in the list of jobs:
 
@@ -87,5 +92,5 @@ address of the site does not send this header.
 
 - Sign-in, uploads, e-mails and scheduled jobs on Hostinger. Reading works there.
 - Protection against bots as on Vercel. Turnstile and the limits in the functions stay.
-- The mobile app and the texts in `/admin/setup` name Vercel.
+- The mobile app names Vercel.
 - `VERCEL_GIT_COMMIT_SHA` is missing, so errors in Sentry carry `VITE_APP_VERSION`.

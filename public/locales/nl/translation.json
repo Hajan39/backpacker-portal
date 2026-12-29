@@ -332,7 +332,7 @@
         "twoYears": "2 jaar",
         "untilTabClosed": "Tot je het tabblad sluit"
       },
-      "note": "Alleen Google Analytics gebruikt cookies. De rest staat in de opslag van je browser. Onze host, Vercel, kan een technische cookie plaatsen als die op bots controleert."
+      "note": "Alleen Google Analytics gebruikt cookies. De rest staat in de opslag van je browser. Onze host, Hostinger, kan een technische cookie plaatsen als die op bots controleert."
     }
   },
   "error": {

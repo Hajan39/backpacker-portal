@@ -332,7 +332,7 @@
         "twoYears": "2 yıl",
         "untilTabClosed": "Sekmeyi kapatana kadar"
       },
-      "note": "Yalnızca Google Analytics çerez kullanır. Geri kalanı tarayıcının kendi deposunda tutulur. Barındırma hizmetimiz Vercel, botları denetlerken teknik bir çerez yerleştirebilir."
+      "note": "Yalnızca Google Analytics çerez kullanır. Geri kalanı tarayıcının kendi deposunda tutulur. Barındırma hizmetimiz Hostinger, botları denetlerken teknik bir çerez yerleştirebilir."
     }
   },
   "error": {

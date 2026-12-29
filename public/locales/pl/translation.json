@@ -332,7 +332,7 @@
         "twoYears": "2 lata",
         "untilTabClosed": "Do zamknięcia karty"
       },
-      "note": "Plików cookie używa tylko Google Analytics. Reszta jest w pamięci twojej przeglądarki. Nasz hosting, Vercel, może ustawić techniczny plik cookie, gdy sprawdza, czy ruch nie pochodzi od robota."
+      "note": "Plików cookie używa tylko Google Analytics. Reszta jest w pamięci twojej przeglądarki. Nasz hosting, Hostinger, może ustawić techniczny plik cookie, gdy sprawdza, czy ruch nie pochodzi od robota."
     }
   },
   "error": {

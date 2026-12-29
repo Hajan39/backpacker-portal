@@ -332,7 +332,7 @@
         "twoYears": "2년",
         "untilTabClosed": "탭을 닫을 때까지"
       },
-      "note": "쿠키는 Google Analytics만 사용해요. 나머지는 브라우저 저장소에 보관돼요. 호스팅 업체 Vercel은 봇을 확인할 때 기술 쿠키를 설정할 수 있어요."
+      "note": "쿠키는 Google Analytics만 사용해요. 나머지는 브라우저 저장소에 보관돼요. 호스팅 업체 Hostinger는 봇을 확인할 때 기술 쿠키를 설정할 수 있어요."
     }
   },
   "error": {

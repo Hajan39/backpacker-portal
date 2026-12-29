@@ -332,7 +332,7 @@
         "twoYears": "2 años",
         "untilTabClosed": "Hasta que cierres la pestaña"
       },
-      "note": "Solo Google Analytics usa cookies. El resto se guarda en el almacenamiento de tu navegador. Nuestro alojamiento, Vercel, puede instalar una cookie técnica cuando comprueba si hay robots."
+      "note": "Solo Google Analytics usa cookies. El resto se guarda en el almacenamiento de tu navegador. Nuestro alojamiento, Hostinger, puede instalar una cookie técnica cuando comprueba si hay robots."
     }
   },
   "error": {
@@ -1337,7 +1337,7 @@
         "data": "Lo que introduces en el sitio, dirección IP",
         "purpose": "Base de datos, acceso, archivos y funcionamiento del sitio",
         "safeguards": "Condiciones de tratamiento de datos, conexión cifrada",
-        "title": "Supabase y Vercel"
+        "title": "Supabase y Hostinger"
       },
       "table": {
         "data": "Datos compartidos",
