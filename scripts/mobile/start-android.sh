@@ -10,6 +10,7 @@ screens="$2"
 app=com.backpackerportal.app
 image='system-images;android-36;google_apis;x86_64'
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
 mkdir -p "$screens"
 
 # The runner has hardware for this, only not for everybody.
@@ -34,7 +35,8 @@ sees() {
   local name="$1" text="$2"
   for _ in $(seq 40); do
     if adb shell uiautomator dump /sdcard/screen.xml > /dev/null 2>&1 &&
-      adb exec-out cat /sdcard/screen.xml | grep -qi "$text"; then
+      adb exec-out cat /sdcard/screen.xml > "$screens/$name.xml" &&
+      grep -qi "$text" "$screens/$name.xml"; then
       adb exec-out screencap -p > "$screens/$name.png"
       echo "$name: found \"$text\""
       return
@@ -42,10 +44,30 @@ sees() {
     sleep 3
   done
   adb exec-out screencap -p > "$screens/$name-failed.png"
-  adb exec-out cat /sdcard/screen.xml > "$screens/$name-failed.xml" || true
   adb logcat -d > "$screens/$name-failed.log"
-  echo "$name: \"$text\" did not appear" >&2
+  echo "$name: \"$text\" did not appear. The screen says:" >&2
+  grep -oE '(text|content-desc)="[^"]+"' "$screens/$name.xml" | head -40 >&2 || true
   exit 1
+}
+# The header must not lie under the clock, nor the menu under the bar at the bottom.
+inside_the_bars() {
+  local size top bottom first last
+  size=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
+  adb shell dumpsys window | grep -oE 'type=(statusBars|navigationBars)[^}]*frame=\[[^ ]*\]' |
+    sort -u > "$screens/bars.txt" || true
+  top=$(grep -m1 statusBars "$screens/bars.txt" | sed -E 's/.*,([0-9]+)\]$/\1/')
+  bottom=$(grep -m1 navigationBars "$screens/bars.txt" | sed -E 's/.*frame=\[[0-9]+,([0-9]+)\].*/\1/')
+  adb shell uiautomator dump /sdcard/screen.xml > /dev/null
+  adb exec-out cat /sdcard/screen.xml | tr '>' '\n' | grep 'clickable="true"' |
+    sed -nE 's/.*bounds="\[[0-9]+,([0-9]+)\]\[[0-9]+,([0-9]+)\]".*/\1 \2/p' |
+    awk '$2 > $1' > "$screens/buttons.txt"
+  first=$(sort -n "$screens/buttons.txt" | head -1 | cut -d' ' -f1)
+  last=$(sort -k2 -n "$screens/buttons.txt" | tail -1 | cut -d' ' -f2)
+  echo "screen $size, bars end at $top and start at $bottom, buttons from $first to $last"
+  if [ "$first" -lt "$top" ] || [ "$last" -gt "$bottom" ]; then
+    echo "Something to tap lies under the bars of the system" >&2
+    exit 1
+  fi
 }
 open_link() {
   adb shell am start -W -a android.intent.action.VIEW -d "$1" -p "$app"
@@ -53,6 +75,7 @@ open_link() {
 
 adb shell am start -W -n "$app/.MainActivity"
 sees home 'Backpacker'
+inside_the_bars
 open_link https://www.backpackerportal.com/questions
 sees link-while-running 'question'
 # The app does not close on the way back.

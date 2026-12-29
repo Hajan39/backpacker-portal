@@ -24,7 +24,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- The same paths as APP_PATHS in src/settings/platform.ts. Android opens them here
+            <!-- The same paths as APP_PATHS in src/settings/app-addresses.ts. Android opens them here
                  only when /.well-known/assetlinks.json on the website names this app. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
