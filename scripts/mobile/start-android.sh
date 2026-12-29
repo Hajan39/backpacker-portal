@@ -11,7 +11,9 @@ app=com.backpackerportal.app
 image='system-images;android-36;google_apis;x86_64'
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
-mkdir -p "$screens"
+# Otherwise one tool makes the phone where the other does not look for it.
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$screens" "$ANDROID_AVD_HOME"
 
 # The runner has hardware for this, only not for everybody.
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
@@ -25,8 +27,13 @@ echo no | "$tools/avdmanager" create avd --force --name phone --package "$image"
 "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim \
   -no-snapshot -gpu swiftshader_indirect > "$screens/emulator.log" 2>&1 &
 
-timeout 300 adb wait-for-device shell \
-  'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+timeout 420 adb wait-for-device shell \
+  'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || {
+  echo "The emulator did not start:" >&2
+  tail -40 "$screens/emulator.log" >&2
+  exit 1
+}
+echo "The emulator runs"
 adb shell settings put global window_animation_scale 0
 adb install "$apk"
 
