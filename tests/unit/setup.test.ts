@@ -14,6 +14,7 @@ const NOTHING: SetupState = {
   adminEmail: false,
   cron: false,
   push: false,
+  appPush: false,
   boost: { key: "none", webhook: false, price: false, vat: false, onSale: false },
   testAdverts: [{ id: "a", title: "Test" }],
   newestJob: "2027-01-10T03:00:00Z",
@@ -28,6 +29,7 @@ const EVERYTHING: SetupState = {
   adminEmail: true,
   cron: true,
   push: true,
+  appPush: true,
   boost: { key: "live", webhook: true, price: true, vat: true, onSale: true },
   testAdverts: [],
   newestJob: "2027-01-10T03:00:00Z",
@@ -70,6 +72,7 @@ it("warns about what stopped working", () => {
 
 const ID = "00000000-0000-4000-8000-000000000001";
 const SECRETS = {
+  FCM_SERVICE_ACCOUNT: '{"project_id":"a-project","client_email":"push@site.test","private_key":"key"}',
   SUPABASE_SERVICE_ROLE_KEY: "secret-service",
   STRIPE_SECRET_KEY: "sk_test_secret-stripe",
   STRIPE_WEBHOOK_SECRET: "secret-webhook",
@@ -148,6 +151,7 @@ it("says what is set and never the value", async () => {
     adminEmail: true,
     cron: true,
     push: true,
+    appPush: true,
     boost: { key: "test", webhook: true, price: false, onSale: false },
     testAdverts: [],
     newestJob: null,

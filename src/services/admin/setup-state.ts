@@ -12,6 +12,8 @@ export type ServerState = {
   adminEmail: boolean;
   cron: boolean;
   push: boolean;
+  /** Whether the server may send to the apps for phones. */
+  appPush: boolean;
   boost: {
     key: "none" | "test" | "live";
     webhook: boolean;

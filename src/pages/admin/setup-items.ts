@@ -313,6 +313,20 @@ export const setupItems = (
     links: [VERCEL],
   },
   {
+    id: "app",
+    title: "Aplikace pro Android a iOS",
+    optional: true,
+    ...flag(state.appPush, "účet, kterým server posílá upozornění do aplikací"),
+    why: "Web funguje i bez aplikací. Bez těchto kroků by se v nich nedalo přihlásit přes Google a z e-mailů by se neotevíraly.",
+    steps: [
+      "Projděte seznam kroků v návodu. Je v něm, kde vzít každou hodnotu a co stojí peníze.",
+      "Do Vercelu uložte FCM_SERVICE_ACCOUNT, ANDROID_CERT_SHA256 a APPLE_TEAM_ID.",
+      "Ve Vercelu ve Firewallu přidejte pravidla App API a App links s akcí Bypass přesně podle návodu.",
+      REDEPLOY,
+    ],
+    links: [["Návod", `${REPO}/blob/main/docs/mobile-app.md`], VERCEL],
+  },
+  {
     id: "imports",
     title: "Import nabídek práce",
     ...imports(state, now),

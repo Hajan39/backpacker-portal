@@ -1,4 +1,5 @@
 import { boost } from "./_boost.js";
+import { forApps } from "./_cors.js";
 import { escapeHtml } from "./_jobs.js";
 import { mailService, sendMail } from "./_mail.js";
 import { newsletterMail } from "./_mail-letters.js";
@@ -136,10 +137,7 @@ const reply = (
 
 type Context = { waitUntil?: (work: Promise<unknown>) => void };
 
-export default async function handler(
-  req: Request,
-  context?: Context
-): Promise<Response> {
+async function handler(req: Request, context?: Context): Promise<Response> {
   if (new URL(req.url).searchParams.get("do") === "boost") {
     return boost(req);
   }
@@ -191,3 +189,5 @@ export default async function handler(
     return reply({ error: "Something went wrong" }, 500);
   }
 }
+
+export default forApps(handler);

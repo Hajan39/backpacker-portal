@@ -2,6 +2,7 @@ import type { ServerState } from "../src/services/admin/setup-state.js";
 import { boostSetup } from "./_boost-settings.js";
 import { mailState } from "./_mail.js";
 import { rows } from "./_member.js";
+import { readServiceAccount } from "./_push-app.js";
 import { signInMailReady } from "./_sign-in-mail.js";
 
 /**
@@ -73,6 +74,7 @@ export async function setupState(): Promise<ServerState> {
     push: Boolean(
       process.env.VITE_VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY
     ),
+    appPush: readServiceAccount() !== null,
     boost: boostSetup(),
     testAdverts,
     newestJob: jobs ? (jobs[0]?.created_at ?? null) : null,

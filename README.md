@@ -50,6 +50,7 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_APP_ENV`, `VITE_APP_VERSION` | Sentry environment and fallback release. |
 | `VITE_MEASUREMENT_ID` or `VITE_GA_MEASUREMENT_ID` | Google Analytics property override. |
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
+| `VITE_APP_PUSH` | Only for `npm run build:app`: phones with push in the app, such as `android,ios`. |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
 | `VITE_DISABLED_FEATURES` | Features to switch off, such as `rides,employers`; see `src/settings/features.ts`. |
 
@@ -91,6 +92,12 @@ this project. Give it a short life and remove it afterwards.
 Create the push key pair once with `npx web-push generate-vapid-keys` and put
 both halves straight into Vercel. A new pair silently ends every existing push
 subscription.
+
+**Apps for Android and iOS** (Vercel, all optional, see
+[docs/mobile-app.md](docs/mobile-app.md)): `FCM_SERVICE_ACCOUNT` is a secret and lets
+the server send push to the apps. `ANDROID_CERT_SHA256` and `APPLE_TEAM_ID` are
+public values; the build writes them into `/.well-known`, so that links open in the
+apps.
 
 `VERCEL_GIT_COMMIT_SHA` is provided by Vercel and becomes the Sentry release.
 

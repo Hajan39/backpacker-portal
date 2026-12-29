@@ -2,6 +2,7 @@ export const config = {
   runtime: "edge",
 };
 
+import { forApps } from "./_cors.js";
 import { type Mail, mailService, sendMail } from "./_mail.js";
 import { mailAdmin } from "./_mail-admin.js";
 import { mailDocument, mailParagraph } from "./_mail-design.js";
@@ -190,7 +191,7 @@ function buildMail(
   throw new RequestError(400, "Unknown email type");
 }
 
-export default async function handler(req: Request): Promise<Response> {
+async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405, { Allow: "POST" });
   }
@@ -247,3 +248,5 @@ export default async function handler(req: Request): Promise<Response> {
     return json({ ok: false, error: "Failed to send email" }, 500);
   }
 }
+
+export default forApps(handler);
