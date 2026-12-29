@@ -204,7 +204,7 @@ const ChecklistPage: React.FC = () => {
                   {items
                     .filter((item) => item.group === group)
                     .map((item) => (
-                      <li className="break-inside-avoid py-2" key={item.id}>
+                      <li className="break-inside-avoid py-1" key={item.id}>
                         <label className="flex min-h-11 cursor-pointer items-start gap-3 py-2">
                           <input
                             checked={saved.done.includes(item.id)}

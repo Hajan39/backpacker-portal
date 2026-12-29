@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/common/page-layout";
+import { Fold } from "@/components/forms/fold";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,7 +11,7 @@ import { COMMAND, OTHERS, SERVER, TESTED_ON } from "./clients";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Card className="gap-3 p-5 sm:p-6">
+    <Card className="gap-3 p-4 sm:p-6">
       <h2 className="font-semibold text-foreground text-xl">{title}</h2>
       {children}
     </Card>
@@ -55,7 +56,7 @@ const AiPage: React.FC = () => {
   return (
     <PageLayout description={t("intro")} maxWidth="lg" title={t("title")}>
       <SEOHead description={t("intro")} title={t("title")} />
-      <div className="space-y-6">
+      <div className="space-y-4 sm:space-y-6">
         <p className="text-foreground">{t("free")}</p>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -82,29 +83,28 @@ const AiPage: React.FC = () => {
           </p>
           <p className="text-foreground">{t("code")}</p>
           <Copyable label="Claude Code" text={COMMAND} />
-          <h3 className="mt-3 font-semibold text-foreground text-lg">
-            {t("others.title")}
-          </h3>
-          <p className="text-foreground">{t("others.intro")}</p>
-          <ul className="space-y-3 text-foreground">
-            {OTHERS.map(({ key, help }) => (
-              <li key={key}>
-                {t(key)}{" "}
-                <a
-                  className="inline-block py-1 font-medium text-primary underline underline-offset-2"
-                  href={help}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {t("conditions")}
-                  <span className="sr-only">
-                    {" "}
-                    ({key === "gemini" ? "Gemini" : "Claude"})
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-3 text-foreground">{t("others.intro")}</p>
+          <Fold open={false} title={t("others.title")}>
+            <ul className="space-y-3 text-foreground">
+              {OTHERS.map(({ key, help }) => (
+                <li key={key}>
+                  {t(key)}{" "}
+                  <a
+                    className="inline-block py-1 font-medium text-primary underline underline-offset-2"
+                    href={help}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {t("conditions")}
+                    <span className="sr-only">
+                      {" "}
+                      ({key === "gemini" ? "Gemini" : "Claude"})
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Fold>
         </Section>
 
         <Section title={t("prompts.title")}>
@@ -123,11 +123,15 @@ const AiPage: React.FC = () => {
           </Section>
         ))}
 
-        <Section title={t("trouble.title")}>
-          <List
-            items={["limit", "empty", "missing"].map((k) => t(`trouble.${k}`))}
-          />
-        </Section>
+        <div className="rounded-xl bg-card">
+          <Fold open={false} title={t("trouble.title")}>
+            <List
+              items={["limit", "empty", "missing"].map((k) =>
+                t(`trouble.${k}`)
+              )}
+            />
+          </Fold>
+        </div>
       </div>
     </PageLayout>
   );

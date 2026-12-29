@@ -80,3 +80,16 @@ test("the profile is short on a phone and reads well", async ({ page }) => {
   expect(await page.evaluate(() => scrollY)).toBe(0);
   expect(await problems(page)).toEqual([]);
 });
+
+test("a member without a name is called by the address", async ({ page }) => {
+  await page.goto("/user/profile");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    PROFILE.email
+  );
+  // The button is inside the card, not cut off by it.
+  const edit = page.getByRole("button", { name: "Edit Profile" });
+  const box = await edit.boundingBox();
+  expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThan(375 - 16);
+  await edit.click();
+  await expect(page.getByLabel("Languages")).toBeVisible();
+});
