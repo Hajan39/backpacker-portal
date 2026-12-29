@@ -11,9 +11,10 @@
  * here — they are discovered via the generated sitemap and rendered by Google's
  * JS crawler.
  *
- * Production does not run this: `buildCommand` in vercel.json is `npm run build`,
- * where scripts/build/boot-screen.ts writes title, description, address and
- * heading of every public page. Only `npm run vercel-build` runs it.
+ * Production does not depend on this: scripts/build/boot-screen.ts writes title,
+ * description, address and heading of every public page, and its failure stops
+ * the build. Vercel still runs `vercel-build` for the function on Node, where
+ * there is no browser. A failure there must not stop the deployment.
  */
 
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
