@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:server": "npm install --include=dev --no-save --no-audit --no-fund && npm run build && vite build --config vite.server.config.ts",
+    "start": "node dist-server/index.js",
     "preview": "vite preview",
     "prerender": "node scripts/prerender/prerender.mjs",
     "vercel-build": "npm run build && (npm run prerender || echo '⚠️ prerender skipped — deploying SPA only')",

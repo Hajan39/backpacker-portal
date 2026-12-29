@@ -15,6 +15,7 @@
       "!node_modules",
       "!.claude",
       "!dist",
+      "!dist-server",
       "!coverage",
       "!playwright-report",
       "!test-results",

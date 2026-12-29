@@ -142,6 +142,8 @@ in `vercel.json`. To look at one of them on a phone, add its name there with `tr
   `baseline_through` set to the last file already present in the database, then
   run it again. Choose the branch `main`; on any other the job is skipped.
 
+To run the site on another host than Vercel, see [docs/hosting.md](docs/hosting.md).
+
 The two deployments are independent, so keep schema changes compatible with the
 previous app version.
 
