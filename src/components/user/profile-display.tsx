@@ -7,6 +7,7 @@ import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { formatDate } from "@/utils/format-date";
 import { shownLinks } from "@/utils/social-link";
+import { MemberAvatar } from "./member-avatar";
 import { MemberLinks } from "./member-links";
 
 type ProfileDisplayProps = {
@@ -46,27 +47,28 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
     }
   };
 
+  const name =
+    profile.display_name ||
+    [profile.first_name, profile.last_name].filter(Boolean).join(" ") ||
+    profile.email;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Profile Header Card */}
       <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
         {/* Banner */}
         <div className="h-20 bg-primary-soft" />
         {/* Avatar + info row */}
-        <div className="-mt-12 flex items-end justify-between px-6 pb-5">
-          <div className="flex items-end gap-4">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full border-4 border-card bg-primary shadow-xs">
-              <span className="font-bold text-2xl text-white">
-                {profile.display_name?.charAt(0)?.toUpperCase() ||
-                  profile.first_name?.charAt(0)?.toUpperCase() ||
-                  profile.email.charAt(0).toUpperCase()}
-              </span>
-            </div>
-            <div className="mb-1">
-              <h1 className="font-semibold text-2xl text-foreground">
-                {profile.display_name ||
-                  `${profile.first_name} ${profile.last_name}`.trim() ||
-                  profile.email}
+        <div className="-mt-10 flex flex-wrap items-end justify-between gap-3 px-4 pb-4 sm:px-6">
+          <div className="min-w-0">
+            <MemberAvatar
+              className="size-20 border-4 border-card text-2xl"
+              name={name}
+              photo={profile.profile_picture}
+            />
+            <div className="mt-2">
+              <h1 className="wrap-anywhere font-semibold text-2xl text-foreground">
+                {name}
               </h1>
               {profile.location && (
                 <p className="mt-0.5 flex items-center gap-1 text-muted-foreground text-sm">
@@ -77,12 +79,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
             </div>
           </div>
           {showEditButton && onEdit && (
-            <Button
-              className="mb-1"
-              onClick={onEdit}
-              size="sm"
-              variant="outline"
-            >
+            <Button onClick={onEdit} variant="outline">
               <Pencil className="mr-1.5 h-3.5 w-3.5" />
               {t("profile.editProfile")}
             </Button>
@@ -91,7 +88,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
       </div>
 
       {/* Basic Info */}
-      <div className="rounded-lg border border-border bg-card p-6">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
         <h2 className="mb-4 font-semibold text-foreground text-lg">
           {t("profile.basicInfo")}
         </h2>
@@ -174,7 +171,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
       {/* Languages */}
       {profile.profile_data?.languages &&
         profile.profile_data?.languages.length > 0 && (
-          <div className="rounded-lg border border-border bg-card p-6">
+          <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
             <h2 className="mb-4 font-semibold text-foreground text-lg">
               {t("profile.languages")}
             </h2>
@@ -194,7 +191,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
       {/* Interests */}
       {profile.profile_data?.interests &&
         profile.profile_data?.interests.length > 0 && (
-          <div className="rounded-lg border border-border bg-card p-6">
+          <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
             <h2 className="mb-4 font-semibold text-foreground text-lg">
               {t("profile.interests")}
             </h2>
@@ -213,7 +210,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
 
       {/* Social Media */}
       {shownLinks(profile.profile_data?.social_media).length > 0 && (
-        <div className="rounded-lg border border-border bg-card p-6">
+        <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
           <h2 className="mb-2 font-semibold text-foreground text-lg">
             {t("profile.socialMedia")}
           </h2>
@@ -225,7 +222,7 @@ const ProfileDisplay: React.FC<ProfileDisplayProps> = ({
       )}
 
       {/* Profile Stats */}
-      <div className="rounded-lg border border-border bg-card p-6">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
         <h2 className="mb-4 font-semibold text-foreground text-lg">
           {t("profile.profileInfo")}
         </h2>

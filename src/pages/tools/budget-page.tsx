@@ -6,6 +6,7 @@ import { SEOHead } from "@/components/seo/seo-head";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
+import { cn } from "@/lib/utils";
 import { isFeatureEnabled } from "@/settings/features";
 import {
   type Amount,
@@ -54,8 +55,9 @@ const NumberField: React.FC<{
   const [text, setText] = useState(String(value));
   const invalid = text.trim() !== "" && parse(text, max) === "";
   return (
-    <div className="min-w-0">
-      <label className="mb-1 block font-medium text-sm" htmlFor={id}>
+    <div className={cn("flex min-w-0 flex-col", children && "col-span-2")}>
+      {/* Two next to each other can have labels of different length. */}
+      <label className="mt-auto mb-1 block font-medium text-sm" htmlFor={id}>
         {label}
       </label>
       <Input
@@ -71,7 +73,7 @@ const NumberField: React.FC<{
         value={text}
       />
       <div
-        className="mt-1 space-y-1 text-muted-foreground text-xs"
+        className="space-y-1 pt-1 text-muted-foreground text-xs empty:hidden"
         id={`${id}-note`}
       >
         {invalid && <p className="text-danger">{error}</p>}
@@ -205,8 +207,8 @@ const BudgetPage: React.FC = () => {
         </p>
 
         <Card>
-          <CardContent className="grid gap-4 sm:grid-cols-2">
-            <div className="min-w-0">
+          <CardContent className="grid grid-cols-2 gap-x-3 gap-y-4">
+            <div className="col-span-2 min-w-0 sm:col-span-1">
               <label
                 className="mb-1 block font-medium text-sm"
                 htmlFor="budget-country"
@@ -233,7 +235,7 @@ const BudgetPage: React.FC = () => {
               </NativeSelect>
             </div>
             {regions.length > 0 && (
-              <div className="min-w-0">
+              <div className="col-span-2 min-w-0 sm:col-span-1">
                 <label
                   className="mb-1 block font-medium text-sm"
                   htmlFor="budget-region"
@@ -272,11 +274,11 @@ const BudgetPage: React.FC = () => {
           <CardContent className="space-y-4">
             <h2 className="font-semibold text-lg">{t("weekly")}</h2>
             <p className="text-muted-foreground text-sm">{t("noAverages")}</p>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-4">
               {COST_FIELDS.map((name) => field(name))}
             </div>
             <h2 className="pt-2 font-semibold text-lg">{t("oneOff")}</h2>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-4">
               {ONE_OFF_FIELDS.map((name) =>
                 field(name, name === "visa" ? visaNote() : undefined)
               )}

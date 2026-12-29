@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import {
   type Contract,
   type ContractField,
@@ -49,8 +50,8 @@ const GROUPS: {
       ["make", "make"],
       ["model", "model"],
       ["year", "year", { inputMode: "numeric" }],
-      ["vin", "vin"],
       ["registration", "registration"],
+      ["vin", "vin"],
       ["odometer", "odometer", { inputMode: "numeric" }],
     ],
   },
@@ -64,6 +65,16 @@ const GROUPS: {
     ],
   },
 ];
+
+/** Two of these fit next to each other on a phone. */
+const SHORT = new Set<ContractField>([
+  "make",
+  "model",
+  "year",
+  "registration",
+  "price",
+  "currency",
+]);
 
 export const ContractBuilder: React.FC<{ prefill: Prefill }> = ({
   prefill,
@@ -98,9 +109,15 @@ export const ContractBuilder: React.FC<{ prefill: Prefill }> = ({
                 <legend className="mb-2 font-semibold text-lg">
                   {t(`form.${group.title}`)}
                 </legend>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-2 items-end gap-3">
                   {group.fields.map(([field, name, options]) => (
-                    <div className="space-y-1" key={field}>
+                    <div
+                      className={cn(
+                        "min-w-0 space-y-1",
+                        !SHORT.has(field) && "col-span-2 sm:col-span-1"
+                      )}
+                      key={field}
+                    >
                       <Label htmlFor={`car-sale-${field}`}>
                         {t(`form.${name}`)}
                       </Label>

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 type FoldProps = { title: string; open: boolean; children: ReactNode };
 
-/** Fields most people leave out, under a line that opens them. */
+/** What most people do not need, under a line that opens them. */
 export const Fold = ({ title, open, children }: FoldProps) => (
   <details className="group rounded-xl border border-border px-4" open={open}>
     <summary className="flex min-h-12 cursor-pointer items-center gap-2 font-medium text-foreground">
