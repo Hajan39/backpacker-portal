@@ -2,7 +2,7 @@ const CONTROL_CHARACTERS = /[^\P{Cc}\t\n\r]/gu;
 const URLS = /(?:https?:\/\/|www\.)\S+/gi;
 const EMAILS = /[\w.%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+/gi;
 const DEFAULT_MAX_LENGTH = 1000;
-const TAG_MAX_LENGTH = 50;
+export const TAG_MAX_LENGTH = 50;
 
 type SanitizeOptions = {
   maxLength?: number;

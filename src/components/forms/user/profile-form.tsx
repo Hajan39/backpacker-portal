@@ -2,22 +2,15 @@ import { useAuth } from "@contexts/auth/auth-context";
 import { useUser } from "@contexts/user/user-context";
 import { Button } from "@ui/button";
 import { Card } from "@ui/card";
-import {
-  Eye,
-  EyeOff,
-  Globe,
-  Heart,
-  MapPin,
-  Share2,
-  Upload,
-  User,
-} from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorMessage } from "@/components/common/error-message";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Fold } from "@/components/forms/fold";
 import { useAppForm } from "@/components/forms/form-context";
+import { Input } from "@/components/ui/input";
+import { MemberAvatar } from "@/components/user/member-avatar";
 import { PHOTO_TYPES, uploadPhoto } from "@/services/photos-service";
 import type { UserProfile } from "@/types/user";
 import { sanitizeTags, sanitizeText } from "@/utils/sanitization";
@@ -25,6 +18,7 @@ import { cleanLinks, type LinkService } from "@/utils/social-link";
 import { showToast } from "@/utils/toast";
 import { LocationSelect } from "./location-select";
 import { MemberLinksFields } from "./member-links-fields";
+import { TagsField, withTag } from "./tags-field";
 
 type ProfileFormProps = {
   onSuccess?: () => void;
@@ -55,6 +49,7 @@ const LoadedProfileForm: React.FC<
   const { currentUser } = useAuth();
   const [error, setError] = useState<string>("");
   const [wrongLinks, setWrongLinks] = useState<LinkService[]>([]);
+  const photoInput = useRef<HTMLInputElement>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [profileImageUrl, setProfileImageUrl] = useState(
     profile?.profile_picture || ""
@@ -78,6 +73,8 @@ const LoadedProfileForm: React.FC<
       dateOfBirth: profile?.date_of_birth || "",
       languages: profile?.profile_data?.languages || [],
       interests: profile?.profile_data?.interests || [],
+      typedLanguage: "",
+      typedInterest: "",
       travelExperience: profile?.travel_experience || "beginner",
       isPublic: profile?.is_visible_in_community ?? true,
       socialMedia: profile?.profile_data?.social_media || {},
@@ -92,6 +89,13 @@ const LoadedProfileForm: React.FC<
         return;
       }
 
+      const languages = withTag(value.languages, value.typedLanguage);
+      const interests = withTag(value.interests, value.typedInterest);
+      form.setFieldValue("languages", languages);
+      form.setFieldValue("interests", interests);
+      form.setFieldValue("typedLanguage", "");
+      form.setFieldValue("typedInterest", "");
+
       try {
         const profileData = {
           display_name: sanitizeText(value.displayName, { maxLength: 100 }),
@@ -105,12 +109,8 @@ const LoadedProfileForm: React.FC<
           is_visible_in_community: value.isPublic,
           profile_picture: profileImageUrl || null,
           profile_data: {
-            languages: sanitizeTags(
-              value.languages.filter((lang) => lang.trim() !== "")
-            ),
-            interests: sanitizeTags(
-              value.interests.filter((interest) => interest.trim() !== "")
-            ),
+            languages: sanitizeTags(languages),
+            interests: sanitizeTags(interests),
             social_media: checked.links,
             links_under_stories: value.linksUnderStories,
           },
@@ -177,434 +177,227 @@ const LoadedProfileForm: React.FC<
     }
   };
 
-  const addLanguage = () => {
-    const currentLanguages = form.getFieldValue("languages");
-    form.setFieldValue("languages", [...currentLanguages, ""]);
-  };
-
-  const removeLanguage = (index: number) => {
-    const currentLanguages = form.getFieldValue("languages");
-    form.setFieldValue(
-      "languages",
-      currentLanguages.filter((_, i) => i !== index)
-    );
-  };
-
-  const addInterest = () => {
-    const currentInterests = form.getFieldValue("interests");
-    form.setFieldValue("interests", [...currentInterests, ""]);
-  };
-
-  const removeInterest = (index: number) => {
-    const currentInterests = form.getFieldValue("interests");
-    form.setFieldValue(
-      "interests",
-      currentInterests.filter((_, i) => i !== index)
-    );
-  };
-
-  const getInitials = () => {
-    const firstName = form.getFieldValue("first_name");
-    const lastName = form.getFieldValue("last_name");
-    return `${firstName?.[0] || ""}${lastName?.[0] || ""}`.toUpperCase() || "?";
-  };
+  const linkCount = Object.values(
+    profile.profile_data?.social_media ?? {}
+  ).filter(Boolean).length;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 md:p-6">
-      {/* Header */}
-      <div className="text-center md:text-left">
-        <h2 className="font-semibold text-2xl text-foreground md:text-3xl">
-          {t("profile.editProfile")}
+    <form
+      className="mx-auto max-w-2xl space-y-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        form.handleSubmit();
+      }}
+    >
+      <Card className="gap-4 p-4 sm:p-6">
+        <div className="flex flex-wrap items-center gap-4">
+          <MemberAvatar
+            className="size-20 text-2xl"
+            name={profile.display_name || profile.first_name}
+            photo={profileImageUrl}
+          />
+          <Button
+            loading={uploadingImage}
+            onClick={() => photoInput.current?.click()}
+            type="button"
+            variant="outline"
+          >
+            {t("profile.uploadProfilePicture")}
+          </Button>
+          <Input
+            accept={PHOTO_TYPES}
+            aria-hidden="true"
+            className="hidden"
+            disabled={uploadingImage}
+            id="profile-image"
+            onChange={handleImageUpload}
+            ref={photoInput}
+            tabIndex={-1}
+            type="file"
+          />
+        </div>
+        <form.AppField name="displayName">
+          {(field) => (
+            <field.TextField
+              label={t("profile.displayName")}
+              name="displayName"
+              placeholder={t("profile.displayNamePlaceholder")}
+            />
+          )}
+        </form.AppField>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <form.AppField name="first_name">
+            {(field) => (
+              <field.TextField
+                autoComplete="given-name"
+                label={t("profile.firstName")}
+                name="first_name"
+              />
+            )}
+          </form.AppField>
+          <form.AppField name="last_name">
+            {(field) => (
+              <field.TextField
+                autoComplete="family-name"
+                label={t("profile.lastName")}
+                name="last_name"
+              />
+            )}
+          </form.AppField>
+        </div>
+        <form.AppField name="bio">
+          {(field) => (
+            <field.Textarea label={t("profile.bio")} name="bio" rows={4} />
+          )}
+        </form.AppField>
+        <form.AppField name="isPublic">
+          {(field) => (
+            <field.Checkbox
+              label={t("profile.makeProfilePublic")}
+              name="isPublic"
+            />
+          )}
+        </form.AppField>
+      </Card>
+
+      <Card className="gap-4 p-4 sm:p-6">
+        <h2 className="font-semibold text-foreground text-lg">
+          {t("profile.locationInfo", "Location & Travel")}
         </h2>
-      </div>
-
-      <form
-        className="space-y-6"
-        onSubmit={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          form.handleSubmit();
-        }}
-      >
-        {/* Profile Picture Section */}
-        <Card className="p-6">
-          <div className="flex flex-col items-center space-y-4 md:flex-row md:space-x-6 md:space-y-0">
-            <div className="relative">
-              <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-border bg-gradient-to-br from-primary to-primary-hover shadow-lg">
-                {profileImageUrl ? (
-                  // biome-ignore lint/correctness/useImageSize: dynamic user profile photo
-                  <img
-                    alt={t("navigation.profile", "Profile")}
-                    className="h-full w-full object-cover"
-                    src={profileImageUrl}
-                  />
-                ) : (
-                  <span className="font-bold text-4xl text-white">
-                    {getInitials()}
-                  </span>
-                )}
-              </div>
-              <label
-                className="absolute right-0 bottom-0 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-primary shadow-lg transition-all hover:bg-primary-hover"
-                htmlFor="profile-image"
-              >
-                <Upload className="h-5 w-5 text-white" />
-                <input
-                  accept={PHOTO_TYPES}
-                  className="hidden"
-                  disabled={uploadingImage}
-                  id="profile-image"
-                  onChange={handleImageUpload}
-                  type="file"
-                />
-              </label>
-            </div>
-            <div className="flex-1 text-center md:text-left">
-              <h3 className="font-semibold text-foreground text-xl">
-                {form.getFieldValue("displayName") || t("profile.displayName")}
-              </h3>
-              <p className="mt-1 text-muted-foreground text-sm">
-                {uploadingImage
-                  ? t("common.loading")
-                  : t("profile.uploadProfilePicture")}
-              </p>
-            </div>
-          </div>
-        </Card>
-
-        {/* Basic Information */}
-        <Card className="p-6">
-          <div className="mb-4 flex items-center space-x-2">
-            <User className="h-5 w-5 text-primary" />
-            <h3 className="font-semibold text-foreground text-lg">
-              {t("profile.basicInfo")}
-            </h3>
-          </div>
-
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <form.AppField name="first_name">
-                {(field) => (
-                  <field.TextField
-                    label={t("profile.firstName")}
-                    name="first_name"
-                    placeholder={t("profile.firstNamePlaceholder")}
-                  />
-                )}
-              </form.AppField>
-
-              <form.AppField name="last_name">
-                {(field) => (
-                  <field.TextField
-                    label={t("profile.lastName")}
-                    name="last_name"
-                    placeholder={t("profile.lastNamePlaceholder")}
-                  />
-                )}
-              </form.AppField>
-            </div>
-
-            <form.AppField name="displayName">
-              {(field) => (
-                <field.TextField
-                  label={t("profile.displayName")}
-                  name="displayName"
-                  placeholder={t("profile.displayNamePlaceholder")}
-                />
+        <form.AppField name="location">
+          {(field) => (
+            <LocationSelect
+              error={field.state.meta.errors?.[0]}
+              label={t("profile.location")}
+              onChange={(value) =>
+                field.handleChange(
+                  typeof value === "string" ? value : value.cityName
+                )
+              }
+              placeholder={t(
+                "profile.locationPlaceholder",
+                "Select location..."
               )}
-            </form.AppField>
-
-            <form.AppField name="bio">
-              {(field) => (
-                <field.Textarea label={t("profile.bio")} name="bio" rows={4} />
-              )}
-            </form.AppField>
-          </div>
-        </Card>
-
-        {/* Location & Travel Info */}
-        <Card className="p-6">
-          <div className="mb-4 flex items-center space-x-2">
-            <MapPin className="h-5 w-5 text-primary" />
-            <h3 className="font-semibold text-foreground text-lg">
-              {t("profile.locationInfo", "Location & Travel")}
-            </h3>
-          </div>
-
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <form.AppField name="location">
-                {(field) => (
-                  <LocationSelect
-                    error={field.state.meta.errors?.[0]}
-                    label={t("profile.location")}
-                    onChange={(value) =>
-                      field.handleChange(
-                        typeof value === "string" ? value : value.cityName
-                      )
-                    }
-                    placeholder={t(
-                      "profile.locationPlaceholder",
-                      "Select location..."
-                    )}
-                    value={field.state.value || ""}
-                  />
-                )}
-              </form.AppField>
-
-              <form.AppField name="nationality">
-                {(field) => (
-                  <field.TextField
-                    label={t("profile.nationality")}
-                    name="nationality"
-                    placeholder={t("profile.nationalityPlaceholder")}
-                  />
-                )}
-              </form.AppField>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <form.AppField name="dateOfBirth">
-                {(field) => (
-                  <field.TextField
-                    label={t("profile.dateOfBirth")}
-                    name="dateOfBirth"
-                    type="date"
-                  />
-                )}
-              </form.AppField>
-
-              <form.AppField name="travelExperience">
-                {(field) => (
-                  <field.Select
-                    label={t("profile.travelExperience")}
-                    name="travelExperience"
-                    options={[
-                      {
-                        value: "beginner",
-                        label: t("profile.experienceBeginner"),
-                      },
-                      {
-                        value: "intermediate",
-                        label: t("profile.experienceIntermediate"),
-                      },
-                      { value: "expert", label: t("profile.experienceExpert") },
-                    ]}
-                  />
-                )}
-              </form.AppField>
-            </div>
-          </div>
-        </Card>
-
-        {/* Languages */}
-        <Card className="p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center space-x-2">
-              <Globe className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold text-foreground text-lg">
-                {t("profile.languages")}
-              </h3>
-            </div>
-            <Button
-              onClick={addLanguage}
-              size="sm"
-              type="button"
-              variant="outline"
-            >
-              {t("profile.addLanguage")}
-            </Button>
-          </div>
-
-          <form.Field name="languages">
+              value={field.state.value || ""}
+            />
+          )}
+        </form.AppField>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <form.AppField name="nationality">
             {(field) => (
-              <div className="space-y-2">
-                {field.state.value.length === 0 ? (
-                  <p className="text-muted-foreground text-sm">
-                    {t("profile.noLanguages", "No languages added yet")}
-                  </p>
-                ) : (
-                  field.state.value.map((language: string, index: number) => (
-                    <div
-                      className="flex items-center space-x-2"
-                      key={language || `lang-empty-${index}`}
-                    >
-                      <div className="flex-1">
-                        <form.AppField name="languages">
-                          {(fieldItem) => (
-                            <fieldItem.TextField
-                              name="languages"
-                              onChange={(
-                                e: React.ChangeEvent<HTMLInputElement>
-                              ) => {
-                                const newLanguages = [...field.state.value];
-                                newLanguages[index] = e.target.value;
-                                field.handleChange(newLanguages);
-                              }}
-                              placeholder={t("profile.languagePlaceholder")}
-                              value={language}
-                            />
-                          )}
-                        </form.AppField>
-                      </div>
-                      <Button
-                        onClick={() => removeLanguage(index)}
-                        size="sm"
-                        type="button"
-                        variant="destructive"
-                      >
-                        {t("common.remove")}
-                      </Button>
-                    </div>
-                  ))
-                )}
-              </div>
+              <field.TextField
+                label={t("profile.nationality")}
+                name="nationality"
+              />
             )}
-          </form.Field>
-        </Card>
-
-        {/* Interests */}
-        <Card className="p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center space-x-2">
-              <Heart className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold text-foreground text-lg">
-                {t("profile.interests")}
-              </h3>
-            </div>
-            <Button
-              onClick={addInterest}
-              size="sm"
-              type="button"
-              variant="outline"
-            >
-              {t("profile.addInterest")}
-            </Button>
-          </div>
-
-          <form.Field name="interests">
+          </form.AppField>
+          <form.AppField name="dateOfBirth">
             {(field) => (
-              <div className="space-y-2">
-                {field.state.value.length === 0 ? (
-                  <p className="text-muted-foreground text-sm">
-                    {t("profile.noInterests", "No interests added yet")}
-                  </p>
-                ) : (
-                  field.state.value.map((interest: string, index: number) => (
-                    <div
-                      className="flex items-center space-x-2"
-                      key={interest || `interest-empty-${index}`}
-                    >
-                      <div className="flex-1">
-                        <form.AppField name="interests">
-                          {(fieldItem) => (
-                            <fieldItem.TextField
-                              name="interests"
-                              onChange={(
-                                e: React.ChangeEvent<HTMLInputElement>
-                              ) => {
-                                const newInterests = [...field.state.value];
-                                newInterests[index] = e.target.value;
-                                field.handleChange(newInterests);
-                              }}
-                              placeholder={t("profile.interestPlaceholder")}
-                              value={interest}
-                            />
-                          )}
-                        </form.AppField>
-                      </div>
-                      <Button
-                        onClick={() => removeInterest(index)}
-                        size="sm"
-                        type="button"
-                        variant="destructive"
-                      >
-                        {t("common.remove")}
-                      </Button>
-                    </div>
-                  ))
-                )}
-              </div>
+              <field.TextField
+                autoComplete="bday"
+                label={t("profile.dateOfBirth")}
+                name="dateOfBirth"
+                type="date"
+              />
             )}
-          </form.Field>
-        </Card>
-
-        {/* Social Media */}
-        <Card className="p-6">
-          <div className="mb-4 flex items-center space-x-2">
-            <Share2 className="h-5 w-5 text-primary" />
-            <h3 className="font-semibold text-foreground text-lg">
-              {t("profile.socialMedia")}
-            </h3>
-          </div>
-
-          <div className="space-y-4">
-            <form.Field name="socialMedia">
-              {(field) => (
-                <MemberLinksFields
+          </form.AppField>
+        </div>
+        <form.AppField name="travelExperience">
+          {(field) => (
+            <field.Select
+              label={t("profile.travelExperience")}
+              name="travelExperience"
+              options={[
+                { value: "beginner", label: t("profile.experienceBeginner") },
+                {
+                  value: "intermediate",
+                  label: t("profile.experienceIntermediate"),
+                },
+                { value: "expert", label: t("profile.experienceExpert") },
+              ]}
+            />
+          )}
+        </form.AppField>
+        <form.Field name="languages">
+          {(field) => (
+            <form.Field name="typedLanguage">
+              {(typed) => (
+                <TagsField
+                  label={t("profile.languages")}
                   onChange={field.handleChange}
+                  onTyped={typed.handleChange}
+                  placeholder={t("profile.languagePlaceholder")}
+                  typed={typed.state.value}
                   value={field.state.value}
-                  wrong={wrongLinks}
                 />
               )}
             </form.Field>
-            <form.AppField name="linksUnderStories">
-              {(field) => (
-                <field.Checkbox
-                  label={t("memberLinks.show")}
-                  name="linksUnderStories"
+          )}
+        </form.Field>
+        <form.Field name="interests">
+          {(field) => (
+            <form.Field name="typedInterest">
+              {(typed) => (
+                <TagsField
+                  label={t("profile.interests")}
+                  onChange={field.handleChange}
+                  onTyped={typed.handleChange}
+                  placeholder={t("profile.interestPlaceholder")}
+                  typed={typed.state.value}
+                  value={field.state.value}
                 />
               )}
-            </form.AppField>
-            <p className="text-muted-foreground text-sm">
-              {t("memberLinks.hint")}
-            </p>
-          </div>
-        </Card>
-
-        {/* Privacy */}
-        <Card className="p-6">
-          <div className="mb-4 flex items-center space-x-2">
-            {form.getFieldValue("isPublic") ? (
-              <Eye className="h-5 w-5 text-primary" />
-            ) : (
-              <EyeOff className="h-5 w-5 text-muted-foreground" />
-            )}
-            <h3 className="font-semibold text-foreground text-lg">
-              {t("profile.privacy")}
-            </h3>
-          </div>
-
-          <form.AppField name="isPublic">
+            </form.Field>
+          )}
+        </form.Field>
+        <Fold
+          open={wrongLinks.length > 0}
+          title={
+            linkCount > 0
+              ? `${t("profile.socialMedia")} (${linkCount})`
+              : t("profile.socialMedia")
+          }
+        >
+          <form.Field name="socialMedia">
             {(field) => (
-              <div className="flex items-start space-x-3">
-                <field.Checkbox
-                  label={t("profile.makeProfilePublic")}
-                  name="isPublic"
-                />
-              </div>
+              <MemberLinksFields
+                onChange={field.handleChange}
+                value={field.state.value}
+                wrong={wrongLinks}
+              />
+            )}
+          </form.Field>
+          <form.AppField name="linksUnderStories">
+            {(field) => (
+              <field.Checkbox
+                label={t("memberLinks.show")}
+                name="linksUnderStories"
+              />
             )}
           </form.AppField>
-        </Card>
+          <p className="text-muted-foreground text-sm">
+            {t("memberLinks.hint")}
+          </p>
+        </Fold>
+      </Card>
 
-        {/* Form Actions */}
-        {error && <ErrorMessage message={error} />}
-        <div className="sticky bottom-0 z-10 flex justify-end space-x-3 rounded-lg border-t bg-card p-4 shadow-lg md:static md:border-0 md:bg-transparent md:p-0 md:shadow-none">
-          {onCancel && (
-            <Button onClick={onCancel} type="button" variant="outline">
-              {t("common.cancel")}
-            </Button>
-          )}
-          <Button
-            disabled={loading || uploadingImage}
-            loading={loading}
-            type="submit"
-          >
-            {t("profile.updateProfile")}
+      {error && <ErrorMessage message={error} />}
+      <div className="-mx-4 sticky bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] z-10 flex justify-end gap-3 border-t bg-card px-4 py-2 sm:mx-0 md:static md:border-0 md:bg-transparent md:p-0">
+        {onCancel && (
+          <Button onClick={onCancel} type="button" variant="outline">
+            {t("common.cancel")}
           </Button>
-        </div>
-      </form>
-    </div>
+        )}
+        <Button
+          disabled={loading || uploadingImage}
+          loading={loading}
+          type="submit"
+        >
+          {t("profile.updateProfile")}
+        </Button>
+      </div>
+    </form>
   );
 };
 

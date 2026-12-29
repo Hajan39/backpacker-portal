@@ -362,6 +362,7 @@ export const setupItems = (
       "V Supabase otevřete Authentication, Hooks a přidejte Send Email hook typu HTTPS s adresou https://www.backpackerportal.com/api/send-email?do=sign-in. Nechte ho zatím vypnutý.",
       "Vygenerujte tam secret a uložte ho do Vercelu jako SEND_EMAIL_HOOK_SECRET.",
       REDEPLOY,
+      "Pokud máte ve Vercelu v části Firewall zapnutou Bot Protection, přidejte tam jako první vlastní pravidlo s akcí Bypass pro cestu /api/send-email a metodu POST. Jinak by mohla požadavky ze Supabase odmítat. Podpis požadavku si web ověřuje sám.",
       "Teprve potom hook zapněte. V opačném pořadí by se nikdo nezaregistroval.",
       "Zkuste registraci a obnovu hesla. Kdyby e-mail nepřišel, hook vypněte a Supabase je pošle samo jako dřív.",
     ],
