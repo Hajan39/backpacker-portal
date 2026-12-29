@@ -97,6 +97,7 @@ table and in the list in the first of them.
 | `ride_visible` | members | Ride, driver, date | Yes/no | Open ride, not blocked | OK |
 | `save_employer_review` | members | Review | Saves own review as waiting | `auth.uid()`; changes go back to moderation | OK |
 | `save_push_subscription` | members | Browser address | Saves it | Does not belong to somebody else | Fixed in #28 |
+| `save_push_token` | members | Token of the app, android or ios | Saves it | Does not belong to somebody else | OK |
 | `search_users` | members | Text | Visible members, without e-mail | Signed in; visible. Members who blocked the caller are found too | OK |
 | `set_rental_handover` | members | Rental, note | Saves the place of handover | Caller owns the thing | OK |
 | `set_rental_offer` | members | Listing, terms | Offers or withdraws | Caller owns the thing | **Fixed** (#34): only currencies the site knows |
