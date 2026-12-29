@@ -31,7 +31,7 @@ with `VITE_` already during the build. In addition:
 | --- | --- |
 | `SITE_URL` | Address the site runs on. `https://www.backpackerportal.com` when unset. With any other address search engines are told not to list the site. |
 | `PORT` | Usually set by the host, otherwise 3000. |
-| `PROXIES` | How many proxies stand in front of the process, 1 when unset. Too high and a caller can invent an address and pass the limits, too low and all visitors share one. |
+| `PROXIES` | How many proxies stand in front of the process, 2 when unset: the network of Hostinger and its web server. Too high and a caller can invent an address and pass the limits, too low and all visitors share one. |
 
 ## Moving to Hostinger (kroky pro provozovatele)
 
