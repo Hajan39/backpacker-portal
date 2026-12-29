@@ -304,11 +304,11 @@ export const setupItems = (
   {
     id: "push",
     title: "Upozornění do prohlížeče",
-    ...flag(state.push, "dvojice klíčů VAPID"),
+    ...flag(state.push, "platná dvojice klíčů VAPID"),
     why: "Bez klíčů se přepínač upozornění členům neukazuje.",
     steps: [
-      "Na svém počítači spusťte npx web-push generate-vapid-keys.",
-      "Obě hodnoty uložte do hPanelu jako VITE_VAPID_PUBLIC_KEY a VAPID_PRIVATE_KEY.",
+      "Vytvořte klíče tlačítkem pod postupem.",
+      "Oba uložte do hPanelu pod názvy, které u nich jsou. Soukromý klíč nikam jinam neposílejte.",
       REDEPLOY,
     ],
     links: [HOSTING],

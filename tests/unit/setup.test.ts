@@ -147,7 +147,8 @@ it("says what is set and never the value", async () => {
     signInMail: false,
     adminEmail: true,
     cron: true,
-    push: true,
+    // Both are set, but they are no pair.
+    push: false,
     boost: { key: "test", webhook: true, price: false, onSale: false },
     testAdverts: [],
     newestJob: null,
