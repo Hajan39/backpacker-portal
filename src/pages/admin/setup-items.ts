@@ -16,16 +16,20 @@ export type SetupItem = {
 };
 
 const REPO = "https://github.com/Hajan39/backpacker-portal";
-const HOSTING: [string, string] = [
-  "Proměnné v hPanelu",
-  "https://hpanel.hostinger.com/",
+/** The site can run on either, see docs/hosting.md. */
+const VARIABLES: [string, string][] = [
+  [
+    "Vercel: proměnné",
+    "https://vercel.com/hajan39s-projects/backpacker-portal/settings/environment-variables",
+  ],
+  ["Hostinger: hPanel", "https://hpanel.hostinger.com/"],
 ];
 const SUPABASE: [string, string] = [
   "Projekt v Supabase",
   "https://supabase.com/dashboard/project/ywxpegrotohnswhlhjyg",
 ];
 const REDEPLOY =
-  "Web v hPanelu znovu nasaďte. Proměnné platí až od nového nasazení.";
+  "Na tomtéž hostingu web znovu sestavte a nasaďte (Redeploy). Proměnné platí až od nového nasazení.";
 const DAY = 86_400_000;
 const STALE_BACKUP_DAYS = 3;
 const STALE_JOBS_DAYS = 3;
@@ -211,18 +215,21 @@ export const setupItems = (
     why: "Bez nich nechodí upozornění ani odpovědi z formulářů.",
     steps: [
       "V Resend ověřte doménu backpackerportal.com a vytvořte klíč.",
-      "Klíč uložte do hPanelu jako RESEND_API_KEY.",
+      "Klíč uložte do proměnných hostingu, na kterém web běží, jako RESEND_API_KEY.",
       REDEPLOY,
     ],
-    links: [["Resend", "https://resend.com/domains"], HOSTING],
+    links: [["Resend", "https://resend.com/domains"], ...VARIABLES],
   },
   {
     id: "admin-email",
     title: "Adresa pro zprávy z kontaktu",
     ...flag(state.adminEmail, "ADMIN_EMAIL"),
     why: "Na tuto adresu chodí zprávy z kontaktního formuláře.",
-    steps: ["Do hPanelu přidejte ADMIN_EMAIL.", REDEPLOY],
-    links: [HOSTING],
+    steps: [
+      "Do proměnných hostingu, na kterém web běží, přidejte ADMIN_EMAIL.",
+      REDEPLOY,
+    ],
+    links: VARIABLES,
   },
   {
     id: "cron",
@@ -230,10 +237,10 @@ export const setupItems = (
     ...flag(state.cron, "CRON_SECRET"),
     why: "Bez něj se neposílají pondělní přehledy práce ani denní upozornění.",
     steps: [
-      "Do hPanelu přidejte CRON_SECRET s dlouhou náhodnou hodnotou.",
+      "Do proměnných hostingu, na kterém web běží, přidejte CRON_SECRET s dlouhou náhodnou hodnotou.",
       REDEPLOY,
     ],
-    links: [HOSTING],
+    links: VARIABLES,
   },
   {
     id: "captcha",
@@ -242,7 +249,7 @@ export const setupItems = (
     why: "Zabrání hromadnému zakládání účtů a zkoušení hesel. Turnstile má bezplatnou verzi.",
     steps: [
       "V Cloudflare vytvořte Turnstile widget pro backpackerportal.com.",
-      "Site key uložte do hPanelu jako VITE_TURNSTILE_SITE_KEY.",
+      "Site key uložte do proměnných hostingu, na kterém web běží, jako VITE_TURNSTILE_SITE_KEY.",
       REDEPLOY,
       "Vyzkoušejte, že se dá přihlásit.",
       "Teprve potom zapněte v Supabase (Authentication, Attack Protection) CAPTCHA a vložte Secret key. V opačném pořadí by se nikdo nepřihlásil heslem.",
@@ -250,7 +257,7 @@ export const setupItems = (
     ],
     links: [
       ["Cloudflare", "https://dash.cloudflare.com/?to=/:account/turnstile"],
-      HOSTING,
+      ...VARIABLES,
       SUPABASE,
       issue(47),
     ],
@@ -275,7 +282,7 @@ export const setupItems = (
     why: "Podmínky a zásady soukromí zatím žádný právník nečetl. Se službami, které zpracovávají údaje členů, musíte mít uzavřenou smlouvu o zpracování.",
     steps: [
       "Pošlete právníkovi českou a anglickou verzi podmínek a zásad soukromí.",
-      "Ověřte, že máte přijaté podmínky zpracování osobních údajů u Supabase, Hostingeru, Resendu, Sentry a Google Analytics.",
+      "Ověřte, že máte přijaté podmínky zpracování osobních údajů u Supabase, hostingu webu, Resendu, Sentry a Google Analytics.",
       "Ověřte přesné znění zápisu v živnostenském rejstříku a zda jste plátce DPH. Obojí patří na stránku s kontaktem.",
       "Smažte v administraci zprávy z kontaktního formuláře starší než tři roky.",
       "Změny zapište do úkolu #35.",
@@ -308,10 +315,10 @@ export const setupItems = (
     why: "Bez klíčů se přepínač upozornění členům neukazuje.",
     steps: [
       "Vytvořte klíče tlačítkem pod postupem.",
-      "Oba uložte do hPanelu pod názvy, které u nich jsou. Soukromý klíč nikam jinam neposílejte.",
+      "Oba uložte do proměnných hostingu, na kterém web běží, pod názvy, které u nich jsou. Soukromý klíč nikam jinam neposílejte.",
       REDEPLOY,
     ],
-    links: [HOSTING],
+    links: VARIABLES,
   },
   {
     id: "imports",
@@ -331,7 +338,7 @@ export const setupItems = (
       "Rozhodněte o ceně a s účetním o DPH a dokladech.",
       "Nechte zkontrolovat podmínky, vracení peněz a doplnění zásad soukromí o Stripe.",
       "Ve Stripe vytvořte zkušební klíč a webhook na https://www.backpackerportal.com/api/boost. Seznam událostí je v návodu.",
-      "Do hPanelu uložte STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, BOOST_PRICE (například 99.00 CZK) a BOOST_VAT (none, nebo included).",
+      "Do proměnných hostingu, na kterém web běží, uložte STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, BOOST_PRICE (například 99.00 CZK) a BOOST_VAT (none, nebo included).",
       REDEPLOY,
       "Zkuste nákup se zkušební kartou podle návodu.",
       "Vyměňte klíč i webhook za ostré a přidejte BOOST_LIVE s hodnotou 1.",
@@ -339,7 +346,7 @@ export const setupItems = (
     links: [
       ["Návod", `${REPO}/blob/main/docs/boost.md`],
       ["Stripe", "https://dashboard.stripe.com"],
-      HOSTING,
+      ...VARIABLES,
       ["Objednávky", "/admin/boosts"],
       issue(66),
     ],
@@ -361,13 +368,13 @@ export const setupItems = (
     why: "Potvrzení registrace, nové heslo a změna adresy pak půjdou upravit v administraci jako ostatní e-maily.",
     steps: [
       "V Supabase otevřete Authentication, Hooks a přidejte Send Email hook typu HTTPS s adresou https://www.backpackerportal.com/api/send-email?do=sign-in. Nechte ho zatím vypnutý.",
-      "Vygenerujte tam secret a uložte ho do hPanelu jako SEND_EMAIL_HOOK_SECRET.",
+      "Vygenerujte tam secret a uložte ho do proměnných hostingu, na kterém web běží, jako SEND_EMAIL_HOOK_SECRET.",
       REDEPLOY,
-      "Pokud máte v hPanelu zapnutou ochranu proti robotům, ověřte, že propustí požadavky ze Supabase na /api/send-email. Podpis požadavku si web ověřuje sám.",
+      "Pokud má hosting zapnutou ochranu proti robotům, povolte v ní metodu POST na cestě /api/send-email. Jinak by mohla požadavky ze Supabase odmítat. Na Vercelu je to část Firewall, Bot Protection: přidejte první vlastní pravidlo s akcí Bypass. Podpis požadavku si web ověřuje sám.",
       "Teprve potom hook zapněte. V opačném pořadí by se nikdo nezaregistroval.",
       "Zkuste registraci a obnovu hesla. Kdyby e-mail nepřišel, hook vypněte a Supabase je pošle samo jako dřív.",
     ],
-    links: [SUPABASE, HOSTING, ["E-maily", "/admin/emails"]],
+    links: [SUPABASE, ...VARIABLES, ["E-maily", "/admin/emails"]],
   },
   {
     id: "passwords",
