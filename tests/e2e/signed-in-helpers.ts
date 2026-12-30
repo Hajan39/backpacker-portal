@@ -166,9 +166,11 @@ function sql(command: string) {
 export const makeAdmin = (id: string) =>
   sql(`update public.users set role = 'ADMIN' where id = '${id}'`);
 
-/** The prices of a new database, with jobs on sale as well. */
+/** The schema comes without rows, so the prices have to be put in. */
 export const sellPromotion = () =>
-  sql("update public.boost_prices set amount = 9900, on_sale = true");
+  sql(`insert into public.boost_prices (kind, amount, currency, days, on_sale)
+    values ('listing', 9900, 'CZK', 7, true), ('job', 9900, 'CZK', 30, true)
+    on conflict (kind) do update set amount = 9900, on_sale = true`);
 
 /** The database of the throwaway stack, past every rule. */
 export const ask = (sql: string) =>
