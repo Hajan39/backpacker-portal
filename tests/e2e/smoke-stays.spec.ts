@@ -83,6 +83,7 @@ test("a guest finds a place and reads the rules, not whose it is", async ({
   await page.getByRole("link", { name: STAY.title }).click();
   await expect(page.getByText(STAY.tasks)).toBeVisible();
   await expect(page.getByTestId("work-note")).toContainText("minimum wage");
+  await expect(page.getByTestId("work-note")).toContainText("2 hours of help");
   await expect(
     page.getByRole("link", { name: "Rules in New Zealand" })
   ).toHaveAttribute("href", /employment\.govt\.nz/);
@@ -97,7 +98,7 @@ test("a member offers a place for help", async ({ page }) => {
   await page.goto("/stays/new");
   const publish = page.getByRole("button", { name: "Publish" });
   await publish.click();
-  await expect(page.getByText("Enter 1 to 25 hours.")).toBeVisible();
+  await expect(page.getByText("Enter 1 to 30 hours.")).toBeVisible();
   await expect(page.getByLabel("Heading")).toBeFocused();
   expect(writes).toEqual([]);
 

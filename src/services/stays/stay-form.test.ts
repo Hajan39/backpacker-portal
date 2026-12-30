@@ -39,7 +39,7 @@ describe("an offer of a place to stay", () => {
       hours_per_week: "hours",
       days_per_week: "days",
     });
-    expect(problems({ ...WORK, hours_per_week: "26" })).toEqual({
+    expect(problems({ ...WORK, hours_per_week: "31" })).toEqual({
       hours_per_week: "hours",
     });
     expect(problems({ ...WORK, days_per_week: "7" })).toEqual({

@@ -19,27 +19,30 @@ export function WorkNote({ country }: { country?: string }) {
   const { t, i18n } = useTranslation("stays");
   const rules = country ? RULES[country] : undefined;
   return (
-    <p
-      className="rounded-xl border border-warning-line bg-warning-soft p-4 text-sm text-warning"
+    <div
+      className="space-y-2 rounded-xl border border-warning-line bg-warning-soft p-4 text-sm text-warning"
       data-testid="work-note"
     >
-      {t("workNote")}
-      {country && rules && (
-        <>
-          {" "}
-          <a
-            className="font-medium underline underline-offset-2"
-            href={rules}
-            rel="noopener"
-            target="_blank"
-          >
-            {t("workRules", {
-              country: countryName(country, i18n.resolvedLanguage),
-            })}
-          </a>
-        </>
-      )}
-    </p>
+      <p>{t("workAdvice")}</p>
+      <p>
+        {t("workNote")}
+        {country && rules && (
+          <>
+            {" "}
+            <a
+              className="font-medium underline underline-offset-2"
+              href={rules}
+              rel="noopener"
+              target="_blank"
+            >
+              {t("workRules", {
+                country: countryName(country, i18n.resolvedLanguage),
+              })}
+            </a>
+          </>
+        )}
+      </p>
+    </div>
   );
 }
 

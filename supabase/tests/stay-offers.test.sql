@@ -38,7 +38,7 @@ select is((select title from public.stay_offers where id = (select id from made 
   'A bed in Nelson', 'an offer is saved, without spaces around');
 select is((select listed_until from public.stay_offers where id = (select id from made where n = 1)),
   public.earliest_today() + 90, 'it stays for 90 days');
-select throws_ok($$select pg_temp.offer(1, 'work', 26)$$, '23514', null, 'more than 25 hours is a job');
+select throws_ok($$select pg_temp.offer(1, 'work', 31)$$, '23514', null, 'more than 30 hours is a job');
 select throws_ok($$select pg_temp.offer(1, 'work', null)$$, '23514', null, 'work says how many hours');
 select throws_ok($$select pg_temp.offer(1, 'free', 5)$$, '23514', null, 'a free place asks for no work');
 select throws_ok($$select pg_temp.offer(1, 'free', null, current_date - 5)$$, '23514', 'stay_date',

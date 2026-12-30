@@ -23,7 +23,7 @@ export const STAY_PERKS = [
 export type StayPerk = (typeof STAY_PERKS)[number];
 
 /** The same limits as the checks of public.stay_offers. */
-export const MAX_HOURS = 25;
+export const MAX_HOURS = 30;
 export const MAX_DAYS = 6;
 export const MAX_GUESTS = 8;
 const MAX_NIGHTS = 365;

@@ -18,8 +18,9 @@ and takes no money; people agree in messages.
 ## Help for a bed
 
 An offer for help has to say what the work is, how many hours and days a week, and
-what is included. Twenty-five hours a week is the most; whoever needs more offers a
-job. The number is our choice, not a law.
+what is included. Thirty hours a week is the most; whoever needs more offers a
+job. The page recommends up to 2 hours a day for a bed and 4 at most for a bed and
+meals, but does not refuse more. Both are the choice of the owner, not a law.
 
 In New Zealand and Australia a bed and food for work can make somebody an employee,
 who needs a visa for work and at least the minimum wage. The page and the form say

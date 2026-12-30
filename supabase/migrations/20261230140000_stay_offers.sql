@@ -25,7 +25,7 @@ create table public.stay_offers (
   min_nights smallint check (min_nights between 1 and 365),
   max_nights smallint check (max_nights between 1 and 365),
   tasks text check (char_length(tasks) between 10 and 1000),
-  hours_per_week smallint check (hours_per_week between 1 and 25),
+  hours_per_week smallint check (hours_per_week between 1 and 30),
   days_per_week smallint check (days_per_week between 1 and 6),
   -- Money on top of the place.
   pay_per_week numeric(10, 2) check (pay_per_week > 0),
@@ -46,7 +46,7 @@ create table public.stay_offers (
 create index stay_offers_open on public.stay_offers (created_at desc) where ended_at is null;
 create index stay_offers_owner on public.stay_offers (owner_id, created_at);
 comment on column public.stay_offers.hours_per_week is
-  'At most 25. Whoever needs more offers a job, not a place to stay';
+  'At most 30. Whoever needs more offers a job, not a place to stay';
 
 -- Who may see one. A definer function, because the policy asks about both members.
 create function private.stay_open(p_owner uuid, p_ended timestamptz, p_until date)
