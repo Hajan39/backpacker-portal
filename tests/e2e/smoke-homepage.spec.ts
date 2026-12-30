@@ -23,24 +23,32 @@ test("the home page leads to every part of the portal", async ({ page }) => {
 
 for (const [address, tab, links] of [
   ["/marketplace/jobs", "Jobs", ["/employers", "/me/watches"]],
-  ["/marketplace/listings", "Market", ["/tools/car-sale"]],
+  ["/marketplace/listings", "Market", ["/marketplace/rentals", "/tools/car-sale"]],
   ["/travel", "Trips", ["/nearby", "/rides", "/stays", "/travel-logs", "/safety"]],
   ["/guides", "Guides", ["/questions", "/tools/budget", "/tools/checklist"]],
 ] as const) {
   test(`${tab} lead to what belongs to them`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(address);
-    const row = page.getByTestId("area-links");
-    await expect(row.getByRole("link").first()).toBeInViewport();
+    const row = page.getByTestId("area-tabs");
+    await expect(row.getByRole("link").last()).toBeInViewport();
     expect(
       await row
         .getByRole("link")
         .evaluateAll((all) => all.map((link) => link.getAttribute("href")))
-    ).toEqual(links);
+    ).toEqual([address, ...links]);
+    await expect(row.locator('[aria-current="page"]')).toHaveAttribute(
+      "href",
+      address
+    );
     // The page behind the link still belongs to the same part.
     const inside = links.find((link) => !link.startsWith("/me")) ?? "";
     await page.goto(inside);
     await expect(page.locator("main h1").first()).toBeVisible();
+    await expect(row.locator('[aria-current="page"]')).toHaveAttribute(
+      "href",
+      inside
+    );
     await expect(page.locator('nav.fixed [aria-current="page"]')).toHaveText(
       tab
     );

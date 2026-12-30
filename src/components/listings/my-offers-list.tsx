@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Badge } from "@ui/badge";
-import { Button } from "@ui/button";
 import {
   Card,
   CardContent,
@@ -9,16 +8,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@ui/card";
-import {
-  AlertCircle,
-  CheckCircle,
-  Clock,
-  ExternalLink,
-  XCircle,
-} from "lucide-react";
+import { AlertCircle, CheckCircle, Clock, XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { LoadFailed } from "@/components/common/load-failed";
 import { MyPendingOffer } from "@/components/listings/counter-offer";
+import { cn } from "@/lib/utils";
 import { getMyOffers } from "@/services/listings/listings-service";
 import type { ListingOfferWithListing } from "@/types/listings";
 
@@ -135,7 +133,11 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
           t("common.unknown", "Unknown");
 
         return (
-          <Card key={offer.id}>
+          <Card
+            // Sold to somebody else, it cannot be opened any more.
+            className={cn(listing && clickableCardClass)}
+            key={offer.id}
+          >
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-1 gap-4">
@@ -158,8 +160,17 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
                   {/* Offer Details */}
                   <div className="flex-1">
                     <CardTitle className="text-lg">
-                      {listing?.title ||
-                        t("listings.offers.unknownListing", "Unknown Listing")}
+                      {listing ? (
+                        <Link
+                          className={cardLinkClass}
+                          params={{ listingId: listing.id }}
+                          to="/marketplace/listings/$listingId"
+                        >
+                          {listing.title}
+                        </Link>
+                      ) : (
+                        t("listings.offers.unknownListing", "Unknown Listing")
+                      )}
                     </CardTitle>
                     <CardDescription>
                       {t("listings.offers.sellerLabel", "Seller")}: {sellerName}
@@ -217,19 +228,8 @@ export function MyOffersList({ buyerId }: MyOffersListProps) {
                   </div>
                 )}
 
-                <MyPendingOffer offer={offer} />
-
-                {/* Actions */}
-                <div className="flex justify-end gap-2 pt-2">
-                  <Button asChild size="sm" variant="outline">
-                    <Link
-                      params={{ listingId: listing?.id }}
-                      to="/marketplace/listings/$listingId"
-                    >
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                      {t("listings.offers.viewListing", "View Listing")}
-                    </Link>
-                  </Button>
+                <div className="relative z-10 empty:hidden">
+                  <MyPendingOffer offer={offer} />
                 </div>
               </div>
             </CardContent>

@@ -20,6 +20,7 @@ import { TopBadge } from "@/components/boost/top-badge";
 import { CarSaleLink } from "@/components/car-sale/car-sale-link";
 import { readPrefill } from "@/components/car-sale/contract";
 import { LoadFailed } from "@/components/common/load-failed";
+import { OthersOnly, OwnerBar } from "@/components/common/owner-bar";
 import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
 import { ShareButton } from "@/components/common/share-button";
@@ -223,11 +224,14 @@ const ListingDetailPage: React.FC = () => {
     }
   };
 
+  // The owner sees the same buttons, only they do nothing.
+  const mayWrite =
+    isOwner || (isVisitor && Boolean(isForSale || myOffer || forRent));
   const hasOfferBox =
     (isForSale && listing.sale) ||
     listing.owner?.name ||
     (!currentUser && isForSale) ||
-    (isVisitor && (isForSale || myOffer));
+    mayWrite;
 
   return (
     <ListingDetailSEO
@@ -246,6 +250,25 @@ const ListingDetailPage: React.FC = () => {
           {t("listings.detail.backToListings")}
         </Button>
 
+        {isOwner && (
+          <OwnerBar visible={isForSale || forRent !== null}>
+            <Button asChild>
+              <Link params={{ id: listing.id }} to="/me/listings/$id">
+                {t("common.edit", "Edit")}
+              </Link>
+            </Button>
+            <BoostLink listing={listing} />
+            {/* Nobody else gets it, so it is not among what others see. */}
+            {listing.vehicle_details?.vin && (
+              <p className="w-full break-all text-muted-foreground text-sm">
+                {t("listings.detail.vin")}:{" "}
+                <span className="font-medium text-foreground">
+                  {listing.vehicle_details.vin}
+                </span>
+              </p>
+            )}
+          </OwnerBar>
+        )}
         {/* Main Content */}
         {/* A phone shows the price and what to do right under the photos. */}
         <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3 lg:grid-rows-[auto_1fr] lg:gap-6">
@@ -290,19 +313,6 @@ const ListingDetailPage: React.FC = () => {
                     id={listing.id}
                     title={listing.title}
                   />
-                  {isOwner && <BoostLink listing={listing} />}
-                  {isOwner && (
-                    <Button
-                      onClick={() =>
-                        navigate({
-                          to: "/me/listings/$id",
-                          params: { id: listing.id },
-                        })
-                      }
-                    >
-                      {t("common.edit", "Edit")}
-                    </Button>
-                  )}
                 </div>
               </div>
             </div>
@@ -372,171 +382,173 @@ const ListingDetailPage: React.FC = () => {
                         )}
                       </Button>
                     )}
-                    {isVisitor && (isForSale || myOffer) && (
-                      <div className="space-y-3">
-                        {/* Show existing offer if any */}
-                        {myOffer &&
-                          (myOffer.status === "pending" ||
-                            myOffer.status === "accepted") && (
-                            <Card
-                              className={
-                                myOffer.status === "accepted"
-                                  ? "border-success-line bg-success-soft"
-                                  : "border-primary-line bg-primary-soft"
-                              }
-                            >
-                              <CardContent className="pt-4">
-                                <div className="flex items-start justify-between gap-4">
-                                  <div className="flex-1">
-                                    <div className="flex items-center gap-2">
-                                      {myOffer.status === "pending" && (
-                                        <Clock className="h-5 w-5 text-warning" />
-                                      )}
-                                      {myOffer.status === "accepted" && (
-                                        <CheckCircle className="h-5 w-5 text-success" />
-                                      )}
-                                      <span className="font-semibold text-foreground">
-                                        {t(
-                                          "listings.detail.yourOffer",
-                                          "Your Offer"
-                                        )}
-                                      </span>
-                                    </div>
-                                    <div className="mt-2 flex items-baseline gap-2">
-                                      <span className="font-bold text-2xl text-primary">
-                                        {myOffer.offered_price.toLocaleString(
-                                          locale
-                                        )}
-                                      </span>
-                                      <span className="text-muted-foreground">
-                                        {myOffer.currency}
-                                      </span>
-                                      {myOffer.status === "pending" && (
-                                        <Badge
-                                          className="ml-2"
-                                          variant="outline"
-                                        >
-                                          {t(
-                                            "listings.offers.status.pending",
-                                            "Pending"
-                                          )}
-                                        </Badge>
-                                      )}
-                                      {myOffer.status === "accepted" && (
-                                        <Badge className="ml-2 bg-success-soft text-success">
-                                          {t(
-                                            "listings.offers.status.accepted",
-                                            "Accepted"
-                                          )}
-                                        </Badge>
-                                      )}
-                                    </div>
-                                    {myOffer.message && (
-                                      <p className="mt-2 text-muted-foreground text-sm">
-                                        {myOffer.message}
-                                      </p>
-                                    )}
-                                    <p className="mt-2 text-muted-foreground text-xs">
-                                      {t(
-                                        "listings.detail.offeredOn",
-                                        "Offered on"
-                                      )}{" "}
-                                      {new Date(
-                                        myOffer.created_at || ""
-                                      ).toLocaleDateString(locale)}
-                                    </p>
-                                  </div>
-                                  {myOffer.status === "pending" && (
-                                    <Button
-                                      onClick={() => setShowOfferDialog(true)}
-                                      size="sm"
-                                      variant="outline"
-                                    >
-                                      {t(
-                                        "listings.detail.updateOffer",
-                                        "Update Offer"
-                                      )}
-                                    </Button>
-                                  )}
-                                </div>
-                                <MyPendingOffer offer={myOffer} />
-                              </CardContent>
-                            </Card>
-                          )}
-                        {isForSale &&
-                          myOffer &&
-                          myOffer.status === "rejected" && (
-                            <>
-                              {/* Show rejected offer with option to make new one */}
-                              <Card className="border-danger-line bg-danger-soft">
+                    {mayWrite && (
+                      <OthersOnly preview={isOwner}>
+                        <div className="space-y-3">
+                          {/* Show existing offer if any */}
+                          {myOffer &&
+                            (myOffer.status === "pending" ||
+                              myOffer.status === "accepted") && (
+                              <Card
+                                className={
+                                  myOffer.status === "accepted"
+                                    ? "border-success-line bg-success-soft"
+                                    : "border-primary-line bg-primary-soft"
+                                }
+                              >
                                 <CardContent className="pt-4">
-                                  <div className="flex items-start gap-3">
-                                    <XCircle className="h-5 w-5 shrink-0 text-danger" />
+                                  <div className="flex items-start justify-between gap-4">
                                     <div className="flex-1">
-                                      <div className="font-semibold text-foreground">
-                                        {t(
-                                          "listings.detail.offerRejected",
-                                          "Your offer was rejected"
+                                      <div className="flex items-center gap-2">
+                                        {myOffer.status === "pending" && (
+                                          <Clock className="h-5 w-5 text-warning" />
+                                        )}
+                                        {myOffer.status === "accepted" && (
+                                          <CheckCircle className="h-5 w-5 text-success" />
+                                        )}
+                                        <span className="font-semibold text-foreground">
+                                          {t(
+                                            "listings.detail.yourOffer",
+                                            "Your Offer"
+                                          )}
+                                        </span>
+                                      </div>
+                                      <div className="mt-2 flex items-baseline gap-2">
+                                        <span className="font-bold text-2xl text-primary">
+                                          {myOffer.offered_price.toLocaleString(
+                                            locale
+                                          )}
+                                        </span>
+                                        <span className="text-muted-foreground">
+                                          {myOffer.currency}
+                                        </span>
+                                        {myOffer.status === "pending" && (
+                                          <Badge
+                                            className="ml-2"
+                                            variant="outline"
+                                          >
+                                            {t(
+                                              "listings.offers.status.pending",
+                                              "Pending"
+                                            )}
+                                          </Badge>
+                                        )}
+                                        {myOffer.status === "accepted" && (
+                                          <Badge className="ml-2 bg-success-soft text-success">
+                                            {t(
+                                              "listings.offers.status.accepted",
+                                              "Accepted"
+                                            )}
+                                          </Badge>
                                         )}
                                       </div>
-                                      <p className="mt-1 text-muted-foreground text-sm">
+                                      {myOffer.message && (
+                                        <p className="mt-2 text-muted-foreground text-sm">
+                                          {myOffer.message}
+                                        </p>
+                                      )}
+                                      <p className="mt-2 text-muted-foreground text-xs">
                                         {t(
-                                          "listings.detail.rejectedOffer",
-                                          "Offered"
-                                        )}
-                                        :{" "}
-                                        {myOffer.offered_price.toLocaleString(
-                                          locale
+                                          "listings.detail.offeredOn",
+                                          "Offered on"
                                         )}{" "}
-                                        {myOffer.currency}
-                                      </p>
-                                      <p className="mt-1 text-muted-foreground text-xs">
                                         {new Date(
                                           myOffer.created_at || ""
                                         ).toLocaleDateString(locale)}
                                       </p>
                                     </div>
+                                    {myOffer.status === "pending" && (
+                                      <Button
+                                        onClick={() => setShowOfferDialog(true)}
+                                        size="sm"
+                                        variant="outline"
+                                      >
+                                        {t(
+                                          "listings.detail.updateOffer",
+                                          "Update Offer"
+                                        )}
+                                      </Button>
+                                    )}
                                   </div>
+                                  <MyPendingOffer offer={myOffer} />
                                 </CardContent>
                               </Card>
+                            )}
+                          {isForSale &&
+                            myOffer &&
+                            myOffer.status === "rejected" && (
+                              <>
+                                {/* Show rejected offer with option to make new one */}
+                                <Card className="border-danger-line bg-danger-soft">
+                                  <CardContent className="pt-4">
+                                    <div className="flex items-start gap-3">
+                                      <XCircle className="h-5 w-5 shrink-0 text-danger" />
+                                      <div className="flex-1">
+                                        <div className="font-semibold text-foreground">
+                                          {t(
+                                            "listings.detail.offerRejected",
+                                            "Your offer was rejected"
+                                          )}
+                                        </div>
+                                        <p className="mt-1 text-muted-foreground text-sm">
+                                          {t(
+                                            "listings.detail.rejectedOffer",
+                                            "Offered"
+                                          )}
+                                          :{" "}
+                                          {myOffer.offered_price.toLocaleString(
+                                            locale
+                                          )}{" "}
+                                          {myOffer.currency}
+                                        </p>
+                                        <p className="mt-1 text-muted-foreground text-xs">
+                                          {new Date(
+                                            myOffer.created_at || ""
+                                          ).toLocaleDateString(locale)}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+                                <Button
+                                  className="flex w-full items-center gap-2"
+                                  onClick={() => setShowOfferDialog(true)}
+                                  variant="default"
+                                >
+                                  <DollarSign className="h-4 w-4" />
+                                  {t(
+                                    "listings.detail.makeNewOffer",
+                                    "Make New Offer"
+                                  )}
+                                </Button>
+                              </>
+                            )}
+                          {isForSale &&
+                            !["pending", "accepted", "rejected"].includes(
+                              myOffer?.status ?? ""
+                            ) && (
                               <Button
                                 className="flex w-full items-center gap-2"
                                 onClick={() => setShowOfferDialog(true)}
                                 variant="default"
                               >
                                 <DollarSign className="h-4 w-4" />
-                                {t(
-                                  "listings.detail.makeNewOffer",
-                                  "Make New Offer"
-                                )}
+                                {t("listings.detail.makeOffer")}
                               </Button>
-                            </>
-                          )}
-                        {isForSale &&
-                          !["pending", "accepted", "rejected"].includes(
-                            myOffer?.status ?? ""
-                          ) && (
-                            <Button
-                              className="flex w-full items-center gap-2"
-                              onClick={() => setShowOfferDialog(true)}
-                              variant="default"
-                            >
-                              <DollarSign className="h-4 w-4" />
-                              {t("listings.detail.makeOffer")}
-                            </Button>
-                          )}
+                            )}
 
-                        <Button
-                          className="flex w-full items-center gap-2"
-                          disabled={contactingLoading}
-                          loading={contactingLoading}
-                          onClick={handleContactSeller}
-                          variant="outline"
-                        >
-                          <MessageSquare className="h-4 w-4" />
-                          {t("listings.detail.contactSeller")}
-                        </Button>
-                      </div>
+                          <Button
+                            className="flex w-full items-center gap-2"
+                            disabled={contactingLoading}
+                            loading={contactingLoading}
+                            onClick={handleContactSeller}
+                            variant="outline"
+                          >
+                            <MessageSquare className="h-4 w-4" />
+                            {t("listings.detail.contactSeller")}
+                          </Button>
+                        </div>
+                      </OthersOnly>
                     )}
                   </div>
                 </div>
@@ -647,16 +659,6 @@ const ListingDetailPage: React.FC = () => {
                             locale
                           )}{" "}
                           km
-                        </p>
-                      </div>
-                    )}
-                    {isOwner && listing.vehicle_details.vin && (
-                      <div>
-                        <span className="text-muted-foreground text-sm">
-                          {t("listings.detail.vin")}
-                        </span>
-                        <p className="font-medium text-xs">
-                          {listing.vehicle_details.vin}
                         </p>
                       </div>
                     )}

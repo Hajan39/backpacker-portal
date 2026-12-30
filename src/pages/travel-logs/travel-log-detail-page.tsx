@@ -14,11 +14,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { NativeSelect } from "@/components/ui/native-select";
-import { MemberAvatar } from "@/components/user/member-avatar";
-import { MemberLinks } from "@/components/user/member-links";
+import { AuthorBox } from "@/components/user/author-box";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getTravelLogById } from "@/services/travel-logs/travel-logs-service";
-import { UserService } from "@/services/user/user-service";
 import { formatDate } from "@/utils/format-date";
 import { languageName, storyIn, versionsOf } from "@/utils/story-versions";
 
@@ -37,12 +35,6 @@ const TravelLogDetailPage: React.FC = () => {
   } = useQuery({
     queryKey: ["travel-log", logId],
     queryFn: () => getTravelLogById(logId),
-  });
-  // Nobody for a profile that is not public.
-  const { data: author } = useQuery({
-    queryKey: ["travel-log", logId, "author"],
-    queryFn: () => UserService.getPublicProfileByUserId(log?.user_id ?? ""),
-    enabled: Boolean(log),
   });
   let error: string | null = null;
   if (queryError) {
@@ -203,30 +195,13 @@ const TravelLogDetailPage: React.FC = () => {
               </div>
             )}
 
-            {author && (
-              <div className="mt-6 border-t pt-6" data-testid="author-box">
-                <h2 className="mb-2 font-semibold text-lg">
-                  {t("travelLogs.detail.author")}
-                </h2>
-                <Link
-                  className="inline-flex min-h-11 items-center gap-3 text-primary hover:underline"
-                  params={{ uid: log.user_id }}
-                  to="/users/$uid"
-                >
-                  <MemberAvatar
-                    name={author.name}
-                    photo={author.profile_picture}
-                  />
-                  {author.name}
-                </Link>
-                {author.profile_data?.links_under_stories && (
-                  <MemberLinks
-                    className="mt-1 -ml-3 flex flex-wrap"
-                    links={author.profile_data.social_media}
-                  />
-                )}
-              </div>
-            )}
+            <div className="mt-6 border-t pt-6 empty:hidden">
+              <AuthorBox
+                title={t("travelLogs.detail.author")}
+                userId={log.user_id}
+                withLinks
+              />
+            </div>
           </div>
         </Card>
         <Button asChild className="mt-6" variant="outline">
