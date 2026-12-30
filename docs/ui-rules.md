@@ -44,6 +44,20 @@ Outside `src/components/ui`:
 
 A link looks like a button through `<Button asChild><Link …/></Button>`.
 
+## What can be clicked
+
+- A card that leads somewhere opens wherever it is clicked: `clickableCardClass`
+  on the `Card`, `cardLinkClass` on the one link in its heading, both from
+  `src/components/common/clickable-card.tsx`. Other controls in it have
+  `relative z-10`. No second button that only opens the same page.
+- A card of text has `CardArrow` in its corner, since a phone has no pointer. A
+  card that leads nowhere has neither the arrow nor a shadow under the pointer.
+- The parts of an area are tabs under the header (`AreaTabs`), filled in from
+  `src/settings/features.ts`. Their names in `areaTabs` are short: three stand
+  next to each other on a phone of 320 px.
+- The owner of an advert opens the same page as everybody else, with `OwnerBar`
+  above it. Buttons for the others are in `OthersOnly`, where they do nothing.
+
 ## Tailwind
 
 - Only names from the scale. (T) No sizes such as `w-[327px]`; when a layout

@@ -1,8 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { Calendar, ImageOff, MapPin, ThumbsUp } from "lucide-react";
+import {
+  Calendar,
+  ChevronRight,
+  ImageOff,
+  MapPin,
+  ThumbsUp,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { Rating } from "@/services/travel-logs/ratings-service";
@@ -22,7 +31,7 @@ export function TravelLogCard({ log, rating }: TravelLogCardProps) {
 
   return (
     <Card
-      className="gap-0 overflow-hidden py-0 transition-shadow hover:shadow-md"
+      className={cn("gap-0 overflow-hidden py-0", clickableCardClass)}
       data-testid="travel-log-card"
     >
       {/* Image */}
@@ -61,7 +70,13 @@ export function TravelLogCard({ log, rating }: TravelLogCardProps) {
           className="wrap-anywhere mb-2 line-clamp-2 font-semibold text-lg"
           lang={text.language}
         >
-          {text.title}
+          <Link
+            className={cardLinkClass}
+            params={{ logId: log.id }}
+            to="/travel-logs/$logId"
+          >
+            {text.title}
+          </Link>
         </h3>
 
         {/* Location */}
@@ -94,11 +109,13 @@ export function TravelLogCard({ log, rating }: TravelLogCardProps) {
             </span>
           )}
         </p>
-        <Button asChild className="w-full" variant="outline">
-          <Link params={{ logId: log.id }} to="/travel-logs/$logId">
-            {t("travelLogs.card.readMore", "Read More")}
-          </Link>
-        </Button>
+        <p
+          aria-hidden="true"
+          className="inline-flex items-center gap-1 font-medium text-primary text-sm"
+        >
+          {t("travelLogs.card.readMore", "Read More")}
+          <ChevronRight className="size-4" />
+        </p>
       </div>
     </Card>
   );
