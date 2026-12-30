@@ -249,6 +249,15 @@ type Functions = {
       p_seen?: string;
     };
   };
+  admin_add_boost_discount: {
+    Args: {
+      p_percent: number;
+      p_code: string | null;
+      p_kind: string | null;
+      p_people: number | null;
+      p_ends_on: string | null;
+    };
+  };
   accept_answer: { Args: { p_question: string; p_answer: string | null } };
   save_plan_stop: {
     Args: {

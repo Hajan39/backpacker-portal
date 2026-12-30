@@ -145,11 +145,8 @@ export async function member(name: string): Promise<Member> {
   return created;
 }
 
-/**
- * No member can make themselves an admin, so this goes into the database of the
- * throwaway stack (scripts/e2e/start-supabase.sh) directly.
- */
-export function makeAdmin(id: string) {
+/** Straight into the database of the throwaway stack (scripts/e2e/start-supabase.sh). */
+function sql(command: string) {
   execFileSync("docker", [
     "exec",
     "supabase_db_e2e",
@@ -161,9 +158,17 @@ export function makeAdmin(id: string) {
     "-v",
     "ON_ERROR_STOP=1",
     "-c",
-    `update public.users set role = 'ADMIN' where id = '${id}'`,
+    command,
   ]);
 }
+
+/** No member can make themselves an admin. */
+export const makeAdmin = (id: string) =>
+  sql(`update public.users set role = 'ADMIN' where id = '${id}'`);
+
+/** The prices of a new database, with jobs on sale as well. */
+export const sellPromotion = () =>
+  sql("update public.boost_prices set amount = 9900, on_sale = true");
 
 /** The database of the throwaway stack, past every rule. */
 export const ask = (sql: string) =>

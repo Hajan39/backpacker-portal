@@ -39,5 +39,11 @@
     "end": "如果职位到期或您提前删除，推广随即结束，剩余部分不退款。",
     "not_for_sale": "只有当前在网站上可见的职位才能推广。",
     "already_promoted": "这个职位已在推广中。"
-  }
+  },
+  "discount": "优惠 {{percent}}%",
+  "code": "优惠码",
+  "useCode": "使用",
+  "bad_code": "此优惠码无效。",
+  "payFree": "免费推广",
+  "price_changed": "价格已变动，请确认后重试。"
 }

@@ -39,5 +39,11 @@
     "end": "Wenn das Angebot abläuft oder du es früher löschst, endet die Hervorhebung, und der Rest wird nicht erstattet.",
     "not_for_sale": "Nur ein Angebot, das gerade auf der Website zu sehen ist, lässt sich hervorheben.",
     "already_promoted": "Dieses Angebot ist schon hervorgehoben."
-  }
+  },
+  "discount": "{{percent}} % Rabatt",
+  "code": "Rabattcode",
+  "useCode": "Einlösen",
+  "bad_code": "Dieser Code ist nicht gültig.",
+  "payFree": "Kostenlos hervorheben",
+  "price_changed": "Der Preis hat sich geändert. Prüfe ihn und versuche es noch einmal."
 }

@@ -39,5 +39,11 @@
     "end": "Nếu tin hết hạn hoặc bạn xóa sớm hơn, việc quảng bá kết thúc và phần còn lại không được hoàn tiền.",
     "not_for_sale": "Chỉ quảng bá được tin tuyển dụng đang hiện trên trang.",
     "already_promoted": "Tin tuyển dụng này đang được quảng bá."
-  }
+  },
+  "discount": "Giảm {{percent}}%",
+  "code": "Mã giảm giá",
+  "useCode": "Áp dụng",
+  "bad_code": "Mã này không hợp lệ.",
+  "payFree": "Quảng bá miễn phí",
+  "price_changed": "Giá đã thay đổi. Hãy kiểm tra rồi thử lại."
 }

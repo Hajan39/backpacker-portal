@@ -11,6 +11,7 @@ import {
   member,
   must,
   newListing,
+  sellPromotion,
   service,
   signIn,
 } from "./signed-in-helpers";
@@ -78,8 +79,6 @@ test.beforeEach(() => {
   Object.assign(process.env, {
     STRIPE_SECRET_KEY: "sk_live_played",
     STRIPE_WEBHOOK_SECRET: SECRET,
-    BOOST_PRICE: "99.00 CZK",
-    BOOST_JOB_PRICE: "99.00 CZK",
     BOOST_VAT: "none",
     BOOST_LIVE: "1",
   });
@@ -90,6 +89,7 @@ test.beforeEach(() => {
       : network(input, init);
   };
 });
+test.beforeAll(sellPromotion);
 test.afterEach(() => {
   globalThis.fetch = network;
 });
@@ -104,7 +104,7 @@ async function buy(
     new Request(SITE, {
       method: "POST",
       headers: { Authorization: `Bearer ${data.session?.access_token}` },
-      body: JSON.stringify({ [kind]: id, agreed: true }),
+      body: JSON.stringify({ [kind]: id, agreed: true, amount: 9900 }),
     })
   );
 }
@@ -252,6 +252,16 @@ test("nobody writes orders or promotions, or reads those of others", async () =>
         p_currency: "czk",
         p_live: true,
       }),
+      who.db.rpc("buy_boost", {
+        p_owner: who.id,
+        p_kind: "listing",
+        p_item: listing,
+        p_code: "",
+        p_live: true,
+        p_amount: 0,
+      }),
+      who.db.from("boost_discounts").select("code"),
+      who.db.from("boost_prices").update({ amount: 100 }).eq("kind", "job"),
       who.db.rpc("open_boost_order", {
         p_owner: who.id,
         p_listing: listing,
@@ -307,7 +317,20 @@ test("the seller sees the conditions before the price is paid", async ({
             vat: "none",
           },
         })
-      : route.fulfill({ json: { url: `/me/boost/${listing}?back=paid` } })
+      : route.fulfill({
+          json: {
+            url: `/me/boost/${listing}?back=paid`,
+            test: false,
+            amount: 9900,
+            full_amount: 9900,
+            percent: 0,
+            currency: "CZK",
+            days: 7,
+            vat: "none",
+            code_ok: true,
+            codes: false,
+          },
+        })
   );
   await page.goto("/me/listings");
   await page.getByRole("link", { name: "Promote" }).click();
