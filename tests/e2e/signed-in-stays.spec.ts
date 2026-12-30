@@ -1,6 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { anonymous, expectClean, must, newMember, signIn } from "./signed-in-helpers";
+import {
+  anonymous,
+  expectClean,
+  member,
+  must,
+  newMember,
+  signIn,
+} from "./signed-in-helpers";
 
 test("offers a bed for help, and another member finds it", async ({ browser }) => {
   const id = randomUUID().slice(0, 8);
@@ -48,7 +55,7 @@ test("offers a bed for help, and another member finds it", async ({ browser }) =
 test("tells a member once about a new place that fits", async ({ browser }) => {
   const id = randomUUID().slice(0, 8);
   const [host, traveller] = await Promise.all([
-    newMember(`Host ${id}`),
+    member(`Host ${id}`),
     newMember(`Guest ${id}`),
   ]);
   const page = await signIn(browser, traveller);
