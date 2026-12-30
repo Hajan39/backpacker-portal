@@ -21,6 +21,7 @@ A page has a heading with its main action, then search and filters, then the lis
 | `/admin/feedback` | Feedback and its status |
 | `/admin/employer-checks`, `/admin/employer-reviews` | Approve businesses and reviews |
 | `/admin/ads` | Adverts of partners, see `ads.md` |
+| `/admin/print` | Leaflets and stickers to print, and a one-time code for whoever sent a photo of a sticker. The list is in `src/components/admin/print-files.ts`, each file in `public/print` as `name.pdf` with the preview `name.webp`, public like all of `public/` |
 | `/admin/boosts` | Paid adverts, see `boost.md` |
 | `/admin/imports` | Jobs from other sites |
 | `/admin/faq` | Questions added to `/faq` |

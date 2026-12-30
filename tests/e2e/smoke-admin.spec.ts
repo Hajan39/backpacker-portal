@@ -285,6 +285,7 @@ const pages: [string, string, string][] = [
   ["/admin/log", "Záznam zásahů", LONG],
   ["/admin/faq", "Časté dotazy", LONG],
   ["/admin/ads", "Reklama", LONG],
+  ["/admin/print", "Tiskoviny", "Will pick fruit"],
   ["/admin/emails", "E-maily", "zatím posílá Supabase"],
   ["/admin/imports", "Importované práce", LONG],
 ];
@@ -704,6 +705,47 @@ test("prices and discounts are set in the administration", async ({ page }) => {
   const ended = page.waitForRequest("**/rpc/admin_end_boost_discount");
   await items.first().getByRole("button", { name: "Ukončit slevu" }).click();
   expect((await ended).postDataJSON()).toEqual({ p_id: OTHER });
+});
+
+test("a photo of a sticker gets a code and a ready reply", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "ADMIN");
+  const price = { kind: "listing", amount: 9900, currency: "CZK", updated_at: AT };
+  let set = { ...price, days: 14, on_sale: false };
+  await page.route("**/rest/v1/boost_prices?*", (route) =>
+    route.fulfill({ json: [set] })
+  );
+  await page.goto("/admin/print");
+  const create = page.getByRole("button", { name: "Vytvořit kód" });
+  await expect(page.getByText("není v prodeji")).toBeVisible();
+  await expect(page.getByText("nastaveno 14")).toBeVisible();
+  await expect(create).toBeDisabled();
+
+  set = { ...price, days: 7, on_sale: true };
+  await page.reload();
+  const added = page.waitForRequest("**/rpc/admin_add_boost_discount");
+  await create.click();
+  const { p_code: code, ...rest } = (await added).postDataJSON();
+  expect(rest).toEqual({
+    p_percent: 100,
+    p_kind: "listing",
+    p_people: 1,
+    p_ends_on: null,
+  });
+  await expect(page.getByLabel("Odpověď k odeslání")).toHaveValue(
+    new RegExp(code)
+  );
+  expect(await problems(page)).toEqual([]);
+
+  for (const link of await page.getByRole("link", { name: /PDF|Kartička/ }).all()) {
+    const file = await page.request.get((await link.getAttribute("href")) ?? "");
+    expect(file.headers()["content-type"]).toContain("pdf");
+  }
+  for (const image of await page.locator("main img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty("complete", true);
+    expect(await image.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  }
 });
 
 test("an advert is checked before it is saved", async ({ page }) => {

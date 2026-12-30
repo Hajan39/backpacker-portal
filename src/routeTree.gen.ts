@@ -31,6 +31,7 @@ import { Route as AdminFeedbackRouteImport } from './routes/admin/feedback'
 import { Route as AdminImportsRouteImport } from './routes/admin/imports'
 import { Route as AdminLogRouteImport } from './routes/admin/log'
 import { Route as AdminMessagesRouteImport } from './routes/admin/messages'
+import { Route as AdminPrintRouteImport } from './routes/admin/print'
 import { Route as AdminReportsRouteImport } from './routes/admin/reports'
 import { Route as AdminSecurityRouteImport } from './routes/admin/security'
 import { Route as AdminSetupRouteImport } from './routes/admin/setup'
@@ -229,6 +230,11 @@ const AdminLogRoute = AdminLogRouteImport.update({
 const AdminMessagesRoute = AdminMessagesRouteImport.update({
   id: '/messages',
   path: '/messages',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminPrintRoute = AdminPrintRouteImport.update({
+  id: '/print',
+  path: '/print',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminReportsRoute = AdminReportsRouteImport.update({
@@ -649,6 +655,7 @@ export interface FileRoutesByFullPath {
   '/admin/imports': typeof AdminImportsRoute
   '/admin/log': typeof AdminLogRoute
   '/admin/messages': typeof AdminMessagesRoute
+  '/admin/print': typeof AdminPrintRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/security': typeof AdminSecurityRoute
   '/admin/setup': typeof AdminSetupRoute
@@ -745,6 +752,7 @@ export interface FileRoutesByTo {
   '/admin/imports': typeof AdminImportsRoute
   '/admin/log': typeof AdminLogRoute
   '/admin/messages': typeof AdminMessagesRoute
+  '/admin/print': typeof AdminPrintRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/security': typeof AdminSecurityRoute
   '/admin/setup': typeof AdminSetupRoute
@@ -840,6 +848,7 @@ export interface FileRoutesById {
   '/admin/imports': typeof AdminImportsRoute
   '/admin/log': typeof AdminLogRoute
   '/admin/messages': typeof AdminMessagesRoute
+  '/admin/print': typeof AdminPrintRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/security': typeof AdminSecurityRoute
   '/admin/setup': typeof AdminSetupRoute
@@ -940,6 +949,7 @@ export interface FileRouteTypes {
     | '/admin/imports'
     | '/admin/log'
     | '/admin/messages'
+    | '/admin/print'
     | '/admin/reports'
     | '/admin/security'
     | '/admin/setup'
@@ -1036,6 +1046,7 @@ export interface FileRouteTypes {
     | '/admin/imports'
     | '/admin/log'
     | '/admin/messages'
+    | '/admin/print'
     | '/admin/reports'
     | '/admin/security'
     | '/admin/setup'
@@ -1130,6 +1141,7 @@ export interface FileRouteTypes {
     | '/admin/imports'
     | '/admin/log'
     | '/admin/messages'
+    | '/admin/print'
     | '/admin/reports'
     | '/admin/security'
     | '/admin/setup'
@@ -1434,6 +1446,13 @@ declare module '@tanstack/react-router' {
       path: '/messages'
       fullPath: '/admin/messages'
       preLoaderRoute: typeof AdminMessagesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/print': {
+      id: '/admin/print'
+      path: '/print'
+      fullPath: '/admin/print'
+      preLoaderRoute: typeof AdminPrintRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/reports': {
@@ -1963,6 +1982,7 @@ interface AdminRouteRouteChildren {
   AdminImportsRoute: typeof AdminImportsRoute
   AdminLogRoute: typeof AdminLogRoute
   AdminMessagesRoute: typeof AdminMessagesRoute
+  AdminPrintRoute: typeof AdminPrintRoute
   AdminReportsRoute: typeof AdminReportsRoute
   AdminSecurityRoute: typeof AdminSecurityRoute
   AdminSetupRoute: typeof AdminSetupRoute
@@ -1984,6 +2004,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminImportsRoute: AdminImportsRoute,
   AdminLogRoute: AdminLogRoute,
   AdminMessagesRoute: AdminMessagesRoute,
+  AdminPrintRoute: AdminPrintRoute,
   AdminReportsRoute: AdminReportsRoute,
   AdminSecurityRoute: AdminSecurityRoute,
   AdminSetupRoute: AdminSetupRoute,
