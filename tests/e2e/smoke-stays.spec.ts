@@ -154,3 +154,61 @@ test("an offer opened while typing a town stays open", async ({ page }) => {
   await expect(page.getByText(STAY.tasks)).toBeVisible();
   await expect(page).toHaveURL(new RegExp(`/stays/${STAY.id}$`));
 });
+
+test("a member asks to be told about new places", async ({ page }) => {
+  await signInMocked(page);
+  await mockStays(page, ID);
+  const saved: Record<string, unknown>[] = [];
+  await page.route("**/rest/v1/listing_watches*", async (route) => {
+    const request = route.request();
+    if (request.method() === "POST") {
+      saved.push(request.postDataJSON());
+    }
+    if (request.method() === "OPTIONS") {
+      await route.fallback();
+      return;
+    }
+    await route.fulfill({ headers: CORS, json: [] });
+  });
+  await page.goto("/stays");
+  const tell = page.getByRole("button", { name: "Tell me about new ones" });
+  await expect(page.getByRole("link", { name: STAY.title })).toBeVisible();
+  // Without a filter it would be every place there is.
+  await expect(tell).toHaveCount(0);
+  await page.getByLabel("Country").selectOption("NZ");
+  await page.getByLabel("Town").fill("Nelson");
+  await expect(
+    page.getByText("A place to stay · in Nelson · New Zealand")
+  ).toBeVisible();
+  await tell.click();
+  await expect(
+    page.getByText("Done. You will be told about new ones.")
+  ).toBeVisible();
+  expect(saved).toEqual([
+    expect.objectContaining({
+      owner_id: ID,
+      kind: "stay",
+      country: "NZ",
+      place: "Nelson",
+      category: null,
+    }),
+  ]);
+  expect(await problems(page)).toEqual([]);
+
+  // The same can be written by hand among the saved searches.
+  await page.getByRole("link", { name: "Manage alerts" }).click();
+  await page.getByLabel("What are you looking for?").selectOption("stay");
+  await page.getByLabel("Country").selectOption("AU");
+  await page.getByLabel("What for").selectOption("work");
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole("button", { name: "Create alert" }).click();
+  await expect
+    .poll(() => saved.at(-1))
+    .toMatchObject({
+      kind: "stay",
+      country: "AU",
+      place: null,
+      category: "work",
+      name: "A place to stay · For help · Australia",
+    });
+});

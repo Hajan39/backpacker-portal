@@ -59,7 +59,8 @@
     "listing": "Etwas zum Kaufen",
     "rental": "Etwas zum Ausleihen",
     "job": "Einen Job",
-    "ride": "Eine Mitfahrt"
+    "ride": "Eine Mitfahrt",
+    "stay": "Eine Unterkunft"
   },
   "editTitle": "Suche ändern",
   "save": "Speichern"

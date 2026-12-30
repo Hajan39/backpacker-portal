@@ -1658,6 +1658,7 @@
     "rental_match": "Nuovo in prestito: {{title}}, {{price}} al giorno",
     "job_match": "Nuovi lavori per «{{title}}»: {{total}}",
     "ride_match": "Un nuovo passaggio: {{title}}",
+    "stay_match": "Un nuovo alloggio: {{title}}",
     "verification_new": "Un datore di lavoro aspetta la verifica",
     "verification_done": "La verifica di {{title}} è conclusa",
     "answer_new": "Qualcuno ha risposto alla tua domanda {{title}}",

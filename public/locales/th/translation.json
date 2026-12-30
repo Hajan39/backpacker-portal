@@ -1655,6 +1655,7 @@
     "rental_match": "ของใหม่ให้ยืม: {{title}} {{price}} ต่อวัน",
     "job_match": "งานใหม่สำหรับ “{{title}}”: {{total}}",
     "ride_match": "รถร่วมทางใหม่: {{title}}",
+    "stay_match": "ที่พักใหม่: {{title}}",
     "verification_new": "มีนายจ้างรอการตรวจสอบ",
     "verification_done": "การตรวจสอบ {{title}} เสร็จแล้ว",
     "answer_new": "มีคนตอบคำถาม {{title}} ของคุณ",

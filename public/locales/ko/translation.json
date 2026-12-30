@@ -1655,6 +1655,7 @@
     "rental_match": "새로 빌릴 수 있는 물건: {{title}}, 하루 {{price}}",
     "job_match": "“{{title}}” 새 일자리: {{total}}건",
     "ride_match": "새 카풀: {{title}}",
+    "stay_match": "새 숙소: {{title}}",
     "verification_new": "확인을 기다리는 고용주가 있어요",
     "verification_done": "{{title}} 확인이 끝났어요",
     "answer_new": "{{title}} 질문에 답변이 달렸어요",

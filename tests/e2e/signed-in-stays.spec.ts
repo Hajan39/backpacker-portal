@@ -44,3 +44,56 @@ test("offers a bed for help, and another member finds it", async ({ browser }) =
   expect(await must(guest.from("stay_offers").select("id").eq("id", stay))).toEqual([]);
   expectClean(hostPage, travellerPage);
 });
+
+test("tells a member once about a new place that fits", async ({ browser }) => {
+  const id = randomUUID().slice(0, 8);
+  const [host, traveller] = await Promise.all([
+    newMember(`Host ${id}`),
+    newMember(`Guest ${id}`),
+  ]);
+  const page = await signIn(browser, traveller);
+  await page.goto("/stays");
+  await page.getByLabel("Country").selectOption("NZ");
+  await page.getByLabel("Town").fill(`Motueka ${id}`);
+  await page.getByRole("button", { name: "Tell me about new ones" }).click();
+  await expect(
+    page.getByText("Done. You will be told about new ones.")
+  ).toBeVisible();
+
+  const offer = (town: string) =>
+    must(
+      host.db
+        .from("stay_offers")
+        .insert({
+          owner_id: host.id,
+          kind: "free",
+          title: "A bed by the sea",
+          description: "A quiet room near the beach.",
+          town,
+          country_code: "NZ",
+          place: "room",
+          guests: 2,
+        })
+        .select("id")
+        .single()
+    );
+  const told = (who: typeof host) =>
+    must(
+      who.db.from("member_notifications").select("link").eq("kind", "stay_match")
+    );
+  await offer(`Nelson ${id}`);
+  expect(await told(traveller)).toEqual([]);
+  const stay = await offer(`Motueka ${id}`);
+  expect(await told(traveller)).toEqual([{ link: `/stays/${stay.id}` }]);
+  expect(await told(host)).toEqual([]);
+
+  const change = (values: { title?: string; ended_at?: string }) =>
+    must(
+      host.db.from("stay_offers").update(values).eq("id", stay.id).select("id")
+    );
+  await change({ title: "A bed by the river" });
+  expect(await told(traveller)).toHaveLength(1);
+  await change({ ended_at: new Date().toISOString() });
+  expect(await told(traveller)).toEqual([]);
+  expectClean(page);
+});

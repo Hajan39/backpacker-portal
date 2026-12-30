@@ -1656,6 +1656,7 @@
     "rental_match": "Nieuw te leen: {{title}}, {{price}} per dag",
     "job_match": "Nieuw werk voor ‘{{title}}’: {{total}}",
     "ride_match": "Een nieuwe lift: {{title}}",
+    "stay_match": "Een nieuwe slaapplek: {{title}}",
     "verification_new": "Een werkgever wacht op controle",
     "verification_done": "De controle van {{title}} is klaar",
     "answer_new": "Iemand beantwoordde je vraag {{title}}",

@@ -13,6 +13,7 @@ import { SEOHead } from "@/components/seo/seo-head";
 import { StayCard } from "@/components/stays/stay-parts";
 import { Button } from "@/components/ui/button";
 import Skeleton from "@/components/ui/skeleton";
+import { WatchButton } from "@/components/watches/watch-button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { STAY_KINDS, type StayKind } from "@/services/stays/stay-form";
@@ -21,6 +22,8 @@ import {
   type StaySearch,
   searchStays,
 } from "@/services/stays/stays-service";
+import { watchFromStaySearch } from "@/services/watches/watch-criteria";
+import { isFeatureEnabled } from "@/settings/features";
 import { countryOptions } from "@/utils/country-names";
 import { earliestToday } from "@/utils/local-date";
 
@@ -119,6 +122,9 @@ export const StaysPage: React.FC = () => {
           value={search.kind ?? ""}
         />
       </div>
+      {isFeatureEnabled("watches") && (
+        <WatchButton criteria={watchFromStaySearch(wanted)} />
+      )}
       {isPending && (
         <div aria-busy="true" className="grid gap-3 md:grid-cols-2">
           <Skeleton className="h-40" />

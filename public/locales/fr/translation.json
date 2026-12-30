@@ -1658,6 +1658,7 @@
     "rental_match": "Nouveau à emprunter : {{title}}, {{price}} par jour",
     "job_match": "Nouveaux jobs pour « {{title}} » : {{total}}",
     "ride_match": "Un nouveau covoiturage : {{title}}",
+    "stay_match": "Un nouvel hébergement : {{title}}",
     "verification_new": "Un employeur attend une vérification",
     "verification_done": "La vérification de {{title}} est terminée",
     "answer_new": "Quelqu'un a répondu à ta question {{title}}",

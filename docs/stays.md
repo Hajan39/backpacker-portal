@@ -12,6 +12,11 @@ and takes no money; people agree in messages.
 - An offer names the town, never an address.
 - It leaves the site on the last day on offer, after 90 days at the latest. Saving
   it again renews it. A member has five at once.
+- A member can save the filters of the page and is told about new places
+  (`listing_watches` with the kind `stay`, like things, jobs and rides). One offer
+  brings one alert, also when it is changed or renewed. Own, hidden, ended and
+  expired offers and those of members who blocked each other bring none. An unread
+  alert goes when the offer does. Tests are in `supabase/tests/stay-watches.test.sql`.
 - Reports, hiding, blocking, the export and deleting an account work as for other
   things, with the type `stay`.
 

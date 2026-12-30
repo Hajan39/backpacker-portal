@@ -59,7 +59,8 @@
     "listing": "Something to buy",
     "rental": "Something to borrow",
     "job": "A job",
-    "ride": "A ride"
+    "ride": "A ride",
+    "stay": "A place to stay"
   },
   "editTitle": "Change the search",
   "save": "Save"
