@@ -11,6 +11,7 @@ import {
   member,
   must,
   newListing,
+  sellPromotion,
   service,
   signIn,
 } from "./signed-in-helpers";
@@ -88,16 +89,7 @@ test.beforeEach(() => {
       : network(input, init);
   };
 });
-test.beforeAll(async () => {
-  // The prices of a new database, with jobs on sale as well.
-  await must(
-    service()
-      .from("boost_prices")
-      .update({ amount: 9900, on_sale: true })
-      .in("kind", ["listing", "job"])
-      .select("kind")
-  );
-});
+test.beforeAll(sellPromotion);
 test.afterEach(() => {
   globalThis.fetch = network;
 });
