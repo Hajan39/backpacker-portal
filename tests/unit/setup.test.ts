@@ -68,6 +68,24 @@ it("warns about what stopped working", () => {
   expect(stateOf({ boost }, "boost")).toBe("todo");
 });
 
+it("leads to the variables of either host, not only of Vercel", () => {
+  const items = setupItems(NOTHING, NOW);
+  const variables = items.filter(({ links }) =>
+    links.some(([, href]) => href.startsWith("https://vercel.com/"))
+  );
+  expect(variables.map(({ id }) => id)).toContain("push");
+  for (const { id, links, steps } of variables) {
+    expect(links.map(([, href]) => href), id).toContain(
+      "https://hpanel.hostinger.com/"
+    );
+    const text = steps.join(" ");
+    expect(text, id).toContain("proměnných hostingu");
+    // The new values are built into the pages.
+    expect(text, id).toContain("znovu sestavte a nasaďte");
+    expect(text, id).not.toMatch(/do Vercelu/i);
+  }
+});
+
 const ID = "00000000-0000-4000-8000-000000000001";
 const SECRETS = {
   SUPABASE_SERVICE_ROLE_KEY: "secret-service",
