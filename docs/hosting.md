@@ -87,5 +87,5 @@ address of the site does not send this header.
 
 - Sign-in, uploads, e-mails and scheduled jobs on Hostinger. Reading works there.
 - Protection against bots as on Vercel. Turnstile and the limits in the functions stay.
-- The mobile app and the texts in `/admin/setup` name Vercel.
+- The mobile app names Vercel.
 - `VERCEL_GIT_COMMIT_SHA` is missing, so errors in Sentry carry `VITE_APP_VERSION`.
