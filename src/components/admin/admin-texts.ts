@@ -16,6 +16,7 @@ export const CONTENT_NAMES: Record<ContentType, string> = {
   experience: "Zkušenosti v profilech",
   feedback: "Zpětná vazba",
   feedback_comment: "Komentáře u zpětné vazby",
+  stay: "Ubytování",
 };
 
 export const STATE_NAMES: Record<ContentState, string> = {
@@ -62,6 +63,15 @@ const PROBLEMS: Record<string, string> = {
   faq_texts: "Zkontrolujte délku otázky a odpovědi.",
   faq_language: "Ke zveřejnění je potřeba čeština nebo angličtina.",
   faq_full: "Víc než sto dotazů přidat nejde. Nejdřív nějaký smažte.",
+  job_missing: "Taková nabídka neexistuje.",
+  job_imported:
+    "Tahle nabídka je převzatá z jiného webu. Zvýraznit jde jen práci vloženou členem.",
+  job_not_listed: "Nabídka není na webu, protože skončila nebo byla stažena.",
+  job_until: "Poslední den musí být od dneška nejvýš za rok.",
+  ads_full: "Víc než dvě stě reklam přidat nejde. Nejdřív nějakou smažte.",
+  discount_until: "Poslední den už byl. Vyberte dnešek nebo pozdější den.",
+  discount_taken:
+    "Sleva s tímhle kódem už běží. Zvolte jiný kód, nebo ji ukončete.",
   mail_texts: "Žádné pole nesmí být prázdné ani delší než 600 znaků.",
   mail_address: "Zkontrolujte adresu pro zkušební e-mail.",
   mail_limit:

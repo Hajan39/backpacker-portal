@@ -54,6 +54,7 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
 | `VITE_APP_PUSH` | Only for `npm run build:app`: phones with push in the app, such as `android,ios`. |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
+| `VITE_JOB_PROMOTION_OFFER` | `1` offers those who posted a job to write about paid promotion, until the administration puts it on sale; see `docs/boost.md`. |
 | `VITE_DISABLED_FEATURES` | Features to switch off, such as `rides,employers`; see `src/settings/features.ts`. |
 
 `/admin/setup` shows a signed-in admin what is still missing, with the steps. It
@@ -91,9 +92,10 @@ puts the templates and subjects into production and needs the secret
 `SUPABASE_ACCESS_TOKEN`, a token of Supabase that may change the Auth settings of
 this project. Give it a short life and remove it afterwards.
 
-Create the push key pair once with `npx web-push generate-vapid-keys` and put
-both halves straight into Vercel. A new pair silently ends every existing push
-subscription.
+Create the push key pair once with the button in `/admin/setup` or with
+`npx web-push generate-vapid-keys`, and put both halves straight into the variables
+of the host. After a new pair each browser subscribes again when its member next
+opens the site; until then it gets no push.
 
 **Apps for Android and iOS** (Vercel, all optional, see
 [docs/mobile-app.md](docs/mobile-app.md)): `FCM_SERVICE_ACCOUNT` is a secret and lets

@@ -12,6 +12,7 @@ import {
   CircleHelp,
 } from "lucide-react";
 import { AdminPage, ListState } from "@/components/admin/admin-page";
+import { PushKeys } from "@/components/admin/push-keys";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getSetupState } from "@/services/admin/setup-service";
@@ -58,6 +59,7 @@ function Item({ item }: { item: SetupItem }) {
                 </li>
               ))}
             </ol>
+            {item.id === "push" && <PushKeys />}
           </details>
           <p className="flex flex-wrap gap-x-5">
             {item.links.map(([text, href]) => (

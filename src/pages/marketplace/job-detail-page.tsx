@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AdSlot } from "@/components/ads/ad-slot";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
@@ -448,15 +449,8 @@ const JobDetailPage: React.FC = () => {
   return (
     <JobDetailSEO
       company={job.company || undefined}
-      datePosted={job.created_at?.split("T")[0] || undefined}
       description={job.description?.substring(0, 160) || undefined}
-      employmentType={job.employment_type || undefined}
-      location={job.location || undefined}
-      salaryAmount={job.salary_amount ?? undefined}
-      salaryCurrency={job.salary_currency || undefined}
-      salaryFrequency={job.salary_frequency || undefined}
       title={job.title}
-      validThrough={job.valid_until || undefined}
     >
       <Shell>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
@@ -614,6 +608,10 @@ const JobDetailPage: React.FC = () => {
               {renderApplyActions()}
             </div>
           </aside>
+        </div>
+
+        <div className="mt-8 empty:hidden">
+          <AdSlot category={job.category} country={job.country} place="jobs" />
         </div>
 
         {similarJobs.length > 0 && (

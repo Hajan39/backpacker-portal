@@ -228,6 +228,9 @@ export function isWorthASearchResult(job: {
   );
 }
 
+/** A page with one or two adverts is too thin to offer to a search engine. */
+export const MIN_LANDING_JOBS = 3;
+
 export const JOB_COLUMNS =
   "id,title,company,location,country,category,duration,perks,salary_amount,salary_currency,salary_frequency,description,apply_url,source,created_at,updated_at,valid_until";
 

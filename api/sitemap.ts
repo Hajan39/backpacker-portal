@@ -8,6 +8,7 @@ import {
   COUNTRIES,
   escapeHtml,
   isWorthASearchResult,
+  MIN_LANDING_JOBS,
   PERKS,
   restRequest,
   SITE,
@@ -42,21 +43,20 @@ const STATIC_PAGES: Record<string, string> = {
   "/tools/budget": "2026-12-23",
   "/tools/checklist": "2026-12-23",
   "/safety": "2026-12-25",
+  "/stays": "2026-12-30",
   "/questions": "2026-12-25",
   "/info/about": "2026-12-25",
   "/info/contact": "2026-12-23",
   "/faq": "2026-12-28",
-  "/legal/privacy-policy": "2026-12-24",
-  "/legal/terms-of-service": "2026-12-24",
-  "/legal/cookies": "2026-12-22",
+  "/legal/privacy-policy": "2026-12-30",
+  "/legal/terms-of-service": "2026-12-30",
+  "/legal/cookies": "2026-12-26",
 };
 // These show the newest jobs, so they change with them.
 const JOB_PAGES = ["/", "/marketplace/jobs"];
 
 const PAGE = 1000;
 const MAX_PAGES = 45; // a sitemap may hold 50,000 addresses
-// A page with one or two adverts is too thin to offer to a search engine.
-const MIN_JOBS = 3;
 
 /** With a limit: only the most recently changed rows. */
 async function read(table: string, filters: string, limit = PAGE) {
@@ -191,7 +191,7 @@ export function landingPages(rows: Omit<Row, "id">[]): Entry[] {
     }
   }
   return [...found]
-    .filter(([, { count }]) => count >= MIN_JOBS)
+    .filter(([, { count }]) => count >= MIN_LANDING_JOBS)
     .map(([path, { lastmod }]) => ({ path, lastmod }))
     .sort((a, b) => (a.path < b.path ? -1 : 1));
 }

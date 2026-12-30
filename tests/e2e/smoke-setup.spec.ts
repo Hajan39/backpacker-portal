@@ -4,7 +4,7 @@ import { problems } from "./accessibility";
 import { mockSite } from "./smoke-helpers";
 import { ID, signInMocked } from "./smoke-member";
 
-async function openAs(page: Page, role: string) {
+async function openAs(page: Page, role: string, push = true) {
   await mockSite(page);
   await page.route("**/rest/v1/users?*", (route) => {
     const one = route.request().headers().accept?.includes("pgrst.object");
@@ -22,7 +22,7 @@ async function openAs(page: Page, role: string) {
         signInMail: false,
         adminEmail: true,
         cron: true,
-        push: true,
+        push,
         appPush: false,
         boost: {
           key: "none",
@@ -30,6 +30,7 @@ async function openAs(page: Page, role: string) {
           price: false,
           vat: false,
           onSale: false,
+          jobsOnSale: false,
         },
         testAdverts: [{ id: ID, title: "Test" }],
         newestJob: new Date().toISOString(),
@@ -103,4 +104,32 @@ test("somebody who is not an admin is sent away", async ({ page }) => {
   await page.goto("/admin/setup");
   await expect(page).not.toHaveURL(/admin/);
   await expect(page.getByText("Co zbývá nastavit")).toHaveCount(0);
+});
+
+test("keys for push notifications are made in the browser", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await openAs(page, "ADMIN", false);
+  await page.goto("/admin/setup");
+  const item = page.getByTestId("setup-push");
+  await item.getByText("Jak na to").click();
+  const sent: string[] = [];
+  page.on("request", (request) => sent.push(request.url()));
+  await item.getByRole("button", { name: "Vytvořit klíče" }).click();
+  // The lengths of a point and of a number on the curve P-256.
+  await expect(item.getByLabel("VITE_VAPID_PUBLIC_KEY", { exact: true })).toHaveValue(
+    /^B[\w-]{86}$/
+  );
+  await expect(item.getByLabel("VAPID_PRIVATE_KEY", { exact: true })).toHaveValue(
+    /^[\w-]{43}$/
+  );
+  expect(sent).toEqual([]);
+  expect(await problems(page)).toEqual([]);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+  ).toBeLessThanOrEqual(0);
+  const folder = process.env.SCREENSHOTS;
+  if (folder) {
+    mkdirSync(folder, { recursive: true });
+    await item.screenshot({ path: `${folder}/push-keys.png` });
+  }
 });

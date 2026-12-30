@@ -56,16 +56,14 @@ describe("addresses", () => {
 
 describe("home page", () => {
   it("names the same operator as the rest of the site", () => {
-    const { company, address, email, phone } = CONTACT_CONFIG;
+    const { company, address, email } = CONTACT_CONFIG;
     expect(OPERATOR).toEqual({
       ...company,
-      street: address.street,
       postalCode: address.postalCode,
       city: address.city,
       country: address.country,
       countryCode: address.countryCode,
       email: email.general,
-      phone: phone.main,
     });
   });
 
@@ -82,17 +80,28 @@ describe("home page", () => {
     ]);
     expect(types(false)).toEqual(["Organization", "WebSite"]);
     const [organization] = JSON.parse(siteJsonLd(true))["@graph"];
-    expect(organization.telephone).toBe(OPERATOR.phone);
+    expect(organization.email).toBe(OPERATOR.email);
     expect(organization.sameAs.length).toBeGreaterThan(0);
+  });
+
+  it("leaves the street and the phone to the contact page", () => {
+    const { address, phone } = CONTACT_CONFIG;
+    const published = [
+      homeHtml(),
+      homeMarkdown(),
+      siteJsonLd(true),
+      siteJsonLd(false),
+    ].join();
+    expect(published).not.toContain(address.street);
+    expect(published).not.toContain(phone.main);
+    expect(published).not.toMatch(/tel:|telephone|streetAddress/);
+    expect(homeMarkdown()).toContain("/info/contact#operator");
   });
 
   it("has one main heading, contacts and only links that work", () => {
     const html = homeHtml();
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html).toContain(`mailto:${OPERATOR.email}`);
-    // The address and the phone are on the contact page only.
-    expect(html).not.toContain("tel:");
-    expect(html).not.toContain(OPERATOR.street);
     const links = [...html.matchAll(/href="(\/[^"]*)"/g)].map(([, l]) => l);
     expect(links).toContain("/info/about");
     expect(links).toContain("/legal/terms-of-service");

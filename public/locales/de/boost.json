@@ -31,5 +31,19 @@
   "payment_in_progress": "Eine Zahlung für diese Anzeige wird schon bearbeitet.",
   "error": "Das hat nicht geklappt. Versuch es später noch einmal.",
   "slot": "Hervorgehobene Anzeigen",
-  "slotNote": "Verkäufer zahlen für diesen Platz oder haben ihn für das Einladen von Freunden bekommen."
+  "slotNote": "Verkäufer zahlen für diesen Platz oder haben ihn für das Einladen von Freunden bekommen.",
+  "job": {
+    "title": "Jobangebot hervorheben",
+    "intro": "Dein Jobangebot steht {{count}} Tage in einem eigenen Kasten über den Job-Ergebnissen.",
+    "place": "Das Angebot wird als hervorgehoben gekennzeichnet. Sein Platz in den normalen Ergebnissen bleibt gleich. Im Kasten ist Platz für zwei Angebote; sind es mehr, wechseln sie sich ab.",
+    "end": "Wenn das Angebot abläuft oder du es früher löschst, endet die Hervorhebung, und der Rest wird nicht erstattet.",
+    "not_for_sale": "Nur ein Angebot, das gerade auf der Website zu sehen ist, lässt sich hervorheben.",
+    "already_promoted": "Dieses Angebot ist schon hervorgehoben."
+  },
+  "discount": "{{percent}} % Rabatt",
+  "code": "Rabattcode",
+  "useCode": "Einlösen",
+  "bad_code": "Dieser Code ist nicht gültig.",
+  "payFree": "Kostenlos hervorheben",
+  "price_changed": "Der Preis hat sich geändert. Prüfe ihn und versuche es noch einmal."
 }

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { MessageCircleQuestion } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
@@ -36,11 +36,11 @@ const QuestionsPage: React.FC = () => {
   const navigate = useNavigate({ from: "/questions/" });
   const { countries } = useCountries();
   const [text, setText] = useState(search.q ?? "");
-  const typed = useDebouncedValue(text.trim(), 300);
+  const wanted = { ...search, q: useDebouncedValue(search.q, 300) };
   const page = search.page ?? 1;
   const { data, isPending, isError, refetch } = useQuery({
-    queryKey: ["questions", search, language, currentUser?.id],
-    queryFn: () => listQuestions(search, page, language),
+    queryKey: ["questions", wanted, language, currentUser?.id],
+    queryFn: () => listQuestions(wanted, page, language),
     placeholderData: (previous) => previous,
   });
 
@@ -53,12 +53,11 @@ const QuestionsPage: React.FC = () => {
       }),
       replace: true,
     });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only what is typed changes the address.
-  useEffect(() => {
-    if (typed !== (search.q ?? "")) {
-      void change({ q: typed || undefined });
-    }
-  }, [typed]);
+  const changeText = (typed: string) => {
+    setText(typed);
+    // At once: a later change would take the visitor back from a question.
+    void change({ q: typed.trim() || undefined });
+  };
 
   const ask = () => {
     if (currentUser) {
@@ -90,7 +89,7 @@ const QuestionsPage: React.FC = () => {
         <FilterInput
           id="question-search"
           label={t("search")}
-          onChange={setText}
+          onChange={changeText}
           value={text}
         />
         <FilterSelect

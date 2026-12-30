@@ -56,7 +56,9 @@ const MarketplaceIndexPage: React.FC = () => {
             },
           ]}
         />
-        <SectionCards sections={marketplaceSections} />
+        <div data-short-page>
+          <SectionCards sections={marketplaceSections} />
+        </div>
       </MainPageLayout>
     </MarketplacePageSEO>
   );

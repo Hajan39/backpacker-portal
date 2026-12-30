@@ -6,7 +6,7 @@ import { Breadcrumbs } from "./breadcrumbs";
 import { sectionName } from "./section-names";
 import type { SEOHeadProps } from "./seo-head";
 import { SEOHead } from "./seo-head";
-import { BreadcrumbStructuredData, JobStructuredData } from "./structured-data";
+import { BreadcrumbStructuredData } from "./structured-data";
 
 const SITE_ORIGIN = "https://www.backpackerportal.com";
 
@@ -40,14 +40,12 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({
           data-page-breadcrumbs={true}
         >
           <BreadcrumbStructuredData
-            items={breadcrumbs
-              .filter((b) => b.url && b.url !== "#")
-              .map((b) => ({
-                name: b.name,
-                url: b.url.startsWith("http")
-                  ? b.url
-                  : `${SITE_ORIGIN}${b.url}`,
-              }))}
+            items={[{ name: "Home", url: "/" }, ...breadcrumbs].map(
+              ({ name, url }) => ({
+                name,
+                url: url === "#" ? undefined : `${SITE_ORIGIN}${url}`,
+              })
+            )}
           />
           <Breadcrumbs
             className="mx-auto max-w-7xl px-4 py-1.5 sm:px-6 lg:px-8"
@@ -605,30 +603,17 @@ export const CreateTravelPlanPageSEO: React.FC<{
   </SEOWrapper>
 );
 
+/** The markup of the job comes with the HTML, see jobJsonLd in api/_seo.ts. */
 export const JobDetailSEO: React.FC<{
   children: React.ReactNode;
   title?: string;
   description?: string;
   company?: string;
-  location?: string;
-  salaryAmount?: number;
-  salaryCurrency?: string;
-  salaryFrequency?: string;
-  employmentType?: string;
-  datePosted?: string;
-  validThrough?: string;
 }> = ({
   children,
   title = "Job Offer",
   description = "View details of this job opportunity on BackpackerPortal.",
   company,
-  location,
-  salaryAmount,
-  salaryCurrency,
-  salaryFrequency,
-  employmentType,
-  datePosted,
-  validThrough,
 }) => (
   <SEOWrapper
     breadcrumbs={[
@@ -639,18 +624,6 @@ export const JobDetailSEO: React.FC<{
     ogType="job_posting"
     title={company ? `${title} @ ${company}` : title}
   >
-    <JobStructuredData
-      companyName={company ?? "Unknown"}
-      datePosted={datePosted ?? new Date().toISOString().split("T")[0]}
-      description={description}
-      employmentType={employmentType}
-      location={location ?? "Worldwide"}
-      salaryAmount={salaryAmount}
-      salaryCurrency={salaryCurrency}
-      salaryFrequency={salaryFrequency}
-      title={title}
-      validThrough={validThrough}
-    />
     {children}
   </SEOWrapper>
 );

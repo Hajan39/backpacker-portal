@@ -571,6 +571,13 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "buy": "Destacar",
+      "title": "Empleos destacados",
+      "note": "La empresa paga por este espacio.",
+      "offer": "¿Quieres que más gente vea tu oferta? Ofrecemos la opción de destacarla pagando.",
+      "ask": "Escríbenos"
+    },
     "actions": {
       "apply": "Postular ahora",
       "messageAuthor": "Escribir al autor",
@@ -1237,6 +1244,7 @@
         "description": "Lo que tú añades en la sección «En ruta»",
         "examples": {
           "stays": "La ciudad y las fechas de una estancia, con tu nota. Las ven quienes tienen allí una estancia que coincide, nunca tu posición exacta.",
+          "places": "El alojamiento que ofreces: la ciudad, qué ofreces y a cambio de qué. La oferta la puede leer cualquiera; tu nombre, solo los miembros con sesión iniciada. Termina a los 90 días como máximo si no la guardas de nuevo, y puedes eliminarla cuando quieras.",
           "rides": "Los viajes que ofreces y los asientos que pides. Los próximos viajes los ven los miembros con sesión iniciada; las solicitudes, solo quien conduce.",
           "reviews": "Opiniones sobre empleadores. Se publican tras aprobarse y sin tu nombre, salvo que elijas mostrarlo.",
           "alerts": "Tus búsquedas guardadas de cosas, trabajos y viajes. Solo las ves tú.",
@@ -1949,6 +1957,7 @@
   },
   "areaLinks": {
     "nearby": "Quién está cerca",
+    "stays": "Alojamiento",
     "rides": "Viajes compartidos",
     "employers": "Opiniones sobre empleadores",
     "budget": "Calculadora de presupuesto",
@@ -1987,5 +1996,11 @@
     "show": "Mostrar bajo mis artículos",
     "hide": "Ocultar bajo mis artículos",
     "edit": "Editar enlaces"
+  },
+  "ads": {
+    "label": "Publicidad",
+    "commission": "Si compras a través de este enlace, podemos recibir una comisión.",
+    "paid": "El anunciante paga por este espacio.",
+    "own": "Es un proyecto nuestro."
   }
 }

@@ -19,6 +19,8 @@
     "vite.server.config.ts",
     "scripts/build",
     "api/_jobs.ts",
+    "api/_listings.ts",
+    "api/_lists.ts",
     "api/_seo.ts",
     "api/_site.ts",
     "src/settings/page-titles.ts",

@@ -571,6 +571,13 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "buy": "Promote",
+      "title": "Promoted jobs",
+      "note": "The employer pays for this place.",
+      "offer": "Want more people to see your job? We offer paid promotion.",
+      "ask": "Write to us"
+    },
     "actions": {
       "apply": "Apply Now",
       "messageAuthor": "Message Author",
@@ -1235,6 +1242,7 @@
         "description": "What you choose to add in the \"On the road\" section",
         "examples": {
           "stays": "The town and dates of a stay, with your note. Shown to members whose own stay there overlaps, never your exact position.",
+          "places": "Places to stay you offer: the town, what you offer and for what. Everybody can read the offer, only signed-in members see your name. It ends after 90 days at most unless you save it again, and you can delete it at any time.",
           "rides": "Rides you offer and seats you ask for. Upcoming rides are shown to signed-in members, requests only to the driver.",
           "reviews": "Reviews of employers. Published after approval, without your name unless you choose to show it.",
           "alerts": "What you search for: things, jobs and rides. Only you see it.",
@@ -1584,7 +1592,7 @@
         "title": "Miscellaneous"
       },
       "payments": {
-        "platform": "Some features may be subject to fees; where applicable, prices and taxes are shown before purchase",
+        "platform": "All features of the site are free. Only extra visibility may be paid, and you see the price and taxes before purchase",
         "refunds": "Refunds, if any, are handled according to the policy communicated at purchase time and applicable consumer law",
         "thirdparty": "Payments may be processed by third‑party providers; we are not liable for their errors beyond what the law mandates",
         "title": "Payments & fees",
@@ -2106,6 +2114,7 @@
   },
   "areaLinks": {
     "nearby": "Who is nearby",
+    "stays": "Places to stay",
     "rides": "Shared rides",
     "employers": "Employers reviewed",
     "budget": "Budget calculator",
@@ -2144,5 +2153,11 @@
     "show": "Show under my articles",
     "hide": "Hide under my articles",
     "edit": "Edit links"
+  },
+  "ads": {
+    "label": "Advert",
+    "commission": "We may get a commission if you buy through this link.",
+    "paid": "The advertiser pays for this place.",
+    "own": "This is our own project."
   }
 }

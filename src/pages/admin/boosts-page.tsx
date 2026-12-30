@@ -5,6 +5,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AdminPage, ListState } from "@/components/admin/admin-page";
 import { czechTime } from "@/components/admin/admin-texts";
+import { BoostDiscountsAdmin } from "@/components/admin/boost-discounts-admin";
+import { BoostPricesAdmin } from "@/components/admin/boost-prices-admin";
+import { PromotedJobsAdmin } from "@/components/admin/promoted-jobs-admin";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -45,6 +48,11 @@ function OrderItem({ order }: { order: Order }) {
         {order.refunded_amount > 0 &&
           `, vráceno ${priceOf({ ...order, amount: order.refunded_amount }, "cs")}`}
       </p>
+      {order.full_amount !== null && order.full_amount > order.amount && (
+        <p className="text-sm">
+          Se slevou z {priceOf({ ...order, amount: order.full_amount }, "cs")}
+        </p>
+      )}
       {trouble && <p className="font-medium text-danger text-sm">{trouble}</p>}
       <p className="break-all text-muted-foreground text-sm">
         Objednávka {order.id}
@@ -87,6 +95,10 @@ const BoostsPage: React.FC = () => {
   const others = data.filter((order) => !boostTrouble(order));
   return (
     <AdminPage title="Placené inzeráty">
+      <BoostPricesAdmin />
+      <BoostDiscountsAdmin />
+      <PromotedJobsAdmin />
+      <h2 className="mb-3 font-semibold text-xl">Objednávky</h2>
       <ListState
         empty={data.length === 0}
         query={query}

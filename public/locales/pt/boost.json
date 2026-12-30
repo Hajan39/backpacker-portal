@@ -31,5 +31,19 @@
   "payment_in_progress": "Já há um pagamento deste anúncio em andamento.",
   "error": "Não funcionou. Tente mais tarde.",
   "slot": "Anúncios em destaque",
-  "slotNote": "Os vendedores pagam por este espaço ou o ganharam por convidar amigos."
+  "slotNote": "Os vendedores pagam por este espaço ou o ganharam por convidar amigos.",
+  "job": {
+    "title": "Destacar uma vaga",
+    "intro": "Sua vaga aparecerá por {{count}} dias em um quadro separado, acima dos resultados de trabalho.",
+    "place": "A vaga é marcada como em destaque. A posição dela nos resultados normais não muda. No quadro cabem duas vagas; se houver mais, elas se revezam.",
+    "end": "Se a vaga expirar ou você a excluir antes, o destaque termina e o restante não é devolvido.",
+    "not_for_sale": "Só uma vaga que está visível no site agora pode ser destacada.",
+    "already_promoted": "Esta vaga já está em destaque."
+  },
+  "discount": "{{percent}}% de desconto",
+  "code": "Código de desconto",
+  "useCode": "Aplicar",
+  "bad_code": "Este código não é válido.",
+  "payFree": "Destacar grátis",
+  "price_changed": "O preço mudou. Confira e tente de novo."
 }

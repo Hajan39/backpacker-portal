@@ -86,6 +86,55 @@ export type Database = {
           },
         ];
       };
+      ads: {
+        Row: {
+          advertiser: string;
+          category: string | null;
+          country: string | null;
+          created_at: string;
+          ends_on: string | null;
+          id: string;
+          kind: string;
+          place: string;
+          published: boolean;
+          starts_on: string;
+          texts: NonNullable<Json>;
+          updated_at: string;
+          url: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          advertiser: string;
+          category?: string | null;
+          country?: string | null;
+          created_at?: string;
+          ends_on?: string | null;
+          id?: string;
+          kind: string;
+          place: string;
+          published?: boolean;
+          starts_on?: string;
+          texts: NonNullable<Json>;
+          updated_at?: string;
+          url: string;
+        };
+        Update: {
+          advertiser?: string;
+          category?: string | null;
+          country?: string | null;
+          created_at?: string;
+          ends_on?: string | null;
+          id?: string;
+          kind?: string;
+          place?: string;
+          published?: boolean;
+          starts_on?: string;
+          texts?: NonNullable<Json>;
+          updated_at?: string;
+          url?: string;
+        };
+        Relationships: [];
+      };
       answer_votes: {
         Row: {
           answer_id: string;
@@ -176,6 +225,40 @@ export type Database = {
           },
         ];
       };
+      boost_discounts: {
+        Row: {
+          code: string | null;
+          created_at: string;
+          ended_at: string | null;
+          ends_on: string | null;
+          id: string;
+          kind: string | null;
+          people: number | null;
+          percent: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          code?: string | null;
+          created_at?: string;
+          ended_at?: string | null;
+          ends_on?: string | null;
+          id?: string;
+          kind?: string | null;
+          people?: number | null;
+          percent: number;
+        };
+        Update: {
+          code?: string | null;
+          created_at?: string;
+          ended_at?: string | null;
+          ends_on?: string | null;
+          id?: string;
+          kind?: string | null;
+          people?: number | null;
+          percent?: number;
+        };
+        Relationships: [];
+      };
       boost_events: {
         Row: {
           created_at: string;
@@ -215,7 +298,11 @@ export type Database = {
           created_at: string;
           currency: string;
           days: number;
+          discount_id: string | null;
+          full_amount: number | null;
           id: string;
+          job_id: string | null;
+          kind: string;
           listing_id: string | null;
           live: boolean;
           owner_id: string | null;
@@ -234,7 +321,11 @@ export type Database = {
           created_at?: string;
           currency: string;
           days: number;
+          discount_id?: string | null;
+          full_amount?: number | null;
           id?: string;
+          job_id?: string | null;
+          kind?: string;
           listing_id?: string | null;
           live: boolean;
           owner_id?: string | null;
@@ -252,7 +343,11 @@ export type Database = {
           created_at?: string;
           currency?: string;
           days?: number;
+          discount_id?: string | null;
+          full_amount?: number | null;
           id?: string;
+          job_id?: string | null;
+          kind?: string;
           listing_id?: string | null;
           live?: boolean;
           owner_id?: string | null;
@@ -266,6 +361,20 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: "boost_orders_discount_id_fkey";
+            columns: ["discount_id"];
+            isOneToOne: false;
+            referencedRelation: "boost_discounts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "boost_orders_job_id_fkey";
+            columns: ["job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "boost_orders_listing_id_fkey";
             columns: ["listing_id"];
@@ -281,6 +390,34 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      boost_prices: {
+        Row: {
+          amount: number;
+          currency: string;
+          days: number;
+          kind: string;
+          on_sale: boolean;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          currency: string;
+          days: number;
+          kind: string;
+          on_sale?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          amount?: number;
+          currency?: string;
+          days?: number;
+          kind?: string;
+          on_sale?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [];
       };
       contact_submissions: {
         Row: {
@@ -969,6 +1106,52 @@ export type Database = {
             columns: ["job_id"];
             isOneToOne: false;
             referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      job_promotions: {
+        Row: {
+          created_at: string;
+          ends_on: string;
+          id: string;
+          job_id: string;
+          live: boolean;
+          order_id: string | null;
+          starts_on: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          ends_on: string;
+          id?: string;
+          job_id: string;
+          live?: boolean;
+          order_id?: string | null;
+          starts_on?: string;
+        };
+        Update: {
+          created_at?: string;
+          ends_on?: string;
+          id?: string;
+          job_id?: string;
+          live?: boolean;
+          order_id?: string | null;
+          starts_on?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_promotions_job_id_fkey";
+            columns: ["job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "job_promotions_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: true;
+            referencedRelation: "boost_orders";
             referencedColumns: ["id"];
           },
         ];
@@ -3033,6 +3216,96 @@ export type Database = {
           },
         ];
       };
+      stay_offers: {
+        Row: {
+          available_from: string | null;
+          available_to: string | null;
+          country_code: string;
+          created_at: string;
+          currency: string | null;
+          days_per_week: number | null;
+          description: string;
+          ended_at: string | null;
+          guests: number;
+          hours_per_week: number | null;
+          id: string;
+          kind: string;
+          listed_until: string;
+          max_nights: number | null;
+          min_nights: number | null;
+          owner_id: string;
+          pay_per_week: number | null;
+          perks: string[];
+          place: string;
+          tasks: string | null;
+          title: string;
+          town: string;
+          town_key: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          available_from?: string | null;
+          available_to?: string | null;
+          country_code: string;
+          created_at?: string;
+          currency?: string | null;
+          days_per_week?: number | null;
+          description: string;
+          ended_at?: string | null;
+          guests: number;
+          hours_per_week?: number | null;
+          id?: string;
+          kind: string;
+          listed_until?: string;
+          max_nights?: number | null;
+          min_nights?: number | null;
+          owner_id: string;
+          pay_per_week?: number | null;
+          perks?: string[];
+          place: string;
+          tasks?: string | null;
+          title: string;
+          town: string;
+          town_key?: never;
+          updated_at?: string;
+        };
+        Update: {
+          available_from?: string | null;
+          available_to?: string | null;
+          country_code?: string;
+          created_at?: string;
+          currency?: string | null;
+          days_per_week?: number | null;
+          description?: string;
+          ended_at?: string | null;
+          guests?: number;
+          hours_per_week?: number | null;
+          id?: string;
+          kind?: string;
+          listed_until?: string;
+          max_nights?: number | null;
+          min_nights?: number | null;
+          owner_id?: string;
+          pay_per_week?: number | null;
+          perks?: string[];
+          place?: string;
+          tasks?: string | null;
+          title?: string;
+          town?: string;
+          town_key?: never;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "stay_offers_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       travel_log_reactions: {
         Row: {
           created_at: string;
@@ -3858,6 +4131,40 @@ export type Database = {
         Returns: string;
       };
       accept_plan_invite: { Args: { p_secret: string }; Returns: string };
+      admin_add_boost_discount: {
+        Args: {
+          p_code: string;
+          p_ends_on: string;
+          p_kind: string;
+          p_people: number;
+          p_percent: number;
+        };
+        Returns: string;
+      };
+      admin_ads: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          advertiser: string;
+          category: string | null;
+          country: string | null;
+          created_at: string;
+          ends_on: string | null;
+          id: string;
+          kind: string;
+          place: string;
+          published: boolean;
+          starts_on: string;
+          texts: NonNullable<Json>;
+          updated_at: string;
+          url: string;
+        }[];
+        SetofOptions: {
+          from: "*";
+          to: "ads";
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
       admin_block_member: {
         Args: {
           p_days?: number;
@@ -3867,6 +4174,19 @@ export type Database = {
           p_reason: string;
         };
         Returns: undefined;
+      };
+      admin_boost_discounts: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          code: string;
+          ended_at: string;
+          ends_on: string;
+          id: string;
+          kind: string;
+          people: number;
+          percent: number;
+          used: number;
+        }[];
       };
       admin_claim_test_mail: {
         Args: { p_language: string; p_mail: string };
@@ -3908,6 +4228,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      admin_end_boost_discount: { Args: { p_id: string }; Returns: undefined };
       admin_faq: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3956,6 +4277,16 @@ export type Database = {
           target_type: string;
           title: string;
           total: number;
+        }[];
+      };
+      admin_job_promotions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          company: string;
+          ends_on: string;
+          job_id: string;
+          on_site: boolean;
+          title: string;
         }[];
       };
       admin_mail_texts: {
@@ -4019,6 +4350,10 @@ export type Database = {
           words: string[];
         }[];
       };
+      admin_promote_job: {
+        Args: { p_job: string; p_note?: string; p_until: string };
+        Returns: undefined;
+      };
       admin_remove_photos: {
         Args: {
           p_id: string;
@@ -4032,12 +4367,43 @@ export type Database = {
         Args: { p_id: string; p_note?: string; p_type: string };
         Returns: undefined;
       };
+      admin_save_ad: {
+        Args: {
+          p_advertiser: string;
+          p_category: string;
+          p_country: string;
+          p_ends_on: string;
+          p_id?: string;
+          p_kind: string;
+          p_place: string;
+          p_seen?: string;
+          p_starts_on: string;
+          p_texts: Json;
+          p_url: string;
+        };
+        Returns: string;
+      };
+      admin_save_boost_price: {
+        Args: {
+          p_amount: number;
+          p_currency: string;
+          p_days: number;
+          p_kind: string;
+          p_on_sale: boolean;
+          p_seen: string;
+        };
+        Returns: undefined;
+      };
       admin_save_faq: {
         Args: { p_id?: string; p_seen?: string; p_texts: Json };
         Returns: string;
       };
       admin_save_mail_texts: {
         Args: { p_language: string; p_seen: Json; p_texts: Json };
+        Returns: undefined;
+      };
+      admin_set_ad: {
+        Args: { p_action: string; p_id: string; p_seen: string };
         Returns: undefined;
       };
       admin_set_faq: {
@@ -4134,6 +4500,62 @@ export type Database = {
           updated_at: string;
           would_return_count: number;
         }[];
+      };
+      boost_quote: {
+        Args: {
+          p_code: string;
+          p_item: string;
+          p_kind: string;
+          p_live: boolean;
+          p_owner: string;
+        };
+        Returns: {
+          amount: number;
+          code_ok: boolean;
+          codes: boolean;
+          currency: string;
+          days: number;
+          full_amount: number;
+          percent: number;
+        }[];
+      };
+      buy_boost: {
+        Args: {
+          p_amount: number;
+          p_code: string;
+          p_item: string;
+          p_kind: string;
+          p_live: boolean;
+          p_owner: string;
+        };
+        Returns: {
+          amount: number;
+          created_at: string;
+          currency: string;
+          days: number;
+          discount_id: string | null;
+          full_amount: number | null;
+          id: string;
+          job_id: string | null;
+          kind: string;
+          listing_id: string | null;
+          live: boolean;
+          owner_id: string | null;
+          paid_at: string | null;
+          payment: string;
+          payment_intent: string | null;
+          problem: string | null;
+          refunded_amount: number;
+          session_id: string | null;
+          title: string;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "boost_orders";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
       };
       cancel_rental: { Args: { p_rental: string }; Returns: undefined };
       change_rental_days: {
@@ -4521,7 +4943,49 @@ export type Database = {
           created_at: string;
           currency: string;
           days: number;
+          discount_id: string | null;
+          full_amount: number | null;
           id: string;
+          job_id: string | null;
+          kind: string;
+          listing_id: string | null;
+          live: boolean;
+          owner_id: string | null;
+          paid_at: string | null;
+          payment: string;
+          payment_intent: string | null;
+          problem: string | null;
+          refunded_amount: number;
+          session_id: string | null;
+          title: string;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "boost_orders";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      open_job_boost_order: {
+        Args: {
+          p_amount: number;
+          p_currency: string;
+          p_days: number;
+          p_job: string;
+          p_live: boolean;
+          p_owner: string;
+        };
+        Returns: {
+          amount: number;
+          created_at: string;
+          currency: string;
+          days: number;
+          discount_id: string | null;
+          full_amount: number | null;
+          id: string;
+          job_id: string | null;
+          kind: string;
           listing_id: string | null;
           live: boolean;
           owner_id: string | null;
@@ -4842,6 +5306,14 @@ export type Database = {
           location: string;
           mine: boolean;
           title: string;
+        }[];
+      };
+      stay_host: {
+        Args: { p_stay: string };
+        Returns: {
+          member_id: string;
+          name: string;
+          picture: string;
         }[];
       };
       stop_notification_emails: { Args: { p_token: string }; Returns: boolean };

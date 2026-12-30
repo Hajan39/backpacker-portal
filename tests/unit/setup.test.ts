@@ -15,7 +15,7 @@ const NOTHING: SetupState = {
   cron: false,
   push: false,
   appPush: false,
-  boost: { key: "none", webhook: false, price: false, vat: false, onSale: false },
+  boost: { key: "none", webhook: false, price: false, vat: false, onSale: false, jobsOnSale: false },
   testAdverts: [{ id: "a", title: "Test" }],
   newestJob: "2027-01-10T03:00:00Z",
 };
@@ -30,7 +30,7 @@ const EVERYTHING: SetupState = {
   cron: true,
   push: true,
   appPush: true,
-  boost: { key: "live", webhook: true, price: true, vat: true, onSale: true },
+  boost: { key: "live", webhook: true, price: true, vat: true, onSale: true, jobsOnSale: true },
   testAdverts: [],
   newestJob: "2027-01-10T03:00:00Z",
 };
@@ -68,6 +68,24 @@ it("warns about what stopped working", () => {
   ).toBe("broken");
   const boost = { ...EVERYTHING.boost, onSale: false };
   expect(stateOf({ boost }, "boost")).toBe("todo");
+});
+
+it("leads to the variables of either host, not only of Vercel", () => {
+  const items = setupItems(NOTHING, NOW);
+  const variables = items.filter(({ links }) =>
+    links.some(([, href]) => href.startsWith("https://vercel.com/"))
+  );
+  expect(variables.map(({ id }) => id)).toContain("push");
+  for (const { id, links, steps } of variables) {
+    expect(links.map(([, href]) => href), id).toContain(
+      "https://hpanel.hostinger.com/"
+    );
+    const text = steps.join(" ");
+    expect(text, id).toContain("proměnných hostingu");
+    // The new values are built into the pages.
+    expect(text, id).toContain("znovu sestavte a nasaďte");
+    expect(text, id).not.toMatch(/do Vercelu/i);
+  }
 });
 
 const ID = "00000000-0000-4000-8000-000000000001";
@@ -150,9 +168,10 @@ it("says what is set and never the value", async () => {
     signInMail: false,
     adminEmail: true,
     cron: true,
-    push: true,
+    // Both are set, but they are no pair.
+    push: false,
     appPush: true,
-    boost: { key: "test", webhook: true, price: false, onSale: false },
+    boost: { key: "test", webhook: true, price: false, onSale: false, jobsOnSale: false },
     testAdverts: [],
     newestJob: null,
   });

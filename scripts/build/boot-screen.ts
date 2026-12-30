@@ -19,6 +19,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
+import { LIST_PAGES, page } from "../../api/_lists";
 import { injectMeta } from "../../api/_seo";
 import { homeHtml, siteJsonLd, THEME_SCRIPT } from "../../api/_site";
 import { PAGE_TITLES } from "../../src/settings/page-titles";
@@ -108,6 +109,7 @@ const PAGES_WITH_TEXTS: Record<string, string> = {
   "/questions": "questions",
   "/rides": "rides",
   "/safety": "safety",
+  "/stays": "stays",
   "/tools/budget": "budget",
   "/tools/car-sale": "carsale",
   "/tools/checklist": "checklist",
@@ -116,6 +118,8 @@ const PAGES_WITH_TEXTS: Record<string, string> = {
 /** The file vercel.json sends for the address of a public page. */
 export const pageFile = (path: string): string =>
   `/pages${path.replaceAll("/", "-").replace("-", "/")}.html`;
+
+const LISTS = new Set<string>(Object.values(LIST_PAGES));
 
 /** The shell of every public page with its own title, by address. */
 export function publicPages(app: string): Record<string, string> {
@@ -131,6 +135,10 @@ export function publicPages(app: string): Record<string, string> {
       path,
       injectMeta(app, {
         ...text,
+        // Into the two lists a function writes the newest adverts instead.
+        ...(!LISTS.has(pageFile(path)) && {
+          bodyHtml: page(text.title, text.description),
+        }),
         canonical: `${SITE}${path}`,
         image: `${SITE}/images/og-card.png`,
         ogType: "website",

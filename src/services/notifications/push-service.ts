@@ -1,5 +1,6 @@
 import { phone } from "@/settings/platform";
 import { supabase } from "@/settings/supabase";
+import { isMadeWith } from "@/utils/push-keys";
 import { isAppleMobile } from "./app-install";
 
 const PUBLIC_KEY: string | undefined = import.meta.env.VITE_VAPID_PUBLIC_KEY;
@@ -54,6 +55,17 @@ async function register(): Promise<string | null> {
   return error?.message ?? null;
 }
 
+/**
+ * The address may still belong to whoever used this browser before. It is
+ * dropped then, and the second try gets a new one.
+ */
+async function subscribe(): Promise<void> {
+  const error = (await register()) && (await register());
+  if (error) {
+    throw new Error(error);
+  }
+}
+
 /** Call from a click: browsers only then show the permission question. */
 export async function enablePush(): Promise<PushState> {
   if (phone) {
@@ -62,12 +74,7 @@ export async function enablePush(): Promise<PushState> {
   if ((await Notification.requestPermission()) !== "granted") {
     return getPushState();
   }
-  // The address may still belong to whoever used this browser before. It is
-  // dropped then, and the second try gets a new one.
-  const error = (await register()) && (await register());
-  if (error) {
-    throw new Error(error);
-  }
+  await subscribe();
   return "on";
 }
 
@@ -83,6 +90,21 @@ export async function disablePush(): Promise<PushState> {
     await subscription.unsubscribe();
   }
   return getPushState();
+}
+
+/**
+ * A browser keeps the key it subscribed with. After the pair changes nothing
+ * would arrive although the switch says on, so it subscribes again.
+ */
+export async function renewPush(): Promise<void> {
+  if (!(PUBLIC_KEY && isSupported()) || Notification.permission !== "granted") {
+    return;
+  }
+  const made = (await currentSubscription())?.options.applicationServerKey;
+  if (made && !isMadeWith(made, PUBLIC_KEY)) {
+    await disablePush();
+    await subscribe();
+  }
 }
 
 /** On a shared device the next person must not get this member's news. */

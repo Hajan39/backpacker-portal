@@ -571,6 +571,13 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "buy": "Metti in evidenza",
+      "title": "Offerte di lavoro in evidenza",
+      "note": "Il datore di lavoro paga per questo spazio.",
+      "offer": "Vuoi che più persone vedano la tua offerta? Offriamo la messa in evidenza a pagamento.",
+      "ask": "Scrivici"
+    },
     "actions": {
       "apply": "Candidati ora",
       "messageAuthor": "Scrivi all'autore",
@@ -1700,6 +1707,7 @@
   },
   "areaLinks": {
     "nearby": "Chi è nei dintorni",
+    "stays": "Alloggi",
     "rides": "Passaggi condivisi",
     "employers": "Datori di lavoro recensiti",
     "budget": "Calcolatore del budget",
@@ -1738,5 +1746,11 @@
     "show": "Mostra sotto i miei articoli",
     "hide": "Nascondi sotto i miei articoli",
     "edit": "Modifica link"
+  },
+  "ads": {
+    "label": "Pubblicità",
+    "commission": "Se acquisti tramite questo link, potremmo ricevere una commissione.",
+    "paid": "L'inserzionista paga per questo spazio.",
+    "own": "È un nostro progetto."
   }
 }

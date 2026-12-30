@@ -9,7 +9,12 @@
  *
  * Dynamic detail pages (jobs/listings/travel) are intentionally NOT prerendered
  * here — they are discovered via the generated sitemap and rendered by Google's
- * JS crawler. Run automatically by `npm run vercel-build`.
+ * JS crawler.
+ *
+ * Production does not depend on this: scripts/build/boot-screen.ts writes title,
+ * description, address and heading of every public page, and its failure stops
+ * the build. Vercel still runs `vercel-build` for the function on Node, where
+ * there is no browser. A failure there must not stop the deployment.
  */
 
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
@@ -102,15 +107,12 @@ async function prerender() {
         waitUntil: "networkidle",
         timeout: HYDRATE_TIMEOUT,
       });
-      await page
-        .waitForFunction(() => window.__appHydrated === true, undefined, {
-          timeout: HYDRATE_TIMEOUT,
-        })
-        .catch(() => {
-          console.warn(
-            `  ⚠️  ${route}: hydration signal not seen, snapshotting anyway`
-          );
-        });
+      // A page that did not start must fail the build, not be published empty.
+      await page.waitForFunction(
+        () => window.__appHydrated === true,
+        undefined,
+        { timeout: HYDRATE_TIMEOUT }
+      );
 
       const html = await page.content();
       const outPath =
