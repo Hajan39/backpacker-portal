@@ -29,6 +29,7 @@ async function openAs(page: Page, role: string, push = true) {
           price: false,
           vat: false,
           onSale: false,
+          jobsOnSale: false,
         },
         testAdverts: [{ id: ID, title: "Test" }],
         newestJob: new Date().toISOString(),

@@ -31,5 +31,13 @@
   "payment_in_progress": "Un paiement pour cette annonce est déjà en cours.",
   "error": "Ça n'a pas marché. Réessaie plus tard.",
   "slot": "Annonces mises en avant",
-  "slotNote": "Les vendeurs paient pour cette place ou l'ont reçue pour avoir invité des amis."
+  "slotNote": "Les vendeurs paient pour cette place ou l'ont reçue pour avoir invité des amis.",
+  "job": {
+    "title": "Mettre une offre d'emploi en avant",
+    "intro": "Ton offre s'affichera pendant {{count}} jours dans un cadre à part, au-dessus des résultats d'emploi.",
+    "place": "L'offre est signalée comme mise en avant. Sa place dans les résultats normaux ne change pas. Le cadre contient deux offres ; s'il y en a plus, elles alternent.",
+    "end": "Si l'offre expire ou si tu la supprimes avant, la mise en avant s'arrête et le reste n'est pas remboursé.",
+    "not_for_sale": "Seule une offre visible sur le site en ce moment peut être mise en avant.",
+    "already_promoted": "Cette offre est déjà mise en avant."
+  }
 }

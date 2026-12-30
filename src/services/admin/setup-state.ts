@@ -18,6 +18,7 @@ export type ServerState = {
     price: boolean;
     vat: boolean;
     onSale: boolean;
+    jobsOnSale: boolean;
   };
   testAdverts: { id: string; title: string }[] | null;
   newestJob: string | null;

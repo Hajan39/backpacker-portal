@@ -572,6 +572,7 @@
   },
   "jobs": {
     "promoted": {
+      "buy": "Öne çıkar",
       "title": "Öne çıkan iş ilanları",
       "note": "İşveren bu yer için ödeme yapıyor.",
       "offer": "İlanını daha çok kişinin görmesini ister misin? Ücretli öne çıkarma sunuyoruz.",

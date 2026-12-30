@@ -572,6 +572,7 @@
   },
   "jobs": {
     "promoted": {
+      "buy": "Zvýraznit",
       "title": "Zvýrazněné nabídky práce",
       "note": "Zaměstnavatel za toto místo platí.",
       "offer": "Chcete, aby vaši nabídku vidělo víc lidí? Nabízíme placené zvýraznění.",

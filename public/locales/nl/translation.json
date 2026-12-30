@@ -572,6 +572,7 @@
   },
   "jobs": {
     "promoted": {
+      "buy": "Uitlichten",
       "title": "Uitgelichte vacatures",
       "note": "De werkgever betaalt voor deze plek.",
       "offer": "Wil je dat meer mensen je vacature zien? We bieden betaald uitlichten aan.",

@@ -572,6 +572,7 @@
   },
   "jobs": {
     "promoted": {
+      "buy": "Metti in evidenza",
       "title": "Offerte di lavoro in evidenza",
       "note": "Il datore di lavoro paga per questo spazio.",
       "offer": "Vuoi che più persone vedano la tua offerta? Offriamo la messa in evidenza a pagamento.",

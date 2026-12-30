@@ -572,6 +572,7 @@
   },
   "jobs": {
     "promoted": {
+      "buy": "Wyróżnij",
       "title": "Wyróżnione oferty pracy",
       "note": "Pracodawca płaci za to miejsce.",
       "offer": "Chcesz, żeby więcej osób zobaczyło twoją ofertę? Oferujemy płatne wyróżnienie.",

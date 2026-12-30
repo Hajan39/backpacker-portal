@@ -51,7 +51,7 @@ set local role anon;
 set local request.jwt.claims = '{"role": "anon"}';
 select is((select count(job_id) from public.job_promotions), 1::bigint, 'a guest sees it as well');
 reset role;
-update public.job_promotions set ends_on = current_date - 1;
+update public.job_promotions set starts_on = current_date - 1, ends_on = current_date - 1;
 set local role anon;
 select is((select count(job_id) from public.job_promotions), 0::bigint, 'after the last day nobody does');
 

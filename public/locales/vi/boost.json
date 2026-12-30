@@ -31,5 +31,13 @@
   "payment_in_progress": "Khoản thanh toán cho tin này đang được xử lý.",
   "error": "Không thành công. Vui lòng thử lại sau.",
   "slot": "Tin được quảng bá",
-  "slotNote": "Người bán trả tiền cho vị trí này hoặc nhận được nhờ mời bạn bè."
+  "slotNote": "Người bán trả tiền cho vị trí này hoặc nhận được nhờ mời bạn bè.",
+  "job": {
+    "title": "Quảng bá tin tuyển dụng",
+    "intro": "Tin tuyển dụng của bạn sẽ hiện {{count}} ngày trong một khung riêng phía trên kết quả việc làm.",
+    "place": "Tin được ghi rõ là tin quảng bá. Vị trí trong kết quả thường không đổi. Khung chứa được hai tin; nếu nhiều hơn, các tin thay phiên nhau.",
+    "end": "Nếu tin hết hạn hoặc bạn xóa sớm hơn, việc quảng bá kết thúc và phần còn lại không được hoàn tiền.",
+    "not_for_sale": "Chỉ quảng bá được tin tuyển dụng đang hiện trên trang.",
+    "already_promoted": "Tin tuyển dụng này đang được quảng bá."
+  }
 }

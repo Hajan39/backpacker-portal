@@ -1,5 +1,6 @@
 import Stripe from "stripe";
 import {
+  type Kind,
   type Offer,
   offerNow,
   type Settings,
@@ -10,10 +11,11 @@ import { checkRateLimit } from "./_rate-limit.js";
 import { SITE } from "./_site.js";
 
 /**
- * Paid promotion of an advert, behind /api/boost:
+ * Paid promotion of an advert or a job, behind /api/boost:
  *
  *   GET                         what is on offer now, if anything
  *   POST { listing, agreed }    the owner of the advert goes to pay
+ *   POST { job, agreed }        the author of the job goes to pay
  *   POST { order }              the buyer or a moderator asks how an order is
  *   POST with Stripe-Signature  Stripe says that something happened
  *
@@ -235,7 +237,13 @@ async function webhook(
   return json({ received: true });
 }
 
-/** The reasons of open_boost_order the page has words for. */
+/** What is sold, and what its owner finds on the receipt and after paying. */
+const GOODS = {
+  listing: { open: "open_boost_order", name: "Promoted advert", page: "" },
+  job: { open: "open_job_boost_order", name: "Promoted job", page: "job/" },
+};
+
+/** The reasons of these functions the page has words for. */
 const REFUSALS = [
   "not_yours",
   "not_for_sale",
@@ -247,16 +255,18 @@ async function openCheckout(
   settings: Settings,
   offer: Offer,
   member: { id: string; admin: boolean },
-  listing: string,
+  kind: Kind,
+  id: string,
   origin: string
 ): Promise<Response> {
   // Anybody can pay a trial with the well-known test card.
   if (!(settings.live || member.admin)) {
     return json({ error: "not_available" }, 403);
   }
-  const res = await call("open_boost_order", {
+  const { open, name, page } = GOODS[kind];
+  const res = await call(open, {
     p_owner: member.id,
-    p_listing: listing,
+    [`p_${kind}`]: id,
     p_days: offer.days,
     p_amount: offer.amount,
     p_currency: offer.currency,
@@ -274,7 +284,7 @@ async function openCheckout(
     return json({ error: "failed" }, res.status < 500 ? 409 : 502);
   }
   const order = (await res.json()) as Order;
-  const back = `${settings.live ? SITE : origin}/me/boost/${listing}`;
+  const back = `${settings.live ? SITE : origin}/me/boost/${page}${id}`;
   const metadata = { order: order.id };
   // The key is the order: the same order always gets the same page to pay.
   const session = await stripeOf(settings).checkout.sessions.create(
@@ -287,7 +297,7 @@ async function openCheckout(
             currency: order.currency.toLowerCase(),
             unit_amount: order.amount,
             product_data: {
-              name: `Promoted advert, ${order.days} days`,
+              name: `${name}, ${order.days} days`,
               description: order.title.slice(0, 200),
             },
           },
@@ -320,9 +330,13 @@ async function openCheckout(
 
 export async function boost(req: Request): Promise<Response> {
   const settings = stripeSettings();
-  const offer = offerNow(settings);
   if (req.method === "GET" || req.method === "HEAD") {
-    return json(offer ? { available: true, ...offer } : { available: false });
+    const offer = offerNow(settings);
+    const job = offerNow(settings, "job");
+    return json({
+      ...(offer ? { available: true, ...offer } : { available: false }),
+      ...(job && { job }),
+    });
   }
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405, {
@@ -345,7 +359,12 @@ export async function boost(req: Request): Promise<Response> {
     if (!member) {
       return json({ error: "Unauthorized" }, 401);
     }
-    let body: { listing?: unknown; agreed?: unknown; order?: unknown };
+    let body: {
+      listing?: unknown;
+      job?: unknown;
+      agreed?: unknown;
+      order?: unknown;
+    };
     try {
       body = JSON.parse(text) ?? {};
     } catch {
@@ -369,11 +388,10 @@ export async function boost(req: Request): Promise<Response> {
         ? json({ payment: await settle(settings, order, order.session_id) })
         : json({ error: "nothing_to_check" }, 409);
     }
-    if (
-      typeof body.listing === "string" &&
-      UUID_RE.test(body.listing) &&
-      body.agreed === true
-    ) {
+    const kind: Kind = body.job === undefined ? "listing" : "job";
+    const id = body[kind];
+    if (typeof id === "string" && UUID_RE.test(id) && body.agreed === true) {
+      const offer = offerNow(settings, kind);
       if (!offer) {
         return json({ error: "not_available" }, 503);
       }
@@ -381,7 +399,8 @@ export async function boost(req: Request): Promise<Response> {
         settings,
         offer,
         member,
-        body.listing,
+        kind,
+        id,
         new URL(req.url).origin
       );
     }

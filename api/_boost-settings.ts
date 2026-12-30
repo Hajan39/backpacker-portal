@@ -1,7 +1,11 @@
 import type { ServerState } from "../src/services/admin/setup-state.js";
 
 /** What has to be set before anything is sold: docs/boost.md. */
-const DAYS = 7;
+export type Kind = "listing" | "job";
+/** An advert for goods is sold in days, a job is looked for longer. */
+const DAYS: Record<Kind, number> = { listing: 7, job: 30 };
+const priceText = (kind: Kind) =>
+  kind === "job" ? process.env.BOOST_JOB_PRICE : process.env.BOOST_PRICE;
 const PRICE_RE = /^(\d{1,5})(?:\.(\d{2}))? (CZK|EUR|GBP|USD|AUD|NZD|CAD)$/;
 const LIVE_KEY_RE = /^[a-z]+_live_/;
 
@@ -14,8 +18,8 @@ export function stripeSettings() {
 export type Settings = NonNullable<ReturnType<typeof stripeSettings>>;
 
 /** What can be bought now. Real money only once the owner says so. */
-export function offerNow(settings: Settings | null) {
-  const price = process.env.BOOST_PRICE?.match(PRICE_RE);
+export function offerNow(settings: Settings | null, kind: Kind = "listing") {
+  const price = priceText(kind)?.match(PRICE_RE);
   const vat = process.env.BOOST_VAT;
   if (!(settings && price && (vat === "included" || vat === "none"))) {
     return null;
@@ -24,7 +28,13 @@ export function offerNow(settings: Settings | null) {
   if (amount === 0 || (settings.live && process.env.BOOST_LIVE !== "1")) {
     return null;
   }
-  return { test: !settings.live, amount, currency: price[3], days: DAYS, vat };
+  return {
+    test: !settings.live,
+    amount,
+    currency: price[3],
+    days: DAYS[kind],
+    vat,
+  };
 }
 export type Offer = NonNullable<ReturnType<typeof offerNow>>;
 
@@ -40,5 +50,6 @@ export const boostSetup = (): ServerState["boost"] => {
     price: PRICE_RE.test(price ?? "") && Number.parseFloat(price ?? "") > 0,
     vat: vat === "included" || vat === "none",
     onSale: Boolean(settings?.live && offerNow(settings)),
+    jobsOnSale: Boolean(settings?.live && offerNow(settings, "job")),
   };
 };

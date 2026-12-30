@@ -49,7 +49,7 @@ function answer(url: string, method: string): Response {
   if (url.includes("/rest/v1/boost_events")) {
     return reply(seen);
   }
-  if (url.includes("/rpc/open_boost_order")) {
+  if (/\/rpc\/open_(job_)?boost_order/.test(url)) {
     return refusal
       ? reply({ message: refusal.message }, refusal.status)
       : reply(ORDER);
@@ -181,6 +181,38 @@ it("is off until everything is set", async () => {
     vi.stubEnv("BOOST_PRICE", price);
     expect(await offer(), price).toEqual({ available: false });
   }
+});
+
+it("sells a job for its own price, whether adverts are on sale or not", async () => {
+  const JOB = "00000000-0000-4000-8000-0000000000d1";
+  expect((await ask({ job: JOB, agreed: true })).status).toBe(503);
+  vi.stubEnv("BOOST_JOB_PRICE", "990.00 CZK");
+  vi.stubEnv("BOOST_PRICE", "");
+  expect(await offer()).toEqual({
+    available: false,
+    job: { test: false, amount: 99_000, currency: "CZK", days: 30, vat: "none" },
+  });
+  expect((await ask({ listing: LISTING, agreed: true })).status).toBe(503);
+  expect((await ask({ job: JOB })).status).toBe(400);
+  expect((await ask({ job: "x", agreed: true })).status).toBe(400);
+  expect((await ask({ job: JOB, agreed: true, amount: 1 })).status).toBe(200);
+  const opened = calls.find(({ url }) => url.includes("open_job_boost_order"));
+  expect(JSON.parse(opened?.body ?? "")).toEqual({
+    p_owner: MEMBER,
+    p_job: JOB,
+    p_days: 30,
+    p_amount: 99_000,
+    p_currency: "CZK",
+    p_live: true,
+  });
+  const created = calls.find(({ url }) => new URL(url).hostname === "api.stripe.com");
+  const form = new URLSearchParams(created?.body);
+  expect(form.get("line_items[0][price_data][product_data][name]")).toContain(
+    "Promoted job"
+  );
+  expect(form.get("success_url")).toBe(
+    `https://www.backpackerportal.com/me/boost/job/${JOB}?back=paid`
+  );
 });
 
 it("lets only moderators try a test key", async () => {
