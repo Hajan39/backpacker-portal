@@ -176,10 +176,16 @@ test("a member asks to be told about new places", async ({ page }) => {
   // Without a filter it would be every place there is.
   await expect(tell).toHaveCount(0);
   await page.getByLabel("Country").selectOption("NZ");
+  await expect(tell).toBeVisible();
+  // The list waits until the typing ends. The button must not: a click before
+  // that would save the search without the town.
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 60_000));
   await page.getByLabel("Town").fill("Nelson");
   await expect(
     page.getByText("A place to stay · in Nelson · New Zealand")
   ).toBeVisible();
+  await page.clock.resume();
   await tell.click();
   await expect(
     page.getByText("Done. You will be told about new ones.")

@@ -62,6 +62,7 @@ test("tells a member once about a new place that fits", async ({ browser }) => {
   await page.goto("/stays");
   await page.getByLabel("Country").selectOption("NZ");
   await page.getByLabel("Town").fill(`Motueka ${id}`);
+  await expect(page.getByText(`in Motueka ${id} · New Zealand`)).toBeVisible();
   await page.getByRole("button", { name: "Tell me about new ones" }).click();
   await expect(
     page.getByText("Done. You will be told about new ones.")

@@ -123,7 +123,7 @@ export const StaysPage: React.FC = () => {
         />
       </div>
       {isFeatureEnabled("watches") && (
-        <WatchButton criteria={watchFromStaySearch(wanted)} />
+        <WatchButton criteria={watchFromStaySearch(search)} />
       )}
       {isPending && (
         <div aria-busy="true" className="grid gap-3 md:grid-cols-2">
