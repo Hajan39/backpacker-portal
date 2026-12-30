@@ -2149,5 +2149,11 @@
     "show": "Zobrazit pod mými články",
     "hide": "Skrýt pod mými články",
     "edit": "Upravit odkazy"
+  },
+  "ads": {
+    "label": "Reklama",
+    "commission": "Když přes odkaz nakoupíte, můžeme dostat provizi.",
+    "paid": "Inzerent za toto místo platí.",
+    "own": "Toto je náš vlastní projekt."
   }
 }

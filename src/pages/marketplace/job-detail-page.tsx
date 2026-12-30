@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AdSlot } from "@/components/ads/ad-slot";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
@@ -607,6 +608,10 @@ const JobDetailPage: React.FC = () => {
               {renderApplyActions()}
             </div>
           </aside>
+        </div>
+
+        <div className="mt-8 empty:hidden">
+          <AdSlot category={job.category} country={job.country} place="jobs" />
         </div>
 
         {similarJobs.length > 0 && (

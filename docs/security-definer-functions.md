@@ -49,6 +49,7 @@ table and in the list in the first of them.
 | `admin_waiting_posts`, `admin_decide_post` | members | Nothing; kind, id, time it was read, decision, reason | Posts that wait; publishes one or sends it back | `private.require_admin()`; refused when the post changed since; written into the log | OK |
 | `admin_job_promotions`, `admin_promote_job` | members | The job, last day, note | Reads and sets which jobs are highlighted | `private.require_admin()`; refuses imported, hidden and expired jobs; written into the log | OK |
 | `admin_faq`, `admin_save_faq`, `admin_set_faq`, `admin_move_faq` | members | Texts, id, time it was read, action | Reads, adds, changes, publishes, hides, orders and deletes the added frequent questions | `private.require_admin()`; refused when the question changed since; written into the log | OK |
+| `admin_ads`, `admin_save_ad`, `admin_set_ad` | members | The advert, id, time it was read, action | Reads, adds, changes, publishes, hides and deletes adverts of partners | `private.require_admin()`; refused when the advert changed since; written into the log | OK |
 | `admin_mail_texts`, `admin_save_mail_texts` | members | Language, texts by name, what they were when read | Reads and changes the words of e-mails, or puts the usual ones back | `private.require_admin()`; refused when a text changed since; lengths and `{{reason}}` checked by the table; written into the log | OK |
 | `admin_claim_test_mail` | members | Name of the e-mail, language | Counts a trial e-mail before the server sends it | `private.require_admin()`; at most 30 a day for the whole site; the log does not keep the address | OK |
 | `story_ratings` | everybody | Up to 100 story ids | Numbers of thumbs up and down, never who gave them | The story is public | OK |
@@ -134,6 +135,7 @@ built from the repository; all are in order.
 
 | Function | What it does | Called by |
 | --- | --- | --- |
+| `private.log_ad` | Writes a step with an advert into the log, the name of the advertiser only when it was public | `admin_save_ad`, `admin_set_ad` |
 | `private.log_faq` | Writes a step with an added question into the log, the words only when it was public | `admin_save_faq`, `admin_set_faq`, `admin_move_faq` |
 | `private.require_admin` | The check itself: refuses unless `is_admin(auth.uid())` | Everything in `/admin` |
 | `private.second_step_done` | Whether the session passed the second step, or the caller has none | `is_admin` |

@@ -67,6 +67,7 @@ const PROBLEMS: Record<string, string> = {
     "Tahle nabídka je převzatá z jiného webu. Zvýraznit jde jen práci vloženou členem.",
   job_not_listed: "Nabídka není na webu, protože skončila nebo byla stažena.",
   job_until: "Poslední den musí být od dneška nejvýš za rok.",
+  ads_full: "Víc než dvě stě reklam přidat nejde. Nejdřív nějakou smažte.",
   mail_texts: "Žádné pole nesmí být prázdné ani delší než 600 znaků.",
   mail_address: "Zkontrolujte adresu pro zkušební e-mail.",
   mail_limit:

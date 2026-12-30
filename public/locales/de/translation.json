@@ -1742,5 +1742,11 @@
     "show": "Unter meinen Artikeln zeigen",
     "hide": "Unter meinen Artikeln ausblenden",
     "edit": "Links bearbeiten"
+  },
+  "ads": {
+    "label": "Anzeige",
+    "commission": "Wenn du über diesen Link kaufst, erhalten wir eventuell eine Provision.",
+    "paid": "Der Werbende bezahlt für diesen Platz.",
+    "own": "Das ist unser eigenes Projekt."
   }
 }

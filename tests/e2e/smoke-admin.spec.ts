@@ -165,6 +165,23 @@ const answers: Record<string, unknown> = {
   admin_job_promotions: [
     { job_id: OTHER, title: LONG, company: LONG, ends_on: "2999-01-01", on_site: true },
   ],
+  admin_ads: [
+    {
+      id: OTHER,
+      advertiser: LONG,
+      kind: "commission",
+      place: "guides",
+      category: "driving",
+      country: "AU",
+      url: "https://partner.example/a?ref=1",
+      texts: { cs: { title: LONG, text: LONG, button: "Podívat se" } },
+      starts_on: "2026-01-01",
+      ends_on: null,
+      published: true,
+      created_at: AT,
+      updated_at: AT,
+    },
+  ],
   admin_history: [
     {
       id: 1,
@@ -266,6 +283,7 @@ const pages: [string, string, string][] = [
   ["/admin/feedback", "Zpětná vazba", LONG],
   ["/admin/log", "Záznam zásahů", LONG],
   ["/admin/faq", "Časté dotazy", LONG],
+  ["/admin/ads", "Reklama", LONG],
   ["/admin/emails", "E-maily", "zatím posílá Supabase"],
   ["/admin/imports", "Importované práce", LONG],
 ];
@@ -622,6 +640,47 @@ test("a job is highlighted by its link, and ended", async ({ page }) => {
   const ended = page.waitForRequest("**/rpc/admin_promote_job");
   await item.getByRole("button", { name: "Ukončit zvýraznění" }).click();
   expect((await ended).postDataJSON()).toEqual({ p_job: OTHER, p_until: null });
+});
+
+test("an advert is checked before it is saved", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "ADMIN");
+  await page.goto("/admin/ads");
+  const item = page.getByTestId("admin-ad");
+  await expect(item.getByText("Na webu")).toBeVisible();
+  await item.getByRole("button", { name: "Upravit" }).click();
+  const link = item.getByLabel("Odkaz od partnera");
+  await link.fill("http://partner.example");
+  const save = item.getByRole("button", { name: "Uložit změny" });
+  await save.click();
+  await expect(item.getByRole("alert")).toContainText("https://");
+  await link.fill("https://partner.example/b");
+  const english = item.getByRole("group", { name: "angličtina" });
+  await english.getByLabel("Nadpis").fill("Insurance");
+  await save.click();
+  await expect(item.getByRole("alert")).toContainText("Doplňte nadpis");
+  await english.getByLabel("Text", { exact: true }).fill("For a year.");
+  await english.getByLabel("Tlačítko").fill("See");
+  await expect(item.getByTestId("ad")).toContainText("Advert");
+  expect(await problems(page)).toEqual([]);
+  // Another place has other categories.
+  const category = item.getByLabel("Jen v kategorii");
+  await expect(category).toHaveValue("driving");
+  await item.getByLabel("Kde se ukáže").selectOption("market");
+  await expect(category).toHaveValue("");
+  await category.selectOption("camping_gear");
+  const request = page.waitForRequest("**/rpc/admin_save_ad");
+  await save.click();
+  expect((await request).postDataJSON()).toMatchObject({
+    p_id: OTHER,
+    p_seen: AT,
+    p_url: "https://partner.example/b",
+    p_place: "market",
+    p_category: "camping_gear",
+    p_country: "AU",
+    p_ends_on: null,
+    p_texts: { en: { title: "Insurance", text: "For a year.", button: "See" } },
+  });
 });
 
 test("an e-mail is changed, tried out and put back", async ({ page }) => {

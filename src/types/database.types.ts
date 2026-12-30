@@ -234,6 +234,21 @@ type Functions = {
   admin_promote_job: {
     Args: { p_job: string; p_until: string | null; p_note?: string };
   };
+  admin_save_ad: {
+    Args: {
+      p_advertiser: string;
+      p_kind: string;
+      p_place: string;
+      p_category: string | null;
+      p_country: string | null;
+      p_url: string;
+      p_texts: Json;
+      p_starts_on: string;
+      p_ends_on: string | null;
+      p_id?: string;
+      p_seen?: string;
+    };
+  };
   accept_answer: { Args: { p_question: string; p_answer: string | null } };
   save_plan_stop: {
     Args: {

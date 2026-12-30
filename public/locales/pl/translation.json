@@ -1748,5 +1748,11 @@
     "show": "Pokaż pod moimi artykułami",
     "hide": "Ukryj pod moimi artykułami",
     "edit": "Edytuj linki"
+  },
+  "ads": {
+    "label": "Reklama",
+    "commission": "Jeśli kupisz coś przez ten link, możemy dostać prowizję.",
+    "paid": "Reklamodawca płaci za to miejsce.",
+    "own": "To nasz własny projekt."
   }
 }

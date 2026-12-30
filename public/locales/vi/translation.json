@@ -1741,5 +1741,11 @@
     "show": "Hiện dưới bài viết của tôi",
     "hide": "Ẩn dưới bài viết của tôi",
     "edit": "Sửa liên kết"
+  },
+  "ads": {
+    "label": "Quảng cáo",
+    "commission": "Nếu bạn mua qua liên kết này, chúng tôi có thể nhận hoa hồng.",
+    "paid": "Nhà quảng cáo trả tiền cho vị trí này.",
+    "own": "Đây là dự án của chính chúng tôi."
   }
 }
