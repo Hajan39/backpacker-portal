@@ -63,7 +63,7 @@ const TravelPlanDetailPage: React.FC = () => {
     enabled: isSessionReady,
     retry: 1,
   });
-  const { data: members = [] } = useQuery({
+  const { data: members = [], isLoading: membersLoading } = useQuery({
     queryKey: ["trip", planId, "members"],
     queryFn: () => planMembers(planId),
     enabled: Boolean(plan && me),
@@ -217,7 +217,7 @@ const TravelPlanDetailPage: React.FC = () => {
             )}
           </Section>
 
-          {!isMember && plan.owner_id && (
+          {!(isMember || membersLoading) && plan.owner_id && (
             <div className="empty:hidden">
               <AuthorBox
                 title={t("travelLogs.detail.author")}

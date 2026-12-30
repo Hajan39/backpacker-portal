@@ -1716,7 +1716,7 @@
   "areaTabs": {
     "plans": "Planos",
     "nearby": "Por perto",
-    "rides": "Caronas",
+    "rides": "Boleias",
     "stays": "Hospedagem",
     "stories": "Histórias",
     "safety": "Segurança",
@@ -1725,7 +1725,7 @@
     "carsale": "Vender carro",
     "questions": "Perguntas",
     "budget": "Orçamento",
-    "checklist": "Lista"
+    "checklist": "Antes de ir"
   },
   "blockedAccount": {
     "forever": "A tua conta está bloqueada.",

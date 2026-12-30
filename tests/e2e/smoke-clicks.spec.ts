@@ -266,14 +266,30 @@ test("the owner of a job sees how to answer it, others can", async ({
   ]);
   await page.reload();
   await expect(write).toBeEnabled();
+  const elsewhere = page.locator('a[href="https://example.com/apply"]');
+  await expect(elsewhere.locator("visible=true")).toHaveCount(1);
+
+  // The owner would only count a click on their own advert.
+  await answer(page, "jobs", [
+    { ...job, author_id: ID, apply_url: "https://example.com/apply" },
+  ]);
+  await page.reload();
+  await expect(page.getByTestId("owner-bar")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /^Apply/ }).locator("visible=true")
+  ).toBeDisabled();
+  await expect(elsewhere).toHaveCount(0);
 });
 
 test("the driver of a ride sees it as others do", async ({ page }) => {
   await signInMocked(page);
   await answer(page, "rides", [{ ...ride, driver_id: ID }]);
   await page.goto(`/rides/${THING}`);
-  await expect(page.getByTestId("owner-bar")).toBeVisible();
+  await expect(
+    page.getByTestId("owner-bar").getByRole("button", { name: "Cancel the ride" })
+  ).toBeEnabled();
   await expect(page.getByRole("button", { name: "Send Message" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Send request" })).toBeDisabled();
   await shot(page, "own-ride");
 });
 
@@ -293,6 +309,14 @@ for (const [what, address, table, row] of [
     ).toBeEnabled();
     await shot(page, `author-${what}`);
     expect(await problems(page)).toEqual([]);
+
+    // A hidden profile keeps its name, not the way to ask about the text.
+    await answer(page, "rpc/get_user_profile", []);
+    await page.reload();
+    await expect(
+      author.getByRole("button", { name: "Send Message" })
+    ).toBeEnabled();
+    await expect(author.getByRole("link")).toHaveCount(0);
   });
 }
 

@@ -7,7 +7,10 @@ import { MemberLinks } from "@/components/user/member-links";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { UserService } from "@/services/user/user-service";
 
-/** Who wrote it and a way to write to them; nobody when the profile is hidden. */
+/**
+ * Who wrote it and a way to write to them. The name of a member with a hidden
+ * profile is not told, but they published this, so they can be asked about it.
+ */
 export function AuthorBox({
   userId,
   title,
@@ -19,28 +22,32 @@ export function AuthorBox({
   withLinks?: boolean;
 }) {
   const { currentUser } = useAuth();
-  const { data: author } = useQuery({
+  const { data: author, isPending } = useQuery({
     queryKey: ["author", userId],
     queryFn: () => UserService.getPublicProfileByUserId(userId),
   });
-  if (!author) {
+  const mine = currentUser?.id === userId;
+  if (isPending || (mine && !author)) {
     return null;
   }
+  const name = author?.display_name || author?.name;
   return (
     <section data-testid="author-box">
       <h2 className="mb-2 font-semibold text-lg">{title}</h2>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          className="wrap-anywhere inline-flex min-h-11 min-w-0 items-center gap-3 text-primary hover:underline"
-          params={{ uid: userId }}
-          to="/users/$uid"
-        >
-          <MemberAvatar name={author.name} photo={author.profile_picture} />
-          {author.name}
-        </Link>
-        {currentUser?.id !== userId && <MessageButton memberId={userId} />}
+        {author && (
+          <Link
+            className="wrap-anywhere inline-flex min-h-11 min-w-0 items-center gap-3 text-primary hover:underline"
+            params={{ uid: userId }}
+            to="/users/$uid"
+          >
+            <MemberAvatar name={name} photo={author.profile_picture} />
+            {name}
+          </Link>
+        )}
+        {!mine && <MessageButton memberId={userId} />}
       </div>
-      {withLinks && author.profile_data?.links_under_stories && (
+      {withLinks && author?.profile_data?.links_under_stories && (
         <MemberLinks
           className="-ml-3 mt-1 flex flex-wrap"
           links={author.profile_data.social_media}

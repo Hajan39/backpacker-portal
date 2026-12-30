@@ -307,25 +307,37 @@ const JobDetailPage: React.FC = () => {
   const renderApplyActions = () => {
     if (isExpired) {
       return (
-        <p className="text-muted-foreground text-sm">
-          {t("jobs.detail.expired", "This job is no longer open.")}
-        </p>
+        <div className="space-y-3">
+          <p className="text-muted-foreground text-sm">
+            {t("jobs.detail.expired", "This job is no longer open.")}
+          </p>
+          {!job.source && (
+            <OthersOnly preview={isOwner}>{messageButton}</OthersOnly>
+          )}
+        </div>
       );
     }
     if (applyHost && job.apply_url) {
       return (
         <>
-          <Button asChild className="h-12 w-full text-base" size="lg">
-            <a
-              href={job.apply_url}
-              onClick={trackApply}
-              rel="noopener nofollow"
-              target="_blank"
-            >
+          {isOwner ? (
+            <Button className="h-12 w-full text-base" disabled size="lg">
               {t("jobs.actions.applyExternal", "Apply for this job")}
               <ExternalLink className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
+            </Button>
+          ) : (
+            <Button asChild className="h-12 w-full text-base" size="lg">
+              <a
+                href={job.apply_url}
+                onClick={trackApply}
+                rel="noopener nofollow"
+                target="_blank"
+              >
+                {t("jobs.actions.applyExternal", "Apply for this job")}
+                <ExternalLink className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+          )}
           <p className="mt-2 text-center text-muted-foreground text-xs">
             {t(
               "jobs.actions.applyExternalHint",
@@ -417,7 +429,12 @@ const JobDetailPage: React.FC = () => {
     }
     const className = "h-12 shrink-0 px-6 text-base";
     if (applyHost && job.apply_url) {
-      return (
+      return isOwner ? (
+        <Button className={className} disabled size="lg">
+          {t("jobs.detail.apply", "Apply")}
+          <ExternalLink aria-hidden="true" className="ml-2 size-4" />
+        </Button>
+      ) : (
         <Button asChild className={className} size="lg">
           <a
             href={job.apply_url}

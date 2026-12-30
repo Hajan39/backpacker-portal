@@ -528,7 +528,8 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
               <ResultsGrid>
                 {visibleListings.length > 0 ? (
                   visibleListings.map((listing) => (
-                    // biome-ignore lint/a11y/useSemanticElements: interactive card selection requires role="button"
+                    // biome-ignore lint/a11y/noStaticElementInteractions: only shows the pin of the card under the pointer, the card itself is a link
+                    // biome-ignore lint/a11y/noNoninteractiveElementInteractions: as above, nothing here is pressed
                     <div
                       className={
                         selectedListingId === listing.id
@@ -536,14 +537,8 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
                           : ""
                       }
                       key={listing.id}
-                      onClick={() => setSelectedListingId(listing.id)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          setSelectedListingId(listing.id);
-                        }
-                      }}
-                      role="button"
-                      tabIndex={0}
+                      onFocus={() => setSelectedListingId(listing.id)}
+                      onMouseEnter={() => setSelectedListingId(listing.id)}
                     >
                       <ListingCard listing={listing} showActions={false} />
                     </div>

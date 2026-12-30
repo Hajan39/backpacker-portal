@@ -241,16 +241,16 @@ export function ListingCard({
 
       {/* Actions */}
       {showActions && (
-        <div className="relative z-10 flex gap-2 border-t bg-card p-3 max-sm:col-span-2">
+        <div className="relative z-10 flex flex-wrap gap-2 border-t bg-card p-3 max-sm:col-span-2">
           <Button
-            className="min-w-0 flex-1"
+            className="flex-1"
             onClick={() => onEdit?.(listing)}
             type="button"
             variant="outline"
           >
             {t("listings.card.edit")}
           </Button>
-          <BoostLink className="min-w-0 flex-1" listing={listing} />
+          <BoostLink className="flex-1" listing={listing} />
           <Button asChild size="icon" variant="outline">
             <Link
               aria-label={`${t("owner.view")}: ${listing.title}`}

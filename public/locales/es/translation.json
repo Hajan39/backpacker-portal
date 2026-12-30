@@ -1960,7 +1960,7 @@
   "areaTabs": {
     "plans": "Planes",
     "nearby": "Cerca",
-    "rides": "Viajes",
+    "rides": "Coche compartido",
     "stays": "Alojamiento",
     "stories": "Historias",
     "safety": "Seguridad",
@@ -1969,7 +1969,7 @@
     "carsale": "Vender coche",
     "questions": "Preguntas",
     "budget": "Presupuesto",
-    "checklist": "Lista"
+    "checklist": "Antes de ir"
   },
   "blockedAccount": {
     "forever": "Tu cuenta está bloqueada.",
@@ -2007,7 +2007,7 @@
   },
   "owner": {
     "yours": "Esto es tuyo.",
-    "asOthers": "Abajo está lo que ven los demás. Sus botones a ti no te hacen nada.",
+    "asOthers": "Abajo está lo que ven los demás. Los botones para ellos no funcionan en tu caso.",
     "hidden": "Ahora los demás no lo encuentran. Abajo está cómo se vería.",
     "view": "Ver como los demás"
   }

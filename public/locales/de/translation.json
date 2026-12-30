@@ -1719,7 +1719,7 @@
     "stories": "Berichte",
     "safety": "Sicherheit",
     "employers": "Arbeitgeber",
-    "watches": "Suchen",
+    "watches": "Suchaufträge",
     "carsale": "Autoverkauf",
     "questions": "Fragen",
     "budget": "Budget",
@@ -1760,7 +1760,7 @@
     "own": "Das ist unser eigenes Projekt."
   },
   "owner": {
-    "yours": "Das gehört dir.",
+    "yours": "Das ist von dir.",
     "asOthers": "Unten steht, was andere sehen. Die Knöpfe für sie tun bei dir nichts.",
     "hidden": "Andere finden es gerade nicht. Unten steht, wie es aussehen würde.",
     "view": "So sehen es andere"
