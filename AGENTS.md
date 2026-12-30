@@ -25,7 +25,7 @@ row level security in the database is what protects the data. Server pages, mail
 and webhooks run on Vercel. [README.md](README.md) describes setup, environment
 variables, deployment, scheduled jobs and backups.
 
-Node 22, TypeScript 7, React 19, Vite 8, TanStack Router 1 and Query 5,
+Node 24, TypeScript 7, React 19, Vite 8, TanStack Router 1 and Query 5,
 Tailwind CSS 4 with shadcn/ui, i18next 27, Supabase JS 2, Zod 4, Biome 2.4 with
 Ultracite, Vitest 5, Playwright 1.
 
