@@ -231,14 +231,14 @@ const ListingDetailPage: React.FC = () => {
 
   return (
     <ListingDetailSEO
-      description={listing.description?.substring(0, 160)}
+      description={listing.description?.slice(0, 160)}
       image={listing.photos?.[0] ?? undefined}
       title={listing.title}
     >
       <PageLayout maxWidth="2xl" title={listing.title}>
         {/* Back Button */}
         <Button
-          className="-ml-3 mb-1 flex items-center gap-2 px-3 text-muted-foreground"
+          className="mb-1 -ml-3 flex items-center gap-2 px-3 text-muted-foreground"
           onClick={() => navigate({ to: "/marketplace/listings" })}
           variant="ghost"
         >

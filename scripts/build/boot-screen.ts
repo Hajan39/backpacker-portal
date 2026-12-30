@@ -27,20 +27,17 @@ import { PAGE_TITLES } from "../../src/settings/page-titles";
 const LOCALES = "public/locales";
 const SITE = "https://www.backpackerportal.com";
 
-type HeroText = [
-  headline: string,
-  placeholder: string,
-  button: string,
-];
+const CANONICAL = /<link rel="canonical"[^>]*>/;
+const MARKDOWN = /<link rel="alternate" type="text\/markdown"[^>]*>/;
+const TWITTER_URL = /<meta property="twitter:url"[^>]*>/;
+const ROBOTS = /<meta name="robots"[^>]*>/;
+
+type HeroText = [headline: string, placeholder: string, button: string];
 
 function heroText(language: string, fallback?: HeroText): HeroText {
   const file = join(LOCALES, language, "translation.json");
   const hero = JSON.parse(readFileSync(file, "utf8")).homepage?.hero ?? {};
-  const keys = [
-    "headline",
-    "keywordPlaceholder",
-    "searchButton",
-  ];
+  const keys = ["headline", "keywordPlaceholder", "searchButton"];
   return keys.map((key, i) => hero[key] ?? fallback?.[i] ?? "") as HeroText;
 }
 
@@ -89,17 +86,13 @@ export function appShell(index: string): string {
   let html = swap(index, homeHtml(), "");
   html = swap(html, TEMPLATE, `<noscript>${homeHtml("p")}</noscript>`);
   html = swap(html, jsonLd(true), jsonLd(false));
-  html = swap(html, /<link rel="canonical"[^>]*>/, "");
-  html = swap(html, /<link rel="alternate" type="text\/markdown"[^>]*>/, "");
-  return swap(html, /<meta property="twitter:url"[^>]*>/, "");
+  html = swap(html, CANONICAL, "");
+  html = swap(html, MARKDOWN, "");
+  return swap(html, TWITTER_URL, "");
 }
 
 const notFoundShell = (app: string) =>
-  swap(
-    app,
-    /<meta name="robots"[^>]*>/,
-    '<meta name="robots" content="noindex, follow">'
-  );
+  swap(app, ROBOTS, '<meta name="robots" content="noindex, follow">');
 
 /** Pages whose title is the first line of their own file of texts. */
 const PAGES_WITH_TEXTS: Record<string, string> = {
@@ -183,7 +176,11 @@ export function bootScreen(): Plugin {
       const json = JSON.stringify(texts).replaceAll("<", "\\u003c");
       const script = SCRIPT.replace("__TEXTS__", () => json);
       return swap(
-        swap(html, "</head>", `  <script>${THEME_SCRIPT}</script>\n    ${jsonLd(true)}\n  </head>`),
+        swap(
+          html,
+          "</head>",
+          `  <script>${THEME_SCRIPT}</script>\n    ${jsonLd(true)}\n  </head>`
+        ),
         ROOT,
         `<div id="root">${homeHtml()}</div>\n${TEMPLATE}\n<script>${script}</script>`
       );

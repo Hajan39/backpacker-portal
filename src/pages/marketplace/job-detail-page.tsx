@@ -449,7 +449,7 @@ const JobDetailPage: React.FC = () => {
   return (
     <JobDetailSEO
       company={job.company || undefined}
-      description={job.description?.substring(0, 160) || undefined}
+      description={job.description?.slice(0, 160) || undefined}
       title={job.title}
     >
       <Shell>

@@ -47,7 +47,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
           )}
         </div>
         <FavoriteButton
-          className="-mt-2 -mr-2 relative z-10"
+          className="relative z-10 -mt-2 -mr-2"
           itemId={job.id}
           itemType="job"
         />

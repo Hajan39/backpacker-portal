@@ -99,6 +99,7 @@ export function ImageGalleryUpload({
               {allImages.map((image, index) => (
                 <CarouselItem
                   className="basis-auto pl-2 md:pl-4"
+                  // biome-ignore lint/suspicious/noArrayIndexKey: the same picture may be there twice
                   key={`${image.type}-${image.url}-${index}`}
                 >
                   <div className="relative">

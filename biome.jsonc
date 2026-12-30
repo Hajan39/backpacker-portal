@@ -1,10 +1,11 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "extends": [
-    "./node_modules/ultracite/config/core/biome.jsonc",
-    "./node_modules/ultracite/config/react/biome.jsonc"
+    "./node_modules/ultracite/config/biome/core/biome.jsonc",
+    "./node_modules/ultracite/config/biome/react/biome.jsonc"
   ],
   "files": {
+    // "**" again: the preset leaves out every folder named build, also scripts/build.
     "includes": [
       "**",
       "!**/*.test.ts",
@@ -28,6 +29,14 @@
     ],
     "maxSize": 5242880
   },
+  "assist": {
+    "actions": {
+      "source": {
+        // The order of properties can change which one wins.
+        "useSortedProperties": "off"
+      }
+    }
+  },
   "linter": {
     "enabled": true,
     "rules": {
@@ -40,11 +49,11 @@
         }
       },
       "nursery": {
-        "useMaxParams": "off",
         "noIncrementDecrement": "off",
         "noShadow": "off"
       },
       "suspicious": {
+        "noBiomeFirstException": "off",
         "noConsole": "off",
         "noUnknownAtRules": "off"
       },
@@ -54,7 +63,8 @@
       "complexity": {
         "noForEach": "off",
         "noExcessiveCognitiveComplexity": "off",
-        "noVoid": "off"
+        "noVoid": "off",
+        "useMaxParams": "off"
       },
       "performance": {
         "noImgElement": "off"
@@ -62,7 +72,11 @@
       "style": {
         "useFilenamingConvention": "off",
         "noMagicNumbers": "off",
-        "noNonNullAssertion": "off"
+        "noNonNullAssertion": "off",
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": { "style": "type" }
+        }
       }
     }
   },
