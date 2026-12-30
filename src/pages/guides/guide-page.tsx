@@ -5,6 +5,7 @@ import { AdSlot } from "@/components/ads/ad-slot";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
+import { themeOf } from "@/services/ads/ads-service";
 import {
   findGuide,
   guideAlternates,
@@ -128,7 +129,7 @@ const GuidePage: React.FC = () => {
             ))}
           </section>
         )}
-        <AdSlot country={country} place="guides" />
+        <AdSlot category={themeOf(slug)} country={country} place="guides" />
         <section className="space-y-4" id="tips">
           <h2 className={H2}>{t("tips.title")}</h2>
           <GuideTips path={guidePath(language, slug)} slug={slug} />

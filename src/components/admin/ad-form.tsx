@@ -27,9 +27,40 @@ export const KINDS: Record<AdKind, string> = {
   own: "Naše vlastní věc",
 };
 export const PLACES: Record<Ad["place"], string> = {
-  everywhere: "Průvodci i nabídky práce",
+  everywhere: "Všude",
   guides: "Průvodci",
   jobs: "Nabídky práce",
+  market: "Tržiště a půjčovna",
+};
+/** What an advert at each place can be limited to. */
+export const CATEGORIES: Record<Ad["place"], Record<string, string>> = {
+  everywhere: {},
+  guides: {
+    working_holiday: "Working holiday v jednotlivých zemích",
+    work: "Hledání práce a podvody",
+    driving: "Auta a road trip",
+  },
+  jobs: {
+    hospitality: "Pohostinství",
+    agriculture: "Zemědělství",
+    tourism: "Turistika",
+    retail: "Maloobchod",
+    construction: "Stavebnictví",
+    healthcare: "Zdravotnictví",
+    education: "Vzdělávání",
+    remote: "Práce na dálku",
+    other: "Jiné",
+  },
+  market: {
+    vehicle: "Vozidla",
+    camping_gear: "Kempingové vybavení",
+    electronics: "Elektronika",
+    clothing: "Oblečení",
+    tools: "Nástroje",
+    sports: "Sport",
+    books: "Knihy",
+    other: "Ostatní",
+  },
 };
 const PARTS: [keyof AdText, string][] = [
   ["title", "Nadpis"],
@@ -41,6 +72,7 @@ const NEW: AdDraft = {
   advertiser: "",
   kind: "commission",
   place: "everywhere",
+  category: null,
   country: null,
   url: "",
   texts: {},
@@ -97,6 +129,7 @@ export function AdForm({ ad, onDone, onCancel }: AdFormProps) {
     }
   };
   const message = problem || (save.isError ? problemOf(save.error) : "");
+  const categories = Object.entries(CATEGORIES[draft.place]);
   const shown = Object.entries(texts).find(([, text]) => text.title);
   return (
     <form
@@ -140,7 +173,10 @@ export function AdForm({ ad, onDone, onCancel }: AdFormProps) {
             <NativeSelect
               id={id}
               onChange={(event) =>
-                change({ place: event.target.value as Ad["place"] })
+                change({
+                  place: event.target.value as Ad["place"],
+                  category: null,
+                })
               }
               value={draft.place}
             >
@@ -152,6 +188,26 @@ export function AdForm({ ad, onDone, onCancel }: AdFormProps) {
             </NativeSelect>
           )}
         </Field>
+        {categories.length > 0 && (
+          <Field label="Jen v kategorii">
+            {(id) => (
+              <NativeSelect
+                id={id}
+                onChange={(event) =>
+                  change({ category: event.target.value || null })
+                }
+                value={draft.category ?? ""}
+              >
+                <option value="">Všechny kategorie</option>
+                {categories.map(([value, name]) => (
+                  <option key={value} value={value}>
+                    {name}
+                  </option>
+                ))}
+              </NativeSelect>
+            )}
+          </Field>
+        )}
         <Field label="Jen u země">
           {(id) => (
             <NativeSelect

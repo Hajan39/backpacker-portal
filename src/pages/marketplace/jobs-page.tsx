@@ -313,9 +313,13 @@ const JobsPage: React.FC = () => {
                 {jobs.map((job, index) => (
                   <Fragment key={job.id}>
                     <JobCard job={job} />
-                    {index === AD_AFTER - 1 && (
+                    {index === Math.min(AD_AFTER, jobs.length) - 1 && (
                       <div className="empty:hidden lg:col-span-full">
-                        <AdSlot country={search.country} place="jobs" />
+                        <AdSlot
+                          category={search.category}
+                          country={search.country}
+                          place="jobs"
+                        />
                       </div>
                     )}
                     {index === Math.min(ALERT_AFTER, jobs.length) - 1 && (

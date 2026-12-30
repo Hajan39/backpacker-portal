@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
-select plan(25);
+select plan(27);
 
 insert into auth.users (id, email, email_confirmed_at) values
   ('00000000-0000-4000-8000-000000000001', 'member@example.test', now()),
@@ -16,8 +16,8 @@ create temp table made (name text primary key, id uuid);
 grant all on made to authenticated, anon;
 
 create function pg_temp.save(p_name text, p_from date, p_to date, p_url text default 'https://partner.example/a?ref=1',
-  p_kind text default 'paid', p_text text default 'Text') returns uuid language sql as $$
-  select public.admin_save_ad(p_name, p_kind, 'guides', 'AU', p_url,
+  p_kind text default 'paid', p_text text default 'Text', p_place text default 'guides', p_category text default 'work') returns uuid language sql as $$
+  select public.admin_save_ad(p_name, p_kind, p_place, p_category, 'AU', p_url,
     jsonb_build_object('en', jsonb_build_object('title', 'Title', 'text', p_text, 'button', 'Go')),
     p_from, p_to);
 $$;
@@ -50,6 +50,8 @@ from (values
   ($$select pg_temp.save('x', current_date, current_date - 1)$$, 'an end before the start is refused'),
   ($$select pg_temp.save('x', current_date, null, p_kind => 'secret')$$, 'an advert says what it is'),
   ($$select pg_temp.save(' ', current_date, null)$$, 'an advert says whose it is'),
+  ($$select pg_temp.save('x', current_date, null, p_place => 'everywhere')$$, 'a category belongs to one place'),
+  ($$select pg_temp.save('x', current_date, null, p_category => 'A b')$$, 'a category is a plain name'),
   ($$select pg_temp.save('x', current_date, null, p_text => repeat('a', 301))$$, 'a long text is refused')) t (sql, why);
 select throws_ok($$insert into public.ads (advertiser, kind, place, url, texts)
   values ('x', 'paid', 'jobs', 'https://a.example', '{}')$$, '42501', null,

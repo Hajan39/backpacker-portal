@@ -13,10 +13,12 @@ const FRESH_MS = 600_000;
 /** One advert, or nothing. The page must work the same without it. */
 export function AdSlot({
   place,
+  category,
   country,
 }: {
   place: AdPlace;
-  country?: string;
+  category?: string | null;
+  country?: string | null;
 }) {
   const { i18n } = useTranslation();
   const { data = [] } = useQuery({
@@ -27,6 +29,7 @@ export function AdSlot({
   });
   const ad = pickAd(data, {
     place,
+    category,
     country,
     language: i18n.resolvedLanguage ?? "en",
   });

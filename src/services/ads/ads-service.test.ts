@@ -2,7 +2,18 @@ import { expect, it, vi } from "vitest";
 
 vi.mock("@/settings/supabase", () => ({ supabase: {} }));
 
-import { AD_URL, filledAdTexts, pickAd, type RunningAd } from "./ads-service";
+import { CATEGORIES } from "@/components/admin/ad-form";
+import { LISTING_CATEGORIES } from "@/types/listings";
+import { JOB_CATEGORIES } from "@/utils/constants";
+import { GUIDES } from "../../../api/_guides";
+import {
+  AD_URL,
+  filledAdTexts,
+  GUIDE_THEMES,
+  pickAd,
+  type RunningAd,
+  themeOf,
+} from "./ads-service";
 
 const words = (title: string) => ({ title, text: "Text", button: "Go" });
 const ad = (id: string, change: Partial<RunningAd> = {}): RunningAd => ({
@@ -10,6 +21,7 @@ const ad = (id: string, change: Partial<RunningAd> = {}): RunningAd => ({
   advertiser: "Partner",
   kind: "paid",
   place: "everywhere",
+  category: null,
   country: null,
   url: "https://partner.example",
   texts: { en: words("Hello") },
@@ -74,5 +86,37 @@ it("takes only plain https links", () => {
     "https://partner",
   ]) {
     expect(AD_URL.test(url), url).toBe(false);
+  }
+});
+
+it("shows an advert for a category only there, and before the others", () => {
+  const ads = [
+    ad("all"),
+    ad("japan", { country: "JP" }),
+    ad("cars", { place: "market", category: "vehicle" }),
+  ];
+  const at = (category?: string, country?: string) =>
+    [0, 1, 2].map(
+      (day) =>
+        pickAd(
+          ads,
+          { place: "market", language: "en", category, country },
+          day * DAY
+        )?.id
+    );
+  expect(at("vehicle", "JP")).toEqual(["cars", "cars", "cars"]);
+  expect(at("books", "JP")).toEqual(["japan", "japan", "japan"]);
+  expect(at()).toEqual(["all", "all", "all"]);
+});
+
+it("offers every category there is", () => {
+  const names = (place: keyof typeof CATEGORIES) =>
+    Object.keys(CATEGORIES[place]).sort();
+  expect(names("jobs")).toEqual(JOB_CATEGORIES.map((c) => c.value).sort());
+  expect(names("market")).toEqual(Object.values(LISTING_CATEGORIES).sort());
+  expect(names("guides")).toEqual(Object.keys(GUIDE_THEMES).sort());
+  // A new guide needs a theme.
+  for (const { slug } of GUIDES) {
+    expect(themeOf(slug), slug).toBeDefined();
   }
 });

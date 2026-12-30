@@ -1,7 +1,7 @@
 /** Adverts of partners in the guides and in the list of jobs, see docs/ads.md. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { AdForm, KINDS, PLACES } from "@/components/admin/ad-form";
+import { AdForm, CATEGORIES, KINDS, PLACES } from "@/components/admin/ad-form";
 import { AdminPage, ListState } from "@/components/admin/admin-page";
 import { problemOf } from "@/components/admin/admin-texts";
 import { AdCard } from "@/components/ads/ad-card";
@@ -63,6 +63,9 @@ function Item({ ad }: { ad: Ad }) {
         {[
           KINDS[ad.kind],
           PLACES[ad.place],
+          ad.category
+            ? (CATEGORIES[ad.place][ad.category] ?? ad.category)
+            : "Všechny kategorie",
           ad.country ? countryName(ad.country, "cs") : "Všechny země",
           `od ${day(ad.starts_on)}${ad.ends_on ? ` do ${day(ad.ends_on)}` : ""}`,
           Object.keys(ad.texts)

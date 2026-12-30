@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { problems } from "./accessibility";
-import { mockSite } from "./smoke-helpers";
+import { JOBS, mockSite } from "./smoke-helpers";
 
 test("guides have the menu, the footer and the language of the site", async ({
   page,
@@ -128,6 +128,7 @@ const AD = {
   advertiser: "Partner Ltd",
   kind: "commission",
   place: "everywhere",
+  category: null,
   country: null,
   url: "https://partner.example/a?ref=1",
   texts: { cs: { title: "Pojištění", text: "Na rok.", button: "Podívat se" } },
@@ -159,4 +160,20 @@ test("a page without adverts has no empty place for them", async ({ page }) => {
   await page.goto("/guides/working-holiday-canada");
   await expect(page.locator("#tips")).toBeVisible();
   await expect(page.getByTestId("ad")).toHaveCount(0);
+});
+
+test("an advert for one kind of work stays with it", async ({ page }) => {
+  await mockSite(page);
+  const [picker] = JOBS;
+  const english = { en: { title: "Boots", text: "Dry feet.", button: "See" } };
+  const only = { ...AD, texts: english, place: "jobs", category: picker.category };
+  await page.route("**/rest/v1/ads?*", (route) => route.fulfill({ json: [only] }));
+  const ad = page.getByTestId("ad");
+  await page.goto(`/marketplace/jobs/${picker.id}`);
+  await expect(ad).toContainText("Boots");
+  await page.goto(`/marketplace/jobs?category=${picker.category}`);
+  await expect(ad).toHaveCount(1);
+  await page.goto("/marketplace/jobs");
+  await expect(page.getByTestId("job-card").first()).toBeVisible();
+  await expect(ad).toHaveCount(0);
 });

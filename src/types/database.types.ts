@@ -236,6 +236,7 @@ type Functions = {
       p_advertiser: string;
       p_kind: string;
       p_place: string;
+      p_category: string | null;
       p_country: string | null;
       p_url: string;
       p_texts: Json;

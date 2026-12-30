@@ -89,6 +89,7 @@ export type Database = {
       ads: {
         Row: {
           advertiser: string;
+          category: string | null;
           country: string | null;
           created_at: string;
           ends_on: string | null;
@@ -104,6 +105,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           advertiser: string;
+          category?: string | null;
           country?: string | null;
           created_at?: string;
           ends_on?: string | null;
@@ -118,6 +120,7 @@ export type Database = {
         };
         Update: {
           advertiser?: string;
+          category?: string | null;
           country?: string | null;
           created_at?: string;
           ends_on?: string | null;
@@ -3905,6 +3908,7 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: {
           advertiser: string;
+          category: string | null;
           country: string | null;
           created_at: string;
           ends_on: string | null;
@@ -4101,6 +4105,7 @@ export type Database = {
       admin_save_ad: {
         Args: {
           p_advertiser: string;
+          p_category: string;
           p_country: string;
           p_ends_on: string;
           p_id?: string;

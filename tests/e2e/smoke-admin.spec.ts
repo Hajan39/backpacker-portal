@@ -168,6 +168,7 @@ const answers: Record<string, unknown> = {
       advertiser: LONG,
       kind: "commission",
       place: "guides",
+      category: "driving",
       country: "AU",
       url: "https://partner.example/a?ref=1",
       texts: { cs: { title: LONG, text: LONG, button: "Podívat se" } },
@@ -632,12 +633,20 @@ test("an advert is checked before it is saved", async ({ page }) => {
   await english.getByLabel("Tlačítko").fill("See");
   await expect(item.getByTestId("ad")).toContainText("Advert");
   expect(await problems(page)).toEqual([]);
+  // Another place has other categories.
+  const category = item.getByLabel("Jen v kategorii");
+  await expect(category).toHaveValue("driving");
+  await item.getByLabel("Kde se ukáže").selectOption("market");
+  await expect(category).toHaveValue("");
+  await category.selectOption("camping_gear");
   const request = page.waitForRequest("**/rpc/admin_save_ad");
   await save.click();
   expect((await request).postDataJSON()).toMatchObject({
     p_id: OTHER,
     p_seen: AT,
     p_url: "https://partner.example/b",
+    p_place: "market",
+    p_category: "camping_gear",
     p_country: "AU",
     p_ends_on: null,
     p_texts: { en: { title: "Insurance", text: "For a year.", button: "See" } },

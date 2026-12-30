@@ -1,4 +1,4 @@
--- Labelled adverts of partners in the guides and in the list of jobs. The
+-- Labelled adverts of partners in the guides, among jobs and in the marketplace. The
 -- operator adds them in the administration; members and guests only read those
 -- that run now. Writing goes only through the functions below, which ask for an
 -- administrator and write into the log.
@@ -32,7 +32,9 @@ create table public.ads (
   -- Whose advert it is. Everybody sees the name.
   advertiser text not null check (char_length(btrim(advertiser)) between 1 and 80),
   kind text not null check (kind in ('commission', 'paid', 'own')),
-  place text not null check (place in ('everywhere', 'guides', 'jobs')),
+  place text not null check (place in ('everywhere', 'guides', 'jobs', 'market')),
+  -- A theme of guides, a kind of work or a kind of goods. Null: all of them.
+  category text check (category ~ '^[a-z_]{1,40}$' and place <> 'everywhere'),
   -- Null: every country.
   country text check (country ~ '^[A-Z]{2}$'),
   url text not null check (char_length(url) <= 1000
@@ -84,7 +86,7 @@ $$;
 
 -- Without an id a new advert, not published.
 create function public.admin_save_ad(p_advertiser text, p_kind text, p_place text,
-  p_country text, p_url text, p_texts jsonb, p_starts_on date, p_ends_on date,
+  p_category text, p_country text, p_url text, p_texts jsonb, p_starts_on date, p_ends_on date,
   p_id uuid default null, p_seen timestamptz default null) returns uuid
 language plpgsql security definer set search_path to ''
 as $$
@@ -97,13 +99,13 @@ begin
     if (select count(*) from public.ads) >= 200 then
       raise exception 'ads_full' using errcode = '23514';
     end if;
-    insert into public.ads (advertiser, kind, place, country, url, texts, starts_on, ends_on)
-    values (btrim(p_advertiser), p_kind, p_place, p_country, btrim(p_url), p_texts,
-      p_starts_on, p_ends_on)
+    insert into public.ads (advertiser, kind, place, category, country, url, texts, starts_on, ends_on)
+    values (btrim(p_advertiser), p_kind, p_place, p_category, p_country, btrim(p_url),
+      p_texts, p_starts_on, p_ends_on)
     returning * into ad;
   else
     update public.ads a set advertiser = btrim(p_advertiser), kind = p_kind,
-      place = p_place, country = p_country, url = btrim(p_url), texts = p_texts,
+      place = p_place, category = p_category, country = p_country, url = btrim(p_url), texts = p_texts,
       starts_on = p_starts_on, ends_on = p_ends_on, updated_at = clock_timestamp()
     where a.id = p_id and a.updated_at = p_seen
     returning * into ad;
@@ -144,10 +146,10 @@ end;
 $$;
 
 revoke all on function public.admin_ads() from public, anon;
-revoke all on function public.admin_save_ad(text, text, text, text, text, jsonb, date, date, uuid, timestamptz)
+revoke all on function public.admin_save_ad(text, text, text, text, text, text, jsonb, date, date, uuid, timestamptz)
   from public, anon;
 revoke all on function public.admin_set_ad(uuid, timestamptz, text) from public, anon;
 grant execute on function public.admin_ads() to authenticated;
-grant execute on function public.admin_save_ad(text, text, text, text, text, jsonb, date, date, uuid, timestamptz)
+grant execute on function public.admin_save_ad(text, text, text, text, text, text, jsonb, date, date, uuid, timestamptz)
   to authenticated;
 grant execute on function public.admin_set_ad(uuid, timestamptz, text) to authenticated;

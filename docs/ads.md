@@ -1,6 +1,6 @@
 # Adverts of partners
 
-`/admin/ads` adds adverts to the guides and to the list of jobs. Nothing is shown
+`/admin/ads` adds adverts to the guides, the jobs and the marketplace. Nothing is shown
 until one is published. It covers three ways to earn: a commission from a partner
 (insurance, eSIM, accommodation, flights), a paid place for a hostel or an agency,
 and our own things, such as the book.
@@ -9,9 +9,13 @@ and our own things, such as the book.
 
 - At most one advert on a page, always with the label, the name of the advertiser
   and what the site gets for it. `AdCard` is the only way to show one.
-- In a guide it stands between the text and the tips, among jobs after the fourth.
+- In a guide it stands between the text and the tips, in the results of jobs and of the
+  marketplace after the fourth, and on the page of one job or advert at the end.
+- It can be limited to a theme of guides, a kind of work or a kind of goods. Then it is
+  shown on pages of that category and in results filtered by it. A new guide
+  needs a theme in `GUIDE_THEMES`.
 - Only in a language it was written in, or in English.
-- An advert for one country goes before the rest. Several take turns by days.
+- An advert for the category goes first, then one for the country, then the rest. Several take turns by days.
 - It is text and a link. Nothing is loaded from the partner and no cookie is set
   before the visitor clicks. A click is counted in the statistics with consent.
 

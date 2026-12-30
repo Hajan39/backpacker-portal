@@ -45,6 +45,7 @@ const AD = {
   p_advertiser: "Me",
   p_kind: "paid",
   p_place: "jobs",
+  p_category: null,
   p_country: null,
   p_url: "https://partner.example",
   p_texts: { en: { title: "T", text: "T", button: "B" } },

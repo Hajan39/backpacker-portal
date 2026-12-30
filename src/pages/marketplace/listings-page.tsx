@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import type L from "leaflet";
 import { Package } from "lucide-react";
 import {
+  Fragment,
   lazy,
   type ReactNode,
   Suspense,
@@ -11,6 +12,7 @@ import {
   useState,
 } from "react";
 import { useTranslation } from "react-i18next";
+import { AdSlot } from "@/components/ads/ad-slot";
 import { PromotedListings } from "@/components/boost/promoted-listings";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
@@ -58,6 +60,8 @@ function RentalsSEO({ children }: { children: ReactNode }) {
   );
 }
 
+/** So few that everybody passes it, and never above the first results. */
+const AD_AFTER = 4;
 const ListingsMap = lazy(() =>
   import("@/components/marketplace/listings-map").then((m) => ({
     default: m.ListingsMap,
@@ -493,14 +497,20 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
             pages={pages}
           >
             {listings.length > 0 ? (
-              <InfiniteScrollGrid>
-                {listings.map((listing) => (
-                  <ListingCard
-                    key={listing.id}
-                    listing={listing}
-                    placement="results"
-                    showActions={false}
-                  />
+              <InfiniteScrollGrid className="grid-flow-row-dense">
+                {listings.map((listing, index) => (
+                  <Fragment key={listing.id}>
+                    <ListingCard
+                      listing={listing}
+                      placement="results"
+                      showActions={false}
+                    />
+                    {index === Math.min(AD_AFTER, listings.length) - 1 && (
+                      <div className="col-span-full empty:hidden">
+                        <AdSlot category={filters.category} place="market" />
+                      </div>
+                    )}
+                  </Fragment>
                 ))}
               </InfiniteScrollGrid>
             ) : (
