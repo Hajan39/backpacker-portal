@@ -1504,7 +1504,9 @@
     },
     "image": {
       "add": "Dodaj zdjęcie",
-      "preview": "Podgląd {{number}}"
+      "preview": "Podgląd {{number}}",
+      "earlier": "Przesuń zdjęcie {{number}} do przodu",
+      "later": "Przesuń zdjęcie {{number}} do tyłu"
     }
   },
   "user": {

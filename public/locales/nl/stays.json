@@ -39,6 +39,8 @@
     "town": "Plaats",
     "townHint": "Alleen de plaats. Stuur het adres in een bericht.",
     "description": "Beschrijving",
+    "photos": "Foto's",
+    "photosHint": "Hoogstens {{most}}. De eerste staat in de lijst. Fotografeer geen huisnummer of straatnaambord.",
     "perks": "Inbegrepen",
     "tasks": "Wat het werk is",
     "hours": "Uren per week",
@@ -74,6 +76,8 @@
   "errors": {
     "stay_date": "Het aanbod mag niet al voorbij zijn en moet binnen een jaar beginnen.",
     "stay_limit": "Je kunt vijf plekken tegelijk aanbieden. Haal er eerst een weg.",
+    "bad_photo": "Een van de foto's is er niet meer. Verwijder hem en voeg hem opnieuw toe.",
+    "upload": "De foto's konden niet worden geüpload. Probeer het opnieuw.",
     "generic": "Dat is niet gelukt. Probeer het opnieuw."
   },
   "problems": {

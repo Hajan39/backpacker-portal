@@ -1497,7 +1497,9 @@
     },
     "image": {
       "add": "添加图片",
-      "preview": "预览 {{number}}"
+      "preview": "预览 {{number}}",
+      "earlier": "将照片 {{number}} 前移",
+      "later": "将照片 {{number}} 后移"
     }
   },
   "user": {

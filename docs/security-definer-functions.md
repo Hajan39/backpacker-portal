@@ -56,7 +56,7 @@ table and in the list in the first of them.
 | `story_ratings` | everybody | Up to 100 story ids | Numbers of thumbs up and down, never who gave them | The story is public | OK |
 | `admin_hide`, `admin_restore`, `admin_set_message`, `admin_set_feedback` | members | Kind and id, reason | Hides or returns one thing, moves a message or feedback | `private.require_admin()`; written into the log | OK |
 | `private.remember_block`, `private.keep_block` | nobody, called by `delete_my_account` and a trigger on `users` | An account | Keeps a block for the address of a deleted account and gives it to a new one | Only a confirmed address; no grants | OK |
-| `admin_remove_photos`, `admin_photos_to_delete` | members | Kind and id, addresses of its photos, reason | Takes photos off a thing and allows their files to be deleted; the files that are left | `private.require_admin()`; only files in the folder of the author or an earlier seller | OK |
+| `admin_remove_photos`, `admin_photos_to_delete` | members | Kind and id, addresses of its photos, reason | Takes photos off a thing and allows their files to be deleted; the files that are left | `private.require_admin()`; only files in the folder of the author or an earlier seller, for a place to stay only files the author uploaded | OK |
 | `private.may_delete_photo` | members | A file | Yes/no, for administrators | `is_admin(auth.uid())` | OK |
 | `admin_block_member`, `admin_unblock_member`, `admin_set_role`, `admin_clean_profile` | members | Member, reason | Blocks, gives rights, clears a profile | `private.member_to_manage`: an administrator, asked again under a lock, never about themselves; an administrator cannot be blocked | OK |
 | `private.is_account_blocked`, `private.hidden_ids` | members, everybody | A member id; a kind | Yes/no; ids of hidden feedback | For policies; the schema is not in the API | OK |
@@ -147,6 +147,7 @@ built from the repository; all are in order.
 | `private.story_waits`, `private.tip_waits` | Triggers: what a member publishes or changes waits for approval | Writes to `travel_logs` and `question_answers` |
 | `private.check_story` | Trigger: refuses a story that is empty, repeated, mostly links or a copy, and too many of them | Writes to `travel_logs` |
 | `private.check_story_photos` | Trigger: a story sent for approval shows only stored photos of its author | Writes to `travel_logs` |
+| `private.check_stay_photos` | Trigger: an offer of a place to stay shows only stored photos of its owner | Writes to `stay_offers` |
 | `private.photo_is_shown` | Whether a story of the caller that waits or is public shows this file. Members may run it, because the policy `shown_photo_add` asks it | Uploads |
 | `private.log_import` | Trigger: an administrator who deletes or takes a record of an import is in the log | Writes to `imported_jobs` |
 | `private.same_story` | Finds a public or own story with nearly the same text | `private.check_story` |
@@ -157,7 +158,7 @@ built from the repository; all are in order.
 | `private.lift_block` | Ends a block and returns what it hid | `admin_unblock_member`, `run_admin_schedule` |
 | `private.act_as_site` | Clears the member from the transaction, so that guards let the site act | The functions above, after their check |
 | `private.log_admin` | Writes one line into the log | The functions above, `private.keep_block`, `private.log_decision` |
-| `private.queue_photos` | Marks files for deletion, only in folders of the given owners | `admin_remove_photos`, `admin_clean_profile` |
+| `private.queue_photos` | Marks files for deletion, only in folders of the given owners, or uploaded by them to `stays` | `admin_remove_photos`, `admin_clean_profile` |
 | `private.address_mark` | Keyed hash of an e-mail address | `private.keep_block`, `private.remember_block`, `private.lift_block` |
 
 For the server (service role) or for other functions only:

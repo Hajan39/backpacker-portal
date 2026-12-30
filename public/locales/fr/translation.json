@@ -1500,7 +1500,9 @@
     },
     "image": {
       "add": "Ajouter une image",
-      "preview": "Aperçu {{number}}"
+      "preview": "Aperçu {{number}}",
+      "earlier": "Avancer la photo {{number}}",
+      "later": "Reculer la photo {{number}}"
     }
   },
   "user": {

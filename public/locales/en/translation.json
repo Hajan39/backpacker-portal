@@ -1242,7 +1242,7 @@
         "description": "What you choose to add in the \"On the road\" section",
         "examples": {
           "stays": "The town and dates of a stay, with your note. Shown to members whose own stay there overlaps, never your exact position.",
-          "places": "Places to stay you offer: the town, what you offer and for what. Everybody can read the offer, only signed-in members see your name. It ends after 90 days at most unless you save it again, and you can delete it at any time.",
+          "places": "Places to stay you offer: the town, photos, what you offer and for what. Everybody can see the offer, only signed-in members see your name. The place saved in a photo is removed before it is uploaded. It ends after 90 days at most unless you save it again, and you can delete it at any time.",
           "rides": "Rides you offer and seats you ask for. Upcoming rides are shown to signed-in members, requests only to the driver.",
           "reviews": "Reviews of employers. Published after approval, without your name unless you choose to show it.",
           "alerts": "What you search for: things, jobs and rides. Only you see it.",
@@ -1901,7 +1901,9 @@
     },
     "image": {
       "add": "Add image",
-      "preview": "Preview {{number}}"
+      "preview": "Preview {{number}}",
+      "earlier": "Move photo {{number}} forward",
+      "later": "Move photo {{number}} back"
     }
   },
   "user": {

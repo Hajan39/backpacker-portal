@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
+import { ListingPhotos } from "@/components/listings/listing-photos";
 import {
   MessageButton,
   SafetyNote,
@@ -35,7 +36,7 @@ import {
 import { countryName } from "@/utils/country-names";
 import { formatDay } from "@/utils/local-date";
 
-function OwnerSide({ stay }: { stay: Stay }) {
+function OwnerSide({ stay, userId }: { stay: Stay; userId: string }) {
   const { t, i18n } = useTranslation("stays");
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -47,7 +48,7 @@ function OwnerSide({ stay }: { stay: Stay }) {
     onError: failed,
   });
   const remove = useMutation({
-    mutationFn: () => deleteStay(stay.id),
+    mutationFn: () => deleteStay(stay, userId),
     onSuccess: async () => {
       await navigate({ to: "/stays" });
       await queryClient.invalidateQueries({ queryKey: ["stays"] });
@@ -153,6 +154,11 @@ function Detail({ stayId, userId }: { stayId: string; userId?: string }) {
   const mine = host?.member_id === userId;
   return (
     <>
+      {stay.photos.length > 0 && (
+        <Card className="gap-0 overflow-hidden py-0">
+          <ListingPhotos photos={stay.photos} title={stay.title} />
+        </Card>
+      )}
       <Card className="gap-4 p-4 sm:p-6">
         <div>
           <p className="font-medium text-primary text-sm">
@@ -189,7 +195,7 @@ function Detail({ stayId, userId }: { stayId: string; userId?: string }) {
           text={t("signInToWrite")}
         />
       )}
-      {userId && mine && <OwnerSide stay={stay} />}
+      {userId && mine && <OwnerSide stay={stay} userId={userId} />}
       {host && !mine && <Host host={host} stay={stay} />}
     </>
   );

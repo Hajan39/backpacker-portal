@@ -1498,7 +1498,9 @@
     },
     "image": {
       "add": "Görsel ekle",
-      "preview": "Önizleme {{number}}"
+      "preview": "Önizleme {{number}}",
+      "earlier": "{{number}}. fotoğrafı öne al",
+      "later": "{{number}}. fotoğrafı arkaya al"
     }
   },
   "user": {

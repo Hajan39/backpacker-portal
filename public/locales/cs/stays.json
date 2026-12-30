@@ -39,6 +39,8 @@
     "town": "Město",
     "townHint": "Uveďte jen město. Adresu pošlete až ve zprávě.",
     "description": "Popis",
+    "photos": "Fotky",
+    "photosHint": "Nejvýš {{most}}. První se ukáže v seznamu. Nefoťte číslo domu ani ceduli s názvem ulice.",
     "perks": "Co je v ceně",
     "tasks": "Co je za práci",
     "hours": "Hodin týdně",
@@ -74,6 +76,8 @@
   "errors": {
     "stay_date": "Nabídka nesmí být už po termínu a musí začínat do roka.",
     "stay_limit": "Na webu můžete mít najednou pět nabídek. Nejdřív jednu stáhněte.",
+    "bad_photo": "Jedna z fotek už tu není. Odeberte ji a přidejte znovu.",
+    "upload": "Fotky se nepodařilo nahrát. Zkuste to znovu.",
     "generic": "Nepodařilo se to. Zkuste to znovu."
   },
   "problems": {

@@ -39,6 +39,8 @@
     "town": "Şehir",
     "townHint": "Yalnızca şehir. Adresi mesajla gönder.",
     "description": "Açıklama",
+    "photos": "Fotoğraflar",
+    "photosHint": "En fazla {{most}}. İlki listede görünür. Kapı numarasını veya sokak tabelasını çekme.",
     "perks": "Neler dahil",
     "tasks": "Yapılacak iş",
     "hours": "Haftada saat",
@@ -74,6 +76,8 @@
   "errors": {
     "stay_date": "İlanın süresi geçmiş olamaz ve bir yıl içinde başlamalıdır.",
     "stay_limit": "Sitede aynı anda beş ilanın olabilir. Önce birini kaldır.",
+    "bad_photo": "Fotoğraflardan biri artık burada değil. Kaldırıp yeniden ekle.",
+    "upload": "Fotoğraflar yüklenemedi. Lütfen tekrar dene.",
     "generic": "İşlem başarısız oldu. Lütfen tekrar dene."
   },
   "problems": {

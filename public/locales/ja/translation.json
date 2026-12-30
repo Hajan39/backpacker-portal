@@ -1497,7 +1497,9 @@
     },
     "image": {
       "add": "画像を追加",
-      "preview": "プレビュー {{number}}"
+      "preview": "プレビュー {{number}}",
+      "earlier": "写真 {{number}} を前へ",
+      "later": "写真 {{number}} を後ろへ"
     }
   },
   "user": {

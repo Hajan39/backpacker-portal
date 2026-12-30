@@ -26,6 +26,7 @@ export type StayPerk = (typeof STAY_PERKS)[number];
 export const MAX_HOURS = 30;
 export const MAX_DAYS = 6;
 export const MAX_GUESTS = 8;
+export const MAX_PHOTOS = 6;
 const MAX_NIGHTS = 365;
 
 const WHOLE = /^\d+$/;
@@ -80,7 +81,12 @@ const work = z.object({
 
 /** What the fields of the form hold. */
 export type StayValues = z.input<typeof place> &
-  z.input<typeof work> & { kind: StayKind };
+  z.input<typeof work> & {
+    kind: StayKind;
+    /** Addresses of stored photos and files that were just chosen, in order. */
+    photos: (string | File)[];
+  };
+/** The photos are added when they are stored. */
 export type StayRow = Omit<TablesInsert<"stay_offers">, "owner_id">;
 export type StayProblems = Partial<Record<keyof StayValues, string>>;
 
@@ -109,6 +115,7 @@ export const EMPTY_STAY: StayValues = {
   days_per_week: "",
   pay_per_week: "",
   currency: "NZD",
+  photos: [],
 };
 
 const NO_WORK = {
@@ -186,4 +193,5 @@ export const toStayValues = (stay: StayRow): StayValues => ({
   days_per_week: written(stay.days_per_week),
   pay_per_week: written(stay.pay_per_week),
   currency: stay.currency ?? EMPTY_STAY.currency,
+  photos: stay.photos ?? [],
 });

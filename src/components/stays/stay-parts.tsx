@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import type { StayPerk, StayPlace } from "@/services/stays/stay-form";
 import type { Stay } from "@/services/stays/stays-service";
 import { countryName } from "@/utils/country-names";
@@ -100,32 +101,54 @@ export function StayPerks({ perks }: { perks: string[] }) {
 
 export function StayCard({ stay, mine }: { stay: Stay; mine?: boolean }) {
   const { t, i18n } = useTranslation("stays");
+  const photo = stay.photos[0];
   return (
     <li>
-      <Card className="h-full gap-2 p-4 sm:p-5" data-testid="stay">
-        <p className="font-medium text-primary text-sm">
-          {t(stay.kind === "work" ? "kinds.work" : "kinds.free")}
-          {mine && !isOnSite(stay) && ` · ${t("ended")}`}
-        </p>
-        <h3 className="wrap-anywhere font-semibold text-lg">
-          <Link
-            className="text-foreground underline-offset-2 hover:underline"
-            params={{ stayId: stay.id }}
-            to="/stays/$stayId"
-          >
-            {stay.title}
-          </Link>
-        </h3>
-        <p className="wrap-anywhere text-muted-foreground text-sm">
-          {stay.town}, {countryName(stay.country_code, i18n.resolvedLanguage)} ·{" "}
-          {t(`places.${stay.place as StayPlace}`)}
-        </p>
-        {stay.hours_per_week && (
-          <p className="text-foreground text-sm">
-            {t("form.hours")}: {stay.hours_per_week}
-          </p>
+      <Card
+        className={cn(
+          "h-full gap-0 overflow-hidden py-0",
+          photo &&
+            "grid grid-cols-[7.5rem_minmax(0,1fr)] sm:grid-cols-[11rem_minmax(0,1fr)]"
         )}
-        <StayPerks perks={stay.perks} />
+        data-testid="stay"
+      >
+        {photo && (
+          <div className="relative min-h-36 bg-muted-strong">
+            <img
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              height={300}
+              loading="lazy"
+              src={photo}
+              width={400}
+            />
+          </div>
+        )}
+        <div className="flex min-w-0 flex-col gap-2 p-4 sm:p-5">
+          <p className="font-medium text-primary text-sm">
+            {t(stay.kind === "work" ? "kinds.work" : "kinds.free")}
+            {mine && !isOnSite(stay) && ` · ${t("ended")}`}
+          </p>
+          <h3 className="wrap-anywhere font-semibold text-lg">
+            <Link
+              className="text-foreground underline-offset-2 hover:underline"
+              params={{ stayId: stay.id }}
+              to="/stays/$stayId"
+            >
+              {stay.title}
+            </Link>
+          </h3>
+          <p className="wrap-anywhere text-muted-foreground text-sm">
+            {stay.town}, {countryName(stay.country_code, i18n.resolvedLanguage)}{" "}
+            · {t(`places.${stay.place as StayPlace}`)}
+          </p>
+          {stay.hours_per_week && (
+            <p className="text-foreground text-sm">
+              {t("form.hours")}: {stay.hours_per_week}
+            </p>
+          )}
+          <StayPerks perks={stay.perks} />
+        </div>
       </Card>
     </li>
   );
