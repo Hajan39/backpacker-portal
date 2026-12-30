@@ -1,0 +1,93 @@
+{
+  "title": "住宿",
+  "subtitle": "旅行者和房东提供的免费床位，或用每周几小时的帮忙换取的床位。",
+  "offer": "提供住处",
+  "edit": "修改信息",
+  "all": "所有住处",
+  "mine": "我的发布",
+  "signedOut": "登录后即可提供住处。",
+  "signInToWrite": "登录后可查看发布者并给对方发消息。",
+  "safety": "先看对方的资料和评价，所有约定都写下来。告诉别人你要去哪里。切勿提前汇款。",
+  "noneFound": "没有找到住处",
+  "noneHint": "换个国家或城市试试，或者自己提供住处。",
+  "notFound": "该信息不存在或已从网站撤下。",
+  "jobs": "提供住宿的工作",
+  "kinds": {
+    "free": "免费",
+    "work": "以帮忙换宿"
+  },
+  "places": {
+    "room": "独立房间",
+    "shared_room": "合住房间",
+    "couch": "沙发",
+    "tent": "搭帐篷的地方",
+    "van": "停房车的地方",
+    "house": "看家"
+  },
+  "perks": {
+    "meals": "餐食",
+    "kitchen": "厨房",
+    "shower": "淋浴",
+    "wifi": "Wi-Fi",
+    "laundry": "洗衣机",
+    "transport": "接送"
+  },
+  "form": {
+    "kind": "交换条件",
+    "place": "睡在哪里",
+    "title": "标题",
+    "town": "城市",
+    "townHint": "只写城市。地址请在消息中发送。",
+    "description": "说明",
+    "perks": "包含什么",
+    "tasks": "工作内容",
+    "hours": "每周小时数",
+    "hoursHint": "最多 {{most}} 小时。如果需要更多，请发布工作。",
+    "days": "每周天数",
+    "most": "最多 {{most}}",
+    "pay": "每周额外报酬",
+    "from": "从",
+    "to": "到",
+    "minNights": "最少晚数",
+    "maxNights": "最多晚数",
+    "guests": "人数",
+    "country": "国家",
+    "chooseCountry": "选择国家",
+    "currency": "货币"
+  },
+  "publish": "发布",
+  "save": "保存",
+  "dataNote": "任何人都能看到这条信息。只有登录的会员能看到你的名字。",
+  "workNote": "在许多国家，以帮忙换取床位和食物属于工作。这时你需要允许工作的签证，也可能适用最低工资。答应之前请先了解规定。",
+  "workRules": "规定：{{country}}",
+  "host": "发布者",
+  "listedUntil": "在网站上保留到 {{date}}",
+  "ended": "目前不在网站上",
+  "renewHint": "再次保存后，信息最多可在网站上保留 90 天。",
+  "end": "从网站撤下",
+  "delete": "删除",
+  "deleteConfirm": {
+    "title": "删除这条信息？",
+    "text": "删除后无法恢复。"
+  },
+  "errors": {
+    "stay_date": "信息不能已经过期，并且必须在一年内开始。",
+    "stay_limit": "同时最多可发布五条信息。请先撤下一条。",
+    "generic": "操作失败,请重试。"
+  },
+  "problems": {
+    "title": "请写 5 到 100 个字符。",
+    "description": "请写 20 到 3,000 个字符。",
+    "town": "请填写城市。",
+    "country": "请选择国家。",
+    "tasks": "请用 10 到 1,000 个字符描述工作。",
+    "hours": "请填写 1 到 25 小时。",
+    "days": "请填写 1 到 6 天。",
+    "nights": "请填写 1 到 365 晚，较小的数字在前。",
+    "dates": "结束日期不能早于开始日期。",
+    "pay": "请填写大于零的金额，或留空。",
+    "guests": "请填写 1 到 8 人。"
+  },
+  "signIn": "登录",
+  "loadError": "加载失败。"
+}

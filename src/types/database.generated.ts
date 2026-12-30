@@ -3213,6 +3213,96 @@ export type Database = {
           },
         ];
       };
+      stay_offers: {
+        Row: {
+          available_from: string | null;
+          available_to: string | null;
+          country_code: string;
+          created_at: string;
+          currency: string | null;
+          days_per_week: number | null;
+          description: string;
+          ended_at: string | null;
+          guests: number;
+          hours_per_week: number | null;
+          id: string;
+          kind: string;
+          listed_until: string;
+          max_nights: number | null;
+          min_nights: number | null;
+          owner_id: string;
+          pay_per_week: number | null;
+          perks: string[];
+          place: string;
+          tasks: string | null;
+          title: string;
+          town: string;
+          town_key: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          available_from?: string | null;
+          available_to?: string | null;
+          country_code: string;
+          created_at?: string;
+          currency?: string | null;
+          days_per_week?: number | null;
+          description: string;
+          ended_at?: string | null;
+          guests: number;
+          hours_per_week?: number | null;
+          id?: string;
+          kind: string;
+          listed_until?: string;
+          max_nights?: number | null;
+          min_nights?: number | null;
+          owner_id: string;
+          pay_per_week?: number | null;
+          perks?: string[];
+          place: string;
+          tasks?: string | null;
+          title: string;
+          town: string;
+          town_key?: never;
+          updated_at?: string;
+        };
+        Update: {
+          available_from?: string | null;
+          available_to?: string | null;
+          country_code?: string;
+          created_at?: string;
+          currency?: string | null;
+          days_per_week?: number | null;
+          description?: string;
+          ended_at?: string | null;
+          guests?: number;
+          hours_per_week?: number | null;
+          id?: string;
+          kind?: string;
+          listed_until?: string;
+          max_nights?: number | null;
+          min_nights?: number | null;
+          owner_id?: string;
+          pay_per_week?: number | null;
+          perks?: string[];
+          place?: string;
+          tasks?: string | null;
+          title?: string;
+          town?: string;
+          town_key?: never;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "stay_offers_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       travel_log_reactions: {
         Row: {
           created_at: string;
@@ -5208,6 +5298,14 @@ export type Database = {
           location: string;
           mine: boolean;
           title: string;
+        }[];
+      };
+      stay_host: {
+        Args: { p_stay: string };
+        Returns: {
+          member_id: string;
+          name: string;
+          picture: string;
         }[];
       };
       stop_notification_emails: { Args: { p_token: string }; Returns: boolean };

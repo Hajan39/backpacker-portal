@@ -1,0 +1,93 @@
+{
+  "title": "Konaklama",
+  "subtitle": "Gezginlerden ve ev sahiplerinden ücretsiz yatak ya da haftada birkaç saat yardım karşılığında konaklama.",
+  "offer": "Yer sun",
+  "edit": "İlanı değiştir",
+  "all": "Tüm yerler",
+  "mine": "İlanlarım",
+  "signedOut": "Yer sunmak için giriş yap.",
+  "signInToWrite": "Kimin sunduğunu görmek ve yazmak için giriş yap.",
+  "safety": "Önce profili ve yorumları oku, her şeyi yazılı olarak kararlaştır. Nereye gittiğini birine söyle. Asla önceden para gönderme.",
+  "noneFound": "Yer bulunamadı",
+  "noneHint": "Başka bir ülke ya da şehir dene veya kendin bir yer sun.",
+  "notFound": "Bu ilan yok ya da artık sitede değil.",
+  "jobs": "Konaklamalı işler",
+  "kinds": {
+    "free": "Ücretsiz",
+    "work": "Yardım karşılığında"
+  },
+  "places": {
+    "room": "Özel oda",
+    "shared_room": "Paylaşımlı oda",
+    "couch": "Kanepe",
+    "tent": "Çadır yeri",
+    "van": "Karavan yeri",
+    "house": "Ev bakıcılığı"
+  },
+  "perks": {
+    "meals": "Yemek",
+    "kitchen": "Mutfak",
+    "shower": "Duş",
+    "wifi": "Wi-Fi",
+    "laundry": "Çamaşır makinesi",
+    "transport": "Ulaşım"
+  },
+  "form": {
+    "kind": "Ne karşılığında",
+    "place": "Uyunacak yer",
+    "title": "Başlık",
+    "town": "Şehir",
+    "townHint": "Yalnızca şehir. Adresi mesajla gönder.",
+    "description": "Açıklama",
+    "perks": "Neler dahil",
+    "tasks": "Yapılacak iş",
+    "hours": "Haftada saat",
+    "hoursHint": "En fazla {{most}}. Daha fazlası gerekiyorsa iş ilanı ver.",
+    "days": "Haftada gün",
+    "most": "En fazla {{most}}",
+    "pay": "Haftalık ek para",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "minNights": "En az gece",
+    "maxNights": "En çok gece",
+    "guests": "Kişi sayısı",
+    "country": "Ülke",
+    "chooseCountry": "Ülke seç",
+    "currency": "Para birimi"
+  },
+  "publish": "Yayınla",
+  "save": "Kaydet",
+  "dataNote": "İlanı herkes okuyabilir. Adını yalnızca giriş yapmış üyeler görür.",
+  "workNote": "Birçok ülkede yatak ve yemek karşılığında yardım çalışma sayılır. O zaman buna izin veren bir vize gerekir ve asgari ücret geçerli olabilir. Kabul etmeden önce kuralları kontrol et.",
+  "workRules": "Kurallar: {{country}}",
+  "host": "Yeri sunan kişi",
+  "listedUntil": "{{date}} tarihine kadar sitede",
+  "ended": "Şu anda sitede değil",
+  "renewHint": "İlanı yeniden kaydedersen 90 güne kadar sitede kalır.",
+  "end": "Siteden kaldır",
+  "delete": "Sil",
+  "deleteConfirm": {
+    "title": "Bu ilan silinsin mi?",
+    "text": "Geri getirilemez."
+  },
+  "errors": {
+    "stay_date": "İlanın süresi geçmiş olamaz ve bir yıl içinde başlamalıdır.",
+    "stay_limit": "Sitede aynı anda beş ilanın olabilir. Önce birini kaldır.",
+    "generic": "İşlem başarısız oldu. Lütfen tekrar dene."
+  },
+  "problems": {
+    "title": "5 ile 100 karakter arasında yaz.",
+    "description": "20 ile 3.000 karakter arasında yaz.",
+    "town": "Şehri gir.",
+    "country": "Bir ülke seç.",
+    "tasks": "İşi 10 ile 1.000 karakter arasında anlat.",
+    "hours": "1 ile 25 saat arasında gir.",
+    "days": "1 ile 6 gün arasında gir.",
+    "nights": "1 ile 365 gece arasında gir, önce küçük sayı.",
+    "dates": "Bitiş, başlangıçtan önce olamaz.",
+    "pay": "Sıfırdan büyük bir tutar gir ya da boş bırak.",
+    "guests": "1 ile 8 kişi arasında gir."
+  },
+  "signIn": "Giriş yap",
+  "loadError": "Yüklenemedi."
+}

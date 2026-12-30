@@ -1,0 +1,93 @@
+{
+  "title": "Alojamento",
+  "subtitle": "Uma cama grátis de outros viajantes e anfitriões, ou em troca de algumas horas de ajuda por semana.",
+  "offer": "Oferecer um lugar",
+  "edit": "Alterar a oferta",
+  "all": "Todos os lugares",
+  "mine": "As minhas ofertas",
+  "signedOut": "Inicie sessão para oferecer um lugar.",
+  "signInToWrite": "Inicie sessão para ver quem oferece e escrever-lhe.",
+  "safety": "Leia primeiro o perfil e as avaliações e combinem tudo por escrito. Diga a alguém para onde vai. Nunca envie dinheiro adiantado.",
+  "noneFound": "Nenhum lugar encontrado",
+  "noneHint": "Tente outro país ou outra cidade, ou ofereça um lugar.",
+  "notFound": "Esta oferta não existe ou já não está no site.",
+  "jobs": "Empregos com alojamento",
+  "kinds": {
+    "free": "Grátis",
+    "work": "Em troca de ajuda"
+  },
+  "places": {
+    "room": "Quarto próprio",
+    "shared_room": "Quarto partilhado",
+    "couch": "Sofá",
+    "tent": "Lugar para uma tenda",
+    "van": "Lugar para uma carrinha",
+    "house": "Tomar conta de uma casa"
+  },
+  "perks": {
+    "meals": "Refeições",
+    "kitchen": "Cozinha",
+    "shower": "Duche",
+    "wifi": "Wi-Fi",
+    "laundry": "Máquina de lavar",
+    "transport": "Transporte"
+  },
+  "form": {
+    "kind": "Em troca de quê",
+    "place": "Onde se dorme",
+    "title": "Título",
+    "town": "Cidade",
+    "townHint": "Só a cidade. Envie a morada numa mensagem.",
+    "description": "Descrição",
+    "perks": "O que está incluído",
+    "tasks": "Em que consiste o trabalho",
+    "hours": "Horas por semana",
+    "hoursHint": "No máximo {{most}}. Se precisa de mais, publique uma oferta de emprego.",
+    "days": "Dias por semana",
+    "most": "No máximo {{most}}",
+    "pay": "Dinheiro extra por semana",
+    "from": "De",
+    "to": "Até",
+    "minNights": "Noites no mínimo",
+    "maxNights": "Noites no máximo",
+    "guests": "Pessoas",
+    "country": "País",
+    "chooseCountry": "Escolha um país",
+    "currency": "Moeda"
+  },
+  "publish": "Publicar",
+  "save": "Guardar",
+  "dataNote": "Qualquer pessoa pode ler a oferta. Só os membros com sessão iniciada veem o seu nome.",
+  "workNote": "Em muitos países, ajudar em troca de cama e comida conta como trabalho. Nesse caso precisa de um visto que o permita e pode aplicar-se o salário mínimo. Verifique as regras antes de aceitar.",
+  "workRules": "Regras: {{country}}",
+  "host": "Quem oferece",
+  "listedUntil": "No site até {{date}}",
+  "ended": "Neste momento não está no site",
+  "renewHint": "Se guardar a oferta de novo, fica no site até 90 dias.",
+  "end": "Retirar do site",
+  "delete": "Eliminar",
+  "deleteConfirm": {
+    "title": "Eliminar esta oferta?",
+    "text": "Não será possível recuperá-la."
+  },
+  "errors": {
+    "stay_date": "A oferta não pode já ter terminado e tem de começar dentro de um ano.",
+    "stay_limit": "Pode ter cinco ofertas no site ao mesmo tempo. Retire uma primeiro.",
+    "generic": "Não resultou. Tente novamente."
+  },
+  "problems": {
+    "title": "Escreva entre 5 e 100 caracteres.",
+    "description": "Escreva entre 20 e 3000 caracteres.",
+    "town": "Indique a cidade.",
+    "country": "Escolha um país.",
+    "tasks": "Descreva o trabalho em 10 a 1000 caracteres.",
+    "hours": "Indique de 1 a 25 horas.",
+    "days": "Indique de 1 a 6 dias.",
+    "nights": "Indique de 1 a 365 noites, primeiro o número menor.",
+    "dates": "O fim não pode ser antes do início.",
+    "pay": "Indique um valor acima de zero ou deixe vazio.",
+    "guests": "Indique de 1 a 8 pessoas."
+  },
+  "signIn": "Iniciar sessão",
+  "loadError": "Não foi possível carregar."
+}

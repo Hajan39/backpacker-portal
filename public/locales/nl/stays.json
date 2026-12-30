@@ -1,0 +1,93 @@
+{
+  "title": "Slaapplekken",
+  "subtitle": "Een gratis bed bij reizigers en gastheren, of een bed voor een paar uur hulp per week.",
+  "offer": "Plek aanbieden",
+  "edit": "Aanbod wijzigen",
+  "all": "Alle plekken",
+  "mine": "Mijn aanbod",
+  "signedOut": "Log in om een plek aan te bieden.",
+  "signInToWrite": "Log in om te zien wie de plek aanbiedt en om te schrijven.",
+  "safety": "Lees eerst het profiel en de beoordelingen en spreek alles schriftelijk af. Vertel iemand waar je heen gaat. Stuur nooit vooraf geld.",
+  "noneFound": "Geen plekken gevonden",
+  "noneHint": "Probeer een ander land of een andere plaats, of bied zelf een plek aan.",
+  "notFound": "Dit aanbod bestaat niet of staat niet meer op de site.",
+  "jobs": "Werk met onderdak",
+  "kinds": {
+    "free": "Gratis",
+    "work": "In ruil voor hulp"
+  },
+  "places": {
+    "room": "Eigen kamer",
+    "shared_room": "Gedeelde kamer",
+    "couch": "Bank",
+    "tent": "Plek voor een tent",
+    "van": "Plek voor een busje",
+    "house": "Op een huis passen"
+  },
+  "perks": {
+    "meals": "Maaltijden",
+    "kitchen": "Keuken",
+    "shower": "Douche",
+    "wifi": "Wifi",
+    "laundry": "Wasmachine",
+    "transport": "Vervoer"
+  },
+  "form": {
+    "kind": "In ruil waarvoor",
+    "place": "Waar je slaapt",
+    "title": "Titel",
+    "town": "Plaats",
+    "townHint": "Alleen de plaats. Stuur het adres in een bericht.",
+    "description": "Beschrijving",
+    "perks": "Inbegrepen",
+    "tasks": "Wat het werk is",
+    "hours": "Uren per week",
+    "hoursHint": "Hoogstens {{most}}. Heb je meer nodig, plaats dan een vacature.",
+    "days": "Dagen per week",
+    "most": "Hoogstens {{most}}",
+    "pay": "Extra geld per week",
+    "from": "Van",
+    "to": "Tot",
+    "minNights": "Minimaal aantal nachten",
+    "maxNights": "Maximaal aantal nachten",
+    "guests": "Personen",
+    "country": "Land",
+    "chooseCountry": "Kies een land",
+    "currency": "Valuta"
+  },
+  "publish": "Publiceren",
+  "save": "Opslaan",
+  "dataNote": "Iedereen kan het aanbod lezen. Alleen ingelogde leden zien je naam.",
+  "workNote": "In veel landen telt hulp in ruil voor bed en eten als werk. Dan heb je een visum nodig dat dat toestaat en kan het minimumloon gelden. Controleer de regels voordat je ja zegt.",
+  "workRules": "Regels: {{country}}",
+  "host": "Wie de plek aanbiedt",
+  "listedUntil": "Op de site tot {{date}}",
+  "ended": "Nu niet op de site",
+  "renewHint": "Als je het aanbod opnieuw opslaat, blijft het tot 90 dagen op de site.",
+  "end": "Van de site halen",
+  "delete": "Verwijderen",
+  "deleteConfirm": {
+    "title": "Dit aanbod verwijderen?",
+    "text": "Je kunt het niet terughalen."
+  },
+  "errors": {
+    "stay_date": "Het aanbod mag niet al voorbij zijn en moet binnen een jaar beginnen.",
+    "stay_limit": "Je kunt vijf plekken tegelijk aanbieden. Haal er eerst een weg.",
+    "generic": "Dat is niet gelukt. Probeer het opnieuw."
+  },
+  "problems": {
+    "title": "Schrijf 5 tot 100 tekens.",
+    "description": "Schrijf 20 tot 3.000 tekens.",
+    "town": "Vul de plaats in.",
+    "country": "Kies een land.",
+    "tasks": "Beschrijf het werk in 10 tot 1.000 tekens.",
+    "hours": "Vul 1 tot 25 uur in.",
+    "days": "Vul 1 tot 6 dagen in.",
+    "nights": "Vul 1 tot 365 nachten in, het laagste getal eerst.",
+    "dates": "Het einde kan niet voor het begin liggen.",
+    "pay": "Vul een bedrag boven nul in of laat het leeg.",
+    "guests": "Vul 1 tot 8 personen in."
+  },
+  "signIn": "Inloggen",
+  "loadError": "Laden is niet gelukt."
+}

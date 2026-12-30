@@ -1,0 +1,93 @@
+{
+  "title": "Places to stay",
+  "subtitle": "A free bed from other travellers and hosts, or a bed for a few hours of help a week.",
+  "offer": "Offer a place",
+  "edit": "Change the offer",
+  "all": "All places",
+  "mine": "My offers",
+  "signedOut": "Sign in to offer a place.",
+  "signInToWrite": "Sign in to see who offers it and to write to them.",
+  "safety": "Read the profile and reviews first and agree on everything in writing. Tell somebody where you are going. Never send money ahead.",
+  "noneFound": "No places found",
+  "noneHint": "Try another country or town, or offer a place yourself.",
+  "notFound": "This offer does not exist or is no longer on the site.",
+  "jobs": "Jobs with accommodation",
+  "kinds": {
+    "free": "Free",
+    "work": "For help"
+  },
+  "places": {
+    "room": "Own room",
+    "shared_room": "Shared room",
+    "couch": "Couch",
+    "tent": "Space for a tent",
+    "van": "Space for a van",
+    "house": "House sitting"
+  },
+  "perks": {
+    "meals": "Meals",
+    "kitchen": "Kitchen",
+    "shower": "Shower",
+    "wifi": "Wi-Fi",
+    "laundry": "Washing machine",
+    "transport": "Transport"
+  },
+  "form": {
+    "kind": "What for",
+    "place": "Where you sleep",
+    "title": "Heading",
+    "town": "Town",
+    "townHint": "Only the town. Send the address in a message.",
+    "description": "Description",
+    "perks": "What is included",
+    "tasks": "What the work is",
+    "hours": "Hours a week",
+    "hoursHint": "{{most}} at most. If you need more, post a job.",
+    "days": "Days a week",
+    "most": "{{most}} at most",
+    "pay": "Money on top, a week",
+    "from": "From",
+    "to": "Until",
+    "minNights": "Nights at least",
+    "maxNights": "Nights at most",
+    "guests": "People",
+    "country": "Country",
+    "chooseCountry": "Choose a country",
+    "currency": "Currency"
+  },
+  "publish": "Publish",
+  "save": "Save",
+  "dataNote": "Everybody can read the offer. Only signed-in members see your name.",
+  "workNote": "In many countries, help for a bed and food counts as work. You then need a visa that allows it, and the minimum wage may apply. Check the rules before you agree.",
+  "workRules": "Rules in {{country}}",
+  "host": "Who offers it",
+  "listedUntil": "On the site until {{date}}",
+  "ended": "Not on the site now",
+  "renewHint": "Saving the offer again keeps it on the site for up to 90 days.",
+  "end": "Take off the site",
+  "delete": "Delete",
+  "deleteConfirm": {
+    "title": "Delete this offer?",
+    "text": "It cannot be brought back."
+  },
+  "errors": {
+    "stay_date": "The offer cannot be over already, and it has to start within a year.",
+    "stay_limit": "You can have five offers on the site at once. Take one off first.",
+    "generic": "That did not work. Please try again."
+  },
+  "problems": {
+    "title": "Write 5 to 100 characters.",
+    "description": "Write 20 to 3,000 characters.",
+    "town": "Enter the town.",
+    "country": "Choose a country.",
+    "tasks": "Describe the work in 10 to 1,000 characters.",
+    "hours": "Enter 1 to 25 hours.",
+    "days": "Enter 1 to 6 days.",
+    "nights": "Enter 1 to 365 nights, the lower number first.",
+    "dates": "The end cannot be before the start.",
+    "pay": "Enter an amount above zero, or leave it empty.",
+    "guests": "Enter 1 to 8 people."
+  },
+  "signIn": "Sign in",
+  "loadError": "This could not be loaded."
+}
