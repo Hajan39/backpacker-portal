@@ -258,6 +258,15 @@ const ListingDetailPage: React.FC = () => {
               </Link>
             </Button>
             <BoostLink listing={listing} />
+            {/* Nobody else gets it, so it is not among what others see. */}
+            {listing.vehicle_details?.vin && (
+              <p className="w-full break-all text-muted-foreground text-sm">
+                {t("listings.detail.vin")}:{" "}
+                <span className="font-medium text-foreground">
+                  {listing.vehicle_details.vin}
+                </span>
+              </p>
+            )}
           </OwnerBar>
         )}
         {/* Main Content */}

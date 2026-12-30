@@ -881,6 +881,7 @@
       "price": "Cena",
       "seller": "Sprzedający",
       "vehicleDetails": "Dane pojazdu",
+      "vin": "VIN",
       "year": "Rok",
       "yourOffer": "Twoja oferta",
       "offeredOn": "Data oferty",

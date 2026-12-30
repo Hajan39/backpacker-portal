@@ -877,6 +877,7 @@
       "price": "가격",
       "seller": "판매자",
       "vehicleDetails": "차량 정보",
+      "vin": "차대번호(VIN)",
       "year": "연식",
       "yourOffer": "내 제안",
       "offeredOn": "제안일",
