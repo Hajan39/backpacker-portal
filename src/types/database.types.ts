@@ -12,6 +12,7 @@ type Rows = {
   Tables: {
     employer_verifications: { name_key: string; town_key: string };
     rides: { from_key: string; to_key: string };
+    stay_offers: { town_key: string };
   };
   Views: {
     public_employer_reviews: {
@@ -173,6 +174,9 @@ type Functions = {
       stay_id: string;
       to_date: string;
     }[];
+  };
+  stay_host: {
+    Returns: { member_id: string; name: string; picture: string | null }[];
   };
   ride_people: {
     Returns: {

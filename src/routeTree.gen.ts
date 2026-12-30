@@ -64,6 +64,9 @@ import { Route as QuestionsAskRouteImport } from './routes/questions/ask'
 import { Route as RidesIndexRouteImport } from './routes/rides/index'
 import { Route as RidesRideIdRouteImport } from './routes/rides/$rideId'
 import { Route as RidesNewRouteImport } from './routes/rides/new'
+import { Route as StaysIndexRouteImport } from './routes/stays/index'
+import { Route as StaysStayIdRouteImport } from './routes/stays/$stayId'
+import { Route as StaysNewRouteImport } from './routes/stays/new'
 import { Route as ToolsBudgetRouteImport } from './routes/tools/budget'
 import { Route as ToolsCarSaleRouteImport } from './routes/tools/car-sale'
 import { Route as ToolsChecklistRouteImport } from './routes/tools/checklist'
@@ -94,6 +97,7 @@ import { Route as MeRentalsRentalIdRouteImport } from './routes/me/rentals/$rent
 import { Route as MeTravelIndexRouteImport } from './routes/me/travel/index'
 import { Route as MeTravelIdRouteImport } from './routes/me/travel/$id'
 import { Route as MeTravelCreateRouteImport } from './routes/me/travel/create'
+import { Route as StaysStayIdEditRouteImport } from './routes/stays/$stayId_.edit'
 import { Route as TravelLogsLogIdEditRouteImport } from './routes/travel-logs/$logId_.edit'
 import { Route as MeBoostJobIdRouteImport } from './routes/me/boost/job.$id'
 
@@ -433,6 +437,21 @@ const RidesNewRoute = RidesNewRouteImport.update({
   path: '/rides/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaysIndexRoute = StaysIndexRouteImport.update({
+  id: '/stays/',
+  path: '/stays/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaysStayIdRoute = StaysStayIdRouteImport.update({
+  id: '/stays/$stayId',
+  path: '/stays/$stayId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaysNewRoute = StaysNewRouteImport.update({
+  id: '/stays/new',
+  path: '/stays/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsBudgetRoute = ToolsBudgetRouteImport.update({
   id: '/tools/budget',
   path: '/tools/budget',
@@ -621,6 +640,11 @@ const MeTravelCreateRoute = MeTravelCreateRouteImport.update({
   path: '/me/travel/create',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaysStayIdEditRoute = StaysStayIdEditRouteImport.update({
+  id: '/stays/$stayId_/edit',
+  path: '/stays/$stayId/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TravelLogsLogIdEditRoute = TravelLogsLogIdEditRouteImport.update({
   id: '/travel-logs/$logId_/edit',
   path: '/travel-logs/$logId/edit',
@@ -684,6 +708,8 @@ export interface FileRoutesByFullPath {
   '/questions/ask': typeof QuestionsAskRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rides/new': typeof RidesNewRoute
+  '/stays/$stayId': typeof StaysStayIdRoute
+  '/stays/new': typeof StaysNewRoute
   '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
@@ -705,6 +731,7 @@ export interface FileRoutesByFullPath {
   '/guides/': typeof GuidesIndexRoute
   '/questions/': typeof QuestionsIndexRoute
   '/rides/': typeof RidesIndexRoute
+  '/stays/': typeof StaysIndexRoute
   '/travel-logs/': typeof TravelLogsIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/trip/': typeof TripIndexRoute
@@ -721,6 +748,7 @@ export interface FileRoutesByFullPath {
   '/me/rentals/$rentalId': typeof MeRentalsRentalIdRoute
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
+  '/stays/$stayId/edit': typeof StaysStayIdEditRoute
   '/travel-logs/$logId/edit': typeof TravelLogsLogIdEditRoute
   '/$lang/guides/': typeof LangGuidesIndexRoute
   '/admin/members/': typeof AdminMembersIndexRoute
@@ -777,6 +805,8 @@ export interface FileRoutesByTo {
   '/questions/ask': typeof QuestionsAskRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rides/new': typeof RidesNewRoute
+  '/stays/$stayId': typeof StaysStayIdRoute
+  '/stays/new': typeof StaysNewRoute
   '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
@@ -798,6 +828,7 @@ export interface FileRoutesByTo {
   '/guides': typeof GuidesIndexRoute
   '/questions': typeof QuestionsIndexRoute
   '/rides': typeof RidesIndexRoute
+  '/stays': typeof StaysIndexRoute
   '/travel-logs': typeof TravelLogsIndexRoute
   '/travel': typeof TravelIndexRoute
   '/trip': typeof TripIndexRoute
@@ -814,6 +845,7 @@ export interface FileRoutesByTo {
   '/me/rentals/$rentalId': typeof MeRentalsRentalIdRoute
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
+  '/stays/$stayId/edit': typeof StaysStayIdEditRoute
   '/travel-logs/$logId/edit': typeof TravelLogsLogIdEditRoute
   '/$lang/guides': typeof LangGuidesIndexRoute
   '/admin/members': typeof AdminMembersIndexRoute
@@ -877,6 +909,8 @@ export interface FileRoutesById {
   '/questions/ask': typeof QuestionsAskRoute
   '/rides/$rideId': typeof RidesRideIdRoute
   '/rides/new': typeof RidesNewRoute
+  '/stays/$stayId': typeof StaysStayIdRoute
+  '/stays/new': typeof StaysNewRoute
   '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
@@ -898,6 +932,7 @@ export interface FileRoutesById {
   '/guides/': typeof GuidesIndexRoute
   '/questions/': typeof QuestionsIndexRoute
   '/rides/': typeof RidesIndexRoute
+  '/stays/': typeof StaysIndexRoute
   '/travel-logs/': typeof TravelLogsIndexRoute
   '/travel/': typeof TravelIndexRoute
   '/trip/': typeof TripIndexRoute
@@ -914,6 +949,7 @@ export interface FileRoutesById {
   '/me/rentals/$rentalId': typeof MeRentalsRentalIdRoute
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
+  '/stays/$stayId_/edit': typeof StaysStayIdEditRoute
   '/travel-logs/$logId_/edit': typeof TravelLogsLogIdEditRoute
   '/$lang/guides/': typeof LangGuidesIndexRoute
   '/admin/members/': typeof AdminMembersIndexRoute
@@ -978,6 +1014,8 @@ export interface FileRouteTypes {
     | '/questions/ask'
     | '/rides/$rideId'
     | '/rides/new'
+    | '/stays/$stayId'
+    | '/stays/new'
     | '/tools/budget'
     | '/tools/car-sale'
     | '/tools/checklist'
@@ -999,6 +1037,7 @@ export interface FileRouteTypes {
     | '/guides/'
     | '/questions/'
     | '/rides/'
+    | '/stays/'
     | '/travel-logs/'
     | '/travel/'
     | '/trip/'
@@ -1015,6 +1054,7 @@ export interface FileRouteTypes {
     | '/me/rentals/$rentalId'
     | '/me/travel/$id'
     | '/me/travel/create'
+    | '/stays/$stayId/edit'
     | '/travel-logs/$logId/edit'
     | '/$lang/guides/'
     | '/admin/members/'
@@ -1071,6 +1111,8 @@ export interface FileRouteTypes {
     | '/questions/ask'
     | '/rides/$rideId'
     | '/rides/new'
+    | '/stays/$stayId'
+    | '/stays/new'
     | '/tools/budget'
     | '/tools/car-sale'
     | '/tools/checklist'
@@ -1092,6 +1134,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/questions'
     | '/rides'
+    | '/stays'
     | '/travel-logs'
     | '/travel'
     | '/trip'
@@ -1108,6 +1151,7 @@ export interface FileRouteTypes {
     | '/me/rentals/$rentalId'
     | '/me/travel/$id'
     | '/me/travel/create'
+    | '/stays/$stayId/edit'
     | '/travel-logs/$logId/edit'
     | '/$lang/guides'
     | '/admin/members'
@@ -1170,6 +1214,8 @@ export interface FileRouteTypes {
     | '/questions/ask'
     | '/rides/$rideId'
     | '/rides/new'
+    | '/stays/$stayId'
+    | '/stays/new'
     | '/tools/budget'
     | '/tools/car-sale'
     | '/tools/checklist'
@@ -1191,6 +1237,7 @@ export interface FileRouteTypes {
     | '/guides/'
     | '/questions/'
     | '/rides/'
+    | '/stays/'
     | '/travel-logs/'
     | '/travel/'
     | '/trip/'
@@ -1207,6 +1254,7 @@ export interface FileRouteTypes {
     | '/me/rentals/$rentalId'
     | '/me/travel/$id'
     | '/me/travel/create'
+    | '/stays/$stayId_/edit'
     | '/travel-logs/$logId_/edit'
     | '/$lang/guides/'
     | '/admin/members/'
@@ -1251,6 +1299,8 @@ export interface RootRouteChildren {
   QuestionsAskRoute: typeof QuestionsAskRoute
   RidesRideIdRoute: typeof RidesRideIdRoute
   RidesNewRoute: typeof RidesNewRoute
+  StaysStayIdRoute: typeof StaysStayIdRoute
+  StaysNewRoute: typeof StaysNewRoute
   ToolsBudgetRoute: typeof ToolsBudgetRoute
   ToolsCarSaleRoute: typeof ToolsCarSaleRoute
   ToolsChecklistRoute: typeof ToolsChecklistRoute
@@ -1271,6 +1321,7 @@ export interface RootRouteChildren {
   GuidesIndexRoute: typeof GuidesIndexRoute
   QuestionsIndexRoute: typeof QuestionsIndexRoute
   RidesIndexRoute: typeof RidesIndexRoute
+  StaysIndexRoute: typeof StaysIndexRoute
   TravelLogsIndexRoute: typeof TravelLogsIndexRoute
   TravelIndexRoute: typeof TravelIndexRoute
   TripIndexRoute: typeof TripIndexRoute
@@ -1279,6 +1330,7 @@ export interface RootRouteChildren {
   MeRentalsRentalIdRoute: typeof MeRentalsRentalIdRoute
   MeTravelIdRoute: typeof MeTravelIdRoute
   MeTravelCreateRoute: typeof MeTravelCreateRoute
+  StaysStayIdEditRoute: typeof StaysStayIdEditRoute
   TravelLogsLogIdEditRoute: typeof TravelLogsLogIdEditRoute
   LangGuidesIndexRoute: typeof LangGuidesIndexRoute
   MeTravelIndexRoute: typeof MeTravelIndexRoute
@@ -1721,6 +1773,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RidesNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stays/': {
+      id: '/stays/'
+      path: '/stays'
+      fullPath: '/stays/'
+      preLoaderRoute: typeof StaysIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stays/$stayId': {
+      id: '/stays/$stayId'
+      path: '/stays/$stayId'
+      fullPath: '/stays/$stayId'
+      preLoaderRoute: typeof StaysStayIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stays/new': {
+      id: '/stays/new'
+      path: '/stays/new'
+      fullPath: '/stays/new'
+      preLoaderRoute: typeof StaysNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/budget': {
       id: '/tools/budget'
       path: '/tools/budget'
@@ -1952,6 +2025,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MeTravelCreateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stays/$stayId_/edit': {
+      id: '/stays/$stayId_/edit'
+      path: '/stays/$stayId/edit'
+      fullPath: '/stays/$stayId/edit'
+      preLoaderRoute: typeof StaysStayIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/travel-logs/$logId_/edit': {
       id: '/travel-logs/$logId_/edit'
       path: '/travel-logs/$logId/edit'
@@ -2126,6 +2206,8 @@ const rootRouteChildren: RootRouteChildren = {
   QuestionsAskRoute: QuestionsAskRoute,
   RidesRideIdRoute: RidesRideIdRoute,
   RidesNewRoute: RidesNewRoute,
+  StaysStayIdRoute: StaysStayIdRoute,
+  StaysNewRoute: StaysNewRoute,
   ToolsBudgetRoute: ToolsBudgetRoute,
   ToolsCarSaleRoute: ToolsCarSaleRoute,
   ToolsChecklistRoute: ToolsChecklistRoute,
@@ -2146,6 +2228,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesIndexRoute: GuidesIndexRoute,
   QuestionsIndexRoute: QuestionsIndexRoute,
   RidesIndexRoute: RidesIndexRoute,
+  StaysIndexRoute: StaysIndexRoute,
   TravelLogsIndexRoute: TravelLogsIndexRoute,
   TravelIndexRoute: TravelIndexRoute,
   TripIndexRoute: TripIndexRoute,
@@ -2154,6 +2237,7 @@ const rootRouteChildren: RootRouteChildren = {
   MeRentalsRentalIdRoute: MeRentalsRentalIdRoute,
   MeTravelIdRoute: MeTravelIdRoute,
   MeTravelCreateRoute: MeTravelCreateRoute,
+  StaysStayIdEditRoute: StaysStayIdEditRoute,
   TravelLogsLogIdEditRoute: TravelLogsLogIdEditRoute,
   LangGuidesIndexRoute: LangGuidesIndexRoute,
   MeTravelIndexRoute: MeTravelIndexRoute,

@@ -1245,6 +1245,7 @@
         "description": "Co sami přidáte v části „Na cestách“",
         "examples": {
           "stays": "Město a termín pobytu s vaší poznámkou. Uvidí je členové, jejichž vlastní pobyt se tam s vaším překrývá, nikdy však vaši přesnou polohu.",
+          "places": "Ubytování, které nabízíte: město, co nabízíte a za co. Nabídku si přečte každý, vaše jméno vidí jen přihlášení členové. Skončí nejpozději za 90 dní, pokud ji znovu neuložíte, a smazat ji můžete kdykoli.",
           "rides": "Jízdy, které nabízíte, a místa, o která žádáte. Nadcházející jízdy vidí přihlášení členové, žádosti jen ten, kdo řídí.",
           "reviews": "Recenze zaměstnavatelů. Zveřejní se po schválení a bez vašeho jména, pokud si nezvolíte jinak.",
           "alerts": "Vaše uložená hledání věcí, práce a spolujízd. Vidíte je jen vy.",
@@ -2112,6 +2113,7 @@
   },
   "areaLinks": {
     "nearby": "Kdo je poblíž",
+    "stays": "Ubytování",
     "rides": "Spolujízda",
     "employers": "Recenze zaměstnavatelů",
     "budget": "Kalkulačka rozpočtu",

@@ -74,7 +74,7 @@ Write only what the code does. "Anonymous" is not true for data under a number.
 
 | Purpose | Data | Legal basis | Kept |
 | --- | --- | --- | --- |
-| Account and everything done with it | Profile, adverts, applications, messages, loans, rides, trips | Contract | Until the account is deleted; records of loans, reports and moderation as in the policy |
+| Account and everything done with it | Profile, adverts, applications, messages, loans, rides, places to stay, trips | Contract | Until the account is deleted; records of loans, reports and moderation as in the policy |
 | Job alerts | E-mail address, language, filters | Consent | Until unsubscribed, then the address only as a refusal |
 | Notifications of the browser | Address of the browser at its push service | Consent | Until switched off |
 | Visit statistics | Pages, device, random number | Consent | Two years at most |

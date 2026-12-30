@@ -1707,6 +1707,7 @@
   },
   "areaLinks": {
     "nearby": "Qui est dans le coin",
+    "stays": "Hébergement",
     "rides": "Covoiturage",
     "employers": "Avis sur les employeurs",
     "budget": "Calculateur de budget",

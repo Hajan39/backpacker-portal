@@ -16,7 +16,7 @@ test("the home page leads to every part of the portal", async ({ page }) => {
   expect(addresses).toEqual([
     ...["/marketplace/jobs", "/employers", "/me/watches"],
     ...["/marketplace/listings", "/marketplace/rentals", "/tools/car-sale"],
-    ...["/travel", "/nearby", "/rides", "/travel-logs", "/safety"],
+    ...["/travel", "/nearby", "/rides", "/stays", "/travel-logs", "/safety"],
     ...["/guides", "/questions", "/tools/budget", "/tools/checklist"],
   ]);
 });
@@ -24,7 +24,7 @@ test("the home page leads to every part of the portal", async ({ page }) => {
 for (const [address, tab, links] of [
   ["/marketplace/jobs", "Jobs", ["/employers", "/me/watches"]],
   ["/marketplace/listings", "Market", ["/tools/car-sale"]],
-  ["/travel", "Trips", ["/nearby", "/rides", "/travel-logs", "/safety"]],
+  ["/travel", "Trips", ["/nearby", "/rides", "/stays", "/travel-logs", "/safety"]],
   ["/guides", "Guides", ["/questions", "/tools/budget", "/tools/checklist"]],
 ] as const) {
   test(`${tab} lead to what belongs to them`, async ({ page }) => {

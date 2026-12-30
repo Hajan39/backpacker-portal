@@ -244,6 +244,14 @@
       "destination": "/app.html"
     },
     {
+      "source": "/stays",
+      "destination": "/pages/stays.html"
+    },
+    {
+      "source": "/stays/new",
+      "destination": "/app.html"
+    },
+    {
       "source": "/saved",
       "destination": "/app.html"
     },
@@ -456,6 +464,14 @@
       "destination": "/app.html"
     },
     {
+      "source": "/stays/:stayId",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/stays/:stayId/edit",
+      "destination": "/app.html"
+    },
+    {
       "source": "/travel-logs/:logId/edit",
       "destination": "/app.html"
     },
@@ -545,6 +561,14 @@
     },
     {
       "source": "/rides/:rideId",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/stays/:stayId",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/stays/:stayId/edit",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {

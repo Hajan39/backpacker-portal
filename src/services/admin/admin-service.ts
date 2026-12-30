@@ -27,6 +27,7 @@ export const CONTENT_TYPES = [
   "experience",
   "feedback",
   "feedback_comment",
+  "stay",
 ] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 export const CONTENT_STATES = [

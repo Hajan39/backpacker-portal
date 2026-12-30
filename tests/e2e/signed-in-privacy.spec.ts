@@ -100,6 +100,7 @@ test("functions for members refuse everybody else", async () => {
   // Every function that runs with the rights of its owner and is not public.
   const calls: Record<string, object> = {
     accept_offer: { p_offer_id: NOBODY, p_price: 1 },
+    stay_host: { p_stay: NOBODY },
     answer_ride_request: { p_request_id: NOBODY, p_accept: true },
     create_report: { p_type: "member", p_id: NOBODY, p_reason: "spam" },
     decide_report: {

@@ -1,5 +1,6 @@
 import { notFound } from "@tanstack/react-router";
 import {
+  Bed,
   Bell,
   Calculator,
   Car,
@@ -24,6 +25,7 @@ export type FeatureId =
   | "watches"
   | "nearby"
   | "rides"
+  | "stays"
   | "rentals"
   | "employers"
   | "budget"
@@ -55,6 +57,7 @@ export const FEATURES: Feature[] = [
   },
   { id: "nearby", path: "/nearby", area: "trips", icon: MapPin, ready: true },
   { id: "rides", path: "/rides", area: "trips", icon: Users, ready: true },
+  { id: "stays", path: "/stays", area: "trips", icon: Bed, ready: true },
   {
     id: "rentals",
     path: "/marketplace/rentals",
