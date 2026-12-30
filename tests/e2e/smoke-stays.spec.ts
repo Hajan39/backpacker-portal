@@ -266,7 +266,8 @@ test("a guest sees the first photo on the card and all of them inside", async ({
   await page.goto("/stays");
   const card = page.getByTestId("stay");
   await expect(card.locator("img")).toHaveAttribute("src", photos[0] ?? "");
-  await card.getByRole("link", { name: STAY.title }).click();
+  // The photo is a part of the card that opens the offer.
+  await card.click({ position: { x: 30, y: 30 } });
   await page.getByRole("button", { name: "Photo 2" }).click();
   await expect(page.getByRole("img", { name: STAY.title })).toHaveAttribute(
     "src",

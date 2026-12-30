@@ -2,15 +2,7 @@ import { useAuth } from "@contexts/auth/auth-context";
 import { TravelService } from "@services/travel/travel-service";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import {
-  Calendar,
-  Edit,
-  Eye,
-  EyeOff,
-  Map as MapIcon,
-  MapPin,
-  Trash2,
-} from "lucide-react";
+import { Map as MapIcon, Pencil, Trash2 } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,10 +10,11 @@ import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { InviteNudge } from "@/components/invite/invite-nudge";
 import { MyTravelPlansPageSEO } from "@/components/seo/seo-wrapper";
+import { TravelPlanCard } from "@/components/travel/travel-plan-card";
+import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { refresh } from "@/settings/refresh";
 import type { TravelPlan } from "@/types/travel";
-import { formatDate } from "@/utils/format-date";
 
 const MyTravelPlansPage: React.FC = () => {
   const { t } = useTranslation();
@@ -84,85 +77,26 @@ const MyTravelPlansPage: React.FC = () => {
         {deleteError && <ErrorMessage className="mb-4" message={deleteError} />}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {plans.map((plan: TravelPlan) => (
-            <div
-              className="group relative rounded-xl border bg-card p-4 shadow-sm transition-all hover:shadow-md"
-              key={plan.id}
-            >
-              <div className="mb-2 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  {plan.visibility === "PUBLIC" ? (
-                    <Eye className="h-4 w-4 text-success" />
-                  ) : (
-                    <EyeOff className="h-4 w-4 text-muted-foreground" />
-                  )}
-                  <span
-                    className={`font-medium text-xs ${
-                      plan.visibility === "PUBLIC"
-                        ? "text-success"
-                        : "text-muted-foreground"
-                    }`}
-                  >
-                    {plan.visibility === "PUBLIC"
-                      ? t("travel.visibility.public", "Public")
-                      : t("travel.visibility.private", "Private")}
-                  </span>
-                </div>
-                <div className="flex gap-2 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
-                  <Link
-                    aria-label={t("travel.actions.edit", "Edit plan")}
-                    className="inline-flex size-11 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-muted-foreground"
-                    params={{ id: plan.id }}
-                    title={t("travel.actions.edit", "Edit plan")}
-                    to="/me/travel/$id"
-                  >
-                    <Edit className="h-4 w-4" />
+            <div className="flex flex-col gap-2" key={plan.id}>
+              <TravelPlanCard plan={plan} />
+              <div className="flex gap-2">
+                <Button asChild className="flex-1" variant="outline">
+                  <Link params={{ id: plan.id }} to="/me/travel/$id">
+                    <Pencil aria-hidden="true" className="mr-2 size-4" />
+                    {t("common.edit", "Edit")}
                   </Link>
-                  <button
-                    aria-label={t("travel.actions.delete", "Delete plan")}
-                    className="inline-flex size-11 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-danger"
-                    onClick={() => setDeleting(plan.id)}
-                    title={t("travel.actions.delete", "Delete plan")}
-                    type="button"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              <h3 className="mb-2 line-clamp-2 font-semibold text-foreground">
-                {plan.title}
-              </h3>
-
-              {plan.destinations && plan.destinations.length > 0 && (
-                <div className="mb-2 flex items-center gap-2 text-muted-foreground text-sm">
-                  <MapPin className="h-4 w-4 text-muted-foreground" />
-                  <span className="line-clamp-1">
-                    {plan.destinations?.join(" • ")}
-                  </span>
-                </div>
-              )}
-
-              <div className="mb-2 flex items-center gap-2 text-muted-foreground text-sm">
-                <Calendar className="h-4 w-4 text-muted-foreground" />
-                <span>
-                  {formatDate(plan.start_date) || "—"} –{" "}
-                  {formatDate(plan.end_date) || "—"}
-                </span>
-              </div>
-
-              <div className="mt-4">
-                <button
-                  className="w-full rounded-lg border border-primary-line bg-primary-soft px-3 py-2 font-medium text-primary text-sm hover:bg-primary-soft"
-                  onClick={() =>
-                    navigate({
-                      to: "/travel/$planId",
-                      params: { planId: plan.id },
-                    })
-                  }
+                </Button>
+                <Button
+                  aria-label={`${t("common.delete", "Delete")}: ${plan.title}`}
+                  className="text-danger hover:bg-danger-soft hover:text-danger"
+                  onClick={() => setDeleting(plan.id)}
+                  size="icon"
+                  title={t("common.delete", "Delete")}
                   type="button"
+                  variant="ghost"
                 >
-                  {t("travel.actions.view", "View Details")}
-                </button>
+                  <Trash2 aria-hidden="true" className="size-5" />
+                </Button>
               </div>
             </div>
           ))}

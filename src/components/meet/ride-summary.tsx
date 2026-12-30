@@ -1,5 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import {
+  CardArrow,
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
+import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import type { Ride } from "@/services/rides/rides-service";
 import { countryName } from "@/utils/country-names";
 import { formatPrice } from "@/utils/currency";
@@ -53,19 +60,22 @@ export function RideFacts({ ride }: { ride: Facts }) {
 export function RideCard({ ride, extra }: { ride: Ride; extra?: string }) {
   return (
     <li>
-      <Link
-        className="block rounded-2xl border border-border bg-card p-4 transition-shadow hover:shadow-md"
-        params={{ rideId: ride.id }}
-        to="/rides/$rideId"
-      >
-        <span className="block break-words font-semibold text-foreground text-lg">
-          {ride.from_town} → {ride.to_town}
-        </span>
+      <Card className={cn("gap-0 p-4", clickableCardClass)}>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="wrap-anywhere font-semibold text-foreground text-lg">
+            <Link
+              className={cardLinkClass}
+              params={{ rideId: ride.id }}
+              to="/rides/$rideId"
+            >
+              {ride.from_town} → {ride.to_town}
+            </Link>
+          </h3>
+          <CardArrow />
+        </div>
         <RideFacts ride={ride} />
-        {extra && (
-          <span className="mt-1 block font-medium text-primary">{extra}</span>
-        )}
-      </Link>
+        {extra && <p className="mt-1 font-medium text-primary">{extra}</p>}
+      </Card>
     </li>
   );
 }

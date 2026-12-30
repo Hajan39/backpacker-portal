@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "Jaké jazyky podporujete?",
-        "answer": "Web je dostupný v 16 jazycích. Angličtinu a češtinu píšeme sami, ostatní jazyky jsou přeložené strojově, takže nám dejte vědět, když něco nesedí."
+        "answer": "Web je dostupný v 16 jazycích. Dejte nám vědět, když něco nesedí."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "Všechny nabídky",
       "applyExternal": "Odpovědět na nabídku",
       "applyExternalHint": "Otevře původní inzerát na {{host}}",
-      "ownJob": "Toto je vaše nabídka.",
       "signInToApply": "Přihlaste se a odpovězte",
       "signInToApplyHint": "Tuto nabídku vložil člen portálu. S bezplatným účtem na ni můžete odpovědět a napsat mu.",
       "createAccount": "Vytvořit účet",
@@ -831,8 +830,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "Vyberte jazyk rozhraní.",
-    "machineTranslated": "Strojový překlad"
+    "dialogDescription": "Vyberte jazyk rozhraní."
   },
   "listings": {
     "card": {
@@ -1022,7 +1020,6 @@
       "sellerLabel": "Prodávající",
       "offeredOn": "Nabídnuto dne",
       "yourMessage": "Vaše zpráva",
-      "viewListing": "Zobrazit inzerát",
       "yourOffer": "Vaše nabídka",
       "status": {
         "cancelled": "Zrušeno",
@@ -1661,9 +1658,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "Smazat plán",
       "edit": "Upravit plán",
-      "view": "Zobrazit detail",
       "create": "Vytvořit plán"
     },
     "basics": {
@@ -2127,6 +2122,20 @@
     "questions": "Otázky a odpovědi",
     "stories": "Cestovatelské příběhy"
   },
+  "areaTabs": {
+    "plans": "Plány cest",
+    "nearby": "Poblíž",
+    "rides": "Spolujízda",
+    "stays": "Ubytování",
+    "stories": "Příběhy",
+    "safety": "Bezpečí",
+    "employers": "Recenze",
+    "watches": "Hlídání",
+    "carsale": "Prodej auta",
+    "questions": "Otázky",
+    "budget": "Rozpočet",
+    "checklist": "Před cestou"
+  },
   "blockedAccount": {
     "forever": "Váš účet je zablokovaný.",
     "until": "Váš účet je zablokovaný do {{date}}.",
@@ -2160,5 +2169,11 @@
     "commission": "Když přes odkaz nakoupíte, můžeme dostat provizi.",
     "paid": "Inzerent za toto místo platí.",
     "own": "Toto je náš vlastní projekt."
+  },
+  "owner": {
+    "yours": "Tohle je vaše.",
+    "asOthers": "Níže je to, co vidí ostatní. Tlačítka pro ně u vás nic neudělají.",
+    "hidden": "Ostatní to teď nenajdou. Níže je, jak by to vypadalo.",
+    "view": "Zobrazit, jak to vidí ostatní"
   }
 }

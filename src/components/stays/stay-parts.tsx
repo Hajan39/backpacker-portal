@@ -1,6 +1,13 @@
 import { Link } from "@tanstack/react-router";
+import { Pencil } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+  CardArrow,
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { StayPerk, StayPlace } from "@/services/stays/stay-form";
@@ -107,6 +114,7 @@ export function StayCard({ stay, mine }: { stay: Stay; mine?: boolean }) {
       <Card
         className={cn(
           "h-full gap-0 overflow-hidden py-0",
+          clickableCardClass,
           photo &&
             "grid grid-cols-[7.5rem_minmax(0,1fr)] sm:grid-cols-[11rem_minmax(0,1fr)]"
         )}
@@ -124,14 +132,17 @@ export function StayCard({ stay, mine }: { stay: Stay; mine?: boolean }) {
             />
           </div>
         )}
-        <div className="flex min-w-0 flex-col gap-2 p-4 sm:p-5">
-          <p className="font-medium text-primary text-sm">
-            {t(stay.kind === "work" ? "kinds.work" : "kinds.free")}
-            {mine && !isOnSite(stay) && ` · ${t("ended")}`}
-          </p>
+        <div className="flex min-w-0 flex-1 flex-col gap-2 p-4 sm:p-5">
+          <div className="flex items-start justify-between gap-2">
+            <p className="font-medium text-primary text-sm">
+              {t(stay.kind === "work" ? "kinds.work" : "kinds.free")}
+              {mine && !isOnSite(stay) && ` · ${t("ended")}`}
+            </p>
+            <CardArrow />
+          </div>
           <h3 className="wrap-anywhere font-semibold text-lg">
             <Link
-              className="text-foreground underline-offset-2 hover:underline"
+              className={cn("text-foreground", cardLinkClass)}
               params={{ stayId: stay.id }}
               to="/stays/$stayId"
             >
@@ -148,6 +159,14 @@ export function StayCard({ stay, mine }: { stay: Stay; mine?: boolean }) {
             </p>
           )}
           <StayPerks perks={stay.perks} />
+          {mine && (
+            <Button asChild className="relative z-10 mt-auto" variant="outline">
+              <Link params={{ stayId: stay.id }} to="/stays/$stayId/edit">
+                <Pencil aria-hidden="true" className="mr-2 size-4" />
+                {t("edit")}
+              </Link>
+            </Button>
+          )}
         </div>
       </Card>
     </li>

@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { OthersOnly } from "@/components/common/owner-bar";
 import { requestAuth } from "@/components/layout/auth-events";
 import { Field, fieldClass, SafetyNote } from "@/components/meet/meet-ui";
 import { Button } from "@/components/ui/button";
@@ -132,15 +133,7 @@ export function RequestRental({
     </form>
   );
   if (isOwner) {
-    action = (
-      <Link
-        className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
-        params={{ id: listingId }}
-        to="/me/listings/$id"
-      >
-        {t("offer.title")}
-      </Link>
-    );
+    action = <OthersOnly preview>{action}</OthersOnly>;
   } else if (!currentUser) {
     action = (
       <div className="space-y-4">
@@ -174,7 +167,7 @@ export function RequestRental({
     <section className={`mb-6 ${cardClass}`} data-testid="rental-offer">
       <h2 className="font-semibold text-foreground text-xl">{t("borrow")}</h2>
       <Terms offer={offer} />
-      {!isOwner && <SafetyNote>{t("safety")}</SafetyNote>}
+      <SafetyNote>{t("safety")}</SafetyNote>
       {action}
     </section>
   );

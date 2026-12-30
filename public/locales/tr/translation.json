@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "Hangi dilleri destekliyorsunuz?",
-        "answer": "Site 16 dilde kullanılabilir. İngilizce ve Çekçe metinleri biz yazıyoruz; diğer diller makine çevirisidir, bir şey yanlış görünüyorsa bize bildir."
+        "answer": "Site 16 dilde kullanılabilir. Bir şey yanlış görünüyorsa bize bildir."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "Tüm ilanlar",
       "applyExternal": "Bu işe başvur",
       "applyExternalHint": "Orijinal ilanı {{host}} üzerinde açar",
-      "ownJob": "Bu senin iş ilanın.",
       "signInToApply": "Başvurmak için giriş yap",
       "signInToApplyHint": "Bu ilanı bir üye verdi. Ücretsiz bir hesapla başvurabilir ve ona mesaj atabilirsin.",
       "createAccount": "Hesap oluştur",
@@ -828,8 +827,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "Arayüz dilini seç.",
-    "machineTranslated": "Makine çevirisi"
+    "dialogDescription": "Arayüz dilini seç."
   },
   "listings": {
     "card": {
@@ -1019,7 +1017,6 @@
       "sellerLabel": "Satıcı",
       "offeredOn": "Teklif tarihi",
       "yourMessage": "Mesajın",
-      "viewListing": "İlanı gör",
       "yourOffer": "Teklifin",
       "status": {
         "cancelled": "İptal edildi",
@@ -1255,9 +1252,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "Planı sil",
       "edit": "Planı düzenle",
-      "view": "Ayrıntıları gör",
       "create": "Plan oluştur"
     },
     "basics": {
@@ -1719,6 +1714,20 @@
     "questions": "Sorular ve cevaplar",
     "stories": "Seyahat Hikayeleri"
   },
+  "areaTabs": {
+    "plans": "Planlar",
+    "nearby": "Yakında",
+    "rides": "Yolculuk",
+    "stays": "Konaklama",
+    "stories": "Hikâyeler",
+    "safety": "Güvenlik",
+    "employers": "İşverenler",
+    "watches": "Aramalar",
+    "carsale": "Araç satışı",
+    "questions": "Sorular",
+    "budget": "Bütçe",
+    "checklist": "Yola çıkmadan"
+  },
   "blockedAccount": {
     "forever": "Hesabın engellendi.",
     "until": "Hesabın {{date}} tarihine kadar engellendi.",
@@ -1752,5 +1761,11 @@
     "commission": "Bu bağlantı üzerinden alışveriş yaparsan komisyon alabiliriz.",
     "paid": "Reklamveren bu yer için ödeme yapıyor.",
     "own": "Bu bizim kendi projemiz."
+  },
+  "owner": {
+    "yours": "Bu senin.",
+    "asOthers": "Aşağıda başkalarının gördüğü hali var. Onlar için olan düğmeler sende çalışmaz.",
+    "hidden": "Şu anda başkaları bunu bulamaz. Aşağıda nasıl görüneceği var.",
+    "view": "Başkalarının gördüğü gibi gör"
   }
 }
