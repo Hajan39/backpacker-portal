@@ -13,6 +13,7 @@ import {
   MailCheck,
   Megaphone,
   MessageSquare,
+  Printer,
   ShieldCheck,
   SlidersHorizontal,
   Star,
@@ -73,6 +74,7 @@ export const SECTORS: { title: string; pages: AdminPageLink[] }[] = [
       { to: "/admin/emails", label: "E-maily", icon: MailCheck },
       { to: "/admin/imports", label: "Importované práce", icon: Download },
       { to: "/admin/ads", label: "Reklama", icon: Megaphone },
+      { to: "/admin/print", label: "Tiskoviny", icon: Printer },
       {
         to: "/admin/boosts",
         label: "Placené inzeráty",
