@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "Welche Sprachen unterstützt ihr?",
-        "answer": "Die Seite gibt es in 16 Sprachen. Englisch und Tschechisch schreiben wir selbst, die übrigen Sprachen sind maschinell übersetzt. Sag uns Bescheid, wenn etwas falsch klingt."
+        "answer": "Die Seite gibt es in 16 Sprachen. Sag uns Bescheid, wenn etwas falsch klingt."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "Alle Jobs",
       "applyExternal": "Auf diesen Job bewerben",
       "applyExternalHint": "Öffnet die Originalanzeige auf {{host}}",
-      "ownJob": "Das ist deine Stellenanzeige.",
       "signInToApply": "Anmelden und bewerben",
       "signInToApplyHint": "Diesen Job hat ein Mitglied eingestellt. Mit einem kostenlosen Konto kannst du dich bewerben und ihm schreiben.",
       "createAccount": "Konto erstellen",
@@ -828,8 +827,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "Wähle die Sprache der Oberfläche.",
-    "machineTranslated": "Maschinell übersetzt"
+    "dialogDescription": "Wähle die Sprache der Oberfläche."
   },
   "listings": {
     "card": {
@@ -1019,7 +1017,6 @@
       "sellerLabel": "Verkäufer",
       "offeredOn": "Angeboten am",
       "yourMessage": "Deine Nachricht",
-      "viewListing": "Anzeige ansehen",
       "yourOffer": "Dein Angebot",
       "status": {
         "cancelled": "Abgebrochen",
@@ -1255,9 +1252,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "Plan löschen",
       "edit": "Plan bearbeiten",
-      "view": "Details ansehen",
       "create": "Plan erstellen"
     },
     "basics": {
@@ -1717,6 +1712,20 @@
     "questions": "Fragen und Antworten",
     "stories": "Reisegeschichten"
   },
+  "areaTabs": {
+    "plans": "Reisepläne",
+    "nearby": "In der Nähe",
+    "rides": "Mitfahrten",
+    "stays": "Unterkunft",
+    "stories": "Berichte",
+    "safety": "Sicherheit",
+    "employers": "Arbeitgeber",
+    "watches": "Suchaufträge",
+    "carsale": "Autoverkauf",
+    "questions": "Fragen",
+    "budget": "Budget",
+    "checklist": "Checkliste"
+  },
   "blockedAccount": {
     "forever": "Dein Konto ist gesperrt.",
     "until": "Dein Konto ist bis {{date}} gesperrt.",
@@ -1750,5 +1759,11 @@
     "commission": "Wenn du über diesen Link kaufst, erhalten wir eventuell eine Provision.",
     "paid": "Der Werbende bezahlt für diesen Platz.",
     "own": "Das ist unser eigenes Projekt."
+  },
+  "owner": {
+    "yours": "Das ist von dir.",
+    "asOthers": "Unten steht, was andere sehen. Die Knöpfe für sie tun bei dir nichts.",
+    "hidden": "Andere finden es gerade nicht. Unten steht, wie es aussehen würde.",
+    "view": "So sehen es andere"
   }
 }

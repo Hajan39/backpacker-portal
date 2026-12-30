@@ -61,11 +61,14 @@ test("the footer shows what the law asks for and opens the rest", async ({
   await expect(link("Zpětná vazba")).toBeVisible();
 });
 
-test("the links under the heading of the jobs take one line", async ({
+test("the parts of the jobs take one line", async ({
   page,
 }) => {
   await page.goto("/marketplace/jobs");
-  const row = page.getByTestId("area-links");
-  await expect(row.getByRole("link")).toHaveCount(2);
+  const row = page.getByTestId("area-tabs");
+  await expect(row.getByRole("link")).toHaveCount(3);
   expect((await row.boundingBox())?.height).toBeLessThan(60);
+  await page.goto("/travel");
+  await expect(row.getByRole("link")).toHaveCount(6);
+  expect((await row.boundingBox())?.height).toBeLessThan(110);
 });

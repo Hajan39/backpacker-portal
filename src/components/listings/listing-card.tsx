@@ -1,8 +1,19 @@
 import { Link } from "@tanstack/react-router";
-import { Calendar, ImageOff, ImagePlus, MapPin, Trash2 } from "lucide-react";
+import {
+  Calendar,
+  Eye,
+  ImageOff,
+  ImagePlus,
+  MapPin,
+  Trash2,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { BoostLink } from "@/components/boost/boost-link";
 import { TopBadge } from "@/components/boost/top-badge";
+import {
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { PriceDisplay } from "@/components/common/price-display";
 import { Badge } from "@/components/ui/badge";
@@ -62,76 +73,68 @@ export function ListingCard({
     <Card
       className={cn(
         // A phone shows a row with a small photo, so that several fit at once.
-        "gap-0 overflow-hidden py-0 transition hover:border-primary-line hover:shadow-md max-sm:grid max-sm:grid-cols-[7.5rem_minmax(0,1fr)]",
+        "gap-0 overflow-hidden py-0 max-sm:grid max-sm:grid-cols-[7.5rem_minmax(0,1fr)]",
+        clickableCardClass,
         listing.promoted_until && "ring-2 ring-gold-line"
       )}
       data-testid="vehicle-card"
     >
       {/* Image */}
-      <Link
-        className="block"
-        onClick={opened}
-        {...(needsPhoto
-          ? { to: "/me/listings/$id", params: { id: listing.id } }
-          : {
-              to: "/marketplace/listings/$listingId",
-              params: { listingId: listing.id },
-            })}
-      >
-        <div className="relative bg-muted-strong max-sm:h-full max-sm:min-h-30 sm:aspect-4/3">
-          {hasImages ? (
-            // biome-ignore lint/correctness/useImageSize: dynamic user listing photo
-            <img
-              alt={listing.title}
-              className="h-full w-full object-cover max-sm:absolute max-sm:inset-0"
-              loading="lazy"
-              src={primaryImage}
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-muted-foreground">
-              {needsPhoto ? (
-                <>
-                  <ImagePlus aria-hidden="true" className="size-8" />
-                  <span className="px-2 text-center font-medium text-sm">
-                    {t("listings.card.addPhoto")}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <ImageOff aria-hidden="true" className="size-8" />
-                  <span className="text-xs max-sm:sr-only">
-                    {t("listings.card.noImage")}
-                  </span>
-                </>
-              )}
-            </div>
-          )}
-          {listing.promoted_until && (
-            <TopBadge className="absolute top-2 left-2" />
-          )}
-          {!showActions && (
-            <FavoriteButton
-              className="absolute right-1 bottom-1 sm:right-2 sm:bottom-2"
-              itemId={listing.id}
-              itemType="listing"
-            />
-          )}
-        </div>
-      </Link>
+      <div className="relative bg-muted-strong max-sm:h-full max-sm:min-h-30 sm:aspect-4/3">
+        {needsPhoto && (
+          <Link
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 text-muted-foreground hover:text-primary"
+            params={{ id: listing.id }}
+            to="/me/listings/$id"
+          >
+            <ImagePlus aria-hidden="true" className="size-8" />
+            <span className="px-2 text-center font-medium text-sm">
+              {t("listings.card.addPhoto")}
+            </span>
+          </Link>
+        )}
+        {hasImages && (
+          // biome-ignore lint/correctness/useImageSize: dynamic user listing photo
+          <img
+            alt={listing.title}
+            className="h-full w-full object-cover max-sm:absolute max-sm:inset-0"
+            loading="lazy"
+            src={primaryImage}
+          />
+        )}
+        {!(hasImages || needsPhoto) && (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-muted-foreground">
+            <ImageOff aria-hidden="true" className="size-8" />
+            <span className="text-xs max-sm:sr-only">
+              {t("listings.card.noImage")}
+            </span>
+          </div>
+        )}
+        {listing.promoted_until && (
+          <TopBadge className="absolute top-2 left-2" />
+        )}
+        {!showActions && (
+          <FavoriteButton
+            className="absolute right-1 bottom-1 z-10 sm:right-2 sm:bottom-2"
+            itemId={listing.id}
+            itemType="listing"
+          />
+        )}
+      </div>
 
       {/* Content */}
       <div className="min-w-0 p-3">
         {/* Header */}
-        <Link
-          className="mb-1 block sm:mb-2"
-          onClick={opened}
-          params={{ listingId: listing.id }}
-          to="/marketplace/listings/$listingId"
-        >
-          <h3 className="line-clamp-2 font-semibold text-base text-foreground hover:text-primary sm:line-clamp-1">
+        <h3 className="mb-1 line-clamp-2 font-semibold text-base text-foreground sm:mb-2 sm:line-clamp-1">
+          <Link
+            className={cardLinkClass}
+            onClick={opened}
+            params={{ listingId: listing.id }}
+            to="/marketplace/listings/$listingId"
+          >
             {listing.title}
-          </h3>
-        </Link>
+          </Link>
+        </h3>
 
         {/* Category & Condition */}
         <div className="mb-2 flex flex-wrap items-center gap-1 sm:gap-2">
@@ -238,16 +241,26 @@ export function ListingCard({
 
       {/* Actions */}
       {showActions && (
-        <div className="flex gap-2 border-t p-3 max-sm:col-span-2">
+        <div className="relative z-10 flex flex-wrap gap-2 border-t bg-card p-3 max-sm:col-span-2">
           <Button
-            className="min-w-0 flex-1"
+            className="flex-1"
             onClick={() => onEdit?.(listing)}
             type="button"
             variant="outline"
           >
             {t("listings.card.edit")}
           </Button>
-          <BoostLink className="min-w-0 flex-1" listing={listing} />
+          <BoostLink className="flex-1" listing={listing} />
+          <Button asChild size="icon" variant="outline">
+            <Link
+              aria-label={`${t("owner.view")}: ${listing.title}`}
+              params={{ listingId: listing.id }}
+              title={t("owner.view")}
+              to="/marketplace/listings/$listingId"
+            >
+              <Eye aria-hidden="true" className="size-5" />
+            </Link>
+          </Button>
           <Button
             aria-label={t("listings.card.delete")}
             className="text-danger hover:bg-danger-soft hover:text-danger"

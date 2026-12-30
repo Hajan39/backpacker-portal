@@ -14,7 +14,6 @@ import {
 } from "@/components/common/infinite-scroll-container";
 import { ListFilterInput } from "@/components/common/list-filter-input";
 import { ResultsGrid } from "@/components/common/results-grid";
-import { AreaLinks } from "@/components/layout/area-links";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { TravelPageSEO } from "@/components/seo/seo-wrapper";
 import { NextSteps } from "@/components/start/next-steps";
@@ -348,7 +347,6 @@ const TravelPage: React.FC = () => {
     <TravelPageSEO>
       <MainPageLayout
         activeFilters={activeFilters}
-        beforeSearch={<AreaLinks area="trips" />}
         createButton={createButton}
         error={isError || isMyPlansError ? t("error.loadFailed") : undefined}
         filtersContent={filtersContent}

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { OthersOnly, OwnerBar } from "@/components/common/owner-bar";
 import { PageLayout } from "@/components/common/page-layout";
 import {
   MessageButton,
@@ -56,16 +57,8 @@ function OwnerSide({ stay }: { stay: Stay }) {
   });
   const open = isOnSite(stay);
   return (
-    <section className="space-y-3">
-      <p className="text-foreground">
-        {open
-          ? t("listedUntil", {
-              date: formatDay(stay.listed_until, i18n.resolvedLanguage),
-            })
-          : t("ended")}
-      </p>
-      <p className="text-muted-foreground text-sm">{t("renewHint")}</p>
-      <div className="flex flex-wrap gap-3">
+    <>
+      <OwnerBar visible={open}>
         <Button asChild>
           <Link params={{ stayId: stay.id }} to="/stays/$stayId/edit">
             {t("edit")}
@@ -87,7 +80,16 @@ function OwnerSide({ stay }: { stay: Stay }) {
         >
           {t("delete")}
         </Button>
-      </div>
+        <p className="w-full text-muted-foreground text-sm">
+          {open
+            ? t("listedUntil", {
+                date: formatDay(stay.listed_until, i18n.resolvedLanguage),
+              })
+            : t("ended")}
+          {" · "}
+          {t("renewHint")}
+        </p>
+      </OwnerBar>
       <ConfirmDialog
         cancelLabel={t("translation:common.back")}
         confirmLabel={t("delete")}
@@ -98,11 +100,19 @@ function OwnerSide({ stay }: { stay: Stay }) {
         title={t("deleteConfirm.title")}
         variant="destructive"
       />
-    </section>
+    </>
   );
 }
 
-function Host({ stay, host }: { stay: Stay; host: StayHost }) {
+function Host({
+  stay,
+  host,
+  mine,
+}: {
+  stay: Stay;
+  host: StayHost;
+  mine: boolean;
+}) {
   const { t } = useTranslation("stays");
   return (
     <section className="space-y-3">
@@ -118,8 +128,10 @@ function Host({ stay, host }: { stay: Stay; host: StayHost }) {
         </Link>
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <MessageButton memberId={host.member_id} />
-        <ReportButton id={stay.id} type="stay" />
+        <OthersOnly preview={mine}>
+          <MessageButton memberId={host.member_id} />
+        </OthersOnly>
+        {!mine && <ReportButton id={stay.id} type="stay" />}
       </div>
     </section>
   );
@@ -153,6 +165,7 @@ function Detail({ stayId, userId }: { stayId: string; userId?: string }) {
   const mine = host?.member_id === userId;
   return (
     <>
+      {userId && mine && <OwnerSide stay={stay} />}
       <Card className="gap-4 p-4 sm:p-6">
         <div>
           <p className="font-medium text-primary text-sm">
@@ -189,8 +202,7 @@ function Detail({ stayId, userId }: { stayId: string; userId?: string }) {
           text={t("signInToWrite")}
         />
       )}
-      {userId && mine && <OwnerSide stay={stay} />}
-      {host && !mine && <Host host={host} stay={stay} />}
+      {host && <Host host={host} mine={mine} stay={stay} />}
     </>
   );
 }
