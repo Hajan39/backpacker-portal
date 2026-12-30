@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { Bed } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
@@ -54,10 +54,10 @@ export const StaysPage: React.FC = () => {
   const search: StaySearch = useSearch({ from: "/stays/" });
   const navigate = useNavigate({ from: "/stays/" });
   const [town, setTown] = useState(search.town ?? "");
-  const typed = useDebouncedValue(town.trim(), 300);
+  const wanted = { ...search, town: useDebouncedValue(search.town, 300) };
   const { data, isPending, isError, refetch } = useQuery({
-    queryKey: ["stays", "search", search, currentUser?.id],
-    queryFn: () => searchStays(search, earliestToday()),
+    queryKey: ["stays", "search", wanted, currentUser?.id],
+    queryFn: () => searchStays(wanted, earliestToday()),
     placeholderData: (previous) => previous,
   });
 
@@ -66,12 +66,11 @@ export const StaysPage: React.FC = () => {
       search: (previous: StaySearch) => ({ ...previous, ...patch }),
       replace: true,
     });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only what is typed changes the address.
-  useEffect(() => {
-    if (typed !== (search.town ?? "")) {
-      void change({ town: typed || undefined });
-    }
-  }, [typed]);
+  const changeTown = (typed: string) => {
+    setTown(typed);
+    // At once: a later change would take the visitor back from an offer.
+    void change({ town: typed.trim() || undefined });
+  };
 
   const offer = () => {
     if (currentUser) {
@@ -97,7 +96,7 @@ export const StaysPage: React.FC = () => {
         <FilterInput
           id="stay-town"
           label={t("form.town")}
-          onChange={setTown}
+          onChange={changeTown}
           value={town}
         />
         <FilterSelect

@@ -137,3 +137,19 @@ test("another member sees who offers it and can write", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Report" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Delete" })).toHaveCount(0);
 });
+
+test("an offer opened while typing a town stays open", async ({ page }) => {
+  await mockStays(page);
+  await page.goto("/stays");
+  const offer = page.getByRole("link", { name: STAY.title });
+  await expect(offer).toBeVisible();
+  // On a slow connection the page of the offer takes longer than the filter.
+  await page.route("**/assets/*.js", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
+  await page.getByLabel("Town").fill("Nel");
+  await offer.click();
+  await expect(page.getByText(STAY.tasks)).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`/stays/${STAY.id}$`));
+});
