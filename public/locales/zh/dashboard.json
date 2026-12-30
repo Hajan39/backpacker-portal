@@ -4,6 +4,8 @@
   "showAll": "查看全部",
   "offersMade": "我的出价",
   "offerJob": "发布工作",
+  "newStays": "最新住宿",
+  "until": "至 {{date}}",
   "empty": "申请工作、发布商品、出价或制定旅行计划后，都会显示在这里。",
   "incomplete": "您的部分内容未能加载。",
   "todo": {
@@ -18,6 +20,7 @@
     "applicants": "新的求职申请",
     "seats": "座位请求",
     "ending": "您的招聘信息即将到期",
+    "stayEnding": "您的住宿信息即将到期",
     "rate": "请评价这次交易"
   }
 }

@@ -4,6 +4,8 @@
   "showAll": "Pokaż wszystko",
   "offersMade": "Moje oferty dla sprzedających",
   "offerJob": "Zaoferuj pracę",
+  "newStays": "Nowe noclegi",
+  "until": "do {{date}}",
   "empty": "Gdy wyślesz zgłoszenie do pracy, dodasz ogłoszenie, złożysz ofertę lub zaplanujesz podróż, zobaczysz to tutaj.",
   "incomplete": "Nie udało się wczytać części Twoich rzeczy.",
   "todo": {
@@ -18,6 +20,7 @@
     "applicants": "Nowe zgłoszenia do pracy",
     "seats": "Prośby o miejsce w aucie",
     "ending": "Twoja oferta pracy wkrótce wygaśnie",
+    "stayEnding": "Twoja oferta noclegu wkrótce wygaśnie",
     "rate": "Oceń, jak poszło"
   }
 }

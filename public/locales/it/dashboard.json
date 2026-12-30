@@ -4,6 +4,8 @@
   "showAll": "Mostra tutto",
   "offersMade": "Le mie offerte ai venditori",
   "offerJob": "Offri un lavoro",
+  "newStays": "Nuovi alloggi",
+  "until": "fino al {{date}}",
   "empty": "Quando ti candidi, pubblichi un annuncio, fai un'offerta o pianifichi un viaggio, lo trovi qui.",
   "incomplete": "Alcune delle tue cose non sono state caricate.",
   "todo": {
@@ -18,6 +20,7 @@
     "applicants": "Nuove candidature",
     "seats": "Richieste di posto",
     "ending": "La tua offerta di lavoro scade presto",
+    "stayEnding": "La tua offerta di alloggio scade presto",
     "rate": "Valuta com'è andata"
   }
 }

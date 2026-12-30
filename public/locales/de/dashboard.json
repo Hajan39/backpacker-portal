@@ -4,6 +4,8 @@
   "showAll": "Alle anzeigen",
   "offersMade": "Meine Angebote an Verkäufer",
   "offerJob": "Job anbieten",
+  "newStays": "Neue Unterkünfte",
+  "until": "bis {{date}}",
   "empty": "Sobald du dich bewirbst, etwas inserierst, ein Angebot machst oder eine Reise planst, steht es hier.",
   "incomplete": "Einige deiner Einträge konnten nicht geladen werden.",
   "todo": {
@@ -18,6 +20,7 @@
     "applicants": "Neue Bewerbungen",
     "seats": "Anfragen für einen Sitzplatz",
     "ending": "Dein Jobangebot läuft bald ab",
+    "stayEnding": "Dein Unterkunftsangebot läuft bald ab",
     "rate": "Bewerte, wie es lief"
   }
 }
