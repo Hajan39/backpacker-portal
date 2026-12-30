@@ -19,6 +19,7 @@ import { Route as NearbyRouteImport } from './routes/nearby'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAdsRouteImport } from './routes/admin/ads'
 import { Route as AdminApprovalsRouteImport } from './routes/admin/approvals'
 import { Route as AdminBoostsRouteImport } from './routes/admin/boosts'
 import { Route as AdminContentRouteImport } from './routes/admin/content'
@@ -167,6 +168,11 @@ const SavedRoute = SavedRouteImport.update({
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminAdsRoute = AdminAdsRouteImport.update({
+  id: '/ads',
+  path: '/ads',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminApprovalsRoute = AdminApprovalsRouteImport.update({
@@ -625,6 +631,7 @@ export interface FileRoutesByFullPath {
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
+  '/admin/ads': typeof AdminAdsRoute
   '/admin/approvals': typeof AdminApprovalsRoute
   '/admin/boosts': typeof AdminBoostsRoute
   '/admin/content': typeof AdminContentRoute
@@ -719,6 +726,7 @@ export interface FileRoutesByTo {
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
+  '/admin/ads': typeof AdminAdsRoute
   '/admin/approvals': typeof AdminApprovalsRoute
   '/admin/boosts': typeof AdminBoostsRoute
   '/admin/content': typeof AdminContentRoute
@@ -812,6 +820,7 @@ export interface FileRoutesById {
   '/saved': typeof SavedRoute
   '/community': typeof CommunityLazyRoute
   '/faq': typeof FaqLazyRoute
+  '/admin/ads': typeof AdminAdsRoute
   '/admin/approvals': typeof AdminApprovalsRoute
   '/admin/boosts': typeof AdminBoostsRoute
   '/admin/content': typeof AdminContentRoute
@@ -910,6 +919,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/community'
     | '/faq'
+    | '/admin/ads'
     | '/admin/approvals'
     | '/admin/boosts'
     | '/admin/content'
@@ -1004,6 +1014,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/community'
     | '/faq'
+    | '/admin/ads'
     | '/admin/approvals'
     | '/admin/boosts'
     | '/admin/content'
@@ -1096,6 +1107,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/community'
     | '/faq'
+    | '/admin/ads'
     | '/admin/approvals'
     | '/admin/boosts'
     | '/admin/content'
@@ -1325,6 +1337,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/ads': {
+      id: '/admin/ads'
+      path: '/ads'
+      fullPath: '/admin/ads'
+      preLoaderRoute: typeof AdminAdsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/approvals': {
@@ -1912,6 +1931,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteRouteChildren {
+  AdminAdsRoute: typeof AdminAdsRoute
   AdminApprovalsRoute: typeof AdminApprovalsRoute
   AdminBoostsRoute: typeof AdminBoostsRoute
   AdminContentRoute: typeof AdminContentRoute
@@ -1932,6 +1952,7 @@ interface AdminRouteRouteChildren {
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminAdsRoute: AdminAdsRoute,
   AdminApprovalsRoute: AdminApprovalsRoute,
   AdminBoostsRoute: AdminBoostsRoute,
   AdminContentRoute: AdminContentRoute,

@@ -58,3 +58,11 @@ describe("the terms", () => {
     expect(JSON.stringify(sections)).not.toContain("ec.europa.eu/consumers/odr");
   });
 });
+
+it("shows an advert of a partner only with its label and its price", () => {
+  const card = read("src/components/ads/ad-card.tsx");
+  expect(card).toContain('t("ads.label")');
+  expect(card).toContain("{advertiser}");
+  expect(card).toContain("t(`ads.${kind}`)");
+  expect(card).toContain('rel="sponsored');
+});

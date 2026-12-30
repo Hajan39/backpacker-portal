@@ -2138,5 +2138,11 @@
     "show": "Show under my articles",
     "hide": "Hide under my articles",
     "edit": "Edit links"
+  },
+  "ads": {
+    "label": "Advert",
+    "commission": "We may get a commission if you buy through this link.",
+    "paid": "The advertiser pays for this place.",
+    "own": "This is our own project."
   }
 }

@@ -41,6 +41,17 @@ const message = async (query: PromiseLike<{ error: unknown }>) =>
 const seenByGuests = async (table: string, id: string) =>
   (await must(anonymous().from(table).select("id").eq("id", id))).length;
 
+const AD = {
+  p_advertiser: "Me",
+  p_kind: "paid",
+  p_place: "jobs",
+  p_category: null,
+  p_country: null,
+  p_url: "https://partner.example",
+  p_texts: { en: { title: "T", text: "T", button: "B" } },
+  p_starts_on: "2026-01-01",
+  p_ends_on: null,
+};
 /** Every function of the administration with arguments that would work. */
 const calls = (them: string, id: string): [string, object][] => [
   ["admin_overview", {}],
@@ -61,6 +72,9 @@ const calls = (them: string, id: string): [string, object][] => [
   ["run_admin_schedule", {}],
   ["admin_waiting_posts", {}],
   ["admin_post_signals", {}],
+  ["admin_ads", {}],
+  ["admin_save_ad", AD],
+  ["admin_set_ad", { p_id: id, p_seen: "2026-01-01", p_action: "deleted" }],
   ["admin_faq", {}],
   ["admin_save_faq", { p_texts: { en: { question: "Q", answer: "A" } } }],
   ["admin_set_faq", { p_id: id, p_seen: "2026-01-01", p_action: "deleted" }],
@@ -830,5 +844,41 @@ test("a question is added, published and taken back", async ({ browser }) => {
   expect(await seen()).not.toContain(question);
   await page.goto("/admin/log");
   await expect(page.getByText(`Častý dotaz smazán: ${question}`)).toBeVisible();
+  expectClean(page);
+});
+
+test("an advert is added, published and taken back", async ({ browser }) => {
+  const moderator = await member("Moderator");
+  const partner = `Partner ${moderator.id.slice(0, 8)}`;
+  const page = await signIn(browser, moderator);
+  makeAdmin(moderator.id);
+  await page.goto("/admin/ads");
+  await page.getByRole("button", { name: "Přidat reklamu" }).click();
+  await page.getByLabel(/^Čí je to reklama/).fill(partner);
+  await page.getByLabel("Kde se ukáže").selectOption("guides");
+  await page.getByLabel("Jen u země").selectOption("JP");
+  await page.getByLabel("Odkaz od partnera").fill("https://partner.example/a?ref=1");
+  const english = page.getByRole("group", { name: "angličtina" });
+  await english.getByLabel("Nadpis").fill("Travel insurance");
+  await english.getByLabel("Text", { exact: true }).fill("For a year away.");
+  await english.getByLabel("Tlačítko").fill("See the prices");
+  await page.getByRole("button", { name: "Uložit bez zveřejnění" }).click();
+  const item = page.getByTestId("admin-ad").filter({ hasText: partner });
+  await expect(item).toContainText("Nezveřejněná");
+  const seen = async () =>
+    JSON.stringify(await must(anonymous().from("ads").select("advertiser")));
+  expect(await seen()).not.toContain(partner);
+  await item.getByRole("button", { name: "Zveřejnit" }).click();
+  await expect(item).toContainText("Na webu");
+  await page.goto("/guides/working-holiday-japan");
+  await expect(page.getByTestId("ad")).toContainText(partner);
+  await page.goto("/guides/working-holiday-canada");
+  await expect(page.locator("#tips")).toBeVisible();
+  await expect(page.getByText(partner)).toHaveCount(0);
+  await page.goto("/admin/ads");
+  await item.getByRole("button", { name: "Smazat" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Smazat" }).click();
+  await expect(item).toHaveCount(0);
+  expect(await seen()).not.toContain(partner);
   expectClean(page);
 });

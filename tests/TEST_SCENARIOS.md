@@ -437,6 +437,8 @@ Detail nabídky je veřejný. Importované nabídky se vyřizují externím odka
 - [ ] Navigovat na /faq
 - [ ] Ověřit otázky a odkazy na AI asistenta a kontakt
 - [ ] Ověřit, že /info/help vede na /faq
+- [ ] Zveřejnit reklamu v /admin/ads a ověřit v průvodci i mezi pracemi na
+  telefonu: označení, jméno inzerenta, věta o provizi, odkaz s kódem partnera
 - [ ] Zveřejnit dotaz v /admin/faq a ověřit, že je na /faq za stálými
 - [ ] V /admin/emails změnit text, poslat si zkušební e-mail, uložit a vrátit původní text
 

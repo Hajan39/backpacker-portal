@@ -44,6 +44,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/admin/ads",
+      "destination": "/app.html"
+    },
+    {
       "source": "/admin/content",
       "destination": "/app.html"
     },
