@@ -55,6 +55,25 @@ not replace any of it.
 - Who returns money and how fast. Stripe is where it is done.
 - The whole trial above.
 
+## Highlighted jobs
+
+A job of an employer can be shown in a labelled box above the results of the
+jobs. It is sold by hand, without Stripe:
+
+1. The employer writes. With `VITE_JOB_PROMOTION_OFFER=1` the page with their own
+   jobs offers it and leads to the contact page. Without it nothing is offered.
+2. Agree on the price and the days, send an invoice, wait for the money.
+3. In `/admin/boosts` paste the link of the job, the last day and the number of the
+   invoice. The number stays only in the log.
+
+At most two are shown at once, in random turns, and only those that fit the
+filters of the visitor. The order of the results does not change. A job that ends
+or is taken down is not shown. Jobs imported from other sites cannot be highlighted.
+Before the first one is sold, "Before taking money" above holds as well, and the
+site has to run on a host whose plan allows earning.
+
+The table is `job_promotions`; only `admin_promote_job` writes it.
+
 ## How it works
 
 - `boost_orders` is the payment, `listing_promotions` the promotion. Only the

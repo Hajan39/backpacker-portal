@@ -116,6 +116,8 @@ test("functions for members refuse everybody else", async () => {
     admin_post_signals: {},
     note_story_writing: { p_story: NOBODY, p_pasted: 0 },
     similar_stories: { p_title: "Picking apples" },
+    admin_job_promotions: {},
+    admin_promote_job: { p_job: NOBODY, p_until: "2999-01-01" },
     admin_faq: {},
     admin_save_faq: { p_texts: { en: { question: "Q", answer: "A" } } },
     admin_set_faq: {

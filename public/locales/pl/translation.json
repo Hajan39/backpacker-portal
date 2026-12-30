@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Wyróżnione oferty pracy",
+      "note": "Pracodawca płaci za to miejsce.",
+      "offer": "Chcesz, żeby więcej osób zobaczyło twoją ofertę? Oferujemy płatne wyróżnienie.",
+      "ask": "Napisz do nas"
+    },
     "actions": {
       "apply": "Aplikuj teraz",
       "messageAuthor": "Napisz do autora",

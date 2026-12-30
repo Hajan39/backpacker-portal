@@ -40,6 +40,7 @@ const CARD_COLUMNS =
   "id,title,company,location,country,category,duration,perks,salary,salary_amount,salary_currency,salary_frequency,source,apply_url,created_at,valid_until";
 const PICK_PERKS = ["accommodation", "working_holiday", "no_experience", "ski"];
 const PICK_POOL = 150;
+const PROMOTED_PLACES = 2;
 const MAP_COLUMNS = "id,title,company,location,latitude,longitude";
 
 /** `valid_until` is a `date` column, so send YYYY-MM-DD. */
@@ -181,6 +182,28 @@ export const JobsService = {
       throw new Error(`Failed to fetch jobs: ${error.message}`);
     }
     return pickVaried(data as unknown as Job[], count);
+  },
+
+  /**
+   * Jobs an employer pays for that match the filters, in random turns when
+   * there are more of them than places.
+   */
+  async getPromotedJobs(filters?: JobFilters): Promise<Job[]> {
+    const { data, error } = await applyJobFilters(
+      supabase
+        .from("jobs")
+        // The database gives only the promotions that run today.
+        .select(`${CARD_COLUMNS},job_promotions!inner(ends_on)`),
+      filters
+    );
+    if (error) {
+      throw new Error(`Failed to fetch promoted jobs: ${error.message}`);
+    }
+    return (data as unknown as Job[])
+      .map((job) => ({ job, turn: Math.random() }))
+      .sort((a, b) => a.turn - b.turn)
+      .slice(0, PROMOTED_PLACES)
+      .map(({ job }) => job);
   },
 
   /**

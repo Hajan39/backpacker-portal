@@ -5,6 +5,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AdminPage, ListState } from "@/components/admin/admin-page";
 import { czechTime } from "@/components/admin/admin-texts";
+import { PromotedJobsAdmin } from "@/components/admin/promoted-jobs-admin";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -87,6 +88,8 @@ const BoostsPage: React.FC = () => {
   const others = data.filter((order) => !boostTrouble(order));
   return (
     <AdminPage title="Placené inzeráty">
+      <PromotedJobsAdmin />
+      <h2 className="mb-3 font-semibold text-xl">Zboží přes Stripe</h2>
       <ListState
         empty={data.length === 0}
         query={query}

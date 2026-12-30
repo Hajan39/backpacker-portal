@@ -107,6 +107,10 @@ export const FEATURES: Feature[] = [
   { id: "watches", path: "/me/watches", area: "jobs", icon: Bell, ready: true },
 ];
 
+/** Whether employers read about paid promotion of jobs, see docs/boost.md. */
+export const jobPromotionOffered =
+  import.meta.env.VITE_JOB_PROMOTION_OFFER === "1";
+
 const disabled = new Set(
   (import.meta.env.VITE_DISABLED_FEATURES ?? "")
     .split(",")

@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Empleos destacados",
+      "note": "La empresa paga por este espacio.",
+      "offer": "¿Quieres que más gente vea tu oferta? Ofrecemos la opción de destacarla pagando.",
+      "ask": "Escríbenos"
+    },
     "actions": {
       "apply": "Postular ahora",
       "messageAuthor": "Escribir al autor",

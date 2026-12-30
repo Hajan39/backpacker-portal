@@ -162,6 +162,9 @@ const answers: Record<string, unknown> = {
       updated_at: AT,
     },
   ],
+  admin_job_promotions: [
+    { job_id: OTHER, title: LONG, company: LONG, ends_on: "2999-01-01", on_site: true },
+  ],
   admin_history: [
     {
       id: 1,
@@ -592,6 +595,33 @@ test("added questions are edited, hidden, moved and deleted", async ({
       page.getByRole("dialog").getByRole("button", { name: "Smazat" }).click()
     )
   ).toEqual({ p_id: OTHER, p_seen: AT, p_action: "deleted" });
+});
+
+test("a job is highlighted by its link, and ended", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "ADMIN");
+  await page.goto("/admin/boosts");
+  const item = page.getByTestId("promoted-job");
+  await expect(item).toContainText("na webu");
+  const link = page.getByLabel("Odkaz na nabídku práce");
+  const send = page.getByRole("button", { name: "Zvýraznit", exact: true });
+  await link.fill("https://www.backpackerportal.com/marketplace/jobs");
+  await expect(page.getByRole("alert")).toContainText("není žádná nabídka");
+  await expect(send).toBeDisabled();
+  await link.fill(`https://www.backpackerportal.com/marketplace/jobs/${OTHER}?a=1`);
+  await page.getByLabel("Poslední den").fill("2999-01-01");
+  await page.getByLabel("Číslo faktury (do historie)").fill("2026-001");
+  expect(await problems(page)).toEqual([]);
+  const sent = page.waitForRequest("**/rpc/admin_promote_job");
+  await send.click();
+  expect((await sent).postDataJSON()).toEqual({
+    p_job: OTHER,
+    p_until: "2999-01-01",
+    p_note: "2026-001",
+  });
+  const ended = page.waitForRequest("**/rpc/admin_promote_job");
+  await item.getByRole("button", { name: "Ukončit zvýraznění" }).click();
+  expect((await ended).postDataJSON()).toEqual({ p_job: OTHER, p_until: null });
 });
 
 test("an e-mail is changed, tried out and put back", async ({ page }) => {
