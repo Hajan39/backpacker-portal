@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import type L from "leaflet";
 import { Package } from "lucide-react";
 import {
@@ -22,7 +22,6 @@ import {
   InfiniteScrollGrid,
 } from "@/components/common/infinite-scroll-container";
 import { ResultsGrid } from "@/components/common/results-grid";
-import { AreaLinks } from "@/components/layout/area-links";
 import { requestAuth } from "@/components/layout/auth-events";
 import { MainPageLayout } from "@/components/layouts/main-page-layout";
 import { ListingCard } from "@/components/listings/listing-card";
@@ -33,7 +32,6 @@ import {
 import { SEOHead } from "@/components/seo/seo-head";
 import { MarketplacePageSEO } from "@/components/seo/seo-wrapper";
 import { NextSteps } from "@/components/start/next-steps";
-import { Segmented, SegmentedItem } from "@/components/ui/segmented";
 import { WatchButton } from "@/components/watches/watch-button";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useActiveFilters } from "@/hooks/use-active-filters";
@@ -426,33 +424,6 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
             />
           )
         }
-        beforeSearch={
-          <>
-            <AreaLinks area="market" />
-            {isFeatureEnabled("rentals") && (
-              <Segmented asChild className="mb-3 flex w-full sm:max-w-xs">
-                <nav aria-label={title}>
-                  <SegmentedItem asChild className="flex-1">
-                    <Link
-                      aria-current={forRent ? undefined : "page"}
-                      to="/marketplace/listings"
-                    >
-                      {t("listings.rental.buy", "Buy")}
-                    </Link>
-                  </SegmentedItem>
-                  <SegmentedItem asChild className="flex-1">
-                    <Link
-                      aria-current={forRent ? "page" : undefined}
-                      to="/marketplace/rentals"
-                    >
-                      {t("listings.rental.rent", "Borrow")}
-                    </Link>
-                  </SegmentedItem>
-                </nav>
-              </Segmented>
-            )}
-          </>
-        }
         createButton={createButton}
         error={isError ? t("error.loadFailed") : undefined}
         filtersContent={filtersContent}
@@ -557,7 +528,8 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
               <ResultsGrid>
                 {visibleListings.length > 0 ? (
                   visibleListings.map((listing) => (
-                    // biome-ignore lint/a11y/useSemanticElements: interactive card selection requires role="button"
+                    // biome-ignore lint/a11y/noStaticElementInteractions: only shows the pin of the card under the pointer, the card itself is a link
+                    // biome-ignore lint/a11y/noNoninteractiveElementInteractions: as above, nothing here is pressed
                     <div
                       className={
                         selectedListingId === listing.id
@@ -565,14 +537,8 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
                           : ""
                       }
                       key={listing.id}
-                      onClick={() => setSelectedListingId(listing.id)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          setSelectedListingId(listing.id);
-                        }
-                      }}
-                      role="button"
-                      tabIndex={0}
+                      onFocus={() => setSelectedListingId(listing.id)}
+                      onMouseEnter={() => setSelectedListingId(listing.id)}
                     >
                       <ListingCard listing={listing} showActions={false} />
                     </div>

@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "¿Qué idiomas admiten?",
-        "answer": "El sitio está disponible en 16 idiomas. El inglés y el checo los escribimos nosotros; los demás son traducciones automáticas, así que avísanos si algo suena mal."
+        "answer": "El sitio está disponible en 16 idiomas. Avísanos si algo suena mal."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "Todos los trabajos",
       "applyExternal": "Postular a este trabajo",
       "applyExternalHint": "Abre la oferta original en {{host}}",
-      "ownJob": "Esta es tu oferta de trabajo.",
       "signInToApply": "Inicia sesión para postular",
       "signInToApplyHint": "Este trabajo lo publicó un miembro. Con una cuenta gratuita puedes postular y enviarle mensajes.",
       "createAccount": "Crear una cuenta",
@@ -830,8 +829,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "Elige el idioma de la interfaz.",
-    "machineTranslated": "Traducción automática"
+    "dialogDescription": "Elige el idioma de la interfaz."
   },
   "listings": {
     "card": {
@@ -1021,7 +1019,6 @@
       "sellerLabel": "Vendedor",
       "offeredOn": "Ofertado el",
       "yourMessage": "Tu mensaje",
-      "viewListing": "Ver anuncio",
       "yourOffer": "Tu oferta",
       "status": {
         "cancelled": "Cancelada",
@@ -1501,9 +1498,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "Eliminar plan",
       "edit": "Editar plan",
-      "view": "Ver detalles",
       "create": "Crear plan"
     },
     "basics": {
@@ -1964,6 +1959,20 @@
     "questions": "Preguntas y respuestas",
     "stories": "Historias de viaje"
   },
+  "areaTabs": {
+    "plans": "Planes",
+    "nearby": "Cerca",
+    "rides": "Coche compartido",
+    "stays": "Alojamiento",
+    "stories": "Historias",
+    "safety": "Seguridad",
+    "employers": "Empresas",
+    "watches": "Alertas",
+    "carsale": "Vender coche",
+    "questions": "Preguntas",
+    "budget": "Presupuesto",
+    "checklist": "Antes de ir"
+  },
   "blockedAccount": {
     "forever": "Tu cuenta está bloqueada.",
     "until": "Tu cuenta está bloqueada hasta el {{date}}.",
@@ -1997,5 +2006,11 @@
     "commission": "Si compras a través de este enlace, podemos recibir una comisión.",
     "paid": "El anunciante paga por este espacio.",
     "own": "Es un proyecto nuestro."
+  },
+  "owner": {
+    "yours": "Esto es tuyo.",
+    "asOthers": "Abajo está lo que ven los demás. Los botones para ellos no funcionan en tu caso.",
+    "hidden": "Ahora los demás no lo encuentran. Abajo está cómo se vería.",
+    "view": "Ver como los demás"
   }
 }

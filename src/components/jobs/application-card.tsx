@@ -2,10 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { FileText, User } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { cn } from "@/lib/utils";
 import type { ApplicationStatus, ApplicationWithDetails } from "@/types/jobs";
 
 const HTTP_URL = /^https?:\/\//i;
@@ -51,14 +56,19 @@ export function ApplicationCard({
     Boolean(onUpdateStatus || onWithdraw);
 
   return (
-    <Card className="gap-0 p-4">
+    <Card
+      className={cn(
+        "gap-0 p-4",
+        showJob && application.job && clickableCardClass
+      )}
+    >
       {/* Header */}
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
           {showJob && application.job && (
             <div className="mb-2">
               <Link
-                className="font-semibold text-lg hover:text-primary"
+                className={cn("font-semibold text-lg", cardLinkClass)}
                 params={{ jobId: application.job_id }}
                 to="/marketplace/jobs/$jobId"
               >
@@ -72,7 +82,7 @@ export function ApplicationCard({
 
           {showApplicant && application.applicant && (
             <Link
-              className="flex items-center gap-2 hover:text-primary"
+              className="relative z-10 flex items-center gap-2 hover:text-primary"
               params={{ uid: application.applicant_id }}
               to="/users/$uid"
             >
@@ -130,7 +140,7 @@ export function ApplicationCard({
       {application.resume_url && HTTP_URL.test(application.resume_url) && (
         <div className="mb-3">
           <a
-            className="inline-flex min-h-11 items-center gap-1.5 text-primary text-sm hover:underline"
+            className="relative z-10 inline-flex min-h-11 items-center gap-1.5 text-primary text-sm hover:underline"
             href={application.resume_url}
             rel="noopener noreferrer"
             target="_blank"
@@ -156,7 +166,7 @@ export function ApplicationCard({
 
       {/* Actions */}
       {canAct && (
-        <div className="mt-3 flex gap-2 border-t pt-3">
+        <div className="relative z-10 mt-3 flex gap-2 border-t pt-3">
           {onUpdateStatus && (
             <>
               <Button

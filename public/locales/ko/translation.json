@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "어떤 언어를 지원하나요?",
-        "answer": "이 사이트는 16개 언어로 제공돼요. 영어와 체코어는 직접 작성하고, 나머지 언어는 기계 번역이에요. 어색한 표현이 있으면 알려 주세요."
+        "answer": "이 사이트는 16개 언어로 제공돼요. 어색한 표현이 있으면 알려 주세요."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "모든 일자리",
       "applyExternal": "이 일자리에 지원",
       "applyExternalHint": "{{host}}의 원본 공고가 열려요",
-      "ownJob": "내가 올린 채용 공고예요.",
       "signInToApply": "로그인하고 지원",
       "signInToApplyHint": "회원이 올린 일자리예요. 무료 계정이 있으면 지원하고 메시지를 보낼 수 있어요.",
       "createAccount": "계정 만들기",
@@ -828,8 +827,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "화면에 표시할 언어를 선택하세요.",
-    "machineTranslated": "기계 번역"
+    "dialogDescription": "화면에 표시할 언어를 선택하세요."
   },
   "listings": {
     "card": {
@@ -1019,7 +1017,6 @@
       "sellerLabel": "판매자",
       "offeredOn": "제안일",
       "yourMessage": "내 메시지",
-      "viewListing": "상품 보기",
       "yourOffer": "내 제안",
       "status": {
         "cancelled": "취소됨",
@@ -1255,9 +1252,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "계획 삭제",
       "edit": "계획 편집",
-      "view": "자세히 보기",
       "create": "계획 만들기"
     },
     "basics": {
@@ -1717,6 +1712,20 @@
     "questions": "질문과 답변",
     "stories": "여행 이야기"
   },
+  "areaTabs": {
+    "plans": "여행 계획",
+    "nearby": "근처",
+    "rides": "카풀",
+    "stays": "숙소",
+    "stories": "이야기",
+    "safety": "안전",
+    "employers": "고용주",
+    "watches": "저장 검색",
+    "carsale": "차 거래",
+    "questions": "질문",
+    "budget": "예산",
+    "checklist": "준비 목록"
+  },
   "blockedAccount": {
     "forever": "계정이 차단되었습니다.",
     "until": "계정이 {{date}}까지 차단되었습니다.",
@@ -1750,5 +1759,11 @@
     "commission": "이 링크로 구매하면 저희가 수수료를 받을 수 있어요.",
     "paid": "광고주가 이 자리에 비용을 냅니다.",
     "own": "저희가 직접 운영하는 프로젝트예요."
+  },
+  "owner": {
+    "yours": "내가 올린 글이에요.",
+    "asOthers": "아래는 다른 사람에게 보이는 모습이에요. 다른 사람을 위한 버튼은 나에게는 작동하지 않아요.",
+    "hidden": "지금은 다른 사람이 찾을 수 없어요. 아래는 공개되면 보일 모습이에요.",
+    "view": "다른 사람에게 보이는 모습"
   }
 }

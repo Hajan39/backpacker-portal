@@ -16,9 +16,6 @@ type LanguageModalProps = {
   onCloseAutoFocus?: (event: Event) => void;
 };
 
-/** Written by people; every other language is machine-translated. */
-const HUMAN_LANGUAGES = new Set(["en", "cs"]);
-
 type Language = {
   code: string;
   name: string;
@@ -176,11 +173,6 @@ const LanguageModal: React.FC<LanguageModalProps> = ({
                   <span className="block text-muted-foreground text-sm">
                     {language.name}
                   </span>
-                  {!HUMAN_LANGUAGES.has(language.code) && (
-                    <span className="block text-warning text-xs">
-                      {t("languages.machineTranslated", "Machine translated")}
-                    </span>
-                  )}
                 </span>
                 {currentLanguage === language.code && (
                   <span className="h-2 w-2 rounded-full bg-primary" />

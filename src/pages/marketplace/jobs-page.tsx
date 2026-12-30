@@ -20,7 +20,6 @@ import {
 import { categoryLabel } from "@/components/jobs/labels";
 import { PromotedJobs } from "@/components/jobs/promoted-jobs";
 import { SourceCredits } from "@/components/jobs/source-credits";
-import { AreaLinks } from "@/components/layout/area-links";
 import { JobsPageSEO } from "@/components/seo/seo-wrapper";
 import { Segmented, SegmentedItem } from "@/components/ui/segmented";
 import { Sheet } from "@/components/ui/sheet";
@@ -157,8 +156,6 @@ const JobsPage: React.FC = () => {
               </Link>
             )}
           </div>
-
-          <AreaLinks area="jobs" />
 
           <div className="flex gap-2">
             <div className="min-w-0 flex-1">

@@ -1,8 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import {
+  CardArrow,
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { localToday } from "@/services/rentals/rental-days";
 import {
   getMyRentals,
@@ -19,27 +26,34 @@ function RentalCard({ rental, userId }: { rental: Rental; userId: string }) {
   const otherId = lending ? rental.borrower_id : rental.owner_id;
   const other = usePerson(otherId);
   return (
-    <li
-      className="space-y-1 rounded-2xl border border-border bg-card p-4"
-      data-testid="rental-card"
-    >
-      <Link
-        className="inline-flex min-h-11 items-center break-words font-semibold text-lg text-primary underline underline-offset-2"
-        params={{ rentalId: rental.id }}
-        to="/me/rentals/$rentalId"
+    <li>
+      <Card
+        className={cn("h-full gap-1 p-4", clickableCardClass)}
+        data-testid="rental-card"
       >
-        {rental.title}
-      </Link>
-      <p className="text-foreground">{texts.days(rental)}</p>
-      <p className="text-foreground">
-        {t(lending ? "detail.borrower" : "detail.owner")}:{" "}
-        {otherId === null
-          ? t("detail.gone")
-          : other?.display_name || other?.name || "…"}
-      </p>
-      <p>
-        <StatusText rental={rental} />
-      </p>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="wrap-anywhere font-semibold text-foreground text-lg">
+            <Link
+              className={cardLinkClass}
+              params={{ rentalId: rental.id }}
+              to="/me/rentals/$rentalId"
+            >
+              {rental.title}
+            </Link>
+          </h3>
+          <CardArrow />
+        </div>
+        <p className="text-foreground">{texts.days(rental)}</p>
+        <p className="text-foreground">
+          {t(lending ? "detail.borrower" : "detail.owner")}:{" "}
+          {otherId === null
+            ? t("detail.gone")
+            : other?.display_name || other?.name || "…"}
+        </p>
+        <p>
+          <StatusText rental={rental} />
+        </p>
+      </Card>
     </li>
   );
 }

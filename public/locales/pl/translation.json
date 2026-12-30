@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "Jakie języki obsługujecie?",
-        "answer": "Strona jest dostępna w 16 językach. Angielski i czeski piszemy sami, pozostałe języki są tłumaczone maszynowo, więc daj znać, jeśli coś brzmi źle."
+        "answer": "Strona jest dostępna w 16 językach. Daj znać, jeśli coś brzmi źle."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "Wszystkie oferty",
       "applyExternal": "Aplikuj na tę ofertę",
       "applyExternalHint": "Otwiera oryginalne ogłoszenie na {{host}}",
-      "ownJob": "To Twoja oferta pracy.",
       "signInToApply": "Zaloguj się, aby aplikować",
       "signInToApplyHint": "Tę ofertę dodał członek społeczności. Z darmowym kontem możesz aplikować i wysłać mu wiadomość.",
       "createAccount": "Załóż konto",
@@ -832,8 +831,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "Wybierz język interfejsu.",
-    "machineTranslated": "Tłumaczenie maszynowe"
+    "dialogDescription": "Wybierz język interfejsu."
   },
   "listings": {
     "card": {
@@ -1023,7 +1021,6 @@
       "sellerLabel": "Sprzedający",
       "offeredOn": "Data oferty",
       "yourMessage": "Twoja wiadomość",
-      "viewListing": "Zobacz ogłoszenie",
       "yourOffer": "Twoja oferta",
       "status": {
         "cancelled": "Anulowana",
@@ -1259,9 +1256,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "Usuń plan",
       "edit": "Edytuj plan",
-      "view": "Zobacz szczegóły",
       "create": "Utwórz plan"
     },
     "basics": {
@@ -1724,6 +1719,20 @@
     "questions": "Pytania i odpowiedzi",
     "stories": "Historie podróży"
   },
+  "areaTabs": {
+    "plans": "Plany",
+    "nearby": "W pobliżu",
+    "rides": "Przejazdy",
+    "stays": "Noclegi",
+    "stories": "Historie",
+    "safety": "Bezpiecznie",
+    "employers": "Pracodawcy",
+    "watches": "Alerty",
+    "carsale": "Sprzedaż auta",
+    "questions": "Pytania",
+    "budget": "Budżet",
+    "checklist": "Przed wyjazdem"
+  },
   "blockedAccount": {
     "forever": "Twoje konto jest zablokowane.",
     "until": "Twoje konto jest zablokowane do {{date}}.",
@@ -1757,5 +1766,11 @@
     "commission": "Jeśli kupisz coś przez ten link, możemy dostać prowizję.",
     "paid": "Reklamodawca płaci za to miejsce.",
     "own": "To nasz własny projekt."
+  },
+  "owner": {
+    "yours": "To jest twoje.",
+    "asOthers": "Poniżej jest to, co widzą inni. Przyciski dla nich u ciebie nic nie robią.",
+    "hidden": "Inni teraz tego nie znajdą. Poniżej jest, jak by to wyglądało.",
+    "view": "Zobacz, jak widzą to inni"
   }
 }

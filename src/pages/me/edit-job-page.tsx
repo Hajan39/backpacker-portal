@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorMessage } from "@/components/common/error-message";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { ViewAsOthers } from "@/components/common/owner-bar";
 import { PageLayout } from "@/components/common/page-layout";
 import { JobForm, jobToFormData } from "@/components/forms/jobs/job-form";
 import { ApplicationsList } from "@/components/jobs/applications-list";
@@ -240,15 +241,20 @@ const EditJobPage: React.FC = () => {
   return (
     <CreateJobPageSEO title="Edit Job Offer">
       <PageLayout maxWidth="lg" title={t("jobs.edit.title", "Edit Job Offer")}>
-        {/* Back Button */}
-        <Button
-          className="-mt-3 -ml-4 mb-2 flex items-center gap-2"
-          onClick={() => navigate({ to: "/me/jobs" })}
-          variant="ghost"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {t("commandPalette.myJobs", "My jobs")}
-        </Button>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <Button
+            className="-ml-4 flex items-center gap-2"
+            onClick={() => navigate({ to: "/me/jobs" })}
+            variant="ghost"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {t("commandPalette.myJobs", "My jobs")}
+          </Button>
+          <ViewAsOthers
+            params={{ jobId: job.id }}
+            to="/marketplace/jobs/$jobId"
+          />
+        </div>
 
         {/* Form */}
         <JobForm

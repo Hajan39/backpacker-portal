@@ -3,6 +3,11 @@ import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { MessageCircleQuestion } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  CardArrow,
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { EmptyState } from "@/components/common/empty-state";
 import { FilterInput } from "@/components/common/filter-input";
 import { FilterSelect } from "@/components/common/filter-select";
@@ -16,6 +21,7 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useCountries } from "@/hooks/use-location-data";
+import { cn } from "@/lib/utils";
 import {
   listQuestions,
   PAGE_SIZE,
@@ -159,19 +165,25 @@ const QuestionsPage: React.FC = () => {
       <ul className="space-y-3">
         {data?.questions.map((question) => (
           <li key={question.id}>
-            <Card className="gap-2 p-5" data-testid="question">
-              <h2
-                className="wrap-anywhere font-semibold text-lg"
-                lang={question.language}
-              >
-                <Link
-                  className="text-foreground underline-offset-2 hover:underline"
-                  params={{ id: question.id }}
-                  to="/questions/$id"
+            <Card
+              className={cn("gap-2 p-4 sm:p-5", clickableCardClass)}
+              data-testid="question"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <h2
+                  className="wrap-anywhere font-semibold text-lg"
+                  lang={question.language}
                 >
-                  {question.title}
-                </Link>
-              </h2>
+                  <Link
+                    className={cn("text-foreground", cardLinkClass)}
+                    params={{ id: question.id }}
+                    to="/questions/$id"
+                  >
+                    {question.title}
+                  </Link>
+                </h2>
+                <CardArrow />
+              </div>
               <QuestionFacts question={question} />
               <p className="font-medium text-foreground text-sm">
                 {t("answers", { count: question.answer_count })}

@@ -1,7 +1,15 @@
 import { Link } from "@tanstack/react-router";
+import { Pencil } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+  CardArrow,
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import type { StayPerk, StayPlace } from "@/services/stays/stay-form";
 import type { Stay } from "@/services/stays/stays-service";
 import { countryName } from "@/utils/country-names";
@@ -102,14 +110,20 @@ export function StayCard({ stay, mine }: { stay: Stay; mine?: boolean }) {
   const { t, i18n } = useTranslation("stays");
   return (
     <li>
-      <Card className="h-full gap-2 p-4 sm:p-5" data-testid="stay">
-        <p className="font-medium text-primary text-sm">
-          {t(stay.kind === "work" ? "kinds.work" : "kinds.free")}
-          {mine && !isOnSite(stay) && ` · ${t("ended")}`}
-        </p>
+      <Card
+        className={cn("h-full gap-2 p-4 sm:p-5", clickableCardClass)}
+        data-testid="stay"
+      >
+        <div className="flex items-start justify-between gap-2">
+          <p className="font-medium text-primary text-sm">
+            {t(stay.kind === "work" ? "kinds.work" : "kinds.free")}
+            {mine && !isOnSite(stay) && ` · ${t("ended")}`}
+          </p>
+          <CardArrow />
+        </div>
         <h3 className="wrap-anywhere font-semibold text-lg">
           <Link
-            className="text-foreground underline-offset-2 hover:underline"
+            className={cn("text-foreground", cardLinkClass)}
             params={{ stayId: stay.id }}
             to="/stays/$stayId"
           >
@@ -126,6 +140,14 @@ export function StayCard({ stay, mine }: { stay: Stay; mine?: boolean }) {
           </p>
         )}
         <StayPerks perks={stay.perks} />
+        {mine && (
+          <Button asChild className="relative z-10 mt-auto" variant="outline">
+            <Link params={{ stayId: stay.id }} to="/stays/$stayId/edit">
+              <Pencil aria-hidden="true" className="mr-2 size-4" />
+              {t("edit")}
+            </Link>
+          </Button>
+        )}
       </Card>
     </li>
   );
