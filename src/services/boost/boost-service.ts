@@ -11,6 +11,15 @@ export type AvailableOffer = {
   days: number;
   vat: "included" | "none";
 };
+/** The price for the signed-in member, with a discount if there is one. */
+export type BoostQuote = AvailableOffer & {
+  full_amount: number;
+  percent: number;
+  /** False when the code is not one this member can use. */
+  code_ok: boolean;
+  /** Somebody who has a code can use it. */
+  codes: boolean;
+};
 type BoostOffer = (
   | { available: false }
   | (AvailableOffer & { available: true })
@@ -60,7 +69,9 @@ async function loadOffer(): Promise<BoostOffer> {
     : { available: false };
 }
 
-async function ask(body: object): Promise<{ url?: string; payment?: string }> {
+async function ask<T = { url?: string; payment?: string }>(
+  body: object
+): Promise<T> {
   const { data } = await supabase.auth.getSession();
   const response = await fetch("/api/boost", {
     method: "POST",
@@ -77,9 +88,20 @@ async function ask(body: object): Promise<{ url?: string; payment?: string }> {
   return answer;
 }
 
-/** The address of Stripe where the owner pays. */
-export async function startBoost(kind: BoostKind, id: string): Promise<string> {
-  const { url } = await ask({ [kind]: id, agreed: true });
+type Item = { kind: BoostKind; id: string; code?: string };
+
+export const quoteBoost = ({ kind, id, code }: Item): Promise<BoostQuote> =>
+  ask<BoostQuote>({ [kind]: id, code, quote: true });
+
+/**
+ * Where the owner goes to pay the price they saw, or back here when it costs
+ * nothing.
+ */
+export async function startBoost(
+  { kind, id, code }: Item,
+  amount: number
+): Promise<string> {
+  const { url } = await ask({ [kind]: id, code, amount, agreed: true });
   if (!url) {
     throw new BoostRefusal("failed");
   }
@@ -163,6 +185,8 @@ export function boostTrouble(
   }
   if (
     order.payment === "paid" &&
+    // What was free never went to Stripe.
+    order.amount > 0 &&
     order.boost_events?.length === 0 &&
     age > HOUR
   ) {

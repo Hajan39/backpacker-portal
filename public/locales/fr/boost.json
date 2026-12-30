@@ -39,5 +39,11 @@
     "end": "Si l'offre expire ou si tu la supprimes avant, la mise en avant s'arrête et le reste n'est pas remboursé.",
     "not_for_sale": "Seule une offre visible sur le site en ce moment peut être mise en avant.",
     "already_promoted": "Cette offre est déjà mise en avant."
-  }
+  },
+  "discount": "Réduction de {{percent}} %",
+  "code": "Code de réduction",
+  "useCode": "Appliquer",
+  "bad_code": "Ce code n'est pas valable.",
+  "payFree": "Mettre en avant gratuitement",
+  "price_changed": "Le prix a changé. Vérifie-le et réessaie."
 }

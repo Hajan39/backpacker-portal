@@ -18,7 +18,9 @@ and paths named in these files exist.
 ## The project
 
 A job board, marketplace and community for backpackers, at
-<https://www.backpackerportal.com>. The browser app talks to Supabase directly, so
+<https://www.backpackerportal.com>. **Every feature is free.** What is paid may only
+add something on top, such as a highlighted place, and never takes away, limits or
+hides what is free today. The browser app talks to Supabase directly, so
 row level security in the database is what protects the data. Server pages, mail
 and webhooks run on Vercel. [README.md](README.md) describes setup, environment
 variables, deployment, scheduled jobs and backups.

@@ -89,7 +89,24 @@ test("an employer pays for a job after reading the conditions", async ({
       const offer = { test: false, amount: 99_000, currency: "CZK", days: 30, vat: "none" };
       return route.fulfill({ json: { available: false, job: offer } });
     }
-    bought.push(route.request().postDataJSON());
+    const body = route.request().postDataJSON();
+    if (body.quote) {
+      const half = body.code === "START";
+      return route.fulfill({
+        json: {
+          test: false,
+          amount: half ? 49_500 : 99_000,
+          full_amount: 99_000,
+          percent: half ? 50 : 0,
+          currency: "CZK",
+          days: 30,
+          vat: "none",
+          code_ok: half || !body.code,
+          codes: true,
+        },
+      });
+    }
+    bought.push(body);
     return route.fulfill({ status: 409, json: { error: "already_promoted" } });
   });
   await page.goto("/me/jobs");
@@ -99,9 +116,18 @@ test("an employer pays for a job after reading the conditions", async ({
   await expect(page.getByText("for 30 days in a separate box above the job results")).toBeVisible();
   const pay = page.getByRole("button", { name: "Pay CZK 990.00" });
   await expect(pay).toBeDisabled();
+  const code = page.getByLabel("Discount code");
+  await code.fill("WRONG");
+  await page.getByRole("button", { name: "Apply" }).click();
+  await expect(page.getByRole("alert")).toHaveText("This code is not valid.");
+  await expect(pay).toBeVisible();
+  await code.fill("START");
+  await page.getByRole("button", { name: "Apply" }).click();
+  await expect(page.getByText("Discount 50%")).toBeVisible();
+  await expect(page.getByRole("alert")).toHaveCount(0);
   await page.getByRole("checkbox").check();
   expect(await problems(page)).toEqual([]);
-  await pay.click();
+  await page.getByRole("button", { name: "Pay CZK 495.00" }).click();
   await expect(page.getByRole("alert")).toHaveText("This job is already promoted.");
-  expect(bought).toEqual([{ job: job.id, agreed: true }]);
+  expect(bought).toEqual([{ job: job.id, code: "START", amount: 49_500, agreed: true }]);
 });

@@ -162,6 +162,7 @@ const answers: Record<string, unknown> = {
       updated_at: AT,
     },
   ],
+  admin_boost_discounts: [],
   admin_job_promotions: [
     { job_id: OTHER, title: LONG, company: LONG, ends_on: "2999-01-01", on_site: true },
   ],
@@ -640,6 +641,69 @@ test("a job is highlighted by its link, and ended", async ({ page }) => {
   const ended = page.waitForRequest("**/rpc/admin_promote_job");
   await item.getByRole("button", { name: "Ukončit zvýraznění" }).click();
   expect((await ended).postDataJSON()).toEqual({ p_job: OTHER, p_until: null });
+});
+
+test("prices and discounts are set in the administration", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "ADMIN");
+  const price = {
+    kind: "job",
+    amount: 99_000,
+    currency: "CZK",
+    days: 30,
+    on_sale: false,
+    updated_at: AT,
+  };
+  await page.route("**/rest/v1/boost_prices?*", (route) =>
+    route.fulfill({ json: [price] })
+  );
+  const discount = { percent: 50, kind: null, ends_on: null, ended_at: null };
+  await page.route("**/rpc/admin_boost_discounts", (route) =>
+    route.fulfill({
+      json: [
+        { ...discount, id: OTHER, code: null, people: 40, used: 12 },
+        { ...discount, id: "used", code: "START", people: 5, used: 5 },
+      ],
+    })
+  );
+  await page.goto("/admin/boosts");
+  const form = page.getByTestId("boost-price");
+  await form.getByLabel("Cena", { exact: true }).fill("zdarma");
+  await expect(form.getByRole("button", { name: "Uložit cenu" })).toBeDisabled();
+  await form.getByLabel("Cena", { exact: true }).fill("490,50");
+  await form.getByRole("switch").click();
+  const saved = page.waitForRequest("**/rpc/admin_save_boost_price");
+  await form.getByRole("button", { name: "Uložit cenu" }).click();
+  expect((await saved).postDataJSON()).toEqual({
+    p_kind: "job",
+    p_amount: 49_050,
+    p_currency: "CZK",
+    p_days: 30,
+    p_on_sale: true,
+    p_seen: AT,
+  });
+
+  const items = page.getByTestId("boost-discount");
+  await expect(items.first()).toContainText("50 %, pro všechny");
+  await expect(items.first()).toContainText("využito 12 z 40");
+  await expect(items.last()).toContainText("kód START");
+  await expect(items.last()).toContainText("Skončila.");
+  await page.getByLabel("Sleva v %").fill("100");
+  await page.getByLabel("Jen pro prvních").fill("40");
+  await page.getByLabel("Kód (prázdné").fill("leto-2027");
+  expect(await problems(page)).toEqual([]);
+  const added = page.waitForRequest("**/rpc/admin_add_boost_discount");
+  await page.getByRole("button", { name: "Přidat slevu" }).click();
+  expect((await added).postDataJSON()).toEqual({
+    p_percent: 100,
+    p_code: "LETO-2027",
+    p_kind: null,
+    p_people: 40,
+    p_ends_on: null,
+  });
+  const ended = page.waitForRequest("**/rpc/admin_end_boost_discount");
+  await items.first().getByRole("button", { name: "Ukončit slevu" }).click();
+  expect((await ended).postDataJSON()).toEqual({ p_id: OTHER });
 });
 
 test("an advert is checked before it is saved", async ({ page }) => {

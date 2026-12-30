@@ -47,6 +47,9 @@ const ACTIONS: Record<string, string> = {
   ad_published: "Reklama zveřejněna",
   ad_hidden: "Reklama skryta",
   ad_deleted: "Reklama smazána",
+  boost_price_saved: "Cena zvýraznění uložena",
+  boost_discount_added: "Sleva přidána",
+  boost_discount_ended: "Sleva ukončena",
   mail_saved: "Text e-mailu uložen",
   mail_test: "Zkušební e-mail",
 };

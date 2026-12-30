@@ -39,5 +39,11 @@
     "end": "If the job expires or you delete it earlier, the promotion ends and the rest is not paid back.",
     "not_for_sale": "Only a job that visitors can see now can be promoted.",
     "already_promoted": "This job is already promoted."
-  }
+  },
+  "discount": "Discount {{percent}}%",
+  "code": "Discount code",
+  "useCode": "Apply",
+  "bad_code": "This code is not valid.",
+  "payFree": "Promote for free",
+  "price_changed": "The price has changed. Check it and try again."
 }

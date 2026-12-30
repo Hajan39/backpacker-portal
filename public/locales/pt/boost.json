@@ -39,5 +39,11 @@
     "end": "Se a vaga expirar ou você a excluir antes, o destaque termina e o restante não é devolvido.",
     "not_for_sale": "Só uma vaga que está visível no site agora pode ser destacada.",
     "already_promoted": "Esta vaga já está em destaque."
-  }
+  },
+  "discount": "{{percent}}% de desconto",
+  "code": "Código de desconto",
+  "useCode": "Aplicar",
+  "bad_code": "Este código não é válido.",
+  "payFree": "Destacar grátis",
+  "price_changed": "O preço mudou. Confira e tente de novo."
 }

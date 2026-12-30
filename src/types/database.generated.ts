@@ -225,6 +225,40 @@ export type Database = {
           },
         ];
       };
+      boost_discounts: {
+        Row: {
+          code: string | null;
+          created_at: string;
+          ended_at: string | null;
+          ends_on: string | null;
+          id: string;
+          kind: string | null;
+          people: number | null;
+          percent: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          code?: string | null;
+          created_at?: string;
+          ended_at?: string | null;
+          ends_on?: string | null;
+          id?: string;
+          kind?: string | null;
+          people?: number | null;
+          percent: number;
+        };
+        Update: {
+          code?: string | null;
+          created_at?: string;
+          ended_at?: string | null;
+          ends_on?: string | null;
+          id?: string;
+          kind?: string | null;
+          people?: number | null;
+          percent?: number;
+        };
+        Relationships: [];
+      };
       boost_events: {
         Row: {
           created_at: string;
@@ -264,6 +298,8 @@ export type Database = {
           created_at: string;
           currency: string;
           days: number;
+          discount_id: string | null;
+          full_amount: number | null;
           id: string;
           job_id: string | null;
           kind: string;
@@ -285,6 +321,8 @@ export type Database = {
           created_at?: string;
           currency: string;
           days: number;
+          discount_id?: string | null;
+          full_amount?: number | null;
           id?: string;
           job_id?: string | null;
           kind?: string;
@@ -305,6 +343,8 @@ export type Database = {
           created_at?: string;
           currency?: string;
           days?: number;
+          discount_id?: string | null;
+          full_amount?: number | null;
           id?: string;
           job_id?: string | null;
           kind?: string;
@@ -321,6 +361,13 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: "boost_orders_discount_id_fkey";
+            columns: ["discount_id"];
+            isOneToOne: false;
+            referencedRelation: "boost_discounts";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "boost_orders_job_id_fkey";
             columns: ["job_id"];
@@ -343,6 +390,34 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      boost_prices: {
+        Row: {
+          amount: number;
+          currency: string;
+          days: number;
+          kind: string;
+          on_sale: boolean;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          currency: string;
+          days: number;
+          kind: string;
+          on_sale?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          amount?: number;
+          currency?: string;
+          days?: number;
+          kind?: string;
+          on_sale?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [];
       };
       contact_submissions: {
         Row: {
@@ -3963,6 +4038,16 @@ export type Database = {
         Returns: string;
       };
       accept_plan_invite: { Args: { p_secret: string }; Returns: string };
+      admin_add_boost_discount: {
+        Args: {
+          p_code: string;
+          p_ends_on: string;
+          p_kind: string;
+          p_people: number;
+          p_percent: number;
+        };
+        Returns: string;
+      };
       admin_ads: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3996,6 +4081,19 @@ export type Database = {
           p_reason: string;
         };
         Returns: undefined;
+      };
+      admin_boost_discounts: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          code: string;
+          ended_at: string;
+          ends_on: string;
+          id: string;
+          kind: string;
+          people: number;
+          percent: number;
+          used: number;
+        }[];
       };
       admin_claim_test_mail: {
         Args: { p_language: string; p_mail: string };
@@ -4037,6 +4135,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      admin_end_boost_discount: { Args: { p_id: string }; Returns: undefined };
       admin_faq: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -4191,6 +4290,17 @@ export type Database = {
         };
         Returns: string;
       };
+      admin_save_boost_price: {
+        Args: {
+          p_amount: number;
+          p_currency: string;
+          p_days: number;
+          p_kind: string;
+          p_on_sale: boolean;
+          p_seen: string;
+        };
+        Returns: undefined;
+      };
       admin_save_faq: {
         Args: { p_id?: string; p_seen?: string; p_texts: Json };
         Returns: string;
@@ -4297,6 +4407,62 @@ export type Database = {
           updated_at: string;
           would_return_count: number;
         }[];
+      };
+      boost_quote: {
+        Args: {
+          p_code: string;
+          p_item: string;
+          p_kind: string;
+          p_live: boolean;
+          p_owner: string;
+        };
+        Returns: {
+          amount: number;
+          code_ok: boolean;
+          codes: boolean;
+          currency: string;
+          days: number;
+          full_amount: number;
+          percent: number;
+        }[];
+      };
+      buy_boost: {
+        Args: {
+          p_amount: number;
+          p_code: string;
+          p_item: string;
+          p_kind: string;
+          p_live: boolean;
+          p_owner: string;
+        };
+        Returns: {
+          amount: number;
+          created_at: string;
+          currency: string;
+          days: number;
+          discount_id: string | null;
+          full_amount: number | null;
+          id: string;
+          job_id: string | null;
+          kind: string;
+          listing_id: string | null;
+          live: boolean;
+          owner_id: string | null;
+          paid_at: string | null;
+          payment: string;
+          payment_intent: string | null;
+          problem: string | null;
+          refunded_amount: number;
+          session_id: string | null;
+          title: string;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "boost_orders";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
       };
       cancel_rental: { Args: { p_rental: string }; Returns: undefined };
       change_rental_days: {
@@ -4683,6 +4849,8 @@ export type Database = {
           created_at: string;
           currency: string;
           days: number;
+          discount_id: string | null;
+          full_amount: number | null;
           id: string;
           job_id: string | null;
           kind: string;
@@ -4719,6 +4887,8 @@ export type Database = {
           created_at: string;
           currency: string;
           days: number;
+          discount_id: string | null;
+          full_amount: number | null;
           id: string;
           job_id: string | null;
           kind: string;

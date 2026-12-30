@@ -39,5 +39,11 @@
     "end": "Když platnost nabídky skončí nebo ji dřív smažete, zvýraznění skončí a zbytek se nevrací.",
     "not_for_sale": "Zvýraznit lze jen nabídku, která je právě vidět na webu.",
     "already_promoted": "Tato nabídka už zvýrazněná je."
-  }
+  },
+  "discount": "Sleva {{percent}} %",
+  "code": "Slevový kód",
+  "useCode": "Použít",
+  "bad_code": "Tento kód neplatí.",
+  "payFree": "Zvýraznit zdarma",
+  "price_changed": "Cena se mezitím změnila. Zkontrolujte ji a zkuste to znovu."
 }

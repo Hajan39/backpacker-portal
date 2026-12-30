@@ -39,5 +39,11 @@
     "end": "Jeśli oferta wygaśnie lub wcześniej ją usuniesz, wyróżnienie się kończy, a reszty nie zwracamy.",
     "not_for_sale": "Wyróżnić można tylko ofertę, która jest teraz widoczna w serwisie.",
     "already_promoted": "Ta oferta jest już wyróżniona."
-  }
+  },
+  "discount": "Zniżka {{percent}}%",
+  "code": "Kod rabatowy",
+  "useCode": "Użyj",
+  "bad_code": "Ten kod jest nieważny.",
+  "payFree": "Wyróżnij za darmo",
+  "price_changed": "Cena się zmieniła. Sprawdź ją i spróbuj ponownie."
 }

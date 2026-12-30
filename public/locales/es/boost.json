@@ -39,5 +39,11 @@
     "end": "Si la oferta caduca o la eliminas antes, el destacado termina y no se devuelve el resto.",
     "not_for_sale": "Solo se puede destacar una oferta que ahora se ve en la web.",
     "already_promoted": "Esta oferta ya está destacada."
-  }
+  },
+  "discount": "{{percent}} % de descuento",
+  "code": "Código de descuento",
+  "useCode": "Aplicar",
+  "bad_code": "Este código no es válido.",
+  "payFree": "Destacar gratis",
+  "price_changed": "El precio ha cambiado. Revísalo e inténtalo de nuevo."
 }

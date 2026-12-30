@@ -2,6 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { CodeField } from "@/components/boost/code-field";
 import { useBoostOffer } from "@/components/boost/use-boost-offer";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
@@ -14,6 +15,7 @@ import {
   checkBoostOrder,
   currentBoostOrders,
   priceOf,
+  quoteBoost,
   startBoost,
 } from "@/services/boost/boost-service";
 
@@ -28,7 +30,13 @@ const OF_JOB = [
   "not_for_sale",
   "already_promoted",
 ];
-const REFUSALS = ["not_for_sale", "already_promoted", "payment_in_progress"];
+const REFUSALS = [
+  "not_for_sale",
+  "already_promoted",
+  "payment_in_progress",
+  "bad_code",
+  "price_changed",
+];
 const POLL_MS = 3000;
 // After a minute it is not worth hurrying, but the page goes on asking.
 const QUICK_POLLS = 20;
@@ -94,7 +102,16 @@ export function Checkout({
       { ...values }
     );
   const [agreed, setAgreed] = useState(false);
-  const { offer, isLoading } = useBoostOffer(kind);
+  const [code, setCode] = useState<string>();
+  const { offer: sale, isLoading } = useBoostOffer(kind);
+  const quoted = useQuery({
+    queryKey: ["boost-quote", kind, id, code],
+    queryFn: () => quoteBoost({ kind, id, code }),
+    enabled: !!sale && forSale && !until,
+    // The page stays as it is while a code is looked up.
+    placeholderData: (before) => before,
+  });
+  const offer = quoted.data;
 
   const orders = useQuery({
     queryKey: ["boost-orders", kind, id],
@@ -116,8 +133,10 @@ export function Checkout({
     onSuccess: () => orders.refetch(),
   });
   const pay = useMutation({
-    mutationFn: () => startBoost(kind, id),
+    mutationFn: (amount: number) =>
+      startBoost({ kind, id, code: offer?.code_ok ? code : undefined }, amount),
     onSuccess: (url) => window.location.assign(url),
+    onError: () => quoted.refetch(),
   });
 
   const state = stateText(newest, back);
@@ -126,7 +145,7 @@ export function Checkout({
   return (
     <PageLayout maxWidth="md" title={t("title")}>
       <SEOHead description={t("title")} noIndex={true} title={t("title")} />
-      {isLoading || loading || orders.isLoading ? (
+      {isLoading || loading || orders.isLoading || quoted.isLoading ? (
         <LoadingSpinner />
       ) : (
         <Card className="gap-4 p-5 text-foreground sm:p-6">
@@ -163,17 +182,39 @@ export function Checkout({
             </>
           )}
           {!until && forSale && state !== "waiting" && free}
-          {!(until || offer || free) && <p>{t("unavailable")}</p>}
-          {!until && (offer || free) && !forSale && <p>{t("not_for_sale")}</p>}
+          {!(until || sale || free) && <p>{t("unavailable")}</p>}
+          {!until && (sale || free) && !forSale && <p>{t("not_for_sale")}</p>}
+          {!until && quoted.isError && !offer && (
+            <p className="text-danger" role="alert">
+              {t("error")}
+            </p>
+          )}
           {!until && offer && forSale && state !== "waiting" && (
             <>
               <p>{t("intro", { count: offer.days })}</p>
               <p className="font-semibold text-2xl">
+                {offer.percent > 0 && (
+                  <del className="mr-2 font-normal text-lg text-muted-foreground">
+                    {priceOf(
+                      { ...offer, amount: offer.full_amount },
+                      i18n.language
+                    )}
+                  </del>
+                )}
                 {priceOf(offer, i18n.language)}{" "}
                 <span className="font-normal text-base text-muted-foreground">
                   {t(offer.vat === "included" ? "vatIncluded" : "vatNone")}
                 </span>
               </p>
+              {offer.percent > 0 && (
+                <p>{t("discount", { percent: offer.percent })}</p>
+              )}
+              {offer.codes && (
+                <CodeField
+                  onUse={setCode}
+                  problem={code && !offer.code_ok ? t("bad_code") : undefined}
+                />
+              )}
               <h3 className="font-semibold text-lg">{t("terms.title")}</h3>
               <ul className="list-disc space-y-2 pl-5">
                 {TERMS.map((key) => (
@@ -207,9 +248,11 @@ export function Checkout({
               <Button
                 disabled={!agreed || pay.isSuccess}
                 loading={pay.isPending}
-                onClick={() => pay.mutate()}
+                onClick={() => pay.mutate(offer.amount)}
               >
-                {t("pay", { price: priceOf(offer, i18n.language) })}
+                {offer.amount === 0
+                  ? t("payFree")
+                  : t("pay", { price: priceOf(offer, i18n.language) })}
               </Button>
             </>
           )}

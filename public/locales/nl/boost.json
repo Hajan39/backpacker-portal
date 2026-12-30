@@ -39,5 +39,11 @@
     "end": "Verloopt de vacature of verwijder je hem eerder, dan stopt het uitlichten en krijg je de rest niet terug.",
     "not_for_sale": "Alleen een vacature die nu op de site te zien is kan worden uitgelicht.",
     "already_promoted": "Deze vacature is al uitgelicht."
-  }
+  },
+  "discount": "{{percent}}% korting",
+  "code": "Kortingscode",
+  "useCode": "Toepassen",
+  "bad_code": "Deze code is niet geldig.",
+  "payFree": "Gratis uitlichten",
+  "price_changed": "De prijs is veranderd. Controleer hem en probeer het opnieuw."
 }

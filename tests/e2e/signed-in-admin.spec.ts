@@ -72,6 +72,23 @@ const calls = (them: string, id: string): [string, object][] => [
   ["run_admin_schedule", {}],
   ["admin_waiting_posts", {}],
   ["admin_post_signals", {}],
+  ["admin_boost_discounts", {}],
+  [
+    "admin_add_boost_discount",
+    { p_percent: 100, p_code: null, p_kind: null, p_people: null, p_ends_on: null },
+  ],
+  ["admin_end_boost_discount", { p_id: id }],
+  [
+    "admin_save_boost_price",
+    {
+      p_kind: "job",
+      p_amount: 100,
+      p_currency: "CZK",
+      p_days: 1,
+      p_on_sale: true,
+      p_seen: "2026-01-01",
+    },
+  ],
   ["admin_job_promotions", {}],
   ["admin_promote_job", { p_job: id, p_until: "2999-01-01" }],
   ["admin_ads", {}],

@@ -5,9 +5,34 @@ labelled box above the results of the marketplace. The order of the results
 does not change. Assistants get `isSponsored`, `promotionType` and
 `promotionExpiresAt` with each advert.
 
-Nothing is on sale until every variable below is set. Without them the site
-shows no button, no price and no box. Adverts and jobs have a price each and go on
-sale each on their own.
+The site itself is free, all of it. Promotion only adds a place on top; no feature,
+limit or order of results may ever depend on having paid.
+
+Nothing is on sale until every variable below is set and the price is switched on in
+`/admin/boosts`. Without that the site shows no button, no price and no box. Adverts
+and jobs have a price each and go on sale each on their own.
+
+## Prices and discounts
+
+Both are set in `/admin/boosts` and hold at once, without a deployment.
+
+- A price has an amount, a currency, a number of days and a switch.
+- A discount is a percentage, for everybody or behind a code, for goods, jobs or
+  both, for the first so many people and until a day. "The first 40 people for
+  free" is 100 %, no code, 40 people.
+- One member uses one discount once. Discounts do not add up, the best one counts.
+- What costs nothing starts at once, without Stripe. A payment cannot be less than
+  15 CZK or 0.50 of another currency, because Stripe refuses it.
+- A free promotion has no payment to return, so it runs to its end. Hide the advert
+  or the job if it must go.
+- An order holds its place in a limited discount for the hour it can be paid in.
+- The member pays the price they saw. When it changed meanwhile, the page shows the
+  new one and asks again.
+- Do not raise a price only to make a discount look bigger. Consumers may take that
+  as misleading, and so may the authorities.
+
+The database works out the price (`private.boost_price`), the server and the page only
+show it.
 
 ## Variables (server only, in Vercel)
 
@@ -15,8 +40,6 @@ sale each on their own.
 | --- | --- |
 | `STRIPE_SECRET_KEY` | Secret key. A test key starts a trial, a live key takes money. |
 | `STRIPE_WEBHOOK_SECRET` | Signing secret of the webhook below. |
-| `BOOST_PRICE` | For example `99.00 CZK`: two decimals, then CZK, EUR, GBP, USD, AUD, NZD or CAD. |
-| `BOOST_JOB_PRICE` | The same for the highlighted place of a job, thirty days. Empty: only by invoice. |
 | `BOOST_VAT` | `included` when the price contains VAT, `none` when the operator is not a VAT payer. |
 | `BOOST_LIVE` | `1` once everything under "Before taking money" is done. Only needed with a live key. |
 
@@ -60,7 +83,7 @@ not replace any of it.
 ## Highlighted jobs
 
 A job of an employer can be shown in a labelled box above the results of the
-jobs. With `BOOST_JOB_PRICE` the author buys thirty days through Stripe on
+jobs. With its price switched on the author buys it through Stripe on
 `/me/boost/job/<id>`, with the same trial, refunds and orders as an advert.
 It can also be sold by hand, without Stripe:
 
