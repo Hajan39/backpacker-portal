@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "你们支持哪些语言？",
-        "answer": "本网站提供16种语言。英语和捷克语由我们撰写，其他语言为机器翻译，如有不妥之处请告诉我们。"
+        "answer": "本网站提供16种语言。如有不妥之处请告诉我们。"
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "全部工作",
       "applyExternal": "申请这份工作",
       "applyExternalHint": "打开 {{host}} 上的原始招聘信息",
-      "ownJob": "这是你发布的招聘信息。",
       "signInToApply": "登录后申请",
       "signInToApplyHint": "这份工作由会员发布。注册免费账号即可申请并给对方发消息。",
       "createAccount": "注册账号",
@@ -828,8 +827,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "选择界面语言。",
-    "machineTranslated": "机器翻译"
+    "dialogDescription": "选择界面语言。"
   },
   "listings": {
     "card": {
@@ -1019,7 +1017,6 @@
       "sellerLabel": "卖家",
       "offeredOn": "出价日期",
       "yourMessage": "你的留言",
-      "viewListing": "查看信息",
       "yourOffer": "你的出价",
       "status": {
         "cancelled": "已取消",
@@ -1255,9 +1252,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "删除计划",
       "edit": "编辑计划",
-      "view": "查看详情",
       "create": "创建计划"
     },
     "basics": {
@@ -1716,6 +1711,20 @@
     "questions": "问答",
     "stories": "旅行故事"
   },
+  "areaTabs": {
+    "plans": "行程计划",
+    "nearby": "附近",
+    "rides": "拼车",
+    "stays": "住宿",
+    "stories": "故事",
+    "safety": "安全",
+    "employers": "雇主",
+    "watches": "提醒",
+    "carsale": "车辆买卖",
+    "questions": "问答",
+    "budget": "预算",
+    "checklist": "清单"
+  },
   "blockedAccount": {
     "forever": "你的账号已被封禁。",
     "until": "你的账号被封禁至 {{date}}。",
@@ -1749,5 +1758,11 @@
     "commission": "如果你通过此链接购买，我们可能会获得佣金。",
     "paid": "广告主为此位置付费。",
     "own": "这是我们自己的项目。"
+  },
+  "owner": {
+    "yours": "这是你发布的。",
+    "asOthers": "下面是其他人看到的内容。给他们用的按钮对你不起作用。",
+    "hidden": "其他人现在找不到它。下面是显示时的样子。",
+    "view": "查看其他人看到的样子"
   }
 }

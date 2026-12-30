@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "What languages do you support?",
-        "answer": "The site is available in 16 languages. English and Czech are written by us; the other languages are machine-translated, so tell us if something reads wrong."
+        "answer": "The site is available in 16 languages. Tell us if something reads wrong."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "All jobs",
       "applyExternal": "Apply for this job",
       "applyExternalHint": "Opens the original posting on {{host}}",
-      "ownJob": "This is your job posting.",
       "signInToApply": "Sign in to apply",
       "signInToApplyHint": "This job was posted by a member. A free account lets you apply and message them.",
       "createAccount": "Create an account",
@@ -828,8 +827,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "Choose the language of the interface.",
-    "machineTranslated": "Machine translated"
+    "dialogDescription": "Choose the language of the interface."
   },
   "listings": {
     "card": {
@@ -1019,7 +1017,6 @@
       "sellerLabel": "Seller",
       "offeredOn": "Offered on",
       "yourMessage": "Your message",
-      "viewListing": "View Listing",
       "yourOffer": "Your Offer",
       "status": {
         "cancelled": "Cancelled",
@@ -1658,9 +1655,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "Delete plan",
       "edit": "Edit plan",
-      "view": "View Details",
       "create": "Create Plan"
     },
     "basics": {
@@ -2120,6 +2115,20 @@
     "questions": "Questions and answers",
     "stories": "Travel Stories"
   },
+  "areaTabs": {
+    "plans": "Trip plans",
+    "nearby": "Nearby",
+    "rides": "Rides",
+    "stays": "Stays",
+    "stories": "Stories",
+    "safety": "Safety",
+    "employers": "Employers",
+    "watches": "Alerts",
+    "carsale": "Car sale",
+    "questions": "Questions",
+    "budget": "Budget",
+    "checklist": "Checklist"
+  },
   "blockedAccount": {
     "forever": "Your account is blocked.",
     "until": "Your account is blocked until {{date}}.",
@@ -2153,5 +2162,11 @@
     "commission": "We may get a commission if you buy through this link.",
     "paid": "The advertiser pays for this place.",
     "own": "This is our own project."
+  },
+  "owner": {
+    "yours": "This is yours.",
+    "asOthers": "Below is what others see. The buttons meant for them do nothing for you.",
+    "hidden": "Others cannot find it now. Below is how it would look.",
+    "view": "View as others see it"
   }
 }

@@ -183,9 +183,6 @@
   "src/components/meet/meet-ui.tsx": {
     "card": 2
   },
-  "src/components/meet/ride-summary.tsx": {
-    "card": 1
-  },
   "src/components/messages/conversation-list-item.tsx": {
     "button": 1
   },
@@ -195,9 +192,6 @@
   "src/components/rentals/availability-calendar.tsx": {
     "button": 3,
     "card": 2
-  },
-  "src/components/rentals/my-rentals.tsx": {
-    "card": 1
   },
   "src/components/rentals/rental-offer-form.tsx": {
     "input": 4,
@@ -234,9 +228,6 @@
   "src/components/travel/plan-stops.tsx": {
     "input": 5,
     "textarea": 1
-  },
-  "src/components/travel/travel-plan-card.tsx": {
-    "card": 2
   },
   "src/components/travel/trip-contact-form.tsx": {
     "input": 3
@@ -324,10 +315,6 @@
   },
   "src/pages/me/my-listings-page.tsx": {
     "size": 3
-  },
-  "src/pages/me/my-travel-plans-page.tsx": {
-    "button": 2,
-    "card": 1
   },
   "src/pages/me/settings-page.tsx": {
     "size": 1

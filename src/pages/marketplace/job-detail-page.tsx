@@ -16,6 +16,7 @@ import { AdSlot } from "@/components/ads/ad-slot";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { OthersOnly, OwnerBar } from "@/components/common/owner-bar";
 import { ShareButton } from "@/components/common/share-button";
 import { CheckedJobMark } from "@/components/employers/checked-mark";
 import { EmployerJobLink } from "@/components/employers/employer-job-link";
@@ -282,28 +283,61 @@ const JobDetailPage: React.FC = () => {
   const hasApplication =
     existingApplication && existingApplication.status !== "WITHDRAWN";
 
+  const messageButton = (
+    <Button
+      className="h-12 w-full"
+      disabled={messagingLoading}
+      loading={messagingLoading}
+      onClick={() =>
+        currentUser ? void handleMessage() : requestAuth({ mode: "login" })
+      }
+      size="lg"
+      type="button"
+      variant="outline"
+    >
+      <MessageCircle className="mr-2 h-4 w-4" />
+      {t("jobs.actions.messageAuthor", "Message Author")}
+    </Button>
+  );
+  // A member who sends people elsewhere to apply can still be asked something.
+  const messageBesideApply = applyHost && !job.source && !isExpired && (
+    <OthersOnly preview={isOwner}>{messageButton}</OthersOnly>
+  );
+
   const renderApplyActions = () => {
     if (isExpired) {
       return (
-        <p className="text-muted-foreground text-sm">
-          {t("jobs.detail.expired", "This job is no longer open.")}
-        </p>
+        <div className="space-y-3">
+          <p className="text-muted-foreground text-sm">
+            {t("jobs.detail.expired", "This job is no longer open.")}
+          </p>
+          {!job.source && (
+            <OthersOnly preview={isOwner}>{messageButton}</OthersOnly>
+          )}
+        </div>
       );
     }
     if (applyHost && job.apply_url) {
       return (
         <>
-          <Button asChild className="h-12 w-full text-base" size="lg">
-            <a
-              href={job.apply_url}
-              onClick={trackApply}
-              rel="noopener nofollow"
-              target="_blank"
-            >
+          {isOwner ? (
+            <Button className="h-12 w-full text-base" disabled size="lg">
               {t("jobs.actions.applyExternal", "Apply for this job")}
               <ExternalLink className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
+            </Button>
+          ) : (
+            <Button asChild className="h-12 w-full text-base" size="lg">
+              <a
+                href={job.apply_url}
+                onClick={trackApply}
+                rel="noopener nofollow"
+                target="_blank"
+              >
+                {t("jobs.actions.applyExternal", "Apply for this job")}
+                <ExternalLink className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+          )}
           <p className="mt-2 text-center text-muted-foreground text-xs">
             {t(
               "jobs.actions.applyExternalHint",
@@ -316,15 +350,10 @@ const JobDetailPage: React.FC = () => {
                 })}`
               : ""}
           </p>
+          {messageBesideApply && (
+            <div className="mt-3">{messageBesideApply}</div>
+          )}
         </>
-      );
-    }
-
-    if (isOwner) {
-      return (
-        <p className="text-muted-foreground text-sm">
-          {t("jobs.actions.ownJob", "This is your job posting.")}
-        </p>
       );
     }
 
@@ -358,47 +387,38 @@ const JobDetailPage: React.FC = () => {
     }
 
     return (
-      <div className="flex flex-col gap-2">
-        {justApplied && (
-          <output className="block text-center text-sm text-success">
-            {t("jobs.application.sent", "Your application has been sent.")}
-          </output>
-        )}
-        {hasApplication ? (
-          <Badge
-            className="h-12 w-full items-center justify-center text-sm"
-            variant={getBadgeVariant(existingApplication.status)}
-          >
-            {t(
-              `listings.offers.status.${existingApplication.status?.toLowerCase() || "pending"}`,
-              existingApplication.status || "PENDING"
-            )}
-          </Badge>
-        ) : (
-          <Button
-            className="h-12 w-full text-base"
-            disabled={checkingApplication}
-            onClick={() => setShowApplyDialog(true)}
-            size="lg"
-            type="button"
-          >
-            <Briefcase className="mr-2 h-4 w-4" />
-            {t("jobs.actions.apply", "Apply for Job")}
-          </Button>
-        )}
-        <Button
-          className="h-12 w-full"
-          disabled={messagingLoading}
-          loading={messagingLoading}
-          onClick={handleMessage}
-          size="lg"
-          type="button"
-          variant="outline"
-        >
-          <MessageCircle className="mr-2 h-4 w-4" />
-          {t("jobs.actions.messageAuthor", "Message Author")}
-        </Button>
-      </div>
+      <OthersOnly preview={isOwner}>
+        <div className="flex flex-col gap-2">
+          {justApplied && (
+            <output className="block text-center text-sm text-success">
+              {t("jobs.application.sent", "Your application has been sent.")}
+            </output>
+          )}
+          {hasApplication ? (
+            <Badge
+              className="h-12 w-full items-center justify-center text-sm"
+              variant={getBadgeVariant(existingApplication.status)}
+            >
+              {t(
+                `listings.offers.status.${existingApplication.status?.toLowerCase() || "pending"}`,
+                existingApplication.status || "PENDING"
+              )}
+            </Badge>
+          ) : (
+            <Button
+              className="h-12 w-full text-base"
+              disabled={checkingApplication}
+              onClick={() => setShowApplyDialog(true)}
+              size="lg"
+              type="button"
+            >
+              <Briefcase className="mr-2 h-4 w-4" />
+              {t("jobs.actions.apply", "Apply for Job")}
+            </Button>
+          )}
+          {messageButton}
+        </div>
+      </OthersOnly>
     );
   };
 
@@ -409,7 +429,12 @@ const JobDetailPage: React.FC = () => {
     }
     const className = "h-12 shrink-0 px-6 text-base";
     if (applyHost && job.apply_url) {
-      return (
+      return isOwner ? (
+        <Button className={className} disabled size="lg">
+          {t("jobs.detail.apply", "Apply")}
+          <ExternalLink aria-hidden="true" className="ml-2 size-4" />
+        </Button>
+      ) : (
         <Button asChild className={className} size="lg">
           <a
             href={job.apply_url}
@@ -453,6 +478,15 @@ const JobDetailPage: React.FC = () => {
       title={job.title}
     >
       <Shell>
+        {isOwner && (
+          <OwnerBar visible={!isExpired}>
+            <Button asChild>
+              <Link params={{ id: job.id }} to="/me/jobs/$id">
+                {t("common.edit", "Edit")}
+              </Link>
+            </Button>
+          </OwnerBar>
+        )}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
           <div className="min-w-0 space-y-4 lg:col-span-2">
             <article className={cardClass}>
@@ -536,6 +570,9 @@ const JobDetailPage: React.FC = () => {
               {/* Member-posted jobs have more than one action. */}
               {!applyHost && (
                 <div className="mt-4 lg:hidden">{renderApplyActions()}</div>
+              )}
+              {messageBesideApply && (
+                <div className="mt-4 lg:hidden">{messageBesideApply}</div>
               )}
             </article>
 

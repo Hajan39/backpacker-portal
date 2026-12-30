@@ -16,6 +16,7 @@ import { PhoneApp } from "@/components/common/phone-app";
 import { ReferralCapture } from "@/components/common/referral-capture";
 import { Toasts } from "@/components/common/toasts";
 import { WriteLimitNotice } from "@/components/common/write-limit-notice";
+import { AreaTabs } from "@/components/layout/area-tabs";
 import Footer from "@/components/layout/footer";
 import Header from "@/components/layout/header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
@@ -74,6 +75,7 @@ export const Route = createRootRoute({
                     id="main-content"
                     tabIndex={-1}
                   >
+                    <AreaTabs />
                     <Outlet />
                   </main>
                   <Footer />

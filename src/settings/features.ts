@@ -19,7 +19,8 @@ import {
  * Additions that can be switched off without touching the rest of the site:
  * set VITE_DISABLED_FEATURES (for example "rides,employers") and redeploy.
  * Each one has its own pages, tables and texts (public/locales/<lng>/<id>.json);
- * its name in links is `areaLinks.<id>` in translation.json.
+ * its name in links is `areaLinks.<id>` in translation.json, in the tabs of its
+ * area `areaTabs.<id>`, a short word.
  */
 export type FeatureId =
   | "watches"
