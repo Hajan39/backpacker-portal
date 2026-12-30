@@ -68,3 +68,27 @@ test("a question reads well with its answers", async ({ page }) => {
   expect(await problems(page)).toEqual([]);
   await expect(page.getByLabel("Your answer")).toHaveCount(0);
 });
+
+test("a question opened while typing stays open", async ({ page }) => {
+  await mockSite(page);
+  await page.route("**/rest/v1/public_*", (route) => {
+    const { pathname, search } = new URL(route.request().url());
+    const one = search.includes("id=eq") ? question : [question];
+    return route.fulfill({
+      json: pathname.endsWith("public_questions") ? one : [],
+      headers: { "content-range": "0-0/1" },
+    });
+  });
+  await page.goto("/questions");
+  const link = page.getByRole("link", { name: question.title });
+  await expect(link).toBeVisible();
+  // On a slow connection the page of the question takes longer than the search.
+  await page.route("**/assets/*.js", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
+  await page.locator("main").getByLabel("Search").fill("camp");
+  await link.click();
+  await expect(page.getByText(question.body)).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`/questions/${ID}$`));
+});
