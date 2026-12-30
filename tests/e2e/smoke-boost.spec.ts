@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { problems } from "./accessibility";
-import { mockSite } from "./smoke-helpers";
+import { CORS, JOBS, mockSite } from "./smoke-helpers";
 
 const listing = (id: string, title: string, promoted: boolean) => ({
   id: `00000000-0000-4000-8000-0000000000${id}`,
@@ -90,4 +90,32 @@ test("the box does not hide the page while its texts load", async ({
   release();
   await expect(page.getByRole("region", { name: "Promoted adverts" })).toBeVisible();
   await expect(search).toHaveValue("tent");
+});
+
+test("paid jobs have their own labelled place and follow the filters", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const asked: string[] = [];
+  await mockSite(page);
+  await page.route("**/rest/v1/jobs?*job_promotions*", (route) => {
+    asked.push(decodeURIComponent(route.request().url()));
+    return route.fulfill({ headers: CORS, json: [JOBS[1]] });
+  });
+  await page.goto("/marketplace/jobs?country=NZ");
+  const box = page.getByRole("region", { name: "Promoted jobs" });
+  await expect(box).toContainText("The employer pays for this place.");
+  await expect(box.getByTestId("job-card")).toHaveCount(1);
+  // The same job keeps its place in the results.
+  await expect(page.getByTestId("job-card")).toHaveCount(2);
+  expect(asked[0]).toContain("country=eq.NZ");
+  expect(asked[0]).toContain("listed=eq.true");
+  expect(await problems(page)).toEqual([]);
+});
+
+test("without paid jobs there is no box", async ({ page }) => {
+  await mockSite(page);
+  await page.goto("/marketplace/jobs");
+  await expect(page.getByTestId("job-card").first()).toBeVisible();
+  await expect(page.getByText("Promoted jobs")).toHaveCount(0);
 });

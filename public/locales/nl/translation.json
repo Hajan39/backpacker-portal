@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Uitgelichte vacatures",
+      "note": "De werkgever betaalt voor deze plek.",
+      "offer": "Wil je dat meer mensen je vacature zien? We bieden betaald uitlichten aan.",
+      "ask": "Schrijf ons"
+    },
     "actions": {
       "apply": "Nu solliciteren",
       "messageAuthor": "Plaatser een bericht sturen",

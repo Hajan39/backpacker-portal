@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Promoted jobs",
+      "note": "The employer pays for this place.",
+      "offer": "Want more people to see your job? We offer paid promotion.",
+      "ask": "Write to us"
+    },
     "actions": {
       "apply": "Apply Now",
       "messageAuthor": "Message Author",

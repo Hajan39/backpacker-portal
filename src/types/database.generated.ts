@@ -1022,6 +1022,33 @@ export type Database = {
           },
         ];
       };
+      job_promotions: {
+        Row: {
+          created_at: string;
+          ends_on: string;
+          job_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          ends_on: string;
+          job_id: string;
+        };
+        Update: {
+          created_at?: string;
+          ends_on?: string;
+          job_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_promotions_job_id_fkey";
+            columns: ["job_id"];
+            isOneToOne: true;
+            referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       jobs: {
         Row: {
           accommodation: boolean | null;
@@ -4028,6 +4055,16 @@ export type Database = {
           total: number;
         }[];
       };
+      admin_job_promotions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          company: string;
+          ends_on: string;
+          job_id: string;
+          on_site: boolean;
+          title: string;
+        }[];
+      };
       admin_mail_texts: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -4088,6 +4125,10 @@ export type Database = {
           other_title: string;
           words: string[];
         }[];
+      };
+      admin_promote_job: {
+        Args: { p_job: string; p_note?: string; p_until: string };
+        Returns: undefined;
       };
       admin_remove_photos: {
         Args: {

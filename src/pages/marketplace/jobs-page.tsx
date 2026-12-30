@@ -18,6 +18,7 @@ import {
   PerkChips,
 } from "@/components/jobs/job-filters";
 import { categoryLabel } from "@/components/jobs/labels";
+import { PromotedJobs } from "@/components/jobs/promoted-jobs";
 import { SourceCredits } from "@/components/jobs/source-credits";
 import { AreaLinks } from "@/components/layout/area-links";
 import { JobsPageSEO } from "@/components/seo/seo-wrapper";
@@ -266,6 +267,8 @@ const JobsPage: React.FC = () => {
           {isFeatureEnabled("watches") && (
             <WatchButton criteria={watchFromJobSearch(search)} />
           )}
+
+          {view === "list" && <PromotedJobs filters={filters} />}
 
           {view === "list" && <SourceCredits jobs={jobs} />}
 

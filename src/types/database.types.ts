@@ -231,6 +231,9 @@ type Functions = {
       p_body: string;
     };
   };
+  admin_promote_job: {
+    Args: { p_job: string; p_until: string | null; p_note?: string };
+  };
   admin_save_ad: {
     Args: {
       p_advertiser: string;

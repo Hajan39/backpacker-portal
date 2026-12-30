@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Hervorgehobene Jobs",
+      "note": "Der Arbeitgeber bezahlt für diesen Platz.",
+      "offer": "Sollen mehr Leute dein Angebot sehen? Wir bieten eine bezahlte Hervorhebung an.",
+      "ask": "Schreib uns"
+    },
     "actions": {
       "apply": "Jetzt bewerben",
       "messageAuthor": "Autor anschreiben",

@@ -72,6 +72,8 @@ const calls = (them: string, id: string): [string, object][] => [
   ["run_admin_schedule", {}],
   ["admin_waiting_posts", {}],
   ["admin_post_signals", {}],
+  ["admin_job_promotions", {}],
+  ["admin_promote_job", { p_job: id, p_until: "2999-01-01" }],
   ["admin_ads", {}],
   ["admin_save_ad", AD],
   ["admin_set_ad", { p_id: id, p_seen: "2026-01-01", p_action: "deleted" }],
@@ -844,6 +846,53 @@ test("a question is added, published and taken back", async ({ browser }) => {
   expect(await seen()).not.toContain(question);
   await page.goto("/admin/log");
   await expect(page.getByText(`Častý dotaz smazán: ${question}`)).toBeVisible();
+  expectClean(page);
+});
+
+test("a paid job stands above the results until it is ended", async ({
+  browser,
+}) => {
+  const [employer, moderator] = await Promise.all([
+    member("Employer"),
+    member("Moderator"),
+  ]);
+  makeAdmin(moderator.id);
+  const title = `Paid picking ${employer.id.slice(0, 8)}`;
+  const { id } = await must(
+    employer.db
+      .from("jobs")
+      .insert({
+        author_id: employer.id,
+        title,
+        company: "Orchard",
+        location: "Nelson, New Zealand",
+        salary: 25,
+        description: "Outdoors.",
+        category: "farm",
+        duration: "1-3",
+      })
+      .select("id")
+      .single()
+  );
+  const page = await signIn(browser, moderator);
+  await page.goto("/admin/boosts");
+  await page.getByLabel("Odkaz na nabídku práce").fill(`/marketplace/jobs/${id}`);
+  await page
+    .getByLabel("Poslední den")
+    .fill(new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10));
+  await page.getByRole("button", { name: "Zvýraznit", exact: true }).click();
+  const item = page.getByTestId("promoted-job").filter({ hasText: title });
+  await expect(item).toContainText("na webu");
+  await page.goto(`/marketplace/jobs?q=${encodeURIComponent(title)}`);
+  const box = page.locator('section[aria-labelledby="promoted-jobs"]');
+  await expect(box).toContainText(title);
+  await page.goto("/admin/boosts");
+  await item.getByRole("button", { name: "Ukončit zvýraznění" }).click();
+  await expect(item).toHaveCount(0);
+  expect(await seenByGuests("jobs", id)).toBe(1);
+  expect(
+    await must(anonymous().from("job_promotions").select("job_id").eq("job_id", id))
+  ).toEqual([]);
   expectClean(page);
 });
 

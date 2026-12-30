@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Öne çıkan iş ilanları",
+      "note": "İşveren bu yer için ödeme yapıyor.",
+      "offer": "İlanını daha çok kişinin görmesini ister misin? Ücretli öne çıkarma sunuyoruz.",
+      "ask": "Bize yaz"
+    },
     "actions": {
       "apply": "Hemen başvur",
       "messageAuthor": "İlan sahibine yaz",

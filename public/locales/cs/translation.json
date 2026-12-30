@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Zvýrazněné nabídky práce",
+      "note": "Zaměstnavatel za toto místo platí.",
+      "offer": "Chcete, aby vaši nabídku vidělo víc lidí? Nabízíme placené zvýraznění.",
+      "ask": "Napsat nám"
+    },
     "actions": {
       "apply": "Odpovědět na nabídku",
       "messageAuthor": "Napsat autorovi",

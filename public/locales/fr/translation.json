@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Offres d'emploi mises en avant",
+      "note": "L'employeur paie pour cet emplacement.",
+      "offer": "Tu veux que plus de monde voie ton offre ? Nous proposons une mise en avant payante.",
+      "ask": "Écris-nous"
+    },
     "actions": {
       "apply": "Postuler",
       "messageAuthor": "Écrire à l'auteur",

@@ -41,6 +41,8 @@ const ACTIONS: Record<string, string> = {
   faq_hidden: "Častý dotaz skryt",
   faq_deleted: "Častý dotaz smazán",
   faq_moved: "Častý dotaz přesunut",
+  job_promoted: "Práce zvýrazněna",
+  job_promotion_ended: "Zvýraznění práce ukončeno",
   ad_saved: "Reklama uložena",
   ad_published: "Reklama zveřejněna",
   ad_hidden: "Reklama skryta",

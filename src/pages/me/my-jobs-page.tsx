@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useJobChanges } from "@/hooks/use-job-changes";
-import { isFeatureEnabled } from "@/settings/features";
+import { isFeatureEnabled, jobPromotionOffered } from "@/settings/features";
 import type { Job } from "@/types/jobs";
 import { formatDate } from "@/utils/format-date";
 import { isJobExpired } from "@/utils/job-expiry";
@@ -103,6 +103,17 @@ const MyJobsPage: React.FC = () => {
           >
             {t("jobs.my.actForBusiness")}
           </Link>
+        )}
+        {jobPromotionOffered && jobs.length > 0 && (
+          <p className="mb-4 text-foreground">
+            {t("jobs.promoted.offer")}{" "}
+            <Link
+              className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
+              to="/info/contact"
+            >
+              {t("jobs.promoted.ask")}
+            </Link>
+          </p>
         )}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {jobs.map((job) => (
