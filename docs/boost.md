@@ -6,7 +6,8 @@ does not change. Assistants get `isSponsored`, `promotionType` and
 `promotionExpiresAt` with each advert.
 
 Nothing is on sale until every variable below is set. Without them the site
-shows no button, no price and no box.
+shows no button, no price and no box. Adverts and jobs have a price each and go on
+sale each on their own.
 
 ## Variables (server only, in Vercel)
 
@@ -15,6 +16,7 @@ shows no button, no price and no box.
 | `STRIPE_SECRET_KEY` | Secret key. A test key starts a trial, a live key takes money. |
 | `STRIPE_WEBHOOK_SECRET` | Signing secret of the webhook below. |
 | `BOOST_PRICE` | For example `99.00 CZK`: two decimals, then CZK, EUR, GBP, USD, AUD, NZD or CAD. |
+| `BOOST_JOB_PRICE` | The same for the highlighted place of a job, thirty days. Empty: only by invoice. |
 | `BOOST_VAT` | `included` when the price contains VAT, `none` when the operator is not a VAT payer. |
 | `BOOST_LIVE` | `1` once everything under "Before taking money" is done. Only needed with a live key. |
 
@@ -58,7 +60,9 @@ not replace any of it.
 ## Highlighted jobs
 
 A job of an employer can be shown in a labelled box above the results of the
-jobs. It is sold by hand, without Stripe:
+jobs. With `BOOST_JOB_PRICE` the author buys thirty days through Stripe on
+`/me/boost/job/<id>`, with the same trial, refunds and orders as an advert.
+It can also be sold by hand, without Stripe:
 
 1. The employer writes. With `VITE_JOB_PROMOTION_OFFER=1` the page with their own
    jobs offers it and leads to the contact page. Without it nothing is offered.
@@ -72,7 +76,8 @@ or is taken down is not shown. Jobs imported from other sites cannot be highligh
 Before the first one is sold, "Before taking money" above holds as well, and the
 site has to run on a host whose plan allows earning.
 
-The table is `job_promotions`; only `admin_promote_job` writes it.
+The table is `job_promotions`. `admin_promote_job` writes the rows without an order,
+`settle_boost_order` those that were paid; a refund or a dispute deletes them.
 
 ## How it works
 

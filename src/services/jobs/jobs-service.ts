@@ -189,11 +189,14 @@ export const JobsService = {
    * there are more of them than places.
    */
   async getPromotedJobs(filters?: JobFilters): Promise<Job[]> {
+    const today = new Date().toISOString().slice(0, 10);
     const { data, error } = await applyJobFilters(
       supabase
         .from("jobs")
-        // The database gives only the promotions that run today.
-        .select(`${CARD_COLUMNS},job_promotions!inner(ends_on)`),
+        .select(`${CARD_COLUMNS},job_promotions!inner(ends_on)`)
+        // Authors see also the promotions of their jobs that are over or to come.
+        .lte("job_promotions.starts_on", today)
+        .gte("job_promotions.ends_on", today),
       filters
     );
     if (error) {
@@ -204,6 +207,21 @@ export const JobsService = {
       .sort((a, b) => a.turn - b.turn)
       .slice(0, PROMOTED_PLACES)
       .map(({ job }) => job);
+  },
+
+  /** The last day the job is highlighted, for its author. */
+  async getPromotionEnd(id: string): Promise<string | null> {
+    const { data, error } = await supabase
+      .from("job_promotions")
+      .select("ends_on")
+      .eq("job_id", id)
+      .gte("ends_on", new Date().toISOString().slice(0, 10))
+      .order("ends_on", { ascending: false })
+      .limit(1);
+    if (error) {
+      throw error;
+    }
+    return data[0]?.ends_on ?? null;
   },
 
   /**

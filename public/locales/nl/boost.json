@@ -31,5 +31,13 @@
   "payment_in_progress": "Er wordt al een betaling voor deze advertentie verwerkt.",
   "error": "Dat lukte niet. Probeer het later opnieuw.",
   "slot": "Uitgelichte advertenties",
-  "slotNote": "Verkopers betalen voor deze plek of kregen hem voor het uitnodigen van vrienden."
+  "slotNote": "Verkopers betalen voor deze plek of kregen hem voor het uitnodigen van vrienden.",
+  "job": {
+    "title": "Vacature uitlichten",
+    "intro": "Je vacature staat {{count}} dagen in een apart vak boven de resultaten met banen.",
+    "place": "De vacature krijgt het label uitgelicht. De plek in de gewone resultaten blijft gelijk. In het vak passen twee vacatures; zijn het er meer, dan wisselen ze elkaar af.",
+    "end": "Verloopt de vacature of verwijder je hem eerder, dan stopt het uitlichten en krijg je de rest niet terug.",
+    "not_for_sale": "Alleen een vacature die nu op de site te zien is kan worden uitgelicht.",
+    "already_promoted": "Deze vacature is al uitgelicht."
+  }
 }

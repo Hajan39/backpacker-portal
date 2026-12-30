@@ -260,6 +260,10 @@
       "destination": "/api/newsletter?do=boost"
     },
     {
+      "source": "/me/boost/job/:id",
+      "destination": "/app.html"
+    },
+    {
       "source": "/me/boost/:id",
       "destination": "/app.html"
     },

@@ -11,6 +11,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { useBoostOffer } from "@/components/boost/use-boost-offer";
 import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { MyJobsPageSEO } from "@/components/seo/seo-wrapper";
@@ -49,6 +50,9 @@ const MyJobsPage: React.FC = () => {
     queryFn: () => JobsService.getMyJobs(currentUser!),
     enabled: isSessionReady && !!currentUser,
   });
+
+  // Bought here once Stripe is set up, before that by writing to us.
+  const { offer } = useBoostOffer("job", !!currentUser);
 
   const extend = useMutation({
     mutationFn: JobsService.extendJob,
@@ -104,7 +108,7 @@ const MyJobsPage: React.FC = () => {
             {t("jobs.my.actForBusiness")}
           </Link>
         )}
-        {jobPromotionOffered && jobs.length > 0 && (
+        {jobPromotionOffered && !offer && jobs.length > 0 && (
           <p className="mb-4 text-foreground">
             {t("jobs.promoted.offer")}{" "}
             <Link
@@ -141,6 +145,13 @@ const MyJobsPage: React.FC = () => {
                     {t("common.edit", "Edit")}
                   </Link>
                 </Button>
+                {offer && !isJobExpired(job) && (
+                  <Button asChild variant="outline">
+                    <Link params={{ id: job.id }} to="/me/boost/job/$id">
+                      {t("jobs.promoted.buy")}
+                    </Link>
+                  </Button>
+                )}
                 {job.valid_until && (
                   <Button
                     disabled={extend.isPending}

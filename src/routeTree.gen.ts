@@ -94,6 +94,7 @@ import { Route as MeTravelIndexRouteImport } from './routes/me/travel/index'
 import { Route as MeTravelIdRouteImport } from './routes/me/travel/$id'
 import { Route as MeTravelCreateRouteImport } from './routes/me/travel/create'
 import { Route as TravelLogsLogIdEditRouteImport } from './routes/travel-logs/$logId_.edit'
+import { Route as MeBoostJobIdRouteImport } from './routes/me/boost/job.$id'
 
 const IndexLazyRouteImport = createFileRoute('/')()
 const CommunityLazyRouteImport = createFileRoute('/community')()
@@ -619,6 +620,11 @@ const TravelLogsLogIdEditRoute = TravelLogsLogIdEditRouteImport.update({
   path: '/travel-logs/$logId/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeBoostJobIdRoute = MeBoostJobIdRouteImport.update({
+  id: '/me/boost/job/$id',
+  path: '/me/boost/job/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
@@ -716,6 +722,7 @@ export interface FileRoutesByFullPath {
   '/me/travel/': typeof MeTravelIndexRoute
   '/marketplace/jobs/': typeof MarketplaceJobsIndexLazyRoute
   '/marketplace/listings/': typeof MarketplaceListingsIndexLazyRoute
+  '/me/boost/job/$id': typeof MeBoostJobIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
@@ -807,6 +814,7 @@ export interface FileRoutesByTo {
   '/me/travel': typeof MeTravelIndexRoute
   '/marketplace/jobs': typeof MarketplaceJobsIndexLazyRoute
   '/marketplace/listings': typeof MarketplaceListingsIndexLazyRoute
+  '/me/boost/job/$id': typeof MeBoostJobIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -905,6 +913,7 @@ export interface FileRoutesById {
   '/me/travel/': typeof MeTravelIndexRoute
   '/marketplace/jobs/': typeof MarketplaceJobsIndexLazyRoute
   '/marketplace/listings/': typeof MarketplaceListingsIndexLazyRoute
+  '/me/boost/job/$id': typeof MeBoostJobIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1004,6 +1013,7 @@ export interface FileRouteTypes {
     | '/me/travel/'
     | '/marketplace/jobs/'
     | '/marketplace/listings/'
+    | '/me/boost/job/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1095,6 +1105,7 @@ export interface FileRouteTypes {
     | '/me/travel'
     | '/marketplace/jobs'
     | '/marketplace/listings'
+    | '/me/boost/job/$id'
   id:
     | '__root__'
     | '/'
@@ -1192,6 +1203,7 @@ export interface FileRouteTypes {
     | '/me/travel/'
     | '/marketplace/jobs/'
     | '/marketplace/listings/'
+    | '/me/boost/job/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1258,6 +1270,7 @@ export interface RootRouteChildren {
   TravelLogsLogIdEditRoute: typeof TravelLogsLogIdEditRoute
   LangGuidesIndexRoute: typeof LangGuidesIndexRoute
   MeTravelIndexRoute: typeof MeTravelIndexRoute
+  MeBoostJobIdRoute: typeof MeBoostJobIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1927,6 +1940,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TravelLogsLogIdEditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/me/boost/job/$id': {
+      id: '/me/boost/job/$id'
+      path: '/me/boost/job/$id'
+      fullPath: '/me/boost/job/$id'
+      preLoaderRoute: typeof MeBoostJobIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2116,6 +2136,7 @@ const rootRouteChildren: RootRouteChildren = {
   TravelLogsLogIdEditRoute: TravelLogsLogIdEditRoute,
   LangGuidesIndexRoute: LangGuidesIndexRoute,
   MeTravelIndexRoute: MeTravelIndexRoute,
+  MeBoostJobIdRoute: MeBoostJobIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

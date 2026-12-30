@@ -31,5 +31,13 @@
   "payment_in_progress": "Płatność za to ogłoszenie jest już przetwarzana.",
   "error": "Nie udało się. Spróbuj później.",
   "slot": "Wyróżnione ogłoszenia",
-  "slotNote": "Sprzedawcy płacą za to miejsce albo dostali je za zaproszenie znajomych."
+  "slotNote": "Sprzedawcy płacą za to miejsce albo dostali je za zaproszenie znajomych.",
+  "job": {
+    "title": "Wyróżnij ofertę pracy",
+    "intro": "Twoja oferta będzie przez {{count}} dni widoczna w osobnej ramce nad wynikami ofert pracy.",
+    "place": "Oferta będzie oznaczona jako wyróżniona. Jej miejsce w zwykłych wynikach się nie zmieni. W ramce mieszczą się dwie oferty; gdy jest ich więcej, pojawiają się na zmianę.",
+    "end": "Jeśli oferta wygaśnie lub wcześniej ją usuniesz, wyróżnienie się kończy, a reszty nie zwracamy.",
+    "not_for_sale": "Wyróżnić można tylko ofertę, która jest teraz widoczna w serwisie.",
+    "already_promoted": "Ta oferta jest już wyróżniona."
+  }
 }

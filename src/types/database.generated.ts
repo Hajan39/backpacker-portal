@@ -265,6 +265,8 @@ export type Database = {
           currency: string;
           days: number;
           id: string;
+          job_id: string | null;
+          kind: string;
           listing_id: string | null;
           live: boolean;
           owner_id: string | null;
@@ -284,6 +286,8 @@ export type Database = {
           currency: string;
           days: number;
           id?: string;
+          job_id?: string | null;
+          kind?: string;
           listing_id?: string | null;
           live: boolean;
           owner_id?: string | null;
@@ -302,6 +306,8 @@ export type Database = {
           currency?: string;
           days?: number;
           id?: string;
+          job_id?: string | null;
+          kind?: string;
           listing_id?: string | null;
           live?: boolean;
           owner_id?: string | null;
@@ -315,6 +321,13 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: "boost_orders_job_id_fkey";
+            columns: ["job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "boost_orders_listing_id_fkey";
             columns: ["listing_id"];
@@ -1026,25 +1039,44 @@ export type Database = {
         Row: {
           created_at: string;
           ends_on: string;
+          id: string;
           job_id: string;
+          live: boolean;
+          order_id: string | null;
+          starts_on: string;
         };
         ComputedFields: never;
         Insert: {
           created_at?: string;
           ends_on: string;
+          id?: string;
           job_id: string;
+          live?: boolean;
+          order_id?: string | null;
+          starts_on?: string;
         };
         Update: {
           created_at?: string;
           ends_on?: string;
+          id?: string;
           job_id?: string;
+          live?: boolean;
+          order_id?: string | null;
+          starts_on?: string;
         };
         Relationships: [
           {
             foreignKeyName: "job_promotions_job_id_fkey";
             columns: ["job_id"];
-            isOneToOne: true;
+            isOneToOne: false;
             referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "job_promotions_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: true;
+            referencedRelation: "boost_orders";
             referencedColumns: ["id"];
           },
         ];
@@ -4652,6 +4684,44 @@ export type Database = {
           currency: string;
           days: number;
           id: string;
+          job_id: string | null;
+          kind: string;
+          listing_id: string | null;
+          live: boolean;
+          owner_id: string | null;
+          paid_at: string | null;
+          payment: string;
+          payment_intent: string | null;
+          problem: string | null;
+          refunded_amount: number;
+          session_id: string | null;
+          title: string;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "boost_orders";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      open_job_boost_order: {
+        Args: {
+          p_amount: number;
+          p_currency: string;
+          p_days: number;
+          p_job: string;
+          p_live: boolean;
+          p_owner: string;
+        };
+        Returns: {
+          amount: number;
+          created_at: string;
+          currency: string;
+          days: number;
+          id: string;
+          job_id: string | null;
+          kind: string;
           listing_id: string | null;
           live: boolean;
           owner_id: string | null;

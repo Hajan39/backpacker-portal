@@ -572,6 +572,7 @@
   },
   "jobs": {
     "promoted": {
+      "buy": "Promote",
       "title": "Promoted jobs",
       "note": "The employer pays for this place.",
       "offer": "Want more people to see your job? We offer paid promotion.",

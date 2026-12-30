@@ -79,6 +79,7 @@ test.beforeEach(() => {
     STRIPE_SECRET_KEY: "sk_live_played",
     STRIPE_WEBHOOK_SECRET: SECRET,
     BOOST_PRICE: "99.00 CZK",
+    BOOST_JOB_PRICE: "99.00 CZK",
     BOOST_VAT: "none",
     BOOST_LIVE: "1",
   });
@@ -93,13 +94,17 @@ test.afterEach(() => {
   globalThis.fetch = network;
 });
 
-async function buy(who: Member, listing: string): Promise<Response> {
+async function buy(
+  who: Member,
+  id: string,
+  kind: "listing" | "job" = "listing"
+): Promise<Response> {
   const { data } = await who.db.auth.getSession();
   return boost(
     new Request(SITE, {
       method: "POST",
       headers: { Authorization: `Bearer ${data.session?.access_token}` },
-      body: JSON.stringify({ listing, agreed: true }),
+      body: JSON.stringify({ [kind]: id, agreed: true }),
     })
   );
 }
@@ -354,4 +359,61 @@ test("a moderator sees the orders and what needs attention", async ({
   await expect(order).toContainText("vraťte peníze");
   expect(await problems(page)).toEqual([]);
   expectClean(page);
+});
+
+test("a job is highlighted once it is paid, until the money goes back", async () => {
+  const [employer, stranger] = [await member("Employer"), await member("Other")];
+  const { id } = await must(
+    employer.db
+      .from("jobs")
+      .insert({
+        author_id: employer.id,
+        title: "Paid picking",
+        company: "Orchard",
+        location: "Nelson, New Zealand",
+        salary: 25,
+        description: "Outdoors.",
+        category: "farm",
+        duration: "1-3",
+      })
+      .select("id")
+      .single()
+  );
+  const promoted = () =>
+    must(anonymous().from("job_promotions").select("job_id").eq("job_id", id));
+  expect((await buy(stranger, id, "job")).status).toBe(409);
+  const { url } = await (await buy(employer, id, "job")).json();
+  expect((await (await buy(employer, id, "job")).json()).url).toBe(url);
+  const session = sessionOf(url);
+  await tell(session, "checkout.session.completed");
+  expect(await promoted()).toEqual([]);
+
+  session.state = "paid";
+  await Promise.all([
+    tell(session, "checkout.session.completed"),
+    tell(session, "checkout.session.async_payment_succeeded"),
+  ]);
+  expect(await promoted()).toHaveLength(1);
+  expect((await buy(employer, id, "job")).status).toBe(409);
+  // Neither the buyer nor somebody else writes it, or learns the order.
+  for (const who of [employer, stranger]) {
+    const tries = [
+      who.db.from("job_promotions").insert({ job_id: id, ends_on: "2999-01-01" }),
+      who.db.from("job_promotions").select("order_id"),
+      who.db.rpc("open_job_boost_order", {
+        p_owner: who.id,
+        p_job: id,
+        p_days: 30,
+        p_amount: 1,
+        p_currency: "CZK",
+        p_live: true,
+      }),
+    ];
+    for (const refused of await Promise.all(tries)) {
+      expect(refused.error?.code).toBe("42501");
+    }
+  }
+  session.state = "refunded";
+  await tell(session, "charge.refunded");
+  expect(await promoted()).toEqual([]);
 });

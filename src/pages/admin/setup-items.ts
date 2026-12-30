@@ -127,7 +127,12 @@ function rules({ rules: types }: SetupState) {
 
 function boost({ boost: set }: SetupState) {
   if (set.onSale) {
-    return { state: "done" as const, found: "Zvýraznění je v prodeji." };
+    return {
+      state: "done" as const,
+      found: set.jobsOnSale
+        ? "Zvýraznění zboží i práce je v prodeji."
+        : "Zvýraznění zboží je v prodeji. Práce ne, chybí BOOST_JOB_PRICE.",
+    };
   }
   const missing = [
     set.key === "none" ? "STRIPE_SECRET_KEY" : null,
@@ -338,7 +343,7 @@ export const setupItems = (
       "Rozhodněte o ceně a s účetním o DPH a dokladech.",
       "Nechte zkontrolovat podmínky, vracení peněz a doplnění zásad soukromí o Stripe.",
       "Ve Stripe vytvořte zkušební klíč a webhook na https://www.backpackerportal.com/api/boost. Seznam událostí je v návodu.",
-      "Do proměnných hostingu, na kterém web běží, uložte STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, BOOST_PRICE (například 99.00 CZK) a BOOST_VAT (none, nebo included).",
+      "Do proměnných hostingu, na kterém web běží, uložte STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, BOOST_PRICE (například 99.00 CZK), BOOST_JOB_PRICE pro měsíc zvýrazněné práce a BOOST_VAT (none, nebo included).",
       REDEPLOY,
       "Zkuste nákup se zkušební kartou podle návodu.",
       "Vyměňte klíč i webhook za ostré a přidejte BOOST_LIVE s hodnotou 1.",

@@ -572,6 +572,7 @@
   },
   "jobs": {
     "promoted": {
+      "buy": "Destacar",
       "title": "Vagas em destaque",
       "note": "O empregador paga por este espaço.",
       "offer": "Quer que mais pessoas vejam sua vaga? Oferecemos destaque pago.",
