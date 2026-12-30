@@ -27,6 +27,15 @@ const creditsOf = async (who: Member) =>
 const code = async (call: PromiseLike<{ error: { code: string } | null }>) =>
   (await call).error?.code;
 
+/** Does what counts, eight days ago. */
+const takePart = async (who: Member) => {
+  const advert = await tent(who, "Friend's tent");
+  ask(
+    `update listings set photos = '{tent.jpg}', created_at = now() - interval '8 days' where id = '${advert}'`
+  );
+  return advert;
+};
+
 test("an invitation rewards both, and the friend's link does it all", async ({
   browser,
 }) => {
@@ -44,20 +53,23 @@ test("an invitation rewards both, and the friend's link does it all", async ({
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await signInOn(page, friend);
-  await expect.poll(() => creditsOf(friend)).toEqual(["invited 3"]);
+  await expect
+    .poll(() =>
+      ask(
+        `select count(*) from referrals where referred_user_id = '${friend.id}'`
+      )
+    )
+    .toBe("1");
 
-  // Nothing for the inviter until the friend did something.
+  // Nothing for anybody until the friend took part for a week.
   ask("select settle_invites()");
+  expect(await creditsOf(friend)).toEqual([]);
   expect(await creditsOf(petra)).toEqual([]);
-  const advert = await tent(friend, "Friend's tent");
-  ask("select settle_invites()");
-  expect(await creditsOf(petra)).toEqual([]);
-  ask(
-    `update listings set created_at = now() - interval '2 days' where id = '${advert}'`
-  );
+  const advert = await takePart(friend);
   ask("select settle_invites()");
   ask("select settle_invites()");
   expect(await creditsOf(petra)).toEqual(["friend 7"]);
+  expect(await creditsOf(friend)).toEqual(["invited 3"]);
 
   // The friend uses the three days.
   await page.goto("/me/invite");
@@ -98,6 +110,8 @@ test("the invitation survives confirming the e-mail elsewhere", async () => {
     `update auth.users set raw_user_meta_data = raw_user_meta_data || '{"invited_by":"${inviter.id}"}' where id = '${friend.id}'`
   );
   expect(await must(friend.db.rpc("accept_invite", {}))).toBe(true);
+  await takePart(friend);
+  ask("select settle_invites()");
   expect(await creditsOf(friend)).toEqual(["invited 3"]);
 });
 
@@ -133,6 +147,8 @@ test("nobody can reward themselves or use what is not theirs", async () => {
   ).toBe("42501");
   expect(await code(old.db.rpc("settle_invites"))).toBe("42501");
 
+  await takePart(friend);
+  ask("select settle_invites()");
   const [credit] = await must(friend.db.from("promotion_credits").select("id"));
   expect(await must(old.db.from("promotion_credits").select("id"))).toEqual([]);
   const [mine, foreign] = await Promise.all([
