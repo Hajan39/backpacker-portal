@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Öne çıkan iş ilanları",
+      "note": "İşveren bu yer için ödeme yapıyor.",
+      "offer": "İlanını daha çok kişinin görmesini ister misin? Ücretli öne çıkarma sunuyoruz.",
+      "ask": "Bize yaz"
+    },
     "actions": {
       "apply": "Hemen başvur",
       "messageAuthor": "İlan sahibine yaz",
@@ -1736,5 +1742,11 @@
     "show": "Yazılarımın altında göster",
     "hide": "Yazılarımın altında gizle",
     "edit": "Bağlantıları düzenle"
+  },
+  "ads": {
+    "label": "Reklam",
+    "commission": "Bu bağlantı üzerinden alışveriş yaparsan komisyon alabiliriz.",
+    "paid": "Reklamveren bu yer için ödeme yapıyor.",
+    "own": "Bu bizim kendi projemiz."
   }
 }

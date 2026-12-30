@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Hervorgehobene Jobs",
+      "note": "Der Arbeitgeber bezahlt für diesen Platz.",
+      "offer": "Sollen mehr Leute dein Angebot sehen? Wir bieten eine bezahlte Hervorhebung an.",
+      "ask": "Schreib uns"
+    },
     "actions": {
       "apply": "Jetzt bewerben",
       "messageAuthor": "Autor anschreiben",
@@ -1736,5 +1742,11 @@
     "show": "Unter meinen Artikeln zeigen",
     "hide": "Unter meinen Artikeln ausblenden",
     "edit": "Links bearbeiten"
+  },
+  "ads": {
+    "label": "Anzeige",
+    "commission": "Wenn du über diesen Link kaufst, erhalten wir eventuell eine Provision.",
+    "paid": "Der Werbende bezahlt für diesen Platz.",
+    "own": "Das ist unser eigenes Projekt."
   }
 }

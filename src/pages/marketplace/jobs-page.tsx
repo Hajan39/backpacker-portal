@@ -4,6 +4,7 @@ import { List, Map as MapIcon, Plus, SlidersHorizontal, X } from "lucide-react";
 import type React from "react";
 import { Fragment, lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AdSlot } from "@/components/ads/ad-slot";
 import { InfiniteScrollContainer } from "@/components/common/infinite-scroll-container";
 import { LoadFailed } from "@/components/common/load-failed";
 import { EmptyResults } from "@/components/jobs/empty-results";
@@ -17,6 +18,7 @@ import {
   PerkChips,
 } from "@/components/jobs/job-filters";
 import { categoryLabel } from "@/components/jobs/labels";
+import { PromotedJobs } from "@/components/jobs/promoted-jobs";
 import { SourceCredits } from "@/components/jobs/source-credits";
 import { AreaLinks } from "@/components/layout/area-links";
 import { JobsPageSEO } from "@/components/seo/seo-wrapper";
@@ -37,6 +39,8 @@ import { toJobFilters } from "@/utils/job-search";
 const PAGE_SIZE = 20;
 /** The email sign-up follows this many results. */
 const ALERT_AFTER = 10;
+/** So few that everybody passes it, and never above the first results. */
+const AD_AFTER = 4;
 
 const JobsMap = lazy(() =>
   import("@/components/jobs/jobs-map").then((m) => ({ default: m.JobsMap }))
@@ -264,6 +268,8 @@ const JobsPage: React.FC = () => {
             <WatchButton criteria={watchFromJobSearch(search)} />
           )}
 
+          {view === "list" && <PromotedJobs filters={filters} />}
+
           {view === "list" && <SourceCredits jobs={jobs} />}
 
           {view === "map" && (
@@ -310,6 +316,15 @@ const JobsPage: React.FC = () => {
                 {jobs.map((job, index) => (
                   <Fragment key={job.id}>
                     <JobCard job={job} />
+                    {index === Math.min(AD_AFTER, jobs.length) - 1 && (
+                      <div className="empty:hidden lg:col-span-full">
+                        <AdSlot
+                          category={search.category}
+                          country={search.country}
+                          place="jobs"
+                        />
+                      </div>
+                    )}
                     {index === Math.min(ALERT_AFTER, jobs.length) - 1 && (
                       <div className="lg:col-span-full">
                         <JobAlertForm search={search} />

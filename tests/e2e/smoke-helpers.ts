@@ -77,7 +77,8 @@ async function mockSupabase(route: Route): Promise<void> {
 
   let rows: unknown[] = [];
   if (url.pathname === "/rest/v1/jobs") {
-    rows = matching(url);
+    // Nobody pays for a place unless a test says so.
+    rows = url.search.includes("job_promotions") ? [] : matching(url);
   } else if (url.pathname === "/rest/v1/rpc/job_facets") {
     rows = FACETS;
   }

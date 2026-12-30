@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Zvýrazněné nabídky práce",
+      "note": "Zaměstnavatel za toto místo platí.",
+      "offer": "Chcete, aby vaši nabídku vidělo víc lidí? Nabízíme placené zvýraznění.",
+      "ask": "Napsat nám"
+    },
     "actions": {
       "apply": "Odpovědět na nabídku",
       "messageAuthor": "Napsat autorovi",
@@ -2143,5 +2149,11 @@
     "show": "Zobrazit pod mými články",
     "hide": "Skrýt pod mými články",
     "edit": "Upravit odkazy"
+  },
+  "ads": {
+    "label": "Reklama",
+    "commission": "Když přes odkaz nakoupíte, můžeme dostat provizi.",
+    "paid": "Inzerent za toto místo platí.",
+    "own": "Toto je náš vlastní projekt."
   }
 }

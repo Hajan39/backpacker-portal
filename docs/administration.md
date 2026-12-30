@@ -20,6 +20,7 @@ A page has a heading with its main action, then search and filters, then the lis
 | `/admin/messages` | Messages from the contact page |
 | `/admin/feedback` | Feedback and its status |
 | `/admin/employer-checks`, `/admin/employer-reviews` | Approve businesses and reviews |
+| `/admin/ads` | Adverts of partners, see `ads.md` |
 | `/admin/boosts` | Paid adverts, see `boost.md` |
 | `/admin/imports` | Jobs from other sites |
 | `/admin/faq` | Questions added to `/faq` |

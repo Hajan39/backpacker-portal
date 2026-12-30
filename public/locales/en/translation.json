@@ -571,6 +571,12 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "title": "Promoted jobs",
+      "note": "The employer pays for this place.",
+      "offer": "Want more people to see your job? We offer paid promotion.",
+      "ask": "Write to us"
+    },
     "actions": {
       "apply": "Apply Now",
       "messageAuthor": "Message Author",
@@ -2138,5 +2144,11 @@
     "show": "Show under my articles",
     "hide": "Hide under my articles",
     "edit": "Edit links"
+  },
+  "ads": {
+    "label": "Advert",
+    "commission": "We may get a commission if you buy through this link.",
+    "paid": "The advertiser pays for this place.",
+    "own": "This is our own project."
   }
 }

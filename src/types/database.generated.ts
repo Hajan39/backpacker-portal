@@ -86,6 +86,55 @@ export type Database = {
           },
         ];
       };
+      ads: {
+        Row: {
+          advertiser: string;
+          category: string | null;
+          country: string | null;
+          created_at: string;
+          ends_on: string | null;
+          id: string;
+          kind: string;
+          place: string;
+          published: boolean;
+          starts_on: string;
+          texts: NonNullable<Json>;
+          updated_at: string;
+          url: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          advertiser: string;
+          category?: string | null;
+          country?: string | null;
+          created_at?: string;
+          ends_on?: string | null;
+          id?: string;
+          kind: string;
+          place: string;
+          published?: boolean;
+          starts_on?: string;
+          texts: NonNullable<Json>;
+          updated_at?: string;
+          url: string;
+        };
+        Update: {
+          advertiser?: string;
+          category?: string | null;
+          country?: string | null;
+          created_at?: string;
+          ends_on?: string | null;
+          id?: string;
+          kind?: string;
+          place?: string;
+          published?: boolean;
+          starts_on?: string;
+          texts?: NonNullable<Json>;
+          updated_at?: string;
+          url?: string;
+        };
+        Relationships: [];
+      };
       answer_votes: {
         Row: {
           answer_id: string;
@@ -968,6 +1017,33 @@ export type Database = {
             foreignKeyName: "imported_jobs_job_id_fkey";
             columns: ["job_id"];
             isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      job_promotions: {
+        Row: {
+          created_at: string;
+          ends_on: string;
+          job_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          ends_on: string;
+          job_id: string;
+        };
+        Update: {
+          created_at?: string;
+          ends_on?: string;
+          job_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_promotions_job_id_fkey";
+            columns: ["job_id"];
+            isOneToOne: true;
             referencedRelation: "jobs";
             referencedColumns: ["id"];
           },
@@ -3855,6 +3931,30 @@ export type Database = {
         Returns: string;
       };
       accept_plan_invite: { Args: { p_secret: string }; Returns: string };
+      admin_ads: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          advertiser: string;
+          category: string | null;
+          country: string | null;
+          created_at: string;
+          ends_on: string | null;
+          id: string;
+          kind: string;
+          place: string;
+          published: boolean;
+          starts_on: string;
+          texts: NonNullable<Json>;
+          updated_at: string;
+          url: string;
+        }[];
+        SetofOptions: {
+          from: "*";
+          to: "ads";
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
       admin_block_member: {
         Args: {
           p_days?: number;
@@ -3955,6 +4055,16 @@ export type Database = {
           total: number;
         }[];
       };
+      admin_job_promotions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          company: string;
+          ends_on: string;
+          job_id: string;
+          on_site: boolean;
+          title: string;
+        }[];
+      };
       admin_mail_texts: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -4016,6 +4126,10 @@ export type Database = {
           words: string[];
         }[];
       };
+      admin_promote_job: {
+        Args: { p_job: string; p_note?: string; p_until: string };
+        Returns: undefined;
+      };
       admin_remove_photos: {
         Args: {
           p_id: string;
@@ -4029,12 +4143,32 @@ export type Database = {
         Args: { p_id: string; p_note?: string; p_type: string };
         Returns: undefined;
       };
+      admin_save_ad: {
+        Args: {
+          p_advertiser: string;
+          p_category: string;
+          p_country: string;
+          p_ends_on: string;
+          p_id?: string;
+          p_kind: string;
+          p_place: string;
+          p_seen?: string;
+          p_starts_on: string;
+          p_texts: Json;
+          p_url: string;
+        };
+        Returns: string;
+      };
       admin_save_faq: {
         Args: { p_id?: string; p_seen?: string; p_texts: Json };
         Returns: string;
       };
       admin_save_mail_texts: {
         Args: { p_language: string; p_seen: Json; p_texts: Json };
+        Returns: undefined;
+      };
+      admin_set_ad: {
+        Args: { p_action: string; p_id: string; p_seen: string };
         Returns: undefined;
       };
       admin_set_faq: {

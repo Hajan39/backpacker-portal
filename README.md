@@ -51,6 +51,7 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_MEASUREMENT_ID` or `VITE_GA_MEASUREMENT_ID` | Google Analytics property override. |
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
+| `VITE_JOB_PROMOTION_OFFER` | `1` offers paid promotion to those who posted a job; see `docs/boost.md`. |
 | `VITE_DISABLED_FEATURES` | Features to switch off, such as `rides,employers`; see `src/settings/features.ts`. |
 
 `/admin/setup` shows a signed-in admin what is still missing, with the steps. It
