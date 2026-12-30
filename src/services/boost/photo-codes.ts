@@ -2,21 +2,14 @@ import { addBoostDiscount, type BoostDiscount } from "./boost-prices";
 
 /** Codes for those who sent a photo of our sticker, one for each of them. */
 const PREFIX = "PHOTO-";
-// Without letters and digits that look alike when somebody copies them.
-const LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const LENGTH = 8;
 
 export const isPhotoCode = ({ code }: Pick<BoostDiscount, "code">): boolean =>
   !!code?.startsWith(PREFIX);
 
-export function newPhotoCode(): string {
-  let code = "";
-  while (code.length < LENGTH) {
-    const [byte] = crypto.getRandomValues(new Uint8Array(1));
-    code += LETTERS[byte % LETTERS.length];
-  }
-  return PREFIX + code;
-}
+/** Hexadecimal, so without O, I and L that look like digits. */
+const newPhotoCode = (): string =>
+  PREFIX + crypto.randomUUID().slice(0, LENGTH).toUpperCase();
 
 /** One advert for free, once. */
 export async function addPhotoCode(): Promise<string> {

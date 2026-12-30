@@ -10,8 +10,7 @@ it("makes a code that is free, for one advert and one person", async () => {
   const codes = new Set<string>();
   for (let n = 0; n < 50; n++) {
     const code = await addPhotoCode();
-    // The form the database accepts, without 0, O, 1, I and L.
-    expect(code).toMatch(/^PHOTO-[2-9A-HJKMNP-Z]{8}$/);
+    expect(code).toMatch(/^PHOTO-[0-9A-F]{8}$/);
     expect(isPhotoCode({ code })).toBe(true);
     codes.add(code);
   }
