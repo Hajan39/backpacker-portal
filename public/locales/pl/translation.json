@@ -571,6 +571,13 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "buy": "Wyróżnij",
+      "title": "Wyróżnione oferty pracy",
+      "note": "Pracodawca płaci za to miejsce.",
+      "offer": "Chcesz, żeby więcej osób zobaczyło twoją ofertę? Oferujemy płatne wyróżnienie.",
+      "ask": "Napisz do nas"
+    },
     "actions": {
       "apply": "Aplikuj teraz",
       "messageAuthor": "Napisz do autora",
@@ -1704,6 +1711,7 @@
   },
   "areaLinks": {
     "nearby": "Kto jest w pobliżu",
+    "stays": "Noclegi",
     "rides": "Wspólne przejazdy",
     "employers": "Opinie o pracodawcach",
     "budget": "Kalkulator budżetu",
@@ -1742,5 +1750,11 @@
     "show": "Pokaż pod moimi artykułami",
     "hide": "Ukryj pod moimi artykułami",
     "edit": "Edytuj linki"
+  },
+  "ads": {
+    "label": "Reklama",
+    "commission": "Jeśli kupisz coś przez ten link, możemy dostać prowizję.",
+    "paid": "Reklamodawca płaci za to miejsce.",
+    "own": "To nasz własny projekt."
   }
 }

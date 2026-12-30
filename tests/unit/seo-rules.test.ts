@@ -57,7 +57,7 @@ it("keeps every address that sends only the empty app out of the index", () => {
     (path) => !headersFor(path).get("X-Robots-Tag")?.includes("noindex")
   );
   expect(open).toEqual([]);
-  for (const path of ["/", "/faq", "/rides", "/travel-logs", "/travel-logs/1", "/users/1", "/questions/1", "/guides"]) {
+  for (const path of ["/", "/faq", "/rides", "/stays", "/travel-logs", "/travel-logs/1", "/users/1", "/questions/1", "/guides"]) {
     expect(headersFor(path).get("X-Robots-Tag"), path).toBeNull();
   }
 });

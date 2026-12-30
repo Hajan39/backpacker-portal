@@ -571,6 +571,13 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "buy": "Quảng bá",
+      "title": "Việc làm nổi bật",
+      "note": "Nhà tuyển dụng trả tiền cho vị trí này.",
+      "offer": "Bạn muốn nhiều người thấy tin tuyển dụng của mình hơn? Chúng tôi có dịch vụ làm nổi bật trả phí.",
+      "ask": "Viết cho chúng tôi"
+    },
     "actions": {
       "apply": "Ứng tuyển ngay",
       "messageAuthor": "Nhắn người đăng",
@@ -1697,6 +1704,7 @@
   },
   "areaLinks": {
     "nearby": "Ai đang ở gần",
+    "stays": "Chỗ ở",
     "rides": "Đi chung xe",
     "employers": "Đánh giá nhà tuyển dụng",
     "budget": "Máy tính ngân sách",
@@ -1735,5 +1743,11 @@
     "show": "Hiện dưới bài viết của tôi",
     "hide": "Ẩn dưới bài viết của tôi",
     "edit": "Sửa liên kết"
+  },
+  "ads": {
+    "label": "Quảng cáo",
+    "commission": "Nếu bạn mua qua liên kết này, chúng tôi có thể nhận hoa hồng.",
+    "paid": "Nhà quảng cáo trả tiền cho vị trí này.",
+    "own": "Đây là dự án của chính chúng tôi."
   }
 }

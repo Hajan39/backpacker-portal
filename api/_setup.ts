@@ -1,5 +1,5 @@
 import type { ServerState } from "../src/services/admin/setup-state.js";
-import { boostSetup } from "./_boost-settings.js";
+import { boostSetup, PRICES, type Price } from "./_boost-settings.js";
 import { mailState } from "./_mail.js";
 import { rows } from "./_member.js";
 import { isPair } from "./_push.js";
@@ -48,7 +48,7 @@ const orNull = <T>(query: Promise<T>): Promise<T | null> =>
   query.catch(() => null);
 
 export async function setupState(): Promise<ServerState> {
-  const [enforced, mail, testAdverts, jobs] = await Promise.all([
+  const [enforced, mail, testAdverts, jobs, prices] = await Promise.all([
     captchaEnforced(),
     mailState(),
     orNull(
@@ -61,6 +61,7 @@ export async function setupState(): Promise<ServerState> {
         "jobs?select=created_at&order=created_at.desc&limit=1"
       )
     ),
+    orNull(rows<Price>(PRICES)),
   ]);
   return {
     captcha: {
@@ -75,7 +76,7 @@ export async function setupState(): Promise<ServerState> {
       process.env.VITE_VAPID_PUBLIC_KEY,
       process.env.VAPID_PRIVATE_KEY
     ),
-    boost: boostSetup(),
+    boost: boostSetup(prices ?? []),
     testAdverts,
     newestJob: jobs ? (jobs[0]?.created_at ?? null) : null,
   };

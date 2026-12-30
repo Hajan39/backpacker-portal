@@ -19,6 +19,16 @@ const ORDER = {
   session_id: "cs_1" as string | null,
   created_at: "2026-12-25T10:00:00Z",
 };
+const LISTING_PRICE = { kind: "listing", amount: 9900, currency: "CZK", days: 7 };
+const QUOTE = {
+  amount: 4950,
+  full_amount: 9900,
+  percent: 50,
+  currency: "CZK",
+  days: 7,
+  code_ok: true,
+  codes: true,
+};
 const SECRET = "whsec_for_this_test";
 
 type Call = { url: string; body: string; headers: Headers };
@@ -26,6 +36,8 @@ let calls: Call[];
 let role: string;
 let blocks: { until: string | null }[];
 let seen: object[];
+let prices: object[];
+let quoted: object[];
 let refusal: { status: number; message: string } | null;
 let session: Record<string, unknown>;
 let disputes: { status: string }[];
@@ -49,7 +61,13 @@ function answer(url: string, method: string): Response {
   if (url.includes("/rest/v1/boost_events")) {
     return reply(seen);
   }
-  if (url.includes("/rpc/open_boost_order")) {
+  if (url.includes("/rest/v1/boost_prices")) {
+    return reply(prices);
+  }
+  if (url.includes("/rpc/boost_quote")) {
+    return reply(quoted);
+  }
+  if (url.includes("/rpc/buy_boost")) {
     return refusal
       ? reply({ message: refusal.message }, refusal.status)
       : reply(ORDER);
@@ -75,8 +93,10 @@ beforeEach(() => {
   blocks = [];
   seen = [];
   refusal = null;
+  prices = [LISTING_PRICE];
+  quoted = [QUOTE];
   disputes = [];
-  Object.assign(ORDER, { owner_id: MEMBER, payment: "pending" });
+  Object.assign(ORDER, { owner_id: MEMBER, payment: "pending", amount: 9900 });
   session = {
     id: "cs_1",
     url: "https://checkout.stripe.test/cs_1",
@@ -96,7 +116,6 @@ beforeEach(() => {
   vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service");
   vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_x");
   vi.stubEnv("STRIPE_WEBHOOK_SECRET", SECRET);
-  vi.stubEnv("BOOST_PRICE", "99.00 CZK");
   vi.stubEnv("BOOST_VAT", "none");
   vi.stubEnv("BOOST_LIVE", "1");
   vi.stubGlobal(
@@ -125,6 +144,8 @@ const post = (body: string, headers: Record<string, string>) =>
 const ask = (body: object) =>
   post(JSON.stringify(body), { authorization: "Bearer token" });
 const offer = async () => (await handler(new Request(URL_OF))).json();
+const sentTo = (name: string) =>
+  JSON.parse(calls.find(({ url }) => url.includes(`/rpc/${name}`))?.body ?? "null");
 const settled = () =>
   calls
     .filter(({ url }) => url.includes("settle_boost_order"))
@@ -167,19 +188,83 @@ it("is off until everything is set", async () => {
   for (const name of [
     "STRIPE_SECRET_KEY",
     "STRIPE_WEBHOOK_SECRET",
-    "BOOST_PRICE",
     "BOOST_VAT",
     "BOOST_LIVE",
   ]) {
     const before = process.env[name];
     vi.stubEnv(name, "");
     expect(await offer(), name).toEqual({ available: false });
-    expect((await ask({ listing: LISTING, agreed: true })).status).toBe(503);
+    expect((await ask({ listing: LISTING, agreed: true, amount: 9900 })).status).toBe(503);
     vi.stubEnv(name, before);
   }
-  for (const price of ["99", "0.00 CZK", "99.5 CZK", "500 JPY", "-5 CZK"]) {
-    vi.stubEnv("BOOST_PRICE", price);
-    expect(await offer(), price).toEqual({ available: false });
+  // What is not switched on in the administration does not come back.
+  prices = [];
+  expect(await offer()).toEqual({ available: false });
+});
+
+it("offers nothing when the prices cannot be read", async () => {
+  vi.mocked(fetch).mockRejectedValueOnce(new Error("down"));
+  expect(await offer()).toEqual({ available: false });
+});
+
+it("sells a job for its own price, whether adverts are on sale or not", async () => {
+  const JOB = "00000000-0000-4000-8000-0000000000d1";
+  prices = [{ kind: "job", amount: 99_000, currency: "CZK", days: 30 }];
+  expect(await offer()).toEqual({
+    available: false,
+    job: { test: false, amount: 99_000, currency: "CZK", days: 30, vat: "none" },
+  });
+  expect((await ask({ job: JOB })).status).toBe(400);
+  expect((await ask({ job: "x", agreed: true, amount: 1 })).status).toBe(400);
+  expect((await ask({ job: JOB, agreed: true, amount: 99_000 })).status).toBe(200);
+  expect(sentTo("buy_boost")).toEqual({
+    p_owner: MEMBER,
+    p_kind: "job",
+    p_item: JOB,
+    p_code: null,
+    p_live: true,
+    p_amount: 99_000,
+  });
+  const created = calls.find(({ url }) => new URL(url).hostname === "api.stripe.com");
+  const form = new URLSearchParams(created?.body);
+  expect(form.get("line_items[0][price_data][product_data][name]")).toContain(
+    "Promoted job"
+  );
+  expect(form.get("success_url")).toBe(
+    `https://www.backpackerportal.com/me/boost/job/${JOB}?back=paid`
+  );
+});
+
+it("tells the member their price, with a code or without", async () => {
+  const answer = await ask({ listing: LISTING, quote: true, code: "START" });
+  expect(await answer.json()).toEqual({ test: false, vat: "none", ...QUOTE });
+  expect(sentTo("boost_quote")).toEqual({
+    p_owner: MEMBER,
+    p_kind: "listing",
+    p_item: LISTING,
+    p_code: "START",
+    p_live: true,
+  });
+  expect(sentTo("buy_boost")).toBeNull();
+  quoted = [];
+  expect((await ask({ listing: LISTING, quote: true })).status).toBe(409);
+});
+
+it("does not go to Stripe with what is free", async () => {
+  ORDER.amount = 0;
+  const answer = await ask({ listing: LISTING, agreed: true, amount: 0, code: "FREE" });
+  expect(await answer.json()).toEqual({
+    url: `https://www.backpackerportal.com/me/boost/${LISTING}?back=paid`,
+  });
+  expect(sentTo("buy_boost")).toMatchObject({ p_code: "FREE", p_amount: 0 });
+  expect(calls.some(({ url }) => url.includes("stripe"))).toBe(false);
+});
+
+it("says why the price or the code is refused", async () => {
+  for (const message of ["price_changed", "bad_code", "not_available"]) {
+    refusal = { status: 400, message };
+    const answer = await ask({ listing: LISTING, agreed: true, amount: 1 });
+    expect([answer.status, await answer.json()]).toEqual([409, { error: message }]);
   }
 });
 
@@ -187,26 +272,16 @@ it("lets only moderators try a test key", async () => {
   vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_x");
   vi.stubEnv("BOOST_LIVE", "");
   expect((await offer()).test).toBe(true);
-  expect((await ask({ listing: LISTING, agreed: true })).status).toBe(403);
+  expect((await ask({ listing: LISTING, agreed: true, amount: 9900 })).status).toBe(403);
   role = "ADMIN";
-  expect((await ask({ listing: LISTING, agreed: true })).status).toBe(200);
-  const opened = calls.find(({ url }) => url.includes("open_boost_order"));
-  expect(JSON.parse(opened?.body ?? "").p_live).toBe(false);
+  expect((await ask({ listing: LISTING, agreed: true, amount: 9900 })).status).toBe(200);
+  expect(sentTo("buy_boost").p_live).toBe(false);
 });
 
-it("takes the price from the server and one page per order", async () => {
+it("takes the price from the order and one page per order", async () => {
   const response = await ask({ listing: LISTING, agreed: true, amount: 1 });
   expect(await response.json()).toEqual({
     url: "https://checkout.stripe.test/cs_1",
-  });
-  const opened = calls.find(({ url }) => url.includes("open_boost_order"));
-  expect(JSON.parse(opened?.body ?? "")).toEqual({
-    p_owner: MEMBER,
-    p_listing: LISTING,
-    p_days: 7,
-    p_amount: 9900,
-    p_currency: "CZK",
-    p_live: true,
   });
   const created = calls.find(({ url }) => new URL(url).hostname === "api.stripe.com");
   expect(created?.headers.get("idempotency-key")).toBe(`boost-${ORDER.id}`);
@@ -226,26 +301,26 @@ it("takes the price from the server and one page per order", async () => {
 it("sells nothing without a member, their consent and their own advert", async () => {
   expect((await post("{}", {})).status).toBe(401);
   expect((await ask({ listing: LISTING })).status).toBe(400);
-  expect((await ask({ listing: "x", agreed: true })).status).toBe(400);
+  expect((await ask({ listing: "x", agreed: true, amount: 9900 })).status).toBe(400);
   expect(calls.some(({ url }) => url.includes("stripe"))).toBe(false);
   refusal = { status: 403, message: "not_yours" };
-  const refused = await ask({ listing: LISTING, agreed: true });
+  const refused = await ask({ listing: LISTING, agreed: true, amount: 9900 });
   expect(refused.status).toBe(409);
   expect(await refused.json()).toEqual({ error: "not_yours" });
   refusal = { status: 500, message: "secret details" };
   expect(
-    await (await ask({ listing: LISTING, agreed: true })).json()
+    await (await ask({ listing: LISTING, agreed: true, amount: 9900 })).json()
   ).toEqual({ error: "failed" });
 });
 
 it("sells nothing to a blocked member until the block runs out", async () => {
   blocks = [{ until: null }];
-  expect((await ask({ listing: LISTING, agreed: true })).status).toBe(401);
+  expect((await ask({ listing: LISTING, agreed: true, amount: 9900 })).status).toBe(401);
   blocks = [{ until: "2999-01-01T00:00:00Z" }];
-  expect((await ask({ listing: LISTING, agreed: true })).status).toBe(401);
+  expect((await ask({ listing: LISTING, agreed: true, amount: 9900 })).status).toBe(401);
   expect(calls.some(({ url }) => url.includes("stripe"))).toBe(false);
   blocks = [{ until: "2020-01-01T00:00:00Z" }];
-  expect((await ask({ listing: LISTING, agreed: true })).status).not.toBe(401);
+  expect((await ask({ listing: LISTING, agreed: true, amount: 9900 })).status).not.toBe(401);
 });
 
 it("asks Stripe about an order for its buyer, and for nobody else", async () => {

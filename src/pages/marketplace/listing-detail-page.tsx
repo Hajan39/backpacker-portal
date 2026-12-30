@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AdSlot } from "@/components/ads/ad-slot";
 import { BoostLink } from "@/components/boost/boost-link";
 import { TopBadge } from "@/components/boost/top-badge";
 import { CarSaleLink } from "@/components/car-sale/car-sale-link";
@@ -755,6 +756,9 @@ const ListingDetailPage: React.FC = () => {
               {!isOwner && <ReportButton id={listing.id} type="listing" />}
             </CardContent>
           </Card>
+          <div className="mt-6 empty:hidden">
+            <AdSlot category={listing.category} place="market" />
+          </div>
         </div>
 
         {/* Make Offer Dialog */}

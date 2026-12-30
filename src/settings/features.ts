@@ -1,5 +1,6 @@
 import { notFound } from "@tanstack/react-router";
 import {
+  Bed,
   Bell,
   Calculator,
   Car,
@@ -24,6 +25,7 @@ export type FeatureId =
   | "watches"
   | "nearby"
   | "rides"
+  | "stays"
   | "rentals"
   | "employers"
   | "budget"
@@ -55,6 +57,7 @@ export const FEATURES: Feature[] = [
   },
   { id: "nearby", path: "/nearby", area: "trips", icon: MapPin, ready: true },
   { id: "rides", path: "/rides", area: "trips", icon: Users, ready: true },
+  { id: "stays", path: "/stays", area: "trips", icon: Bed, ready: true },
   {
     id: "rentals",
     path: "/marketplace/rentals",
@@ -106,6 +109,10 @@ export const FEATURES: Feature[] = [
   },
   { id: "watches", path: "/me/watches", area: "jobs", icon: Bell, ready: true },
 ];
+
+/** Whether employers read about paid promotion of jobs, see docs/boost.md. */
+export const jobPromotionOffered =
+  import.meta.env.VITE_JOB_PROMOTION_OFFER === "1";
 
 const disabled = new Set(
   (import.meta.env.VITE_DISABLED_FEATURES ?? "")

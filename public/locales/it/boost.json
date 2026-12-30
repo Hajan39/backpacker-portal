@@ -31,5 +31,19 @@
   "payment_in_progress": "Un pagamento per questo annuncio è già in corso.",
   "error": "Non ha funzionato. Riprova più tardi.",
   "slot": "Annunci in evidenza",
-  "slotNote": "I venditori pagano per questo spazio o lo hanno ricevuto per aver invitato amici."
+  "slotNote": "I venditori pagano per questo spazio o lo hanno ricevuto per aver invitato amici.",
+  "job": {
+    "title": "Metti in evidenza un'offerta di lavoro",
+    "intro": "La tua offerta comparirà per {{count}} giorni in un riquadro a parte, sopra i risultati di lavoro.",
+    "place": "L'offerta viene segnalata come in evidenza. Il suo posto nei risultati normali non cambia. Nel riquadro ci stanno due offerte; se sono di più, si alternano.",
+    "end": "Se l'offerta scade o la elimini prima, l'evidenza finisce e il resto non viene rimborsato.",
+    "not_for_sale": "Si può mettere in evidenza solo un'offerta che ora è visibile sul sito.",
+    "already_promoted": "Questa offerta è già in evidenza."
+  },
+  "discount": "Sconto del {{percent}}%",
+  "code": "Codice sconto",
+  "useCode": "Applica",
+  "bad_code": "Questo codice non è valido.",
+  "payFree": "Metti in evidenza gratis",
+  "price_changed": "Il prezzo è cambiato. Controllalo e riprova."
 }

@@ -8,7 +8,7 @@ import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
 
-const LAST_UPDATED = "2026-12-29";
+const LAST_UPDATED = "2026-12-30";
 const { company } = CONTACT_CONFIG;
 
 function PolicySection({ title, items }: { title: string; items: string[] }) {
@@ -119,6 +119,7 @@ const PrivacyPolicyPage: React.FC = () => {
       examples: [
         t("privacy.data.road.examples.stays"),
         t("privacy.data.road.examples.rides"),
+        t("privacy.data.road.examples.places"),
         t("privacy.data.road.examples.loans"),
         t("privacy.data.road.examples.reviews"),
         t("privacy.data.road.examples.alerts"),

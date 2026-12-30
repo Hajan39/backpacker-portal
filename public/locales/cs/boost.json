@@ -31,5 +31,19 @@
   "payment_in_progress": "Platba za tento inzerát se už zpracovává.",
   "error": "To se nepovedlo. Zkuste to prosím později.",
   "slot": "Zvýrazněné inzeráty",
-  "slotNote": "Prodejci za toto místo platí, nebo ho dostali za pozvání přátel."
+  "slotNote": "Prodejci za toto místo platí, nebo ho dostali za pozvání přátel.",
+  "job": {
+    "title": "Zvýraznit nabídku práce",
+    "intro": "Nabídka se bude {{count}} dní zobrazovat v samostatném rámečku nad výsledky práce.",
+    "place": "Nabídka bude označená jako zvýrazněná. Její místo v běžných výsledcích se nezmění. Do rámečku se vejdou dvě nabídky, při větším počtu se střídají.",
+    "end": "Když platnost nabídky skončí nebo ji dřív smažete, zvýraznění skončí a zbytek se nevrací.",
+    "not_for_sale": "Zvýraznit lze jen nabídku, která je právě vidět na webu.",
+    "already_promoted": "Tato nabídka už zvýrazněná je."
+  },
+  "discount": "Sleva {{percent}} %",
+  "code": "Slevový kód",
+  "useCode": "Použít",
+  "bad_code": "Tento kód neplatí.",
+  "payFree": "Zvýraznit zdarma",
+  "price_changed": "Cena se mezitím změnila. Zkontrolujte ji a zkuste to znovu."
 }

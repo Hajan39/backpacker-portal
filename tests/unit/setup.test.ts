@@ -14,7 +14,7 @@ const NOTHING: SetupState = {
   adminEmail: false,
   cron: false,
   push: false,
-  boost: { key: "none", webhook: false, price: false, vat: false, onSale: false },
+  boost: { key: "none", webhook: false, price: false, vat: false, onSale: false, jobsOnSale: false },
   testAdverts: [{ id: "a", title: "Test" }],
   newestJob: "2027-01-10T03:00:00Z",
 };
@@ -28,7 +28,7 @@ const EVERYTHING: SetupState = {
   adminEmail: true,
   cron: true,
   push: true,
-  boost: { key: "live", webhook: true, price: true, vat: true, onSale: true },
+  boost: { key: "live", webhook: true, price: true, vat: true, onSale: true, jobsOnSale: true },
   testAdverts: [],
   newestJob: "2027-01-10T03:00:00Z",
 };
@@ -167,7 +167,7 @@ it("says what is set and never the value", async () => {
     cron: true,
     // Both are set, but they are no pair.
     push: false,
-    boost: { key: "test", webhook: true, price: false, onSale: false },
+    boost: { key: "test", webhook: true, price: false, onSale: false, jobsOnSale: false },
     testAdverts: [],
     newestJob: null,
   });

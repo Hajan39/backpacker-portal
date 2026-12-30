@@ -11,6 +11,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { useBoostOffer } from "@/components/boost/use-boost-offer";
 import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { MyJobsPageSEO } from "@/components/seo/seo-wrapper";
@@ -18,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useJobChanges } from "@/hooks/use-job-changes";
-import { isFeatureEnabled } from "@/settings/features";
+import { isFeatureEnabled, jobPromotionOffered } from "@/settings/features";
 import type { Job } from "@/types/jobs";
 import { formatDate } from "@/utils/format-date";
 import { isJobExpired } from "@/utils/job-expiry";
@@ -49,6 +50,9 @@ const MyJobsPage: React.FC = () => {
     queryFn: () => JobsService.getMyJobs(currentUser!),
     enabled: isSessionReady && !!currentUser,
   });
+
+  // Bought here once Stripe is set up, before that by writing to us.
+  const { offer } = useBoostOffer("job", !!currentUser);
 
   const extend = useMutation({
     mutationFn: JobsService.extendJob,
@@ -104,6 +108,17 @@ const MyJobsPage: React.FC = () => {
             {t("jobs.my.actForBusiness")}
           </Link>
         )}
+        {jobPromotionOffered && !offer && jobs.length > 0 && (
+          <p className="mb-4 text-foreground">
+            {t("jobs.promoted.offer")}{" "}
+            <Link
+              className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
+              to="/info/contact"
+            >
+              {t("jobs.promoted.ask")}
+            </Link>
+          </p>
+        )}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {jobs.map((job) => (
             <Card className="gap-0 px-4 sm:px-6" key={job.id}>
@@ -130,6 +145,13 @@ const MyJobsPage: React.FC = () => {
                     {t("common.edit", "Edit")}
                   </Link>
                 </Button>
+                {offer && !isJobExpired(job) && (
+                  <Button asChild variant="outline">
+                    <Link params={{ id: job.id }} to="/me/boost/job/$id">
+                      {t("jobs.promoted.buy")}
+                    </Link>
+                  </Button>
+                )}
                 {job.valid_until && (
                   <Button
                     disabled={extend.isPending}

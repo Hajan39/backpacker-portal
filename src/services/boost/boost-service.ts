@@ -1,8 +1,8 @@
 import { supabase } from "@/settings/supabase";
 import type { Tables } from "@/types/database.types";
 
+export type BoostKind = "listing" | "job";
 export type AvailableOffer = {
-  available: true;
   /** Test key of Stripe: no money, and only for moderators. */
   test: boolean;
   /** In cents. */
@@ -11,7 +11,19 @@ export type AvailableOffer = {
   days: number;
   vat: "included" | "none";
 };
-type BoostOffer = { available: false } | AvailableOffer;
+/** The price for the signed-in member, with a discount if there is one. */
+export type BoostQuote = AvailableOffer & {
+  full_amount: number;
+  percent: number;
+  /** False when the code is not one this member can use. */
+  code_ok: boolean;
+  /** Somebody who has a code can use it. */
+  codes: boolean;
+};
+type BoostOffer = (
+  | { available: false }
+  | (AvailableOffer & { available: true })
+) & { job?: AvailableOffer };
 export type BoostOrder = Tables<"boost_orders">;
 export type BoostEvent = Tables<"boost_events">;
 
@@ -27,9 +39,13 @@ export const priceOf = (
 export class BoostRefusal extends Error {}
 
 /** What the signed-in member can buy; null while nothing is on sale. */
-export async function getBoostOffer(): Promise<AvailableOffer | null> {
-  const offer = await loadOffer();
-  if (!offer.available) {
+export async function getBoostOffer(
+  kind: BoostKind = "listing"
+): Promise<AvailableOffer | null> {
+  const all = await loadOffer();
+  const listing = all.available ? all : null;
+  const offer = kind === "job" ? (all.job ?? null) : listing;
+  if (!offer) {
     return null;
   }
   if (!offer.test) {
@@ -53,7 +69,9 @@ async function loadOffer(): Promise<BoostOffer> {
     : { available: false };
 }
 
-async function ask(body: object): Promise<{ url?: string; payment?: string }> {
+async function ask<T = { url?: string; payment?: string }>(
+  body: object
+): Promise<T> {
   const { data } = await supabase.auth.getSession();
   const response = await fetch("/api/boost", {
     method: "POST",
@@ -70,9 +88,20 @@ async function ask(body: object): Promise<{ url?: string; payment?: string }> {
   return answer;
 }
 
-/** The address of Stripe where the seller pays. */
-export async function startBoost(listing: string): Promise<string> {
-  const { url } = await ask({ listing, agreed: true });
+type Item = { kind: BoostKind; id: string; code?: string };
+
+export const quoteBoost = ({ kind, id, code }: Item): Promise<BoostQuote> =>
+  ask<BoostQuote>({ [kind]: id, code, quote: true });
+
+/**
+ * Where the owner goes to pay the price they saw, or back here when it costs
+ * nothing.
+ */
+export async function startBoost(
+  { kind, id, code }: Item,
+  amount: number
+): Promise<string> {
+  const { url } = await ask({ [kind]: id, code, amount, agreed: true });
   if (!url) {
     throw new BoostRefusal("failed");
   }
@@ -83,11 +112,14 @@ export async function startBoost(listing: string): Promise<string> {
 export const checkBoostOrder = async (order: string): Promise<string> =>
   (await ask({ order })).payment ?? "";
 
-export async function boostOrdersOf(listing: string): Promise<BoostOrder[]> {
+export async function boostOrdersOf(
+  kind: BoostKind,
+  id: string
+): Promise<BoostOrder[]> {
   const { data, error } = await supabase
     .from("boost_orders")
     .select("*")
-    .eq("listing_id", listing)
+    .eq(kind === "job" ? "job_id" : "listing_id", id)
     .order("created_at", { ascending: false })
     .limit(5);
   if (error) {
@@ -103,15 +135,16 @@ const UNDECIDED = ["pending", "processing"];
  * never come, and whoever paid must not wait for it.
  */
 export async function currentBoostOrders(
-  listing: string
+  kind: BoostKind,
+  id: string
 ): Promise<BoostOrder[]> {
-  const orders = await boostOrdersOf(listing);
+  const orders = await boostOrdersOf(kind, id);
   const [newest] = orders;
   if (!(newest?.session_id && UNDECIDED.includes(newest.payment))) {
     return orders;
   }
   const payment = await checkBoostOrder(newest.id).catch(() => newest.payment);
-  return payment === newest.payment ? orders : await boostOrdersOf(listing);
+  return payment === newest.payment ? orders : await boostOrdersOf(kind, id);
 }
 
 export async function allBoostOrders(): Promise<
@@ -140,7 +173,9 @@ export function boostTrouble(
     return "Zaplacená jiná částka. Inzerát se nezvýraznil, vraťte peníze.";
   }
   if (order.problem) {
-    return "Zaplaceno, ale inzerát nebyl v prodeji. Nezvýraznil se, vraťte peníze.";
+    return order.kind === "job"
+      ? "Zaplaceno, ale práce nebyla na webu. Nezvýraznila se, vraťte peníze."
+      : "Zaplaceno, ale inzerát nebyl v prodeji. Nezvýraznil se, vraťte peníze.";
   }
   if (order.payment === "disputed") {
     return "Banka platbu zpochybnila. Odpovězte ve Stripe.";
@@ -150,6 +185,8 @@ export function boostTrouble(
   }
   if (
     order.payment === "paid" &&
+    // What was free never went to Stripe.
+    order.amount > 0 &&
     order.boost_events?.length === 0 &&
     age > HOUR
   ) {

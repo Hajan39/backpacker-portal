@@ -44,6 +44,14 @@
       "destination": "/app.html"
     },
     {
+      "source": "/admin/print",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/ads",
+      "destination": "/app.html"
+    },
+    {
       "source": "/admin/content",
       "destination": "/app.html"
     },
@@ -236,6 +244,14 @@
       "destination": "/app.html"
     },
     {
+      "source": "/stays",
+      "destination": "/pages/stays.html"
+    },
+    {
+      "source": "/stays/new",
+      "destination": "/app.html"
+    },
+    {
       "source": "/saved",
       "destination": "/app.html"
     },
@@ -254,6 +270,10 @@
     {
       "source": "/api/boost",
       "destination": "/api/newsletter?do=boost"
+    },
+    {
+      "source": "/me/boost/job/:id",
+      "destination": "/app.html"
     },
     {
       "source": "/me/boost/:id",
@@ -444,6 +464,14 @@
       "destination": "/app.html"
     },
     {
+      "source": "/stays/:stayId",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/stays/:stayId/edit",
+      "destination": "/app.html"
+    },
+    {
       "source": "/travel-logs/:logId/edit",
       "destination": "/app.html"
     },
@@ -533,6 +561,14 @@
     },
     {
       "source": "/rides/:rideId",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/stays/:stayId",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/stays/:stayId/edit",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {

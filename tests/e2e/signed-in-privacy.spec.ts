@@ -100,6 +100,7 @@ test("functions for members refuse everybody else", async () => {
   // Every function that runs with the rights of its owner and is not public.
   const calls: Record<string, object> = {
     accept_offer: { p_offer_id: NOBODY, p_price: 1 },
+    stay_host: { p_stay: NOBODY },
     answer_ride_request: { p_request_id: NOBODY, p_accept: true },
     create_report: { p_type: "member", p_id: NOBODY, p_reason: "spam" },
     decide_report: {
@@ -116,6 +117,38 @@ test("functions for members refuse everybody else", async () => {
     admin_post_signals: {},
     note_story_writing: { p_story: NOBODY, p_pasted: 0 },
     similar_stories: { p_title: "Picking apples" },
+    admin_boost_discounts: {},
+    admin_add_boost_discount: {
+      p_percent: 100,
+      p_code: null,
+      p_kind: null,
+      p_people: null,
+      p_ends_on: null,
+    },
+    admin_end_boost_discount: { p_id: NOBODY },
+    admin_save_boost_price: {
+      p_kind: "job",
+      p_amount: 100,
+      p_currency: "CZK",
+      p_days: 1,
+      p_on_sale: true,
+      p_seen: "2026-01-01",
+    },
+    admin_job_promotions: {},
+    admin_promote_job: { p_job: NOBODY, p_until: "2999-01-01" },
+    admin_ads: {},
+    admin_save_ad: {
+      p_advertiser: "Me",
+      p_kind: "paid",
+      p_place: "jobs",
+      p_category: null,
+  p_country: null,
+      p_url: "https://partner.example",
+      p_texts: { en: { title: "T", text: "T", button: "B" } },
+      p_starts_on: "2026-01-01",
+      p_ends_on: null,
+    },
+    admin_set_ad: { p_id: NOBODY, p_seen: "2026-01-01", p_action: "deleted" },
     admin_faq: {},
     admin_save_faq: { p_texts: { en: { question: "Q", answer: "A" } } },
     admin_set_faq: {

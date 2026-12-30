@@ -8,7 +8,7 @@ const OTHER = "00000000-0000-4000-8000-000000000061";
 const AT = "2026-12-01T09:00:00Z";
 const LONG = "Alexandra-Konstantinopoulos-Papadopoulou-of-the-Northern-Orchards";
 const TYPES =
-  "listing job imported_job ride story plan question answer question_comment member_review employer_review experience feedback feedback_comment".split(
+  "listing job imported_job ride story plan question answer question_comment member_review employer_review experience feedback feedback_comment stay".split(
     " "
   );
 const content = (counts: object) =>
@@ -162,6 +162,27 @@ const answers: Record<string, unknown> = {
       updated_at: AT,
     },
   ],
+  admin_boost_discounts: [],
+  admin_job_promotions: [
+    { job_id: OTHER, title: LONG, company: LONG, ends_on: "2999-01-01", on_site: true },
+  ],
+  admin_ads: [
+    {
+      id: OTHER,
+      advertiser: LONG,
+      kind: "commission",
+      place: "guides",
+      category: "driving",
+      country: "AU",
+      url: "https://partner.example/a?ref=1",
+      texts: { cs: { title: LONG, text: LONG, button: "Podívat se" } },
+      starts_on: "2026-01-01",
+      ends_on: null,
+      published: true,
+      created_at: AT,
+      updated_at: AT,
+    },
+  ],
   admin_history: [
     {
       id: 1,
@@ -263,6 +284,8 @@ const pages: [string, string, string][] = [
   ["/admin/feedback", "Zpětná vazba", LONG],
   ["/admin/log", "Záznam zásahů", LONG],
   ["/admin/faq", "Časté dotazy", LONG],
+  ["/admin/ads", "Reklama", LONG],
+  ["/admin/print", "Tiskoviny", "Will pick fruit"],
   ["/admin/emails", "E-maily", "zatím posílá Supabase"],
   ["/admin/imports", "Importované práce", LONG],
 ];
@@ -592,6 +615,178 @@ test("added questions are edited, hidden, moved and deleted", async ({
       page.getByRole("dialog").getByRole("button", { name: "Smazat" }).click()
     )
   ).toEqual({ p_id: OTHER, p_seen: AT, p_action: "deleted" });
+});
+
+test("a job is highlighted by its link, and ended", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "ADMIN");
+  await page.goto("/admin/boosts");
+  const item = page.getByTestId("promoted-job");
+  await expect(item).toContainText("na webu");
+  const link = page.getByLabel("Odkaz na nabídku práce");
+  const send = page.getByRole("button", { name: "Zvýraznit", exact: true });
+  await link.fill("https://www.backpackerportal.com/marketplace/jobs");
+  await expect(page.getByRole("alert")).toContainText("není žádná nabídka");
+  await expect(send).toBeDisabled();
+  await link.fill(`https://www.backpackerportal.com/marketplace/jobs/${OTHER}?a=1`);
+  await page.getByLabel("Poslední den").fill("2999-01-01");
+  await page.getByLabel("Číslo faktury (do historie)").fill("2026-001");
+  expect(await problems(page)).toEqual([]);
+  const sent = page.waitForRequest("**/rpc/admin_promote_job");
+  await send.click();
+  expect((await sent).postDataJSON()).toEqual({
+    p_job: OTHER,
+    p_until: "2999-01-01",
+    p_note: "2026-001",
+  });
+  const ended = page.waitForRequest("**/rpc/admin_promote_job");
+  await item.getByRole("button", { name: "Ukončit zvýraznění" }).click();
+  expect((await ended).postDataJSON()).toEqual({ p_job: OTHER, p_until: null });
+});
+
+test("prices and discounts are set in the administration", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "ADMIN");
+  const price = {
+    kind: "job",
+    amount: 99_000,
+    currency: "CZK",
+    days: 30,
+    on_sale: false,
+    updated_at: AT,
+  };
+  await page.route("**/rest/v1/boost_prices?*", (route) =>
+    route.fulfill({ json: [price] })
+  );
+  const discount = { percent: 50, kind: null, ends_on: null, ended_at: null };
+  await page.route("**/rpc/admin_boost_discounts", (route) =>
+    route.fulfill({
+      json: [
+        { ...discount, id: OTHER, code: null, people: 40, used: 12 },
+        { ...discount, id: "used", code: "START", people: 5, used: 5 },
+      ],
+    })
+  );
+  await page.goto("/admin/boosts");
+  const form = page.getByTestId("boost-price");
+  await form.getByLabel("Cena", { exact: true }).fill("zdarma");
+  await expect(form.getByRole("button", { name: "Uložit cenu" })).toBeDisabled();
+  await form.getByLabel("Cena", { exact: true }).fill("490,50");
+  await form.getByRole("switch").click();
+  const saved = page.waitForRequest("**/rpc/admin_save_boost_price");
+  await form.getByRole("button", { name: "Uložit cenu" }).click();
+  expect((await saved).postDataJSON()).toEqual({
+    p_kind: "job",
+    p_amount: 49_050,
+    p_currency: "CZK",
+    p_days: 30,
+    p_on_sale: true,
+    p_seen: AT,
+  });
+
+  const items = page.getByTestId("boost-discount");
+  await expect(items.first()).toContainText("50 %, pro všechny");
+  await expect(items.first()).toContainText("využito 12 z 40");
+  await expect(items.last()).toContainText("kód START");
+  await expect(items.last()).toContainText("Skončila.");
+  await page.getByLabel("Sleva v %").fill("100");
+  await page.getByLabel("Jen pro prvních").fill("40");
+  await page.getByLabel("Kód (prázdné").fill("leto-2027");
+  expect(await problems(page)).toEqual([]);
+  const added = page.waitForRequest("**/rpc/admin_add_boost_discount");
+  await page.getByRole("button", { name: "Přidat slevu" }).click();
+  expect((await added).postDataJSON()).toEqual({
+    p_percent: 100,
+    p_code: "LETO-2027",
+    p_kind: null,
+    p_people: 40,
+    p_ends_on: null,
+  });
+  const ended = page.waitForRequest("**/rpc/admin_end_boost_discount");
+  await items.first().getByRole("button", { name: "Ukončit slevu" }).click();
+  expect((await ended).postDataJSON()).toEqual({ p_id: OTHER });
+});
+
+test("a photo of a sticker gets a code and a ready reply", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "ADMIN");
+  const price = { kind: "listing", amount: 9900, currency: "CZK", updated_at: AT };
+  let set = { ...price, days: 14, on_sale: false };
+  await page.route("**/rest/v1/boost_prices?*", (route) =>
+    route.fulfill({ json: [set] })
+  );
+  await page.goto("/admin/print");
+  const create = page.getByRole("button", { name: "Vytvořit kód" });
+  await expect(page.getByText("není v prodeji")).toBeVisible();
+  await expect(page.getByText("nastaveno 14")).toBeVisible();
+  await expect(create).toBeDisabled();
+
+  set = { ...price, days: 7, on_sale: true };
+  await page.reload();
+  const added = page.waitForRequest("**/rpc/admin_add_boost_discount");
+  await create.click();
+  const { p_code: code, ...rest } = (await added).postDataJSON();
+  expect(rest).toEqual({
+    p_percent: 100,
+    p_kind: "listing",
+    p_people: 1,
+    p_ends_on: null,
+  });
+  await expect(page.getByLabel("Odpověď k odeslání")).toHaveValue(
+    new RegExp(code)
+  );
+  expect(await problems(page)).toEqual([]);
+
+  for (const link of await page.getByRole("link", { name: /PDF|Kartička/ }).all()) {
+    const file = await page.request.get((await link.getAttribute("href")) ?? "");
+    expect(file.headers()["content-type"]).toContain("pdf");
+  }
+  for (const image of await page.locator("main img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty("complete", true);
+    expect(await image.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
+test("an advert is checked before it is saved", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "ADMIN");
+  await page.goto("/admin/ads");
+  const item = page.getByTestId("admin-ad");
+  await expect(item.getByText("Na webu")).toBeVisible();
+  await item.getByRole("button", { name: "Upravit" }).click();
+  const link = item.getByLabel("Odkaz od partnera");
+  await link.fill("http://partner.example");
+  const save = item.getByRole("button", { name: "Uložit změny" });
+  await save.click();
+  await expect(item.getByRole("alert")).toContainText("https://");
+  await link.fill("https://partner.example/b");
+  const english = item.getByRole("group", { name: "angličtina" });
+  await english.getByLabel("Nadpis").fill("Insurance");
+  await save.click();
+  await expect(item.getByRole("alert")).toContainText("Doplňte nadpis");
+  await english.getByLabel("Text", { exact: true }).fill("For a year.");
+  await english.getByLabel("Tlačítko").fill("See");
+  await expect(item.getByTestId("ad")).toContainText("Advert");
+  expect(await problems(page)).toEqual([]);
+  // Another place has other categories.
+  const category = item.getByLabel("Jen v kategorii");
+  await expect(category).toHaveValue("driving");
+  await item.getByLabel("Kde se ukáže").selectOption("market");
+  await expect(category).toHaveValue("");
+  await category.selectOption("camping_gear");
+  const request = page.waitForRequest("**/rpc/admin_save_ad");
+  await save.click();
+  expect((await request).postDataJSON()).toMatchObject({
+    p_id: OTHER,
+    p_seen: AT,
+    p_url: "https://partner.example/b",
+    p_place: "market",
+    p_category: "camping_gear",
+    p_country: "AU",
+    p_ends_on: null,
+    p_texts: { en: { title: "Insurance", text: "For a year.", button: "See" } },
+  });
 });
 
 test("an e-mail is changed, tried out and put back", async ({ page }) => {

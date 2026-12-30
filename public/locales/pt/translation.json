@@ -571,6 +571,13 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "buy": "Destacar",
+      "title": "Vagas em destaque",
+      "note": "O empregador paga por este espaço.",
+      "offer": "Quer que mais pessoas vejam sua vaga? Oferecemos destaque pago.",
+      "ask": "Escreva para nós"
+    },
     "actions": {
       "apply": "Candidatar-se agora",
       "messageAuthor": "Falar com o autor",
@@ -1700,6 +1707,7 @@
   },
   "areaLinks": {
     "nearby": "Quem está por perto",
+    "stays": "Alojamento",
     "rides": "Boleias partilhadas",
     "employers": "Empregadores avaliados",
     "budget": "Calculadora de orçamento",
@@ -1738,5 +1746,11 @@
     "show": "Mostrar nos meus artigos",
     "hide": "Ocultar nos meus artigos",
     "edit": "Editar links"
+  },
+  "ads": {
+    "label": "Publicidade",
+    "commission": "Se você comprar por este link, podemos receber uma comissão.",
+    "paid": "O anunciante paga por este espaço.",
+    "own": "Este é um projeto nosso."
   }
 }

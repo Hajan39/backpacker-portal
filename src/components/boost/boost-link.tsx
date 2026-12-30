@@ -29,7 +29,7 @@ export function BoostLink({
 }) {
   // One promotion at a time: the server refuses a second one.
   const forSale = listing.status === "for_sale" && !listing.promoted_until;
-  const { offer } = useBoostOffer(forSale);
+  const { offer } = useBoostOffer("listing", forSale);
   const { credits } = usePromotionCredits(forSale);
   if (!(forSale && (offer || credits.length > 0))) {
     return null;

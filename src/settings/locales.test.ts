@@ -74,6 +74,7 @@ const SAME_NAMES = [
   ["translation", "areaLinks.questions", "questions", "title"],
   ["translation", "areaLinks.nearby", "nearby", "title"],
   ["translation", "areaLinks.rides", "rides", "title"],
+  ["translation", "areaLinks.stays", "stays", "title"],
   ["translation", "areaLinks.budget", "budget", "title"],
   ["translation", "navigation.saved", "translation", "jobs.saved.title"],
   ["translation", "navigation.feedback", "translation", "feedback.pageTitle"],

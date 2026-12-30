@@ -74,7 +74,7 @@ Write only what the code does. "Anonymous" is not true for data under a number.
 
 | Purpose | Data | Legal basis | Kept |
 | --- | --- | --- | --- |
-| Account and everything done with it | Profile, adverts, applications, messages, loans, rides, trips | Contract | Until the account is deleted; records of loans, reports and moderation as in the policy |
+| Account and everything done with it | Profile, adverts, applications, messages, loans, rides, places to stay, trips | Contract | Until the account is deleted; records of loans, reports and moderation as in the policy |
 | Job alerts | E-mail address, language, filters | Consent | Until unsubscribed, then the address only as a refusal |
 | Notifications of the browser | Address of the browser at its push service | Consent | Until switched off |
 | Visit statistics | Pages, device, random number | Consent | Two years at most |
@@ -94,6 +94,9 @@ Cloudflare and Stripe once they are switched on. The owner keeps the agreements 
 - Whoever sells or lends as a business says so in the form of the advert
   (`listings.seller_business`). The advert shows it, and what it means for the
   rights of the buyer. An advert from before says nothing until it is saved.
+- An advert of somebody else is labelled, says whose it is and what the site gets
+  for it, and its link has `rel="sponsored"`. `AdCard` does all of it (T). It loads
+  nothing from the partner. See [ads.md](ads.md).
 - Paid placement is marked wherever it changes the order, and the terms describe
   the order of results.
 - Before a payment the buyer sees the full price, what they get, the right to

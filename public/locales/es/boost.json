@@ -31,5 +31,19 @@
   "payment_in_progress": "Ya se está procesando un pago por este anuncio.",
   "error": "No ha funcionado. Inténtalo más tarde.",
   "slot": "Anuncios destacados",
-  "slotNote": "Los vendedores pagan por este espacio o lo recibieron por invitar a amigos."
+  "slotNote": "Los vendedores pagan por este espacio o lo recibieron por invitar a amigos.",
+  "job": {
+    "title": "Destacar una oferta de trabajo",
+    "intro": "Tu oferta aparecerá {{count}} días en un recuadro aparte, encima de los resultados de trabajo.",
+    "place": "La oferta se marca como destacada. Su lugar en los resultados normales no cambia. En el recuadro caben dos ofertas; si hay más, se turnan.",
+    "end": "Si la oferta caduca o la eliminas antes, el destacado termina y no se devuelve el resto.",
+    "not_for_sale": "Solo se puede destacar una oferta que ahora se ve en la web.",
+    "already_promoted": "Esta oferta ya está destacada."
+  },
+  "discount": "{{percent}} % de descuento",
+  "code": "Código de descuento",
+  "useCode": "Aplicar",
+  "bad_code": "Este código no es válido.",
+  "payFree": "Destacar gratis",
+  "price_changed": "El precio ha cambiado. Revísalo e inténtalo de nuevo."
 }

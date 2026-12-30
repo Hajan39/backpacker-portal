@@ -31,5 +31,19 @@
   "payment_in_progress": "Bu ilan için bir ödeme zaten işleniyor.",
   "error": "Olmadı. Daha sonra tekrar dene.",
   "slot": "Öne çıkan ilanlar",
-  "slotNote": "Satıcılar bu yer için ödeme yapar ya da onu arkadaş davet ederek kazanmıştır."
+  "slotNote": "Satıcılar bu yer için ödeme yapar ya da onu arkadaş davet ederek kazanmıştır.",
+  "job": {
+    "title": "İş ilanını öne çıkar",
+    "intro": "İlanın {{count}} gün boyunca iş sonuçlarının üstünde ayrı bir kutuda gösterilir.",
+    "place": "İlan öne çıkan olarak işaretlenir. Normal sonuçlardaki yeri değişmez. Kutuya iki ilan sığar; daha fazlası varsa sırayla gösterilir.",
+    "end": "İlanın süresi dolarsa ya da onu daha önce silersen gösterim biter ve kalan kısım iade edilmez.",
+    "not_for_sale": "Yalnızca şu anda sitede görünen bir iş ilanı öne çıkarılabilir.",
+    "already_promoted": "Bu iş ilanı zaten öne çıkarılmış."
+  },
+  "discount": "%{{percent}} indirim",
+  "code": "İndirim kodu",
+  "useCode": "Uygula",
+  "bad_code": "Bu kod geçerli değil.",
+  "payFree": "Ücretsiz öne çıkar",
+  "price_changed": "Fiyat değişti. Kontrol edip tekrar dene."
 }

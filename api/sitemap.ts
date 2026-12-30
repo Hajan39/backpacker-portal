@@ -43,12 +43,13 @@ const STATIC_PAGES: Record<string, string> = {
   "/tools/budget": "2026-12-23",
   "/tools/checklist": "2026-12-23",
   "/safety": "2026-12-25",
+  "/stays": "2026-12-30",
   "/questions": "2026-12-25",
   "/info/about": "2026-12-25",
   "/info/contact": "2026-12-23",
   "/faq": "2026-12-28",
-  "/legal/privacy-policy": "2026-12-29",
-  "/legal/terms-of-service": "2026-12-28",
+  "/legal/privacy-policy": "2026-12-30",
+  "/legal/terms-of-service": "2026-12-30",
   "/legal/cookies": "2026-12-26",
 };
 // These show the newest jobs, so they change with them.

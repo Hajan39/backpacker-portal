@@ -1,8 +1,10 @@
 import Stripe from "stripe";
 import {
-  type Offer,
-  offerNow,
+  type Kind,
+  PRICES,
+  type Price,
   type Settings,
+  saleNow,
   stripeSettings,
 } from "./_boost-settings.js";
 import { database, memberOf, rows, UUID_RE } from "./_member.js";
@@ -10,10 +12,12 @@ import { checkRateLimit } from "./_rate-limit.js";
 import { SITE } from "./_site.js";
 
 /**
- * Paid promotion of an advert, behind /api/boost:
+ * Paid promotion of an advert or a job, behind /api/boost:
  *
  *   GET                         what is on offer now, if anything
- *   POST { listing, agreed }    the owner of the advert goes to pay
+ *   POST { listing, quote }     what the owner of the advert would pay
+ *   POST { listing, agreed }    they go to pay, or get it when it is free
+ *   POST { job, ... }           the same for the author of a job
  *   POST { order }              the buyer or a moderator asks how an order is
  *   POST with Stripe-Signature  Stripe says that something happened
  *
@@ -26,6 +30,7 @@ import { SITE } from "./_site.js";
 const OPEN_MINUTES = 60;
 const TIMEOUT_MS = 15_000;
 const MAX_BODY = 200_000;
+const MAX_CODE = 40;
 
 /** All that can change what we know about an order. */
 const EVENTS = new Set([
@@ -235,32 +240,62 @@ async function webhook(
   return json({ received: true });
 }
 
-/** The reasons of open_boost_order the page has words for. */
+/** What is sold, and what its owner finds on the receipt and after paying. */
+const GOODS = {
+  listing: { name: "Promoted advert", page: "" },
+  job: { name: "Promoted job", page: "job/" },
+};
+
+/** The reasons of these functions the page has words for. */
 const REFUSALS = [
   "not_yours",
   "not_for_sale",
   "already_promoted",
   "payment_in_progress",
+  "not_available",
+  "bad_code",
+  "price_changed",
 ];
+
+type Purchase = { kind: Kind; id: string; code: string | null };
+type Member = { id: string; admin: boolean };
+
+const toDatabase = (settings: Settings, member: Member, what: Purchase) => ({
+  p_owner: member.id,
+  p_kind: what.kind,
+  p_item: what.id,
+  p_code: what.code,
+  p_live: settings.live,
+});
+
+/** The price for this member, with the discounts they can still use. */
+async function quote(
+  settings: Settings,
+  sale: object,
+  member: Member,
+  what: Purchase
+): Promise<Response> {
+  const res = await call("boost_quote", toDatabase(settings, member, what));
+  if (!res.ok) {
+    throw new Error(`Boost: the price returned ${res.status}`);
+  }
+  const [price] = (await res.json()) as object[];
+  return price
+    ? json({ ...sale, ...price })
+    : json({ error: "not_available" }, 409);
+}
 
 async function openCheckout(
   settings: Settings,
-  offer: Offer,
-  member: { id: string; admin: boolean },
-  listing: string,
+  member: Member,
+  what: Purchase,
+  amount: number,
   origin: string
 ): Promise<Response> {
-  // Anybody can pay a trial with the well-known test card.
-  if (!(settings.live || member.admin)) {
-    return json({ error: "not_available" }, 403);
-  }
-  const res = await call("open_boost_order", {
-    p_owner: member.id,
-    p_listing: listing,
-    p_days: offer.days,
-    p_amount: offer.amount,
-    p_currency: offer.currency,
-    p_live: settings.live,
+  const { name, page } = GOODS[what.kind];
+  const res = await call("buy_boost", {
+    ...toDatabase(settings, member, what),
+    p_amount: amount,
   });
   if (!res.ok) {
     const { message, code } = (await res.json().catch(() => ({}))) as {
@@ -274,7 +309,11 @@ async function openCheckout(
     return json({ error: "failed" }, res.status < 500 ? 409 : 502);
   }
   const order = (await res.json()) as Order;
-  const back = `${settings.live ? SITE : origin}/me/boost/${listing}`;
+  const back = `${settings.live ? SITE : origin}/me/boost/${page}${what.id}`;
+  // A discount of all of it: the database has promoted it already.
+  if (order.amount === 0) {
+    return json({ url: `${back}?back=paid` });
+  }
   const metadata = { order: order.id };
   // The key is the order: the same order always gets the same page to pay.
   const session = await stripeOf(settings).checkout.sessions.create(
@@ -287,7 +326,7 @@ async function openCheckout(
             currency: order.currency.toLowerCase(),
             unit_amount: order.amount,
             product_data: {
-              name: `Promoted advert, ${order.days} days`,
+              name: `${name}, ${order.days} days`,
               description: order.title.slice(0, 200),
             },
           },
@@ -318,11 +357,31 @@ async function openCheckout(
   return json({ url: session.url });
 }
 
+/** The full prices, for everybody: whether to offer it at all. */
+async function onSaleNow(sale: ReturnType<typeof saleNow>): Promise<Response> {
+  if (!(sale && process.env.SUPABASE_SERVICE_ROLE_KEY)) {
+    return json({ available: false });
+  }
+  try {
+    const prices = await rows<Price>(PRICES);
+    const offerOf = (wanted: Kind) => {
+      const { kind, ...price } = prices.find((p) => p.kind === wanted) ?? {};
+      return kind && { ...sale, ...price };
+    };
+    const offer = offerOf("listing");
+    const job = offerOf("job");
+    return json({ available: Boolean(offer), ...offer, ...(job && { job }) });
+  } catch (error) {
+    console.error("Boost: reading the prices failed", error);
+    return json({ available: false });
+  }
+}
+
 export async function boost(req: Request): Promise<Response> {
   const settings = stripeSettings();
-  const offer = offerNow(settings);
+  const sale = saleNow(settings);
   if (req.method === "GET" || req.method === "HEAD") {
-    return json(offer ? { available: true, ...offer } : { available: false });
+    return await onSaleNow(sale);
   }
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405, {
@@ -345,7 +404,15 @@ export async function boost(req: Request): Promise<Response> {
     if (!member) {
       return json({ error: "Unauthorized" }, 401);
     }
-    let body: { listing?: unknown; agreed?: unknown; order?: unknown };
+    let body: {
+      listing?: unknown;
+      job?: unknown;
+      agreed?: unknown;
+      quote?: unknown;
+      code?: unknown;
+      amount?: unknown;
+      order?: unknown;
+    };
     try {
       body = JSON.parse(text) ?? {};
     } catch {
@@ -369,21 +436,40 @@ export async function boost(req: Request): Promise<Response> {
         ? json({ payment: await settle(settings, order, order.session_id) })
         : json({ error: "nothing_to_check" }, 409);
     }
+    const kind: Kind = body.job === undefined ? "listing" : "job";
+    const id = body[kind];
+    const wanted = body.agreed === true && Number.isInteger(body.amount);
     if (
-      typeof body.listing === "string" &&
-      UUID_RE.test(body.listing) &&
-      body.agreed === true
+      typeof id === "string" &&
+      UUID_RE.test(id) &&
+      (wanted || body.quote === true)
     ) {
-      if (!offer) {
+      if (!sale) {
         return json({ error: "not_available" }, 503);
       }
-      return await openCheckout(
-        settings,
-        offer,
-        member,
-        body.listing,
-        new URL(req.url).origin
-      );
+      // Anybody can pay a trial with the well-known test card.
+      if (sale.test && !member.admin) {
+        return json({ error: "not_available" }, 403);
+      }
+      // Codes could be guessed.
+      const { allowed, retryAfter } = checkRateLimit(member.id, "boost");
+      if (!allowed) {
+        return json({ error: "too_many" }, 429, {
+          "Retry-After": `${retryAfter}`,
+        });
+      }
+      const code =
+        typeof body.code === "string" ? body.code.slice(0, MAX_CODE) : null;
+      const what = { kind, id, code };
+      return wanted
+        ? await openCheckout(
+            settings,
+            member,
+            what,
+            body.amount as number,
+            new URL(req.url).origin
+          )
+        : await quote(settings, sale, member, what);
     }
     return json({ error: "bad_request" }, 400);
   } catch (error) {

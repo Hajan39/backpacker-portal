@@ -1,0 +1,33 @@
+# Places to stay
+
+`/stays` lists places to sleep that members offer each other: for free, or for a
+few hours of help a week. Offering and answering are free. The site books nothing
+and takes no money; people agree in messages.
+
+- Table `public.stay_offers`, rules in the function `private.guard_stay_offers`,
+  tests in `supabase/tests/stay-offers.test.sql`. The same limits for the form are
+  in `src/services/stays/stay-form.ts`.
+- Everybody reads the offers. Whose they are, only members see, through
+  `stay_host`. Somebody the host blocked sees nothing.
+- An offer names the town, never an address.
+- It leaves the site on the last day on offer, after 90 days at the latest. Saving
+  it again renews it. A member has five at once.
+- Reports, hiding, blocking, the export and deleting an account work as for other
+  things, with the type `stay`.
+
+## Help for a bed
+
+An offer for help has to say what the work is, how many hours and days a week, and
+what is included. Thirty hours a week is the most; whoever needs more offers a
+job. The page recommends up to 2 hours a day for a bed and 4 at most for a bed and
+meals, but does not refuse more. Both are the choice of the owner, not a law.
+
+In New Zealand and Australia a bed and food for work can make somebody an employee,
+who needs a visa for work and at least the minimum wage. The page and the form say
+so and link the official rules (`RULES` in `src/components/stays/stay-parts.tsx`).
+
+## Not here yet
+
+Places for money. In the EU, platforms where guests book short stays have duties
+under Regulation (EU) 2024/1028, so a lawyer has to say first whether adverts are
+concerned. Links to hostels with a commission go through [ads.md](ads.md).

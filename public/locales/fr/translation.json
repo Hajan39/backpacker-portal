@@ -571,6 +571,13 @@
     }
   },
   "jobs": {
+    "promoted": {
+      "buy": "Mettre en avant",
+      "title": "Offres d'emploi mises en avant",
+      "note": "L'employeur paie pour cet emplacement.",
+      "offer": "Tu veux que plus de monde voie ton offre ? Nous proposons une mise en avant payante.",
+      "ask": "Écris-nous"
+    },
     "actions": {
       "apply": "Postuler",
       "messageAuthor": "Écrire à l'auteur",
@@ -1700,6 +1707,7 @@
   },
   "areaLinks": {
     "nearby": "Qui est dans le coin",
+    "stays": "Hébergement",
     "rides": "Covoiturage",
     "employers": "Avis sur les employeurs",
     "budget": "Calculateur de budget",
@@ -1738,5 +1746,11 @@
     "show": "Afficher sous mes articles",
     "hide": "Masquer sous mes articles",
     "edit": "Modifier les liens"
+  },
+  "ads": {
+    "label": "Publicité",
+    "commission": "Si tu achètes via ce lien, nous pouvons toucher une commission.",
+    "paid": "L'annonceur paie pour cet emplacement.",
+    "own": "C'est notre propre projet."
   }
 }
