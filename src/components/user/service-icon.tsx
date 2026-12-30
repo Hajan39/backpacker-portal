@@ -1,5 +1,11 @@
-import { Facebook, Globe, Instagram, Linkedin, Youtube } from "lucide-react";
+import { Globe } from "lucide-react";
 import type { SVGProps } from "react";
+import {
+  Facebook,
+  Instagram,
+  Linkedin,
+  Youtube,
+} from "@/components/common/brand-icons";
 import type { LinkService } from "@/utils/social-link";
 
 /** lucide has no sign of TikTok, so this one is drawn in its style. */
