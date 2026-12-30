@@ -1,6 +1,7 @@
 import { Link, useParams } from "@tanstack/react-router";
 import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { AdSlot } from "@/components/ads/ad-slot";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
@@ -18,6 +19,15 @@ import { GuideTips } from "./guide-tips";
 import { OwnBook } from "./own-book";
 import { useGuideText } from "./use-guide-text";
 
+/** By the end of the address, for adverts that belong to one country. */
+const COUNTRIES = [
+  ["-australia", "AU"],
+  ["-new-zealand", "NZ"],
+  ["-canada", "CA"],
+  ["-united-kingdom", "GB"],
+  ["-ireland", "IE"],
+  ["-japan", "JP"],
+] as const;
 const H2 = "border-border border-t pt-6 font-bold text-2xl text-foreground";
 
 const GuidePage: React.FC = () => {
@@ -54,6 +64,7 @@ const GuidePage: React.FC = () => {
     ["sources", text(LABELS.sources)],
   ];
   const block = { order, source, text };
+  const country = COUNTRIES.find(([name]) => slug.endsWith(name))?.[1];
 
   return (
     <PageLayout maxWidth="lg" title={text(guide.title)}>
@@ -117,6 +128,7 @@ const GuidePage: React.FC = () => {
             ))}
           </section>
         )}
+        <AdSlot country={country} place="guides" />
         <section className="space-y-4" id="tips">
           <h2 className={H2}>{t("tips.title")}</h2>
           <GuideTips path={guidePath(language, slug)} slug={slug} />

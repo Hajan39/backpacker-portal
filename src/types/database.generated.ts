@@ -86,6 +86,52 @@ export type Database = {
           },
         ];
       };
+      ads: {
+        Row: {
+          advertiser: string;
+          country: string | null;
+          created_at: string;
+          ends_on: string | null;
+          id: string;
+          kind: string;
+          place: string;
+          published: boolean;
+          starts_on: string;
+          texts: NonNullable<Json>;
+          updated_at: string;
+          url: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          advertiser: string;
+          country?: string | null;
+          created_at?: string;
+          ends_on?: string | null;
+          id?: string;
+          kind: string;
+          place: string;
+          published?: boolean;
+          starts_on?: string;
+          texts: NonNullable<Json>;
+          updated_at?: string;
+          url: string;
+        };
+        Update: {
+          advertiser?: string;
+          country?: string | null;
+          created_at?: string;
+          ends_on?: string | null;
+          id?: string;
+          kind?: string;
+          place?: string;
+          published?: boolean;
+          starts_on?: string;
+          texts?: NonNullable<Json>;
+          updated_at?: string;
+          url?: string;
+        };
+        Relationships: [];
+      };
       answer_votes: {
         Row: {
           answer_id: string;
@@ -3855,6 +3901,29 @@ export type Database = {
         Returns: string;
       };
       accept_plan_invite: { Args: { p_secret: string }; Returns: string };
+      admin_ads: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          advertiser: string;
+          country: string | null;
+          created_at: string;
+          ends_on: string | null;
+          id: string;
+          kind: string;
+          place: string;
+          published: boolean;
+          starts_on: string;
+          texts: NonNullable<Json>;
+          updated_at: string;
+          url: string;
+        }[];
+        SetofOptions: {
+          from: "*";
+          to: "ads";
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
       admin_block_member: {
         Args: {
           p_days?: number;
@@ -4029,12 +4098,31 @@ export type Database = {
         Args: { p_id: string; p_note?: string; p_type: string };
         Returns: undefined;
       };
+      admin_save_ad: {
+        Args: {
+          p_advertiser: string;
+          p_country: string;
+          p_ends_on: string;
+          p_id?: string;
+          p_kind: string;
+          p_place: string;
+          p_seen?: string;
+          p_starts_on: string;
+          p_texts: Json;
+          p_url: string;
+        };
+        Returns: string;
+      };
       admin_save_faq: {
         Args: { p_id?: string; p_seen?: string; p_texts: Json };
         Returns: string;
       };
       admin_save_mail_texts: {
         Args: { p_language: string; p_seen: Json; p_texts: Json };
+        Returns: undefined;
+      };
+      admin_set_ad: {
+        Args: { p_action: string; p_id: string; p_seen: string };
         Returns: undefined;
       };
       admin_set_faq: {

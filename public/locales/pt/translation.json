@@ -1738,5 +1738,11 @@
     "show": "Mostrar nos meus artigos",
     "hide": "Ocultar nos meus artigos",
     "edit": "Editar links"
+  },
+  "ads": {
+    "label": "Publicidade",
+    "commission": "Se você comprar por este link, podemos receber uma comissão.",
+    "paid": "O anunciante paga por este espaço.",
+    "own": "Este é um projeto nosso."
   }
 }

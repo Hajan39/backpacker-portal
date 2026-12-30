@@ -162,6 +162,22 @@ const answers: Record<string, unknown> = {
       updated_at: AT,
     },
   ],
+  admin_ads: [
+    {
+      id: OTHER,
+      advertiser: LONG,
+      kind: "commission",
+      place: "guides",
+      country: "AU",
+      url: "https://partner.example/a?ref=1",
+      texts: { cs: { title: LONG, text: LONG, button: "Podívat se" } },
+      starts_on: "2026-01-01",
+      ends_on: null,
+      published: true,
+      created_at: AT,
+      updated_at: AT,
+    },
+  ],
   admin_history: [
     {
       id: 1,
@@ -263,6 +279,7 @@ const pages: [string, string, string][] = [
   ["/admin/feedback", "Zpětná vazba", LONG],
   ["/admin/log", "Záznam zásahů", LONG],
   ["/admin/faq", "Časté dotazy", LONG],
+  ["/admin/ads", "Reklama", LONG],
   ["/admin/emails", "E-maily", "zatím posílá Supabase"],
   ["/admin/imports", "Importované práce", LONG],
 ];
@@ -592,6 +609,39 @@ test("added questions are edited, hidden, moved and deleted", async ({
       page.getByRole("dialog").getByRole("button", { name: "Smazat" }).click()
     )
   ).toEqual({ p_id: OTHER, p_seen: AT, p_action: "deleted" });
+});
+
+test("an advert is checked before it is saved", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "ADMIN");
+  await page.goto("/admin/ads");
+  const item = page.getByTestId("admin-ad");
+  await expect(item.getByText("Na webu")).toBeVisible();
+  await item.getByRole("button", { name: "Upravit" }).click();
+  const link = item.getByLabel("Odkaz od partnera");
+  await link.fill("http://partner.example");
+  const save = item.getByRole("button", { name: "Uložit změny" });
+  await save.click();
+  await expect(item.getByRole("alert")).toContainText("https://");
+  await link.fill("https://partner.example/b");
+  const english = item.getByRole("group", { name: "angličtina" });
+  await english.getByLabel("Nadpis").fill("Insurance");
+  await save.click();
+  await expect(item.getByRole("alert")).toContainText("Doplňte nadpis");
+  await english.getByLabel("Text", { exact: true }).fill("For a year.");
+  await english.getByLabel("Tlačítko").fill("See");
+  await expect(item.getByTestId("ad")).toContainText("Advert");
+  expect(await problems(page)).toEqual([]);
+  const request = page.waitForRequest("**/rpc/admin_save_ad");
+  await save.click();
+  expect((await request).postDataJSON()).toMatchObject({
+    p_id: OTHER,
+    p_seen: AT,
+    p_url: "https://partner.example/b",
+    p_country: "AU",
+    p_ends_on: null,
+    p_texts: { en: { title: "Insurance", text: "For a year.", button: "See" } },
+  });
 });
 
 test("an e-mail is changed, tried out and put back", async ({ page }) => {

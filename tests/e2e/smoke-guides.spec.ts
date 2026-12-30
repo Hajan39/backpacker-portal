@@ -122,3 +122,41 @@ test("a guide shows the tips of travellers and asks guests to sign in", async ({
   await expect(tips.getByLabel("Your tip")).toHaveCount(0);
   expect(await problems(page)).toEqual([]);
 });
+
+const AD = {
+  id: "00000000-0000-4000-8000-00000000000a",
+  advertiser: "Partner Ltd",
+  kind: "commission",
+  place: "everywhere",
+  country: null,
+  url: "https://partner.example/a?ref=1",
+  texts: { cs: { title: "Pojištění", text: "Na rok.", button: "Podívat se" } },
+};
+
+test("an advert says what it is and never without a label", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => localStorage.setItem("i18nextLng", "cs"));
+  await mockSite(page);
+  await page.route("**/rest/v1/ads?*", (route) => route.fulfill({ json: [AD] }));
+  await page.goto("/cs/guides/working-holiday-canada");
+  const ad = page.getByTestId("ad");
+  await expect(ad).toHaveCount(1);
+  await expect(ad).toContainText("Reklama · Partner Ltd");
+  await expect(ad).toContainText("můžeme dostat provizi");
+  const link = ad.getByRole("link", { name: "Podívat se" });
+  await expect(link).toHaveAttribute("href", AD.url);
+  await expect(link).toHaveAttribute("rel", /sponsored/);
+  expect(await problems(page)).toEqual([]);
+  // Nobody reads an advert in a language they did not choose.
+  await page.goto("/de/guides/working-holiday-canada");
+  await expect(page.locator("#tips")).toBeVisible();
+  await expect(ad).toHaveCount(0);
+});
+
+test("a page without adverts has no empty place for them", async ({ page }) => {
+  await mockSite(page);
+  await page.route("**/rest/v1/ads?*", (route) => route.fulfill({ status: 404, json: {} }));
+  await page.goto("/guides/working-holiday-canada");
+  await expect(page.locator("#tips")).toBeVisible();
+  await expect(page.getByTestId("ad")).toHaveCount(0);
+});

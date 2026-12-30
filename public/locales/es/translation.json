@@ -1981,5 +1981,11 @@
     "show": "Mostrar bajo mis artículos",
     "hide": "Ocultar bajo mis artículos",
     "edit": "Editar enlaces"
+  },
+  "ads": {
+    "label": "Publicidad",
+    "commission": "Si compras a través de este enlace, podemos recibir una comisión.",
+    "paid": "El anunciante paga por este espacio.",
+    "own": "Es un proyecto nuestro."
   }
 }

@@ -116,6 +116,18 @@ test("functions for members refuse everybody else", async () => {
     admin_post_signals: {},
     note_story_writing: { p_story: NOBODY, p_pasted: 0 },
     similar_stories: { p_title: "Picking apples" },
+    admin_ads: {},
+    admin_save_ad: {
+      p_advertiser: "Me",
+      p_kind: "paid",
+      p_place: "jobs",
+      p_country: null,
+      p_url: "https://partner.example",
+      p_texts: { en: { title: "T", text: "T", button: "B" } },
+      p_starts_on: "2026-01-01",
+      p_ends_on: null,
+    },
+    admin_set_ad: { p_id: NOBODY, p_seen: "2026-01-01", p_action: "deleted" },
     admin_faq: {},
     admin_save_faq: { p_texts: { en: { question: "Q", answer: "A" } } },
     admin_set_faq: {

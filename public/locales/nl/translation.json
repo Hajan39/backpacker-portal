@@ -1736,5 +1736,11 @@
     "show": "Onder mijn artikelen tonen",
     "hide": "Onder mijn artikelen verbergen",
     "edit": "Links bewerken"
+  },
+  "ads": {
+    "label": "Advertentie",
+    "commission": "Als je via deze link iets koopt, kunnen we commissie krijgen.",
+    "paid": "De adverteerder betaalt voor deze plek.",
+    "own": "Dit is een project van onszelf."
   }
 }

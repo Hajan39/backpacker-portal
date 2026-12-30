@@ -62,6 +62,7 @@ const PROBLEMS: Record<string, string> = {
   faq_texts: "Zkontrolujte délku otázky a odpovědi.",
   faq_language: "Ke zveřejnění je potřeba čeština nebo angličtina.",
   faq_full: "Víc než sto dotazů přidat nejde. Nejdřív nějaký smažte.",
+  ads_full: "Víc než dvě stě reklam přidat nejde. Nejdřív nějakou smažte.",
   mail_texts: "Žádné pole nesmí být prázdné ani delší než 600 znaků.",
   mail_address: "Zkontrolujte adresu pro zkušební e-mail.",
   mail_limit:
