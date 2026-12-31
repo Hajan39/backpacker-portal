@@ -26,6 +26,7 @@ import {
   choosePlaces,
   distanceKm,
   type Point,
+  pinsFor,
   placesIn,
   SLEEP_KINDS,
   type SleepKind,
@@ -48,7 +49,7 @@ export type OutdoorSearchParams = {
 };
 
 const TOWN_ZOOM = 12;
-/** More pins than these slow a phone down and cover each other. */
+/** More pins than these slow a phone down. */
 const MOST_PINS = 300;
 const LISTED = 8;
 
@@ -219,7 +220,7 @@ function OutdoorsMap() {
     () => viewFrom(search.at) ?? START
   );
   const [box, setBox] = useState<Box | null>(null);
-  const [centre, setCentre] = useState<Point>(target);
+  const [centre, setCentre] = useState<View>(target);
   const [me, setMe] = useState<Point | null>(null);
   const [chosen, setChosen] = useState<MapPlace | null>(null);
   const found = useOutdoorPlaces(box, water);
@@ -228,6 +229,7 @@ function OutdoorsMap() {
     box && !found.tooFar
       ? choosePlaces(found.places, { box, kinds, near })
       : [];
+  const pins = pinsFor(shown, centre.zoom, chosen?.id).slice(0, MOST_PINS);
 
   const change = (patch: OutdoorSearchParams) =>
     navigate({
@@ -247,8 +249,7 @@ function OutdoorsMap() {
     (found.tooFar && t("zoom")) ||
     (found.pending && t("loading")) ||
     (found.waterTooFar && t("zoomWater")) ||
-    ((shown.length > MOST_PINS || found.cut) &&
-      t("notAll", { shown: Math.min(shown.length, MOST_PINS) })) ||
+    ((shown.length > pins.length || found.cut) && t("notAll")) ||
     (box && !found.failed && shown.length === 0 && t("empty"));
 
   return (
@@ -276,7 +277,7 @@ function OutdoorsMap() {
         me={me}
         onChoose={setChosen}
         onMove={moved}
-        places={shown.slice(0, MOST_PINS)}
+        places={pins}
         target={target}
       />
       <p

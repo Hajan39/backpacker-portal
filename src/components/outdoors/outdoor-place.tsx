@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Copy, Navigation, X } from "lucide-react";
+import { Copy, Globe, Navigation, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
@@ -125,6 +125,18 @@ export function OutdoorPlaceCard({
           <Copy aria-hidden="true" className="mr-2 size-4" />
           <span aria-live="polite">{t(copied ? "copied" : "copy")}</span>
         </Button>
+        {place.website && (
+          <Button asChild variant="outline">
+            <a
+              href={place.website}
+              rel="noopener noreferrer nofollow"
+              target="_blank"
+            >
+              <Globe aria-hidden="true" className="mr-2 size-4" />
+              {t("website")}
+            </a>
+          </Button>
+        )}
       </div>
       {place.spot ? (
         <SpotDetails spot={place.spot} />

@@ -61,6 +61,12 @@ OpenStreetMap and is not kept in our database. Members add places of their own.
   official rules (`RULES` in `src/components/outdoors/outdoor-place.tsx`). Do not
   add a sentence about what a country allows.
 - A fact is shown only when somebody wrote it down. Silence is not a "no".
+- Pins never cover each other: where several would, one stays, a bed or a pitch
+  before a roof and a roof before a tap (`pinsFor`). The list under the map has
+  the nearest places whether they have a pin or not.
+- A web address is passed on only when it is a real `http` or `https` one. The
+  link is marked `nofollow`.
+- An empty list at `/stays` leads to this map.
 
 ### Added by members
 

@@ -15,6 +15,8 @@ export type OutdoorPlace = {
   lat: number;
   lng: number;
   name?: string;
+  /** Its own pages, where they say what it costs and when it is open. */
+  website?: string;
   /** Only what somebody wrote down. Missing means not known. */
   fee?: boolean;
   water?: boolean;

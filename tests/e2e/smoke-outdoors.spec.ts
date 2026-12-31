@@ -13,6 +13,7 @@ const PLACES = [
     lat: 50.853,
     lng: 14.301,
     name: "Kamenice hut",
+    website: "https://hut.example/",
     fee: false,
     water: true,
   },
@@ -83,6 +84,9 @@ test("a place shows its exact position and what is known", async ({ page }) => {
   await expect(
     card.getByRole("link", { name: "Record in OpenStreetMap" })
   ).toHaveAttribute("href", "https://www.openstreetmap.org/way/7");
+  const website = card.getByRole("link", { name: "Website" });
+  await expect(website).toHaveAttribute("href", "https://hut.example/");
+  await expect(website).toHaveAttribute("rel", /nofollow/);
   await card.getByRole("button", { name: "Copy position" }).click();
   await expect(card.getByRole("button", { name: "Copied" })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
@@ -101,6 +105,30 @@ test("a pin on the map opens the place as well", async ({ page }) => {
   await page.goto(`/stays/outdoors?at=${HERE}`);
   await page.locator(".leaflet-marker-icon").click();
   await expect(page.getByTestId("outdoor-place")).toContainText("Kamenice hut");
+});
+
+test("pins in a town do not cover each other", async ({ page }) => {
+  // Forty hostels in one street, as in the middle of a city.
+  const street = Array.from({ length: 40 }, (_, index) => ({
+    id: `n${100 + index}`,
+    kind: "hostel",
+    lat: 50.85 + index * 0.0001,
+    lng: 14.3,
+    name: `Hostel ${index}`,
+  }));
+  await mockMap(page, () => ({ places: street, more: false }));
+  await page.goto(`/stays/outdoors?at=${HERE}`);
+  const pins = page.locator(".leaflet-marker-icon");
+  await expect(page.getByTestId("outdoor-status")).toHaveText(
+    "Not every place fits here. Zoom in to see the rest."
+  );
+  expect(await pins.count()).toBeLessThan(5);
+  // The list has them all the same, and a chosen one gets its pin.
+  const nearest = page.getByTestId("outdoor-nearest");
+  await expect(nearest.getByRole("listitem")).toHaveCount(8);
+  await nearest.getByRole("button", { name: "Hostel 3", exact: true }).click();
+  await expect(page.getByTestId("outdoor-place")).toContainText("Hostel 3");
+  await expect(pins.locator(".bg-accent")).toHaveCount(1);
 });
 
 test("the filters stay in the address", async ({ page }) => {
