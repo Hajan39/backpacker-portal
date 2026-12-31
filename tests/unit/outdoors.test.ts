@@ -163,6 +163,19 @@ describe("what is written in OpenStreetMap", () => {
       vehicle: true,
     });
   });
+  it("passes on a web address and nothing that only looks like one", () => {
+    const web = (tags: Record<string, string>) =>
+      node({ tourism: "hostel", ...tags })?.website;
+    expect(web({ website: "https://hostel.example/rooms" })).toBe(
+      "https://hostel.example/rooms"
+    );
+    expect(web({ "contact:website": "http://camp.example" })).toBe(
+      "http://camp.example/"
+    );
+    expect(web({ website: "javascript:alert(1)" })).toBeUndefined();
+    expect(web({ website: "www.hostel.example" })).toBeUndefined();
+    expect(web({ website: `https://a.example/${"x".repeat(200)}` })).toBeUndefined();
+  });
   it("leaves out what is something else or nowhere", () => {
     expect(node({ tourism: "museum" })).toBeNull();
     expect(

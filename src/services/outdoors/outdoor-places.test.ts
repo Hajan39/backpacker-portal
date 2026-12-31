@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { choosePlaces, distanceKm, squaresIn, viewFrom, viewText } from "./outdoor-places";
+import {
+  choosePlaces,
+  distanceKm,
+  pinsFor,
+  squaresIn,
+  viewFrom,
+  viewText,
+} from "./outdoor-places";
 import type { OutdoorPlace } from "@/types/outdoors";
 
 const PRAGUE = { lat: 50.0755, lng: 14.4378 };
@@ -93,4 +100,37 @@ describe("a view in the address", () => {
       expect(viewFrom(text)).toBeNull();
     }
   );
+});
+
+describe("pins that would cover each other", () => {
+  const TOWN = 12;
+  const STREET = 19;
+  it("leave one in a town and all in a street", () => {
+    const close = [place("n1"), place("n2", { lat: 50.1001 })];
+    expect(pinsFor(close, TOWN)).toEqual([close[0]]);
+    expect(pinsFor(close, STREET)).toEqual(close);
+  });
+  it("keep those that are far enough from each other", () => {
+    const far = [place("n1"), place("n2", { lat: 50.2 })];
+    expect(pinsFor(far, TOWN)).toEqual(far);
+  });
+  it("keep a bed before a roof and a roof before a tap", () => {
+    const pile = [
+      place("n1", { kind: "toilets" }),
+      place("n2", { kind: "shelter" }),
+      place("n3", { kind: "hostel" }),
+    ];
+    expect(pinsFor(pile, TOWN).map(({ id }) => id)).toEqual(["n3"]);
+    expect(pinsFor(pile.slice(0, 2), TOWN).map(({ id }) => id)).toEqual([
+      "n2",
+    ]);
+  });
+  it("keep the place somebody chose", () => {
+    const pile = [place("n1"), place("n2", { kind: "water" })];
+    expect(pinsFor(pile, TOWN, "n2").map(({ id }) => id)).toEqual(["n2"]);
+  });
+  it("do not depend on the order they came in", () => {
+    const pile = [place("n2"), place("n1")];
+    expect(pinsFor(pile, TOWN)).toEqual(pinsFor(pile.toReversed(), TOWN));
+  });
 });

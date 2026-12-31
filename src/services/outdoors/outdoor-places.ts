@@ -98,6 +98,67 @@ export function choosePlaces(
     .map(({ place }) => place);
 }
 
+/** A pin is 32 pixels wide: closer than this they cover each other. */
+const APART = 36;
+const TILE = 256;
+const HALF_TURN = FULL_TURN / 2;
+/** Which pin stays: a bed or a pitch before a roof, a roof before a tap. */
+const SURE: Record<OutdoorKind, number> = {
+  tent: 0,
+  vehicle: 0,
+  hut: 0,
+  hostel: 0,
+  shelter: 1,
+  water: 2,
+  shower: 2,
+  toilets: 2,
+};
+
+/** Where a place is drawn at a zoom, in pixels of the whole world. */
+const drawnAt = ({ lat, lng }: Point, zoom: number) => {
+  const world = TILE * 2 ** zoom;
+  const sine = Math.sin(radians(lat));
+  return {
+    x: ((lng + HALF_TURN) / FULL_TURN) * world,
+    y: (0.5 - Math.log((1 + sine) / (1 - sine)) / (4 * Math.PI)) * world,
+  };
+};
+
+/**
+ * The places that get a pin: where several would cover each other, one stays.
+ * The same places give the same pins, so they do not jump as the map moves.
+ */
+export function pinsFor<Place extends OutdoorPlace>(
+  places: Place[],
+  zoom: number,
+  chosen?: string
+): Place[] {
+  const rank = ({ id, kind }: Place) => (id === chosen ? -1 : SURE[kind]);
+  const drawn = new Map<string, { x: number; y: number }[]>();
+  const around = [-1, 0, 1];
+  return places
+    .toSorted((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id))
+    .filter((place) => {
+      const pin = drawnAt(place, zoom);
+      const column = Math.floor(pin.x / APART);
+      const row = Math.floor(pin.y / APART);
+      const covered = around.some((right) =>
+        around.some((down) =>
+          drawn
+            .get(`${column + right} ${row + down}`)
+            ?.some(
+              (other) => Math.hypot(other.x - pin.x, other.y - pin.y) < APART
+            )
+        )
+      );
+      if (!covered) {
+        const key = `${column} ${row}`;
+        drawn.set(key, [...(drawn.get(key) ?? []), pin]);
+      }
+      return !covered;
+    });
+}
+
 /** Where a view is, as it stands in the address: "50.8123,14.3055,12". */
 export type View = Point & { zoom: number };
 const DIGITS = 4;

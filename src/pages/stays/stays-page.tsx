@@ -53,7 +53,7 @@ function MyStays({ userId }: { userId: string }) {
 }
 
 export const StaysPage: React.FC = () => {
-  const { t, i18n } = useTranslation("stays");
+  const { t, i18n } = useTranslation(["stays", "outdoors"]);
   const { currentUser } = useAuth();
   const search: StaySearch = useSearch({ from: "/stays/" });
   const navigate = useNavigate({ from: "/stays/" });
@@ -138,6 +138,10 @@ export const StaysPage: React.FC = () => {
       )}
       {data?.length === 0 && (
         <EmptyState
+          action={{
+            label: t("outdoors:title"),
+            onClick: () => void navigate({ to: "/stays/outdoors" }),
+          }}
           description={t("noneHint")}
           icon={Bed}
           title={t("noneFound")}

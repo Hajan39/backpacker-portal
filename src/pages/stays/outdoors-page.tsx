@@ -26,6 +26,7 @@ import {
   choosePlaces,
   distanceKm,
   type Point,
+  pinsFor,
   placesIn,
   SLEEP_KINDS,
   type SleepKind,
@@ -45,7 +46,7 @@ export type OutdoorSearchParams = {
 /** Europe, too far away to show anything: the page asks to come closer. */
 const START: View = { lat: 50, lng: 14.5, zoom: 5 };
 const TOWN_ZOOM = 12;
-/** More pins than these slow a phone down and cover each other. */
+/** More pins than these slow a phone down. */
 const MOST_PINS = 300;
 const LISTED = 8;
 
@@ -199,7 +200,7 @@ export const OutdoorsPage: React.FC = () => {
     () => viewFrom(search.at) ?? START
   );
   const [box, setBox] = useState<Box | null>(null);
-  const [centre, setCentre] = useState<Point>(target);
+  const [centre, setCentre] = useState<View>(target);
   const [me, setMe] = useState<Point | null>(null);
   const [chosen, setChosen] = useState<OutdoorPlace | null>(null);
   const found = useOutdoorPlaces(box, water);
@@ -208,6 +209,7 @@ export const OutdoorsPage: React.FC = () => {
     box && !found.tooFar
       ? choosePlaces(found.places, { box, kinds, near })
       : [];
+  const pins = pinsFor(shown, centre.zoom, chosen?.id).slice(0, MOST_PINS);
 
   const change = (patch: OutdoorSearchParams) =>
     navigate({
@@ -227,8 +229,7 @@ export const OutdoorsPage: React.FC = () => {
     (found.tooFar && t("zoom")) ||
     (found.pending && t("loading")) ||
     (found.waterTooFar && t("zoomWater")) ||
-    ((shown.length > MOST_PINS || found.cut) &&
-      t("notAll", { shown: Math.min(shown.length, MOST_PINS) })) ||
+    ((shown.length > pins.length || found.cut) && t("notAll")) ||
     (box && !found.failed && shown.length === 0 && t("empty"));
 
   return (
@@ -263,7 +264,7 @@ export const OutdoorsPage: React.FC = () => {
         me={me}
         onChoose={setChosen}
         onMove={moved}
-        places={shown.slice(0, MOST_PINS)}
+        places={pins}
         target={target}
       />
       <p
