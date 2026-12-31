@@ -420,6 +420,47 @@ test("a block says what it does and needs a reason", async ({ page }) => {
   });
 });
 
+test("a block that comes with the new profile is shown at once", async ({
+  page,
+}) => {
+  await open(page, "USER");
+  let created = () => {};
+  const profile = new Promise<void>((resolve) => {
+    created = resolve;
+  });
+  let exists = false;
+  const none = (route: Route) =>
+    route.request().headers().accept?.includes("pgrst.object")
+      ? route.fulfill({ status: 406, json: { code: "PGRST116" } })
+      : route.fulfill({ json: [] });
+  await page.route("**/rpc/get_my_profile*", (route) =>
+    exists ? route.fallback() : none(route)
+  );
+  await page.route(/\/rest\/v1\/users(\?|$)/, (route) => {
+    if (route.request().method() === "POST") {
+      exists = true;
+      created();
+      return route.fulfill({ status: 201, headers: CORS });
+    }
+    return route.fallback();
+  });
+  // The first question is asked too early and answered too late.
+  let early = true;
+  await page.route("**/rest/v1/account_blocks?*", async (route) => {
+    if (early) {
+      early = false;
+      await profile;
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      return route.fulfill({ json: [] }).catch(() => undefined);
+    }
+    return route.fulfill({ json: [{ reason: "Repeated spam", until: null }] });
+  });
+  await page.goto("/");
+  await expect(page.getByTestId("blocked-notice")).toContainText(
+    "Repeated spam"
+  );
+});
+
 test("a blocked member reads why, and why a form was refused", async ({
   page,
 }) => {
