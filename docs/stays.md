@@ -67,6 +67,9 @@ OpenStreetMap and is not kept in our database. Members add places of their own.
 - A web address is passed on only when it is a real `http` or `https` one. The
   link is marked `nofollow`.
 - An empty list at `/stays` leads to this map.
+- The menus, the tabs and the home page open the map, not the list of beds:
+  `opensSecond` in `src/settings/features.ts`. Take the line away when enough
+  people offer a bed for the list to be the better start.
 
 ### Added by members
 
