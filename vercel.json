@@ -526,7 +526,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://ywxpegrotohnswhlhjyg.supabase.co https://*.sentry.io https://*.googletagmanager.com https://*.google-analytics.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://ywxpegrotohnswhlhjyg.supabase.co wss://ywxpegrotohnswhlhjyg.supabase.co https://*.sentry.io https://*.google-analytics.com https://*.googletagmanager.com https://nominatim.openstreetmap.org https://api.github.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
+          "value": "default-src 'self'; script-src 'self' 'sha256-0MmtCc+4pex9hsovAzlotrTAD9/GP1NUpG3UIVEzExk=' 'sha256-1hHAlvc5eZCY8m9GH86MKPb+g7Tk3BAyEH0ntmGTF+0=' 'sha256-5Qk/Hgd4oukj1GIc2I7m/uN/8tpCkBNQ36H3mTZF+1o=' 'sha256-FVL5qjHMYS1LjYM/nnDgC5XtWmjGSQTtYLN3tXCDp74=' 'sha256-pPZ1qa6j9oR4Sp6kZqm0aRBJsrtfBknjEaLGun4r+kI=' https://*.googletagmanager.com https://*.google-analytics.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://ywxpegrotohnswhlhjyg.supabase.co wss://ywxpegrotohnswhlhjyg.supabase.co https://*.sentry.io https://*.google-analytics.com https://*.googletagmanager.com https://nominatim.openstreetmap.org https://api.github.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
         },
         {
           "key": "Cache-Control",

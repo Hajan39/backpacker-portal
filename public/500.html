@@ -142,19 +142,11 @@
       </p>
 
       <div>
-        <button
-          type="button"
-          class="retry-button"
-          onclick="window.location.reload()"
-        >
+        <button type="button" class="retry-button" id="reload">
           Try Again
         </button>
 
-        <button
-          type="button"
-          class="retry-button home-button"
-          onclick="window.location.href='/'"
-        >
+        <button type="button" class="retry-button home-button" id="home">
           Go Home
         </button>
       </div>
@@ -164,25 +156,26 @@
         <p>
           <strong>Incident ID:</strong>
           <span id="incident-id">BP-500-</span>
-          <script>
-          "use strict";
-          document.getElementById("incident-id").textContent += Date.now();
-          </script>
         </p>
         <p>
           <strong>Last Updated:</strong>
           <span id="timestamp"></span>
         </p>
-        <script>
-        "use strict";
-        document.getElementById("timestamp").textContent =
-          new Date().toLocaleString();
-        </script>
       </div>
     </div>
 
     <script>
     "use strict";
+    document.getElementById("incident-id").textContent += Date.now();
+    document.getElementById("timestamp").textContent =
+      new Date().toLocaleString();
+    document
+      .getElementById("reload")
+      .addEventListener("click", () => window.location.reload());
+    document.getElementById("home").addEventListener("click", () => {
+      window.location.href = "/";
+    });
+
     // Show non-blocking retry hint after 30 seconds
     setTimeout(() => {
       const container = document.querySelector(".error-container");

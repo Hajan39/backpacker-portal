@@ -184,3 +184,23 @@ for (const [width, opener] of [
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 }
+
+test("a script put into the page does not run", async ({ page }) => {
+  await page.goto("/");
+  const ran = await page.evaluate(async () => {
+    const found: string[] = [];
+    Object.assign(window, { found });
+    const script = document.createElement("script");
+    script.textContent = 'window.found.push("script")';
+    document.body.append(script);
+    const holder = document.createElement("div");
+    holder.innerHTML = `<img alt="" src="/missing.png" onerror="window.found.push('handler')">`;
+    const failed = new Promise((done) =>
+      holder.querySelector("img")?.addEventListener("error", done)
+    );
+    document.body.append(holder);
+    await failed;
+    return found;
+  });
+  expect(ran).toEqual([]);
+});

@@ -122,17 +122,15 @@
         as you are back online.
       </p>
 
-      <button
-        type="button"
-        class="retry-button"
-        onclick="window.location.reload()"
-      >
-        Try again
-      </button>
+      <button type="button" class="retry-button">Try again</button>
     </div>
 
     <script>
     "use strict";
+    document
+      .querySelector(".retry-button")
+      .addEventListener("click", () => window.location.reload());
+
     // Auto-retry when connection is restored
     window.addEventListener("online", () => {
       // Small delay to ensure connection is stable
