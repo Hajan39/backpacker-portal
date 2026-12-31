@@ -1,4 +1,5 @@
 import sharp from "sharp";
+import { tokenOf, UUID_RE } from "./_member.js";
 
 /**
  * Photos of a lent thing at the handover and at the return.
@@ -17,8 +18,6 @@ const MAX_PIXELS = 50_000_000;
 const MAX_SIDE = 2000;
 const QUALITY = 82;
 const TIMEOUT_MS = 15_000;
-const BEARER_RE = /^Bearer\s+(\S+)$/i;
-const UUID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 const json = (body: object, status: number) =>
   new Response(JSON.stringify(body), {
@@ -80,7 +79,7 @@ export async function POST(req: Request): Promise<Response> {
     console.error("Rental photo: missing Supabase config");
     return json({ error: "not_configured" }, 503);
   }
-  const token = req.headers.get("authorization")?.match(BEARER_RE)?.[1];
+  const token = tokenOf(req);
   if (!token) {
     return json({ error: "Unauthorized" }, 401);
   }
