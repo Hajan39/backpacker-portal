@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { problems } from "./accessibility";
-import { mockSite } from "./smoke-helpers";
+import { CORS, mockSite } from "./smoke-helpers";
+import { ID, signInMocked } from "./smoke-member";
 
 /* The map of places outdoors, on a phone. Neither map server is asked. */
 
@@ -190,4 +191,117 @@ test("both kinds of places to stay lead to each other", async ({ page }) => {
   await expect(page).toHaveURL(/\/stays$/);
   await page.getByRole("link", { name: "Outdoors", exact: true }).click();
   await expect(page).toHaveURL(/\/stays\/outdoors$/);
+});
+
+const SPOT = {
+  id: "00000000-0000-4000-8000-000000000041",
+  kind: "tent",
+  name: "Meadow above the village",
+  note: "Flat, room for two tents. Ask at the last farm.",
+  lat: 50.8512,
+  lng: 14.3005,
+  access: "asked",
+  free: true,
+  created_at: "2026-12-30T10:00:00Z",
+  updated_at: "2026-12-30T10:00:00Z",
+};
+
+/** The places of members, and what was written. */
+async function mockSpots(page: Page, author?: string) {
+  const writes: { method: string; row: Record<string, unknown> }[] = [];
+  await page.route("**/rest/v1/outdoor_spots*", async (route) => {
+    const request = route.request();
+    if (request.method() === "OPTIONS") {
+      await route.fallback();
+      return;
+    }
+    if (request.method() !== "GET") {
+      writes.push({ method: request.method(), row: request.postDataJSON() });
+    }
+    const single = request.headers().accept?.includes("pgrst.object");
+    await route.fulfill({ headers: CORS, json: single ? SPOT : [SPOT] });
+  });
+  await page.route("**/rest/v1/rpc/spot_author", (route) =>
+    route.fulfill({
+      headers: CORS,
+      json: author ? [{ member_id: author, name: "Mia", picture: null }] : [],
+    })
+  );
+  return writes;
+}
+
+test("a place of a member is on the map and has its own page", async ({
+  page,
+}) => {
+  await mockMap(page, () => ({ places: [], more: false }));
+  await mockSpots(page);
+  await page.goto(`/stays/outdoors?at=${HERE}`);
+  await page
+    .getByTestId("outdoor-nearest")
+    .getByRole("button", { name: SPOT.name })
+    .click();
+  const card = page.getByTestId("outdoor-place");
+  await expect(card).toContainText("the owner agreed");
+  await expect(card).not.toContainText("OpenStreetMap");
+  await card.getByRole("link", { name: SPOT.name }).click();
+  await expect(page).toHaveURL(new RegExp(`/stays/outdoors/${SPOT.id}$`));
+  await expect(
+    page.getByRole("heading", { level: 1, name: SPOT.name })
+  ).toBeVisible();
+  await expect(card).toContainText("50.85120, 14.30050");
+  // A guest learns that a member wrote it, not who.
+  await expect(card).toContainText("Added by a member");
+  await expect(card.getByRole("link", { name: "Mia" })).toHaveCount(0);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  expect(await problems(page)).toEqual([]);
+});
+
+test("a member marks a place and adds it", async ({ page }) => {
+  await signInMocked(page);
+  await mockMap(page, () => ({ places: [], more: false }));
+  const writes = await mockSpots(page, ID);
+  await page.goto(`/stays/outdoors?at=${HERE}`);
+  await page.getByRole("link", { name: "Add a place" }).click();
+  const form = page.getByTestId("spot-form");
+  await form.getByRole("button", { name: "Put on the map" }).click();
+  await expect(form.getByLabel("Latitude")).toBeFocused();
+  expect(writes).toEqual([]);
+
+  // The middle of the picker is where the map before was.
+  await page.getByTestId("spot-picker").click();
+  await expect(form.getByLabel("Latitude")).toHaveValue(/^50\.8[45]/);
+  await form.getByLabel("Longitude").fill("14,3005");
+  await form.getByLabel("Name").fill(SPOT.name);
+  await form.getByLabel("What to know").fill(SPOT.note);
+  await form.getByLabel("Who allows it").selectOption("asked");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  expect(await problems(page)).toEqual([]);
+  await form.getByRole("button", { name: "Put on the map" }).click();
+  await expect(page).toHaveURL(new RegExp(`/stays/outdoors/${SPOT.id}$`));
+  expect(writes).toEqual([
+    {
+      method: "POST",
+      row: expect.objectContaining({
+        owner_id: ID,
+        kind: "tent",
+        name: SPOT.name,
+        lng: 14.3005,
+        access: "asked",
+        free: null,
+      }),
+    },
+  ]);
+  // It is the member's own: to change and to delete, not to report.
+  await expect(page.getByRole("link", { name: "Change the place" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /report/i })).toHaveCount(0);
+  await page.getByRole("button", { name: "Delete" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
+  await expect(page).toHaveURL(/\/stays\/outdoors(\?|$)/);
+  expect(writes.at(-1)?.method).toBe("DELETE");
+});
+
+test("a guest is asked to sign in before adding", async ({ page }) => {
+  await page.goto("/stays/spot");
+  await expect(page.getByText("Sign in to add a place.")).toBeVisible();
+  await expect(page.getByTestId("spot-form")).toHaveCount(0);
 });

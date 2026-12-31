@@ -77,6 +77,10 @@ Members can put a place for a tent or a car, a shelter or water on the map.
 - Ten a day and a hundred altogether for a member. They do not end by themselves.
 - Reports, hiding, blocking, the export and deleting an account work as for other
   things, with the type `spot`.
+- Each has a page of its own, `/stays/outdoors/<id>`, with its text and position for
+  search engines. With a note under 100 characters (`NOTE_WORTH_FINDING`) it gets
+  `noindex` and is not in `/sitemap-spots.xml`. Places from OpenStreetMap get no
+  pages: copies by the thousand are what Google calls scaled content abuse.
 
 ## Not here yet
 

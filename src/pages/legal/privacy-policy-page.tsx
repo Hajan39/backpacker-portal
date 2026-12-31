@@ -120,6 +120,7 @@ const PrivacyPolicyPage: React.FC = () => {
         t("privacy.data.road.examples.stays"),
         t("privacy.data.road.examples.rides"),
         t("privacy.data.road.examples.places"),
+        t("privacy.data.road.examples.spots"),
         t("privacy.data.road.examples.loans"),
         t("privacy.data.road.examples.reviews"),
         t("privacy.data.road.examples.alerts"),

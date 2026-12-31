@@ -252,6 +252,14 @@
       "destination": "/app.html"
     },
     {
+      "source": "/stays/spot",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/stays/outdoors/:id",
+      "destination": "/api/render?type=spot&id=:id"
+    },
+    {
       "source": "/stays/outdoors",
       "destination": "/pages/stays-outdoors.html"
     },
@@ -572,7 +580,7 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
-      "source": "/stays/:stayId([0-9a-f-]+|new)",
+      "source": "/stays/:stayId([0-9a-f-]+|new|spot)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {

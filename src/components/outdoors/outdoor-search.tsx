@@ -6,23 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { geocodeLocation } from "@/services/geocoding/geocoding-service";
-import type { Point } from "@/services/outdoors/outdoor-places";
-
-const WAIT_MS = 10_000;
-const KEPT_MS = 300_000;
-
-const whereAmI = () =>
-  new Promise<Point>((found, refused) => {
-    if (!("geolocation" in navigator)) {
-      refused(new Error("No geolocation"));
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => found({ lat: coords.latitude, lng: coords.longitude }),
-      refused,
-      { enableHighAccuracy: true, timeout: WAIT_MS, maximumAge: KEPT_MS }
-    );
-  });
+import { type Point, whereAmI } from "@/services/outdoors/outdoor-places";
 
 /** Moves the map: to a town, or to where the visitor stands. */
 export function OutdoorSearch({

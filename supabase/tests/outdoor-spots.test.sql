@@ -68,7 +68,7 @@ select pg_temp.as_member(2);
 select ok(public.create_report('spot', (select id from made where n = 2), 'illegal'), 'one can be reported');
 select pg_temp.as_member(4);
 select is((select link from public.admin_content('spot') where id = (select id from made where n = 2)),
-  '/stays/outdoors?spot=' || (select id from made where n = 2), 'the administration lists it with a link');
+  '/stays/outdoors/' || (select id from made where n = 2), 'the administration lists it with a link');
 select lives_ok($$select public.admin_hide('spot', (select id from made where n = 2), 'Private land')$$,
   'an administrator hides it');
 -- Hiding acts as the site from then on.

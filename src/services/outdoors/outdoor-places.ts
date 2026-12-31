@@ -82,10 +82,10 @@ const isSleepKind = (kind: OutdoorKind): kind is SleepKind =>
   SLEEP_KINDS.some((known) => known === kind);
 
 /** What the view shows of the chosen kinds, the nearest to a point first. */
-export function choosePlaces(
-  places: OutdoorPlace[],
+export function choosePlaces<Place extends OutdoorPlace>(
+  places: Place[],
   { box, kinds, near }: { box: Box; kinds: SleepKind[]; near: Point }
-): OutdoorPlace[] {
+): Place[] {
   const wanted = ({ kind, vehicle }: OutdoorPlace) =>
     !isSleepKind(kind) ||
     kinds.length === 0 ||
@@ -100,6 +100,8 @@ export function choosePlaces(
 
 /** Where a view is, as it stands in the address: "50.8123,14.3055,12". */
 export type View = Point & { zoom: number };
+/** Europe, too far away to show anything: the page asks to come closer. */
+export const START: View = { lat: 50, lng: 14.5, zoom: 5 };
 const DIGITS = 4;
 const LAST_ZOOM = 19;
 
@@ -117,3 +119,20 @@ export function viewFrom(text: string | undefined): View | null {
     zoom <= LAST_ZOOM;
   return valid ? { lat, lng, zoom } : null;
 }
+
+const WAIT_MS = 10_000;
+const KEPT_MS = 300_000;
+
+/** Asks the browser, which asks the visitor. The answer stays in the page. */
+export const whereAmI = () =>
+  new Promise<Point>((found, refused) => {
+    if (!("geolocation" in navigator)) {
+      refused(new Error("No geolocation"));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => found({ lat: coords.latitude, lng: coords.longitude }),
+      refused,
+      { enableHighAccuracy: true, timeout: WAIT_MS, maximumAge: KEPT_MS }
+    );
+  });

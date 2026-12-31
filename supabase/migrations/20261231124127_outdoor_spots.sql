@@ -197,7 +197,7 @@ AS $function$
       'text', concat_ws(E'\n\n', s.description, s.tasks))
   from public.stay_offers s where p_type = 'stay' and s.id = p_id
   union all
-  select o.owner_id, '/stays/outdoors?spot=' || o.id, jsonb_build_object(
+  select o.owner_id, '/stays/outdoors/' || o.id, jsonb_build_object(
       'title', o.name, 'location', o.lat || ', ' || o.lng, 'text', o.note)
   from public.outdoor_spots o where p_type = 'spot' and o.id = p_id;
 $function$;
@@ -309,7 +309,7 @@ as $$
   union all
   select o.id, o.owner_id, o.name, o.note, o.created_at,
     case when h.item_id is not null then 'hidden' else 'live' end,
-    '/stays/outdoors?spot=' || o.id
+    '/stays/outdoors/' || o.id
   from public.outdoor_spots o
   left join public.hidden_items h on h.item_type = 'spot' and h.item_id = o.id
   where p_type = 'spot';

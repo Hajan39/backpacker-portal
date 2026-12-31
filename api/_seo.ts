@@ -6,6 +6,7 @@
  * <head> with entity-specific title/description/Open Graph/Twitter tags plus
  * JobPosting JSON-LD, so a shared job/listing link shows a correct preview.
  */
+import { NOTE_WORTH_FINDING } from "../src/types/outdoors.js";
 import { countryName, isWorthASearchResult, perkLabel } from "./_jobs.js";
 
 const SITE = "https://www.backpackerportal.com";
@@ -23,6 +24,7 @@ export type DetailType =
   | "travel_plan"
   | "employer"
   | "question"
+  | "spot"
   | "member";
 
 export type PageMeta = {
@@ -88,6 +90,11 @@ export const TYPE_CONFIG: Record<
     select:
       "title,body,country_code,place,tags,answer_count,created_at,top_answers",
     path: "/questions",
+  },
+  spot: {
+    table: "outdoor_spots",
+    select: "title:name,note,kind,lat,lng,access,free",
+    path: "/stays/outdoors",
   },
   // Holds only members who let search engines keep their profile.
   member: {
@@ -210,6 +217,56 @@ function questionMeta(
         .filter(Boolean)
         .join("\n\n"),
       links: [[`${SITE}/questions`, "All questions"]],
+    }),
+  };
+}
+
+const SPOT_KINDS: Record<string, string> = {
+  tent: "Place for a tent",
+  vehicle: "Place for a car or van",
+  shelter: "Shelter",
+  water: "Drinking water",
+};
+const SPOT_ACCESS: Record<string, string> = {
+  allowed: "Official or signed, says the member",
+  asked: "The owner agreed, says the member",
+  unknown: "Not known",
+};
+
+/** A place outdoors a member put on the map. */
+function spotMeta(
+  entity: Record<string, unknown>,
+  name: string,
+  canonical: string
+): PageMeta {
+  const note = String(entity.note ?? "");
+  const kind = SPOT_KINDS[String(entity.kind)] ?? "Place outdoors";
+  const { lat, lng, free } = entity;
+  return {
+    title: `${name}: ${kind.toLowerCase()}`,
+    description: truncate(note),
+    image: DEFAULT_IMAGE,
+    canonical,
+    ogType: "website",
+    noindex: note.length < NOTE_WORTH_FINDING,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Place",
+      name,
+      description: note,
+      url: canonical,
+      geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lng },
+      ...(typeof free === "boolean" && { isAccessibleForFree: free }),
+    },
+    bodyHtml: contentHtml({
+      heading: name,
+      facts: [
+        ["What is there", kind],
+        ["Position", `${lat}, ${lng}`],
+        ["Who allows it", SPOT_ACCESS[String(entity.access)] ?? ""],
+      ],
+      text: note,
+      links: [[`${SITE}/stays/outdoors`, "Map of places to sleep outdoors"]],
     }),
   };
 }
@@ -455,6 +512,10 @@ export function buildMeta(
 
   if (type === "question") {
     return questionMeta(entity, title, canonical);
+  }
+
+  if (type === "spot") {
+    return spotMeta(entity, title, canonical);
   }
 
   if (type === "job") {

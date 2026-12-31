@@ -43,5 +43,49 @@
   "rules": "Offizielle Regeln",
   "scotland": "Schottland",
   "close": "Schließen",
-  "loadError": "Das konnte nicht geladen werden."
+  "loadError": "Das konnte nicht geladen werden.",
+  "spot": {
+    "add": "Platz hinzufügen",
+    "edit": "Platz ändern",
+    "intro": "Trage nur Plätze ein, an denen auch Fremde halten dürfen. Nie einen Garten, Hof oder ein Haus ohne Zustimmung der Besitzer.",
+    "kind": "Was es dort gibt",
+    "name": "Name",
+    "note": "Gut zu wissen",
+    "noteHint": "Wie man hinkommt, wie viel Platz es gibt, worauf man achten muss.",
+    "point": "Wo es ist",
+    "pointHint": "Tippe auf die Karte oder gib die Koordinaten ein.",
+    "here": "Ich stehe dort",
+    "lat": "Breitengrad",
+    "lng": "Längengrad",
+    "picker": "Karte zum Markieren des Platzes",
+    "access": "Wer es erlaubt",
+    "accessOptions": {
+      "allowed": "Es ist offiziell oder ein Schild sagt es",
+      "asked": "Die Besitzer haben zugestimmt",
+      "unknown": "Ich weiß es nicht"
+    },
+    "price": "Preis",
+    "unknownPrice": "Ich weiß es nicht",
+    "publish": "Auf die Karte setzen",
+    "deleteTitle": "Diesen Platz löschen?",
+    "by": "Von einem Mitglied",
+    "missing": "Dieser Platz ist nicht mehr auf der Karte.",
+    "signedOut": "Melde dich an, um einen Platz hinzuzufügen.",
+    "dataNote": "Alle sehen den Platz und seine genaue Position. Deinen Namen sehen nur angemeldete Mitglieder.",
+    "errors": {
+      "spot_limit": "Du hast schon hundert Plätze eingetragen. Lösche zuerst einen.",
+      "spot_daily": "Du kannst zehn Plätze am Tag eintragen. Mach bitte morgen weiter."
+    },
+    "problems": {
+      "name": "Schreibe 3 bis 80 Zeichen.",
+      "note": "Schreibe 10 bis 1.000 Zeichen.",
+      "point": "Tippe auf die Karte oder gib beide Zahlen ein, zum Beispiel 50.85312 und 14.30127."
+    },
+    "accessNote": {
+      "allowed": "Laut dem Mitglied ist der Platz offiziell oder ein Schild erlaubt es.",
+      "asked": "Laut dem Mitglied haben die Besitzer zugestimmt. Frag selbst noch einmal.",
+      "unknown": "Das Mitglied weiß nicht, ob man hier schlafen darf."
+    },
+    "around": "Weitere Plätze in der Nähe"
+  }
 }

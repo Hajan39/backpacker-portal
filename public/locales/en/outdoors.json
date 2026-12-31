@@ -43,5 +43,49 @@
   "rules": "Official rules",
   "scotland": "Scotland",
   "close": "Close",
-  "loadError": "This could not be loaded."
+  "loadError": "This could not be loaded.",
+  "spot": {
+    "add": "Add a place",
+    "edit": "Change the place",
+    "intro": "Add only places where a stranger may stop. Never somebody's garden, yard or home without their consent.",
+    "kind": "What is there",
+    "name": "Name",
+    "note": "What to know",
+    "noteHint": "How to get there, how much room there is, what to watch out for.",
+    "point": "Where it is",
+    "pointHint": "Tap the map, or write the coordinates.",
+    "here": "I am standing there",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "picker": "Map to mark the place",
+    "access": "Who allows it",
+    "accessOptions": {
+      "allowed": "It is official or a sign says so",
+      "asked": "The owner agreed",
+      "unknown": "I do not know"
+    },
+    "price": "Price",
+    "unknownPrice": "I do not know",
+    "publish": "Put on the map",
+    "deleteTitle": "Delete this place?",
+    "by": "Added by a member",
+    "missing": "This place is not on the map any more.",
+    "signedOut": "Sign in to add a place.",
+    "dataNote": "Everybody sees the place and its exact position. Only signed-in members see your name.",
+    "errors": {
+      "spot_limit": "You have added a hundred places. Delete one first.",
+      "spot_daily": "You can add ten places a day. Please go on tomorrow."
+    },
+    "problems": {
+      "name": "Write 3 to 80 characters.",
+      "note": "Write 10 to 1,000 characters.",
+      "point": "Tap the map or enter both numbers, for example 50.85312 and 14.30127."
+    },
+    "accessNote": {
+      "allowed": "According to the member, it is official or a sign allows it.",
+      "asked": "According to the member, the owner agreed. Ask again yourself.",
+      "unknown": "The member does not know whether sleeping is allowed here."
+    },
+    "around": "More places around"
+  }
 }

@@ -39,6 +39,14 @@ const spot = z.object({
   price: z.enum(SPOT_PRICES),
 });
 
+/** The point of two fields, or null while they do not hold one. */
+export function pointOf(lat: string, lng: string) {
+  const checked = z
+    .object({ lat: coordinate(90), lng: coordinate(180) })
+    .safeParse({ lat, lng });
+  return checked.success ? checked.data : null;
+}
+
 /** What the fields of the form hold. */
 export type SpotValues = z.input<typeof spot>;
 export type SpotRow = Omit<TablesInsert<"outdoor_spots">, "owner_id">;
