@@ -14,8 +14,8 @@ import { Card } from "@/components/ui/card";
 import { NativeSelect } from "@/components/ui/native-select";
 import { useAuth } from "@/contexts/auth/auth-context";
 import {
-  CONTENT_TYPES,
   type ContentType,
+  countedContent,
   getMember,
   type MemberDetail,
 } from "@/services/admin/admin-service";
@@ -83,9 +83,11 @@ function Facts({ member }: { member: MemberDetail }) {
 }
 
 function MemberContent({ member }: { member: MemberDetail }) {
-  const kinds = CONTENT_TYPES.filter((type) => member.content[type].total > 0);
+  const kinds = countedContent(member.content).filter(
+    ({ counts }) => counts.total > 0
+  );
   const [picked, setPicked] = useState<ContentType | null>(null);
-  const type = picked ?? kinds[0];
+  const type = picked ?? kinds[0]?.type;
   return (
     <section className="space-y-4">
       <h2 className="font-semibold text-xl">Co zveřejnil</h2>
@@ -97,9 +99,9 @@ function MemberContent({ member }: { member: MemberDetail }) {
             onChange={(event) => setPicked(event.target.value as ContentType)}
             value={type}
           >
-            {kinds.map((kind) => (
+            {kinds.map(({ type: kind, counts }) => (
               <option key={kind} value={kind}>
-                {CONTENT_NAMES[kind]} ({member.content[kind].total})
+                {CONTENT_NAMES[kind]} ({counts.total})
               </option>
             ))}
           </NativeSelect>
