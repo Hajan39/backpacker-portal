@@ -47,6 +47,24 @@ export async function searchStays(
   return data;
 }
 
+const NEWEST = 3;
+
+/** The latest offers of other members. Hidden and blocked ones stay in the database. */
+export async function newestStays(userId: string, today: string) {
+  const { data, error } = await supabase
+    .from("stay_offers")
+    .select("id, kind, title, town, country_code")
+    .neq("owner_id", userId)
+    .is("ended_at", null)
+    .gte("listed_until", today)
+    .order("created_at", { ascending: false })
+    .limit(NEWEST);
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
 export async function myStays(userId: string): Promise<Stay[]> {
   const { data, error } = await supabase
     .from("stay_offers")

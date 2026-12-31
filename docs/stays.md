@@ -24,6 +24,8 @@ and takes no money; people agree in messages.
   it again renews it. A member has five at once.
 - Reports, hiding, blocking, the export and deleting an account work as for other
   things, with the type `stay`.
+- The overview after sign-in shows a member their own offers, reminds them in the
+  last week of one, and lists the three newest of other members.
 
 ## Help for a bed
 
