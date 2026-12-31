@@ -277,7 +277,7 @@
         "twoYears": "2 roky",
         "untilTabClosed": "Do zavření karty"
       },
-      "note": "Cookies používá jen Google Analytics. Zbytek je v místním úložišti vašeho prohlížeče. Náš hosting Vercel může nastavit technickou cookie, když ověřuje, že nejste robot."
+      "note": "Cookies používá jen Google Analytics. Zbytek je v místním úložišti vašeho prohlížeče. Náš hosting Hostinger může nastavit technickou cookie, když ověřuje, že nejste robot."
     },
     "hero": {
       "badge": "Cookies",
@@ -1354,7 +1354,7 @@
         "data": "Co na webu zadáte, IP adresa",
         "purpose": "Databáze, přihlašování, soubory a provoz webu",
         "safeguards": "Podmínky zpracování osobních údajů, šifrované spojení",
-        "title": "Supabase a Vercel"
+        "title": "Supabase a Hostinger"
       },
       "table": {
         "data": "Sdílená data",

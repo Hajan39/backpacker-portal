@@ -277,7 +277,7 @@
         "twoYears": "2 years",
         "untilTabClosed": "Until you close the tab"
       },
-      "note": "Only Google Analytics uses cookies. The rest is kept in your browser's own storage. Our host, Vercel, may set a technical cookie when it checks for robots."
+      "note": "Only Google Analytics uses cookies. The rest is kept in your browser's own storage. Our host, Hostinger, may set a technical cookie when it checks for robots."
     },
     "hero": {
       "badge": "Cookies",
@@ -1351,7 +1351,7 @@
         "data": "What you enter on the site, IP address",
         "purpose": "Database, sign-in, files and running the site",
         "safeguards": "Terms on processing personal data, encrypted connection",
-        "title": "Supabase and Vercel"
+        "title": "Supabase and Hostinger"
       },
       "table": {
         "data": "Data Shared",

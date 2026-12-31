@@ -332,7 +332,7 @@
         "twoYears": "2 năm",
         "untilTabClosed": "Cho đến khi bạn đóng thẻ"
       },
-      "note": "Chỉ Google Analytics dùng cookie. Phần còn lại nằm trong bộ nhớ của trình duyệt. Nhà cung cấp máy chủ Vercel có thể đặt một cookie kỹ thuật khi kiểm tra robot."
+      "note": "Chỉ Google Analytics dùng cookie. Phần còn lại nằm trong bộ nhớ của trình duyệt. Nhà cung cấp máy chủ Hostinger có thể đặt một cookie kỹ thuật khi kiểm tra robot."
     }
   },
   "error": {

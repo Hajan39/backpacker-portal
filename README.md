@@ -41,7 +41,7 @@ JavaScript bundle, so it must never hold a secret.
 
 ### Environment variables
 
-**Browser build** (`.env.local` locally, Vercel project settings in production):
+**Browser build** (`.env.local` locally, variables in hPanel in production):
 
 | Name | Purpose |
 | --- | --- |
@@ -64,7 +64,7 @@ The key is part of the build, so it needs a new deployment. Once CAPTCHA is on,
 signing in with a password on a preview or on localhost against the live project
 works only when the widget in Cloudflare lists that host and the build has the key.
 
-**Edge functions only** (Vercel project settings, secret):
+**Edge functions only** (variables in hPanel, secret):
 `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `ADMIN_EMAIL`, `CRON_SECRET`,
 `VAPID_PRIVATE_KEY`, and optionally `MAIL_FROM`
 (`BackpackerPortal <noreply@backpackerportal.com>` when unset) and
@@ -134,7 +134,7 @@ The free plan of Vercel allows 100 deployments a day, previews included. Branche
 `claude/*` and `dependabot/*` therefore get no preview, see `git.deploymentEnabled`
 in `vercel.json`. To look at one of them on a phone, add its name there with `true`.
 
-- Pushing to `main` deploys to Vercel (`vercel.json`: rewrites, headers, crons).
+- Pushing to `main` deploys to Vercel (`vercel.json`: rewrites and headers) and to Hostinger, which runs the site.
 - Pushing a change under `supabase/migrations/**` to `main` runs
   `db-migrate.yml`. Each migration and its entry in `_migrations.applied` commit
   in one transaction. Use a new, timestamped file name for every change.
@@ -158,9 +158,9 @@ previous app version.
 | Sunday 02:17 | Schema backup | `db-backup.yml` |
 | Daily 01:41 | Encrypted backup of data and files, when set up | `data-backup.yml` |
 | Monthly, 1st 04:23 | Restore drill with made-up data | `backup-drill.yml` |
-| daily 08:00 | Database keep-alive | Vercel cron `/api/health` |
-| daily 16:00 | Notifications that were not delivered at once, or were refused | Vercel cron `/api/notify` |
-| Monday 09:00 | Job alert emails | Vercel cron `/api/send-job-alerts` |
+| daily 08:00 | Database keep-alive | Cron in hPanel `/api/health` |
+| daily 16:00 | Notifications that were not delivered at once, or were refused | Cron in hPanel `/api/notify` |
+| Monday 09:00 | Job alert emails | Cron in hPanel `/api/send-job-alerts` |
 
 ## Member notifications
 
@@ -201,10 +201,10 @@ Turn it off with `ready: false` for `rentals` in `src/settings/features.ts`.
 
 - **Health**: `GET /health` returns 200 `{"ok":true}` when the database answers
   a query and 503 `{"ok":false}` otherwise. Point an uptime monitor at it.
-- **Errors**: browser errors go to Sentry. Edge function logs are in Vercel,
+- **Errors**: browser errors go to Sentry. Logs of the server are in hPanel,
   job logs in GitHub Actions.
-- **Roll back the app**: use Instant Rollback on a previous deployment in the
-  Vercel dashboard.
+- **Roll back the app**: revert the commit on `main`. Going back to Vercel is in
+  [docs/hosting.md](docs/hosting.md).
 - **Roll back the database**: migrations are forward-only. Write a new migration
   that reverses the change, or restore from a backup.
 

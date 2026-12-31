@@ -332,7 +332,7 @@
         "twoYears": "2 年",
         "untilTabClosed": "直到关闭标签页"
       },
-      "note": "只有 Google Analytics 使用 Cookie，其余内容保存在浏览器自身的存储中。我们的托管商 Vercel 在检查机器人时可能会设置技术性 Cookie。"
+      "note": "只有 Google Analytics 使用 Cookie，其余内容保存在浏览器自身的存储中。我们的托管商 Hostinger 在检查机器人时可能会设置技术性 Cookie。"
     }
   },
   "error": {

@@ -23,7 +23,7 @@ const CookiesPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const lastUpdated = "2026-12-26";
+  const lastUpdated = "2026-12-31";
 
   const cookieTypes = [
     {
