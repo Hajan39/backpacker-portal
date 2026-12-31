@@ -39,6 +39,8 @@
     "town": "Ort",
     "townHint": "Nur der Ort. Schicke die Adresse erst in einer Nachricht.",
     "description": "Beschreibung",
+    "photos": "Fotos",
+    "photosHint": "Höchstens {{most}}. Das erste steht in der Liste. Fotografiere weder die Hausnummer noch ein Straßenschild.",
     "perks": "Inbegriffen",
     "tasks": "Welche Arbeit",
     "hours": "Stunden pro Woche",
@@ -74,6 +76,8 @@
   "errors": {
     "stay_date": "Das Angebot darf nicht schon vorbei sein und muss innerhalb eines Jahres beginnen.",
     "stay_limit": "Du kannst fünf Angebote gleichzeitig online haben. Nimm zuerst eines offline.",
+    "bad_photo": "Eines der Fotos ist nicht mehr da. Entferne es und füge es neu hinzu.",
+    "upload": "Die Fotos konnten nicht hochgeladen werden. Bitte versuche es erneut.",
     "generic": "Das hat nicht geklappt. Bitte versuch es noch einmal."
   },
   "problems": {

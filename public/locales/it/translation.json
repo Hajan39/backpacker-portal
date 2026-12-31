@@ -1495,7 +1495,9 @@
     },
     "image": {
       "add": "Aggiungi immagine",
-      "preview": "Anteprima {{number}}"
+      "preview": "Anteprima {{number}}",
+      "earlier": "Sposta avanti la foto {{number}}",
+      "later": "Sposta indietro la foto {{number}}"
     }
   },
   "user": {

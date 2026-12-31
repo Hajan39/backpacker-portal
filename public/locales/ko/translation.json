@@ -1492,7 +1492,9 @@
     },
     "image": {
       "add": "이미지 추가",
-      "preview": "미리보기 {{number}}"
+      "preview": "미리보기 {{number}}",
+      "earlier": "사진 {{number}} 앞으로 이동",
+      "later": "사진 {{number}} 뒤로 이동"
     }
   },
   "user": {

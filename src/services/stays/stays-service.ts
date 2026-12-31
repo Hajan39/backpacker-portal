@@ -3,10 +3,11 @@ import type { Tables } from "@/types/database.types";
 import { cleanSearchTerm } from "@/utils/postgrest";
 import { townKey } from "@/utils/town-key";
 import type { StayKind, StayRow } from "./stay-form";
+import { tidyStayPhotos } from "./stay-photos";
 
 /** Without whose it is: guests may not ask for that. */
 const COLUMNS =
-  "id, kind, title, description, town, country_code, place, guests, perks, available_from, available_to, min_nights, max_nights, tasks, hours_per_week, days_per_week, pay_per_week, currency, listed_until, ended_at, created_at, updated_at";
+  "id, kind, title, description, town, country_code, place, guests, perks, available_from, available_to, min_nights, max_nights, tasks, hours_per_week, days_per_week, pay_per_week, currency, listed_until, ended_at, created_at, updated_at, photos";
 export type Stay = Omit<Tables<"stay_offers">, "owner_id" | "town_key">;
 export type StaySearch = { kind?: StayKind; country?: string; town?: string };
 export type StayHost = {
@@ -137,14 +138,15 @@ export async function endStay(id: string): Promise<void> {
   }
 }
 
-export async function deleteStay(id: string): Promise<void> {
+export async function deleteStay(stay: Stay, userId: string): Promise<void> {
   const { error } = await supabase
     .from("stay_offers")
     .delete()
-    .eq("id", id)
+    .eq("id", stay.id)
     .select("id")
     .single();
   if (error) {
     throw error;
   }
+  await tidyStayPhotos(userId, stay.photos);
 }

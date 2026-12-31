@@ -1493,7 +1493,9 @@
     },
     "image": {
       "add": "Bild hinzufügen",
-      "preview": "Vorschau {{number}}"
+      "preview": "Vorschau {{number}}",
+      "earlier": "Foto {{number}} nach vorn",
+      "later": "Foto {{number}} nach hinten"
     }
   },
   "user": {

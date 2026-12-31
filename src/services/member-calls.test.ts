@@ -76,6 +76,7 @@ it("deletes the files before the account", async () => {
     "rental photos",
     "listings: me/a.jpg",
     "profiles: me/a.jpg",
+    "stays: a.jpg",
     "delete_my_account",
   ]);
 });
