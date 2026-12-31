@@ -41,9 +41,12 @@ function heroText(language: string, fallback?: HeroText): HeroText {
   return keys.map((key, i) => hero[key] ?? fallback?.[i] ?? "") as HeroText;
 }
 
-/** Runs in the browser. Texts are set with textContent, never as HTML. */
+/**
+ * Runs in the browser. Texts are set with textContent, never as HTML. They stand
+ * beside the script, so that a new translation does not change its hash.
+ */
 const SCRIPT = `(function(){
-var texts=__TEXTS__,lang="en";
+var texts=JSON.parse(document.getElementById("boot-texts").textContent),lang="en";
 try{lang=localStorage.getItem("i18nextLng")||navigator.language||"en"}catch(e){}
 lang=lang.split("-")[0];if(!texts[lang])lang="en";
 ["en",lang].forEach(function(l,i,all){if(all.indexOf(l)!==i)return;
@@ -141,6 +144,24 @@ export function publicPages(app: string): Record<string, string> {
   );
 }
 
+/** The part of the policy in vercel.json about scripts. */
+export function scriptPolicy(): string {
+  const { headers } = JSON.parse(readFileSync("vercel.json", "utf8")) as {
+    headers: { headers: { key: string; value: string }[] }[];
+  };
+  const policy = headers
+    .flatMap((rule) => rule.headers)
+    .find(({ key }) => key === "Content-Security-Policy")?.value;
+  const scripts = policy
+    ?.split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith("script-src "));
+  if (!scripts) {
+    throw new Error("boot-screen: vercel.json has no script-src");
+  }
+  return scripts;
+}
+
 export function bootScreen(): Plugin {
   return {
     name: "boot-screen",
@@ -155,7 +176,10 @@ export function bootScreen(): Plugin {
     },
     // `vite preview` sends every page the shell it gets on Vercel.
     configurePreviewServer(server) {
-      server.middlewares.use((req, _res, next) => {
+      const policy = scriptPolicy();
+      server.middlewares.use((req, res, next) => {
+        // So that the browser tests notice a script the live site would refuse.
+        res.setHeader("Content-Security-Policy", policy);
         const path = req.url?.split("?")[0] ?? "/";
         if (path !== "/" && !path.includes(".")) {
           const file = pageFile(path);
@@ -175,7 +199,6 @@ export function bootScreen(): Plugin {
         ])
       );
       const json = JSON.stringify(texts).replaceAll("<", "\\u003c");
-      const script = SCRIPT.replace("__TEXTS__", () => json);
       return swap(
         swap(
           html,
@@ -183,7 +206,7 @@ export function bootScreen(): Plugin {
           `  <script>${THEME_SCRIPT}</script>\n    ${jsonLd(true)}\n  </head>`
         ),
         ROOT,
-        `<div id="root">${homeHtml()}</div>\n${TEMPLATE}\n<script>${script}</script>`
+        `<div id="root">${homeHtml()}</div>\n${TEMPLATE}\n<script id="boot-texts" type="application/json">${json}</script>\n<script>${SCRIPT}</script>`
       );
     },
   };
