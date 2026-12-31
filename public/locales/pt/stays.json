@@ -39,6 +39,8 @@
     "town": "Cidade",
     "townHint": "Só a cidade. Envie a morada numa mensagem.",
     "description": "Descrição",
+    "photos": "Fotos",
+    "photosHint": "{{most}} no máximo. A primeira aparece na lista. Não fotografe o número da casa nem a placa da rua.",
     "perks": "O que está incluído",
     "tasks": "Em que consiste o trabalho",
     "hours": "Horas por semana",
@@ -74,6 +76,8 @@
   "errors": {
     "stay_date": "A oferta não pode já ter terminado e tem de começar dentro de um ano.",
     "stay_limit": "Pode ter cinco ofertas no site ao mesmo tempo. Retire uma primeiro.",
+    "bad_photo": "Uma das fotos já não está aqui. Remova-a e adicione-a de novo.",
+    "upload": "Não foi possível enviar as fotos. Tente novamente.",
     "generic": "Não resultou. Tente novamente."
   },
   "problems": {

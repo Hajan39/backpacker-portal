@@ -1,11 +1,38 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  loadOverviewData,
   type OverviewData,
   thingsOf,
   todosOf,
 } from "@/services/user/member-overview";
 
-vi.mock("@/settings/supabase", () => ({ supabase: {} }));
+/** What was asked of each table, and what it answers. */
+const db = vi.hoisted(() => ({
+  asked: [] as { table: string; filters: string[] }[],
+  answer: (_table: string, _filters: string[]): unknown => ({ data: [] }),
+}));
+vi.mock("@/settings/supabase", () => ({
+  supabase: {
+    from: (table: string) => {
+      const filters: string[] = [];
+      db.asked.push({ table, filters });
+      const query: unknown = new Proxy(
+        {},
+        {
+          get: (_target, method: string) =>
+            method === "then"
+              ? (done: (value: unknown) => void) =>
+                  done(db.answer(table, filters))
+              : (...args: unknown[]) => {
+                  filters.push([method, ...args].join(" "));
+                  return query;
+                },
+        }
+      );
+      return query;
+    },
+  },
+}));
 
 const ME = "me";
 const TODAY = "2026-12-26";
@@ -23,6 +50,8 @@ const NOTHING: OverviewData = {
   ridesOffered: [],
   seatsAsked: [],
   seatRequests: [],
+  stays: [],
+  newStays: [],
   plans: [],
   ratings: [],
 };
@@ -54,6 +83,12 @@ const job = (id: string, valid_until: string | null) => ({
   title: id,
   company: "Farm",
   valid_until,
+});
+const stay = (id: string, listed_until: string) => ({
+  id,
+  title: id,
+  listed_until,
+  ended_at: null,
 });
 const rental = {
   id: "r",
@@ -137,6 +172,27 @@ describe("what waits for a member", () => {
     ).toEqual(["today", "in a week"]);
   });
 
+  it("reminds of a place to stay in its last week", () => {
+    expect(
+      todos({
+        stays: [
+          stay("today", TODAY),
+          stay("in a week", "2027-01-02"),
+          stay("later", "2027-01-03"),
+          stay("over", "2026-12-25"),
+        ],
+      })
+    ).toEqual([
+      { kind: "stayEnding", title: "today", count: 1, href: "/stays/today" },
+      {
+        kind: "stayEnding",
+        title: "in a week",
+        count: 1,
+        href: "/stays/in a week",
+      },
+    ]);
+  });
+
   it("asks for a rating only when it is known what was rated", () => {
     const done = {
       ...sale,
@@ -206,5 +262,66 @@ describe("what a member has", () => {
       "next",
       "someday",
     ]);
+  });
+});
+
+describe("places to stay on the overview", () => {
+  const parts = { rentals: false, rides: false, stays: true };
+  const bed = {
+    id: "bed",
+    kind: "free",
+    title: "Bed",
+    town: "Nelson",
+    country_code: "NZ",
+  };
+  const isOfOthers = (filters: string[]) =>
+    filters.includes(`neq owner_id ${ME}`);
+
+  beforeEach(() => {
+    db.asked = [];
+    db.answer = (table, filters) => ({
+      data:
+        table !== "stay_offers"
+          ? []
+          : isOfOthers(filters)
+            ? [bed]
+            : [stay("mine", "2027-03-01")],
+    });
+  });
+
+  it("keeps the member's own offers apart from those of others", async () => {
+    const { data, incomplete } = await loadOverviewData(ME, TODAY, parts);
+    expect(incomplete).toBe(false);
+    expect(data.newStays).toEqual([bed]);
+    expect(thingsOf(data, TODAY).stays).toMatchObject({
+      total: 1,
+      shown: [{ id: "mine" }],
+    });
+    const [mine] = db.asked.filter(
+      ({ table, filters }) => table === "stay_offers" && !isOfOthers(filters)
+    );
+    expect(mine?.filters).toContain(`eq owner_id ${ME}`);
+  });
+
+  it("asks for nothing when the feature is off", async () => {
+    const { data } = await loadOverviewData(ME, TODAY, {
+      ...parts,
+      stays: false,
+    });
+    expect(db.asked.some(({ table }) => table === "stay_offers")).toBe(false);
+    expect([data.stays, data.newStays]).toEqual([[], []]);
+  });
+
+  it("says so when they do not load, and keeps the rest", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const working = db.answer;
+    db.answer = (table, filters) =>
+      isOfOthers(filters)
+        ? { data: null, error: new Error("no") }
+        : working(table, filters);
+    const { data, incomplete } = await loadOverviewData(ME, TODAY, parts);
+    expect(incomplete).toBe(true);
+    expect(data.newStays).toEqual([]);
+    expect(data.stays).toHaveLength(1);
   });
 });

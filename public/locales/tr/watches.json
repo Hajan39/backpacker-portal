@@ -59,7 +59,8 @@
     "listing": "Satın alınacak bir şey",
     "rental": "Ödünç alınacak bir şey",
     "job": "Bir iş",
-    "ride": "Bir yolculuk"
+    "ride": "Bir yolculuk",
+    "stay": "Konaklama"
   },
   "editTitle": "Aramayı değiştir",
   "save": "Kaydet"

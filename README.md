@@ -25,7 +25,7 @@ Production: <https://www.backpackerportal.com>.
 
 ## Prerequisites
 
-- Node.js 22 or newer (see `.nvmrc`) and npm
+- Node.js 24, 22 works too (see `.nvmrc`) and npm
 - A Supabase project (URL and anon key) for local development
 
 ## Setup
@@ -252,7 +252,7 @@ Download the newest file from the folder `backups` in the file manager of hPanel
 
 Restore only into a **new, empty** Supabase project or a local stack; the script refuses
 anything else. With `DB_URL`, `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` of
-the target in the environment, and `pg_restore` 17, `age` and Node 22 installed:
+the target in the environment, and `pg_restore` 17, `age` and Node 24 installed:
 
 ```bash
 scripts/backup/restore.sh 20270101T014100Z.tar.age backup-key.txt

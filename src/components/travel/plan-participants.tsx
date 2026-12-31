@@ -63,7 +63,7 @@ export function PlanParticipants({
           <div className="relative">
             <Search
               aria-hidden
-              className="-translate-y-1/2 absolute top-1/2 left-3 h-4 w-4 text-muted-foreground"
+              className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             />
             <Input
               autoComplete="off"

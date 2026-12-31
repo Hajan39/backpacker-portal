@@ -4,6 +4,7 @@ import {
   toWatchCriteria,
   watchFromFilters,
   watchFromJobSearch,
+  watchFromStaySearch,
 } from "./watch-criteria";
 
 const nothing = {
@@ -134,5 +135,24 @@ describe("jobs and rides", () => {
     ).toBeNull();
     expect(watchFromJobSearch({})).toBeNull();
     expect(watchFromJobSearch({ perks: ["ski"] })?.perks).toEqual(["ski"]);
+  });
+});
+
+describe("watchFromStaySearch", () => {
+  it("takes the filters of the page", () => {
+    expect(
+      watchFromStaySearch({ kind: "work", country: "NZ", town: " Nelson, " })
+    ).toEqual({
+      ...nothing,
+      kind: "stay",
+      category: "work",
+      country: "NZ",
+      place: "Nelson",
+    });
+    expect(watchFromStaySearch({})).toBeNull();
+  });
+
+  it("does not take a category of something else", () => {
+    expect(toWatchCriteria({ kind: "stay", category: "vehicle" })).toBeNull();
   });
 });

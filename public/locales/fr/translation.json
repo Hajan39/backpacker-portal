@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "Quelles langues sont disponibles ?",
-        "answer": "Le site est disponible en 16 langues. Nous rédigeons l’anglais et le tchèque ; les autres langues sont traduites automatiquement, alors dis-nous si quelque chose sonne faux."
+        "answer": "Le site est disponible en 16 langues. Dis-nous si quelque chose sonne faux."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "Toutes les offres",
       "applyExternal": "Postuler à ce job",
       "applyExternalHint": "Ouvre l'annonce d'origine sur {{host}}",
-      "ownJob": "C'est ton offre d'emploi.",
       "signInToApply": "Se connecter pour postuler",
       "signInToApplyHint": "Cette offre a été publiée par un membre. Un compte gratuit te permet de postuler et de lui écrire.",
       "createAccount": "Créer un compte",
@@ -830,8 +829,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "Choisis la langue de l'interface.",
-    "machineTranslated": "Traduction automatique"
+    "dialogDescription": "Choisis la langue de l'interface."
   },
   "listings": {
     "card": {
@@ -1021,7 +1019,6 @@
       "sellerLabel": "Vendeur",
       "offeredOn": "Offre faite le",
       "yourMessage": "Ton message",
-      "viewListing": "Voir l'annonce",
       "yourOffer": "Ton offre",
       "status": {
         "cancelled": "Annulée",
@@ -1257,9 +1254,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "Supprimer le plan",
       "edit": "Modifier le plan",
-      "view": "Voir les détails",
       "create": "Créer un plan"
     },
     "basics": {
@@ -1500,7 +1495,9 @@
     },
     "image": {
       "add": "Ajouter une image",
-      "preview": "Aperçu {{number}}"
+      "preview": "Aperçu {{number}}",
+      "earlier": "Avancer la photo {{number}}",
+      "later": "Reculer la photo {{number}}"
     }
   },
   "user": {
@@ -1658,6 +1655,7 @@
     "rental_match": "Nouveau à emprunter : {{title}}, {{price}} par jour",
     "job_match": "Nouveaux jobs pour « {{title}} » : {{total}}",
     "ride_match": "Un nouveau covoiturage : {{title}}",
+    "stay_match": "Un nouvel hébergement : {{title}}",
     "verification_new": "Un employeur attend une vérification",
     "verification_done": "La vérification de {{title}} est terminée",
     "answer_new": "Quelqu'un a répondu à ta question {{title}}",
@@ -1719,6 +1717,20 @@
     "questions": "Questions et réponses",
     "stories": "Récits de voyage"
   },
+  "areaTabs": {
+    "plans": "Itinéraires",
+    "nearby": "À côté",
+    "rides": "Trajets",
+    "stays": "Logement",
+    "stories": "Récits",
+    "safety": "Sécurité",
+    "employers": "Employeurs",
+    "watches": "Alertes",
+    "carsale": "Vente auto",
+    "questions": "Questions",
+    "budget": "Budget",
+    "checklist": "À préparer"
+  },
   "blockedAccount": {
     "forever": "Ton compte est bloqué.",
     "until": "Ton compte est bloqué jusqu'au {{date}}.",
@@ -1752,5 +1764,11 @@
     "commission": "Si tu achètes via ce lien, nous pouvons toucher une commission.",
     "paid": "L'annonceur paie pour cet emplacement.",
     "own": "C'est notre propre projet."
+  },
+  "owner": {
+    "yours": "Ceci est à toi.",
+    "asOthers": "Voici ce que voient les autres. Leurs boutons ne font rien chez toi.",
+    "hidden": "Les autres ne le trouvent pas pour l'instant. Voici à quoi cela ressemblerait.",
+    "view": "Voir comme les autres"
   }
 }

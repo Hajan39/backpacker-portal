@@ -2,6 +2,10 @@ import { Link, type LinkProps } from "@tanstack/react-router";
 import { ChevronRight, Plus } from "lucide-react";
 import type * as React from "react";
 import { useTranslation } from "react-i18next";
+import {
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -25,7 +29,10 @@ export function SectionCards({ sections }: { sections: SectionCard[] }) {
     <div className="grid gap-3 pb-6 md:grid-cols-2 md:gap-6 md:pb-12">
       {sections.map(({ icon: Icon, ...section }) => (
         <Card
-          className="relative flex-row items-center gap-3 px-4 transition-shadow hover:shadow-md sm:px-6"
+          className={cn(
+            "flex-row items-center gap-3 px-4 sm:px-6",
+            clickableCardClass
+          )}
           key={section.to}
         >
           <div
@@ -40,7 +47,7 @@ export function SectionCards({ sections }: { sections: SectionCard[] }) {
             <CardTitle className="text-lg">
               <Link
                 aria-label={`${t("common.browse")}: ${section.title}`}
-                className="inline-flex items-center gap-1 after:absolute after:inset-0"
+                className={cn("inline-flex items-center gap-1", cardLinkClass)}
                 to={section.to}
               >
                 {section.title}
@@ -52,7 +59,12 @@ export function SectionCards({ sections }: { sections: SectionCard[] }) {
             </CardTitle>
             <CardDescription>{section.description}</CardDescription>
           </div>
-          <Button asChild className="relative" size="icon" variant="outline">
+          <Button
+            asChild
+            className="relative z-10"
+            size="icon"
+            variant="outline"
+          >
             <Link aria-label={section.createLabel} to={section.createTo}>
               <Plus aria-hidden="true" className="size-4" />
             </Link>

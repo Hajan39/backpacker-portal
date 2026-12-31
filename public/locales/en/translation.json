@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "What languages do you support?",
-        "answer": "The site is available in 16 languages. English and Czech are written by us; the other languages are machine-translated, so tell us if something reads wrong."
+        "answer": "The site is available in 16 languages. Tell us if something reads wrong."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "All jobs",
       "applyExternal": "Apply for this job",
       "applyExternalHint": "Opens the original posting on {{host}}",
-      "ownJob": "This is your job posting.",
       "signInToApply": "Sign in to apply",
       "signInToApplyHint": "This job was posted by a member. A free account lets you apply and message them.",
       "createAccount": "Create an account",
@@ -828,8 +827,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "Choose the language of the interface.",
-    "machineTranslated": "Machine translated"
+    "dialogDescription": "Choose the language of the interface."
   },
   "listings": {
     "card": {
@@ -1019,7 +1017,6 @@
       "sellerLabel": "Seller",
       "offeredOn": "Offered on",
       "yourMessage": "Your message",
-      "viewListing": "View Listing",
       "yourOffer": "Your Offer",
       "status": {
         "cancelled": "Cancelled",
@@ -1242,10 +1239,10 @@
         "description": "What you choose to add in the \"On the road\" section",
         "examples": {
           "stays": "The town and dates of a stay, with your note. Shown to members whose own stay there overlaps, never your exact position.",
-          "places": "Places to stay you offer: the town, what you offer and for what. Everybody can read the offer, only signed-in members see your name. It ends after 90 days at most unless you save it again, and you can delete it at any time.",
+          "places": "Places to stay you offer: the town, photos, what you offer and for what. Everybody can see the offer, only signed-in members see your name. The place saved in a photo is removed before it is uploaded. It ends after 90 days at most unless you save it again, and you can delete it at any time.",
           "rides": "Rides you offer and seats you ask for. Upcoming rides are shown to signed-in members, requests only to the driver.",
           "reviews": "Reviews of employers. Published after approval, without your name unless you choose to show it.",
-          "alerts": "What you search for: things, jobs and rides. Only you see it.",
+          "alerts": "What you search for: things, jobs, rides and places to stay. Only you see it.",
           "loans": "Gear you lend or borrow: the days, the price, your request, the handover note and photos of the condition. Only the two people see them; everyone else sees only which days are taken. After you delete your account, the other person keeps the record of the loan without your profile, and your photos are deleted.",
           "reports": "What you report: the reason, your words and a copy of the thing as it was. Only moderators see it. It is deleted a year after the decision; after you delete your account it stays without your name.",
           "moderation": "When administrators hide something of yours or block your account: what, when, why and who decided. We keep the record for three years; after you delete your account it stays without your name. If you delete a blocked account, we keep the reason and a coded mark of your email until the block ends, three years at most, so that it applies after a new registration too.",
@@ -1658,9 +1655,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "Delete plan",
       "edit": "Edit plan",
-      "view": "View Details",
       "create": "Create Plan"
     },
     "basics": {
@@ -1901,7 +1896,9 @@
     },
     "image": {
       "add": "Add image",
-      "preview": "Preview {{number}}"
+      "preview": "Preview {{number}}",
+      "earlier": "Move photo {{number}} forward",
+      "later": "Move photo {{number}} back"
     }
   },
   "user": {
@@ -2059,6 +2056,7 @@
     "rental_match": "New to borrow: {{title}}, {{price}} a day",
     "job_match": "New jobs for “{{title}}”: {{total}}",
     "ride_match": "A new ride: {{title}}",
+    "stay_match": "A new place to stay: {{title}}",
     "verification_new": "An employer is waiting for a check",
     "verification_done": "The check of {{title}} is finished",
     "answer_new": "Somebody answered your question {{title}}",
@@ -2120,6 +2118,20 @@
     "questions": "Questions and answers",
     "stories": "Travel Stories"
   },
+  "areaTabs": {
+    "plans": "Trip plans",
+    "nearby": "Nearby",
+    "rides": "Rides",
+    "stays": "Stays",
+    "stories": "Stories",
+    "safety": "Safety",
+    "employers": "Employers",
+    "watches": "Alerts",
+    "carsale": "Car sale",
+    "questions": "Questions",
+    "budget": "Budget",
+    "checklist": "Checklist"
+  },
   "blockedAccount": {
     "forever": "Your account is blocked.",
     "until": "Your account is blocked until {{date}}.",
@@ -2153,5 +2165,11 @@
     "commission": "We may get a commission if you buy through this link.",
     "paid": "The advertiser pays for this place.",
     "own": "This is our own project."
+  },
+  "owner": {
+    "yours": "This is yours.",
+    "asOthers": "Below is what others see. The buttons meant for them do nothing for you.",
+    "hidden": "Others cannot find it now. Below is how it would look.",
+    "view": "View as others see it"
   }
 }

@@ -4,6 +4,8 @@
   "showAll": "Xem tất cả",
   "offersMade": "Đề nghị mua của tôi",
   "offerJob": "Đăng việc làm",
+  "newStays": "Chỗ ở mới",
+  "until": "đến {{date}}",
   "empty": "Khi bạn ứng tuyển, đăng bán, trả giá hoặc lên kế hoạch chuyến đi, mọi thứ sẽ hiện ở đây.",
   "incomplete": "Không tải được một số mục của bạn.",
   "todo": {
@@ -18,6 +20,7 @@
     "applicants": "Đơn ứng tuyển mới",
     "seats": "Yêu cầu chỗ ngồi",
     "ending": "Tin tuyển dụng của bạn sắp hết hạn",
+    "stayEnding": "Tin cho chỗ ở của bạn sắp hết hạn",
     "rate": "Đánh giá giao dịch"
   }
 }

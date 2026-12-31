@@ -1,3 +1,4 @@
+import { useAuth } from "@contexts/auth/auth-context";
 import { useMessages } from "@contexts/messages/messages-context";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
@@ -67,11 +68,16 @@ export function SafetyNote({ children }: { children: ReactNode }) {
 export function MessageButton({ memberId }: { memberId: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { currentUser } = useAuth();
   const { openOrStartConversation } = useMessages();
   return (
     <Button
       className="gap-2"
       onClick={() => {
+        if (!currentUser) {
+          requestAuth({ next: window.location.pathname });
+          return;
+        }
         void openOrStartConversation({
           type: "USER",
           participant_ids: [memberId],

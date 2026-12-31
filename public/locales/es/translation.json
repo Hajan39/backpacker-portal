@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "¿Qué idiomas admiten?",
-        "answer": "El sitio está disponible en 16 idiomas. El inglés y el checo los escribimos nosotros; los demás son traducciones automáticas, así que avísanos si algo suena mal."
+        "answer": "El sitio está disponible en 16 idiomas. Avísanos si algo suena mal."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "Todos los trabajos",
       "applyExternal": "Postular a este trabajo",
       "applyExternalHint": "Abre la oferta original en {{host}}",
-      "ownJob": "Esta es tu oferta de trabajo.",
       "signInToApply": "Inicia sesión para postular",
       "signInToApplyHint": "Este trabajo lo publicó un miembro. Con una cuenta gratuita puedes postular y enviarle mensajes.",
       "createAccount": "Crear una cuenta",
@@ -830,8 +829,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "Elige el idioma de la interfaz.",
-    "machineTranslated": "Traducción automática"
+    "dialogDescription": "Elige el idioma de la interfaz."
   },
   "listings": {
     "card": {
@@ -1021,7 +1019,6 @@
       "sellerLabel": "Vendedor",
       "offeredOn": "Ofertado el",
       "yourMessage": "Tu mensaje",
-      "viewListing": "Ver anuncio",
       "yourOffer": "Tu oferta",
       "status": {
         "cancelled": "Cancelada",
@@ -1244,10 +1241,10 @@
         "description": "Lo que tú añades en la sección «En ruta»",
         "examples": {
           "stays": "La ciudad y las fechas de una estancia, con tu nota. Las ven quienes tienen allí una estancia que coincide, nunca tu posición exacta.",
-          "places": "El alojamiento que ofreces: la ciudad, qué ofreces y a cambio de qué. La oferta la puede leer cualquiera; tu nombre, solo los miembros con sesión iniciada. Termina a los 90 días como máximo si no la guardas de nuevo, y puedes eliminarla cuando quieras.",
+          "places": "El alojamiento que ofreces: la ciudad, fotos, qué ofreces y a cambio de qué. La oferta la puede ver cualquiera; tu nombre, solo los miembros con sesión iniciada. La ubicación guardada en una foto se elimina antes de subirla. Termina a los 90 días como máximo si no la guardas de nuevo, y puedes eliminarla cuando quieras.",
           "rides": "Los viajes que ofreces y los asientos que pides. Los próximos viajes los ven los miembros con sesión iniciada; las solicitudes, solo quien conduce.",
           "reviews": "Opiniones sobre empleadores. Se publican tras aprobarse y sin tu nombre, salvo que elijas mostrarlo.",
-          "alerts": "Tus búsquedas guardadas de cosas, trabajos y viajes. Solo las ves tú.",
+          "alerts": "Tus búsquedas guardadas de cosas, trabajos, viajes y alojamiento. Solo las ves tú.",
           "loans": "El material que prestas o pides prestado: los días, el precio, tu solicitud, la nota de entrega y las fotos del estado. Solo lo ven las dos personas; los demás solo ven qué días están ocupados. Cuando eliminas tu cuenta, la otra persona conserva el registro del préstamo sin tu perfil, y tus fotos se borran.",
           "reports": "Lo que denuncias: el motivo, tus palabras y una copia de cómo estaba. Solo lo ve la moderación. Se borra un año después de la decisión; si eliminas tu cuenta, queda sin tu nombre.",
           "moderation": "Cuando los administradores ocultan algo tuyo o bloquean tu cuenta: qué, cuándo, por qué y quién lo decidió. Guardamos el registro tres años; si eliminas la cuenta, queda sin tu nombre. Si eliminas una cuenta bloqueada, guardamos el motivo y una marca codificada de tu correo hasta que termine el bloqueo, tres años como máximo, para que siga valiendo si te registras de nuevo.",
@@ -1501,9 +1498,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "Eliminar plan",
       "edit": "Editar plan",
-      "view": "Ver detalles",
       "create": "Crear plan"
     },
     "basics": {
@@ -1744,7 +1739,9 @@
     },
     "image": {
       "add": "Añadir imagen",
-      "preview": "Vista previa {{number}}"
+      "preview": "Vista previa {{number}}",
+      "earlier": "Mover la foto {{number}} hacia delante",
+      "later": "Mover la foto {{number}} hacia atrás"
     }
   },
   "user": {
@@ -1902,6 +1899,7 @@
     "rental_match": "Nuevo para pedir prestado: {{title}}, {{price}} al día",
     "job_match": "Trabajos nuevos para «{{title}}»: {{total}}",
     "ride_match": "Un viaje nuevo: {{title}}",
+    "stay_match": "Un alojamiento nuevo: {{title}}",
     "verification_new": "Un empleador espera la comprobación",
     "verification_done": "La comprobación de {{title}} ha terminado",
     "answer_new": "Alguien respondió a tu pregunta {{title}}",
@@ -1963,6 +1961,20 @@
     "questions": "Preguntas y respuestas",
     "stories": "Historias de viaje"
   },
+  "areaTabs": {
+    "plans": "Planes",
+    "nearby": "Cerca",
+    "rides": "Coche compartido",
+    "stays": "Alojamiento",
+    "stories": "Historias",
+    "safety": "Seguridad",
+    "employers": "Empresas",
+    "watches": "Alertas",
+    "carsale": "Vender coche",
+    "questions": "Preguntas",
+    "budget": "Presupuesto",
+    "checklist": "Antes de ir"
+  },
   "blockedAccount": {
     "forever": "Tu cuenta está bloqueada.",
     "until": "Tu cuenta está bloqueada hasta el {{date}}.",
@@ -1996,5 +2008,11 @@
     "commission": "Si compras a través de este enlace, podemos recibir una comisión.",
     "paid": "El anunciante paga por este espacio.",
     "own": "Es un proyecto nuestro."
+  },
+  "owner": {
+    "yours": "Esto es tuyo.",
+    "asOthers": "Abajo está lo que ven los demás. Los botones para ellos no funcionan en tu caso.",
+    "hidden": "Ahora los demás no lo encuentran. Abajo está cómo se vería.",
+    "view": "Ver como los demás"
   }
 }

@@ -14,7 +14,7 @@ export const categoryKey = (category: string) =>
 
 /** One line saying what a saved search looks for. */
 export function useDescribeWatch(): (watch: WatchCriteria) => string {
-  const { t, i18n } = useTranslation(["watches", "translation"]);
+  const { t, i18n } = useTranslation(["watches", "stays", "translation"]);
   const { t: shared } = useTranslation();
   const locale = i18n.language;
   const day = (value: string) =>
@@ -36,6 +36,17 @@ export function useDescribeWatch(): (watch: WatchCriteria) => string {
         `${place ?? "…"} → ${watch.to_place ?? "…"}`,
         (date_from || date_to) &&
           `${date_from ? day(date_from) : "…"} – ${date_to ? day(date_to) : "…"}`,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+    }
+    if (watch.kind === "stay") {
+      return [
+        t("watches:kinds.stay"),
+        category &&
+          t(category === "work" ? "stays:kinds.work" : "stays:kinds.free"),
+        place && t("watches:summary.place", { place }),
+        watch.country && countryName(watch.country, locale),
       ]
         .filter(Boolean)
         .join(" · ");

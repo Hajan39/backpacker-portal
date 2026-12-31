@@ -59,7 +59,8 @@
     "listing": "Quelque chose à acheter",
     "rental": "Quelque chose à emprunter",
     "job": "Un job",
-    "ride": "Un covoiturage"
+    "ride": "Un covoiturage",
+    "stay": "Un hébergement"
   },
   "editTitle": "Modifier la recherche",
   "save": "Enregistrer"

@@ -198,3 +198,106 @@ test("one part that fails does not hide the others", async ({ page }) => {
   await expect(board.getByRole("alert")).toContainText("did not load");
   await expect(page.getByTestId("mine-listings")).toBeVisible();
 });
+
+/** Places of the member and of others: both come from one table. */
+async function staysOf(page: Page, mine: unknown[], others: unknown[] | null) {
+  await page.route(
+    (url) => url.pathname === "/rest/v1/stay_offers",
+    (route) => {
+      const owner = new URL(route.request().url()).searchParams.get("owner_id");
+      const json = owner === `eq.${ID}` ? mine : others;
+      return json
+        ? route.fulfill({ headers: CORS, json })
+        : route.fulfill({ status: 400, headers: CORS, json: { message: "no" } });
+    }
+  );
+}
+const place = (n: number, title: string) => ({
+  id: id(n),
+  kind: n % 2 ? "work" : "free",
+  title,
+  town: "Nelson",
+  country_code: "NZ",
+});
+const inDays = (days: number) =>
+  new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+
+test("places to stay: my own, one that ends, and the newest of others", async ({
+  page,
+}) => {
+  await staysOf(
+    page,
+    [
+      { id: id(1), title: "Couch by the beach", listed_until: "2999-12-31", ended_at: null },
+      { id: id(2), title: "Room for a week", listed_until: inDays(3), ended_at: null },
+    ],
+    [
+      place(3, "Bed on an orchard with a very long name that does not fit"),
+      place(4, "Tent in the garden"),
+      place(5, "Van spot"),
+    ]
+  );
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await expect(page.getByTestId("todo-stayEnding")).toContainText(
+      "Room for a week"
+    );
+    await expect(page.getByTestId("todo-stayEnding")).toHaveAttribute(
+      "href",
+      `/stays/${id(2)}`
+    );
+    const mine = page.getByTestId("mine-stays");
+    await expect(mine).toContainText("Couch by the beach");
+    await expect(mine).toContainText(
+      width < 640 ? "until 12/31" : "On the site until Dec 31, 2999"
+    );
+    const others = page.getByTestId("new-stays");
+    await expect(others.getByRole("listitem")).toHaveCount(3);
+    await expect(
+      others.getByRole("link", { name: "All places" })
+    ).toHaveAttribute("href", "/stays");
+    // The whole row leads there, not only the name.
+    const row = others.getByRole("listitem").nth(1);
+    const link = row.getByRole("link");
+    await expect(link).toHaveAttribute("href", `/stays/${id(4)}`);
+    await expect(link).toContainText("Free · Nelson, New Zealand");
+    expect((await link.boundingBox())?.width).toBe(
+      (await row.boundingBox())?.width
+    );
+    expect((await others.boundingBox())?.height).toBeLessThan(260);
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width);
+    expect(await problems(page)).toEqual([]);
+  }
+});
+
+test("one place of mine opens from a phone at once", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await staysOf(
+    page,
+    [{ id: id(1), title: "Couch by the beach", listed_until: "2026-01-01", ended_at: null }],
+    []
+  );
+  await page.goto("/");
+  const mine = page.getByTestId("mine-stays");
+  await expect(mine).toHaveAttribute("href", `/stays/${id(1)}`);
+  await expect(mine).toContainText("Expired");
+  await expect(page.getByTestId("todo-stayEnding")).toHaveCount(0);
+  await expect(page.getByTestId("new-stays")).toHaveCount(0);
+});
+
+test("places of others that do not load leave the overview as it is", async ({
+  page,
+}) => {
+  await staysOf(
+    page,
+    [{ id: id(1), title: "Couch by the beach", listed_until: "2999-12-31", ended_at: null }],
+    null
+  );
+  await page.goto("/");
+  await expect(
+    page.getByTestId("member-board").getByRole("alert")
+  ).toContainText("did not load");
+  await expect(page.getByTestId("mine-stays")).toBeVisible();
+  await expect(page.getByTestId("new-stays")).toHaveCount(0);
+});

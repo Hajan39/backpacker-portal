@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "Bạn hỗ trợ những ngôn ngữ nào?",
-        "answer": "Trang web có 16 ngôn ngữ. Tiếng Anh và tiếng Séc do chúng tôi viết; các ngôn ngữ khác được dịch bằng máy, hãy báo cho chúng tôi nếu có chỗ nào chưa đúng."
+        "answer": "Trang web có 16 ngôn ngữ. Hãy báo cho chúng tôi nếu có chỗ nào chưa đúng."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "Tất cả việc làm",
       "applyExternal": "Ứng tuyển việc này",
       "applyExternalHint": "Mở tin gốc trên {{host}}",
-      "ownJob": "Đây là tin tuyển dụng của bạn.",
       "signInToApply": "Đăng nhập để ứng tuyển",
       "signInToApplyHint": "Việc này do một thành viên đăng. Với tài khoản miễn phí, bạn có thể ứng tuyển và nhắn tin cho họ.",
       "createAccount": "Tạo tài khoản",
@@ -828,8 +827,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "Chọn ngôn ngữ giao diện.",
-    "machineTranslated": "Dịch máy"
+    "dialogDescription": "Chọn ngôn ngữ giao diện."
   },
   "listings": {
     "card": {
@@ -1019,7 +1017,6 @@
       "sellerLabel": "Người bán",
       "offeredOn": "Trả giá ngày",
       "yourMessage": "Lời nhắn của bạn",
-      "viewListing": "Xem tin",
       "yourOffer": "Giá bạn trả",
       "status": {
         "cancelled": "Đã hủy",
@@ -1255,9 +1252,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "Xóa kế hoạch",
       "edit": "Sửa kế hoạch",
-      "view": "Xem chi tiết",
       "create": "Tạo kế hoạch"
     },
     "basics": {
@@ -1497,7 +1492,9 @@
     },
     "image": {
       "add": "Thêm ảnh",
-      "preview": "Xem trước {{number}}"
+      "preview": "Xem trước {{number}}",
+      "earlier": "Đưa ảnh {{number}} lên trước",
+      "later": "Đưa ảnh {{number}} ra sau"
     }
   },
   "user": {
@@ -1655,6 +1652,7 @@
     "rental_match": "Mới cho mượn: {{title}}, {{price}} mỗi ngày",
     "job_match": "Việc làm mới cho “{{title}}”: {{total}}",
     "ride_match": "Chuyến đi mới: {{title}}",
+    "stay_match": "Chỗ ở mới: {{title}}",
     "verification_new": "Có nhà tuyển dụng đang chờ kiểm tra",
     "verification_done": "Đã kiểm tra xong {{title}}",
     "answer_new": "Có người đã trả lời câu hỏi {{title}} của bạn",
@@ -1716,6 +1714,20 @@
     "questions": "Hỏi và đáp",
     "stories": "Câu chuyện du lịch"
   },
+  "areaTabs": {
+    "plans": "Kế hoạch",
+    "nearby": "Gần bạn",
+    "rides": "Đi chung",
+    "stays": "Chỗ ở",
+    "stories": "Câu chuyện",
+    "safety": "An toàn",
+    "employers": "Chủ lao động",
+    "watches": "Tìm kiếm đã lưu",
+    "carsale": "Bán xe",
+    "questions": "Hỏi đáp",
+    "budget": "Ngân sách",
+    "checklist": "Danh sách"
+  },
   "blockedAccount": {
     "forever": "Tài khoản của bạn bị khóa.",
     "until": "Tài khoản của bạn bị khóa đến {{date}}.",
@@ -1749,5 +1761,11 @@
     "commission": "Nếu bạn mua qua liên kết này, chúng tôi có thể nhận hoa hồng.",
     "paid": "Nhà quảng cáo trả tiền cho vị trí này.",
     "own": "Đây là dự án của chính chúng tôi."
+  },
+  "owner": {
+    "yours": "Đây là của bạn.",
+    "asOthers": "Bên dưới là những gì người khác thấy. Các nút dành cho họ không hoạt động với bạn.",
+    "hidden": "Hiện người khác không tìm thấy. Bên dưới là giao diện khi hiển thị.",
+    "view": "Xem như người khác thấy"
   }
 }

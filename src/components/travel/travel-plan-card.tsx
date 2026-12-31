@@ -1,7 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { Calendar, Eye, EyeOff, Globe, MapPin, Users } from "lucide-react";
+import { Calendar, Globe, Lock, MapPin, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+  CardArrow,
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import type { TravelPlan } from "@/types/travel";
 import { formatDate } from "@/utils/format-date";
 import { tripDays } from "@/utils/trip-days";
@@ -21,16 +28,10 @@ export function TravelPlanCard({
 
   const days = tripDays(plan.start_date, plan.end_date);
 
-  const cardClasses =
-    variant === "shared"
-      ? "group cursor-pointer rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:border-primary-line hover:shadow-md"
-      : "group cursor-pointer rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:border-primary-line hover:shadow-md";
-
   return (
-    <Link
-      className={cardClasses}
-      params={{ planId: plan.id }}
-      to="/travel/$planId"
+    <Card
+      className={cn("h-full gap-0 p-4", clickableCardClass)}
+      data-testid="trip-card"
     >
       {variant === "shared" && (
         <div className="mb-2 flex items-center gap-2">
@@ -42,17 +43,17 @@ export function TravelPlanCard({
       )}
 
       {/* Header */}
-      <div className="mb-3 flex items-start justify-between">
+      <div className="mb-3 flex items-start justify-between gap-2">
         <h3 className="line-clamp-2 font-semibold text-foreground">
-          {plan.title}
+          <Link
+            className={cardLinkClass}
+            params={{ planId: plan.id }}
+            to="/travel/$planId"
+          >
+            {plan.title}
+          </Link>
         </h3>
-        <div className="flex items-center gap-1 text-muted-foreground">
-          {plan.visibility === "PUBLIC" ? (
-            <Eye className="h-4 w-4" />
-          ) : (
-            <EyeOff className="h-4 w-4" />
-          )}
-        </div>
+        <CardArrow />
       </div>
 
       {/* Destinations */}
@@ -88,7 +89,11 @@ export function TravelPlanCard({
       {/* Footer */}
       <div className="mt-auto flex items-center justify-between text-muted-foreground text-xs">
         <div className="flex items-center gap-1">
-          <Globe className="h-3 w-3" />
+          {plan.visibility === "PUBLIC" ? (
+            <Globe aria-hidden="true" className="size-3" />
+          ) : (
+            <Lock aria-hidden="true" className="size-3" />
+          )}
           <span>
             {plan.visibility === "PUBLIC"
               ? t("travel.public", "Public")
@@ -96,6 +101,6 @@ export function TravelPlanCard({
           </span>
         </div>
       </div>
-    </Link>
+    </Card>
   );
 }

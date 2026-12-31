@@ -59,7 +59,8 @@
     "listing": "Qualcosa da comprare",
     "rental": "Qualcosa da prendere in prestito",
     "job": "Un lavoro",
-    "ride": "Un passaggio"
+    "ride": "Un passaggio",
+    "stay": "Un alloggio"
   },
   "editTitle": "Modifica la ricerca",
   "save": "Salva"

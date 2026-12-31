@@ -235,6 +235,7 @@ const FeedbackList: React.FC<FeedbackListProps> = ({
     return (
       <div className="space-y-4">
         {Array.from({ length: 5 }).map((_, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: empty cards without data of their own
           <SkeletonCard key={`skeleton-${index}-${Math.random()}`} />
         ))}
       </div>

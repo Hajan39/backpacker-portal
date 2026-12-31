@@ -59,7 +59,8 @@
     "listing": "Algo para comprar",
     "rental": "Algo para pedir prestado",
     "job": "Un trabajo",
-    "ride": "Un viaje compartido"
+    "ride": "Un viaje compartido",
+    "stay": "Alojamiento"
   },
   "editTitle": "Cambiar la búsqueda",
   "save": "Guardar"

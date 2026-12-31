@@ -22,8 +22,13 @@ Backups go to the same hosting, see README, "Backup and restore".
 ## Settings
 
 Build with `npm run build:server`, start with `npm start`. The entry file is
-`dist-server/index.js`, Node 22. It installs the
+`dist-server/index.js`, Node 24. It installs the
 development packages itself, because a host may leave them out.
+
+`engines` in `package.json` allows Node 22 as well, because on Hostinger the version
+is chosen in the panel by hand and the site has to start before and after the change.
+Vercel takes the highest version the range allows. Once Hostinger runs on 24, `engines`
+can be `24.x` and `target` in `vite.server.config.ts` `node24`.
 
 All variables in [README.md](../README.md) are needed here too, the ones starting
 with `VITE_` already during the build. In addition:
@@ -43,7 +48,7 @@ Nic z toho neruší dnešní web. Doména se přepíná až v kroku 8.
 2. Připojte repozitář z GitHubu a dejte přístup jen k němu. Jako
    Framework preset zvolte **Other**. S Vite by se nahrály jen stránky bez serveru a
    Express nemá pole pro sestavení.
-3. Nastavte Node 22, Build command `npm run build:server`, Entry file
+3. Nastavte Node 24, Build command `npm run build:server`, Entry file
    `dist-server/index.js`, Output directory nechte prázdné.
 4. Doplňte proměnné prostředí. Hodnoty kopírujte přímo z Vercelu do hPanelu, ne přes
    chat ani e-mail. Navíc `SITE_URL` se zkušební adresou.

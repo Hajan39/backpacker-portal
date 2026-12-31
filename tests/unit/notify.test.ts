@@ -124,7 +124,7 @@ describe("api/notify", () => {
     expect(third.html).toContain(notificationTexts.cs.open);
   });
 
-  it("lists the jobs a saved search found, and when a ride leaves", async () => {
+  it("shows the jobs, the ride and the place a saved search found", async () => {
     const job = { id: "7", title: "Picker", company: "Farm & Co", location: null };
     serve([
       {
@@ -139,12 +139,21 @@ describe("api/notify", () => {
         language: "en",
         preview: { date: "2027-03-14", time: "08:30" },
       },
+      {
+        ...item,
+        kind: "stay_match",
+        language: "en",
+        params: { title: "A bed, Nelson" },
+        preview: { place: "Nelson", watch: "New Zealand" },
+      },
     ]);
     await cron();
-    const [jobs, ride] = JSON.parse(calls("api.resend.com")[0][1].body);
+    const [jobs, ride, stay] = JSON.parse(calls("api.resend.com")[0][1].body);
     expect(jobs.html).toContain("/marketplace/jobs/7");
     expect(jobs.html).toContain("Farm &amp; Co");
     expect(ride.html).toContain("Sun, March 14 · 08:30");
+    expect(stay.subject).toBe("A new place to stay: A bed, Nelson");
+    expect(stay.html).toContain("/me/watches");
   });
 
   it("says how many jobs a saved search found", async () => {
