@@ -5,6 +5,7 @@ import { isPair, sendPush, vapidHeader } from "../../api/_push";
 import handler from "../../api/notify";
 import { collectNotificationTexts } from "../../scripts/build/notification-texts.mjs";
 
+const MEMBER = "22222222-2222-4222-8222-222222222222";
 const TOKEN = "11111111-1111-4111-8111-111111111111";
 const item = {
   id: "22222222-2222-4222-8222-222222222222",
@@ -206,14 +207,34 @@ describe("api/notify", () => {
     }
   );
 
+  /** A member, and whether they are blocked. */
+  const signIn = (url: string, blocks: object[] = []) => {
+    const answer =
+      (url.includes("/auth/v1/user") && { id: MEMBER }) ||
+      (url.includes("/account_blocks") && blocks) ||
+      (url.includes("/rest/v1/users") && [{ role: "USER" }]);
+    return answer ? Promise.resolve(Response.json(answer)) : undefined;
+  };
+
+  it("does nothing for a blocked account", async () => {
+    serve([item]);
+    fetchMock.mockImplementation((url: string) => signIn(url, [{ until: null }]));
+    const response = await handler(
+      new Request("https://site.test/api/notify", {
+        method: "POST",
+        headers: { Authorization: "Bearer member" },
+      })
+    );
+    expect(response.status).toBe(401);
+    expect(calls("claim_notifications")).toHaveLength(0);
+  });
+
   it("sends what a member's action caused, and only what is new", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout"] });
     serve([item]);
     const passThrough = fetchMock.getMockImplementation();
     fetchMock.mockImplementation((url: string) =>
-      url.includes("/auth/v1/user")
-        ? Promise.resolve(Response.json({ id: TOKEN }))
-        : passThrough?.(url)
+      signIn(url) ?? passThrough?.(url)
     );
     const answer = handler(
       new Request("https://site.test/api/notify", {

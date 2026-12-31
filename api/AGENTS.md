@@ -11,6 +11,8 @@
 - A public address is a rewrite in `vercel.json`.
 - The service role key passes row level security. Find out who is asking with
   `memberOf` from `api/_member.ts` and check ownership before every read or write.
+  No other file reads the token of a caller. `signedIn` lets a blocked account
+  through and is only for writing to us.
   Never trust an id from the request.
 - Check the method and every input. Use `api/_rate-limit.ts` where anybody can
   call. It counts per instance, so limits that matter belong in the database.

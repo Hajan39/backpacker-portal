@@ -89,3 +89,16 @@ it("does nothing without its settings", async () => {
   expect((await send()).status).toBe(503);
   expect(fetchMock).not.toHaveBeenCalled();
 });
+
+it("lets a blocked account write to us, and refuses a token that is not valid", async () => {
+  submission = { ...submission, user_id: MEMBER };
+  const signed = { Authorization: "Bearer member" };
+  expect((await send(ID, signed)).status).toBe(200);
+  // Whether they are blocked is not even asked.
+  expect(fetchMock.mock.calls.some(([url]) => url.includes("account_blocks"))).toBe(false);
+  fetchMock.mockImplementation(() =>
+    Promise.resolve(new Response("{}", { status: 401 }))
+  );
+  expect((await send(ID, signed)).status).toBe(401);
+  expect((await send(ID, { Authorization: "Basic x" })).status).toBe(401);
+});

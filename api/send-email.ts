@@ -5,6 +5,7 @@ export const config = {
 import { type Mail, mailService, sendMail } from "./_mail.js";
 import { mailAdmin } from "./_mail-admin.js";
 import { mailDocument, mailParagraph } from "./_mail-design.js";
+import { signedIn } from "./_member.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 import { signInMail } from "./_sign-in-mail.js";
 
@@ -23,15 +24,12 @@ import { signInMail } from "./_sign-in-mail.js";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const BEARER_RE = /^Bearer\s+(\S+)$/i;
 const LINE_BREAKS = /[\r\n]+/g;
 const NEWLINE = /\r\n|\r|\n/g;
 const TIMEOUT_MS = 20_000;
 const FRESH_MS = 10 * 60_000;
 const MAX_LINE = 200;
 const MAX_BODY = 5000;
-
-type AuthUser = { id: string; email?: string };
 
 type Env = {
   supabaseUrl: string;
@@ -77,30 +75,16 @@ function json(
   });
 }
 
-/** The signed-in caller, or null for a guest. */
-async function verifyUser(req: Request, env: Env): Promise<AuthUser | null> {
+/** Id of the signed-in caller, or null for a guest. A blocked one may write. */
+async function callerId(req: Request): Promise<string | null> {
   if (!req.headers.has("authorization")) {
     return null;
   }
-  const token = req.headers.get("authorization")?.match(BEARER_RE)?.[1];
-  if (!token) {
+  const caller = await signedIn(req);
+  if (!caller) {
     throw new RequestError(401, "Authentication required");
   }
-  const res = await fetch(`${env.supabaseUrl}/auth/v1/user`, {
-    headers: {
-      apikey: env.serviceRoleKey,
-      Authorization: `Bearer ${token}`,
-    },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!res.ok) {
-    throw new RequestError(401, "Authentication required");
-  }
-  const user = (await res.json()) as AuthUser;
-  if (!(user.id && UUID_RE.test(user.id))) {
-    throw new RequestError(401, "Authentication required");
-  }
-  return user;
+  return caller.id;
 }
 
 /** Read one row by id with the service key. */
@@ -139,7 +123,7 @@ function requireUuid(value: unknown): string {
 
 async function contactMail(
   env: Env,
-  user: AuthUser | null,
+  caller: string | null,
   submissionId: string
 ): Promise<Mail> {
   const submission = await loadRow<{
@@ -155,7 +139,7 @@ async function contactMail(
     submissionId,
     "name,email,subject,message,user_id,created_at"
   );
-  if (submission.user_id !== (user?.id ?? null)) {
+  if (submission.user_id !== caller) {
     throw new RequestError(403, "Not your submission");
   }
   // The form asks right after saving. Later it would only fill our mailbox.
@@ -181,11 +165,11 @@ type Payload = {
 
 function buildMail(
   env: Env,
-  user: AuthUser | null,
+  caller: string | null,
   payload: Payload
 ): Promise<Mail> {
   if (payload.type === "contact") {
-    return contactMail(env, user, requireUuid(payload.submissionId));
+    return contactMail(env, caller, requireUuid(payload.submissionId));
   }
   throw new RequestError(400, "Unknown email type");
 }
@@ -212,7 +196,7 @@ export default async function handler(req: Request): Promise<Response> {
   const env: Env = { supabaseUrl, serviceRoleKey, adminEmail };
 
   try {
-    const user = await verifyUser(req, env);
+    const caller = await callerId(req);
 
     const payload = (await req.json().catch(() => null)) as Payload | null;
     if (!payload) {
@@ -221,9 +205,7 @@ export default async function handler(req: Request): Promise<Response> {
 
     cleanupStore();
     const { allowed, retryAfter } = checkRateLimit(
-      user?.id ??
-        req.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
-        "?",
+      caller ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?",
       "contact"
     );
     if (!allowed) {
@@ -234,7 +216,7 @@ export default async function handler(req: Request): Promise<Response> {
       );
     }
 
-    const mail = await buildMail(env, user, payload);
+    const mail = await buildMail(env, caller, payload);
     if (!(await sendMail(mail))) {
       return json({ ok: false, error: "Failed to send email" }, 500);
     }
