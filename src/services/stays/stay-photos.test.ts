@@ -91,3 +91,40 @@ it("deletes nothing when it cannot read what the offers show", async () => {
   expect(storage.remove).not.toHaveBeenCalled();
   expect(capture).toHaveBeenCalled();
 });
+
+it("reads all pages before it deletes, and deletes in parts", async () => {
+  const names = Array.from({ length: 2001 }, (_, i) => file(`${i}.jpg`, LONG_AGO));
+  storage.list.mockImplementation(
+    (_path: string, { limit, offset }: { limit: number; offset: number }) =>
+      Promise.resolve({ data: names.slice(offset, offset + limit), error: null })
+  );
+  offers.mockResolvedValue({ data: [{ photos: [url("5.jpg")] }], error: null });
+  await tidyStayPhotos("me", [url("2000.jpg")]);
+  const deleted = storage.remove.mock.calls.map(([part]) => part);
+  expect(deleted.map((part) => part.length)).toEqual([1000, 1000]);
+  expect(deleted.flat()).toContain("2000.jpg");
+  expect(deleted.flat()).not.toContain("5.jpg");
+});
+
+it("deletes nothing when a later page cannot be read", async () => {
+  storage.list
+    .mockResolvedValueOnce({
+      data: Array.from({ length: 1000 }, (_, i) => file(`${i}.jpg`, LONG_AGO)),
+      error: null,
+    })
+    .mockResolvedValueOnce({ data: null, error: new Error("down") });
+  offers.mockResolvedValue({ data: [], error: null });
+  await tidyStayPhotos("me", []);
+  expect(storage.remove).not.toHaveBeenCalled();
+  expect(capture).toHaveBeenCalled();
+});
+
+it("deletes nothing when there may be offers it did not read", async () => {
+  storage.list.mockResolvedValue({ data: [file("a.jpg", LONG_AGO)], error: null });
+  offers.mockResolvedValue({
+    data: Array.from({ length: 1000 }, () => ({ photos: [] })),
+    error: null,
+  });
+  await tidyStayPhotos("me", []);
+  expect(storage.remove).not.toHaveBeenCalled();
+});
