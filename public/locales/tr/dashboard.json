@@ -4,6 +4,8 @@
   "showAll": "Tümünü göster",
   "offersMade": "Satıcılara verdiğim teklifler",
   "offerJob": "İş ilanı ver",
+  "newStays": "Yeni konaklama yerleri",
+  "until": "{{date}} tarihine kadar",
   "empty": "Bir işe başvurduğunda, ilan verdiğinde, teklif yaptığında veya gezi planladığında burada görünür.",
   "incomplete": "Bazı bilgilerin yüklenemedi.",
   "todo": {
@@ -18,6 +20,7 @@
     "applicants": "Yeni iş başvuruları",
     "seats": "Koltuk istekleri",
     "ending": "İş ilanının süresi yakında doluyor",
+    "stayEnding": "Konaklama ilanının süresi yakında doluyor",
     "rate": "Nasıl geçtiğini değerlendir"
   }
 }

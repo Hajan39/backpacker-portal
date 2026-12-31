@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import {
   Backpack,
+  Bed,
   Briefcase,
   CalendarClock,
   Car,
@@ -20,6 +21,7 @@ import {
 import { type ReactNode, Suspense, useLayoutEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { StatusText } from "@/components/rentals/rental-ui";
+import { isOnSite } from "@/components/stays/stay-parts";
 import { Button } from "@/components/ui/button";
 import Skeleton from "@/components/ui/skeleton";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -28,6 +30,7 @@ import { useIsPhone } from "@/hooks/use-is-phone";
 import { localToday } from "@/services/rentals/rental-days";
 import {
   loadOverviewData,
+  type OverviewData,
   type Things,
   type Todo,
   type TodoKind,
@@ -36,6 +39,7 @@ import {
 } from "@/services/user/member-overview";
 import { isFeatureEnabled } from "@/settings/features";
 import { removeBootScreen } from "@/utils/boot-screen";
+import { countryName } from "@/utils/country-names";
 import { formatPrice } from "@/utils/currency";
 import { isJobExpired } from "@/utils/job-expiry";
 import { formatDay, formatShortDay } from "@/utils/local-date";
@@ -49,6 +53,7 @@ const TODO_ICONS: Record<TodoKind | "messages", LucideIcon> = {
   applicants: FileText,
   seats: Users,
   ending: CalendarClock,
+  stayEnding: CalendarClock,
   rate: Star,
 };
 const TODOS_SHOWN = 6;
@@ -191,7 +196,7 @@ function Card({ id, Icon, title, total, to, search, items }: Group) {
 
 /** What there is of each kind, in words; kinds without anything left out. */
 function useGroups(things: Things): Group[] {
-  const { t, i18n } = useTranslation(["translation", "rides"]);
+  const { t, i18n } = useTranslation(["translation", "rides", "stays"]);
   const phone = useIsPhone();
   const language = i18n.resolvedLanguage;
   const day = (value: string) =>
@@ -224,8 +229,25 @@ function useGroups(things: Things): Group[] {
       ? t("jobs.my.expired", { date })
       : t("jobs.my.validUntil", { date });
   };
-  const { applications, jobs, listings, offersMade, rentals, rides, plans } =
-    things;
+  const stayNote = (stay: Things["stays"]["shown"][number]) => {
+    const date = day(stay.listed_until);
+    if (isOnSite(stay)) {
+      return phone
+        ? t("dashboard:until", { date })
+        : t("stays:listedUntil", { date });
+    }
+    return phone ? answer("expired") : t("stays:ended");
+  };
+  const {
+    applications,
+    jobs,
+    listings,
+    offersMade,
+    rentals,
+    rides,
+    stays,
+    plans,
+  } = things;
   const groups: Group[] = [
     {
       id: "applications",
@@ -326,6 +348,23 @@ function useGroups(things: Things): Group[] {
       })),
     },
     {
+      id: "stays",
+      Icon: Bed,
+      title: t("areaLinks.stays"),
+      total: stays.total,
+      // The list starts with what others offer.
+      to:
+        phone && stays.total === 1
+          ? (`/stays/${stays.shown[0].id}` as "/stays")
+          : "/stays",
+      items: stays.shown.map((stay) => ({
+        key: stay.id,
+        href: `/stays/${stay.id}`,
+        title: stay.title,
+        note: stayNote(stay),
+      })),
+    },
+    {
       id: "plans",
       Icon: MapIcon,
       title: t("navigation.myTravelPlans"),
@@ -362,6 +401,59 @@ function Mine({ things }: { things: Things }) {
   );
 }
 
+/** What other members offered last. */
+function NewStays({ stays }: { stays: OverviewData["newStays"] }) {
+  const { t, i18n } = useTranslation(["dashboard", "stays"]);
+  return (
+    <section aria-labelledby="board-stays" data-testid="new-stays">
+      <div className="mb-1 flex items-center justify-between gap-3">
+        <h2
+          className="font-semibold text-base text-foreground sm:text-lg"
+          id="board-stays"
+        >
+          {t("newStays")}
+        </h2>
+        <Link
+          className="inline-flex min-h-11 items-center font-medium text-primary text-sm underline underline-offset-2"
+          to="/stays"
+        >
+          {t("stays:all")}
+        </Link>
+      </div>
+      <ul className={LIST_CLASS}>
+        {stays.map(({ id, kind, title, town, country_code }) => (
+          <li key={id}>
+            <Link
+              className={ROW_CLASS}
+              params={{ stayId: id }}
+              to="/stays/$stayId"
+            >
+              <Bed
+                aria-hidden="true"
+                className="size-5 shrink-0 text-primary"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-medium text-foreground">
+                  {title}
+                </span>
+                <span className="block truncate text-muted-foreground text-sm">
+                  {t(kind === "work" ? "stays:kinds.work" : "stays:kinds.free")}
+                  {" · "}
+                  {town}, {countryName(country_code, i18n.resolvedLanguage)}
+                </span>
+              </span>
+              <ChevronRight
+                aria-hidden="true"
+                className="size-5 shrink-0 text-muted-foreground"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 const Waiting = () => (
   <div aria-hidden="true" className="space-y-4">
     <Skeleton className="h-28 w-full rounded-2xl" />
@@ -385,6 +477,7 @@ function Board() {
       loadOverviewData(me as string, today, {
         rentals: isFeatureEnabled("rentals"),
         rides: isFeatureEnabled("rides"),
+        stays: isFeatureEnabled("stays"),
       }),
     enabled: isSessionReady && Boolean(me),
     // Things change on other pages; what was here before stays until it loads.
@@ -474,6 +567,9 @@ function Board() {
           <Link to="/me/travel/create">{t("start:plan")}</Link>
         </Button>
       </div>
+      {data && data.data.newStays.length > 0 && (
+        <NewStays stays={data.data.newStays} />
+      )}
     </div>
   );
 }
