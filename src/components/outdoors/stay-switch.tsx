@@ -3,9 +3,10 @@ import { Bed, Tent } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Segmented, SegmentedItem } from "@/components/ui/segmented";
 
+// The map first: the menus open it.
 const LISTS = [
-  { to: "/stays", icon: Bed, label: "switchBeds" },
   { to: "/stays/outdoors", icon: Tent, label: "switchOut" },
+  { to: "/stays", icon: Bed, label: "switchBeds" },
 ] as const;
 
 /** Between places offered by people and those under the sky. */

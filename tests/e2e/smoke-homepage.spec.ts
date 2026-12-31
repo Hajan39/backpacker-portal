@@ -16,7 +16,7 @@ test("the home page leads to every part of the portal", async ({ page }) => {
   expect(addresses).toEqual([
     ...["/marketplace/jobs", "/employers", "/me/watches"],
     ...["/marketplace/listings", "/marketplace/rentals", "/tools/car-sale"],
-    ...["/travel", "/nearby", "/rides", "/stays", "/travel-logs", "/safety"],
+    ...["/travel", "/nearby", "/rides", "/stays/outdoors", "/travel-logs", "/safety"],
     ...["/guides", "/questions", "/tools/budget", "/tools/checklist"],
   ]);
 });
@@ -24,7 +24,7 @@ test("the home page leads to every part of the portal", async ({ page }) => {
 for (const [address, tab, links] of [
   ["/marketplace/jobs", "Jobs", ["/employers", "/me/watches"]],
   ["/marketplace/listings", "Market", ["/marketplace/rentals", "/tools/car-sale"]],
-  ["/travel", "Trips", ["/nearby", "/rides", "/stays", "/travel-logs", "/safety"]],
+  ["/travel", "Trips", ["/nearby", "/rides", "/stays/outdoors", "/travel-logs", "/safety"]],
   ["/guides", "Guides", ["/questions", "/tools/budget", "/tools/checklist"]],
 ] as const) {
   test(`${tab} lead to what belongs to them`, async ({ page }) => {
@@ -171,6 +171,7 @@ for (const [width, opener] of [
 ] as const) {
   test(`the menu leads to places to stay at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
+    await page.route("**/tile.openstreetmap.org/**", (route) => route.abort());
     await page.goto("/");
     const header = page.locator("header");
     await header.getByRole("button", { name: opener, exact: true }).click();
@@ -178,7 +179,8 @@ for (const [width, opener] of [
       .getByRole("dialog")
       .getByRole("link", { name: "Places to stay" })
       .click();
-    await expect(page).toHaveURL(/\/stays$/);
+    // The map: it has places everywhere, the list of beds is short so far.
+    await expect(page).toHaveURL(/\/stays\/outdoors$/);
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 }

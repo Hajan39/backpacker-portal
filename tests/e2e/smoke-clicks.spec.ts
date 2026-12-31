@@ -333,8 +333,10 @@ test("a guest who wants to write is asked to sign in", async ({ page }) => {
 
 test("the parts of an area fit a small phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
+  await page.route("**/tile.openstreetmap.org/**", (route) => route.abort());
   for (const [language, address] of [
-    ["de", "/stays"],
+    // Where the tab of places to stay leads: the map.
+    ["de", "/stays/outdoors"],
     ["cs", "/travel"],
     ["pl", "/safety"],
     ["ru", "/rides"],
