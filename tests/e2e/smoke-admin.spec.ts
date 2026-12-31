@@ -444,11 +444,9 @@ test("a block that comes with the new profile is shown at once", async ({
     }
     return route.fallback();
   });
-  // The first question is asked too early and answered too late.
-  let early = true;
+  // A question before the profile exists would get this answer, and late.
   await page.route("**/rest/v1/account_blocks?*", async (route) => {
-    if (early) {
-      early = false;
+    if (!exists) {
       await profile;
       await new Promise((resolve) => setTimeout(resolve, 1000));
       return route.fulfill({ json: [] }).catch(() => undefined);
