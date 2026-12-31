@@ -19,6 +19,7 @@
     "api/**/*.ts",
     "middleware.ts",
     "server/**/*.ts",
+    "src/types/outdoors.ts",
     "src/services/admin/setup-state.ts",
     "src/services/admin/mail-types.ts"
   ]

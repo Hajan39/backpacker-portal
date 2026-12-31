@@ -320,6 +320,8 @@ test("a member asks to be told about new places", async ({ page }) => {
       category: null,
     }),
   ]);
+  // From the top: what is half under the header would count as too small.
+  await page.evaluate(() => window.scrollTo(0, 0));
   expect(await problems(page)).toEqual([]);
 
   // The same can be written by hand among the saved searches.

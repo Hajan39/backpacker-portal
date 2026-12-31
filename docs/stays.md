@@ -43,6 +43,25 @@ In New Zealand and Australia a bed and food for work can make somebody an employ
 who needs a visa for work and at least the minimum wage. The page and the form say
 so and link the official rules (`RULES` in `src/components/stays/stay-parts.tsx`).
 
+## Sleeping outdoors
+
+`/stays/outdoors` is a map of campsites, places for a car or van, shelters, huts
+and hostels, and on request water, showers and toilets. All of it comes from
+OpenStreetMap. Nothing is kept in our database.
+
+- `api/_outdoors.ts` asks the public Overpass server for whole squares of one
+  degree (water a quarter). `api/newsletter.ts` answers `/api/outdoors` with it,
+  because the number of functions is limited. A square is kept for a week, and
+  only one question runs at a time: the public server is shared and allows about
+  10,000 a day. A visitor may ask for 30 squares a minute.
+- Overpass learns the square and the address of our server, nothing about the
+  visitor. "Around me" uses the position only in the browser. It then stands in the
+  address of the page, which the statistics cut off.
+- A mark never means that sleeping is allowed. The page says so and links the
+  official rules (`RULES` in `src/components/outdoors/outdoor-place.tsx`). Do not
+  add a sentence about what a country allows.
+- A fact is shown only when somebody wrote it down. Silence is not a "no".
+
 ## Not here yet
 
 Places for money. In the EU, platforms where guests book short stays have duties

@@ -252,6 +252,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/stays/outdoors",
+      "destination": "/pages/stays-outdoors.html"
+    },
+    {
       "source": "/saved",
       "destination": "/app.html"
     },
@@ -270,6 +274,10 @@
     {
       "source": "/api/boost",
       "destination": "/api/newsletter?do=boost"
+    },
+    {
+      "source": "/api/outdoors",
+      "destination": "/api/newsletter?do=outdoors"
     },
     {
       "source": "/me/boost/job/:id",
@@ -564,7 +572,7 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
-      "source": "/stays/:stayId",
+      "source": "/stays/:stayId([0-9a-f-]+|new)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
