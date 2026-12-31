@@ -217,6 +217,12 @@ test("both kinds of places to stay lead to each other", async ({ page }) => {
   ).toBeLessThanOrEqual(0);
   await page.getByRole("link", { name: "With people" }).click();
   await expect(page).toHaveURL(/\/stays$/);
+  // The tab stays marked on the list of beds, and leads back to the map.
+  const tab = page.getByTestId("area-tabs").getByRole("link", { name: "Stays" });
+  await expect(tab).toHaveAttribute("aria-current", "page");
+  await tab.click();
+  await expect(page).toHaveURL(/\/stays\/outdoors$/);
+  await page.getByRole("link", { name: "With people" }).click();
   await page.getByRole("link", { name: "Outdoors", exact: true }).click();
   await expect(page).toHaveURL(/\/stays\/outdoors$/);
 });

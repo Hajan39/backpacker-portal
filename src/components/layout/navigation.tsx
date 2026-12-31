@@ -9,10 +9,12 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { isFeatureEnabled } from "@/settings/features";
+import { isFeatureEnabled, startOf } from "@/settings/features";
 import { canAccessCommunity } from "@/utils/auth-utils";
 import { useMainAreas } from "./main-areas";
 
+// The registry lists only pages that exist.
+const STAYS = startOf("stays") as "/stays";
 const LINK_CLASS =
   "whitespace-nowrap rounded-lg px-2 py-2 text-sm transition-colors xl:px-3";
 const ACTIVE_CLASS = "bg-muted font-medium text-foreground";
@@ -32,7 +34,7 @@ const Navigation: React.FC<NavigationProps> = ({ className = "" }) => {
   const main = useMainAreas();
   const more = [
     ...(isFeatureEnabled("stays")
-      ? [{ to: "/stays", label: t("areaLinks.stays") }]
+      ? [{ to: STAYS, label: t("areaLinks.stays") }]
       : []),
     // Members have the same jobs under Favorites in their own menu.
     ...(currentUser

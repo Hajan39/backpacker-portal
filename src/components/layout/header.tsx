@@ -28,7 +28,7 @@ import { useMergeGuestSavedJobs } from "@/hooks/use-favorites";
 import { useLeaveMemberPage } from "@/hooks/use-leave-member-page";
 import { cn } from "@/lib/utils";
 import { useInstallState } from "@/services/notifications/app-install";
-import { isFeatureEnabled } from "@/settings/features";
+import { isFeatureEnabled, startOf } from "@/settings/features";
 import { canAccessMessenger } from "@/utils/auth-utils";
 import { getUserDisplayName } from "@/utils/user-utils";
 import { AuthDialog } from "./auth-dialog";
@@ -47,6 +47,8 @@ const nameOfLanguage = (code: string) =>
   languages.find((language) => language.code === code)?.nativeName ??
   code.toUpperCase();
 
+// The registry lists only pages that exist.
+const STAYS = startOf("stays") as "/stays";
 const MENU_LINK_CLASS =
   "flex min-h-12 items-center gap-3 rounded-lg px-3 font-medium text-foreground hover:bg-muted";
 
@@ -347,7 +349,7 @@ const Header: React.FC = () => {
           ))}
           {isAuthenticated && <hr className="my-2 border-border" />}
           {isFeatureEnabled("stays") && (
-            <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/stays">
+            <Link className={MENU_LINK_CLASS} onClick={closeMenu} to={STAYS}>
               <Bed
                 aria-hidden="true"
                 className="size-5 text-muted-foreground"
