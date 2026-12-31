@@ -141,8 +141,9 @@ export function pinsFor<Place extends OutdoorPlace & { spot?: unknown }>(
     (id === chosen && CHOSEN) || (spot ? MEMBERS : SURE[kind]);
   const drawn = new Map<string, { x: number; y: number }[]>();
   const around = [-1, 0, 1];
-  return places
-    .toSorted((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id))
+  // Copied and sorted the old way: phones on the road are not the newest.
+  return [...places]
+    .sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id))
     .filter((place) => {
       const pin = drawnAt(place, zoom);
       const column = Math.floor(pin.x / APART);
