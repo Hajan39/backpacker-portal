@@ -1,4 +1,10 @@
-import { Image as ImageIcon, Plus, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Image as ImageIcon,
+  Plus,
+  X,
+} from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -25,60 +31,54 @@ function previewOf(file: File): string {
   return url;
 }
 
-type ImageSource = {
-  type: "url" | "file";
-  url: string;
-};
+const addressOf = (photo: Photo) =>
+  typeof photo === "string" ? photo : previewOf(photo);
 
-type ImageGalleryUploadProps = {
-  images: string[]; // URLs from existing data
-  files?: File[]; // New files to upload
-  onChange: (urls: string[], files: File[]) => void;
+/** A photo that is stored, by its address, or one that was just chosen. */
+export type Photo = string | File;
+
+type PhotoGalleryProps = {
+  photos: Photo[];
+  onChange: (photos: Photo[]) => void;
   maxImages?: number;
+  /** Buttons that change the order. */
+  sortable?: boolean;
   className?: string;
 };
 
-export function ImageGalleryUpload({
-  images,
-  files = [],
+export function PhotoGallery({
+  photos,
   onChange,
   maxImages = 10,
+  sortable = false,
   className,
-}: ImageGalleryUploadProps) {
+}: PhotoGalleryProps) {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Combine existing images and new files
-  const allImages: ImageSource[] = [
-    ...images.map((url) => ({ type: "url" as const, url })),
-    ...files.map((file) => ({
-      type: "file" as const,
-      url: previewOf(file),
-    })),
-  ];
-
-  const handleAddImages = (newFiles: File[]) => {
-    const remainingSlots = maxImages - allImages.length;
-    onChange(images, [...files, ...newFiles.slice(0, remainingSlots)]);
+  const handleRemove = (index: number) => {
+    onChange(photos.filter((_, i) => i !== index));
   };
 
-  const handleRemove = (index: number) => {
-    onChange(
-      images.filter((_, i) => i !== index),
-      files.filter((_, i) => i !== index - images.length)
-    );
+  const handleMove = (index: number, to: number) => {
+    const photo = photos[index];
+    // At either end the button stays, so that the keyboard does not lose it.
+    if (photo && to >= 0 && to < photos.length) {
+      const others = photos.filter((_, i) => i !== index);
+      onChange([...others.slice(0, to), photo, ...others.slice(to)]);
+    }
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFiles = Array.from(e.target.files || []);
-    handleAddImages(selectedFiles);
+    onChange([...photos, ...selectedFiles].slice(0, maxImages));
     // Reset input so same file can be selected again
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
   };
 
-  const canAddMore = allImages.length < maxImages;
+  const canAddMore = photos.length < maxImages;
 
   return (
     <div className={cn("space-y-3", className)}>
@@ -92,14 +92,22 @@ export function ImageGalleryUpload({
         type="file"
       />
 
-      {allImages.length > 0 ? (
+      {photos.length > 0 ? (
         <div className="relative">
           <Carousel className="w-full">
-            <CarouselContent className="-ml-2 md:-ml-4">
-              {allImages.map((image, index) => (
+            <CarouselContent
+              className={cn(
+                "-ml-2 md:-ml-4",
+                // All in sight while they are put in order.
+                sortable && "flex-wrap gap-y-2"
+              )}
+            >
+              {photos.map((photo, index) => (
                 <CarouselItem
                   className="basis-auto pl-2 md:pl-4"
-                  key={`${image.type}-${image.url}-${index}`}
+                  key={
+                    sortable ? addressOf(photo) : `${addressOf(photo)}-${index}`
+                  }
                 >
                   <div className="relative">
                     <div className="relative h-32 w-32 overflow-hidden rounded-lg border-2 border-border bg-muted">
@@ -109,7 +117,7 @@ export function ImageGalleryUpload({
                         })}
                         className="h-full w-full object-cover"
                         height={128}
-                        src={image.url}
+                        src={addressOf(photo)}
                         width={128}
                       />
                       <Button
@@ -124,6 +132,34 @@ export function ImageGalleryUpload({
                       </Button>
                     </div>
                   </div>
+                  {sortable && photos.length > 1 && (
+                    <div className="flex justify-between">
+                      <Button
+                        aria-disabled={index === 0}
+                        aria-label={t("ui.image.earlier", {
+                          number: index + 1,
+                        })}
+                        className="aria-disabled:opacity-50"
+                        onClick={() => handleMove(index, index - 1)}
+                        size="icon"
+                        type="button"
+                        variant="ghost"
+                      >
+                        <ArrowLeft aria-hidden="true" className="size-5" />
+                      </Button>
+                      <Button
+                        aria-disabled={index === photos.length - 1}
+                        aria-label={t("ui.image.later", { number: index + 1 })}
+                        className="aria-disabled:opacity-50"
+                        onClick={() => handleMove(index, index + 1)}
+                        size="icon"
+                        type="button"
+                        variant="ghost"
+                      >
+                        <ArrowRight aria-hidden="true" className="size-5" />
+                      </Button>
+                    </div>
+                  )}
                 </CarouselItem>
               ))}
 
@@ -142,7 +178,7 @@ export function ImageGalleryUpload({
                 </CarouselItem>
               )}
             </CarouselContent>
-            {allImages.length > 1 && (
+            {!sortable && photos.length > 1 && (
               <>
                 <CarouselPrevious className="-left-12" />
                 <CarouselNext className="-right-12" />
@@ -163,5 +199,34 @@ export function ImageGalleryUpload({
         </button>
       )}
     </div>
+  );
+}
+
+type ImageGalleryUploadProps = {
+  images: string[]; // URLs from existing data
+  files?: File[]; // New files to upload
+  onChange: (urls: string[], files: File[]) => void;
+  maxImages?: number;
+  className?: string;
+};
+
+/** For forms that keep what is stored and what is new apart. */
+export function ImageGalleryUpload({
+  images,
+  files = [],
+  onChange,
+  ...more
+}: ImageGalleryUploadProps) {
+  return (
+    <PhotoGallery
+      {...more}
+      onChange={(photos) =>
+        onChange(
+          photos.filter((photo) => typeof photo === "string"),
+          photos.filter((photo) => typeof photo !== "string")
+        )
+      }
+      photos={[...images, ...files]}
+    />
   );
 }

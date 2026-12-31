@@ -39,6 +39,8 @@
     "town": "Town",
     "townHint": "Only the town. Send the address in a message.",
     "description": "Description",
+    "photos": "Photos",
+    "photosHint": "{{most}} at most. The first one is shown in the list. Do not photograph the house number or a street sign.",
     "perks": "What is included",
     "tasks": "What the work is",
     "hours": "Hours a week",
@@ -74,6 +76,8 @@
   "errors": {
     "stay_date": "The offer cannot be over already, and it has to start within a year.",
     "stay_limit": "You can have five offers on the site at once. Take one off first.",
+    "bad_photo": "One of the photos is no longer here. Remove it and add it again.",
+    "upload": "The photos could not be uploaded. Please try again.",
     "generic": "That did not work. Please try again."
   },
   "problems": {

@@ -4,6 +4,8 @@
   "showAll": "Tout afficher",
   "offersMade": "Mes offres aux vendeurs",
   "offerJob": "Proposer un emploi",
+  "newStays": "Nouveaux hébergements",
+  "until": "jusqu'au {{date}}",
   "empty": "Dès que tu postules, publies une annonce, fais une offre ou prépares un voyage, tu le verras ici.",
   "incomplete": "Certains de tes éléments n'ont pas pu être chargés.",
   "todo": {
@@ -18,6 +20,7 @@
     "applicants": "Nouvelles candidatures",
     "seats": "Demandes de place",
     "ending": "Ton offre d'emploi expire bientôt",
+    "stayEnding": "Ton offre d'hébergement expire bientôt",
     "rate": "Note comment cela s'est passé"
   }
 }

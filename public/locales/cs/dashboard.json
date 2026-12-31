@@ -4,6 +4,8 @@
   "showAll": "Zobrazit vše",
   "offersMade": "Moje nabídky prodejcům",
   "offerJob": "Nabídnout práci",
+  "newStays": "Nová místa k přespání",
+  "until": "do {{date}}",
   "empty": "Jakmile se přihlásíte na práci, přidáte inzerát, pošlete nabídku nebo naplánujete cestu, uvidíte to tady.",
   "incomplete": "Některé vaše věci se nepodařilo načíst.",
   "todo": {
@@ -18,6 +20,7 @@
     "applicants": "Nové přihlášky na práci",
     "seats": "Žádosti o místo v autě",
     "ending": "Pracovní nabídka brzy vyprší",
+    "stayEnding": "Nabídka ubytování brzy vyprší",
     "rate": "Ohodnoťte, jak to proběhlo"
   }
 }

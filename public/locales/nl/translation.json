@@ -1493,7 +1493,9 @@
     },
     "image": {
       "add": "Afbeelding toevoegen",
-      "preview": "Voorbeeld {{number}}"
+      "preview": "Voorbeeld {{number}}",
+      "earlier": "Foto {{number}} naar voren",
+      "later": "Foto {{number}} naar achteren"
     }
   },
   "user": {

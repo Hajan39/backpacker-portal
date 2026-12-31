@@ -1492,7 +1492,9 @@
     },
     "image": {
       "add": "Thêm ảnh",
-      "preview": "Xem trước {{number}}"
+      "preview": "Xem trước {{number}}",
+      "earlier": "Đưa ảnh {{number}} lên trước",
+      "later": "Đưa ảnh {{number}} ra sau"
     }
   },
   "user": {

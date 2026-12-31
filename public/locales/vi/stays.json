@@ -39,6 +39,8 @@
     "town": "Thành phố",
     "townHint": "Chỉ ghi thành phố. Gửi địa chỉ qua tin nhắn.",
     "description": "Mô tả",
+    "photos": "Ảnh",
+    "photosHint": "Tối đa {{most}} ảnh. Ảnh đầu tiên hiện trong danh sách. Đừng chụp số nhà hoặc biển tên đường.",
     "perks": "Bao gồm những gì",
     "tasks": "Công việc là gì",
     "hours": "Số giờ mỗi tuần",
@@ -74,6 +76,8 @@
   "errors": {
     "stay_date": "Tin không được hết hạn từ trước và phải bắt đầu trong vòng một năm.",
     "stay_limit": "Bạn có thể có năm tin cùng lúc. Hãy gỡ một tin trước.",
+    "bad_photo": "Một ảnh không còn ở đây. Hãy xóa rồi thêm lại.",
+    "upload": "Không tải được ảnh lên. Vui lòng thử lại.",
     "generic": "Không thành công. Vui lòng thử lại."
   },
   "problems": {

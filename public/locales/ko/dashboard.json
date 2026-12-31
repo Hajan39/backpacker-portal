@@ -4,6 +4,8 @@
   "showAll": "모두 보기",
   "offersMade": "내가 보낸 구매 제안",
   "offerJob": "일자리 등록",
+  "newStays": "새 숙소",
+  "until": "{{date}}까지",
   "empty": "일자리 지원, 판매 글, 구매 제안, 여행 계획이 생기면 여기에 표시됩니다.",
   "incomplete": "일부 항목을 불러오지 못했습니다.",
   "todo": {
@@ -18,6 +20,7 @@
     "applicants": "새 지원서",
     "seats": "좌석 요청",
     "ending": "채용 공고가 곧 만료됩니다",
+    "stayEnding": "숙소 글이 곧 만료됩니다",
     "rate": "거래를 평가해 주세요"
   }
 }

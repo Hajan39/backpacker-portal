@@ -4,6 +4,8 @@
   "showAll": "Alles tonen",
   "offersMade": "Mijn biedingen",
   "offerJob": "Werk aanbieden",
+  "newStays": "Nieuwe slaapplekken",
+  "until": "tot {{date}}",
   "empty": "Zodra je solliciteert, iets te koop zet, een bod doet of een reis plant, zie je het hier.",
   "incomplete": "Sommige van je gegevens konden niet worden geladen.",
   "todo": {
@@ -18,6 +20,7 @@
     "applicants": "Nieuwe sollicitaties",
     "seats": "Aanvragen voor een plek",
     "ending": "Je vacature verloopt binnenkort",
+    "stayEnding": "Je aanbod van een slaapplek verloopt binnenkort",
     "rate": "Beoordeel hoe het ging"
   }
 }

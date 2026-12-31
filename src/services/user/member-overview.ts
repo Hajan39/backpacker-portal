@@ -5,12 +5,14 @@ import {
   type Rental,
 } from "@/services/rentals/rentals-service";
 import { dealsToRate } from "@/services/reviews/deals-to-rate";
+import { newestStays } from "@/services/stays/stays-service";
 import { supabase } from "@/settings/supabase";
+import { earliestToday } from "@/utils/local-date";
 
 /*
  * What a member sees on the home page: what waits for them and what they have
- * here. Every query asks only for the member's own rows; row level security
- * would let administrators read more.
+ * here, and the newest places to stay of others. Every other query asks only for
+ * the member's own rows; row level security would let administrators read more.
  */
 
 const MAX_ROWS = 100;
@@ -150,6 +152,18 @@ const seatRequests = (me: string, today: string) =>
       .limit(MAX_ROWS)
   );
 
+/** Like jobs: what was taken off the site is left out, what ran out is not. */
+const stays = (me: string) =>
+  rows(
+    supabase
+      .from("stay_offers")
+      .select("id, title, listed_until, ended_at")
+      .eq("owner_id", me)
+      .is("ended_at", null)
+      .order("listed_until", { ascending: false })
+      .limit(MAX_ROWS)
+  );
+
 const PLAN = "id, title, start_date, end_date";
 
 async function plans(me: string) {
@@ -200,12 +214,19 @@ export type OverviewData = {
   ridesOffered: Awaited<ReturnType<typeof ridesOffered>>;
   seatsAsked: Awaited<ReturnType<typeof seatsAsked>>;
   seatRequests: Awaited<ReturnType<typeof seatRequests>>;
+  stays: Awaited<ReturnType<typeof stays>>;
+  /** Of other members. */
+  newStays: Awaited<ReturnType<typeof newestStays>>;
   plans: Awaited<ReturnType<typeof plans>>;
   /** Null when it is not known what has been rated. */
   ratings: Awaited<ReturnType<typeof ratings>> | null;
 };
 
-export type OverviewParts = { rentals: boolean; rides: boolean };
+export type OverviewParts = {
+  rentals: boolean;
+  rides: boolean;
+  stays: boolean;
+};
 
 /** One part that does not load must not hide the others. */
 export async function loadOverviewData(
@@ -236,6 +257,8 @@ export async function loadOverviewData(
     rideRows,
     askedRows,
     requestRows,
+    stayRows,
+    newStayRows,
     planRows,
     ratingRows,
   ] = await Promise.all([
@@ -250,6 +273,8 @@ export async function loadOverviewData(
     part(parts.rides ? ridesOffered(me, today) : none, []),
     part(parts.rides ? seatsAsked(me, today) : none, []),
     part(parts.rides ? seatRequests(me, today) : none, []),
+    part(parts.stays ? stays(me) : none, []),
+    part(parts.stays ? newestStays(me, earliestToday()) : none, []),
     part(plans(me), []),
     part(ratings(me), null),
   ]);
@@ -266,6 +291,8 @@ export async function loadOverviewData(
       ridesOffered: rideRows,
       seatsAsked: askedRows,
       seatRequests: requestRows,
+      stays: stayRows,
+      newStays: newStayRows,
       plans: planRows,
       ratings: ratingRows,
     },
@@ -281,6 +308,7 @@ export type TodoKind =
   | "applicants"
   | "seats"
   | "ending"
+  | "stayEnding"
   | "rate";
 
 export type Todo = {
@@ -394,6 +422,16 @@ export function todosOf(
         count: 1,
         href: "/me/jobs",
       })),
+    ...data.stays
+      .filter(
+        ({ listed_until }) => listed_until >= today && listed_until <= soon
+      )
+      .map((stay) => ({
+        kind: "stayEnding" as const,
+        title: stay.title,
+        count: 1,
+        href: `/stays/${stay.id}`,
+      })),
     ...(deals > 0
       ? [{ kind: "rate" as const, count: deals, href: "/me/listings" }]
       : []),
@@ -407,6 +445,7 @@ export type Things = {
     | "listings"
     | "offersMade"
     | "rentals"
+    | "stays"
     | "plans"]: { total: number; shown: OverviewData[K] };
 } & {
   rides: { total: number; shown: { ride: Ride; status: string | null }[] };
@@ -440,6 +479,7 @@ export function thingsOf(data: OverviewData, today: string): Things {
     offersMade: few(data.offersMade),
     rentals: few(data.rentals.filter(isOpen)),
     rides: few(rides),
+    stays: few(data.stays),
     plans: few(ahead),
   };
 }

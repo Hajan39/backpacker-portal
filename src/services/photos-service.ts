@@ -4,6 +4,7 @@ import { supabase } from "@/settings/supabase";
 export const PHOTO_TYPES = "image/jpeg,image/png,image/webp,image/gif";
 
 const BUCKET = "profiles";
+export const STAY_BUCKET = "stays";
 const MAX_SIDE = 1600;
 const QUALITY = 0.82;
 
@@ -39,10 +40,9 @@ export async function redraw(file: File): Promise<Blob> {
 }
 
 /** Stores a photo and returns its public address. */
-export async function uploadPhoto(file: File, userId: string): Promise<string> {
+async function store(file: File, into: string, path: string): Promise<string> {
   const photo = await redraw(file);
-  const path = `${userId}/${crypto.randomUUID()}.jpg`;
-  const bucket = supabase.storage.from(BUCKET);
+  const bucket = supabase.storage.from(into);
   const { error } = await bucket.upload(path, photo, {
     cacheControl: "31536000",
     contentType: "image/jpeg",
@@ -52,6 +52,13 @@ export async function uploadPhoto(file: File, userId: string): Promise<string> {
   }
   return bucket.getPublicUrl(path).data.publicUrl;
 }
+
+export const uploadPhoto = (file: File, userId: string): Promise<string> =>
+  store(file, BUCKET, `${userId}/${crypto.randomUUID()}.jpg`);
+
+/** The address does not say whose it is: guests may not learn that of a place. */
+export const uploadStayPhoto = (file: File): Promise<string> =>
+  store(file, STAY_BUCKET, `${crypto.randomUUID()}.jpg`);
 
 /** All or nothing, so that no photo goes missing without a word. */
 export function uploadPhotos(files: File[], userId: string): Promise<string[]> {
