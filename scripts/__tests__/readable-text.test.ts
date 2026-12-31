@@ -49,6 +49,16 @@ describe("readableText", () => {
   });
 });
 
+it("leaves no tag that is put together from the rest of others", () => {
+  for (const html of [
+    "<p>a</p><scr<script>x</script>ipt>b</p>",
+    "<p>a</p><im<b>g src=x>b",
+    "<<b>script>a<<b>/script>b",
+  ]) {
+    expect(readableText(html)).not.toMatch(/<\/?[a-z][^>]*>/i);
+  }
+});
+
 describe("adverts of Remote OK", () => {
   it("are stored as text", () => {
     expect(advert(HTML)).toMatchObject({

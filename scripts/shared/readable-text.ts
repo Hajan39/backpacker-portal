@@ -62,15 +62,25 @@ function character(
     : entity;
 }
 
+/** Again until none is left: what remains around one may form another. */
+function removeAll(text: string, pattern: RegExp): string {
+  let before: string;
+  let after = text;
+  do {
+    before = after;
+    after = before.replace(pattern, "");
+  } while (after !== before);
+  return after;
+}
+
 function withoutTags(html: string): string {
-  return html
-    .replace(HIDDEN, " ")
+  const lines = removeAll(html, HIDDEN)
     .replace(CUT_TAG, "")
     .replace(SPACE, " ")
     .replace(ITEM, "\n• ")
     .replace(BREAK, "\n")
-    .replace(BLOCK, "\n\n")
-    .replace(TAG, "");
+    .replace(BLOCK, "\n\n");
+  return removeAll(lines, TAG);
 }
 
 function tidy(text: string): string {
