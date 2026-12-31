@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Copy, Globe, Navigation, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -5,9 +6,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useCopy } from "@/hooks/use-copy";
+import type { MapPlace } from "@/services/outdoors/spots-service";
 import type { OutdoorPlace } from "@/types/outdoors";
 import { countryName } from "@/utils/country-names";
 import { KIND_ICONS } from "./kinds";
+import { SpotDetails } from "./spot-details";
 
 const DIGITS = 5;
 const OSM_TYPES: Record<string, string> = {
@@ -44,8 +47,9 @@ export function OutdoorPlaceCard({
   place,
   onClose,
 }: {
-  place: OutdoorPlace;
-  onClose: () => void;
+  place: MapPlace;
+  /** Without it the place is the whole page, and its heading is above. */
+  onClose?: () => void;
 }) {
   const { t } = useTranslation("outdoors");
   const { copied, copy } = useCopy();
@@ -54,8 +58,10 @@ export function OutdoorPlaceCard({
   const position = `${place.lat.toFixed(DIGITS)}, ${place.lng.toFixed(DIGITS)}`;
   // biome-ignore lint/correctness/useExhaustiveDependencies: moves with every other place
   useEffect(() => {
-    heading.current?.focus({ preventScroll: true });
-    heading.current?.scrollIntoView({ block: "nearest" });
+    if (onClose) {
+      heading.current?.focus({ preventScroll: true });
+      heading.current?.scrollIntoView({ block: "nearest" });
+    }
   }, [place.id]);
   return (
     <Card className="gap-3 px-4 sm:px-6" data-testid="outdoor-place">
@@ -67,24 +73,36 @@ export function OutdoorPlaceCard({
             ref={heading}
             tabIndex={-1}
           >
-            {place.name ?? t(`kinds.${place.kind}`)}
+            {place.spot && onClose ? (
+              <Link
+                className={LINK}
+                params={{ spotId: place.id }}
+                to="/stays/outdoors/$spotId"
+              >
+                {place.name}
+              </Link>
+            ) : (
+              (onClose && place.name) || t(`kinds.${place.kind}`)
+            )}
           </h2>
-          {place.name && (
+          {onClose && place.name && (
             <p className="text-muted-foreground text-sm">
               {t(`kinds.${place.kind}`)}
             </p>
           )}
         </div>
-        <Button
-          aria-label={t("close")}
-          className="-mt-2 -mr-2"
-          onClick={onClose}
-          size="icon"
-          type="button"
-          variant="ghost"
-        >
-          <X aria-hidden="true" className="size-5" />
-        </Button>
+        {onClose && (
+          <Button
+            aria-label={t("close")}
+            className="-mt-2 -mr-2"
+            onClick={onClose}
+            size="icon"
+            type="button"
+            variant="ghost"
+          >
+            <X aria-hidden="true" className="size-5" />
+          </Button>
+        )}
       </div>
       <Facts place={place} />
       <p className="font-medium text-foreground tabular-nums">{position}</p>
@@ -120,17 +138,21 @@ export function OutdoorPlaceCard({
           </Button>
         )}
       </div>
-      <p className="text-muted-foreground text-sm">
-        {t("sourceNote")}{" "}
-        <a
-          className={LINK}
-          href={`https://www.openstreetmap.org/${OSM_TYPES[place.id[0]]}/${place.id.slice(1)}`}
-          rel="noopener"
-          target="_blank"
-        >
-          {t("source")}
-        </a>
-      </p>
+      {place.spot ? (
+        <SpotDetails spot={place.spot} />
+      ) : (
+        <p className="text-muted-foreground text-sm">
+          {t("sourceNote")}{" "}
+          <a
+            className={LINK}
+            href={`https://www.openstreetmap.org/${OSM_TYPES[place.id[0]]}/${place.id.slice(1)}`}
+            rel="noopener"
+            target="_blank"
+          >
+            {t("source")}
+          </a>
+        </p>
+      )}
       <p className="text-sm">
         <a className={LINK} href="#may-sleep">
           {t("mayTitle")}

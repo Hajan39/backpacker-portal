@@ -82,10 +82,10 @@ const isSleepKind = (kind: OutdoorKind): kind is SleepKind =>
   SLEEP_KINDS.some((known) => known === kind);
 
 /** What the view shows of the chosen kinds, the nearest to a point first. */
-export function choosePlaces(
-  places: OutdoorPlace[],
+export function choosePlaces<Place extends OutdoorPlace>(
+  places: Place[],
   { box, kinds, near }: { box: Box; kinds: SleepKind[]; near: Point }
-): OutdoorPlace[] {
+): Place[] {
   const wanted = ({ kind, vehicle }: OutdoorPlace) =>
     !isSleepKind(kind) ||
     kinds.length === 0 ||
@@ -114,6 +114,9 @@ const SURE: Record<OutdoorKind, number> = {
   toilets: 2,
 };
 
+const CHOSEN = -2;
+const MEMBERS = -1;
+
 /** Where a place is drawn at a zoom, in pixels of the whole world. */
 const drawnAt = ({ lat, lng }: Point, zoom: number) => {
   const world = TILE * 2 ** zoom;
@@ -128,12 +131,14 @@ const drawnAt = ({ lat, lng }: Point, zoom: number) => {
  * The places that get a pin: where several would cover each other, one stays.
  * The same places give the same pins, so they do not jump as the map moves.
  */
-export function pinsFor<Place extends OutdoorPlace>(
+export function pinsFor<Place extends OutdoorPlace & { spot?: unknown }>(
   places: Place[],
   zoom: number,
   chosen?: string
 ): Place[] {
-  const rank = ({ id, kind }: Place) => (id === chosen ? -1 : SURE[kind]);
+  // What a member wrote about goes before what the map only draws.
+  const rank = ({ id, kind, spot }: Place) =>
+    (id === chosen && CHOSEN) || (spot ? MEMBERS : SURE[kind]);
   const drawn = new Map<string, { x: number; y: number }[]>();
   const around = [-1, 0, 1];
   // Copied and sorted the old way: phones on the road are not the newest.
@@ -162,6 +167,8 @@ export function pinsFor<Place extends OutdoorPlace>(
 
 /** Where a view is, as it stands in the address: "50.8123,14.3055,12". */
 export type View = Point & { zoom: number };
+/** Europe, too far away to show anything: the page asks to come closer. */
+export const START: View = { lat: 50, lng: 14.5, zoom: 5 };
 const DIGITS = 4;
 const LAST_ZOOM = 19;
 
@@ -179,3 +186,20 @@ export function viewFrom(text: string | undefined): View | null {
     zoom <= LAST_ZOOM;
   return valid ? { lat, lng, zoom } : null;
 }
+
+const WAIT_MS = 10_000;
+const KEPT_MS = 300_000;
+
+/** Asks the browser, which asks the visitor. The answer stays in the page. */
+export const whereAmI = () =>
+  new Promise<Point>((found, refused) => {
+    if (!("geolocation" in navigator)) {
+      refused(new Error("No geolocation"));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => found({ lat: coords.latitude, lng: coords.longitude }),
+      refused,
+      { enableHighAccuracy: true, timeout: WAIT_MS, maximumAge: KEPT_MS }
+    );
+  });

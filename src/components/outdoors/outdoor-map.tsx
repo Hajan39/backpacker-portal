@@ -1,15 +1,16 @@
 import L from "leaflet";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import "leaflet/dist/leaflet.css";
 import {
   type Box,
   type Point,
   SLEEP_KINDS,
   type View,
 } from "@/services/outdoors/outdoor-places";
-import type { OutdoorKind, OutdoorPlace } from "@/types/outdoors";
+import type { MapPlace } from "@/services/outdoors/spots-service";
+import type { OutdoorKind } from "@/types/outdoors";
 import { KIND_ICONS } from "./kinds";
+import { streetMap } from "./leaflet-map";
 
 const PIN = 32;
 const PIN_CLASS =
@@ -25,10 +26,10 @@ const lookOf = (kind: OutdoorKind) =>
 type Props = {
   /** Where to go. A new object moves the map, also to the same place. */
   target: View;
-  places: OutdoorPlace[];
+  places: MapPlace[];
   chosen?: string;
   me: Point | null;
-  onChoose: (place: OutdoorPlace) => void;
+  onChoose: (place: MapPlace) => void;
   onMove: (view: View, box: Box) => void;
 };
 
@@ -60,20 +61,14 @@ export function OutdoorMap({
       }
     );
   });
-  const choose = useEffectEvent((place: OutdoorPlace) => onChoose(place));
+  const choose = useEffectEvent((place: MapPlace) => onChoose(place));
   const first = useEffectEvent(() => target);
 
   useEffect(() => {
     if (!holder.current) {
       return;
     }
-    const { lat, lng, zoom } = first();
-    const created = L.map(holder.current, { center: [lat, lng], zoom });
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution:
-        '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 19,
-    }).addTo(created);
+    const created = streetMap(holder.current, first());
     pins.current = L.layerGroup().addTo(created);
     map.current = created;
     created.on("moveend", () => moved(created));

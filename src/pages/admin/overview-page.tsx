@@ -7,7 +7,7 @@ import { CONTENT_NAMES } from "@/components/admin/admin-texts";
 import { SecondStepReminder } from "@/components/admin/second-step";
 import { Card } from "@/components/ui/card";
 import {
-  CONTENT_TYPES,
+  countedContent,
   getOverview,
   type MemberFilter,
   type Overview,
@@ -145,7 +145,7 @@ const OverviewPage: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y">
-                  {CONTENT_TYPES.map((type) => (
+                  {countedContent(data.content).map(({ type, counts }) => (
                     <tr key={type}>
                       <th className="px-3 text-left font-normal" scope="row">
                         <Link
@@ -156,20 +156,16 @@ const OverviewPage: React.FC = () => {
                           {CONTENT_NAMES[type]}
                         </Link>
                       </th>
+                      <td className="px-3 text-right">{counts.live}</td>
+                      <td className="px-3 text-right">{counts.week}</td>
                       <td className="px-3 text-right">
-                        {data.content[type].live}
-                      </td>
-                      <td className="px-3 text-right">
-                        {data.content[type].week}
-                      </td>
-                      <td className="px-3 text-right">
-                        {data.content[type].hidden > 0 ? (
+                        {counts.hidden > 0 ? (
                           <Link
                             className={LINK}
                             search={{ type, state: "hidden" }}
                             to="/admin/content"
                           >
-                            {data.content[type].hidden}
+                            {counts.hidden}
                           </Link>
                         ) : (
                           0

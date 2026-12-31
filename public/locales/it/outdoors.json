@@ -44,5 +44,49 @@
   "rules": "Regole ufficiali",
   "scotland": "Scozia",
   "close": "Chiudi",
-  "loadError": "Caricamento non riuscito."
+  "loadError": "Caricamento non riuscito.",
+  "spot": {
+    "add": "Aggiungi un posto",
+    "edit": "Modifica il posto",
+    "intro": "Aggiungi solo posti dove può fermarsi anche un estraneo. Mai il giardino, il cortile o la casa di qualcuno senza il suo consenso.",
+    "kind": "Cosa c'è",
+    "name": "Nome",
+    "note": "Cosa sapere",
+    "noteHint": "Come arrivarci, quanto spazio c'è, a cosa fare attenzione.",
+    "point": "Dov'è",
+    "pointHint": "Tocca la mappa o scrivi le coordinate.",
+    "here": "Sono lì",
+    "lat": "Latitudine",
+    "lng": "Longitudine",
+    "picker": "Mappa per segnare il posto",
+    "access": "Chi lo permette",
+    "accessOptions": {
+      "allowed": "È ufficiale o lo dice un cartello",
+      "asked": "Il proprietario è d'accordo",
+      "unknown": "Non lo so"
+    },
+    "price": "Prezzo",
+    "unknownPrice": "Non lo so",
+    "publish": "Metti sulla mappa",
+    "deleteTitle": "Eliminare questo posto?",
+    "by": "Aggiunto da un membro",
+    "missing": "Questo posto non è più sulla mappa.",
+    "signedOut": "Accedi per aggiungere un posto.",
+    "dataNote": "Tutti vedono il posto e la sua posizione esatta. Solo i membri che hanno effettuato l'accesso vedono il tuo nome.",
+    "errors": {
+      "spot_limit": "Hai già aggiunto cento posti. Prima eliminane uno.",
+      "spot_daily": "Puoi aggiungere dieci posti al giorno. Continua domani."
+    },
+    "problems": {
+      "name": "Scrivi da 3 a 80 caratteri.",
+      "note": "Scrivi da 10 a 1.000 caratteri.",
+      "point": "Tocca la mappa o scrivi entrambi i numeri, per esempio 50.85312 e 14.30127."
+    },
+    "accessNote": {
+      "allowed": "Secondo il membro è ufficiale o un cartello lo permette.",
+      "asked": "Secondo il membro il proprietario è d'accordo. Chiedi anche tu.",
+      "unknown": "Il membro non sa se qui si può dormire."
+    },
+    "around": "Altri posti nei dintorni"
+  }
 }

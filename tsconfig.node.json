@@ -22,6 +22,7 @@
     "api/_lists.ts",
     "api/_seo.ts",
     "api/_site.ts",
-    "src/settings/page-titles.ts"
+    "src/settings/page-titles.ts",
+    "src/types/outdoors.ts"
   ]
 }

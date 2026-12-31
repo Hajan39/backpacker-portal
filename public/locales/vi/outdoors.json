@@ -44,5 +44,49 @@
   "rules": "Quy định chính thức",
   "scotland": "Scotland",
   "close": "Đóng",
-  "loadError": "Không tải được."
+  "loadError": "Không tải được.",
+  "spot": {
+    "add": "Thêm địa điểm",
+    "edit": "Sửa địa điểm",
+    "intro": "Chỉ thêm nơi mà người lạ cũng được dừng lại. Không bao giờ thêm vườn, sân hay nhà của người khác khi chưa được họ đồng ý.",
+    "kind": "Ở đó có gì",
+    "name": "Tên",
+    "note": "Điều nên biết",
+    "noteHint": "Đường đi, chỗ rộng bao nhiêu, cần lưu ý gì.",
+    "point": "Ở đâu",
+    "pointHint": "Chạm vào bản đồ hoặc nhập tọa độ.",
+    "here": "Tôi đang ở đó",
+    "lat": "Vĩ độ",
+    "lng": "Kinh độ",
+    "picker": "Bản đồ để đánh dấu địa điểm",
+    "access": "Ai cho phép",
+    "accessOptions": {
+      "allowed": "Là nơi chính thức hoặc có biển ghi rõ",
+      "asked": "Chủ đất đã đồng ý",
+      "unknown": "Tôi không biết"
+    },
+    "price": "Giá",
+    "unknownPrice": "Tôi không biết",
+    "publish": "Đưa lên bản đồ",
+    "deleteTitle": "Xóa địa điểm này?",
+    "by": "Do thành viên thêm",
+    "missing": "Địa điểm này không còn trên bản đồ.",
+    "signedOut": "Hãy đăng nhập để thêm địa điểm.",
+    "dataNote": "Ai cũng thấy địa điểm và vị trí chính xác. Chỉ thành viên đã đăng nhập thấy tên bạn.",
+    "errors": {
+      "spot_limit": "Bạn đã thêm một trăm địa điểm. Hãy xóa bớt một nơi trước.",
+      "spot_daily": "Mỗi ngày thêm được mười địa điểm. Vui lòng tiếp tục vào ngày mai."
+    },
+    "problems": {
+      "name": "Viết từ 3 đến 80 ký tự.",
+      "note": "Viết từ 10 đến 1.000 ký tự.",
+      "point": "Chạm vào bản đồ hoặc nhập cả hai số, ví dụ 50.85312 và 14.30127."
+    },
+    "accessNote": {
+      "allowed": "Theo thành viên, đây là nơi chính thức hoặc có biển cho phép.",
+      "asked": "Theo thành viên, chủ đất đã đồng ý. Bạn cũng nên hỏi lại.",
+      "unknown": "Thành viên không biết ở đây có được ngủ hay không."
+    },
+    "around": "Các địa điểm khác gần đây"
+  }
 }

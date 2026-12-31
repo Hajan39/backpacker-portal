@@ -68,6 +68,7 @@ import { Route as StaysIndexRouteImport } from './routes/stays/index'
 import { Route as StaysStayIdRouteImport } from './routes/stays/$stayId'
 import { Route as StaysNewRouteImport } from './routes/stays/new'
 import { Route as StaysOutdoorsRouteImport } from './routes/stays/outdoors'
+import { Route as StaysSpotRouteImport } from './routes/stays/spot'
 import { Route as ToolsBudgetRouteImport } from './routes/tools/budget'
 import { Route as ToolsCarSaleRouteImport } from './routes/tools/car-sale'
 import { Route as ToolsChecklistRouteImport } from './routes/tools/checklist'
@@ -99,6 +100,7 @@ import { Route as MeTravelIndexRouteImport } from './routes/me/travel/index'
 import { Route as MeTravelIdRouteImport } from './routes/me/travel/$id'
 import { Route as MeTravelCreateRouteImport } from './routes/me/travel/create'
 import { Route as StaysStayIdEditRouteImport } from './routes/stays/$stayId_.edit'
+import { Route as StaysOutdoorsSpotIdRouteImport } from './routes/stays/outdoors_.$spotId'
 import { Route as TravelLogsLogIdEditRouteImport } from './routes/travel-logs/$logId_.edit'
 import { Route as MeBoostJobIdRouteImport } from './routes/me/boost/job.$id'
 
@@ -458,6 +460,11 @@ const StaysOutdoorsRoute = StaysOutdoorsRouteImport.update({
   path: '/stays/outdoors',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaysSpotRoute = StaysSpotRouteImport.update({
+  id: '/stays/spot',
+  path: '/stays/spot',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsBudgetRoute = ToolsBudgetRouteImport.update({
   id: '/tools/budget',
   path: '/tools/budget',
@@ -651,6 +658,11 @@ const StaysStayIdEditRoute = StaysStayIdEditRouteImport.update({
   path: '/stays/$stayId/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaysOutdoorsSpotIdRoute = StaysOutdoorsSpotIdRouteImport.update({
+  id: '/stays/outdoors_/$spotId',
+  path: '/stays/outdoors/$spotId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TravelLogsLogIdEditRoute = TravelLogsLogIdEditRouteImport.update({
   id: '/travel-logs/$logId_/edit',
   path: '/travel-logs/$logId/edit',
@@ -717,6 +729,7 @@ export interface FileRoutesByFullPath {
   '/stays/$stayId': typeof StaysStayIdRoute
   '/stays/new': typeof StaysNewRoute
   '/stays/outdoors': typeof StaysOutdoorsRoute
+  '/stays/spot': typeof StaysSpotRoute
   '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
@@ -756,6 +769,7 @@ export interface FileRoutesByFullPath {
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
   '/stays/$stayId/edit': typeof StaysStayIdEditRoute
+  '/stays/outdoors/$spotId': typeof StaysOutdoorsSpotIdRoute
   '/travel-logs/$logId/edit': typeof TravelLogsLogIdEditRoute
   '/$lang/guides/': typeof LangGuidesIndexRoute
   '/admin/members/': typeof AdminMembersIndexRoute
@@ -815,6 +829,7 @@ export interface FileRoutesByTo {
   '/stays/$stayId': typeof StaysStayIdRoute
   '/stays/new': typeof StaysNewRoute
   '/stays/outdoors': typeof StaysOutdoorsRoute
+  '/stays/spot': typeof StaysSpotRoute
   '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
@@ -854,6 +869,7 @@ export interface FileRoutesByTo {
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
   '/stays/$stayId/edit': typeof StaysStayIdEditRoute
+  '/stays/outdoors/$spotId': typeof StaysOutdoorsSpotIdRoute
   '/travel-logs/$logId/edit': typeof TravelLogsLogIdEditRoute
   '/$lang/guides': typeof LangGuidesIndexRoute
   '/admin/members': typeof AdminMembersIndexRoute
@@ -920,6 +936,7 @@ export interface FileRoutesById {
   '/stays/$stayId': typeof StaysStayIdRoute
   '/stays/new': typeof StaysNewRoute
   '/stays/outdoors': typeof StaysOutdoorsRoute
+  '/stays/spot': typeof StaysSpotRoute
   '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
@@ -959,6 +976,7 @@ export interface FileRoutesById {
   '/me/travel/$id': typeof MeTravelIdRoute
   '/me/travel/create': typeof MeTravelCreateRoute
   '/stays/$stayId_/edit': typeof StaysStayIdEditRoute
+  '/stays/outdoors_/$spotId': typeof StaysOutdoorsSpotIdRoute
   '/travel-logs/$logId_/edit': typeof TravelLogsLogIdEditRoute
   '/$lang/guides/': typeof LangGuidesIndexRoute
   '/admin/members/': typeof AdminMembersIndexRoute
@@ -1026,6 +1044,7 @@ export interface FileRouteTypes {
     | '/stays/$stayId'
     | '/stays/new'
     | '/stays/outdoors'
+    | '/stays/spot'
     | '/tools/budget'
     | '/tools/car-sale'
     | '/tools/checklist'
@@ -1065,6 +1084,7 @@ export interface FileRouteTypes {
     | '/me/travel/$id'
     | '/me/travel/create'
     | '/stays/$stayId/edit'
+    | '/stays/outdoors/$spotId'
     | '/travel-logs/$logId/edit'
     | '/$lang/guides/'
     | '/admin/members/'
@@ -1124,6 +1144,7 @@ export interface FileRouteTypes {
     | '/stays/$stayId'
     | '/stays/new'
     | '/stays/outdoors'
+    | '/stays/spot'
     | '/tools/budget'
     | '/tools/car-sale'
     | '/tools/checklist'
@@ -1163,6 +1184,7 @@ export interface FileRouteTypes {
     | '/me/travel/$id'
     | '/me/travel/create'
     | '/stays/$stayId/edit'
+    | '/stays/outdoors/$spotId'
     | '/travel-logs/$logId/edit'
     | '/$lang/guides'
     | '/admin/members'
@@ -1228,6 +1250,7 @@ export interface FileRouteTypes {
     | '/stays/$stayId'
     | '/stays/new'
     | '/stays/outdoors'
+    | '/stays/spot'
     | '/tools/budget'
     | '/tools/car-sale'
     | '/tools/checklist'
@@ -1267,6 +1290,7 @@ export interface FileRouteTypes {
     | '/me/travel/$id'
     | '/me/travel/create'
     | '/stays/$stayId_/edit'
+    | '/stays/outdoors_/$spotId'
     | '/travel-logs/$logId_/edit'
     | '/$lang/guides/'
     | '/admin/members/'
@@ -1314,6 +1338,7 @@ export interface RootRouteChildren {
   StaysStayIdRoute: typeof StaysStayIdRoute
   StaysNewRoute: typeof StaysNewRoute
   StaysOutdoorsRoute: typeof StaysOutdoorsRoute
+  StaysSpotRoute: typeof StaysSpotRoute
   ToolsBudgetRoute: typeof ToolsBudgetRoute
   ToolsCarSaleRoute: typeof ToolsCarSaleRoute
   ToolsChecklistRoute: typeof ToolsChecklistRoute
@@ -1344,6 +1369,7 @@ export interface RootRouteChildren {
   MeTravelIdRoute: typeof MeTravelIdRoute
   MeTravelCreateRoute: typeof MeTravelCreateRoute
   StaysStayIdEditRoute: typeof StaysStayIdEditRoute
+  StaysOutdoorsSpotIdRoute: typeof StaysOutdoorsSpotIdRoute
   TravelLogsLogIdEditRoute: typeof TravelLogsLogIdEditRoute
   LangGuidesIndexRoute: typeof LangGuidesIndexRoute
   MeTravelIndexRoute: typeof MeTravelIndexRoute
@@ -1814,6 +1840,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaysOutdoorsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stays/spot': {
+      id: '/stays/spot'
+      path: '/stays/spot'
+      fullPath: '/stays/spot'
+      preLoaderRoute: typeof StaysSpotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/budget': {
       id: '/tools/budget'
       path: '/tools/budget'
@@ -2052,6 +2085,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaysStayIdEditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stays/outdoors_/$spotId': {
+      id: '/stays/outdoors_/$spotId'
+      path: '/stays/outdoors/$spotId'
+      fullPath: '/stays/outdoors/$spotId'
+      preLoaderRoute: typeof StaysOutdoorsSpotIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/travel-logs/$logId_/edit': {
       id: '/travel-logs/$logId_/edit'
       path: '/travel-logs/$logId/edit'
@@ -2229,6 +2269,7 @@ const rootRouteChildren: RootRouteChildren = {
   StaysStayIdRoute: StaysStayIdRoute,
   StaysNewRoute: StaysNewRoute,
   StaysOutdoorsRoute: StaysOutdoorsRoute,
+  StaysSpotRoute: StaysSpotRoute,
   ToolsBudgetRoute: ToolsBudgetRoute,
   ToolsCarSaleRoute: ToolsCarSaleRoute,
   ToolsChecklistRoute: ToolsChecklistRoute,
@@ -2259,6 +2300,7 @@ const rootRouteChildren: RootRouteChildren = {
   MeTravelIdRoute: MeTravelIdRoute,
   MeTravelCreateRoute: MeTravelCreateRoute,
   StaysStayIdEditRoute: StaysStayIdEditRoute,
+  StaysOutdoorsSpotIdRoute: StaysOutdoorsSpotIdRoute,
   TravelLogsLogIdEditRoute: TravelLogsLogIdEditRoute,
   LangGuidesIndexRoute: LangGuidesIndexRoute,
   MeTravelIndexRoute: MeTravelIndexRoute,

@@ -30,3 +30,6 @@ export type OutdoorAnswer = {
   /** There are more in this square than were sent. */
   more: boolean;
 };
+
+/** A shorter note says too little for a search result of its own. */
+export const NOTE_WORTH_FINDING = 100;

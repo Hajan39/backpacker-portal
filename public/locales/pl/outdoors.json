@@ -44,5 +44,49 @@
   "rules": "Oficjalne zasady",
   "scotland": "Szkocja",
   "close": "Zamknij",
-  "loadError": "Nie udało się wczytać."
+  "loadError": "Nie udało się wczytać.",
+  "spot": {
+    "add": "Dodaj miejsce",
+    "edit": "Zmień miejsce",
+    "intro": "Dodawaj tylko miejsca, w których może się zatrzymać obca osoba. Nigdy cudzy ogród, podwórko ani dom bez zgody właściciela.",
+    "kind": "Co tam jest",
+    "name": "Nazwa",
+    "note": "Co warto wiedzieć",
+    "noteHint": "Jak dojechać lub dojść, ile jest miejsca, na co uważać.",
+    "point": "Gdzie to jest",
+    "pointHint": "Dotknij mapy albo wpisz współrzędne.",
+    "here": "Stoję tam teraz",
+    "lat": "Szerokość geograficzna",
+    "lng": "Długość geograficzna",
+    "picker": "Mapa do zaznaczenia miejsca",
+    "access": "Kto na to pozwala",
+    "accessOptions": {
+      "allowed": "Miejsce jest oficjalne lub mówi o tym tablica",
+      "asked": "Właściciel się zgodził",
+      "unknown": "Nie wiem"
+    },
+    "price": "Cena",
+    "unknownPrice": "Nie wiem",
+    "publish": "Dodaj na mapę",
+    "deleteTitle": "Usunąć to miejsce?",
+    "by": "Od użytkownika portalu",
+    "missing": "Tego miejsca nie ma już na mapie.",
+    "signedOut": "Zaloguj się, aby dodać miejsce.",
+    "dataNote": "Miejsce i jego dokładne położenie widzi każdy. Twoje imię widzą tylko zalogowani użytkownicy.",
+    "errors": {
+      "spot_limit": "Masz już sto dodanych miejsc. Najpierw usuń któreś.",
+      "spot_daily": "Dziennie można dodać dziesięć miejsc. Wróć do tego jutro."
+    },
+    "problems": {
+      "name": "Wpisz od 3 do 80 znaków.",
+      "note": "Wpisz od 10 do 1000 znaków.",
+      "point": "Dotknij mapy albo wpisz obie liczby, na przykład 50.85312 i 14.30127."
+    },
+    "accessNote": {
+      "allowed": "Według autora wpisu miejsce jest oficjalne lub pozwala na to tablica.",
+      "asked": "Według autora wpisu właściciel się zgodził. Zapytaj też osobiście.",
+      "unknown": "Autor wpisu nie wie, czy wolno tu spać."
+    },
+    "around": "Inne miejsca w okolicy"
+  }
 }

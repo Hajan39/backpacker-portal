@@ -44,5 +44,49 @@
   "rules": "Normas oficiales",
   "scotland": "Escocia",
   "close": "Cerrar",
-  "loadError": "No se ha podido cargar."
+  "loadError": "No se ha podido cargar.",
+  "spot": {
+    "add": "Añadir un sitio",
+    "edit": "Cambiar el sitio",
+    "intro": "Añade solo sitios donde pueda parar cualquier persona. Nunca el jardín, el patio o la casa de alguien sin su permiso.",
+    "kind": "Qué hay",
+    "name": "Nombre",
+    "note": "Qué conviene saber",
+    "noteHint": "Cómo llegar, cuánto espacio hay, con qué tener cuidado.",
+    "point": "Dónde está",
+    "pointHint": "Toca el mapa o escribe las coordenadas.",
+    "here": "Estoy allí",
+    "lat": "Latitud",
+    "lng": "Longitud",
+    "picker": "Mapa para marcar el sitio",
+    "access": "Quién lo permite",
+    "accessOptions": {
+      "allowed": "Es oficial o lo dice un cartel",
+      "asked": "El propietario dio permiso",
+      "unknown": "No lo sé"
+    },
+    "price": "Precio",
+    "unknownPrice": "No lo sé",
+    "publish": "Poner en el mapa",
+    "deleteTitle": "¿Eliminar este sitio?",
+    "by": "De un miembro",
+    "missing": "Este sitio ya no está en el mapa.",
+    "signedOut": "Inicia sesión para añadir un sitio.",
+    "dataNote": "Cualquiera ve el sitio y su posición exacta. Tu nombre solo lo ven los miembros con sesión iniciada.",
+    "errors": {
+      "spot_limit": "Has añadido cien sitios. Elimina uno primero.",
+      "spot_daily": "Puedes añadir diez sitios al día. Sigue mañana, por favor."
+    },
+    "problems": {
+      "name": "Escribe entre 3 y 80 caracteres.",
+      "note": "Escribe entre 10 y 1000 caracteres.",
+      "point": "Toca el mapa o escribe los dos números, por ejemplo 50.85312 y 14.30127."
+    },
+    "accessNote": {
+      "allowed": "Según el miembro, es oficial o un cartel lo permite.",
+      "asked": "Según el miembro, el propietario dio permiso. Pregunta tú también.",
+      "unknown": "El miembro no sabe si se puede dormir aquí."
+    },
+    "around": "Más sitios cerca"
+  }
 }

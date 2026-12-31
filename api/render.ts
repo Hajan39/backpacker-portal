@@ -42,6 +42,7 @@ const MEMBER_TYPES = new Set<string>([
   "listing",
   "employer",
   "question",
+  "spot",
   "member",
 ]);
 
@@ -140,7 +141,8 @@ export default async function handler(req: Request): Promise<Response> {
   if (
     !(type && id && TYPE_CONFIG[type]) ||
     (type === "employer" && !employersEnabled()) ||
-    (type === "question" && !featureOn("questions"))
+    (type === "question" && !featureOn("questions")) ||
+    (type === "spot" && !featureOn("stays"))
   ) {
     return htmlResponse(shell);
   }

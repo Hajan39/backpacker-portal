@@ -44,5 +44,49 @@
   "rules": "Règles officielles",
   "scotland": "Écosse",
   "close": "Fermer",
-  "loadError": "Le chargement a échoué."
+  "loadError": "Le chargement a échoué.",
+  "spot": {
+    "add": "Ajouter un lieu",
+    "edit": "Modifier le lieu",
+    "intro": "Ajoute seulement des lieux où un inconnu peut s'arrêter. Jamais le jardin, la cour ou la maison de quelqu'un sans son accord.",
+    "kind": "Ce qu'il y a",
+    "name": "Nom",
+    "note": "Bon à savoir",
+    "noteHint": "Comment y aller, combien de place il y a, à quoi faire attention.",
+    "point": "Où c'est",
+    "pointHint": "Touche la carte ou écris les coordonnées.",
+    "here": "J'y suis",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "picker": "Carte pour marquer le lieu",
+    "access": "Qui l'autorise",
+    "accessOptions": {
+      "allowed": "C'est officiel ou un panneau le dit",
+      "asked": "Le propriétaire est d'accord",
+      "unknown": "Je ne sais pas"
+    },
+    "price": "Prix",
+    "unknownPrice": "Je ne sais pas",
+    "publish": "Mettre sur la carte",
+    "deleteTitle": "Supprimer ce lieu ?",
+    "by": "Ajouté par un membre",
+    "missing": "Ce lieu n'est plus sur la carte.",
+    "signedOut": "Connecte-toi pour ajouter un lieu.",
+    "dataNote": "Tout le monde voit le lieu et sa position exacte. Seuls les membres connectés voient ton nom.",
+    "errors": {
+      "spot_limit": "Tu as déjà ajouté cent lieux. Supprimes-en un d'abord.",
+      "spot_daily": "Tu peux ajouter dix lieux par jour. Continue demain."
+    },
+    "problems": {
+      "name": "Écris entre 3 et 80 caractères.",
+      "note": "Écris entre 10 et 1 000 caractères.",
+      "point": "Touche la carte ou écris les deux nombres, par exemple 50.85312 et 14.30127."
+    },
+    "accessNote": {
+      "allowed": "Selon le membre, c'est officiel ou un panneau l'autorise.",
+      "asked": "Selon le membre, le propriétaire est d'accord. Demande-lui aussi.",
+      "unknown": "Le membre ne sait pas s'il est permis de dormir ici."
+    },
+    "around": "Autres lieux à proximité"
+  }
 }

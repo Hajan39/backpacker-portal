@@ -47,6 +47,7 @@ describe("rules of vercel.json", () => {
       "noindex, follow"
     );
     expect(robots("/stays/new")).toBe("noindex, follow");
+    expect(robots("/stays/spot")).toBe("noindex, follow");
     expect(robots("/stays/outdoors")).toBeNull();
     expect(rewritten("/api/outdoors?what=sleep&lat=50&lng=14")).toBe(
       "/api/newsletter?what=sleep&lat=50&lng=14&do=outdoors"

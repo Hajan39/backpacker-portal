@@ -28,8 +28,19 @@ export const CONTENT_TYPES = [
   "feedback",
   "feedback_comment",
   "stay",
+  "spot",
 ] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
+type Counted<Counts> = Partial<Record<ContentType, Counts>>;
+/**
+ * The kinds the database counts, in our order. The web may know a kind sooner
+ * than the database does, and a missing one must not break the page.
+ */
+export const countedContent = <Counts>(content: Counted<Counts>) =>
+  CONTENT_TYPES.flatMap((type) => {
+    const counts = content[type];
+    return counts ? [{ type, counts }] : [];
+  });
 export const CONTENT_STATES = [
   "all",
   "live",
@@ -72,7 +83,7 @@ export type Overview = {
   members: Record<"total" | "week" | "active" | "blocked" | "admins", number>;
   newsletter: number;
   imported_jobs: number;
-  content: Record<ContentType, Record<"live" | "hidden" | "week", number>>;
+  content: Counted<Record<"live" | "hidden" | "week", number>>;
 };
 
 export type MemberDetail = {
@@ -88,7 +99,7 @@ export type MemberDetail = {
   email: string | null;
   email_confirmed: boolean;
   block: { reason: string; until: string | null; created_at: string } | null;
-  content: Record<ContentType, Record<"live" | "hidden" | "total", number>>;
+  content: Counted<Record<"live" | "hidden" | "total", number>>;
   reports: { total: number; open: number };
   reports_sent: number;
   open_deals: number;

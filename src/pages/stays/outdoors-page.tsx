@@ -1,5 +1,5 @@
 import { useQueries } from "@tanstack/react-query";
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { Droplet } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -30,12 +30,17 @@ import {
   placesIn,
   SLEEP_KINDS,
   type SleepKind,
+  START,
   squaresIn,
   type View,
   viewFrom,
   viewText,
 } from "@/services/outdoors/outdoor-places";
-import type { OutdoorPlace } from "@/types/outdoors";
+import {
+  type MapPlace,
+  placeOfSpot,
+  spotsIn,
+} from "@/services/outdoors/spots-service";
 
 export type OutdoorSearchParams = {
   at?: string;
@@ -43,8 +48,6 @@ export type OutdoorSearchParams = {
   water?: boolean;
 };
 
-/** Europe, too far away to show anything: the page asks to come closer. */
-const START: View = { lat: 50, lng: 14.5, zoom: 5 };
 const TOWN_ZOOM = 12;
 /** More pins than these slow a phone down. */
 const MOST_PINS = 300;
@@ -62,8 +65,25 @@ function useOutdoorPlaces(box: Box | null, water: boolean) {
       retry: 1,
     })),
   });
+  // Only a help beside the rest: when they do not come, nothing is said.
+  const members = useQueries({
+    queries: (sleep ?? []).map(({ lat, lng }) => ({
+      queryKey: ["spots", "square", lat, lng],
+      queryFn: ({ signal }: { signal: AbortSignal }) =>
+        spotsIn(
+          { south: lat, west: lng, north: lat + 1, east: lng + 1 },
+          signal
+        ),
+    })),
+  });
+  const spots = members
+    .flatMap(({ data }) => data ?? [])
+    .filter(({ kind }) => water || kind !== "water");
   return {
-    places: results.flatMap(({ data }) => data?.places ?? []),
+    places: [
+      ...results.flatMap(({ data }): MapPlace[] => data?.places ?? []),
+      ...spots.map(placeOfSpot),
+    ],
     tooFar: box !== null && !sleep,
     waterTooFar: !more,
     cut: results.some(({ data }) => data?.more),
@@ -137,9 +157,9 @@ function NearestList({
   from,
   onChoose,
 }: {
-  places: OutdoorPlace[];
+  places: MapPlace[];
   from: Point;
-  onChoose: (place: OutdoorPlace) => void;
+  onChoose: (place: MapPlace) => void;
 }) {
   const { t, i18n } = useTranslation("outdoors");
   const far = new Intl.NumberFormat(i18n.resolvedLanguage, {
@@ -191,7 +211,7 @@ function NearestList({
   );
 }
 
-export const OutdoorsPage: React.FC = () => {
+function OutdoorsMap() {
   const { t } = useTranslation("outdoors");
   const search: OutdoorSearchParams = useSearch({ from: "/stays/outdoors" });
   const navigate = useNavigate({ from: "/stays/outdoors" });
@@ -202,7 +222,7 @@ export const OutdoorsPage: React.FC = () => {
   const [box, setBox] = useState<Box | null>(null);
   const [centre, setCentre] = useState<View>(target);
   const [me, setMe] = useState<Point | null>(null);
-  const [chosen, setChosen] = useState<OutdoorPlace | null>(null);
+  const [chosen, setChosen] = useState<MapPlace | null>(null);
   const found = useOutdoorPlaces(box, water);
   const near = me ?? centre;
   const shown =
@@ -233,14 +253,7 @@ export const OutdoorsPage: React.FC = () => {
     (box && !found.failed && shown.length === 0 && t("empty"));
 
   return (
-    <PageLayout title={t("title")} useHeroMode={true}>
-      <SEOHead
-        description={t("subtitle")}
-        noIndex={Object.keys(search).length > 0}
-        title={t("title")}
-      />
-      <StaySwitch />
-      <p className="mb-4 max-w-2xl text-foreground">{t("subtitle")}</p>
+    <>
       <OutdoorSearch
         onMe={(point) => {
           setMe(point);
@@ -286,6 +299,33 @@ export const OutdoorsPage: React.FC = () => {
         )}
         <MaySleepNote />
       </div>
+    </>
+  );
+}
+
+export const OutdoorsPage: React.FC = () => {
+  const { t } = useTranslation("outdoors");
+  const search: OutdoorSearchParams = useSearch({ from: "/stays/outdoors" });
+  return (
+    <PageLayout
+      action={
+        <Button asChild>
+          <Link search={{ at: search.at }} to="/stays/spot">
+            {t("spot.add")}
+          </Link>
+        </Button>
+      }
+      title={t("title")}
+      useHeroMode={true}
+    >
+      <SEOHead
+        description={t("subtitle")}
+        noIndex={Object.keys(search).length > 0}
+        title={t("title")}
+      />
+      <StaySwitch />
+      <p className="mb-4 max-w-2xl text-foreground">{t("subtitle")}</p>
+      <OutdoorsMap />
     </PageLayout>
   );
 };

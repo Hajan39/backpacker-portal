@@ -44,5 +44,49 @@
   "rules": "Oficiální pravidla",
   "scotland": "Skotsko",
   "close": "Zavřít",
-  "loadError": "Nepodařilo se načíst."
+  "loadError": "Nepodařilo se načíst.",
+  "spot": {
+    "add": "Přidat místo",
+    "edit": "Upravit místo",
+    "intro": "Přidávejte jen místa, kde se může zastavit i cizí člověk. Nikdy ne cizí zahradu, dvůr nebo dům bez souhlasu majitele.",
+    "kind": "Co tam je",
+    "name": "Název",
+    "note": "Co je dobré vědět",
+    "noteHint": "Jak se tam dostat, kolik je tam prostoru, na co si dát pozor.",
+    "point": "Kde to je",
+    "pointHint": "Klepněte do mapy, nebo zapište souřadnice.",
+    "here": "Stojím tam",
+    "lat": "Zeměpisná šířka",
+    "lng": "Zeměpisná délka",
+    "picker": "Mapa k označení místa",
+    "access": "Kdo to dovoluje",
+    "accessOptions": {
+      "allowed": "Je to oficiální místo nebo to říká cedule",
+      "asked": "Majitel souhlasil",
+      "unknown": "Nevím"
+    },
+    "price": "Cena",
+    "unknownPrice": "Nevím",
+    "publish": "Přidat na mapu",
+    "deleteTitle": "Smazat toto místo?",
+    "by": "Místo od člena",
+    "missing": "Toto místo už na mapě není.",
+    "signedOut": "Místo můžete přidat po přihlášení.",
+    "dataNote": "Místo a jeho přesnou polohu uvidí každý. Vaše jméno uvidí jen přihlášení členové.",
+    "errors": {
+      "spot_limit": "Přidali jste už sto míst. Nejdřív některé smažte.",
+      "spot_daily": "Za den můžete přidat deset míst. Pokračujte prosím zítra."
+    },
+    "problems": {
+      "name": "Napište 3 až 80 znaků.",
+      "note": "Napište 10 až 1 000 znaků.",
+      "point": "Klepněte do mapy nebo vyplňte obě čísla, například 50.85312 a 14.30127."
+    },
+    "accessNote": {
+      "allowed": "Podle člena je to oficiální místo nebo to dovoluje cedule.",
+      "asked": "Podle člena majitel souhlasil. Zeptejte se i vy.",
+      "unknown": "Člen neví, jestli se tu smí spát."
+    },
+    "around": "Další místa v okolí"
+  }
 }

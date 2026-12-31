@@ -129,6 +129,11 @@ describe("pins that would cover each other", () => {
     const pile = [place("n1"), place("n2", { kind: "water" })];
     expect(pinsFor(pile, TOWN, "n2").map(({ id }) => id)).toEqual(["n2"]);
   });
+  it("keep what a member wrote about before the rest", () => {
+    const pile = [place("n1"), { ...place("z9", { kind: "water" }), spot: {} }];
+    expect(pinsFor(pile, TOWN).map(({ id }) => id)).toEqual(["z9"]);
+    expect(pinsFor(pile, TOWN, "n1").map(({ id }) => id)).toEqual(["n1"]);
+  });
   it("do not depend on the order they came in", () => {
     const pile = [place("n2"), place("n1")];
     expect(pinsFor(pile, TOWN)).toEqual(pinsFor([...pile].reverse(), TOWN));

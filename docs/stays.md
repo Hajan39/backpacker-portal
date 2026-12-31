@@ -46,8 +46,8 @@ so and link the official rules (`RULES` in `src/components/stays/stay-parts.tsx`
 ## Sleeping outdoors
 
 `/stays/outdoors` is a map of campsites, places for a car or van, shelters, huts
-and hostels, and on request water, showers and toilets. All of it comes from
-OpenStreetMap. Nothing is kept in our database.
+and hostels, and on request water, showers and toilets. It comes from
+OpenStreetMap and is not kept in our database. Members add places of their own.
 
 - `api/_outdoors.ts` asks the public Overpass server for whole squares of one
   degree (water a quarter). `api/newsletter.ts` answers `/api/outdoors` with it,
@@ -67,6 +67,26 @@ OpenStreetMap. Nothing is kept in our database.
 - A web address is passed on only when it is a real `http` or `https` one. The
   link is marked `nofollow`.
 - An empty list at `/stays` leads to this map.
+
+### Added by members
+
+Members can put a place for a tent or a car, a shelter or water on the map.
+
+- Table `public.outdoor_spots`, rules in `private.guard_outdoor_spots`, tests in
+  `supabase/tests/outdoor-spots.test.sql`. The limits for the form are in
+  `src/services/outdoors/spot-form.ts`.
+- The point is exact, unlike the town of an offer. It is a place, not a home.
+- Everybody sees the places. Who added one, only members see, through `spot_author`.
+  Somebody the author blocked sees nothing.
+- Each says who allows it: `allowed` (official, or a sign says so), `asked` (the
+  owner agreed) or `unknown`. `free` is empty when nobody knows.
+- Ten a day and a hundred altogether for a member. They do not end by themselves.
+- Reports, hiding, blocking, the export and deleting an account work as for other
+  things, with the type `spot`.
+- Each has a page of its own, `/stays/outdoors/<id>`, with its text and position for
+  search engines. With a note under 100 characters (`NOTE_WORTH_FINDING`) it gets
+  `noindex` and is not in `/sitemap-spots.xml`. Places from OpenStreetMap get no
+  pages: copies by the thousand are what Google calls scaled content abuse.
 
 ## Not here yet
 

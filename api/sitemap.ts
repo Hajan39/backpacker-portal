@@ -2,6 +2,7 @@
  * Sitemaps built from the live database, so they never list expired jobs and
  * need no nightly commit. vercel.json maps /sitemap.xml and /sitemap-*.xml here.
  */
+import { NOTE_WORTH_FINDING } from "../src/types/outdoors.js";
 import { guideUrls } from "./_guides.js";
 import {
   CATEGORIES,
@@ -26,6 +27,7 @@ type Row = {
   perks?: string[] | null;
   title?: string;
   source?: string | null;
+  note?: string;
 };
 
 /** When the page itself last changed. Update the date with its content. */
@@ -142,6 +144,17 @@ const questions = async (limit?: number): Promise<Entry[]> =>
       )
     : [];
 
+/** Places outdoors with a note worth reading. The rest is only on the map. */
+const spots = async (): Promise<Entry[]> =>
+  featureOn("stays")
+    ? details(
+        "/stays/outdoors",
+        (await read("outdoor_spots", "select=id,updated_at,note")).filter(
+          ({ note }) => (note ?? "").length >= NOTE_WORTH_FINDING
+        )
+      )
+    : [];
+
 /** Members who let search engines keep their profile; the view holds no others. */
 const members = async (limit?: number): Promise<Entry[]> =>
   details(
@@ -226,6 +239,7 @@ const PARTS: Record<string, () => Promise<Entry[]>> = {
   employers: () => employers(),
   questions: () => questions(),
   members: () => members(),
+  spots: () => spots(),
 };
 
 const lastmodTag = (date?: string | null) =>
@@ -241,8 +255,8 @@ const urlset = (entries: Entry[]) =>
 
 /** Search engines report an empty sitemap as an error, so leave those out. */
 async function index(): Promise<string> {
-  const [job, forSale, trips, reviewed, answered, profiles] = await Promise.all(
-    [
+  const [job, forSale, trips, reviewed, answered, profiles, outside] =
+    await Promise.all([
       newestJob(),
       listings(1),
       travel(1),
@@ -250,8 +264,8 @@ async function index(): Promise<string> {
       employers(1).catch(() => []),
       questions(1).catch(() => []),
       members(1).catch(() => []),
-    ]
-  );
+      spots().catch(() => []),
+    ]);
   const parts: [name: string, lastmod: string | null][] = [
     [
       "static",
@@ -278,6 +292,9 @@ async function index(): Promise<string> {
   }
   if (profiles.length > 0) {
     parts.push(["members", newest(profiles)]);
+  }
+  if (outside.length > 0) {
+    parts.push(["spots", newest(outside)]);
   }
   return `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${parts
     .map(

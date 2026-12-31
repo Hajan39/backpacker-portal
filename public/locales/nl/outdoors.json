@@ -44,5 +44,49 @@
   "rules": "Officiële regels",
   "scotland": "Schotland",
   "close": "Sluiten",
-  "loadError": "Laden is niet gelukt."
+  "loadError": "Laden is niet gelukt.",
+  "spot": {
+    "add": "Plek toevoegen",
+    "edit": "Plek wijzigen",
+    "intro": "Voeg alleen plekken toe waar ook een vreemde mag stoppen. Nooit iemands tuin, erf of huis zonder toestemming.",
+    "kind": "Wat er is",
+    "name": "Naam",
+    "note": "Goed om te weten",
+    "noteHint": "Hoe je er komt, hoeveel ruimte er is, waar je op moet letten.",
+    "point": "Waar het is",
+    "pointHint": "Tik op de kaart of vul de coördinaten in.",
+    "here": "Ik sta er nu",
+    "lat": "Breedtegraad",
+    "lng": "Lengtegraad",
+    "picker": "Kaart om de plek aan te geven",
+    "access": "Wie het toestaat",
+    "accessOptions": {
+      "allowed": "Het is officieel of het staat op een bord",
+      "asked": "De eigenaar vindt het goed",
+      "unknown": "Ik weet het niet"
+    },
+    "price": "Prijs",
+    "unknownPrice": "Ik weet het niet",
+    "publish": "Op de kaart zetten",
+    "deleteTitle": "Deze plek verwijderen?",
+    "by": "Van een lid",
+    "missing": "Deze plek staat niet meer op de kaart.",
+    "signedOut": "Log in om een plek toe te voegen.",
+    "dataNote": "Iedereen ziet de plek en de precieze positie. Alleen ingelogde leden zien je naam.",
+    "errors": {
+      "spot_limit": "Je hebt al honderd plekken toegevoegd. Verwijder er eerst een.",
+      "spot_daily": "Je kunt tien plekken per dag toevoegen. Ga morgen verder."
+    },
+    "problems": {
+      "name": "Schrijf 3 tot 80 tekens.",
+      "note": "Schrijf 10 tot 1.000 tekens.",
+      "point": "Tik op de kaart of vul beide getallen in, bijvoorbeeld 50.85312 en 14.30127."
+    },
+    "accessNote": {
+      "allowed": "Volgens het lid is het officieel of staat een bord het toe.",
+      "asked": "Volgens het lid vindt de eigenaar het goed. Vraag het zelf ook.",
+      "unknown": "Het lid weet niet of je hier mag slapen."
+    },
+    "around": "Meer plekken in de buurt"
+  }
 }
