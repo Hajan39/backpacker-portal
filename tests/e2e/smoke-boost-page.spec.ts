@@ -102,6 +102,7 @@ test("an employer pays for a job after reading the conditions", async ({
           days: 30,
           vat: "none",
           code_ok: half || !body.code,
+          ...(body.code === "TOOMANY" && { code_wait: true }),
           codes: true,
         },
       });
@@ -120,6 +121,11 @@ test("an employer pays for a job after reading the conditions", async ({
   await code.fill("WRONG");
   await page.getByRole("button", { name: "Apply" }).click();
   await expect(page.getByRole("alert")).toHaveText("This code is not valid.");
+  await code.fill("TOOMANY");
+  await page.getByRole("button", { name: "Apply" }).click();
+  await expect(page.getByRole("alert")).toHaveText(
+    "This is too much for now. Please try again later."
+  );
   await expect(pay).toBeVisible();
   await code.fill("START");
   await page.getByRole("button", { name: "Apply" }).click();
