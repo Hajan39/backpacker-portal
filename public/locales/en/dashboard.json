@@ -4,6 +4,8 @@
   "showAll": "Show all",
   "offersMade": "Offers I made",
   "offerJob": "Offer a job",
+  "newStays": "New places to stay",
+  "until": "until {{date}}",
   "empty": "Your job applications, adverts, offers and trips will be listed here as soon as you have some.",
   "incomplete": "Some of your things did not load.",
   "todo": {
@@ -18,6 +20,7 @@
     "applicants": "New job applications",
     "seats": "Requests for a seat",
     "ending": "Your job offer ends soon",
+    "stayEnding": "Your offer of a place ends soon",
     "rate": "Rate how it went"
   }
 }
