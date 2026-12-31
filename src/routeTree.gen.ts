@@ -36,6 +36,7 @@ import { Route as AdminReportsRouteImport } from './routes/admin/reports'
 import { Route as AdminSecurityRouteImport } from './routes/admin/security'
 import { Route as AdminSetupRouteImport } from './routes/admin/setup'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
+import { Route as AuthGoogleRouteImport } from './routes/auth/google'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as CommunityUidRouteImport } from './routes/community_.$uid'
 import { Route as EmployersIndexRouteImport } from './routes/employers/index'
@@ -262,6 +263,11 @@ const AdminSetupRoute = AdminSetupRouteImport.update({
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth/callback',
   path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthGoogleRoute = AuthGoogleRouteImport.update({
+  id: '/auth/google',
+  path: '/auth/google',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
@@ -702,6 +708,7 @@ export interface FileRoutesByFullPath {
   '/admin/security': typeof AdminSecurityRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/auth/google': typeof AuthGoogleRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/community/$uid': typeof CommunityUidRoute
   '/employers/$slug': typeof EmployersSlugRoute
@@ -806,6 +813,7 @@ export interface FileRoutesByTo {
   '/admin/security': typeof AdminSecurityRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/auth/google': typeof AuthGoogleRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/community/$uid': typeof CommunityUidRoute
   '/employers/$slug': typeof EmployersSlugRoute
@@ -909,6 +917,7 @@ export interface FileRoutesById {
   '/admin/security': typeof AdminSecurityRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/auth/google': typeof AuthGoogleRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/community_/$uid': typeof CommunityUidRoute
   '/employers/$slug': typeof EmployersSlugRoute
@@ -1017,6 +1026,7 @@ export interface FileRouteTypes {
     | '/admin/security'
     | '/admin/setup'
     | '/auth/callback'
+    | '/auth/google'
     | '/auth/reset-password'
     | '/community/$uid'
     | '/employers/$slug'
@@ -1121,6 +1131,7 @@ export interface FileRouteTypes {
     | '/admin/security'
     | '/admin/setup'
     | '/auth/callback'
+    | '/auth/google'
     | '/auth/reset-password'
     | '/community/$uid'
     | '/employers/$slug'
@@ -1223,6 +1234,7 @@ export interface FileRouteTypes {
     | '/admin/security'
     | '/admin/setup'
     | '/auth/callback'
+    | '/auth/google'
     | '/auth/reset-password'
     | '/community_/$uid'
     | '/employers/$slug'
@@ -1314,6 +1326,7 @@ export interface RootRouteChildren {
   CommunityLazyRoute: typeof CommunityLazyRoute
   FaqLazyRoute: typeof FaqLazyRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
+  AuthGoogleRoute: typeof AuthGoogleRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   CommunityUidRoute: typeof CommunityUidRoute
   EmployersSlugRoute: typeof EmployersSlugRoute
@@ -1572,6 +1585,13 @@ declare module '@tanstack/react-router' {
       path: '/auth/callback'
       fullPath: '/auth/callback'
       preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/google': {
+      id: '/auth/google'
+      path: '/auth/google'
+      fullPath: '/auth/google'
+      preLoaderRoute: typeof AuthGoogleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/reset-password': {
@@ -2245,6 +2265,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityLazyRoute: CommunityLazyRoute,
   FaqLazyRoute: FaqLazyRoute,
   AuthCallbackRoute: AuthCallbackRoute,
+  AuthGoogleRoute: AuthGoogleRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   CommunityUidRoute: CommunityUidRoute,
   EmployersSlugRoute: EmployersSlugRoute,
