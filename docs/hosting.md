@@ -1,6 +1,6 @@
 # Running the site on another host than Vercel
 
-Production is on Vercel. `server/` runs the same site as one Node process, for a
+Production is on Hostinger since 31 December 2026. `server/` runs the same site as one Node process, for a
 host such as the Business plan of Hostinger. Vercel does not use this folder.
 
 ## How it works

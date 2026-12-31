@@ -8,7 +8,7 @@ import { CONTACT_CONFIG } from "@/settings/contact-config";
 import { getLocalizedContactInfo } from "@/utils/contact-helpers";
 import { generateId } from "@/utils/utils";
 
-const LAST_UPDATED = "2026-12-30";
+const LAST_UPDATED = "2026-12-31";
 const { company } = CONTACT_CONFIG;
 
 function PolicySection({ title, items }: { title: string; items: string[] }) {
