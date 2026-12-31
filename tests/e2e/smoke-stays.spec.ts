@@ -94,6 +94,21 @@ test("a guest finds a place and reads the rules, not whose it is", async ({
   expect(await problems(page)).toEqual([]);
 });
 
+test("an empty list leads to the map of places outside", async ({ page }) => {
+  await mockStays(page);
+  await page.route("**/rest/v1/stay_offers*", (route) =>
+    route.fulfill({ headers: CORS, json: [] })
+  );
+  await page.route("**/tile.openstreetmap.org/**", (route) => route.abort());
+  await page.goto("/stays");
+  await expect(page.getByText("No places found")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Sleeping outdoors or in a car" })
+    .click();
+  await expect(page).toHaveURL(/\/stays\/outdoors$/);
+  await expect(page.getByTestId("outdoor-map")).toBeVisible();
+});
+
 test("a member offers a place for help", async ({ page }) => {
   await signInMocked(page);
   const { writes } = await mockStays(page, ID);

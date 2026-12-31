@@ -23,6 +23,7 @@ const MOST = 3000;
 const TIMEOUT_MS = 30_000;
 const MOST_WAITING = 12;
 const NAME_LENGTH = 80;
+const WEB_LENGTH = 200;
 const CACHE = "public, s-maxage=604800, stale-while-revalidate=2592000";
 
 const OPEN = '["access"!~"^(private|no)$"]';
@@ -63,6 +64,14 @@ type Element = {
 const yesNo = (value?: string): boolean | undefined =>
   value === undefined || value === "unknown" ? undefined : value !== "no";
 const round = (value: number) => Math.round(value * 1e6) / 1e6;
+/** A tag is whatever somebody typed: only a real web address goes on. */
+const webOf = (value = ""): string | undefined => {
+  if (value.length > WEB_LENGTH || !URL.canParse(value)) {
+    return;
+  }
+  const { protocol, href } = new URL(value);
+  return protocol === "https:" || protocol === "http:" ? href : undefined;
+};
 
 export function placeOf(element: Element): OutdoorPlace | null {
   const { type, id, tags = {}, center } = element;
@@ -74,6 +83,7 @@ export function placeOf(element: Element): OutdoorPlace | null {
   }
   const noTents = named === "tent" && tags.tents === "no";
   const name = tags.name?.trim().slice(0, NAME_LENGTH);
+  const website = webOf(tags.website ?? tags["contact:website"]);
   const facts = {
     fee: yesNo(tags.fee),
     water: yesNo(tags.drinking_water),
@@ -90,6 +100,7 @@ export function placeOf(element: Element): OutdoorPlace | null {
     lat: round(lat),
     lng: round(lng),
     ...(name && { name }),
+    ...(website && { website }),
     ...facts,
   };
 }
