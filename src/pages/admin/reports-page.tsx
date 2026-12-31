@@ -43,6 +43,7 @@ const TARGETS: Record<ReportTarget, string> = {
   experience: "Zkušenost v profilu",
   story: "Příběh nebo článek",
   stay: "Ubytování",
+  spot: "Místo venku",
 };
 const STATUSES: Record<ReportStatus, string> = {
   open: "Otevřená",
@@ -82,6 +83,7 @@ const TAKE_DOWN: Partial<Record<ReportTarget, string>> = {
   ride: "Jízda se zruší a spolucestující dostanou zprávu. Vrátit se nedá.",
   member_review: "Hodnocení zmizí z profilu i z průměru.",
   stay: "Nabídku ubytování uvidí už jen její autor.",
+  spot: "Místo zmizí z mapy. Uvidí ho už jen jeho autor.",
 };
 
 const evidenceOf = (report: Report) =>

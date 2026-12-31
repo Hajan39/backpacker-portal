@@ -43,6 +43,22 @@ In New Zealand and Australia a bed and food for work can make somebody an employ
 who needs a visa for work and at least the minimum wage. The page and the form say
 so and link the official rules (`RULES` in `src/components/stays/stay-parts.tsx`).
 
+## Places outside
+
+Members can put a place for a tent or a car, a shelter or water on the map.
+
+- Table `public.outdoor_spots`, rules in `private.guard_outdoor_spots`, tests in
+  `supabase/tests/outdoor-spots.test.sql`. The limits for the form are in
+  `src/services/outdoors/spot-form.ts`.
+- The point is exact, unlike the town of an offer. It is a place, not a home.
+- Everybody sees the places. Who added one, only members see, through `spot_author`.
+  Somebody the author blocked sees nothing.
+- Each says who allows it: `allowed` (official, or a sign says so), `asked` (the
+  owner agreed) or `unknown`. `free` is empty when nobody knows.
+- Ten a day and a hundred altogether for a member. They do not end by themselves.
+- Reports, hiding, blocking, the export and deleting an account work as for other
+  things, with the type `spot`.
+
 ## Not here yet
 
 Places for money. In the EU, platforms where guests book short stays have duties

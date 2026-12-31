@@ -2282,6 +2282,57 @@ export type Database = {
           },
         ];
       };
+      outdoor_spots: {
+        Row: {
+          access: string;
+          created_at: string;
+          free: boolean | null;
+          id: string;
+          kind: string;
+          lat: number;
+          lng: number;
+          name: string;
+          note: string;
+          owner_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          access: string;
+          created_at?: string;
+          free?: boolean | null;
+          id?: string;
+          kind: string;
+          lat: number;
+          lng: number;
+          name: string;
+          note: string;
+          owner_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          access?: string;
+          created_at?: string;
+          free?: boolean | null;
+          id?: string;
+          kind?: string;
+          lat?: number;
+          lng?: number;
+          name?: string;
+          note?: string;
+          owner_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "outdoor_spots_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       privacy_settings: {
         Row: {
           allow_analytics: boolean;
@@ -5301,6 +5352,14 @@ export type Database = {
           location: string;
           mine: boolean;
           title: string;
+        }[];
+      };
+      spot_author: {
+        Args: { p_spot: string };
+        Returns: {
+          member_id: string;
+          name: string;
+          picture: string;
         }[];
       };
       stay_host: {
