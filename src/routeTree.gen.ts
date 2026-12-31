@@ -67,6 +67,7 @@ import { Route as RidesNewRouteImport } from './routes/rides/new'
 import { Route as StaysIndexRouteImport } from './routes/stays/index'
 import { Route as StaysStayIdRouteImport } from './routes/stays/$stayId'
 import { Route as StaysNewRouteImport } from './routes/stays/new'
+import { Route as StaysOutdoorsRouteImport } from './routes/stays/outdoors'
 import { Route as ToolsBudgetRouteImport } from './routes/tools/budget'
 import { Route as ToolsCarSaleRouteImport } from './routes/tools/car-sale'
 import { Route as ToolsChecklistRouteImport } from './routes/tools/checklist'
@@ -452,6 +453,11 @@ const StaysNewRoute = StaysNewRouteImport.update({
   path: '/stays/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaysOutdoorsRoute = StaysOutdoorsRouteImport.update({
+  id: '/stays/outdoors',
+  path: '/stays/outdoors',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsBudgetRoute = ToolsBudgetRouteImport.update({
   id: '/tools/budget',
   path: '/tools/budget',
@@ -710,6 +716,7 @@ export interface FileRoutesByFullPath {
   '/rides/new': typeof RidesNewRoute
   '/stays/$stayId': typeof StaysStayIdRoute
   '/stays/new': typeof StaysNewRoute
+  '/stays/outdoors': typeof StaysOutdoorsRoute
   '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
@@ -807,6 +814,7 @@ export interface FileRoutesByTo {
   '/rides/new': typeof RidesNewRoute
   '/stays/$stayId': typeof StaysStayIdRoute
   '/stays/new': typeof StaysNewRoute
+  '/stays/outdoors': typeof StaysOutdoorsRoute
   '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
@@ -911,6 +919,7 @@ export interface FileRoutesById {
   '/rides/new': typeof RidesNewRoute
   '/stays/$stayId': typeof StaysStayIdRoute
   '/stays/new': typeof StaysNewRoute
+  '/stays/outdoors': typeof StaysOutdoorsRoute
   '/tools/budget': typeof ToolsBudgetRoute
   '/tools/car-sale': typeof ToolsCarSaleRoute
   '/tools/checklist': typeof ToolsChecklistRoute
@@ -1016,6 +1025,7 @@ export interface FileRouteTypes {
     | '/rides/new'
     | '/stays/$stayId'
     | '/stays/new'
+    | '/stays/outdoors'
     | '/tools/budget'
     | '/tools/car-sale'
     | '/tools/checklist'
@@ -1113,6 +1123,7 @@ export interface FileRouteTypes {
     | '/rides/new'
     | '/stays/$stayId'
     | '/stays/new'
+    | '/stays/outdoors'
     | '/tools/budget'
     | '/tools/car-sale'
     | '/tools/checklist'
@@ -1216,6 +1227,7 @@ export interface FileRouteTypes {
     | '/rides/new'
     | '/stays/$stayId'
     | '/stays/new'
+    | '/stays/outdoors'
     | '/tools/budget'
     | '/tools/car-sale'
     | '/tools/checklist'
@@ -1301,6 +1313,7 @@ export interface RootRouteChildren {
   RidesNewRoute: typeof RidesNewRoute
   StaysStayIdRoute: typeof StaysStayIdRoute
   StaysNewRoute: typeof StaysNewRoute
+  StaysOutdoorsRoute: typeof StaysOutdoorsRoute
   ToolsBudgetRoute: typeof ToolsBudgetRoute
   ToolsCarSaleRoute: typeof ToolsCarSaleRoute
   ToolsChecklistRoute: typeof ToolsChecklistRoute
@@ -1794,6 +1807,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaysNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stays/outdoors': {
+      id: '/stays/outdoors'
+      path: '/stays/outdoors'
+      fullPath: '/stays/outdoors'
+      preLoaderRoute: typeof StaysOutdoorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/budget': {
       id: '/tools/budget'
       path: '/tools/budget'
@@ -2208,6 +2228,7 @@ const rootRouteChildren: RootRouteChildren = {
   RidesNewRoute: RidesNewRoute,
   StaysStayIdRoute: StaysStayIdRoute,
   StaysNewRoute: StaysNewRoute,
+  StaysOutdoorsRoute: StaysOutdoorsRoute,
   ToolsBudgetRoute: ToolsBudgetRoute,
   ToolsCarSaleRoute: ToolsCarSaleRoute,
   ToolsChecklistRoute: ToolsChecklistRoute,

@@ -103,6 +103,7 @@ const PAGES_WITH_TEXTS: Record<string, string> = {
   "/rides": "rides",
   "/safety": "safety",
   "/stays": "stays",
+  "/stays/outdoors": "outdoors",
   "/tools/budget": "budget",
   "/tools/car-sale": "carsale",
   "/tools/checklist": "checklist",

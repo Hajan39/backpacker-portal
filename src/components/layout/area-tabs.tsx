@@ -42,20 +42,20 @@ export function AreaTabs() {
   }
   const here = pathname.replace(LAST_SLASH, "").replace(LANGUAGE_OF_GUIDES, "");
   const first = FIRST[area.id];
+  const parts = enabledFeatures().filter((feature) => feature.area === area.id);
+  const shown = parts.find(({ second }) => second === here)?.path ?? here;
   const tabs = [
     { to: first.to, Icon: first.icon, label: t(first.label) },
-    ...enabledFeatures()
-      .filter((feature) => feature.area === area.id)
-      .map(({ id, path, icon }) => ({
-        to: path,
-        Icon: icon,
-        label:
-          // Short words: three fit next to each other on a phone.
-          id === "rentals" ? t("listings.rental.rent") : t(`areaTabs.${id}`),
-      })),
+    ...parts.map(({ id, path, icon }) => ({
+      to: path,
+      Icon: icon,
+      label:
+        // Short words: three fit next to each other on a phone.
+        id === "rentals" ? t("listings.rental.rent") : t(`areaTabs.${id}`),
+    })),
   ];
   // Only on the lists: a detail has its own way back.
-  if (tabs.length < 2 || !tabs.some(({ to }) => to === here)) {
+  if (tabs.length < 2 || !tabs.some(({ to }) => to === shown)) {
     return null;
   }
   return (
@@ -71,7 +71,7 @@ export function AreaTabs() {
         )}
       >
         {tabs.map(({ to, Icon, label }) => {
-          const current = to === here;
+          const current = to === shown;
           return (
             <li key={to}>
               <Button
