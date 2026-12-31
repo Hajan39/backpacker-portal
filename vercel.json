@@ -436,7 +436,7 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/sitemap-:part(static|landing|jobs|listings|travel|employers|questions|members).xml",
+      "source": "/sitemap-:part(static|landing|jobs|listings|travel|employers|questions|members|spots).xml",
       "destination": "/api/sitemap?part=:part"
     },
     {
