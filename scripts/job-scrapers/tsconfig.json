@@ -10,7 +10,9 @@
     "outDir": "./dist",
     "declaration": true,
     "allowImportingTsExtensions": true,
-    "noEmit": true
+    "noEmit": true,
+    "rootDir": "..",
+    "types": ["node"]
   },
   "include": ["*.ts", "../shared/*.ts"],
   "exclude": ["node_modules", "dist"]

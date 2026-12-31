@@ -80,7 +80,7 @@ export const ConversationView: React.FC<ConversationViewProps> = ({
       />
 
       <div
-        className="focus-visible:-outline-offset-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 focus-visible:outline-2 focus-visible:outline-ring sm:px-4"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 sm:px-4"
         ref={scrollContainerRef}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the keyboard has to be able to scroll it
         tabIndex={0}

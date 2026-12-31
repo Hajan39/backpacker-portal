@@ -34,7 +34,7 @@ export const ConversationListItem: React.FC<ConversationListItemProps> = ({
     <button
       aria-current={isActive || undefined}
       className={cn(
-        "focus-visible:-outline-offset-2 flex w-full touch-manipulation items-center gap-3 px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+        "flex w-full touch-manipulation items-center gap-3 px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
         isActive ? "bg-muted" : "hover:bg-muted/60"
       )}
       data-testid="conversation"

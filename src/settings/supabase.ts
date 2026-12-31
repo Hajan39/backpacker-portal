@@ -35,8 +35,9 @@ if (!supabaseAnonKey) {
 
 // Custom storage adapter pro explicitní localStorage management
 const customStorage =
-  typeof window !== "undefined"
-    ? {
+  typeof window === "undefined"
+    ? undefined
+    : {
         getItem: (key: string): string | null => {
           try {
             return window.localStorage.getItem(key);
@@ -59,8 +60,7 @@ const customStorage =
             console.error("Error removing from localStorage:", error);
           }
         },
-      }
-    : undefined;
+      };
 
 // Create a single supabase client for interacting with your database
 export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {

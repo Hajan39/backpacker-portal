@@ -99,7 +99,7 @@ const CreateJobPage: React.FC = () => {
       >
         {/* Back Button */}
         <Button
-          className="-mt-3 -ml-4 mb-2 flex items-center gap-2"
+          className="-mt-3 mb-2 -ml-4 flex items-center gap-2"
           onClick={() => navigate({ to: "/me/jobs" })}
           variant="ghost"
         >

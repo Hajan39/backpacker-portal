@@ -74,13 +74,13 @@ const TravelLogDetailPage: React.FC = () => {
 
   return (
     <TravelLogDetailSEO
-      description={text.content.substring(0, 160)}
+      description={text.content.slice(0, 160)}
       title={text.title}
     >
       <PageLayout maxWidth="xl" title={text.title}>
         {/* Back Button */}
         <Button
-          className="-mt-3 -ml-4 mb-2 flex items-center gap-2"
+          className="-mt-3 mb-2 -ml-4 flex items-center gap-2"
           onClick={() => navigate({ to: "/travel-logs" })}
           variant="ghost"
         >
