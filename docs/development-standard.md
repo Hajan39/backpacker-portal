@@ -5,7 +5,7 @@ them work, and what has to be set up by hand.
 
 ## Set up
 
-1. Node 22 (`engines` in `package.json`) and `npm ci`.
+1. Node 24 (`.nvmrc`) and `npm ci`.
 2. Copy the variables described in [README.md](../README.md) into `.env.local`.
 3. Docker, only for the database commands.
 4. `npm run check` has to pass before you change anything.

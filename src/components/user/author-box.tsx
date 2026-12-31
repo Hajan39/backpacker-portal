@@ -49,7 +49,7 @@ export function AuthorBox({
       </div>
       {withLinks && author?.profile_data?.links_under_stories && (
         <MemberLinks
-          className="-ml-3 mt-1 flex flex-wrap"
+          className="mt-1 -ml-3 flex flex-wrap"
           links={author.profile_data.social_media}
         />
       )}

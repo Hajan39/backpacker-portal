@@ -185,7 +185,7 @@ const MyListingsPage: React.FC = () => {
             {t("listings.tabs.myListings", "My Listings")}
             {/* Badge for offers received on my listings */}
             {unreadAsSeller > 0 && (
-              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-semibold text-white text-xs">
+              <span className="absolute -top-2 -right-2 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-semibold text-white text-xs">
                 {unreadAsSeller > 99 ? "99+" : unreadAsSeller}
               </span>
             )}
@@ -198,7 +198,7 @@ const MyListingsPage: React.FC = () => {
             {t("listings.tabs.myOffers", "My Offers")}
             {/* Badge for my offers that were answered */}
             {unreadAsBuyer > 0 && (
-              <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-semibold text-white text-xs">
+              <span className="absolute -top-2 -right-2 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-semibold text-white text-xs">
                 {unreadAsBuyer > 99 ? "99+" : unreadAsBuyer}
               </span>
             )}
@@ -211,7 +211,7 @@ const MyListingsPage: React.FC = () => {
               <Tent className="mr-2 hidden h-4 w-4 sm:block" />
               {t("listings.rental.tab", "Lending")}
               {rentalNews > 0 && (
-                <span className="-right-2 -top-2 absolute inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-semibold text-white text-xs">
+                <span className="absolute -top-2 -right-2 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger px-1.5 font-semibold text-white text-xs">
                   {rentalNews > 99 ? "99+" : rentalNews}
                 </span>
               )}

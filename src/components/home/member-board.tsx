@@ -73,7 +73,7 @@ function TodoRow({
   return (
     <li>
       <Link
-        className="focus-visible:-outline-offset-2 flex min-h-14 items-center gap-3 px-4 py-2 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+        className="flex min-h-14 items-center gap-3 px-4 py-2 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2"
         data-testid={`todo-${todo.kind}`}
         to={todo.href as "/"}
       >
