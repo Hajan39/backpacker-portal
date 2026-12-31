@@ -13,6 +13,10 @@ import {
   fetchWithRetry,
 } from "../../shared/http.ts";
 import { hasAccommodation } from "../../shared/parsing-utils.ts";
+import {
+  readableDescription,
+  readableText,
+} from "../../shared/readable-text.ts";
 import type { ScrapedJob, SourceBatch } from "../../shared/types.ts";
 
 const API_URL = "https://remoteok.com/api";
@@ -70,15 +74,16 @@ export function toScrapedJob(item: RemoteOKJob): ScrapedJob | null {
   if (!(item.position?.trim() && tags.some((t) => RELEVANT_TAGS.has(t)))) {
     return null;
   }
-  const description = item.description ?? "";
+  // The feed sends HTML, often with letters outside ASCII broken.
+  const description = readableDescription(item.description ?? "");
   // The feed sends 0 for "not stated".
   const amount = item.salary_min || null;
   return {
     externalId: `remoteok-${item.id}`,
-    title: item.position,
-    company: item.company ?? "",
-    location: item.location || "Remote / Worldwide",
-    description: description.slice(0, 10_000),
+    title: readableText(item.position),
+    company: readableText(item.company ?? ""),
+    location: readableText(item.location || "Remote / Worldwide"),
+    description,
     salaryText: salaryText(item),
     salaryAmount: amount,
     salaryCurrency: amount ? "USD" : null,

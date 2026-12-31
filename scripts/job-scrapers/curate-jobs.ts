@@ -1,8 +1,8 @@
 /**
  * Keeps the public job list useful: hides imported jobs that are not work for
- * travellers and repeated copies of the same advert, and corrects categories
- * and durations with the current rules. Nothing is deleted; a hidden job keeps
- * its page. Jobs posted by members are never touched.
+ * travellers and repeated copies of the same advert, and corrects categories,
+ * durations and texts stored as HTML with the current rules. Nothing is deleted;
+ * a hidden job keeps its page. Jobs posted by members are never touched.
  *
  *   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npx tsx curate-jobs.ts [--dry-run]
  */
@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseClient } from "../shared/job-importer.ts";
 import { detectDuration } from "../shared/parsing-utils.ts";
+import { readableDescription } from "../shared/readable-text.ts";
 import { detectCategory, isTravelJob } from "../shared/relevance.ts";
 
 const PAGE_SIZE = 1000;
@@ -34,7 +35,9 @@ export type CuratedJob = {
 
 export type Change = {
   id: string;
-  patch: Partial<Pick<CuratedJob, "listed" | "category" | "duration">>;
+  patch: Partial<
+    Pick<CuratedJob, "listed" | "category" | "duration" | "description">
+  >;
 };
 
 const key = (value: string): string =>
@@ -83,6 +86,13 @@ export function curate(jobs: CuratedJob[]): Change[] {
     }
 
     const patch: Change["patch"] = {};
+    const description =
+      job.source === "remoteok"
+        ? readableDescription(job.description, true)
+        : job.description;
+    if (description !== job.description) {
+      patch.description = description;
+    }
     if (listed !== job.listed) {
       patch.listed = listed;
     }
@@ -93,7 +103,7 @@ export function curate(jobs: CuratedJob[]): Change[] {
       }
       // Jobs without a stated length were stored as "permanent", and Adzuna's
       // "seasonal" ones as "1-3 months"; neither was in the advert.
-      const duration = detectDuration(`${job.title}. ${job.description}`);
+      const duration = detectDuration(`${job.title}. ${description}`);
       const guessed = job.duration === "permanent" || job.source === "adzuna";
       if (guessed && duration !== job.duration) {
         patch.duration = duration;
