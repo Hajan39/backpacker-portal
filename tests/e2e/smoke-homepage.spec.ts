@@ -164,3 +164,21 @@ test("the home page shows what members wrote, once there is enough", async ({
     page.getByRole("heading", { name: "Tipy od cestovatelů" })
   ).toBeInViewport();
 });
+
+for (const [width, opener] of [
+  [390, "Menu"],
+  [1280, "More"],
+] as const) {
+  test(`the menu leads to places to stay at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const header = page.locator("header");
+    await header.getByRole("button", { name: opener, exact: true }).click();
+    await page
+      .getByRole("dialog")
+      .getByRole("link", { name: "Places to stay" })
+      .click();
+    await expect(page).toHaveURL(/\/stays$/);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+}
