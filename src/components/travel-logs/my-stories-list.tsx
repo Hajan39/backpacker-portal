@@ -1,8 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Pencil, ThumbsUp, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import type { Rating } from "@/services/travel-logs/ratings-service";
 import type { TravelLog } from "@/types/travel-logs";
 import { formatDate } from "@/utils/format-date";
@@ -21,12 +26,15 @@ export function MyStoriesList({ logs, ratings, onDelete }: MyStoriesListProps) {
     <ul className="space-y-3">
       {logs.map((log) => (
         <li key={log.id}>
-          <Card className="gap-3 p-4" data-testid="travel-log-card">
+          <Card
+            className={cn("gap-3 p-4", clickableCardClass)}
+            data-testid="travel-log-card"
+          >
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0 space-y-2">
                 <h2 className="wrap-anywhere font-semibold text-lg">
                   <Link
-                    className="hover:underline"
+                    className={cardLinkClass}
                     params={{ logId: log.id }}
                     to="/travel-logs/$logId"
                   >
@@ -48,7 +56,7 @@ export function MyStoriesList({ logs, ratings, onDelete }: MyStoriesListProps) {
                   )}
                 </p>
               </div>
-              <div className="flex shrink-0 gap-2">
+              <div className="relative z-10 flex shrink-0 gap-2">
                 <Button asChild variant="outline">
                   <Link
                     params={{ logId: log.id }}

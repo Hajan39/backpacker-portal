@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "どの言語に対応していますか？",
-        "answer": "このサイトは16言語に対応しています。英語とチェコ語は私たちが書いており、その他の言語は機械翻訳です。おかしな表現があればお知らせください。"
+        "answer": "このサイトは16言語に対応しています。おかしな表現があればお知らせください。"
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "すべての求人",
       "applyExternal": "この求人に応募",
       "applyExternalHint": "{{host}}の元の求人ページが開きます",
-      "ownJob": "これはあなたが投稿した求人です。",
       "signInToApply": "ログインして応募",
       "signInToApplyHint": "この求人はメンバーが投稿したものです。無料アカウントがあれば、応募やメッセージ送信ができます。",
       "createAccount": "アカウントを作成",
@@ -828,8 +827,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "表示言語を選択してください。",
-    "machineTranslated": "機械翻訳"
+    "dialogDescription": "表示言語を選択してください。"
   },
   "listings": {
     "card": {
@@ -1019,7 +1017,6 @@
       "sellerLabel": "出品者",
       "offeredOn": "オファー日",
       "yourMessage": "あなたのメッセージ",
-      "viewListing": "出品を見る",
       "yourOffer": "あなたのオファー",
       "status": {
         "cancelled": "キャンセル済み",
@@ -1255,9 +1252,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "プランを削除",
       "edit": "プランを編集",
-      "view": "詳細を見る",
       "create": "プランを作成"
     },
     "basics": {
@@ -1497,7 +1492,9 @@
     },
     "image": {
       "add": "画像を追加",
-      "preview": "プレビュー {{number}}"
+      "preview": "プレビュー {{number}}",
+      "earlier": "写真 {{number}} を前へ",
+      "later": "写真 {{number}} を後ろへ"
     }
   },
   "user": {
@@ -1655,6 +1652,7 @@
     "rental_match": "新しく借りられるもの：{{title}}、1日{{price}}",
     "job_match": "「{{title}}」の新しい仕事：{{total}}件",
     "ride_match": "新しい相乗り：{{title}}",
+    "stay_match": "新しい宿泊場所：{{title}}",
     "verification_new": "確認を待つ雇用主がいます",
     "verification_done": "{{title}}の確認が終わりました",
     "answer_new": "質問「{{title}}」に回答がありました",
@@ -1716,6 +1714,20 @@
     "questions": "質問と回答",
     "stories": "旅の物語"
   },
+  "areaTabs": {
+    "plans": "旅行プラン",
+    "nearby": "近くの人",
+    "rides": "相乗り",
+    "stays": "宿泊",
+    "stories": "旅の話",
+    "safety": "安全",
+    "employers": "雇用主",
+    "watches": "保存した検索",
+    "carsale": "車の売買",
+    "questions": "質問",
+    "budget": "予算",
+    "checklist": "準備リスト"
+  },
   "blockedAccount": {
     "forever": "アカウントが停止されています。",
     "until": "アカウントは{{date}}まで停止されています。",
@@ -1749,5 +1761,11 @@
     "commission": "このリンクから購入されると、当サイトが手数料を受け取る場合があります。",
     "paid": "広告主がこの掲載枠の料金を支払っています。",
     "own": "当サイト自身のプロジェクトです。"
+  },
+  "owner": {
+    "yours": "あなたの投稿です。",
+    "asOthers": "下はほかの人に見えている内容です。ほかの人向けのボタンは、あなたには動作しません。",
+    "hidden": "今はほかの人には見つかりません。下は表示される場合の見え方です。",
+    "view": "ほかの人からの見え方"
   }
 }

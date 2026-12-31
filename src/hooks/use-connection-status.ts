@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  */
 export function useConnectionStatus() {
   const [isOnline, setIsOnline] = useState(
-    typeof navigator !== "undefined" ? navigator.onLine : true
+    typeof navigator === "undefined" ? true : navigator.onLine
   );
   const [wasOffline, setWasOffline] = useState(false);
 

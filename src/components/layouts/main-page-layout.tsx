@@ -56,8 +56,6 @@ export type MainPageLayoutProps = {
   children: React.ReactNode;
 
   // Additional content
-  /** Above the search, for example links to related pages. */
-  beforeSearch?: React.ReactNode;
   beforeContent?: React.ReactNode;
   afterContent?: React.ReactNode;
 };
@@ -86,7 +84,6 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
   loading = false,
   error,
   children,
-  beforeSearch,
   beforeContent,
   afterContent,
   sidebar,
@@ -132,8 +129,6 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
               </div>
             </div>
           )}
-
-          {beforeSearch}
 
           {/* Search and Actions Bar */}
           {(onSearchChange || onToggleFilters || createButton) && (

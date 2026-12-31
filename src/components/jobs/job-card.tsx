@@ -2,9 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import {
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { JobPerkBadges } from "@/components/jobs/job-perks";
 import { payLabel } from "@/components/jobs/labels";
+import { cn } from "@/lib/utils";
 import type { Job } from "@/types/jobs";
 import { jobPlace, relativeDate, sourceName } from "@/utils/job-format";
 import { getJobPay } from "@/utils/job-pay";
@@ -25,15 +30,17 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
 
   return (
     <article
-      className="relative rounded-xl border border-border bg-card p-4 shadow-xs transition hover:border-primary-line hover:shadow-md"
+      className={cn(
+        "rounded-xl border border-border bg-card p-4 shadow-xs",
+        clickableCardClass
+      )}
       data-testid="job-card"
     >
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <h3 className="line-clamp-2 break-words font-semibold text-base text-foreground leading-snug">
-            {/* The link covers the whole card. */}
             <Link
-              className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+              className={cardLinkClass}
               params={{ jobId: job.id }}
               to="/marketplace/jobs/$jobId"
             >
@@ -47,7 +54,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job }) => {
           )}
         </div>
         <FavoriteButton
-          className="-mt-2 -mr-2 relative z-10"
+          className="relative z-10 -mt-2 -mr-2"
           itemId={job.id}
           itemType="job"
         />

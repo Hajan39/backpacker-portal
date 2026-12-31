@@ -6,12 +6,17 @@ import {
 } from "@services/jobs/jobs-service";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Briefcase, Trash2 } from "lucide-react";
+import { Briefcase, Eye, Trash2 } from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useBoostOffer } from "@/components/boost/use-boost-offer";
+import {
+  CardArrow,
+  cardLinkClass,
+  clickableCardClass,
+} from "@/components/common/clickable-card";
 import { ErrorMessage } from "@/components/common/error-message";
 import { MyItemsPageLayout } from "@/components/common/my-items-page-layout";
 import { MyJobsPageSEO } from "@/components/seo/seo-wrapper";
@@ -19,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useJobChanges } from "@/hooks/use-job-changes";
+import { cn } from "@/lib/utils";
 import { isFeatureEnabled, jobPromotionOffered } from "@/settings/features";
 import type { Job } from "@/types/jobs";
 import { formatDate } from "@/utils/format-date";
@@ -121,10 +127,25 @@ const MyJobsPage: React.FC = () => {
         )}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {jobs.map((job) => (
-            <Card className="gap-0 px-4 sm:px-6" key={job.id}>
-              <div className="mb-1 font-medium text-lg">{job.title}</div>
+            <Card
+              className={cn("gap-0 px-4 sm:px-6", clickableCardClass)}
+              data-testid="my-job"
+              key={job.id}
+            >
+              <div className="mb-1 flex items-start justify-between gap-2">
+                <h2 className="wrap-anywhere font-semibold text-lg">
+                  <Link
+                    className={cardLinkClass}
+                    params={{ jobId: job.id }}
+                    to="/marketplace/jobs/$jobId"
+                  >
+                    {job.title}
+                  </Link>
+                </h2>
+                <CardArrow />
+              </div>
               <div className="text-muted-foreground text-sm">
-                {job.company} • {job.location}
+                {[job.company, job.location].filter(Boolean).join(" · ")}
               </div>
               {job.valid_until && (
                 <p
@@ -139,7 +160,7 @@ const MyJobsPage: React.FC = () => {
                       })}
                 </p>
               )}
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="relative z-10 mt-3 flex flex-wrap gap-2">
                 <Button asChild className="flex-1" variant="outline">
                   <Link params={{ id: job.id }} to="/me/jobs/$id">
                     {t("common.edit", "Edit")}
@@ -162,6 +183,16 @@ const MyJobsPage: React.FC = () => {
                     {t("jobs.my.extend", { days: DEFAULT_VALIDITY_DAYS })}
                   </Button>
                 )}
+                <Button asChild size="icon" variant="outline">
+                  <Link
+                    aria-label={`${t("owner.view")}: ${job.title}`}
+                    params={{ jobId: job.id }}
+                    title={t("owner.view")}
+                    to="/marketplace/jobs/$jobId"
+                  >
+                    <Eye aria-hidden="true" className="size-5" />
+                  </Link>
+                </Button>
                 <Button
                   aria-label={t("common.delete", "Delete")}
                   className="text-danger hover:bg-danger-soft hover:text-danger"

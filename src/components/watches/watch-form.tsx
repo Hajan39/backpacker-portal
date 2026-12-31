@@ -9,6 +9,7 @@ import { categoryLabel } from "@/components/jobs/labels";
 import { Field, fieldClass } from "@/components/meet/meet-ui";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
+import { STAY_KINDS } from "@/services/stays/stay-form";
 import {
   MAX_NAME,
   toWatchCriteria,
@@ -29,6 +30,7 @@ import {
 import type { JobPerk } from "@/types/jobs";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
 import { JOB_CATEGORIES } from "@/utils/constants";
+import { countryOptions } from "@/utils/country-names";
 import { getListingConditionLabel } from "@/utils/listing-labels";
 import { earliestToday } from "@/utils/local-date";
 
@@ -231,6 +233,40 @@ function RideFields({ values, set }: FieldsProps) {
   );
 }
 
+function StayFields({ values, set }: FieldsProps) {
+  const { t, i18n } = useTranslation("stays");
+  const id = useId();
+  return (
+    <>
+      <FilterInput
+        id={`${id}-town`}
+        label={t("form.town")}
+        onChange={(place) => set({ place })}
+        value={values.place}
+      />
+      <FilterSelect
+        id={`${id}-country`}
+        label={t("form.country")}
+        onChange={(country) => set({ country })}
+        options={countryOptions(i18n.resolvedLanguage).map(
+          ({ code, name }) => ({ value: code, label: name })
+        )}
+        value={values.country}
+      />
+      <FilterSelect
+        id={`${id}-kind`}
+        label={t("form.kind")}
+        onChange={(category) => set({ category })}
+        options={STAY_KINDS.map((value) => ({
+          value,
+          label: t(`kinds.${value}`),
+        }))}
+        value={values.category}
+      />
+    </>
+  );
+}
+
 type WatchFormProps = {
   ownerId: string;
   /** Changes this one; without it a new one is made. */
@@ -321,6 +357,7 @@ export function WatchForm({ ownerId, watch, full, onSaved }: WatchFormProps) {
         )}
         {kind === "job" && <JobFields {...fields} />}
         {kind === "ride" && <RideFields {...fields} />}
+        {kind === "stay" && <StayFields {...fields} />}
       </div>
       <div aria-live="polite" className="text-danger text-sm">
         {nothing && <p>{t("error.empty")}</p>}

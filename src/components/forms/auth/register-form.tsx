@@ -1,6 +1,6 @@
 import { useAuth } from "@contexts/auth/auth-context";
-import { Chrome } from "lucide-react";
 import { useState } from "react";
+import { Chrome } from "@/components/common/brand-icons";
 import { DataNote } from "@/components/common/data-note";
 import { useAppForm } from "@/components/forms/form-context";
 import { InviteWelcome } from "@/components/invite/invite-welcome";

@@ -139,7 +139,7 @@ const UserPublicProfilePage: React.FC = () => {
 
   return (
     <PublicProfileSEO
-      description={profile.bio?.substring(0, 160) ?? undefined}
+      description={profile.bio?.slice(0, 160) ?? undefined}
       name={profile.display_name ?? "Traveler Profile"}
       // Only for members who allowed it.
       noIndex={!portfolio?.in_search}

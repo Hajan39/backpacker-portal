@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ViewAsOthers } from "@/components/common/owner-bar";
 import { PageLayout } from "@/components/common/page-layout";
 import {
   ListingForm,
@@ -193,7 +194,7 @@ const EditListingPage: React.FC = () => {
       />
       {/* Back Button */}
       <Button
-        className="-mt-4 -ml-4 mb-4 flex items-center gap-2"
+        className="-mt-4 mb-4 -ml-4 flex items-center gap-2"
         onClick={() => navigate({ to: "/me/listings" })}
         variant="ghost"
       >
@@ -202,12 +203,14 @@ const EditListingPage: React.FC = () => {
       </Button>
 
       {/* Header with Delete Button */}
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <Badge variant="secondary">
-            {listing.status ? getListingStatusLabel(t, listing.status) : ""}
-          </Badge>
-        </div>
+      <div className="mb-6 flex flex-wrap items-center gap-2">
+        <Badge className="mr-auto" variant="secondary">
+          {listing.status ? getListingStatusLabel(t, listing.status) : ""}
+        </Badge>
+        <ViewAsOthers
+          params={{ listingId: id }}
+          to="/marketplace/listings/$listingId"
+        />
         <Button
           className="flex items-center gap-2"
           onClick={handleDelete}

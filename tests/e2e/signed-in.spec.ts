@@ -442,7 +442,16 @@ test("haggles over a car: other price, cancelled handover, second try", async ({
   // The seller already confirmed, the buyer changes their mind.
   await pressAndConfirm(sellerPage, "Confirm Delivery");
   await pressAndConfirm(buyerPage, "Cancel Transfer");
-  await expect.poll(() => ownerOf(seller, car)).toBe(seller.id);
+  // The car was the seller's all along: only this says the cancelling is done.
+  await expect
+    .poll(async () => {
+      const [row] = await must(
+        seller.db.from("listings").select("status").eq("id", car)
+      );
+      return row.status;
+    })
+    .toBe("for_sale");
+  expect(await ownerOf(seller, car)).toBe(seller.id);
 
   await makeOffer(buyerPage, car, "4600");
   await sellerPage.goto(`/me/listings/${car}`);

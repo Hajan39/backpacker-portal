@@ -383,7 +383,7 @@ const LoadedProfileForm: React.FC<
       </Card>
 
       {error && <ErrorMessage message={error} />}
-      <div className="-mx-4 sticky bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] z-10 flex justify-end gap-3 border-t bg-card px-4 py-2 sm:mx-0 md:static md:border-0 md:bg-transparent md:p-0">
+      <div className="sticky bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] z-10 -mx-4 flex justify-end gap-3 border-t bg-card px-4 py-2 sm:mx-0 md:static md:border-0 md:bg-transparent md:p-0">
         {onCancel && (
           <Button onClick={onCancel} type="button" variant="outline">
             {t("common.cancel")}

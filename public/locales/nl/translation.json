@@ -402,7 +402,7 @@
       },
       "languages": {
         "question": "Welke talen ondersteunen jullie?",
-        "answer": "De site is beschikbaar in 16 talen. Engels en Tsjechisch schrijven we zelf; de andere talen zijn machinaal vertaald, dus laat het ons weten als iets niet klopt."
+        "answer": "De site is beschikbaar in 16 talen. Laat het ons weten als iets niet klopt."
       }
     }
   },
@@ -584,7 +584,6 @@
       "allJobs": "Alle banen",
       "applyExternal": "Solliciteer op deze baan",
       "applyExternalHint": "Opent de originele vacature op {{host}}",
-      "ownJob": "Dit is jouw vacature.",
       "signInToApply": "Log in om te solliciteren",
       "signInToApplyHint": "Deze baan is geplaatst door een lid. Met een gratis account kun je solliciteren en een bericht sturen.",
       "createAccount": "Account aanmaken",
@@ -828,8 +827,7 @@
     }
   },
   "languages": {
-    "dialogDescription": "Kies de taal van de interface.",
-    "machineTranslated": "Machinaal vertaald"
+    "dialogDescription": "Kies de taal van de interface."
   },
   "listings": {
     "card": {
@@ -1019,7 +1017,6 @@
       "sellerLabel": "Verkoper",
       "offeredOn": "Geboden op",
       "yourMessage": "Jouw bericht",
-      "viewListing": "Advertentie bekijken",
       "yourOffer": "Jouw bod",
       "status": {
         "cancelled": "Geannuleerd",
@@ -1255,9 +1252,7 @@
   },
   "travel": {
     "actions": {
-      "delete": "Plan verwijderen",
       "edit": "Plan bewerken",
-      "view": "Details bekijken",
       "create": "Plan maken"
     },
     "basics": {
@@ -1498,7 +1493,9 @@
     },
     "image": {
       "add": "Afbeelding toevoegen",
-      "preview": "Voorbeeld {{number}}"
+      "preview": "Voorbeeld {{number}}",
+      "earlier": "Foto {{number}} naar voren",
+      "later": "Foto {{number}} naar achteren"
     }
   },
   "user": {
@@ -1656,6 +1653,7 @@
     "rental_match": "Nieuw te leen: {{title}}, {{price}} per dag",
     "job_match": "Nieuw werk voor ‘{{title}}’: {{total}}",
     "ride_match": "Een nieuwe lift: {{title}}",
+    "stay_match": "Een nieuwe slaapplek: {{title}}",
     "verification_new": "Een werkgever wacht op controle",
     "verification_done": "De controle van {{title}} is klaar",
     "answer_new": "Iemand beantwoordde je vraag {{title}}",
@@ -1717,6 +1715,20 @@
     "questions": "Vragen en antwoorden",
     "stories": "Reisverhalen"
   },
+  "areaTabs": {
+    "plans": "Reisplannen",
+    "nearby": "In de buurt",
+    "rides": "Meerijden",
+    "stays": "Slapen",
+    "stories": "Verhalen",
+    "safety": "Veiligheid",
+    "employers": "Werkgevers",
+    "watches": "Zoekalerts",
+    "carsale": "Autoverkoop",
+    "questions": "Vragen",
+    "budget": "Budget",
+    "checklist": "Checklist"
+  },
   "blockedAccount": {
     "forever": "Je account is geblokkeerd.",
     "until": "Je account is geblokkeerd tot {{date}}.",
@@ -1750,5 +1762,11 @@
     "commission": "Als je via deze link iets koopt, kunnen we commissie krijgen.",
     "paid": "De adverteerder betaalt voor deze plek.",
     "own": "Dit is een project van onszelf."
+  },
+  "owner": {
+    "yours": "Dit is van jou.",
+    "asOthers": "Hieronder staat wat anderen zien. Hun knoppen doen bij jou niets.",
+    "hidden": "Anderen vinden het nu niet. Hieronder staat hoe het eruit zou zien.",
+    "view": "Bekijken zoals anderen"
   }
 }

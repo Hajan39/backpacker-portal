@@ -1,3 +1,5 @@
+import { STAY_KINDS } from "@/services/stays/stay-form";
+import type { StaySearch } from "@/services/stays/stays-service";
 import {
   LISTING_CATEGORIES,
   LISTING_CONDITION,
@@ -11,13 +13,20 @@ export const MAX_TEXT = 100;
 export const MAX_NAME = 60;
 const MAX_PRICE = 1_000_000_000_000;
 
-export const WATCH_KINDS = ["listing", "rental", "job", "ride"] as const;
+export const WATCH_KINDS = [
+  "listing",
+  "rental",
+  "job",
+  "ride",
+  "stay",
+] as const;
 export type WatchKind = (typeof WATCH_KINDS)[number];
 
 /** What a saved search looks for, as the database keeps it. */
 export type WatchCriteria = {
   kind: WatchKind;
   search: string | null;
+  /** For a place to stay: free or for help. */
   category: string | null;
   condition: string | null;
   min_price: number | null;
@@ -92,7 +101,13 @@ const ride = (input: CriteriaInput): Partial<WatchCriteria> => {
   };
 };
 
-const FIELDS = { listing: thing, rental: thing, job, ride };
+const stay = (input: CriteriaInput): Partial<WatchCriteria> => ({
+  category: STAY_KINDS.find((kind) => kind === input.category) ?? null,
+  place: text(input.place),
+  country: text(input.country),
+});
+
+const FIELDS = { listing: thing, rental: thing, job, ride, stay };
 
 /** What the database accepts, or null when nothing is left to watch for. */
 export function toWatchCriteria(input: CriteriaInput): WatchCriteria | null {
@@ -157,3 +172,11 @@ export function watchFromJobSearch(search: JobSearch): WatchCriteria | null {
     duration: search.duration,
   });
 }
+
+export const watchFromStaySearch = (search: StaySearch): WatchCriteria | null =>
+  toWatchCriteria({
+    kind: "stay",
+    category: search.kind,
+    place: cleanSearchTerm(search.town ?? ""),
+    country: search.country,
+  });

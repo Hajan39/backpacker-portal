@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DataNote } from "@/components/common/data-note";
 import { useAppForm } from "@/components/forms/form-context";
+import { PhotoGallery } from "@/components/forms/image-gallery-upload";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -13,6 +14,7 @@ import {
   MAX_DAYS,
   MAX_GUESTS,
   MAX_HOURS,
+  MAX_PHOTOS,
   STAY_KINDS,
   STAY_PERKS,
   STAY_PLACES,
@@ -21,22 +23,37 @@ import {
   type StayValues,
   toStayValues,
 } from "@/services/stays/stay-form";
+import { storePhotos, tidyStayPhotos } from "@/services/stays/stay-photos";
 import { type Stay, saveStay } from "@/services/stays/stays-service";
 import { countryOptions } from "@/utils/country-names";
 import { getAllCurrencies } from "@/utils/currency";
 import { dbErrorKey } from "@/utils/db-error";
 import { WorkNote } from "./stay-parts";
 
-const ERRORS = ["stay_date", "stay_limit"] as const;
+const ERRORS = ["stay_date", "stay_limit", "bad_photo", "upload"] as const;
 
 export function StayForm({ stay, userId }: { stay?: Stay; userId: string }) {
   const { t, i18n } = useTranslation("stays");
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const formRef = useRef<HTMLFormElement>(null);
+  const stored = useRef(new Map<File, string>());
   const [problems, setProblems] = useState<StayProblems>({});
   const save = useMutation({
-    mutationFn: (row: StayRow) => saveStay(row, userId, stay?.id),
+    mutationFn: async ({
+      row,
+      photos,
+    }: Pick<StayValues, "photos"> & { row: StayRow }) => {
+      const urls = await storePhotos(photos, stored.current).catch((cause) => {
+        throw new Error("upload", { cause });
+      });
+      const id = await saveStay({ ...row, photos: urls }, userId, stay?.id);
+      void tidyStayPhotos(
+        userId,
+        stay?.photos.filter((url) => !urls.includes(url)) ?? []
+      );
+      return id;
+    },
     onSuccess: async (stayId) => {
       await queryClient.invalidateQueries({ queryKey: ["stays"] });
       await navigate({ to: "/stays/$stayId", params: { stayId } });
@@ -48,7 +65,7 @@ export function StayForm({ stay, userId }: { stay?: Stay; userId: string }) {
       const checked = checkStay(value);
       if ("row" in checked) {
         setProblems({});
-        save.mutate(checked.row);
+        save.mutate({ row: checked.row, photos: value.photos });
         return;
       }
       setProblems(checked.problems);
@@ -179,6 +196,27 @@ export function StayForm({ stay, userId }: { stay?: Stay; userId: string }) {
             />
           )}
         </form.AppField>
+        <fieldset aria-describedby="stay-photos-hint" className="min-w-0">
+          <legend className="mb-2 font-medium text-foreground text-sm">
+            {t("form.photos")}
+          </legend>
+          <form.AppField name="photos">
+            {(field) => (
+              <PhotoGallery
+                maxImages={MAX_PHOTOS}
+                onChange={field.handleChange}
+                photos={field.state.value}
+                sortable
+              />
+            )}
+          </form.AppField>
+          <p
+            className="mt-2 text-muted-foreground text-sm"
+            id="stay-photos-hint"
+          >
+            {t("form.photosHint", { most: MAX_PHOTOS })}
+          </p>
+        </fieldset>
         <fieldset>
           <legend className="mb-2 font-medium text-foreground text-sm">
             {t("form.perks")}

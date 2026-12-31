@@ -24,6 +24,7 @@ import { PlanPeople } from "@/components/travel/plan-people";
 import { PlanRides } from "@/components/travel/plan-rides";
 import { PlanStops } from "@/components/travel/plan-stops";
 import { TripContactForm } from "@/components/travel/trip-contact-form";
+import { AuthorBox } from "@/components/user/author-box";
 import { planMembers } from "@/services/travel/trip-service";
 import { isFeatureEnabled } from "@/settings/features";
 import { refresh } from "@/settings/refresh";
@@ -62,7 +63,7 @@ const TravelPlanDetailPage: React.FC = () => {
     enabled: isSessionReady,
     retry: 1,
   });
-  const { data: members = [] } = useQuery({
+  const { data: members = [], isLoading: membersLoading } = useQuery({
     queryKey: ["trip", planId, "members"],
     queryFn: () => planMembers(planId),
     enabled: Boolean(plan && me),
@@ -215,6 +216,15 @@ const TravelPlanDetailPage: React.FC = () => {
               </div>
             )}
           </Section>
+
+          {!(isMember || membersLoading) && plan.owner_id && (
+            <div className="empty:hidden">
+              <AuthorBox
+                title={t("travelLogs.detail.author")}
+                userId={plan.owner_id}
+              />
+            </div>
+          )}
 
           <Section title={t("travel.create.itinerary", "Itinerary")}>
             <PlanStops

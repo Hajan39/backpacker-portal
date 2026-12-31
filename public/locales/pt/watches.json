@@ -59,7 +59,8 @@
     "listing": "Algo para comprar",
     "rental": "Algo para pegar emprestado",
     "job": "Um trabalho",
-    "ride": "Uma carona"
+    "ride": "Uma carona",
+    "stay": "Um alojamento"
   },
   "editTitle": "Alterar a busca",
   "save": "Salvar"

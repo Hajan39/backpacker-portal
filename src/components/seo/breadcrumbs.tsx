@@ -41,6 +41,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
       <nav aria-label={t("ui.navigation.breadcrumb", "Breadcrumb")}>
         <ol className="flex min-w-0 flex-wrap items-center">
           {allItems.map((item, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: two steps may share an address
             <li className="flex items-center" key={`${item.url}-${index}`}>
               {index > 0 && (
                 <ChevronRight

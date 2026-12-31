@@ -218,7 +218,7 @@ do GitHubu (Settings, Secrets and variables, Actions) nebo do Vercelu.
 ### B. Nasazení na web
 
 5. Rozhodněte o sloučení PR. Sloučením se spustí migrace
-   `20261230150000_push_in_the_apps.sql` na produkci a nasadí se web.
+   `20261231090000_push_in_the_apps.sql` na produkci a nasadí se web.
 6. V Supabase otevřete Authentication, URL Configuration a do Redirect URLs přidejte
    `com.backpackerportal.app://auth/callback`. Bez toho se v aplikaci nepřihlásíte
    přes Google.

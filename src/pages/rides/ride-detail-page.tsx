@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { OthersOnly, OwnerBar } from "@/components/common/owner-bar";
 import { PageLayout } from "@/components/common/page-layout";
 import {
   Field,
@@ -83,11 +84,41 @@ type Props = {
   userId: string;
 };
 
-function DriverSide({ ride, requests, people }: Props) {
+function isOpen(ride: Ride) {
+  return !ride.cancelled_at && ride.departure_date >= earliestToday();
+}
+
+function CancelRide({ rideId }: { rideId: string }) {
   const { t } = useTranslation("rides");
   const { busy, run } = useChange();
   const [confirming, setConfirming] = useState(false);
-  const open = !ride.cancelled_at && ride.departure_date >= earliestToday();
+  return (
+    <>
+      <Button
+        disabled={busy}
+        onClick={() => setConfirming(true)}
+        variant="destructive"
+      >
+        {t("cancelRide")}
+      </Button>
+      <ConfirmDialog
+        cancelLabel={t("translation:common.back")}
+        confirmLabel={t("cancelRide")}
+        description={t("cancelConfirm.text")}
+        onConfirm={() => void run(() => cancelRide(rideId))}
+        onOpenChange={setConfirming}
+        open={confirming}
+        title={t("cancelConfirm.title")}
+        variant="destructive"
+      />
+    </>
+  );
+}
+
+function DriverSide({ ride, requests, people }: Props) {
+  const { t } = useTranslation("rides");
+  const { busy, run } = useChange();
+  const open = isOpen(ride);
 
   return (
     <section className="space-y-3">
@@ -141,27 +172,6 @@ function DriverSide({ ride, requests, people }: Props) {
           </li>
         ))}
       </ul>
-      {open && (
-        <>
-          <Button
-            disabled={busy}
-            onClick={() => setConfirming(true)}
-            variant="destructive"
-          >
-            {t("cancelRide")}
-          </Button>
-          <ConfirmDialog
-            cancelLabel={t("translation:common.back")}
-            confirmLabel={t("cancelRide")}
-            description={t("cancelConfirm.text")}
-            onConfirm={() => void run(() => cancelRide(ride.id))}
-            onOpenChange={setConfirming}
-            open={confirming}
-            title={t("cancelConfirm.title")}
-            variant="destructive"
-          />
-        </>
-      )}
     </section>
   );
 }
@@ -301,6 +311,15 @@ function Detail({ rideId, userId }: { rideId: string; userId: string }) {
   const props = { ...query.data, userId };
   return (
     <>
+      {driving && (
+        <>
+          {/* Who asked is for the driver only, so it stands above the bar. */}
+          <DriverSide {...props} />
+          <OwnerBar visible={isOpen(ride)}>
+            {isOpen(ride) && <CancelRide rideId={ride.id} />}
+          </OwnerBar>
+        </>
+      )}
       <section className="space-y-2 rounded-2xl border border-border bg-card p-4 sm:p-6">
         <h2 className="break-words font-semibold text-2xl text-foreground">
           {ride.from_town} → {ride.to_town}
@@ -311,23 +330,23 @@ function Detail({ rideId, userId }: { rideId: string; userId: string }) {
             {ride.note}
           </p>
         )}
-        {!driving && (
-          <>
-            <p className="pt-2 font-medium text-muted-foreground text-sm">
-              {t("driver")}
-            </p>
-            <Person
-              id={ride.driver_id}
-              person={query.data.people[ride.driver_id]}
-            />
-            <div className="flex flex-wrap items-center gap-4">
-              <MessageButton memberId={ride.driver_id} />
-              <ReportButton id={ride.id} type="ride" />
-            </div>
-          </>
-        )}
+        <p className="pt-2 font-medium text-muted-foreground text-sm">
+          {t("driver")}
+        </p>
+        <Person
+          id={ride.driver_id}
+          person={query.data.people[ride.driver_id]}
+        />
+        <div className="flex flex-wrap items-center gap-4">
+          <OthersOnly preview={driving}>
+            <MessageButton memberId={ride.driver_id} />
+          </OthersOnly>
+          {!driving && <ReportButton id={ride.id} type="ride" />}
+        </div>
       </section>
-      {driving ? <DriverSide {...props} /> : <PassengerSide {...props} />}
+      <OthersOnly preview={driving}>
+        <PassengerSide {...props} />
+      </OthersOnly>
     </>
   );
 }

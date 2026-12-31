@@ -1,15 +1,21 @@
+import { STAY_BUCKET } from "@/services/photos-service";
 import { deleteMyRentalPhotos } from "@/services/rentals/rental-photos";
 import { supabase } from "@/settings/supabase";
 
-// Every upload goes to a folder named after the member.
-const BUCKETS = ["listings", "profiles"];
+/** Most uploads go to a folder named after the member. */
+const FOLDERS = (userId: string) => [
+  { bucket: "listings", path: userId },
+  { bucket: "profiles", path: userId },
+  // No folder: the storage lists only the files of whoever asks.
+  { bucket: STAY_BUCKET, path: "" },
+];
 const PAGE = 100;
 
 async function deleteFiles(userId: string): Promise<void> {
-  for (const bucket of BUCKETS) {
+  for (const { bucket, path } of FOLDERS(userId)) {
     const folder = supabase.storage.from(bucket);
     for (;;) {
-      const { data, error } = await folder.list(userId, { limit: PAGE });
+      const { data, error } = await folder.list(path, { limit: PAGE });
       if (error) {
         throw new Error(`Failed to list files: ${error.message}`);
       }
@@ -17,7 +23,7 @@ async function deleteFiles(userId: string): Promise<void> {
         break;
       }
       const { data: removed, error: removeError } = await folder.remove(
-        data.map(({ name }) => `${userId}/${name}`)
+        data.map(({ name }) => (path ? `${path}/${name}` : name))
       );
       if (removeError || !removed?.length) {
         throw new Error(`Failed to delete files: ${removeError?.message}`);

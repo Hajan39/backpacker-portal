@@ -67,6 +67,8 @@ create policy promotion_credits_own on public.promotion_credits for select to au
   [docs/security-definer-functions.md](../docs/security-definer-functions.md).
 - Revoke `execute` from `public` and `anon`, then grant it by name.
 - A new bucket for photos of members is added to the three `own_folder_*` policies.
+  When the address must not tell whose a photo is, follow the policies
+  `stay_photos_*` instead.
 - A new table that members write to gets the trigger `private.limit_row_size`, so
   that nobody can store megabytes in one row.
 - Lock what you check and change. Test that a stranger and a guest are refused, in

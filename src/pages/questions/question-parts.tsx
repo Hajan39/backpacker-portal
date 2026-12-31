@@ -19,7 +19,7 @@ export function Byline({ post }: { post: Post }) {
     <p className="text-muted-foreground text-sm">
       {post.author_id && post.author_name ? (
         <Link
-          className="underline underline-offset-2"
+          className="relative z-10 underline underline-offset-2"
           params={{ uid: post.author_id }}
           to="/users/$uid"
         >
@@ -53,7 +53,7 @@ export function QuestionFacts({ question }: { question: Question }) {
           {question.tags.map((tag) => (
             <li key={tag}>
               <Link
-                className="wrap-anywhere inline-flex min-h-8 items-center rounded-full bg-muted px-3 text-foreground hover:bg-muted-strong"
+                className="wrap-anywhere relative z-10 inline-flex min-h-8 items-center rounded-full bg-muted px-3 text-foreground hover:bg-muted-strong"
                 search={{ q: tag }}
                 to="/questions"
               >

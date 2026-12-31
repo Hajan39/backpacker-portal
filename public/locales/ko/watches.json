@@ -59,7 +59,8 @@
     "listing": "살 물건",
     "rental": "빌릴 물건",
     "job": "일자리",
-    "ride": "카풀"
+    "ride": "카풀",
+    "stay": "숙소"
   },
   "editTitle": "검색 변경",
   "save": "저장"

@@ -3236,6 +3236,7 @@ export type Database = {
           owner_id: string;
           pay_per_week: number | null;
           perks: string[];
+          photos: string[];
           place: string;
           tasks: string | null;
           title: string;
@@ -3263,6 +3264,7 @@ export type Database = {
           owner_id: string;
           pay_per_week?: number | null;
           perks?: string[];
+          photos?: string[];
           place: string;
           tasks?: string | null;
           title: string;
@@ -3289,6 +3291,7 @@ export type Database = {
           owner_id?: string;
           pay_per_week?: number | null;
           perks?: string[];
+          photos?: string[];
           place?: string;
           tasks?: string | null;
           title?: string;

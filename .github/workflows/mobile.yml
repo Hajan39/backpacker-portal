@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: "22"
+  NODE_VERSION: "24"
   APP_VERSION: "1.0.0"
   APP_BUILD: ${{ github.run_number }}
   # For the start of the app on a simulator: no backend answers there.
