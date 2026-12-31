@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
-select plan(28);
+select plan(31);
 
 create function pg_temp.id(n integer) returns uuid language sql as
   $$ select ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
@@ -82,6 +82,22 @@ select pg_temp.as_admin();
 select public.admin_end_boost_discount(id) from public.admin_boost_discounts() where code is null;
 set local role service_role;
 select is(pg_temp.price(4), 50000, 'an ended discount is over');
+
+-- The server counts how many codes a member tries.
+reset role;
+set local role service_role;
+select lives_ok(
+  $$select public.count_write('00000000-0000-4000-8000-0000000000fe', 'boost_code', 2, 40)
+    from generate_series(1, 2)$$,
+  'the server may count the codes a member tries');
+select throws_ok(
+  $$select public.count_write('00000000-0000-4000-8000-0000000000fe', 'boost_code', 2, 40)$$,
+  'PT429', 'too_many_writes', 'and is told when there were too many');
+reset role;
+select ok(
+  not has_function_privilege('authenticated',
+    'public.count_write(text, text, integer, integer)', 'execute'),
+  'a member cannot use up the tries of somebody else');
 
 select * from finish();
 rollback;

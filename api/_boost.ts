@@ -31,6 +31,8 @@ const OPEN_MINUTES = 60;
 const TIMEOUT_MS = 15_000;
 const MAX_BODY = 200_000;
 const MAX_CODE = 40;
+const CODES_AN_HOUR = 20;
+const CODES_A_DAY = 40;
 
 /** All that can change what we know about an order. */
 const EVENTS = new Set([
@@ -268,9 +270,28 @@ const toDatabase = (settings: Settings, member: Member, what: Purchase) => ({
   p_live: settings.live,
 });
 
+/**
+ * Whether the member may try one more code. The database counts, so neither a
+ * restart nor a second server gives new tries. Right and wrong ones count alike:
+ * otherwise the limit itself would tell which is right.
+ */
+async function mayTryCode(member: Member): Promise<boolean> {
+  const res = await call("count_write", {
+    p_writer: member.id,
+    p_action: "boost_code",
+    p_per_hour: CODES_AN_HOUR,
+    p_per_day: CODES_A_DAY,
+  });
+  if (!(res.ok || res.status === 429)) {
+    throw new Error(`Boost: counting the codes returned ${res.status}`);
+  }
+  return res.ok;
+}
+
 /** The price for this member, with the discounts they can still use. */
 async function quote(
   settings: Settings,
+  /** Goes over what the database says about the price. */
   sale: object,
   member: Member,
   what: Purchase
@@ -281,7 +302,7 @@ async function quote(
   }
   const [price] = (await res.json()) as object[];
   return price
-    ? json({ ...sale, ...price })
+    ? json({ ...price, ...sale })
     : json({ error: "not_available" }, 409);
 }
 
@@ -459,7 +480,18 @@ export async function boost(req: Request): Promise<Response> {
         });
       }
       const code =
-        typeof body.code === "string" ? body.code.slice(0, MAX_CODE) : null;
+        typeof body.code === "string"
+          ? body.code.trim().slice(0, MAX_CODE) || null
+          : null;
+      const wait = code !== null && !(await mayTryCode(member));
+      if (wait && wanted) {
+        return json({ error: "too_many" }, 429);
+      }
+      if (wait) {
+        const plain = { kind, id, code: null };
+        const told = { ...sale, code_ok: false, code_wait: true };
+        return await quote(settings, told, member, plain);
+      }
       const what = { kind, id, code };
       return wanted
         ? await openCheckout(
