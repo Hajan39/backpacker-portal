@@ -131,6 +131,6 @@ describe("pins that would cover each other", () => {
   });
   it("do not depend on the order they came in", () => {
     const pile = [place("n2"), place("n1")];
-    expect(pinsFor(pile, TOWN)).toEqual(pinsFor(pile.toReversed(), TOWN));
+    expect(pinsFor(pile, TOWN)).toEqual(pinsFor([...pile].reverse(), TOWN));
   });
 });
