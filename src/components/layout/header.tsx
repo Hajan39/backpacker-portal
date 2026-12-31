@@ -3,6 +3,7 @@ import EmailVerificationBanner from "@forms/auth/email-verification-banner";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import {
+  Bed,
   BookOpen,
   CircleHelp,
   Globe,
@@ -27,6 +28,7 @@ import { useMergeGuestSavedJobs } from "@/hooks/use-favorites";
 import { useLeaveMemberPage } from "@/hooks/use-leave-member-page";
 import { cn } from "@/lib/utils";
 import { useInstallState } from "@/services/notifications/app-install";
+import { isFeatureEnabled } from "@/settings/features";
 import { canAccessMessenger } from "@/utils/auth-utils";
 import { getUserDisplayName } from "@/utils/user-utils";
 import { AuthDialog } from "./auth-dialog";
@@ -344,6 +346,15 @@ const Header: React.FC = () => {
             </Link>
           ))}
           {isAuthenticated && <hr className="my-2 border-border" />}
+          {isFeatureEnabled("stays") && (
+            <Link className={MENU_LINK_CLASS} onClick={closeMenu} to="/stays">
+              <Bed
+                aria-hidden="true"
+                className="size-5 text-muted-foreground"
+              />
+              {t("areaLinks.stays")}
+            </Link>
+          )}
           {isAuthenticated ? (
             <>
               <Link
