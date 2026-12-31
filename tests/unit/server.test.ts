@@ -41,6 +41,18 @@ describe("rules of vercel.json", () => {
     );
   });
 
+  it("keep offers of a bed out of search engines, not the map", () => {
+    const robots = (path: string) => headersFor(path).get("x-robots-tag");
+    expect(robots("/stays/0b8f5c1e-1111-4222-8333-444455556666")).toBe(
+      "noindex, follow"
+    );
+    expect(robots("/stays/new")).toBe("noindex, follow");
+    expect(robots("/stays/outdoors")).toBeNull();
+    expect(rewritten("/api/outdoors?what=sleep&lat=50&lng=14")).toBe(
+      "/api/newsletter?what=sleep&lat=50&lng=14&do=outdoors"
+    );
+  });
+
   it("tell a filtered list from a plain one", () => {
     expect(rewritten("/marketplace/jobs")).toBe("/api/render?list=jobs");
     expect(rewritten("/marketplace/jobs?q=farm")).toBe(

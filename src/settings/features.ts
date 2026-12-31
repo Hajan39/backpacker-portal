@@ -44,6 +44,8 @@ type Feature = {
   path: string;
   area: AreaId;
   icon: LucideIcon;
+  /** Another list of the same part, reached from the first one. */
+  second?: string;
   /** False until its pages exist. */
   ready: boolean;
 };
@@ -58,7 +60,14 @@ export const FEATURES: Feature[] = [
   },
   { id: "nearby", path: "/nearby", area: "trips", icon: MapPin, ready: true },
   { id: "rides", path: "/rides", area: "trips", icon: Users, ready: true },
-  { id: "stays", path: "/stays", area: "trips", icon: Bed, ready: true },
+  {
+    id: "stays",
+    path: "/stays",
+    second: "/stays/outdoors",
+    area: "trips",
+    icon: Bed,
+    ready: true,
+  },
   {
     id: "rentals",
     path: "/marketplace/rentals",

@@ -5,7 +5,10 @@ type SentryModule = typeof import("@sentry/react");
 type Level = "fatal" | "error" | "warning" | "log" | "info" | "debug";
 
 // Regex patterns for ignoreErrors (top-level for performance)
-const withoutHash = (address: string) => address.split("#")[0];
+const POSITION_REGEX = /([?&]at=)[^&]*/;
+/** Also without the part of the map on screen: it may be where somebody stands. */
+const withoutHash = (address: string) =>
+  address.split("#")[0].replace(POSITION_REGEX, "$1");
 const ADDRESS_REGEX = /^(?:https?:\/\/|\/)/;
 const FRAGMENT_REGEX = /fragment$/;
 
