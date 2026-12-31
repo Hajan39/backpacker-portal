@@ -210,8 +210,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         queryClient.setQueryData(["user-profile", user.id], newProfile);
         queryClient.invalidateQueries({ queryKey: ["user-profile", user.id] });
 
-        // The block of a deleted account waits for its address.
-        queryClient.invalidateQueries({ queryKey: ["my-block", user.id] });
+        // The block of a deleted account waits for its address. A question that
+        // is on its way was asked too early, and would be kept as the answer.
+        const block = { queryKey: ["my-block", user.id] };
+        await queryClient.cancelQueries(block);
+        queryClient.invalidateQueries(block);
 
         await reportInvite();
       } catch (error) {
