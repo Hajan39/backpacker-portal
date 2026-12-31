@@ -1653,6 +1653,7 @@
     "rental_match": "Ödünç alınabilecek yeni eşya: {{title}}, günlük {{price}}",
     "job_match": "“{{title}}” için yeni işler: {{total}}",
     "ride_match": "Yeni bir yolculuk: {{title}}",
+    "stay_match": "Yeni bir konaklama yeri: {{title}}",
     "verification_new": "Bir işveren doğrulama bekliyor",
     "verification_done": "{{title}} doğrulaması tamamlandı",
     "answer_new": "{{title}} sorun cevaplandı",

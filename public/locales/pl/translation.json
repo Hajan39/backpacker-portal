@@ -1659,6 +1659,7 @@
     "rental_match": "Nowe do wypożyczenia: {{title}}, {{price}} za dzień",
     "job_match": "Nowe oferty pracy dla „{{title}}”: {{total}}",
     "ride_match": "Nowy przejazd: {{title}}",
+    "stay_match": "Nowy nocleg: {{title}}",
     "verification_new": "Pracodawca czeka na sprawdzenie",
     "verification_done": "Sprawdzanie firmy {{title}} zakończone",
     "answer_new": "Ktoś odpowiedział na twoje pytanie {{title}}",

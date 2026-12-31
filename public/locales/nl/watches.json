@@ -59,7 +59,8 @@
     "listing": "Iets om te kopen",
     "rental": "Iets om te lenen",
     "job": "Werk",
-    "ride": "Een lift"
+    "ride": "Een lift",
+    "stay": "Een slaapplek"
   },
   "editTitle": "Zoekopdracht wijzigen",
   "save": "Opslaan"

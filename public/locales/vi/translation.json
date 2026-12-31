@@ -1652,6 +1652,7 @@
     "rental_match": "Mới cho mượn: {{title}}, {{price}} mỗi ngày",
     "job_match": "Việc làm mới cho “{{title}}”: {{total}}",
     "ride_match": "Chuyến đi mới: {{title}}",
+    "stay_match": "Chỗ ở mới: {{title}}",
     "verification_new": "Có nhà tuyển dụng đang chờ kiểm tra",
     "verification_done": "Đã kiểm tra xong {{title}}",
     "answer_new": "Có người đã trả lời câu hỏi {{title}} của bạn",

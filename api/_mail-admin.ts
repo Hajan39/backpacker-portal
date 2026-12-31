@@ -55,6 +55,11 @@ const EXAMPLE_PREVIEWS: Record<string, MatchPreview> = {
     time: "08:30",
     text: "Two seats, one stop on the way.",
   },
+  stay_match: {
+    watch: "Nelson",
+    place: "Nelson",
+    text: "A room in the house, ten minutes from the beach.",
+  },
   job_match: {
     jobs: [
       {

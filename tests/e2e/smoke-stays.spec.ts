@@ -275,3 +275,67 @@ test("a guest sees the first photo on the card and all of them inside", async ({
   );
   expect(await problems(page)).toEqual([]);
 });
+
+test("a member asks to be told about new places", async ({ page }) => {
+  await signInMocked(page);
+  await mockStays(page, ID);
+  const saved: Record<string, unknown>[] = [];
+  await page.route("**/rest/v1/listing_watches*", async (route) => {
+    const request = route.request();
+    if (request.method() === "POST") {
+      saved.push(request.postDataJSON());
+    }
+    if (request.method() === "OPTIONS") {
+      await route.fallback();
+      return;
+    }
+    await route.fulfill({ headers: CORS, json: [] });
+  });
+  await page.goto("/stays");
+  const tell = page.getByRole("button", { name: "Tell me about new ones" });
+  await expect(page.getByRole("link", { name: STAY.title })).toBeVisible();
+  // Without a filter it would be every place there is.
+  await expect(tell).toHaveCount(0);
+  await page.getByLabel("Country").selectOption("NZ");
+  await expect(tell).toBeVisible();
+  // The list waits until the typing ends. The button must not: a click before
+  // that would save the search without the town.
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 60_000));
+  await page.getByLabel("Town").fill("Nelson");
+  await expect(
+    page.getByText("A place to stay · in Nelson · New Zealand")
+  ).toBeVisible();
+  await page.clock.resume();
+  await tell.click();
+  await expect(
+    page.getByText("Done. You will be told about new ones.")
+  ).toBeVisible();
+  expect(saved).toEqual([
+    expect.objectContaining({
+      owner_id: ID,
+      kind: "stay",
+      country: "NZ",
+      place: "Nelson",
+      category: null,
+    }),
+  ]);
+  expect(await problems(page)).toEqual([]);
+
+  // The same can be written by hand among the saved searches.
+  await page.getByRole("link", { name: "Manage alerts" }).click();
+  await page.getByLabel("What are you looking for?").selectOption("stay");
+  await page.getByLabel("Country").selectOption("AU");
+  await page.getByLabel("What for").selectOption("work");
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole("button", { name: "Create alert" }).click();
+  await expect
+    .poll(() => saved.at(-1))
+    .toMatchObject({
+      kind: "stay",
+      country: "AU",
+      place: null,
+      category: "work",
+      name: "A place to stay · For help · Australia",
+    });
+});

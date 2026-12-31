@@ -1652,6 +1652,7 @@
     "rental_match": "新的可借物品：{{title}}，每天 {{price}}",
     "job_match": "“{{title}}”的新工作：{{total}} 个",
     "ride_match": "新的拼车：{{title}}",
+    "stay_match": "新的住宿：{{title}}",
     "verification_new": "有雇主等待核实",
     "verification_done": "{{title}} 的核实已完成",
     "answer_new": "有人回答了您的问题 {{title}}",

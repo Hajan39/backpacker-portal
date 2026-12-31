@@ -59,7 +59,8 @@
     "listing": "Czegoś do kupienia",
     "rental": "Czegoś do wypożyczenia",
     "job": "Pracy",
-    "ride": "Wspólnego przejazdu"
+    "ride": "Wspólnego przejazdu",
+    "stay": "Noclegu"
   },
   "editTitle": "Zmień wyszukiwanie",
   "save": "Zapisz"

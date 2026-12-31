@@ -1652,6 +1652,7 @@
     "rental_match": "新しく借りられるもの：{{title}}、1日{{price}}",
     "job_match": "「{{title}}」の新しい仕事：{{total}}件",
     "ride_match": "新しい相乗り：{{title}}",
+    "stay_match": "新しい宿泊場所：{{title}}",
     "verification_new": "確認を待つ雇用主がいます",
     "verification_done": "{{title}}の確認が終わりました",
     "answer_new": "質問「{{title}}」に回答がありました",

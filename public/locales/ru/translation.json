@@ -1659,6 +1659,7 @@
     "rental_match": "Можно взять на время: {{title}}, {{price}} в день",
     "job_match": "Новые вакансии по запросу «{{title}}»: {{total}}",
     "ride_match": "Новая поездка: {{title}}",
+    "stay_match": "Новое жильё: {{title}}",
     "verification_new": "Работодатель ждёт проверки",
     "verification_done": "Проверка компании {{title}} завершена",
     "answer_new": "На твой вопрос {{title}} ответили",

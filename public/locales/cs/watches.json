@@ -59,7 +59,8 @@
     "listing": "Něco koupit",
     "rental": "Něco si půjčit",
     "job": "Práci",
-    "ride": "Spolujízdu"
+    "ride": "Spolujízdu",
+    "stay": "Ubytování"
   },
   "editTitle": "Upravit hledání",
   "save": "Uložit"

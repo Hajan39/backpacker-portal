@@ -59,7 +59,8 @@
     "listing": "想买的东西",
     "rental": "想借的东西",
     "job": "工作",
-    "ride": "拼车"
+    "ride": "拼车",
+    "stay": "住宿"
   },
   "editTitle": "修改搜索",
   "save": "保存"
