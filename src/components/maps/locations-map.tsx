@@ -188,6 +188,7 @@ export function LocationsMap({
           return (
             <Marker
               icon={customIcon}
+              // biome-ignore lint/suspicious/noArrayIndexKey: two places may share coordinates
               key={`${location.latitude}-${location.longitude}-${index}`}
               position={[location.latitude, location.longitude]}
             >

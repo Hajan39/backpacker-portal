@@ -96,7 +96,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   const fullTitle = `${title} | Backpacker Portal`;
   const fullDescription =
     description.length > MAX_DESCRIPTION_LENGTH
-      ? `${description.substring(0, DESCRIPTION_TRUNCATE_LENGTH)}...`
+      ? `${description.slice(0, DESCRIPTION_TRUNCATE_LENGTH)}...`
       : description;
   const fullKeywords = [
     "backpacker",

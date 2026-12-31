@@ -129,8 +129,8 @@
         <path
           d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
         />
-        <path d="M12 9v4"/>
-        <path d="M12 17h.01"/>
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
       </svg>
 
       <h1 class="error-title">Server Error</h1>
@@ -142,11 +142,16 @@
       </p>
 
       <div>
-        <button class="retry-button" onclick="window.location.reload()">
+        <button
+          type="button"
+          class="retry-button"
+          onclick="window.location.reload()"
+        >
           Try Again
         </button>
 
         <button
+          type="button"
           class="retry-button home-button"
           onclick="window.location.href='/'"
         >
@@ -155,9 +160,7 @@
       </div>
 
       <div class="status-info">
-        <p>
-          <strong>Status:</strong>Investigating
-        </p>
+        <p><strong>Status:</strong>Investigating</p>
         <p>
           <strong>Incident ID:</strong>
           <span id="incident-id">BP-500-</span>

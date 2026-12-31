@@ -1,16 +1,9 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { Link, type LinkProps, useLocation } from "@tanstack/react-router";
-import {
-  ChevronDown,
-  Facebook,
-  Heart,
-  Instagram,
-  Linkedin,
-  MessageSquare,
-  Users,
-} from "lucide-react";
+import { ChevronDown, Heart, MessageSquare, Users } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { Facebook, Instagram, Linkedin } from "@/components/common/brand-icons";
 import { NewsletterSignup } from "@/components/common/newsletter-signup";
 import { perkLabel } from "@/components/jobs/labels";
 import { isMemberPage } from "@/hooks/use-leave-member-page";
