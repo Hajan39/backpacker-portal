@@ -100,6 +100,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/auth/google",
+      "destination": "/app.html"
+    },
+    {
       "source": "/auth/reset-password",
       "destination": "/app.html"
     },

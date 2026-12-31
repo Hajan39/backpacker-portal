@@ -151,6 +151,49 @@ test("the link in the e-mail works without the browser that asked", async ({
   await expect(page).toHaveURL(/reset-password$/);
 });
 
+test("Google answers to our own page, once and only to the tab that asked", async ({
+  page,
+}) => {
+  await mockSite(page);
+  const asked: unknown[] = [];
+  await page.route("**/auth/v1/token?grant_type=id_token", (route) => {
+    if (route.request().method() === "OPTIONS") {
+      return route.fulfill({ status: 204, headers: CORS });
+    }
+    asked.push(route.request().postDataJSON());
+    return route.fulfill({
+      headers: CORS,
+      json: {
+        access_token: "e30.eyJzdWIiOiIxIiwiZXhwIjo0MDAwMDAwMDAwfQ.c2ln",
+        refresh_token: "none",
+        token_type: "bearer",
+        expires_in: 3600,
+        user: {
+          id: "00000000-0000-4000-8000-0000000000aa",
+          email: "ann@example.test",
+          created_at: "2026-01-01T00:00:00Z",
+          app_metadata: { provider: "google" },
+          user_metadata: {},
+        },
+      },
+    });
+  });
+  // Nobody asked in this tab: somebody else's answer signs nobody in.
+  await open(page, "/auth/google#id_token=foreign");
+  await expect(page.getByText("Authentication failed")).toBeVisible();
+  await expect(page).toHaveURL(/\/auth\/google$/);
+  expect(asked).toEqual([]);
+
+  await page.evaluate(() => sessionStorage.setItem("google-sign-in-nonce", "n1"));
+  await page.goto("/?again");
+  await page.goto("/auth/google#id_token=mine");
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('header [data-auth="login"]')).toHaveCount(0);
+  expect(asked).toMatchObject([
+    { provider: "google", id_token: "mine", nonce: "n1" },
+  ]);
+});
+
 test("a used link and a failed Google sign-in are not a confirmed address", async ({
   page,
 }) => {

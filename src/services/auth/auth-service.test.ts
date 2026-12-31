@@ -6,6 +6,7 @@ const auth = vi.hoisted(() => ({
   resetPasswordForEmail: vi.fn(),
   resend: vi.fn(),
   updateUser: vi.fn(),
+  signInWithOAuth: vi.fn(),
 }));
 vi.mock("@/settings/supabase", () => ({ supabase: { auth } }));
 vi.mock("./captcha", () => ({ getCaptchaToken: () => Promise.resolve("tok") }));
@@ -59,4 +60,11 @@ it("tells Supabase the language for its e-mails", async () => {
     [{ data: { language: "de" } }],
     [{ data: { language: "en" } }],
   ]);
+});
+
+it("goes to Google through Supabase until our own way is set up", async () => {
+  expect(await authService.signInWithGoogle()).toMatchObject({ error: null });
+  expect(auth.signInWithOAuth).toHaveBeenCalledWith(
+    expect.objectContaining({ provider: "google" })
+  );
 });

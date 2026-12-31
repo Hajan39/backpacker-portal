@@ -11,6 +11,7 @@ import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { trackStep } from "@/services/analytics/steps";
 import { openEmailLink } from "@/services/auth/email-link";
+import { openGoogleAnswer } from "@/services/auth/google-sign-in";
 import { takeGoogleStart } from "@/services/auth/google-start";
 import { supabase } from "@/settings/supabase";
 import { getSafeNextPath } from "@/utils/auth-guards";
@@ -47,6 +48,13 @@ const AuthCallbackPage: React.FC = () => {
 
         if (errorParam) {
           console.error("OAuth error:", errorParam, errorDescription);
+          setError(true);
+          setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
+          return;
+        }
+
+        const google = await openGoogleAnswer();
+        if (google && !google.ok) {
           setError(true);
           setTimeout(() => navigate({ to: "/" }), REDIRECT_AFTER_MS);
           return;

@@ -51,6 +51,7 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_MEASUREMENT_ID` or `VITE_GA_MEASUREMENT_ID` | Google Analytics property override. |
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
+| `VITE_GOOGLE_CLIENT_ID` | Google shows our address when signing in, not the one of Supabase; the old way when unset. |
 | `VITE_JOB_PROMOTION_OFFER` | `1` offers those who posted a job to write about paid promotion, until the administration puts it on sale; see `docs/boost.md`. |
 | `VITE_DISABLED_FEATURES` | Features to switch off, such as `rides,employers`; see `src/settings/features.ts`. |
 
@@ -63,6 +64,14 @@ dashboard. The other way round nobody can sign in with a password.
 The key is part of the build, so it needs a new deployment. Once CAPTCHA is on,
 signing in with a password on a preview or on localhost against the live project
 works only when the widget in Cloudflare lists that host and the build has the key.
+
+`VITE_GOOGLE_CLIENT_ID` is the public ID of the client that Supabase uses for
+Google too (Authentication, Sign In / Providers, Google). Before setting it, add
+`https://www.backpackerportal.com` to its JavaScript origins and
+`https://www.backpackerportal.com/auth/google` to its redirect URIs in
+[Google Cloud](https://console.cloud.google.com/auth/clients), and leave the
+address of Supabase there. The key is part of the build. To go back, remove the
+variable and deploy again. Another host needs its own two addresses there.
 
 **Edge functions only** (variables in hPanel, secret):
 `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `ADMIN_EMAIL`, `CRON_SECRET`,
