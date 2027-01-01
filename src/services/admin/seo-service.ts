@@ -4,6 +4,10 @@ import type { Database } from "@/types/database.types";
 /** What the weekly check found (docs/seo.md). The database lets in administrators only. */
 type Tables = Database["public"]["Tables"];
 export type SeoFinding = Tables["seo_findings"]["Row"];
+export type SeoPageText = Pick<
+  Tables["seo_pages"]["Row"],
+  "path" | "title" | "description"
+>;
 export type SeoSpeed = Tables["seo_speed"]["Row"];
 export type SeoChange = Tables["seo_changes"]["Row"];
 export type SeoRun = Tables["seo_runs"]["Row"];
@@ -175,6 +179,18 @@ export async function getSeoSpeed(measured: string): Promise<SeoSpeed[]> {
     .select("*")
     .eq("measured_at", measured)
     .order("test_shown_ms", { ascending: false });
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
+/** What the last check read on these pages. */
+export async function getSeoPageTexts(paths: string[]): Promise<SeoPageText[]> {
+  const { data, error } = await supabase
+    .from("seo_pages")
+    .select("path, title, description")
+    .in("path", paths);
   if (error) {
     throw error;
   }

@@ -88,6 +88,9 @@ async function open(
       seo_findings: state.findings ?? [],
       seo_changes: state.changes ?? [],
       seo_runs: runs,
+      seo_pages: [
+        { path: "/guides", title: "Guides for backpackers", description: "D" },
+      ],
     }[pathname.split("/").at(-1) ?? ""];
     return route.fulfill({ headers: CORS, json });
   });
@@ -522,3 +525,19 @@ for (const width of [320, 1280]) {
     await shot(page, `seo-speed-${width}`);
   });
 }
+
+test("copies what an assistant needs", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page, {
+    findings: [
+      finding({ rule: "title_same", section: "static", examples: ["/guides"] }),
+    ],
+  });
+  await page
+    .getByRole("button", { name: "Zkopírovat podklady pro AI" })
+    .click();
+  await expect(page.getByRole("button", { name: "Zkopírováno" })).toBeVisible();
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text).toContain("Více stránek má stejný titulek");
+  expect(text).toContain("Titulek: Guides for backpackers");
+});
