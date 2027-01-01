@@ -34,6 +34,7 @@ import { Route as AdminMessagesRouteImport } from './routes/admin/messages'
 import { Route as AdminPrintRouteImport } from './routes/admin/print'
 import { Route as AdminReportsRouteImport } from './routes/admin/reports'
 import { Route as AdminSecurityRouteImport } from './routes/admin/security'
+import { Route as AdminSeoRouteImport } from './routes/admin/seo'
 import { Route as AdminSetupRouteImport } from './routes/admin/setup'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthGoogleRouteImport } from './routes/auth/google'
@@ -253,6 +254,11 @@ const AdminReportsRoute = AdminReportsRouteImport.update({
 const AdminSecurityRoute = AdminSecurityRouteImport.update({
   id: '/security',
   path: '/security',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminSeoRoute = AdminSeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminSetupRoute = AdminSetupRouteImport.update({
@@ -706,6 +712,7 @@ export interface FileRoutesByFullPath {
   '/admin/print': typeof AdminPrintRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/security': typeof AdminSecurityRoute
+  '/admin/seo': typeof AdminSeoRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/google': typeof AuthGoogleRoute
@@ -811,6 +818,7 @@ export interface FileRoutesByTo {
   '/admin/print': typeof AdminPrintRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/security': typeof AdminSecurityRoute
+  '/admin/seo': typeof AdminSeoRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/google': typeof AuthGoogleRoute
@@ -915,6 +923,7 @@ export interface FileRoutesById {
   '/admin/print': typeof AdminPrintRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/security': typeof AdminSecurityRoute
+  '/admin/seo': typeof AdminSeoRoute
   '/admin/setup': typeof AdminSetupRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/google': typeof AuthGoogleRoute
@@ -1024,6 +1033,7 @@ export interface FileRouteTypes {
     | '/admin/print'
     | '/admin/reports'
     | '/admin/security'
+    | '/admin/seo'
     | '/admin/setup'
     | '/auth/callback'
     | '/auth/google'
@@ -1129,6 +1139,7 @@ export interface FileRouteTypes {
     | '/admin/print'
     | '/admin/reports'
     | '/admin/security'
+    | '/admin/seo'
     | '/admin/setup'
     | '/auth/callback'
     | '/auth/google'
@@ -1232,6 +1243,7 @@ export interface FileRouteTypes {
     | '/admin/print'
     | '/admin/reports'
     | '/admin/security'
+    | '/admin/seo'
     | '/admin/setup'
     | '/auth/callback'
     | '/auth/google'
@@ -1571,6 +1583,13 @@ declare module '@tanstack/react-router' {
       path: '/security'
       fullPath: '/admin/security'
       preLoaderRoute: typeof AdminSecurityRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/seo': {
+      id: '/admin/seo'
+      path: '/seo'
+      fullPath: '/admin/seo'
+      preLoaderRoute: typeof AdminSeoRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/setup': {
@@ -2145,6 +2164,7 @@ interface AdminRouteRouteChildren {
   AdminPrintRoute: typeof AdminPrintRoute
   AdminReportsRoute: typeof AdminReportsRoute
   AdminSecurityRoute: typeof AdminSecurityRoute
+  AdminSeoRoute: typeof AdminSeoRoute
   AdminSetupRoute: typeof AdminSetupRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminMembersIdRoute: typeof AdminMembersIdRoute
@@ -2167,6 +2187,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminPrintRoute: AdminPrintRoute,
   AdminReportsRoute: AdminReportsRoute,
   AdminSecurityRoute: AdminSecurityRoute,
+  AdminSeoRoute: AdminSeoRoute,
   AdminSetupRoute: AdminSetupRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminMembersIdRoute: AdminMembersIdRoute,

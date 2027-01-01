@@ -91,6 +91,7 @@ const calls = (them: string, id: string): [string, object][] => [
   ],
   ["admin_job_promotions", {}],
   ["admin_promote_job", { p_job: id, p_until: "2999-01-01" }],
+  ["admin_ignore_seo_finding", { p_id: 1, p_ignored: true }],
   ["admin_ads", {}],
   ["admin_save_ad", AD],
   ["admin_set_ad", { p_id: id, p_seen: "2026-01-01", p_action: "deleted" }],
@@ -155,6 +156,11 @@ test("every table a member writes to refuses a blocked one", () => {
     "privacy_settings",
     "profile_visibility",
     "push_subscriptions",
+    // No member writes these, only the check of our pages: supabase/tests/seo.test.sql.
+    "seo_changes",
+    "seo_findings",
+    "seo_pages",
+    "seo_runs",
     "user_settings",
     "write_log",
   ]);
