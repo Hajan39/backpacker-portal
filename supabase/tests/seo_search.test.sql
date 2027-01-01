@@ -78,8 +78,8 @@ select results_eq($$select x ->> 'section', (x -> 'pages')::int, (x -> 'checked'
   from jsonb_array_elements(public.seo_search_summary() -> 'sections') x$$,
   $$values ('gone', 1, 0, 0, 1, 1, 4), ('jobs', 3, 2, 1, 1, 1, 200), ('static', 1, 1, 1, 0, 0, 0)$$,
   'an administrator sees the four weeks by section');
-select is(public.seo_search_summary() -> 'passed' -> 0 ->> 'path', '/job/1', 'what is shown and not opened');
-select is((public.seo_search_summary() -> 'passed' -> 0 ->> 'position')::numeric, 8.0, 'with the position weighed by views');
+select is(public.seo_search_summary() -> 'passed', '[]', 'too few visits to say what people pass by');
+select is((public.seo_search_summary() -> 'pages' -> 1 ->> 'position')::numeric, 8.0, 'with the position weighed by views');
 select is(public.seo_search_summary() -> 'states' -> 0 ->> 'state', 'Crawled - currently not indexed', 'why Google has no page');
 select is(public.seo_search_summary() -> 'queries' -> 0 ->> 'query', 'farm work', 'and what people looked for');
 

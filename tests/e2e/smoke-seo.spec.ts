@@ -45,6 +45,8 @@ async function open(
     changes?: object[];
     runs?: object[];
     summary?: object;
+    groups?: object[];
+    effects?: object[];
     fails?: boolean;
   }
 ) {
@@ -89,6 +91,12 @@ async function open(
   });
   await page.route("**/rpc/seo_search_summary", (route) =>
     route.fulfill({ headers: CORS, json: state.summary })
+  );
+  await page.route("**/rpc/seo_job_groups", (route) =>
+    route.fulfill({ headers: CORS, json: state.groups ?? [] })
+  );
+  await page.route("**/rpc/seo_change_effects", (route) =>
+    route.fulfill({ headers: CORS, json: state.effects ?? [] })
   );
   await page.goto("/admin/seo");
   await expect(
@@ -273,6 +281,45 @@ const SUMMARY = {
   queries: [{ query: "fruit picking new zealand", ...shown(8, 90, 5) }],
 };
 
+const group = (
+  kind: string,
+  name: string,
+  pages: number,
+  checked: number,
+  indexed: number
+) => ({
+  kind,
+  name,
+  pages,
+  checked,
+  indexed,
+  shown: 40,
+  clicked: 3,
+  impressions: 900,
+  clicks: 5,
+});
+const GROUPS = [
+  group("age", "month", 1706, 900, 90),
+  group("marks", "no", 1706, 900, 90),
+  group("source", "adzuna", 1690, 890, 80),
+  group("source", "member", 16, 10, 10),
+  group("words", "few", 1706, 900, 90),
+];
+const effect = (own: object) => ({
+  seen_on: "2026-11-20",
+  field: "title",
+  pages: 113,
+  state: "up",
+  known_on: "2026-12-20",
+  clicks_before: 40,
+  clicks_after: 90,
+  impressions_before: 2000,
+  impressions_after: 2250,
+  rest_before: 100,
+  rest_after: 105,
+  ...own,
+});
+
 for (const width of [320, 1280]) {
   test(`says how Google shows us at ${width} pixels`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
@@ -283,15 +330,54 @@ for (const width of [320, 1280]) {
         run(),
       ],
       summary: SUMMARY,
+      groups: GROUPS,
+      findings: [
+        ...FINDINGS,
+        finding({
+          id: 9,
+          source: "search",
+          rule: "passed_by",
+          area: "search",
+          effect: "loses",
+          priority: 2,
+          section: "static",
+          pages: 1,
+          total: 214,
+          examples: ["/guides"],
+        }),
+      ],
+      changes: CHANGES,
+      effects: [
+        effect({}),
+        effect({
+          seen_on: "2026-12-28",
+          state: "waiting",
+          known_on: "2027-01-27",
+        }),
+      ],
     });
     await expect(
       page.getByText("Účet úlohy se nesmí ptát na stav stránek.")
     ).toBeVisible();
     await page.getByRole("button", { name: "Vyhledávání" }).click();
+    const list = page.getByRole("list", { name: "Co udělat", exact: true });
+    await expect(list.getByRole("heading")).toHaveText([
+      "Lidé stránky vidí, ale neotevřou",
+    ]);
+    await expect(
+      page.getByText(/Ověřeno 900 z 1.706 nabídek\. To na rozhodnutí/)
+    ).toBeVisible();
+    await expect(
+      page.getByRole("table", { name: "Podle zdroje" }).getByText("10 (100 %)")
+    ).toBeVisible();
+    const effects = page.getByRole("table", { name: "Co změny přinesly" });
+    await expect(effects.getByText("2 % → 4 %")).toBeVisible();
+    await expect(effects.getByText("Pomohla")).toBeVisible();
+    await expect(effects.getByText("Bude známý 27. 1. 2027")).toBeVisible();
     await expect(page.getByText("předtím –").first()).toBeVisible();
     await expect(page.getByText("18,4")).toBeVisible();
     await expect(
-      page.getByRole("cell", { name: "Nabídky práce" })
+      page.getByRole("cell", { name: "Nabídky práce" }).first()
     ).toBeVisible();
     await expect(
       page.getByText(/Google ji přečetl, ale nezařadil: 900/)

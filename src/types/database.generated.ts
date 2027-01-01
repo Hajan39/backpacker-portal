@@ -4948,6 +4948,10 @@ export type Database = {
       };
       employer_name_key: { Args: { value: string }; Returns: string };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
+      find_seo_chances: {
+        Args: { p_source: string; p_started: string };
+        Returns: undefined;
+      };
       get_applicant_contacts: {
         Args: { p_job_id: string };
         Returns: {
@@ -5551,6 +5555,50 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      seo_change_effects: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          clicks_after: number;
+          clicks_before: number;
+          field: string;
+          impressions_after: number;
+          impressions_before: number;
+          known_on: string;
+          pages: number;
+          rest_after: number;
+          rest_before: number;
+          seen_on: string;
+          state: string;
+        }[];
+      };
+      seo_job_groups: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          checked: number;
+          clicked: number;
+          clicks: number;
+          impressions: number;
+          indexed: number;
+          kind: string;
+          name: string;
+          pages: number;
+          shown: number;
+        }[];
+      };
+      seo_page_numbers: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          clicks: number;
+          clicks_before: number;
+          expected: number;
+          fell: boolean;
+          impressions: number;
+          passed: boolean;
+          path: string;
+          position: number;
+          section: string;
+        }[];
+      };
       seo_paths_to_inspect: { Args: { p_most: number }; Returns: string[] };
       seo_search_summary: { Args: Record<PropertyKey, never>; Returns: Json };
       set_plan_member: {
@@ -5624,6 +5672,10 @@ export type Database = {
         }[];
       };
       stop_notification_emails: { Args: { p_token: string }; Returns: boolean };
+      store_seo_findings: {
+        Args: { p_findings: Json; p_source: string; p_started: string };
+        Returns: undefined;
+      };
       story_ratings: {
         Args: { p_logs: string[] };
         Returns: {

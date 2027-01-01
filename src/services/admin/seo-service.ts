@@ -6,6 +6,10 @@ type Tables = Database["public"]["Tables"];
 export type SeoFinding = Tables["seo_findings"]["Row"];
 export type SeoChange = Tables["seo_changes"]["Row"];
 export type SeoRun = Tables["seo_runs"]["Row"];
+type Functions = Database["public"]["Functions"];
+export type SeoJobGroup = Functions["seo_job_groups"]["Returns"][number];
+export type SeoChangeEffect =
+  Functions["seo_change_effects"]["Returns"][number];
 export type SeoState = {
   findings: SeoFinding[];
   changes: SeoChange[];
@@ -40,7 +44,8 @@ export type SeoSummary = {
   }[];
   states: { section: string; state: string; pages: number }[];
   pages: (SeoNumbers & { path: string })[];
-  passed: (SeoNumbers & { path: string })[];
+  /** With the clicks our other pages as high would have had. */
+  passed: (SeoNumbers & { path: string; expected?: number })[];
   queries: (SeoNumbers & { query: string })[];
 };
 
@@ -104,4 +109,20 @@ export async function getSeoSummary(): Promise<SeoSummary> {
   }
   // The database says only that it is JSON; its shape is in the migration.
   return data as SeoSummary;
+}
+
+export async function getSeoJobGroups(): Promise<SeoJobGroup[]> {
+  const { data, error } = await supabase.rpc("seo_job_groups");
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
+export async function getSeoChangeEffects(): Promise<SeoChangeEffect[]> {
+  const { data, error } = await supabase.rpc("seo_change_effects");
+  if (error) {
+    throw error;
+  }
+  return data;
 }

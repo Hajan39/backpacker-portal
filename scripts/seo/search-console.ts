@@ -170,7 +170,22 @@ async function saveSearch(
     },
     google.deps
   );
+  await findChances(database, "search", started, google.deps);
 }
+
+/** The rules over the numbers live in the database, next to the numbers. */
+const findChances = (
+  database: Database,
+  source: string,
+  started: Date,
+  deps: FetchDeps
+) =>
+  callDatabase(
+    database,
+    "rpc/find_seo_chances",
+    { p_source: source, p_started: started.toISOString() },
+    deps
+  );
 
 type IndexStatus = {
   verdict?: string;
@@ -241,6 +256,7 @@ async function saveIndex(
     { p_started: started.toISOString(), p_pages: pages },
     google.deps
   );
+  await findChances(database, "index", started, google.deps);
   return pages.length;
 }
 
