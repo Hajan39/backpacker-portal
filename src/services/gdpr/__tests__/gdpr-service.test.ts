@@ -377,3 +377,21 @@ describe("how long an answer lasts", () => {
     expect(await gdprService.getConsent()).toEqual(essentialOnly);
   });
 });
+
+describe("an answer given while the account is still being asked", () => {
+  it.each([
+    ["a yes", allAccepted],
+    ["a no", essentialOnly],
+  ])("%s counts", async (_, answer) => {
+    let arrive: (value: unknown) => void = () => undefined;
+    mockGetSession.mockReturnValueOnce(
+      new Promise((resolve) => {
+        arrive = resolve;
+      })
+    );
+    const asked = gdprService.getConsent();
+    setLocalConsent(answer);
+    arrive({ data: { session: null } });
+    expect(await asked).toEqual(answer);
+  });
+});
