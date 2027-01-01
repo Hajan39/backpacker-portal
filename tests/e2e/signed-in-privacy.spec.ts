@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { noteStorage, unlisted } from "./browser-storage";
 import {
   anonymous,
+  expectClean,
   type Member,
   member,
   must,
@@ -76,6 +77,25 @@ test("a hidden member is known only to whom they deal with", async () => {
   expect(known).toMatchObject({ name: "Hidden", email: "", bio: null });
   expect(await profile(stranger.db)).toEqual([]);
   expect((await stranger.db.rpc("deals_with", { p_member: hidden.id })).error).not.toBeNull();
+});
+
+test("a new profile is hidden until its owner shows it", async ({ browser }) => {
+  const fresh = await newMember("Fresh");
+  const seenByGuest = () =>
+    rpc(anonymous(), "get_user_profile", { p_user_id: fresh.id });
+  const page = await signInOn(await openPage(browser), fresh, "", false);
+  const question = page.getByTestId("profile-question");
+  await expect(question).toBeVisible();
+  expect(await seenByGuest()).toEqual([]);
+
+  await question.getByRole("button", { name: "Show my profile" }).click();
+  await expect(question).toHaveCount(0);
+  expect(await seenByGuest()).toHaveLength(1);
+  // Answered once, not asked again.
+  await page.reload();
+  await expect(page.getByTestId("member-board")).toBeVisible();
+  await expect(question).toHaveCount(0);
+  expectClean(page);
 });
 
 test("nobody takes over the notifications of another browser", async () => {

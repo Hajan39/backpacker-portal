@@ -123,7 +123,7 @@ export const UserService = {
         preferences: {},
       },
       travel_experience: "beginner",
-      is_visible_in_community: true,
+      // Not said: the home page asks, until then the profile is hidden.
       role: "USER",
     });
     firstProfiles.set(id, creating);

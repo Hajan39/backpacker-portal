@@ -61,5 +61,5 @@ export async function isHiddenFromCommunity(): Promise<boolean> {
   if (error) {
     throw error;
   }
-  return data?.[0]?.is_visible_in_community === false;
+  return data?.[0]?.is_visible_in_community !== true;
 }
