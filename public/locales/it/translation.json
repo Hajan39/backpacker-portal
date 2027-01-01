@@ -1683,6 +1683,7 @@
     "report_resolved": "Ci siamo occupati di ciò che hai segnalato. Grazie.",
     "report_dismissed": "Abbiamo controllato ciò che hai segnalato e non viola le regole. Non sei d'accordo? Scrivici.",
     "post_waiting": "Un post è in attesa di approvazione",
+    "seo_report": "Motori di ricerca questa settimana, da risolvere: {{total}}",
     "content_approved": "{{title}} è stato approvato ed è sul sito",
     "content_returned": "Non abbiamo ancora pubblicato {{title}}. Motivo: {{reason}}"
   },

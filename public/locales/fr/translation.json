@@ -1683,6 +1683,7 @@
     "report_resolved": "Nous avons traité ton signalement. Merci.",
     "report_dismissed": "Nous avons examiné ton signalement : le contenu respecte les règles. Tu n'es pas d'accord ? Écris-nous.",
     "post_waiting": "Une publication attend une approbation",
+    "seo_report": "Moteurs de recherche cette semaine, à traiter : {{total}}",
     "content_approved": "{{title}} a été approuvé et est sur le site",
     "content_returned": "Nous n’avons pas encore publié {{title}}. Raison : {{reason}}"
   },

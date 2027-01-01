@@ -77,7 +77,8 @@ export type Overview = {
     | "employer_reviews"
     | "messages"
     | "feedback"
-    | "payments",
+    | "payments"
+    | "seo",
     number
   >;
   members: Record<"total" | "week" | "active" | "blocked" | "admins", number>;

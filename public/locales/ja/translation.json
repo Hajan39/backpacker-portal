@@ -1680,6 +1680,7 @@
     "report_resolved": "報告いただいた件に対応しました。ありがとうございます。",
     "report_dismissed": "報告いただいた内容を確認しましたが、ルール違反ではありませんでした。ご意見があればお知らせください。",
     "post_waiting": "承認待ちの投稿があります",
+    "seo_report": "今週の検索エンジン、要対応: {{total}}",
     "content_approved": "「{{title}}」が承認され、サイトに掲載されました",
     "content_returned": "「{{title}}」はまだ公開していません。理由：{{reason}}"
   },
