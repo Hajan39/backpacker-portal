@@ -46,6 +46,8 @@ describe("a question for a square", () => {
     const response = await question("what=sleep&lat=50&lng=14");
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toContain("s-maxage=604800");
+    // Kept apart from what the apps get, or they could not read it.
+    expect(response.headers.get("vary")).toBe("Origin");
     expect(await response.json()).toEqual({
       places: [
         {

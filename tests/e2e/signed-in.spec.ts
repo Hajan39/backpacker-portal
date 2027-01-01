@@ -627,7 +627,7 @@ test("downloads the data and deletes the account", async ({ browser }) => {
     .single();
   expect(rest?.status).toBe("for_sale");
   expectClean(otherPage);
-  expectOnlyGoneAccount(page);
+  await expectOnlyGoneAccount(page);
 });
 
 // A 1x1 image under a name that storage would refuse.
@@ -703,7 +703,7 @@ test("adds photos to a car, a story and the profile", async ({ browser }) => {
   await expect(page.locator('header [data-auth="login"]')).toBeVisible();
   const photo = await page.request.get(logs?.[0]?.photos?.[0]);
   expect(photo.ok()).toBe(false);
-  expectOnlyGoneAccount(page);
+  await expectOnlyGoneAccount(page);
 });
 
 test("does not let anybody bend a deal", async ({ browser }) => {
