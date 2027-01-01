@@ -136,6 +136,16 @@ export const RULES: Record<string, Advice> = {
     why: "Proti předchozím 28 dnům je pokles větší, než jaký dělá náhoda.",
     todo: "Zkuste se sami zaregistrovat. Pak porovnejte, jestli neklesly i návštěvy.",
   },
+  slow: {
+    title: "Stránky se návštěvníkům otevírají pomalu",
+    why: "Nejméně čtvrtina skutečných návštěv čeká déle, než Google považuje za dobré.",
+    todo: "Začněte první v seznamu. Nejčastěji pomůže menší první obrázek a méně kódu při otevření.",
+  },
+  slow_in_test: {
+    title: "Stránky jsou pomalé v testu Googlu",
+    why: "Test napodobuje slabší telefon. O skutečných návštěvnících nic neříká, těch má Google zatím málo.",
+    todo: "Otevřete stránku v PageSpeed Insights a podívejte se, co ji zdržuje. Spěchat není kam.",
+  },
 };
 export const ruleTexts = (rule: string): Advice =>
   RULES[rule] ?? {
@@ -174,6 +184,15 @@ const GOOGLE_PROBLEMS: [RegExp, string][] = [
   [
     /^analytics_empty$/,
     "Google Analytics nemá žádné návštěvy. Měření na webu nejspíš nefunguje.",
+  ],
+  [
+    /^speed_403$/,
+    "V projektu Google není zapnutá služba PageSpeed Insights. Spusťte znovu nastavení podle docs/seo.md.",
+  ],
+  [/^speed_empty$/, "Google nedokázal otestovat většinu stránek."],
+  [
+    /^speed_no_pages$/,
+    "Není co měřit, nejdřív musí proběhnout kontrola vlastních stránek.",
   ],
   [/^search_empty$/, "Search Console nevrátila žádná data."],
   [/_(timeout|5\d\d)$/, "Google neodpovídal."],

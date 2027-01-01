@@ -7,6 +7,7 @@ import { czechTime } from "@/components/admin/admin-texts";
 import { SeoChangeEffects } from "@/components/admin/seo-change-effects";
 import { ChangeTable, FindingList } from "@/components/admin/seo-findings";
 import { SeoSearch } from "@/components/admin/seo-search";
+import { SeoSpeedPart } from "@/components/admin/seo-speed";
 import {
   AREAS,
   type Area,
@@ -43,6 +44,7 @@ const SOURCES: Record<SeoSource, { name: string; job: string }> = {
   search: { name: "Návštěvy ze Search Console", job: "SEO search" },
   index: { name: "Stav stránek v Googlu", job: "SEO search" },
   analytics: { name: "Návštěvy z Google Analytics", job: "SEO analytics" },
+  speed: { name: "Rychlost stránek", job: "SEO speed" },
 };
 
 function Source({ source, state }: { source: SeoSource; state: SeoState }) {
@@ -155,6 +157,7 @@ const SeoPage: React.FC = () => {
             <h2 className="font-semibold text-xl">Co udělat</h2>
             <Findings filter={filter} state={state} />
           </section>
+          {filter === "technical" && <SeoSpeedPart runs={state.runs} />}
           {filter === "search" && <SeoSearch runs={state.runs} />}
           {filter === "conversion" && <SeoVisitsPart runs={state.runs} />}
           <section className="space-y-3">
@@ -164,9 +167,6 @@ const SeoPage: React.FC = () => {
                 {SEO_SOURCES.map((source) => (
                   <Source key={source} source={source} state={state} />
                 ))}
-                <li className="text-muted-foreground">
-                  Rychlost stránek: nepřipojeno.
-                </li>
               </ul>
             </Card>
           </section>

@@ -90,13 +90,29 @@ that the measuring is broken (`analytics_empty`).
 The access works as above, with a pool, an account and a workflow of its own:
 
 1. In Cloud Shell run `bash google-setup.sh analytics` and add both values as variables in
-   GitHub.
+   GitHub. With `analytics speed` it prepares the next source too.
 2. In Google Analytics, Admin → Property access management, add the account as
    **Viewer**, to this property only. Some new accounts are refused there. Then Google's
    own [form of its API](https://developers.google.com/analytics/devguides/config/admin/v1/rest/v1alpha/properties.accessBindings/create)
    does the same with `parent` `properties/NUMBER` and a body with `user` and
    `"roles": ["predefinedRoles/viewer"]`.
 3. Run Actions → SEO analytics.
+
+## Speed of pages
+
+`.github/workflows/seo-speed.yml` runs `scripts/seo/speed.ts` on Sundays, the source
+`speed`. It asks PageSpeed Insights of Google for the first page and the most visited
+pages of each part, ten at most, because pages of one part share their code. The answer
+has two things, kept apart in `seo_speed` for a year:
+
+- **Visitors** of Chrome in the last 28 days, as three of four of them had it. Google
+  gives them only when there are enough. They decide.
+- **A test** on a slow phone. It comes out a little different every time, so each page is
+  tested twice and the better one counts. It is advice only.
+
+The access has a pool, an account and a workflow of its own, and the account has no
+rights to any data. In Cloud Shell run `bash google-setup.sh speed`, add both values as
+variables in GitHub and run Actions → SEO speed. The service is free of charge.
 
 ## Areas and priorities
 
@@ -131,6 +147,8 @@ numbers are of the last 28 finished days.
 | `site_fell` | The whole site did, and at least a fifth of them | P1 |
 | `leaves` | Visits end without registration or answer clearly more often than on other pages of the same part | P2 |
 | `sign_ups_fell` | Registrations of the whole site fell by three standard deviations | P1 |
+| `slow` | Visitors wait over 2.5 s for the content, 200 ms for an answer, or the page shifts by more than 0.1 | P2 |
+| `slow_in_test` | No visitors known, and the test takes over 4 s or the page shifts by more than 0.25 | P3 |
 
 What to expect comes from our other pages in the same part of the results (1 to 3, 4 to
 10, 11 to 20, further) once these have 10 clicks. So few visits make no alarm: from
@@ -157,5 +175,5 @@ Google had read the page again by then.
 
 ## What comes next
 
-The speed of pages, alerts in the overview, Bing. Each source gets access of its own,
+Alerts in the overview, Bing. Each source gets access of its own,
 for reading only.

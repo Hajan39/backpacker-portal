@@ -164,6 +164,7 @@ test("every table a member writes to refuses a blocked one", () => {
     "seo_runs",
     "seo_search_days",
     "seo_search_queries",
+    "seo_speed",
     "seo_visit_days",
     "user_settings",
     "write_log",
