@@ -93,15 +93,27 @@ function tidy(text: string): string {
     .trim();
 }
 
-/**
- * The text of an advert that came as HTML, with paragraphs and lists as lines,
- * which is how the site draws them. Ordinary text stays as it is.
- */
-export function readableText(raw: string): string {
+function readOnce(raw: string): string {
   const text = raw.replace(MISREAD, repair);
   return HTML.test(text)
     ? tidy(withoutTags(text).replace(ENTITY, character))
     : text.replace(ENTITY, character);
+}
+
+/**
+ * The text of an advert that came as HTML, with paragraphs and lists as lines,
+ * which is how the site draws them. Ordinary text stays as it is. Repeated until
+ * nothing changes: entities may hide further HTML, and the clean-up that runs
+ * every night must find nothing more to do.
+ */
+export function readableText(raw: string): string {
+  let before: string;
+  let after = raw;
+  do {
+    before = after;
+    after = readOnce(before);
+  } while (after !== before);
+  return after;
 }
 
 /** Marks a cut, so that the page offers the rest at the source. */
