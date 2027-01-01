@@ -1696,7 +1696,8 @@
   "maps": {
     "selectLocations": "Chọn địa điểm để xem trên bản đồ",
     "unknownCity": "Thành phố không rõ",
-    "unknownCountry": "Quốc gia không rõ"
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ"
   },
   "blocking": {
     "block": "Chặn",

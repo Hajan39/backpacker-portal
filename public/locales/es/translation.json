@@ -1944,7 +1944,8 @@
   "maps": {
     "selectLocations": "Selecciona ubicaciones para verlas en el mapa",
     "unknownCity": "Ciudad desconocida",
-    "unknownCountry": "País desconocido"
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar"
   },
   "blocking": {
     "block": "Bloquear",

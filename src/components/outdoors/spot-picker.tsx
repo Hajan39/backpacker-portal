@@ -1,8 +1,8 @@
 import L from "leaflet";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { streetMap, useButtonNames } from "@/components/maps/street-map";
 import type { Point, View } from "@/services/outdoors/outdoor-places";
-import { streetMap } from "./leaflet-map";
 
 /** Marks one point. The two fields beside it do the same for a keyboard. */
 export function SpotPicker({
@@ -37,6 +37,7 @@ export function SpotPicker({
       mark.current = null;
     };
   }, []);
+  useButtonNames(map);
 
   const lat = point?.lat;
   const lng = point?.lng;

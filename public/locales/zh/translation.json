@@ -1696,7 +1696,8 @@
   "maps": {
     "selectLocations": "选择地点即可在地图上查看",
     "unknownCity": "未知城市",
-    "unknownCountry": "未知国家"
+    "zoomIn": "放大",
+    "zoomOut": "缩小"
   },
   "blocking": {
     "block": "屏蔽",

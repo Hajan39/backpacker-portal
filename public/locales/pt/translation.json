@@ -1699,7 +1699,8 @@
   "maps": {
     "selectLocations": "Selecione locais para vê-los no mapa",
     "unknownCity": "Cidade desconhecida",
-    "unknownCountry": "País desconhecido"
+    "zoomIn": "Aproximar",
+    "zoomOut": "Afastar"
   },
   "blocking": {
     "block": "Bloquear",

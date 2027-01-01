@@ -1,10 +1,11 @@
-import "leaflet/dist/leaflet.css";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import L from "leaflet";
 import { LocateFixed, MapPin } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { streetMap, useButtonNames } from "@/components/maps/street-map";
+import { Button } from "@/components/ui/button";
 import { JobsService } from "@/services/jobs/jobs-service";
 import type { JobFilters } from "@/types/jobs";
 
@@ -55,8 +56,7 @@ function makeMarkerIcon(highlighted = false) {
   });
 }
 
-const DEFAULT_CENTER: [number, number] = [20, 0];
-const DEFAULT_ZOOM = 2;
+const WORLD = { lat: 20, lng: 0, zoom: 2 };
 
 type JobsMapProps = {
   className?: string;
@@ -116,18 +116,7 @@ export const JobsMap: React.FC<JobsMapProps> = ({
       return;
     }
 
-    const map = L.map(containerRef.current, {
-      center: DEFAULT_CENTER,
-      zoom: DEFAULT_ZOOM,
-      zoomControl: true,
-    });
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution:
-        '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 18,
-    }).addTo(map);
-
+    const map = streetMap(containerRef.current, WORLD);
     mapRef.current = map;
 
     return () => {
@@ -135,6 +124,7 @@ export const JobsMap: React.FC<JobsMapProps> = ({
       mapRef.current = null;
     };
   }, []);
+  useButtonNames(mapRef);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -158,7 +148,10 @@ export const JobsMap: React.FC<JobsMapProps> = ({
       const pos: [number, number] = [job.latitude, job.longitude];
       bounds.push(pos);
 
-      const marker = L.marker(pos, { icon: makeMarkerIcon() }).addTo(map);
+      const marker = L.marker(pos, {
+        icon: makeMarkerIcon(),
+        title: job.title,
+      }).addTo(map);
 
       // Built from DOM nodes: job fields come from users and third-party
       // feeds, so they must never be interpreted as HTML.
@@ -184,7 +177,7 @@ export const JobsMap: React.FC<JobsMapProps> = ({
       const link = document.createElement("a");
       link.href = `/marketplace/jobs/${encodeURIComponent(job.id)}`;
       link.style.cssText =
-        "display:inline-block;background:var(--primary);color:white;padding:4px 10px;border-radius:6px;font-size:12px;text-decoration:none";
+        "display:inline-flex;align-items:center;min-height:44px;background:var(--primary);color:var(--primary-foreground);padding:0 16px;border-radius:8px;font-size:14px;text-decoration:none";
       link.textContent = t("jobs.map.viewJob", "View job");
       link.addEventListener("click", (e) => {
         e.preventDefault();
@@ -223,6 +216,7 @@ export const JobsMap: React.FC<JobsMapProps> = ({
     if (userPos) {
       const marker = L.marker(userPos, {
         icon: makeUserIcon(),
+        title: t("jobs.map.youAreHere", "You are here"),
         zIndexOffset: 1000,
       }).addTo(map);
       marker.bindPopup(`<b>${t("jobs.map.youAreHere", "You are here")}</b>`);
@@ -232,10 +226,9 @@ export const JobsMap: React.FC<JobsMapProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-xl border border-border shadow-sm ${className}`}
-      style={{ minHeight: 480, isolation: "isolate" }}
+      className={`relative isolate overflow-hidden rounded-xl border border-border shadow-sm ${className}`}
     >
-      <div ref={containerRef} style={{ height: 480, width: "100%" }} />
+      <div className="h-112 sm:h-120" ref={containerRef} />
       {isLoading && (
         <div className="absolute inset-0 z-[1000] flex items-center justify-center bg-muted">
           <p className="text-muted-foreground">
@@ -243,20 +236,23 @@ export const JobsMap: React.FC<JobsMapProps> = ({
           </p>
         </div>
       )}
-      <button
-        aria-label={t("jobs.map.nearMe", "Jobs near me")}
-        className="absolute top-3 right-3 z-[1000] flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 font-medium text-foreground text-sm shadow-md transition-colors hover:bg-muted disabled:opacity-60"
+      <Button
+        className="absolute top-3 right-3 z-[1000] gap-1.5 shadow-md"
         disabled={locating}
         onClick={handleLocate}
         type="button"
+        variant="outline"
       >
-        <LocateFixed className="h-4 w-4 text-primary" />
+        <LocateFixed aria-hidden="true" className="size-4 text-primary" />
         {locating
           ? t("jobs.map.locating", "Locating…")
           : t("jobs.map.nearMe", "Jobs near me")}
-      </button>
+      </Button>
       {locateError && (
-        <div className="absolute top-14 right-3 z-[1000] max-w-[240px] rounded-lg bg-danger-soft px-3 py-2 text-danger text-xs shadow-md">
+        <div
+          className="absolute top-16 right-3 z-[1000] max-w-60 rounded-lg bg-danger-soft px-3 py-2 text-danger text-xs shadow-md"
+          role="alert"
+        >
           {locateError}
         </div>
       )}

@@ -2101,7 +2101,8 @@
   "maps": {
     "selectLocations": "Select locations to see them on the map",
     "unknownCity": "Unknown City",
-    "unknownCountry": "Unknown Country"
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "blocking": {
     "block": "Block",
