@@ -5,7 +5,7 @@ import {
   AdminRow,
   AdminTable,
 } from "@/components/admin/admin-table";
-import { czechDate } from "@/components/admin/admin-texts";
+import { number, percent, SeoTotalCards } from "@/components/admin/seo-numbers";
 import {
   INDEX_STATES,
   JOB_GROUPS,
@@ -13,7 +13,6 @@ import {
   PARTS,
   SECTIONS,
 } from "@/components/admin/seo-texts";
-import { Card } from "@/components/ui/card";
 import {
   getSeoJobGroups,
   getSeoSummary,
@@ -22,11 +21,9 @@ import {
   type SeoTotals,
 } from "@/services/admin/seo-service";
 
-const number = (value: number, digits = 0) =>
-  value.toLocaleString("cs", { maximumFractionDigits: digits });
 /** How many of those who saw us in the results came. */
 const rate = ({ clicks, impressions }: SeoNumbers) =>
-  impressions > 0 ? `${number((100 * clicks) / impressions, 1)} %` : "–";
+  percent(clicks, impressions);
 const position = ({ position: value, impressions }: SeoNumbers) =>
   impressions > 0 ? number(value, 1) : "–";
 
@@ -36,28 +33,6 @@ const MEASURES: [string, (numbers: SeoNumbers) => string][] = [
   ["Míra prokliku", rate],
   ["Průměrná pozice", position],
 ];
-
-function Totals({ totals }: { totals: SeoTotals }) {
-  return (
-    <div className="space-y-2">
-      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {MEASURES.map(([name, show]) => (
-          <Card className="gap-1 p-4 sm:p-4" key={name}>
-            <dt className="text-muted-foreground text-sm">{name}</dt>
-            <dd className="font-semibold text-xl">{show(totals.now)}</dd>
-            <dd className="text-muted-foreground text-sm">
-              předtím {show(totals.before)}
-            </dd>
-          </Card>
-        ))}
-      </dl>
-      <p className="text-muted-foreground text-sm">
-        {czechDate(totals.from)} až {czechDate(totals.to)}, srovnání s 28 dny
-        předtím. Google dokončuje čísla se zpožděním tří dnů.
-      </p>
-    </div>
-  );
-}
 
 type Shown = SeoNumbers & { name: string; path?: string };
 
@@ -263,7 +238,7 @@ export function SeoSearch({ runs }: { runs: SeoState["runs"] }) {
   return (
     <section className="space-y-6">
       <h2 className="font-semibold text-xl">Jak nás Google ukazuje</h2>
-      {totals && <Totals totals={totals} />}
+      {totals && <SeoTotalCards measures={MEASURES} totals={totals} />}
       <Summary />
     </section>
   );

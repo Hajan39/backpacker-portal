@@ -3,6 +3,9 @@ import { type FetchDeps, fetchWithRetry } from "../shared/http.ts";
 /** A problem with a short name, the only part of it that is stored or printed. */
 export class SeoProblem extends Error {}
 
+export const codeOf = (error: unknown): string =>
+  error instanceof SeoProblem ? error.message : "unexpected";
+
 export type Database = { url: string; key: string };
 
 export function databaseFrom(env: NodeJS.ProcessEnv): Database {

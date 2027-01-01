@@ -13,6 +13,7 @@ import {
   NOT_CONNECTED,
   problemText,
 } from "@/components/admin/seo-texts";
+import { SeoVisitsPart } from "@/components/admin/seo-visits";
 import { EmptyState } from "@/components/common/empty-state";
 import { Card } from "@/components/ui/card";
 import {
@@ -41,6 +42,7 @@ const SOURCES: Record<SeoSource, { name: string; job: string }> = {
   pages: { name: "Kontrola vlastních stránek", job: "SEO check" },
   search: { name: "Návštěvy ze Search Console", job: "SEO search" },
   index: { name: "Stav stránek v Googlu", job: "SEO search" },
+  analytics: { name: "Návštěvy z Google Analytics", job: "SEO analytics" },
 };
 
 function Source({ source, state }: { source: SeoSource; state: SeoState }) {
@@ -78,12 +80,15 @@ function Findings({ state, filter }: { state: SeoState; filter: Filter }) {
     onError: () => toast.error("Nepovedlo se. Načtěte stránku znovu."),
     onSettled: () => client.invalidateQueries({ queryKey: KEY }),
   });
-  if (filter === "conversion") {
-    return <EmptyState icon={Unplug} title={NOT_CONNECTED.conversion} />;
-  }
-  const connected = Boolean(state.runs.search.good ?? state.runs.index.good);
-  if (filter === "search" && !connected) {
-    return <EmptyState icon={Unplug} title={NOT_CONNECTED.search} />;
+  const good: Record<Filter, unknown> = {
+    all: state.runs.pages.good,
+    technical: state.runs.pages.good,
+    content: state.runs.pages.good,
+    search: state.runs.search.good ?? state.runs.index.good,
+    conversion: state.runs.analytics.good,
+  };
+  if ((filter === "search" || filter === "conversion") && !good[filter]) {
+    return <EmptyState icon={Unplug} title={NOT_CONNECTED[filter]} />;
   }
   const shown = state.findings.filter(
     ({ area }) => filter === "all" || area === (filter satisfies Area)
@@ -96,7 +101,7 @@ function Findings({ state, filter }: { state: SeoState; filter: Filter }) {
     <>
       {open.length === 0 ? (
         <p>
-          {(filter === "search" ? connected : state.runs.pages.good)
+          {good[filter]
             ? "Poslední kontrola tu nic nenašla."
             : "Výsledky se objeví po první kontrole."}
         </p>
@@ -151,6 +156,7 @@ const SeoPage: React.FC = () => {
             <Findings filter={filter} state={state} />
           </section>
           {filter === "search" && <SeoSearch runs={state.runs} />}
+          {filter === "conversion" && <SeoVisitsPart runs={state.runs} />}
           <section className="space-y-3">
             <h2 className="font-semibold text-xl">Zdroje dat</h2>
             <Card className="p-4 text-sm sm:p-4">
@@ -159,7 +165,7 @@ const SeoPage: React.FC = () => {
                   <Source key={source} source={source} state={state} />
                 ))}
                 <li className="text-muted-foreground">
-                  Google Analytics a rychlost stránek: nepřipojeno.
+                  Rychlost stránek: nepřipojeno.
                 </li>
               </ul>
             </Card>

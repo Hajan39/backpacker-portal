@@ -184,7 +184,7 @@ describe("the scripts", () => {
     const printed = [...code.matchAll(/console\.\w+\(([\s\S]*?)\);/g)].map(
       ([, what]) => what
     );
-    expect(printed).toHaveLength(6);
+    expect(printed).toHaveLength(8);
     for (const what of printed) {
       expect(what).not.toMatch(
         /path|examples|title|key|url|body|token|clicks|impressions|query/i
@@ -196,13 +196,13 @@ describe("the scripts", () => {
     expect(files.length).toBeGreaterThan(10);
     expect(
       files.filter((file) =>
-        /seo_(runs|pages|findings|changes|search|index|paths)|save_seo|find_seo|store_seo|scripts\/seo/.test(
+        /seo_(runs|pages|findings|changes|search|index|paths|visit)|save_seo|find_seo|store_seo|scripts\/seo/.test(
           readFileSync(file, "utf8")
         )
       )
     ).toEqual([]);
   });
-  it.each(["seo-check", "seo-search"])(
+  it.each(["seo-check", "seo-search", "seo-analytics"])(
     "start from %s.yml by the clock or by a person, with the least rights",
     (name) => {
       const workflow = readFileSync(`.github/workflows/${name}.yml`, "utf8");

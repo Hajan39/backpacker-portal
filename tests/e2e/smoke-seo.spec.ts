@@ -47,6 +47,7 @@ async function open(
     summary?: object;
     groups?: object[];
     effects?: object[];
+    visits?: object[];
     fails?: boolean;
   }
 ) {
@@ -94,6 +95,9 @@ async function open(
   );
   await page.route("**/rpc/seo_job_groups", (route) =>
     route.fulfill({ headers: CORS, json: state.groups ?? [] })
+  );
+  await page.route("**/rpc/seo_visit_numbers*", (route) =>
+    route.fulfill({ headers: CORS, json: state.visits ?? [] })
   );
   await page.route("**/rpc/seo_change_effects", (route) =>
     route.fulfill({ headers: CORS, json: state.effects ?? [] })
@@ -317,6 +321,8 @@ const effect = (own: object) => ({
   impressions_after: 2250,
   rest_before: 100,
   rest_after: 105,
+  sign_ups_before: null,
+  sign_ups_after: null,
   ...own,
 });
 
@@ -388,5 +394,64 @@ for (const width of [320, 1280]) {
     expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width);
     expect(await problems(page)).toEqual([]);
     await shot(page, `seo-search-${width}`);
+  });
+}
+
+for (const width of [320, 1280]) {
+  test(`says what visits bring at ${width} pixels`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, {
+      runs: [
+        run({
+          id: 7,
+          source: "analytics",
+          totals: {
+            from: "2026-12-01",
+            to: "2026-12-28",
+            now: { visits: 1200, sign_ups: 9, answers: 21 },
+            before: { visits: 0, sign_ups: 0, answers: 0 },
+          },
+        }),
+        run(),
+      ],
+      findings: [
+        finding({
+          rule: "sign_ups_fell",
+          source: "analytics",
+          area: "conversion",
+          effect: "loses",
+          priority: 1,
+          section: "site",
+          examples: ["/guides"],
+        }),
+      ],
+      visits: [
+        {
+          path: LONG_JOB,
+          section: "jobs",
+          visits: 1100,
+          sign_ups: 1,
+          answers: 21,
+        },
+      ],
+      changes: CHANGES,
+      effects: [effect({ sign_ups_before: 3, sign_ups_after: 8 })],
+    });
+    await page.getByRole("button", { name: "Registrace" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Ubylo registrací z vyhledávání" })
+    ).toBeVisible();
+    await expect(page.getByText("2,5 %")).toBeVisible();
+    await expect(
+      page.getByText(/Jen lidé, kteří povolili analytické cookies/)
+    ).toBeVisible();
+    const landings = page.getByRole("table", { name: "Kde návštěvy začínají" });
+    await expect(landings.getByRole("link", { name: LONG_JOB })).toBeVisible();
+    await expect(
+      page.getByRole("table", { name: "Co změny přinesly" }).getByText("3 → 8")
+    ).toBeVisible();
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width);
+    expect(await problems(page)).toEqual([]);
+    await shot(page, `seo-visits-${width}`);
   });
 }
