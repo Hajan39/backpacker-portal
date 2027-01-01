@@ -83,6 +83,13 @@ it("there are no more functions than the Vercel plan allows", () => {
   expect(functions.length).toBeLessThanOrEqual(VERCEL_FUNCTIONS);
 });
 
+it("the nightly clean-up prints counts, not adverts: its log is public", () => {
+  const workflow = read(".github/workflows/cleanup-jobs.yml");
+  const printed = [...workflow.matchAll(/^\s*SELECT ([\s\S]*?)\bFROM /gm)].map(([, columns]) => columns);
+  expect(printed.length).toBeGreaterThan(0);
+  expect(printed.join()).not.toMatch(/\b(id|title|company|location|description|email)\b/);
+});
+
 const NAME = /^\d{4}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])([01]\d|2[0-3])[0-5]\d[0-5]\d_[a-z0-9_]+\.sql$/;
 const KEYWORD = /^(ALTER|COMMENT|CREATE|DELETE|DO|DROP|GRANT|INSERT|REVOKE|SELECT|UPDATE)\b/;
 
