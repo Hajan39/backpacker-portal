@@ -184,7 +184,7 @@ describe("the scripts", () => {
     const printed = [...code.matchAll(/console\.\w+\(([\s\S]*?)\);/g)].map(
       ([, what]) => what
     );
-    expect(printed).toHaveLength(8);
+    expect(printed).toHaveLength(10);
     for (const what of printed) {
       expect(what).not.toMatch(
         /path|examples|title|key|url|body|token|clicks|impressions|query/i
@@ -202,7 +202,7 @@ describe("the scripts", () => {
       )
     ).toEqual([]);
   });
-  it.each(["seo-check", "seo-search", "seo-analytics"])(
+  it.each(["seo-check", "seo-search", "seo-analytics", "seo-speed"])(
     "start from %s.yml by the clock or by a person, with the least rights",
     (name) => {
       const workflow = readFileSync(`.github/workflows/${name}.yml`, "utf8");

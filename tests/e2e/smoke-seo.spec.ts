@@ -48,6 +48,7 @@ async function open(
     groups?: object[];
     effects?: object[];
     visits?: object[];
+    speed?: object[];
     fails?: boolean;
   }
 ) {
@@ -95,6 +96,9 @@ async function open(
   );
   await page.route("**/rpc/seo_job_groups", (route) =>
     route.fulfill({ headers: CORS, json: state.groups ?? [] })
+  );
+  await page.route("**/rest/v1/seo_speed*", (route) =>
+    route.fulfill({ headers: CORS, json: state.speed ?? [] })
   );
   await page.route("**/rpc/seo_visit_numbers*", (route) =>
     route.fulfill({ headers: CORS, json: state.visits ?? [] })
@@ -453,5 +457,68 @@ for (const width of [320, 1280]) {
     expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width);
     expect(await problems(page)).toEqual([]);
     await shot(page, `seo-visits-${width}`);
+  });
+}
+
+for (const width of [320, 1280]) {
+  test(`says how fast pages open at ${width} pixels`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    const none = {
+      real_shown_ms: null,
+      real_answer_ms: null,
+      real_shift: null,
+    };
+    const tested = {
+      measured_at: "2026-12-27T16:50:00Z",
+      section: "static",
+      test_score: 64,
+      test_blocked_ms: 120,
+      test_shift: 0.01,
+      ...none,
+    };
+    await open(page, {
+      runs: [
+        run({
+          id: 8,
+          source: "speed",
+          totals: { pages: 2, site: { ...none, real_shown_ms: 2310 } },
+        }),
+        run(),
+      ],
+      findings: [
+        finding({
+          rule: "slow_in_test",
+          source: "speed",
+          effect: "unsure",
+          priority: 3,
+          section: "static",
+          examples: ["/"],
+        }),
+      ],
+      speed: [
+        { path: LONG_JOB, test_shown_ms: 5340, ...tested },
+        {
+          path: "/",
+          test_shown_ms: 2100,
+          ...tested,
+          real_shown_ms: 1900,
+          real_shift: 0.02,
+        },
+      ],
+    });
+    await page.getByRole("button", { name: "Technika" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Stránky jsou pomalé v testu Googlu" })
+    ).toBeVisible();
+    await expect(
+      page.getByText(/celého webu se ukáže: obsah do 2,3 s\. Dobré/)
+    ).toBeVisible();
+    const table = page.getByRole("table", { name: "Rychlost stránek" });
+    await expect(table.getByText("5,3 s")).toBeVisible();
+    await expect(table.getByText("málo dat")).toBeVisible();
+    await expect(table.getByText("obsah do 1,9 s, posun 0,02")).toBeVisible();
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width);
+    expect(await problems(page)).toEqual([]);
+    await shot(page, `seo-speed-${width}`);
   });
 }

@@ -1,0 +1,40 @@
+name: SEO speed
+
+# Asks PageSpeed Insights of Google how fast a few of our pages open, for /admin/seo
+# (docs/seo.md). Nothing on the web can start it. Google recognises this file on main,
+# so there is no key to steal, and the account behind it has no rights to any data.
+on:
+  schedule:
+    - cron: "50 16 * * 0" # Sundays, after the other sources
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-speed
+  cancel-in-progress: false
+
+jobs:
+  speed:
+    name: Measure the speed
+    # Waits until the owner has set up the access.
+    if: vars.GOOGLE_SPEED_PROVIDER != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write # To prove to Google who is asking.
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # Runs without packages, so nothing foreign sees the key or the token.
+      - name: Measure the speed
+        run: node scripts/seo/speed.ts
+        env:
+          SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GOOGLE_SPEED_PROVIDER: ${{ vars.GOOGLE_SPEED_PROVIDER }}
+          GOOGLE_SPEED_ACCOUNT: ${{ vars.GOOGLE_SPEED_ACCOUNT }}

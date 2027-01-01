@@ -17,6 +17,8 @@ const CHALLENGE_TITLE = /just a moment|attention required|access denied/i;
 export type FetchDeps = {
   fetchImpl?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
+  /** For a service that takes longer than usual. */
+  timeoutMs?: number;
 };
 
 export const sleepMs = (ms: number): Promise<void> =>
@@ -68,7 +70,7 @@ export async function fetchWithRetry(
   const attempt = () =>
     fetchImpl(url, {
       ...init,
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      signal: AbortSignal.timeout(deps.timeoutMs ?? FETCH_TIMEOUT_MS),
     });
 
   const first = await attempt();

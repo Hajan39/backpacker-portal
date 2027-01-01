@@ -3487,6 +3487,46 @@ export type Database = {
         };
         Relationships: [];
       };
+      seo_speed: {
+        Row: {
+          measured_at: string;
+          path: string;
+          real_answer_ms: number | null;
+          real_shift: number | null;
+          real_shown_ms: number | null;
+          section: string;
+          test_blocked_ms: number;
+          test_score: number;
+          test_shift: number;
+          test_shown_ms: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          measured_at: string;
+          path: string;
+          real_answer_ms?: number | null;
+          real_shift?: number | null;
+          real_shown_ms?: number | null;
+          section: string;
+          test_blocked_ms: number;
+          test_score: number;
+          test_shift: number;
+          test_shown_ms: number;
+        };
+        Update: {
+          measured_at?: string;
+          path?: string;
+          real_answer_ms?: number | null;
+          real_shift?: number | null;
+          real_shown_ms?: number | null;
+          section?: string;
+          test_blocked_ms?: number;
+          test_score?: number;
+          test_shift?: number;
+          test_shown_ms?: number;
+        };
+        Relationships: [];
+      };
       seo_visit_days: {
         Row: {
           answers: number;
@@ -5550,6 +5590,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      save_seo_speed: {
+        Args: { p_pages: Json; p_started: string; p_totals: Json };
+        Returns: undefined;
+      };
       save_seo_visits: {
         Args: {
           p_days: Json;
@@ -5637,6 +5681,10 @@ export type Database = {
         }[];
       };
       seo_paths_to_inspect: { Args: { p_most: number }; Returns: string[] };
+      seo_paths_to_measure: {
+        Args: Record<PropertyKey, never>;
+        Returns: string[];
+      };
       seo_search_summary: { Args: Record<PropertyKey, never>; Returns: Json };
       seo_visit_numbers: {
         Args: Record<PropertyKey, never>;

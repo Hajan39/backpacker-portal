@@ -4,6 +4,7 @@ import type { Database } from "@/types/database.types";
 /** What the weekly check found (docs/seo.md). The database lets in administrators only. */
 type Tables = Database["public"]["Tables"];
 export type SeoFinding = Tables["seo_findings"]["Row"];
+export type SeoSpeed = Tables["seo_speed"]["Row"];
 export type SeoChange = Tables["seo_changes"]["Row"];
 export type SeoRun = Tables["seo_runs"]["Row"];
 type Functions = Database["public"]["Functions"];
@@ -16,7 +17,13 @@ export type SeoState = {
   /** By source: the newest run, and the newest one that went well. */
   runs: Record<SeoSource, { last?: SeoRun; good?: SeoRun }>;
 };
-export const SEO_SOURCES = ["pages", "search", "index", "analytics"] as const;
+export const SEO_SOURCES = [
+  "pages",
+  "search",
+  "index",
+  "analytics",
+  "speed",
+] as const;
 export type SeoSource = (typeof SEO_SOURCES)[number];
 
 /** Clicks in Google, how often we were shown, and how high. */
@@ -31,6 +38,10 @@ export type SeoTotals = {
   to: string;
   now: SeoNumbers;
   before: SeoNumbers;
+};
+/** What real visitors of the whole site see; nothing when Google has too few of them. */
+export type SeoSpeedTotals = {
+  site: Pick<SeoSpeed, "real_shown_ms" | "real_answer_ms" | "real_shift">;
 };
 /** Visits from search engines, and what came of them. */
 export type SeoVisits = { visits: number; sign_ups: number; answers: number };
@@ -61,7 +72,7 @@ export type SeoSummary = {
 const CHANGES = 20;
 
 /** Each source runs once a week. */
-const RUNS = 80;
+const RUNS = 100;
 const LANDINGS = 20;
 
 export async function getSeoState(): Promise<SeoState> {
@@ -100,6 +111,7 @@ export async function getSeoState(): Promise<SeoState> {
       search: of("search"),
       index: of("index"),
       analytics: of("analytics"),
+      speed: of("speed"),
     },
   };
 }
@@ -150,6 +162,19 @@ export async function getSeoLandings() {
     .order("visits", { ascending: false })
     .order("path")
     .limit(LANDINGS);
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
+/** The pages measured in one run, the slowest first. */
+export async function getSeoSpeed(measured: string): Promise<SeoSpeed[]> {
+  const { data, error } = await supabase
+    .from("seo_speed")
+    .select("*")
+    .eq("measured_at", measured)
+    .order("test_shown_ms", { ascending: false });
   if (error) {
     throw error;
   }
