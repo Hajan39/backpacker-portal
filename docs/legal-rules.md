@@ -64,7 +64,7 @@ consent back and to complain, and what is required (T).
 
 1. the table of recipients or the kinds of data in the policy, in all its
    languages (en, cs, es);
-2. the date `LAST_UPDATED` in `src/pages/legal/privacy-policy-page.tsx`;
+2. the date `privacy` in `LEGAL_UPDATED` in `src/settings/legal-texts.ts`;
 3. the export and the deletion of an account, when the data belong to a member;
 4. the register below.
 
@@ -105,8 +105,8 @@ Cloudflare and Stripe once they are switched on. The owner keeps the agreements 
   Do not link the former European ODR platform: it closed in July 2025.
 - Do not exclude liability for intent, gross negligence, harm to health, or
   rights of consumers.
-- A change of the terms is announced 30 days ahead. Change `lastUpdated` in
-  `src/pages/legal/terms-of-service-page.tsx` with the text (en, cs).
+- A change of the terms is announced 30 days ahead. Change `terms` in `LEGAL_UPDATED` in
+  `src/settings/legal-texts.ts` with the text (en, cs).
 
 ## Reports and moderation
 

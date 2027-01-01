@@ -23,6 +23,7 @@ import { LIST_PAGES, page } from "../../api/_lists";
 import { injectMeta } from "../../api/_seo";
 import { homeHtml, siteJsonLd, THEME_SCRIPT } from "../../api/_site";
 import { PAGE_TITLES } from "../../src/settings/page-titles";
+import { legalHtml } from "./legal-html";
 
 const LOCALES = "public/locales";
 const SITE = "https://www.backpackerportal.com";
@@ -127,6 +128,7 @@ export function publicPages(app: string): Record<string, string> {
     const { title, subtitle, intro } = texts.title ? texts : texts.list;
     return [path, { title, description: subtitle ?? intro }] as const;
   });
+  const legal = legalHtml();
   return Object.fromEntries(
     [...Object.entries(PAGE_TITLES), ...own].map(([path, text]) => [
       path,
@@ -134,7 +136,7 @@ export function publicPages(app: string): Record<string, string> {
         ...text,
         // Into the two lists a function writes the newest adverts instead.
         ...(!LISTS.has(pageFile(path)) && {
-          bodyHtml: page(text.title, text.description),
+          bodyHtml: page(text.title, text.description, [], legal[path]),
         }),
         canonical: `${SITE}${path}`,
         image: `${SITE}/images/og-card.png`,

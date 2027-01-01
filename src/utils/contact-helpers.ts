@@ -1,4 +1,8 @@
-import { CONTACT_CONFIG, getContactEmail } from "@/settings/contact-config";
+import {
+  CONTACT_CONFIG,
+  fullAddress,
+  getContactEmail,
+} from "@/settings/contact-config";
 
 /**
  * Helper to get localized contact information for use in translations and components
@@ -26,7 +30,7 @@ export const getLocalizedContactInfo = (locale = "en") => {
       city: address.city,
       postalCode: address.postalCode,
       country: address.country,
-      full: `${address.street}, ${address.postalCode} ${address.city}, ${address.country}`,
+      full: fullAddress(locale),
       cityCountry: `${address.city}, ${address.country}`,
     },
     businessHours: {
