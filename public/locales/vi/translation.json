@@ -46,7 +46,8 @@
       "captchaFailed": "Không thể xác minh bạn không phải là robot. Hãy thử lại hoặc tắt trình chặn quảng cáo.",
       "samePassword": "Mật khẩu mới phải khác mật khẩu hiện tại.",
       "passwordNotChanged": "Không đổi được mật khẩu. Vui lòng thử lại.",
-      "wrongCode": "Mã không đúng. Hãy nhập mã ứng dụng đang hiển thị."
+      "wrongCode": "Mã không đúng. Hãy nhập mã ứng dụng đang hiển thị.",
+      "codeExpired": "Mã không đúng hoặc không còn hiệu lực."
     },
     "forgotPassword": "Quên mật khẩu?",
     "forgotPasswordDescription": "Nhập địa chỉ email, chúng tôi sẽ gửi cho bạn liên kết đặt lại mật khẩu.",
@@ -91,7 +92,16 @@
     "resetPasswordTitle": "Đặt lại mật khẩu",
     "togglePasswordVisibility": "Hiện mật khẩu",
     "verificationHint": "Chúng tôi đã gửi cho bạn một email có liên kết. Nếu không nhận được, hãy xem thư mục spam. Nếu bạn đã có tài khoản, hãy đăng nhập hoặc chọn mật khẩu mới.",
-    "accountNote": "Khi tạo tài khoản, bạn chấp nhận điều khoản. Chúng tôi dùng dữ liệu của bạn để vận hành tài khoản."
+    "accountNote": "Khi tạo tài khoản, bạn chấp nhận điều khoản. Chúng tôi dùng dữ liệu của bạn để vận hành tài khoản.",
+    "code": {
+      "start": "Đăng nhập bằng mã qua e-mail",
+      "title": "Đăng nhập bằng mã",
+      "hint": "Chúng tôi gửi mã đến e-mail của bạn. Không cần mật khẩu.",
+      "send": "Gửi mã",
+      "sent": "Nếu có tài khoản cho {{email}}, chúng tôi đã gửi mã đến đó. Nếu không thấy gì, hãy xem trong thư mục spam.",
+      "label": "Mã trong e-mail",
+      "again": "Gửi mã mới"
+    }
   },
   "brand": {
     "name": "Backpacker Portal"
