@@ -23,9 +23,15 @@ fail() {
   echo "CHYBA: $1"
   exit 1
 }
+# An earlier run that was cut off may have taken it back already, which is as good.
 take_right_back() {
-  gcloud iam service-accounts remove-iam-policy-binding "$ACCOUNT" "${RIGHT[@]}" >/dev/null 2>&1 ||
+  gcloud iam service-accounts remove-iam-policy-binding "$ACCOUNT" "${RIGHT[@]}" >/dev/null 2>&1 || true
+  if gcloud iam service-accounts get-iam-policy "$ACCOUNT" --format=json |
+    grep -q serviceAccountTokenCreator; then
     echo "POZOR: dočasné právo se nepodařilo odebrat, spusťte to znovu."
+  else
+    echo "Dočasné právo je odebrané."
+  fi
 }
 
 gcloud services enable siteverification.googleapis.com
