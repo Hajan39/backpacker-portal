@@ -91,7 +91,7 @@
     "requestNewLink": "Yeni bağlantı iste",
     "resetPasswordTitle": "Şifre sıfırlama",
     "togglePasswordVisibility": "Şifreyi göster",
-    "verificationHint": "Sana bağlantı içeren bir e-posta gönderdik. Bir şey gelmezse spam klasörüne bak. Zaten hesabın varsa giriş yap veya yeni bir şifre belirle.",
+    "verificationHint": "Sana bağlantı içeren bir e-posta gönderdik. Gelmezse spam klasörüne bak veya zaten hesabın varsa giriş yap.",
     "accountNote": "Hesap açarak koşulları kabul edersin. Verilerini hesabı yürütmek için kullanırız.",
     "code": {
       "start": "E-postadaki kodla giriş yap",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Ortaklık programları ve iş birliği",
         "title": "İş Birliği"
       },
       "feedback": {
-        "description": "Görüşlerin ve iyileştirme önerilerin",
         "title": "Geri Bildirim ve Öneriler"
       },
       "support": {
-        "description": "Platformun kullanımıyla ilgili yardım",
         "title": "Kullanıcı Desteği"
-      },
-      "title": "Departmanlar"
+      }
     },
     "form": {
       "email": "E-posta",
@@ -236,12 +232,7 @@
         "title": "Adres"
       },
       "email": {
-        "description": "Bize istediğin zaman yaz",
         "title": "E-posta"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Çalışma Saatleri"
       },
       "phone": {
         "description": "Pzt-Cum 9:00-17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "Reklam",
-      "text": "Gezginlerin işine yarayan bir siten ya da işletmen mi var? Buraya sayfanın bağlantısını koyabiliriz. Neyi tanıtmak istediğini yaz, yeri, süreyi ve fiyatı birlikte belirleyelim.",
+      "text": "Buraya sayfanın bağlantısını koyabiliriz. Neyi tanıtmak istediğini yaz, fiyatı birlikte belirleyelim.",
       "button": "Reklam için yaz"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "Nasıl katkıda bulunabilirim?",
-        "answer": "Bir hikâye ya da makale yaz, bir soruyu yanıtla veya bir rehberin altına ipucu ekle. Gönderileri yayımlamadan önce onaylıyoruz."
+        "answer": "Bir hikâye yaz, bir soruyu yanıtla veya bir rehberin altına ipucu ekle. Gönderileri yayımlamadan önce okuruz."
       },
       "agent": {
         "question": "Yapay zekâ asistanımı bağlayabilir miyim?",
@@ -395,11 +386,11 @@
         "answer": "\"Ayarlar\" sayfasını aç ve en altta \"Hesabı sil\" seçeneğini seç."
       },
       "apply": {
-        "answer": "İlanı aç ve başvuru düğmesini kullan. İçe aktarılan ilanlar asıl sitede devam eder. Bir üyenin ilanına burada, ücretsiz hesapla başvurursun.",
+        "answer": "İlanı aç ve Başvur’u seç. İçe aktarılan ilanlar asıl sitede devam eder, diğerleri için ücretsiz hesap gerekir.",
         "question": "Bir işe nasıl başvurulur?"
       },
       "deal": {
-        "answer": "Evet, üyeler burada araç alıp satıyor. Anlaşma ve ödeme seninle diğer kişi arasındadır, bu yüzden önce aracı ve belgelerini kontrol et.",
+        "answer": "Evet. Anlaşma ve ödeme seninle diğer kişi arasındadır, bu yüzden önce aracı ve belgelerini kontrol et.",
         "question": "Platformdan araç satın alabilir miyim?"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "Mobil uygulama olacak mı?",
-        "answer": "Uygulama mağazalarında bir uygulamamız yok. Siteyi tarayıcından ana ekranına ekleyebilirsin, uygulama gibi açılır."
+        "answer": "Uygulama mağazalarında yok. Siteyi tarayıcıdan ana ekranına ekle, uygulama gibi açılır."
       },
       "languages": {
         "question": "Hangi dilleri destekliyorsunuz?",
@@ -1691,7 +1682,7 @@
     "block": "Engelle",
     "unblock": "Engeli kaldır",
     "title": "{{name}} engellensin mi?",
-    "confirm": "Birbirinize yazamaz, teklif veremez ve birbirinizin iş ilanlarına başvuramazsınız. Karşı tarafa haber verilmez.",
+    "confirm": "Birbirinize yazamaz veya teklif veremezsiniz. Karşı tarafa haber verilmez.",
     "blocked": "Bu üyeyi engellediniz. Yeniden yazmak için engeli kaldırın.",
     "list": "Engellenen üyeler"
   },
@@ -1733,7 +1724,7 @@
     "forever": "Hesabın engellendi.",
     "until": "Hesabın {{date}} tarihine kadar engellendi.",
     "reason": "Neden: {{reason}}",
-    "what": "Siteyi okuyabilirsin ama yazamaz veya yayımlayamazsın. Ayarlardan verilerini indirebilir veya hesabını silebilirsin.",
+    "what": "Okuyabilirsin ama yazamazsın. Ayarlardan verilerini indirebilir veya hesabını silebilirsin.",
     "contact": "Bize yaz",
     "hidden": "Yöneticiler bunu gizledi, bu yüzden yayımlanamaz. Bize yaz."
   },

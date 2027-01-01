@@ -218,7 +218,7 @@ const ResetPasswordPage: React.FC = () => {
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
             <Label
-              className="mb-1 leading-5"
+              className="mb-2 leading-5"
               help="auth.newPassword"
               htmlFor="password"
               required
@@ -264,7 +264,7 @@ const ResetPasswordPage: React.FC = () => {
 
           <div>
             <Label
-              className="mb-1 leading-5"
+              className="mb-2 leading-5"
               help="auth.confirm"
               htmlFor="confirmPassword"
               required

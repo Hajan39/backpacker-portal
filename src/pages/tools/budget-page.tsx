@@ -212,7 +212,7 @@ const BudgetPage: React.FC = () => {
           <CardContent className="grid grid-cols-2 gap-x-3 gap-y-4">
             <div className="col-span-2 min-w-0 sm:col-span-1">
               <Label
-                className="mb-1"
+                className="mb-2"
                 help="budget.country"
                 htmlFor="budget-country"
               >
@@ -240,7 +240,7 @@ const BudgetPage: React.FC = () => {
             {regions.length > 0 && (
               <div className="col-span-2 min-w-0 sm:col-span-1">
                 <Label
-                  className="mb-1"
+                  className="mb-2"
                   help="budget.region"
                   htmlFor="budget-region"
                 >

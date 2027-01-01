@@ -3,22 +3,11 @@ import { Card, CardContent } from "@ui/card";
 import { Input } from "@ui/input";
 import { Label } from "@ui/label";
 import { Textarea } from "@ui/textarea";
-import {
-  Building,
-  Clock,
-  Mail,
-  MapPin,
-  Megaphone,
-  MessageSquare,
-  Phone,
-  User,
-} from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DataNote } from "@/components/common/data-note";
 import { PageHeader } from "@/components/common/page-header";
 import { ContactPageSEO } from "@/components/seo/seo-wrapper";
-import { cn } from "@/lib/utils";
 import { ContactService } from "@/services/contact/contact-service";
 import { CONTACT_CONFIG, getContactEmail } from "@/settings/contact-config";
 import { countryName } from "@/utils/job-format";
@@ -73,88 +62,37 @@ const ContactPage: React.FC = () => {
     }
   };
 
-  const contactInfo = [
+  const email = (title: string, address: string) => ({
+    title,
+    value: address,
+    href: `mailto:${address}`,
+  });
+  const contacts: {
+    title: string;
+    value: string;
+    href?: string;
+    note?: string;
+    id?: string;
+  }[] = [
+    email(t("contact.info.email.title"), getContactEmail("general")),
+    email(t("contact.departments.support.title"), getContactEmail("support")),
+    email(t("contact.departments.business.title"), getContactEmail("business")),
+    email(t("contact.departments.feedback.title"), getContactEmail("feedback")),
     {
-      id: "email",
-      // The link at the top of the page.
-      phoneClass: "max-lg:hidden",
-      icon: <Mail className="h-6 w-6" />,
-      title: t("contact.info.email.title", "Email"),
-      value: getContactEmail("general"),
-      description: t(
-        "contact.info.email.description",
-        "We'll respond within 24-48 hours"
-      ),
-    },
-    {
-      id: "phone",
-      icon: <Phone className="h-6 w-6" />,
-      title: t("contact.info.phone.title", "Phone"),
+      title: t("contact.info.phone.title"),
       value: CONTACT_CONFIG.phone.main,
-      description: t(
-        "contact.info.phone.description",
-        "Mon-Fri, 9:00-17:00 CET"
-      ),
+      href: `tel:${CONTACT_CONFIG.phone.main.replace(/\s/g, "")}`,
+      note: t("contact.info.phone.description"),
     },
     {
-      id: "address",
-      icon: <MapPin className="h-6 w-6" />,
-      title: t("contact.info.address.title", "Address"),
+      id: "operator",
+      title: t("contact.info.address.title"),
       value: `${CONTACT_CONFIG.address.city}, ${countryName(CONTACT_CONFIG.address.countryCode, i18n.language)}`,
-      description: t(
-        "contact.info.address.description",
-        "Operated by {{name}}, company ID {{id}}, {{address}}.",
-        {
-          name: CONTACT_CONFIG.company.legalName,
-          id: CONTACT_CONFIG.company.registrationNumber,
-          address: `${CONTACT_CONFIG.address.street}, ${CONTACT_CONFIG.address.postalCode} ${CONTACT_CONFIG.address.city}`,
-        }
-      ),
-    },
-    {
-      id: "hours",
-      // The phone says the same.
-      phoneClass: "max-sm:hidden",
-      icon: <Clock className="h-6 w-6" />,
-      title: t("contact.info.hours.title", "Business Hours"),
-      value: t("contact.info.phone.description", "Mon-Fri 9:00-17:00"),
-      description: t(
-        "contact.info.hours.description",
-        `Weekend: ${CONTACT_CONFIG.businessHours.weekend}`
-      ),
-    },
-  ];
-
-  const departments = [
-    {
-      id: "support",
-      icon: <User className="h-5 w-5" />,
-      title: t("contact.departments.support.title", "Support"),
-      email: getContactEmail("support"),
-      description: t(
-        "contact.departments.support.description",
-        "Technical help and account issues"
-      ),
-    },
-    {
-      id: "business",
-      icon: <Building className="h-5 w-5" />,
-      title: t("contact.departments.business.title", "Business"),
-      email: getContactEmail("business"),
-      description: t(
-        "contact.departments.business.description",
-        "Partnerships and advertising"
-      ),
-    },
-    {
-      id: "feedback",
-      icon: <MessageSquare className="h-5 w-5" />,
-      title: t("contact.departments.feedback.title", "Feedback"),
-      email: getContactEmail("feedback"),
-      description: t(
-        "contact.departments.feedback.description",
-        "Suggestions and ideas"
-      ),
+      note: t("contact.info.address.description", {
+        name: CONTACT_CONFIG.company.legalName,
+        id: CONTACT_CONFIG.company.registrationNumber,
+        address: `${CONTACT_CONFIG.address.street}, ${CONTACT_CONFIG.address.postalCode} ${CONTACT_CONFIG.address.city}`,
+      }),
     },
   ];
 
@@ -168,12 +106,11 @@ const ContactPage: React.FC = () => {
         />
 
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-          {/* On a phone the cards below are far away. */}
+          {/* On a phone the list below is far away. */}
           <a
-            className="mb-3 inline-flex min-h-11 items-center gap-2 font-medium text-primary-text underline underline-offset-4 lg:hidden"
+            className="mb-3 inline-flex min-h-11 items-center font-medium text-primary-text underline underline-offset-4 lg:hidden"
             href={`mailto:${getContactEmail("general")}`}
           >
-            <Mail aria-hidden="true" className="size-5" />
             {getContactEmail("general")}
           </a>
           <div className="grid gap-6 *:min-w-0 sm:gap-12 lg:grid-cols-2">
@@ -187,7 +124,7 @@ const ContactPage: React.FC = () => {
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
                       <Label
-                        className="mb-1 leading-5"
+                        className="mb-2 leading-5"
                         help="contact.name"
                         htmlFor="contact-name"
                         required
@@ -209,7 +146,7 @@ const ContactPage: React.FC = () => {
                     </div>
                     <div>
                       <Label
-                        className="mb-1 leading-5"
+                        className="mb-2 leading-5"
                         help="contact.email"
                         htmlFor="contact-email"
                         required
@@ -233,7 +170,7 @@ const ContactPage: React.FC = () => {
                   </div>
                   <div>
                     <Label
-                      className="mb-1 leading-5"
+                      className="mb-2 leading-5"
                       help="contact.subject"
                       htmlFor="contact-subject"
                     >
@@ -253,7 +190,7 @@ const ContactPage: React.FC = () => {
                   </div>
                   <div>
                     <Label
-                      className="mb-1 leading-5"
+                      className="mb-2 leading-5"
                       help="contact.message"
                       htmlFor="contact-message"
                       required
@@ -282,18 +219,11 @@ const ContactPage: React.FC = () => {
               </div>
               <Card className="mt-6 scroll-mt-24 sm:mt-8" id="advertising">
                 <CardContent>
-                  <h2 className="mb-2 flex items-center gap-2 font-semibold text-foreground text-xl sm:mb-3 sm:text-2xl">
-                    <Megaphone
-                      aria-hidden="true"
-                      className="size-6 shrink-0 text-primary"
-                    />
+                  <h2 className="mb-2 font-semibold text-foreground text-xl">
                     {t("contact.advertising.title", "Advertising")}
                   </h2>
                   <p className="mb-4 text-muted-foreground">
-                    {t(
-                      "contact.advertising.text",
-                      "Do you run a website or a business that travellers can use? We can place a link to your page here. Tell us what you want to promote and we will agree on the place, the time and the price."
-                    )}
+                    {t("contact.advertising.text")}
                   </p>
                   <Button
                     onClick={() => {
@@ -312,78 +242,34 @@ const ContactPage: React.FC = () => {
               </Card>
             </div>
 
-            {/* Contact Information */}
-            <div className="space-y-6 sm:space-y-8">
-              {/* General Contact Info */}
-              <div>
-                <h3 className="mb-3 font-semibold text-foreground text-xl sm:mb-6 sm:text-2xl">
-                  {t("contact.info.title", "Contact Information")}
-                </h3>
-                <div className="space-y-2 sm:space-y-4">
-                  {contactInfo.map((info) => (
-                    <div
-                      className={cn(
-                        "group relative flex scroll-mt-24 items-start gap-3 rounded-xl border border-border bg-card p-3 shadow-xs transition-all hover:border-primary-line sm:gap-4 sm:p-4",
-                        info.phoneClass
-                      )}
-                      id={info.id === "address" ? "operator" : undefined}
-                      key={info.id}
-                    >
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-text transition-all sm:size-12">
-                        <div className="size-5 sm:size-6 [&>svg]:h-full [&>svg]:w-full">
-                          {info.icon}
-                        </div>
-                      </div>
-                      <div className="wrap-anywhere min-w-0">
-                        <h4 className="font-semibold text-foreground">
-                          {info.title}
-                        </h4>
-                        <p className="font-medium text-primary-text">
-                          {info.value}
-                        </p>
-                        <p className="text-muted-foreground text-sm">
-                          {info.description}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Departments */}
-              <div>
-                <h3 className="mb-3 font-semibold text-foreground text-xl sm:mb-6 sm:text-2xl">
-                  {t("contact.departments.title", "Departments")}
-                </h3>
-                <div className="space-y-2 sm:space-y-4">
-                  {departments.map((dept) => (
-                    <div
-                      className="group relative flex items-start gap-3 rounded-xl border border-border bg-card p-3 shadow-xs transition-all hover:border-primary-line sm:gap-4 sm:p-4"
-                      key={dept.id}
-                    >
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-text transition-all">
-                        <div className="h-5 w-5 [&>svg]:h-full [&>svg]:w-full">
-                          {dept.icon}
-                        </div>
-                      </div>
-                      <div className="wrap-anywhere min-w-0">
-                        <h4 className="font-semibold text-foreground">
-                          {dept.title}
-                        </h4>
+            <div>
+              <h2 className="mb-2 font-semibold text-foreground text-xl">
+                {t("contact.info.title")}
+              </h2>
+              <dl className="divide-y divide-border">
+                {contacts.map(({ id, title, value, href, note }) => (
+                  <div
+                    className="wrap-anywhere scroll-mt-24 py-3 text-sm"
+                    id={id}
+                    key={title}
+                  >
+                    <dt className="text-muted-foreground">{title}</dt>
+                    <dd className="text-foreground">
+                      {href ? (
                         <a
-                          className="font-medium text-primary-text hover:underline"
-                          href={`mailto:${dept.email}`}
+                          className="inline-flex min-h-11 items-center font-medium text-base text-primary-text hover:underline"
+                          href={href}
                         >
-                          {dept.email}
+                          {value}
                         </a>
-                        <p className="text-muted-foreground text-sm">
-                          {dept.description}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                      ) : (
+                        <span className="font-medium text-base">{value}</span>
+                      )}
+                      {note && <p className="text-muted-foreground">{note}</p>}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </div>

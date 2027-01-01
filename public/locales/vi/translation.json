@@ -91,7 +91,7 @@
     "requestNewLink": "Yêu cầu liên kết mới",
     "resetPasswordTitle": "Đặt lại mật khẩu",
     "togglePasswordVisibility": "Hiện mật khẩu",
-    "verificationHint": "Chúng tôi đã gửi cho bạn một email có liên kết. Nếu không nhận được, hãy xem thư mục spam. Nếu bạn đã có tài khoản, hãy đăng nhập hoặc chọn mật khẩu mới.",
+    "verificationHint": "Chúng tôi đã gửi cho bạn một email có liên kết. Nếu không nhận được, hãy xem thư mục spam, hoặc đăng nhập nếu bạn đã có tài khoản.",
     "accountNote": "Khi tạo tài khoản, bạn chấp nhận điều khoản. Chúng tôi dùng dữ liệu của bạn để vận hành tài khoản.",
     "code": {
       "start": "Đăng nhập bằng mã qua e-mail",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Chương trình đối tác và cộng tác",
         "title": "Hợp tác kinh doanh"
       },
       "feedback": {
-        "description": "Ý kiến và đề xuất cải thiện của bạn",
         "title": "Phản hồi và góp ý"
       },
       "support": {
-        "description": "Trợ giúp sử dụng nền tảng",
         "title": "Hỗ trợ người dùng"
-      },
-      "title": "Bộ phận"
+      }
     },
     "form": {
       "email": "Email",
@@ -236,12 +232,7 @@
         "title": "Địa chỉ"
       },
       "email": {
-        "description": "Gửi thư cho chúng tôi bất cứ lúc nào",
         "title": "Email"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Giờ làm việc"
       },
       "phone": {
         "description": "Thứ 2 - Thứ 6, 9:00-17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "Quảng cáo",
-      "text": "Bạn có trang web hoặc doanh nghiệp hữu ích cho người đi du lịch? Chúng tôi có thể đặt liên kết đến trang của bạn tại đây. Hãy cho biết bạn muốn quảng bá gì, rồi hai bên sẽ thống nhất vị trí, thời gian và giá.",
+      "text": "Chúng tôi có thể đặt liên kết đến trang của bạn tại đây. Hãy cho biết bạn muốn quảng bá gì, rồi hai bên thống nhất giá.",
       "button": "Liên hệ về quảng cáo"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "Tôi có thể đóng góp thế nào?",
-        "answer": "Viết một câu chuyện hoặc bài viết, trả lời câu hỏi hoặc thêm mẹo dưới một cẩm nang. Chúng tôi duyệt bài trước khi đăng."
+        "answer": "Viết một câu chuyện, trả lời câu hỏi hoặc thêm mẹo dưới một cẩm nang. Chúng tôi đọc bài trước khi đăng."
       },
       "agent": {
         "question": "Tôi có thể kết nối trợ lý AI không?",
@@ -395,11 +386,11 @@
         "answer": "Mở \"Cài đặt\" rồi chọn \"Xóa tài khoản\" ở cuối trang."
       },
       "apply": {
-        "answer": "Mở việc làm và chọn nút ứng tuyển. Việc làm được nhập về sẽ tiếp tục trên trang gốc. Với việc do thành viên đăng, bạn ứng tuyển tại đây bằng tài khoản miễn phí.",
+        "answer": "Mở việc làm và chọn Ứng tuyển. Việc được nhập về tiếp tục trên trang gốc, các việc khác cần tài khoản miễn phí.",
         "question": "Làm sao để ứng tuyển?"
       },
       "deal": {
-        "answer": "Có, thành viên mua bán xe tại đây. Thỏa thuận và thanh toán là giữa bạn và người kia, vì vậy hãy kiểm tra xe và giấy tờ trước.",
+        "answer": "Có. Thỏa thuận và thanh toán là giữa bạn và người kia, nên hãy kiểm tra xe và giấy tờ trước.",
         "question": "Tôi có thể mua xe qua nền tảng không?"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "Sẽ có ứng dụng di động không?",
-        "answer": "Không có ứng dụng trên các cửa hàng ứng dụng. Bạn có thể thêm trang web vào màn hình chính từ trình duyệt và trang sẽ mở như một ứng dụng."
+        "answer": "Không có trên các cửa hàng ứng dụng. Thêm trang web vào màn hình chính từ trình duyệt và trang mở như một ứng dụng."
       },
       "languages": {
         "question": "Bạn hỗ trợ những ngôn ngữ nào?",
@@ -1690,7 +1681,7 @@
     "block": "Chặn",
     "unblock": "Bỏ chặn",
     "title": "Chặn {{name}}?",
-    "confirm": "Hai bên sẽ không thể nhắn tin, trả giá hay ứng tuyển việc của nhau. Người kia không được thông báo.",
+    "confirm": "Hai bên sẽ không thể nhắn tin hay trả giá cho nhau. Người kia không được thông báo.",
     "blocked": "Bạn đã chặn thành viên này. Hãy bỏ chặn để nhắn tin lại.",
     "list": "Thành viên đã chặn"
   },
@@ -1732,7 +1723,7 @@
     "forever": "Tài khoản của bạn bị khóa.",
     "until": "Tài khoản của bạn bị khóa đến {{date}}.",
     "reason": "Lý do: {{reason}}",
-    "what": "Bạn có thể đọc trang web nhưng không thể viết hay đăng gì. Trong phần cài đặt, bạn có thể tải dữ liệu hoặc xóa tài khoản.",
+    "what": "Bạn có thể đọc nhưng không thể viết. Trong phần cài đặt, bạn có thể tải dữ liệu hoặc xóa tài khoản.",
     "contact": "Viết cho chúng tôi",
     "hidden": "Quản trị viên đã ẩn mục này nên không thể đăng. Hãy viết cho chúng tôi."
   },

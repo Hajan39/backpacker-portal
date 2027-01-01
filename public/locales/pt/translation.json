@@ -91,7 +91,7 @@
     "requestNewLink": "Pedir um novo link",
     "resetPasswordTitle": "Redefinir senha",
     "togglePasswordVisibility": "Mostrar senha",
-    "verificationHint": "Enviamos um e-mail com um link para você. Se nada chegar, veja a pasta de spam. Se você já tem uma conta, entre ou escolha uma nova senha.",
+    "verificationHint": "Enviamos um e-mail com um link para você. Se não chegar, veja a pasta de spam, ou entre se você já tem uma conta.",
     "accountNote": "Ao criar uma conta, você aceita os termos. Usamos seus dados para manter a conta.",
     "code": {
       "start": "Entrar com um código por e-mail",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Programas de parceria e colaboração",
         "title": "Cooperação comercial"
       },
       "feedback": {
-        "description": "Suas opiniões e sugestões de melhoria",
         "title": "Feedback e sugestões"
       },
       "support": {
-        "description": "Ajuda para usar a plataforma",
         "title": "Suporte ao usuário"
-      },
-      "title": "Departamentos"
+      }
     },
     "form": {
       "email": "E-mail",
@@ -236,12 +232,7 @@
         "title": "Endereço"
       },
       "email": {
-        "description": "Escreva quando quiser",
         "title": "E-mail"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Horário de atendimento"
       },
       "phone": {
         "description": "Seg-Sex 9:00-17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "Publicidade",
-      "text": "Você tem um site ou uma empresa útil para viajantes? Podemos colocar aqui um link para a sua página. Conte o que quer divulgar e combinamos o local, o período e o preço.",
+      "text": "Podemos colocar aqui um link para a sua página. Conte o que quer divulgar e combinamos o preço.",
       "button": "Escrever sobre publicidade"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "Como posso contribuir?",
-        "answer": "Escreve uma história ou um artigo, responde a uma pergunta ou junta uma dica a um guia. Aprovamos os textos antes de os publicar."
+        "answer": "Escreve uma história, responde a uma pergunta ou junta uma dica a um guia. Lemos os textos antes de os publicar."
       },
       "agent": {
         "question": "Posso ligar o meu assistente de IA?",
@@ -395,11 +386,11 @@
         "answer": "Abre \"Configurações\" e escolhe em baixo \"Excluir conta\"."
       },
       "apply": {
-        "answer": "Abra a vaga e use o botão para se candidatar. Vagas importadas continuam no site original. Para uma vaga publicada por um membro, você se candidata aqui, com uma conta gratuita.",
+        "answer": "Abra a vaga e escolha Candidatar-se. Vagas importadas continuam no site original, as outras exigem uma conta gratuita.",
         "question": "Como me candidatar a uma vaga?"
       },
       "deal": {
-        "answer": "Sim, os membros compram e vendem veículos aqui. O acordo e o pagamento são entre você e a outra pessoa, então verifique antes o veículo e os documentos.",
+        "answer": "Sim. O acordo e o pagamento são entre você e a outra pessoa, então verifique antes o veículo e os documentos.",
         "question": "Posso comprar um veículo pela plataforma?"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "Vai ter um app para celular?",
-        "answer": "Não há aplicativo nas lojas. Você pode adicionar o site à tela inicial pelo navegador e ele abre como um aplicativo."
+        "answer": "Nas lojas de aplicativos, não. Adicione o site à tela inicial pelo navegador e ele abre como um aplicativo."
       },
       "languages": {
         "question": "Quais idiomas vocês oferecem?",
@@ -1693,7 +1684,7 @@
     "block": "Bloquear",
     "unblock": "Desbloquear",
     "title": "Bloquear {{name}}?",
-    "confirm": "Não poderão escrever um ao outro, fazer ofertas nem candidatar-se aos trabalhos do outro. A outra pessoa não é avisada.",
+    "confirm": "Não poderão escrever um ao outro nem fazer ofertas. A outra pessoa não é avisada.",
     "blocked": "Você bloqueou este membro. Desbloqueie para voltar a escrever.",
     "list": "Membros bloqueados"
   },
@@ -1735,7 +1726,7 @@
     "forever": "A tua conta está bloqueada.",
     "until": "A tua conta está bloqueada até {{date}}.",
     "reason": "Motivo: {{reason}}",
-    "what": "Podes ler o site, mas não escrever nem publicar. Nas definições podes transferir os teus dados ou eliminar a conta.",
+    "what": "Podes ler, mas não escrever. Nas definições podes transferir os teus dados ou eliminar a conta.",
     "contact": "Escreve-nos",
     "hidden": "Os administradores ocultaram isto, por isso não pode ser publicado. Escreve-nos."
   },

@@ -88,7 +88,7 @@ export function ApplyJobForm({
       {/* Cover Letter */}
       <div>
         <Label
-          className="mb-1 leading-5"
+          className="mb-2 leading-5"
           help="job.coverLetter"
           htmlFor="cover-letter"
           required
@@ -109,7 +109,7 @@ export function ApplyJobForm({
       {/* Resume URL */}
       <div>
         <Label
-          className="mb-1 leading-5"
+          className="mb-2 leading-5"
           help="job.resume"
           htmlFor="resume-url"
         >

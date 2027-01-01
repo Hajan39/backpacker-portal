@@ -38,7 +38,7 @@ function Label({
     <Root
       className={cn(
         "flex select-none items-center gap-2 font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50",
-        className
+        !help && className
       )}
       data-slot="label"
       {...props}
@@ -58,7 +58,7 @@ function Label({
     return label;
   }
   return (
-    <div className="flex items-center justify-between gap-2">
+    <div className={cn("flex items-center justify-between gap-2", className)}>
       {label}
       <FieldHelp labelId={labelId} topic={help} />
     </div>

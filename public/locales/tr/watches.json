@@ -22,7 +22,7 @@
   },
   "empty": {
     "title": "Henüz kayıtlı arama yok",
-    "text": "Ne aradığını yaz: belirli bir fiyata kadar bir minivan, ödünç bir çadır, Yeni Zelanda'da bir iş veya Auckland'a bir yolculuk. Yeni bir şey çıkınca bildirim alırsın."
+    "text": "Ne aradığını yaz, örneğin bir minivan veya Yeni Zelanda'da bir iş. Uygun yeni bir şey çıkınca haber veririz."
   },
   "list": {
     "lastFound": "Son eşleşme: {{date}}",

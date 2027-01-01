@@ -1,7 +1,7 @@
 {
   "title": "Ai đang ở gần",
   "subtitle": "Cho biết bạn sẽ ở đâu và xem ai ở cùng thị trấn vào cùng thời gian.",
-  "signedOut": "Đăng nhập để cho biết bạn sẽ ở đâu và xem còn ai ở đó. Chỉ những thành viên có đợt lưu trú trùng thời gian với bạn mới thấy được.",
+  "signedOut": "Đăng nhập để cho biết bạn sẽ ở đâu và xem còn ai ở đó. Chỉ thành viên có ngày trùng mới thấy.",
   "signIn": "Đăng nhập",
   "add": "Thêm đợt lưu trú",
   "town": "Thị trấn",

@@ -1,7 +1,7 @@
 {
   "title": "Vybavení k zapůjčení",
   "subtitle": "Půjčte si cestovní vybavení od ostatních členů, zdarma nebo za malou denní cenu.",
-  "safety": "Dohodu uzavíráte s druhým členem, ne s tímto webem. Žádná platba, kauce ani pojištění přes nás nejde. Věc si při předání i vrácení společně prohlédněte a vyfoťte.",
+  "safety": "Domlouváte se s druhým členem, ne s námi. Platba, kauce ani pojištění přes web nejdou. Při předání i vrácení si věc vyfoťte.",
   "signIn": "Přihlásit se a půjčit si",
   "signedOut": "Přihlaste se a požádejte o dny, které chcete.",
   "perDay": "{{price}} za den",
@@ -46,7 +46,7 @@
   "offer": {
     "title": "Půjčování",
     "text": "Půjčujte tuto věc ostatním členům. Zůstává vaše a můžete ji zároveň prodávat.",
-    "public": "Dokud věc nabízíte, vidí ji i s fotkami a místem každý. Jako místo stačí město, nikdy ne vaše adresa.",
+    "public": "Věc, její fotky a místo uvidí každý. Napište jen město, nikdy adresu.",
     "on": "Nabídnout k zapůjčení",
     "price": "Cena za den",
     "currency": "Měna",

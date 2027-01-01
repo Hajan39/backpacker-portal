@@ -85,7 +85,7 @@ function EmployerFields({
     <>
       <div>
         <Label
-          className="mb-1 leading-5"
+          className="mb-2 leading-5"
           help="employer.name"
           htmlFor="review-name"
           required
@@ -133,7 +133,7 @@ function EmployerFields({
       </div>
       <div>
         <Label
-          className="mb-1 leading-5"
+          className="mb-2 leading-5"
           help="employer.town"
           htmlFor="review-town"
           required
@@ -152,7 +152,7 @@ function EmployerFields({
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <Label
-            className="mb-1 leading-5"
+            className="mb-2 leading-5"
             help="common.country"
             htmlFor="review-country"
             required
@@ -289,7 +289,7 @@ function ReviewForm({
             </div>
             <div>
               <Label
-                className="mb-1 leading-5"
+                className="mb-2 leading-5"
                 help="employer.role"
                 htmlFor="review-role"
                 required
@@ -348,7 +348,7 @@ function ReviewForm({
             />
             <div>
               <Label
-                className="mb-1 leading-5"
+                className="mb-2 leading-5"
                 help="employer.text"
                 htmlFor="review-text"
                 required

@@ -1,7 +1,7 @@
 {
   "title": "Quién está cerca",
   "subtitle": "Di dónde vas a estar y mira quién estará en la misma ciudad al mismo tiempo.",
-  "signedOut": "Inicia sesión para indicar dónde vas a estar y ver quién más estará allí. Tu estancia solo la ven los miembros cuya propia estancia coincide con la tuya.",
+  "signedOut": "Inicia sesión para indicar dónde vas a estar y ver quién más estará allí. Solo lo ven los miembros con las mismas fechas.",
   "signIn": "Iniciar sesión",
   "add": "Añadir estancia",
   "town": "Ciudad",

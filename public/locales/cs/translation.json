@@ -91,7 +91,7 @@
     "requestNewLink": "Poslat nový odkaz",
     "resetPasswordTitle": "Obnovení hesla",
     "togglePasswordVisibility": "Zobrazit heslo",
-    "verificationHint": "Poslali jsme vám e-mail s odkazem. Pokud nic nepřijde, podívejte se do spamu. Pokud už účet máte, přihlaste se nebo si zvolte nové heslo.",
+    "verificationHint": "Poslali jsme vám e-mail s odkazem. Pokud nedorazí, podívejte se do spamu, nebo se přihlaste, pokud už účet máte.",
     "accountNote": "Založením účtu přijímáte podmínky. Vaše údaje používáme k vedení účtu.",
     "code": {
       "start": "Přihlásit se kódem z e-mailu",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Partnerské programy a spolupráce",
         "title": "Obchodní spolupráce"
       },
       "feedback": {
-        "description": "Vaše názory a návrhy na vylepšení",
         "title": "Zpětná vazba a návrhy"
       },
       "support": {
-        "description": "Pomoc s používáním platformy",
         "title": "Uživatelská podpora"
-      },
-      "title": "Oddělení"
+      }
     },
     "form": {
       "email": "E-mail",
@@ -236,12 +232,7 @@
         "title": "Adresa"
       },
       "email": {
-        "description": "Napište nám kdykoliv",
         "title": "E-mail"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Otevírací doba"
       },
       "phone": {
         "description": "Po–Pá 9:00–17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "Reklama",
-      "text": "Máte web nebo firmu, která se cestovatelům hodí? Můžeme sem dát odkaz na vaši stránku. Napište nám, co chcete propagovat, a domluvíme místo, dobu a cenu.",
+      "text": "Můžeme sem dát odkaz na vaši stránku. Napište, co chcete propagovat, a domluvíme cenu.",
       "button": "Napsat o reklamě"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "Jak můžu přispět?",
-        "answer": "Napište příběh nebo článek, odpovězte na otázku nebo přidejte tip pod průvodce. Příspěvky před zveřejněním schvalujeme."
+        "answer": "Napište příběh, odpovězte na otázku nebo přidejte tip pod průvodce. Příspěvky před zveřejněním čteme."
       },
       "agent": {
         "question": "Můžu připojit svého AI asistenta?",
@@ -395,11 +386,11 @@
         "answer": "Otevřete Nastavení a dole zvolte Smazat účet."
       },
       "apply": {
-        "answer": "Otevřete nabídku a zvolte tlačítko pro odpověď. Převzaté nabídky pokračují na původním webu. Na nabídku od člena odpovíte přímo tady, s účtem zdarma.",
+        "answer": "Otevřete nabídku a zvolte Odpovědět. Převzaté nabídky pokračují na původním webu, u ostatních stačí účet zdarma.",
         "question": "Jak se přihlásit na práci?"
       },
       "deal": {
-        "answer": "Ano, členové tu kupují a prodávají vozidla. Dohoda i platba jsou mezi vámi a druhou stranou, proto si vozidlo a doklady nejdřív prohlédněte.",
+        "answer": "Ano. Obchod i platba jsou mezi vámi a druhou stranou, proto vozidlo i doklady předem zkontrolujte.",
         "question": "Můžu tu koupit nebo prodat auto?"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "Bude mobilní aplikace?",
-        "answer": "V obchodech s aplikacemi nás nenajdete. Web si ale můžete z prohlížeče přidat na plochu telefonu a otevírá se jako aplikace."
+        "answer": "V obchodech s aplikacemi ne. Přidejte si web z prohlížeče na plochu a otevře se jako aplikace."
       },
       "languages": {
         "question": "Jaké jazyky podporujete?",
@@ -2100,7 +2091,7 @@
     "block": "Zablokovat",
     "unblock": "Odblokovat",
     "title": "Zablokovat člena {{name}}?",
-    "confirm": "Nebudete si moci navzájem psát, posílat nabídky ani reagovat na své inzeráty práce. Druhá strana se to nedozví.",
+    "confirm": "Nebudete si moci psát ani posílat nabídky. Druhý se to nedozví.",
     "blocked": "Tohoto člena máte zablokovaného. Chcete-li mu znovu psát, odblokujte ho.",
     "list": "Zablokovaní členové"
   },
@@ -2142,7 +2133,7 @@
     "forever": "Váš účet je zablokovaný.",
     "until": "Váš účet je zablokovaný do {{date}}.",
     "reason": "Důvod: {{reason}}",
-    "what": "Web můžete číst, ale nic nenapíšete ani nezveřejníte. V nastavení si můžete stáhnout svá data nebo účet smazat.",
+    "what": "Můžete číst, ale ne psát. V nastavení si stáhnete svá data nebo smažete účet.",
     "contact": "Napsat nám",
     "hidden": "Tohle skryli správci webu, takže to nejde zveřejnit. Napište nám."
   },

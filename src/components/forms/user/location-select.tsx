@@ -227,7 +227,7 @@ export function LocationSelect({
     <div className={className}>
       {label && (
         <Label
-          className="mb-1.5 block text-sm"
+          className="mb-2 text-sm"
           help={help}
           htmlFor={id}
           id={`${id}-label`}

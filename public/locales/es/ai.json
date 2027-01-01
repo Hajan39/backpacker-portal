@@ -23,7 +23,7 @@
   "code": "Ejecuta este comando en un terminal, abre Claude Code y pregunta.",
   "others": {
     "title": "Otros asistentes",
-    "intro": "La dirección sirve para cualquier asistente que admita servidores MCP remotos sin inicio de sesión. Estos no los hemos probado, así que sigue su propia ayuda:"
+    "intro": "Sirve para cualquier asistente que admita servidores MCP remotos sin inicio de sesión. Estos no los hemos probado:"
   },
   "claude": "Claude en la web y el escritorio: Customize, Connectors, Add custom connector, pega la dirección y elige «No sign-in».",
   "gemini": "Gemini: según Google, las apps personalizadas se conectan en la versión web de Gemini y por ahora requieren una cuenta personal, 18 años o más, estar en EE. UU. y el historial activado. Puede haber otros límites, por ejemplo de idioma.",
@@ -36,19 +36,19 @@
   },
   "schedule": {
     "title": "Repetir una búsqueda",
-    "text": "Algunos asistentes pueden ejecutar tareas programadas. Pide al tuyo que repita la búsqueda, por ejemplo cada lunes, y que muestre solo anuncios nuevos. La programación y los avisos son del asistente y dependen de su plan, los ajustes y tu región. Backpacker Portal no los ejecuta."
+    "text": "Si tu asistente puede ejecutar tareas programadas, pídele que repita la búsqueda y muestre solo anuncios nuevos. Nosotros no la ejecutamos."
   },
   "data": {
     "title": "Qué recibes",
-    "text": "Los mismos anuncios que en la web, con un minuto de antigüedad como máximo. Cada uno tiene un ID permanente, un enlace y el día de publicación. Abre siempre el enlace y comprueba el sueldo, el visado y el alojamiento antes de decidir."
+    "text": "Los mismos anuncios que en la web. Abre el enlace y comprueba el sueldo, el visado y el alojamiento antes de decidir."
   },
   "limits": {
     "title": "Uso razonable",
-    "text": "Una dirección puede hacer unas 20 búsquedas por minuto y recibe 20 resultados cada vez. Las búsquedas personales y programadas son bienvenidas. Copiar, duplicar o revender toda la base de datos, no."
+    "text": "Unas 20 búsquedas por minuto, 20 resultados cada vez. No copies toda la base de datos."
   },
   "privacy": {
     "title": "Privacidad",
-    "text": "Solo anotamos qué herramienta se usó, cuánto tardó y si funcionó, no lo que preguntaste. Nuestro alojamiento web ve la dirección de la petición, como en cualquier página. Lo que guarda el asistente depende de su proveedor."
+    "text": "Anotamos qué herramienta se usó, cuánto tardó y si funcionó, no lo que preguntaste."
   },
   "trouble": {
     "title": "Si no funciona",

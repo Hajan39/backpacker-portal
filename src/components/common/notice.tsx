@@ -21,14 +21,16 @@ export function Notice({
   tone?: keyof typeof TONE;
   title?: ReactNode;
 }) {
+  // With a name of its own it is a part of the page a screen reader can go to.
+  const Tag = props["aria-labelledby"] ? "section" : "div";
   return (
-    <div
+    <Tag
       className={cn("text-sm leading-6", TONE[tone], className)}
       data-slot="notice"
       {...props}
     >
       {title && <p className="font-semibold">{title}</p>}
       {children}
-    </div>
+    </Tag>
   );
 }

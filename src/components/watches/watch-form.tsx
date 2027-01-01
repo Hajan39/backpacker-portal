@@ -134,7 +134,7 @@ function ThingFields({
         />
       </div>
       <CurrencySelect
-        className="min-w-0 [&_button]:min-h-11"
+        className="min-w-0 [&_[role=combobox]]:min-h-11"
         help="watch.currency"
         label={t("watches:form.currency")}
         onChange={(currency) => set({ currency })}

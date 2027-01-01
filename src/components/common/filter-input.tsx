@@ -24,11 +24,7 @@ export const FilterInput: React.FC<FilterInputProps> = ({
   help,
 }) => (
   <div className={className}>
-    <Label
-      className="mb-1 block text-foreground leading-5"
-      help={help}
-      htmlFor={id}
-    >
+    <Label className="mb-2 text-foreground leading-5" help={help} htmlFor={id}>
       {label}
     </Label>
     <input

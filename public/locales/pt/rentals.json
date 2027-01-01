@@ -1,7 +1,7 @@
 {
   "title": "Equipamento para pedir emprestado",
   "subtitle": "Peça emprestado equipamento de viagem a outros membros, de graça ou por um pequeno preço por dia.",
-  "safety": "O acordo é feito com o outro membro, não com este site. Nenhum pagamento, caução ou seguro passa por nós. Vejam o objeto em conjunto e tirem fotos na entrega e na devolução.",
+  "safety": "O acordo é feito com o outro membro, não conosco. Nenhum pagamento, caução ou seguro passa por este site. Tirem fotos na entrega e na devolução.",
   "signIn": "Iniciar sessão para pedir emprestado",
   "signedOut": "Inicie sessão para pedir os dias que quer.",
   "perDay": "{{price}} por dia",
@@ -44,7 +44,7 @@
   "offer": {
     "title": "Emprestar",
     "text": "Empreste este objeto a outros membros. Continua a ser seu e pode vendê-lo ao mesmo tempo.",
-    "public": "Enquanto for oferecido, qualquer pessoa pode ver este objeto com as fotografias e o local. Como local basta a cidade, nunca a sua morada.",
+    "public": "Qualquer pessoa pode ver o objeto, as fotografias e o local. Indique só a cidade, nunca a sua morada.",
     "on": "Disponibilizar para empréstimo",
     "price": "Preço por dia",
     "currency": "Moeda",

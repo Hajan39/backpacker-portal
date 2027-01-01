@@ -6,7 +6,7 @@
     "title": "Antes de la venta: qué comprobar",
     "region": "¿Dónde está matriculado el vehículo?",
     "choose": "Elige una región",
-    "unchecked": "No hemos comprobado las normas de esta región en las páginas oficiales, así que aquí no indicamos pasos, plazos ni tasas. Consulta estas preguntas con la administración antes de que cambien de manos el dinero o las llaves.",
+    "unchecked": "No hemos comprobado las normas de esta región. Pregunta a la administración antes de que cambien de manos el dinero o las llaves.",
     "sellerTitle": "Parte vendedora",
     "buyerTitle": "Parte compradora",
     "seller": {
@@ -27,7 +27,7 @@
   },
   "form": {
     "title": "Contrato de compraventa para imprimir",
-    "privacy": "Lo que escribes aquí se queda en tu navegador. No se nos envía ni se guarda en ningún servidor, y desaparece al salir de la página o recargarla.",
+    "privacy": "Esto se queda en tu navegador. No recibimos nada y desaparece al salir de la página.",
     "seller": "Parte vendedora",
     "buyer": "Parte compradora",
     "vehicle": "Vehículo",
@@ -93,7 +93,7 @@
     "theftMismatch": "Busca errores en el documento «{{document}}», como un color o un kilometraje equivocados. Los vehículos robados suelen tenerlos.",
     "insuranceToRegister": "Necesitas un justificante de seguro para registrar el vehículo.",
     "lienAgent": "Antes de comprar, pide a un «{{agent}}» que compruebe si hay un gravamen (deuda). Si lo hay, podrías tener que responder por él.",
-    "billOfSaleShould": "El justificante de venta debería incluir la fecha, los nombres, direcciones e identificación de ambas partes, el vehículo con su VIN y kilómetros, el precio y la forma de pago y cualquier promesa sobre su estado.",
+    "billOfSaleShould": "El justificante de venta debería incluir la fecha, ambas partes, el vehículo con su VIN y kilómetros, el precio y cualquier promesa.",
     "reuseOwnPlate": "Puedes usar tu placa actual en el vehículo hasta {{days}} días antes de transferir la matriculación. Lleva la prueba de propiedad y el seguro. No se aplica a vehículos comerciales.",
     "sellerLiable": "Sigues siendo titular y responsable del vehículo hasta que se registre a nombre de la parte compradora.",
     "acceptOnline": "Si la parte vendedora transfiere en línea, acepta y registra el vehículo en {{service}} en un plazo de {{hours}} horas hábiles.",

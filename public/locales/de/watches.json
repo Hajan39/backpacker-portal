@@ -22,7 +22,7 @@
   },
   "empty": {
     "title": "Noch keine gespeicherten Suchen",
-    "text": "Sag, was du suchst: einen Van bis zu einem bestimmten Preis, ein Zelt zum Ausleihen, einen Job in Neuseeland oder eine Fahrt nach Auckland. Wenn etwas Neues passt, bekommst du eine Mitteilung."
+    "text": "Sag, was du suchst, etwa einen Van oder einen Job in Neuseeland. Wir sagen dir Bescheid, wenn etwas Neues passt."
   },
   "list": {
     "lastFound": "Letzter Treffer: {{date}}",

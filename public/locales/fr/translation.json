@@ -91,7 +91,7 @@
     "requestNewLink": "Nouveau lien",
     "resetPasswordTitle": "Réinitialiser le mot de passe",
     "togglePasswordVisibility": "Afficher le mot de passe",
-    "verificationHint": "Nous t'avons envoyé un e-mail avec un lien. Si rien n'arrive, regarde dans tes spams. Si tu as déjà un compte, connecte-toi ou choisis un nouveau mot de passe.",
+    "verificationHint": "Nous t'avons envoyé un e-mail avec un lien. S'il n'arrive pas, regarde dans tes spams, ou connecte-toi si tu as déjà un compte.",
     "accountNote": "En créant un compte, tu acceptes les conditions. Nous utilisons tes données pour gérer le compte.",
     "code": {
       "start": "Se connecter avec un code par e-mail",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Programmes partenaires et collaboration",
         "title": "Partenariats commerciaux"
       },
       "feedback": {
-        "description": "Tes avis et idées d'amélioration",
         "title": "Avis et suggestions"
       },
       "support": {
-        "description": "Aide à l'utilisation de la plateforme",
         "title": "Assistance utilisateurs"
-      },
-      "title": "Services"
+      }
     },
     "form": {
       "email": "E-mail",
@@ -236,12 +232,7 @@
         "title": "Adresse"
       },
       "email": {
-        "description": "Écris-nous à tout moment",
         "title": "E-mail"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Horaires d'ouverture"
       },
       "phone": {
         "description": "Lun.-ven. 9:00-17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "Publicité",
-      "text": "Tu as un site ou une entreprise utile aux voyageurs ? Nous pouvons placer ici un lien vers ta page. Dis-nous ce que tu veux promouvoir et nous conviendrons de l'emplacement, de la durée et du prix.",
+      "text": "Nous pouvons placer ici un lien vers ta page. Dis-nous ce que tu veux promouvoir et nous conviendrons du prix.",
       "button": "Écrire au sujet de la publicité"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "Comment contribuer ?",
-        "answer": "Écris un récit ou un article, réponds à une question ou ajoute un conseil sous un guide. Nous validons les textes avant publication."
+        "answer": "Écris un récit, réponds à une question ou ajoute un conseil sous un guide. Nous lisons les textes avant publication."
       },
       "agent": {
         "question": "Puis-je connecter mon assistant IA ?",
@@ -395,11 +386,11 @@
         "answer": "Ouvre \"Paramètres\" et choisis \"Supprimer le compte\", tout en bas."
       },
       "apply": {
-        "answer": "Ouvre l'offre et utilise le bouton pour postuler. Les offres importées continuent sur le site d'origine. Pour une offre publiée par un membre, tu postules ici, avec un compte gratuit.",
+        "answer": "Ouvre l'offre et choisis Postuler. Les offres importées continuent sur le site d'origine, les autres demandent un compte gratuit.",
         "question": "Comment postuler à une offre ?"
       },
       "deal": {
-        "answer": "Oui, les membres achètent et vendent des véhicules ici. L'accord et le paiement se font entre toi et l'autre personne : vérifie d'abord le véhicule et ses papiers.",
+        "answer": "Oui. L'accord et le paiement se font entre toi et l'autre personne : vérifie d'abord le véhicule et ses papiers.",
         "question": "Puis-je acheter un véhicule via la plateforme ?"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "Y aura-t-il une application mobile ?",
-        "answer": "Il n'y a pas d'application dans les boutiques. Tu peux ajouter le site à ton écran d'accueil depuis le navigateur : il s'ouvre comme une application."
+        "answer": "Pas dans les boutiques d'applications. Ajoute le site à ton écran d'accueil depuis le navigateur : il s'ouvre comme une application."
       },
       "languages": {
         "question": "Quelles langues sont disponibles ?",
@@ -1693,7 +1684,7 @@
     "block": "Bloquer",
     "unblock": "Débloquer",
     "title": "Bloquer {{name}} ?",
-    "confirm": "Vous ne pourrez plus vous écrire, faire d'offres ni postuler aux annonces de l'autre. L'autre personne n'en est pas informée.",
+    "confirm": "Vous ne pourrez plus vous écrire ni faire d'offres. L'autre personne n'en est pas informée.",
     "blocked": "Vous avez bloqué ce membre. Débloquez-le pour lui écrire à nouveau.",
     "list": "Membres bloqués"
   },
@@ -1735,7 +1726,7 @@
     "forever": "Ton compte est bloqué.",
     "until": "Ton compte est bloqué jusqu'au {{date}}.",
     "reason": "Motif : {{reason}}",
-    "what": "Tu peux lire le site, mais pas écrire ni publier. Dans les paramètres, tu peux télécharger tes données ou supprimer le compte.",
+    "what": "Tu peux lire, mais pas écrire. Dans les paramètres, tu peux télécharger tes données ou supprimer le compte.",
     "contact": "Écris-nous",
     "hidden": "Les administrateurs ont masqué ceci, impossible de le publier. Écris-nous."
   },

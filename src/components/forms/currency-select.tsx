@@ -107,7 +107,7 @@ export function CurrencySelect({
     <div className={className}>
       {label && (
         <Label
-          className="mb-2 block font-medium text-foreground text-sm"
+          className="mb-2 font-medium text-foreground text-sm"
           help={help}
           htmlFor={id}
         >

@@ -22,7 +22,7 @@
   },
   "empty": {
     "title": "Brak zapisanych wyszukiwań",
-    "text": "Napisz, czego szukasz: vana do określonej ceny, namiotu do wypożyczenia, pracy w Nowej Zelandii albo przejazdu do Auckland. Gdy pojawi się coś nowego, dostaniesz powiadomienie."
+    "text": "Napisz, czego szukasz, na przykład vana albo pracy w Nowej Zelandii. Damy znać, gdy pojawi się coś nowego."
   },
   "list": {
     "lastFound": "Ostatnie dopasowanie: {{date}}",

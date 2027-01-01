@@ -1,7 +1,7 @@
 {
   "title": "Yakınlarda kim var",
   "subtitle": "Nerede olacağını yaz, aynı zamanda aynı şehirde kimlerin olacağını gör.",
-  "signedOut": "Nerede olacağını belirtmek ve başka kimlerin orada olacağını görmek için giriş yap. Konaklamanı yalnızca tarihleri seninkiyle çakışan üyeler görür.",
+  "signedOut": "Nerede olacağını belirtmek ve başka kimlerin orada olacağını görmek için giriş yap. Yalnızca aynı tarihlerdeki üyeler görür.",
   "signIn": "Giriş yap",
   "add": "Konaklama ekle",
   "town": "Şehir",

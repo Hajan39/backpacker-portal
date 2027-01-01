@@ -1,7 +1,7 @@
 {
   "title": "Kto jest w pobliżu",
   "subtitle": "Podaj, gdzie będziesz, i zobacz, kto będzie w tym samym mieście w tym samym czasie.",
-  "signedOut": "Zaloguj się, aby podać, gdzie będziesz, i zobaczyć, kto jeszcze tam będzie. Twój pobyt widzą tylko osoby, których własny pobyt się z nim pokrywa.",
+  "signedOut": "Zaloguj się, aby podać, gdzie będziesz, i zobaczyć, kto jeszcze tam będzie. Widzą to tylko osoby z tym samym terminem.",
   "signIn": "Zaloguj się",
   "add": "Dodaj pobyt",
   "town": "Miasto",

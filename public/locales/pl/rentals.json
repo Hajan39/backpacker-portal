@@ -1,7 +1,7 @@
 {
   "title": "Sprzęt do wypożyczenia",
   "subtitle": "Wypożycz sprzęt turystyczny od innych członków, za darmo lub za niewielką opłatą za dzień.",
-  "safety": "Umawiasz się z drugim członkiem, a nie z tą stroną. Przez nas nie przechodzą żadne płatności, kaucje ani ubezpieczenia. Przy przekazaniu i przy zwrocie obejrzyjcie rzecz razem i zróbcie zdjęcia.",
+  "safety": "Umawiasz się z drugim członkiem, a nie z nami. Płatności, kaucje ani ubezpieczenia nie przechodzą przez tę stronę. Zróbcie zdjęcia przy przekazaniu i przy zwrocie.",
   "signIn": "Zaloguj się, aby wypożyczyć",
   "signedOut": "Zaloguj się, aby poprosić o wybrane dni.",
   "perDay": "{{price}} za dzień",
@@ -46,7 +46,7 @@
   "offer": {
     "title": "Wypożyczanie innym",
     "text": "Wypożyczaj tę rzecz innym członkom. Nadal należy do ciebie i możesz ją jednocześnie sprzedawać.",
-    "public": "Dopóki rzecz jest w ofercie, każdy widzi ją ze zdjęciami i miejscem. Jako miejsce wystarczy miasto, nigdy Twój adres.",
+    "public": "Każdy widzi rzecz, jej zdjęcia i miejsce. Podaj tylko miasto, nigdy Twój adres.",
     "on": "Zaoferuj do wypożyczenia",
     "price": "Cena za dzień",
     "currency": "Waluta",

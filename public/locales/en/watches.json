@@ -22,7 +22,7 @@
   },
   "empty": {
     "title": "No saved searches yet",
-    "text": "Say what you are looking for: a van up to a certain price, a tent to borrow, a job in New Zealand or a ride to Auckland. When something new fits, you get a notification."
+    "text": "Say what you are looking for, such as a van or a job in New Zealand. We tell you when something new fits."
   },
   "list": {
     "lastFound": "Last match: {{date}}",

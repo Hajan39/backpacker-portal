@@ -1,7 +1,7 @@
 {
   "title": "Ausrüstung zum Ausleihen",
   "subtitle": "Leih dir Reiseausrüstung von anderen Mitgliedern, kostenlos oder für einen kleinen Tagespreis.",
-  "safety": "Du triffst diese Vereinbarung mit dem anderen Mitglied, nicht mit dieser Website. Zahlungen, Kaution und Versicherung laufen nicht über uns. Seht euch die Sache bei der Übergabe und bei der Rückgabe gemeinsam an und macht Fotos.",
+  "safety": "Du triffst die Vereinbarung mit dem anderen Mitglied, nicht mit uns. Zahlungen, Kaution und Versicherung laufen nicht über diese Website. Macht Fotos bei der Übergabe und bei der Rückgabe.",
   "signIn": "Zum Ausleihen anmelden",
   "signedOut": "Melde dich an, um die gewünschten Tage anzufragen.",
   "perDay": "{{price}} pro Tag",
@@ -44,7 +44,7 @@
   "offer": {
     "title": "Verleihen",
     "text": "Verleih diese Sache an andere Mitglieder. Sie bleibt deine, und du kannst sie gleichzeitig verkaufen.",
-    "public": "Solange die Sache angeboten wird, sehen alle sie mit Fotos und Ort. Als Ort genügt die Stadt, nie die Adresse.",
+    "public": "Alle können die Sache, ihre Fotos und den Ort sehen. Nenne nur die Stadt, nie deine Adresse.",
     "on": "Zum Ausleihen anbieten",
     "price": "Preis pro Tag",
     "currency": "Währung",

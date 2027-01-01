@@ -23,7 +23,7 @@
   "code": "Bu komutu terminalde çalıştır, Claude Code'u aç ve sor.",
   "others": {
     "title": "Diğer asistanlar",
-    "intro": "Adres, giriş gerektirmeyen uzak MCP sunucularını destekleyen her asistanla çalışır. Aşağıdakileri kendimiz denemedik, bu yüzden kendi yardım sayfalarını izle:"
+    "intro": "Giriş gerektirmeyen uzak MCP sunucularını destekleyen her asistanla çalışır. Şunları denemedik:"
   },
   "claude": "Web'de ve masaüstünde Claude: Customize, Connectors, Add custom connector yolunu izle, adresi yapıştır ve “No sign-in” seç.",
   "gemini": "Gemini: Google'a göre özel uygulamalar Gemini web uygulamasında bağlanır ve şimdilik kişisel hesap, 18 yaş ve üzeri olmak, ABD'de bulunmak ve geçmişin açık olması gerekir. Dil gibi başka sınırlar da olabilir.",
@@ -36,19 +36,19 @@
   },
   "schedule": {
     "title": "Aramayı tekrarlamak",
-    "text": "Bazı asistanlar zamanlanmış görev çalıştırabilir. Seninkinden aramayı örneğin her pazartesi tekrarlamasını ve yalnızca yeni ilanları göstermesini iste. Zamanlama ve bildirimler asistandan gelir; planına, ayarlarına ve bölgene bağlıdır. Bunları Backpacker Portal çalıştırmaz."
+    "text": "Asistanın zamanlanmış görev çalıştırabiliyorsa, aramayı tekrarlamasını ve yalnızca yeni ilanları göstermesini iste. Onu biz çalıştırmayız."
   },
   "data": {
     "title": "Ne alırsın",
-    "text": "Sitedekiyle aynı ilanlar, en fazla bir dakika önceki hâliyle. Her birinin kalıcı bir kimliği, bağlantısı ve yayın günü vardır. Karar vermeden önce her zaman bağlantıyı aç; ücreti, vizeyi ve konaklamayı kontrol et."
+    "text": "Sitedekiyle aynı ilanlar. Karar vermeden önce bağlantıyı aç; ücreti, vizeyi ve konaklamayı kontrol et."
   },
   "limits": {
     "title": "Adil kullanım",
-    "text": "Bir adres dakikada yaklaşık 20 arama yapabilir ve her seferinde 20 sonuç alır. Kişisel ve zamanlanmış aramalar serbesttir. Tüm veritabanını kopyalamak, yansıtmak veya yeniden satmak yasaktır."
+    "text": "Dakikada yaklaşık 20 arama, her seferinde 20 sonuç. Tüm veritabanını kopyalama."
   },
   "privacy": {
     "title": "Gizlilik",
-    "text": "Yalnızca hangi aracın kullanıldığını, ne kadar sürdüğünü ve başarılı olup olmadığını kaydederiz, ne sorduğunu değil. Barındırma hizmetimiz her sayfada olduğu gibi isteğin adresini görür. Asistanın ne sakladığı sağlayıcısına bağlıdır."
+    "text": "Hangi aracın kullanıldığını, ne kadar sürdüğünü ve başarılı olup olmadığını kaydederiz, ne sorduğunu değil."
   },
   "trouble": {
     "title": "Çalışmadığında",

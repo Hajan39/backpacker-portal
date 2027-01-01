@@ -249,6 +249,8 @@ test("photos are sent without the place, in the chosen order", async ({
     .click();
   await expect(page.getByText("Do not photograph the house number")).toBeVisible();
   await page.keyboard.press("Escape");
+  // The focus goes back to the question mark and scrolls to it.
+  await expect(page.getByText("Do not photograph the house number")).toHaveCount(0);
   // From the top: what is half under the header would count as too small.
   await page.evaluate(() => window.scrollTo(0, 0));
   // Many photos do not make the page wider than the phone.

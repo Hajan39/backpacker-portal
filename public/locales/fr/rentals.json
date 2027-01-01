@@ -1,7 +1,7 @@
 {
   "title": "Matériel à emprunter",
   "subtitle": "Empruntez du matériel de voyage à d'autres membres, gratuitement ou pour un petit prix par jour.",
-  "safety": "Vous concluez cet accord avec l'autre membre, pas avec ce site. Aucun paiement, caution ou assurance ne passe par nous. Examinez l'objet ensemble et prenez des photos à la remise et au retour.",
+  "safety": "Vous concluez l'accord avec l'autre membre, pas avec nous. Aucun paiement, caution ou assurance ne passe par ce site. Prenez des photos à la remise et au retour.",
   "signIn": "Se connecter pour emprunter",
   "signedOut": "Connectez-vous pour demander les jours souhaités.",
   "perDay": "{{price}} par jour",
@@ -44,7 +44,7 @@
   "offer": {
     "title": "Prêt",
     "text": "Prêtez cet objet à d'autres membres. Il reste à vous et vous pouvez le vendre en même temps.",
-    "public": "Tant qu'il est proposé, tout le monde peut voir cet objet avec ses photos et son lieu. La ville suffit comme lieu, jamais votre adresse.",
+    "public": "Tout le monde peut voir l'objet, ses photos et son lieu. Indiquez seulement la ville, jamais votre adresse.",
     "on": "Proposer au prêt",
     "price": "Prix par jour",
     "currency": "Devise",

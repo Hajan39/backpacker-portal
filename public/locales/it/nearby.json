@@ -1,7 +1,7 @@
 {
   "title": "Chi è nei dintorni",
   "subtitle": "Indica dove sarai e scopri chi sarà nella stessa città nello stesso periodo.",
-  "signedOut": "Accedi per indicare dove sarai e vedere chi altro ci sarà. Il tuo soggiorno è visibile solo a chi ha un soggiorno che si sovrappone al tuo.",
+  "signedOut": "Accedi per indicare dove sarai e vedere chi altro ci sarà. Lo vede solo chi ha le stesse date.",
   "signIn": "Accedi",
   "add": "Aggiungi soggiorno",
   "town": "Città",

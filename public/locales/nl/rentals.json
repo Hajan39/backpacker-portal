@@ -1,7 +1,7 @@
 {
   "title": "Spullen te leen",
   "subtitle": "Leen reisspullen van andere leden, gratis of voor een kleine dagprijs.",
-  "safety": "Je maakt deze afspraak met het andere lid, niet met deze site. Betaling, borg en verzekering lopen niet via ons. Bekijk het ding samen en maak foto's bij het overhandigen en bij het terugbrengen.",
+  "safety": "Je maakt de afspraak met het andere lid, niet met ons. Betaling, borg en verzekering lopen niet via deze site. Maak foto's bij het overhandigen en bij het terugbrengen.",
   "signIn": "Log in om te lenen",
   "signedOut": "Log in om de dagen aan te vragen die je wilt.",
   "perDay": "{{price}} per dag",
@@ -44,7 +44,7 @@
   "offer": {
     "title": "Uitlenen",
     "text": "Leen dit ding uit aan andere leden. Het blijft van jou en je kunt het tegelijk verkopen.",
-    "public": "Zolang het wordt aangeboden, kan iedereen dit voorwerp met de foto's en de plaats zien. Een stad is genoeg als plaats, nooit je adres.",
+    "public": "Iedereen kan het voorwerp, de foto's en de plaats zien. Noem alleen de stad, nooit je adres.",
     "on": "Te leen aanbieden",
     "price": "Prijs per dag",
     "currency": "Valuta",

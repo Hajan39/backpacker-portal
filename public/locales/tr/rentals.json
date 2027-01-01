@@ -1,7 +1,7 @@
 {
   "title": "Ödünç alınabilecek ekipman",
   "subtitle": "Diğer üyelerden ücretsiz ya da küçük bir günlük ücretle seyahat ekipmanı ödünç al.",
-  "safety": "Bu anlaşmayı bu siteyle değil, diğer üyeyle yapıyorsun. Ödeme, depozito ya da sigorta bizim üzerimizden geçmez. Teslimde ve iadede eşyayı birlikte inceleyin ve fotoğraf çekin.",
+  "safety": "Bizimle değil, diğer üyeyle anlaşıyorsun. Ödeme, depozito ya da sigorta bu siteden geçmez. Teslimde ve iadede fotoğraf çekin.",
   "signIn": "Ödünç almak için giriş yap",
   "signedOut": "İstediğin günleri talep etmek için giriş yap.",
   "perDay": "Günlük {{price}}",
@@ -44,7 +44,7 @@
   "offer": {
     "title": "Ödünç verme",
     "text": "Bu eşyayı diğer üyelere ödünç ver. Eşya senin olarak kalır ve aynı zamanda satışa da sunabilirsin.",
-    "public": "Teklif açık olduğu sürece herkes bu eşyayı fotoğrafları ve yeriyle görebilir. Yer olarak şehir yeterlidir, adresinizi asla yazmayın.",
+    "public": "Herkes eşyayı, fotoğraflarını ve yerini görebilir. Yalnızca şehri yazın, adresinizi asla yazmayın.",
     "on": "Ödünç vermeye aç",
     "price": "Günlük ücret",
     "currency": "Para birimi",

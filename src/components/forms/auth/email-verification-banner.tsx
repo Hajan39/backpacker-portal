@@ -97,7 +97,7 @@ const EmailVerificationBanner: React.FC<EmailVerificationBannerProps> = ({
   return (
     <Notice
       className={cn(
-        "flex flex-wrap items-center justify-between gap-x-3 gap-y-2",
+        "flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-0 pt-0",
         className
       )}
       tone="warning"

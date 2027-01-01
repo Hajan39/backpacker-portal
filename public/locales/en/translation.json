@@ -91,7 +91,7 @@
     "requestNewLink": "Request a new link",
     "resetPasswordTitle": "Reset password",
     "togglePasswordVisibility": "Show password",
-    "verificationHint": "We have sent you an e-mail with a link. If nothing arrives, look in your spam folder. If you already have an account, sign in or choose a new password.",
+    "verificationHint": "We have sent you an e-mail with a link. If it does not arrive, look in your spam folder, or sign in if you already have an account.",
     "accountNote": "By creating an account you accept the terms. We use your data to run the account.",
     "code": {
       "start": "Sign in with a code from e-mail",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Partner programs and collaboration",
         "title": "Business Cooperation"
       },
       "feedback": {
-        "description": "Your opinions and suggestions for improvement",
         "title": "Feedback and Suggestions"
       },
       "support": {
-        "description": "Help with using the platform",
         "title": "User Support"
-      },
-      "title": "Departments"
+      }
     },
     "form": {
       "email": "Email",
@@ -236,12 +232,7 @@
         "title": "Address"
       },
       "email": {
-        "description": "Write to us anytime",
         "title": "Email"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Opening Hours"
       },
       "phone": {
         "description": "Mon-Fri 9:00-17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "Advertising",
-      "text": "Do you run a website or a business that travellers can use? We can place a link to your page here. Tell us what you want to promote and we will agree on the place, the time and the price.",
+      "text": "We can place a link to your page here. Tell us what you want to promote and we will agree on the price.",
       "button": "Write about advertising"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "How can I contribute?",
-        "answer": "Write a story or an article, answer a question or add a tip under a guide. We approve posts before they are published."
+        "answer": "Write a story, answer a question or add a tip under a guide. We read posts before they are published."
       },
       "agent": {
         "question": "Can I connect my AI assistant?",
@@ -395,11 +386,11 @@
         "answer": "Open Settings and choose Delete account at the bottom."
       },
       "apply": {
-        "answer": "Open the job and choose Apply. Imported jobs continue on the original site. For a job posted by a member you apply here, with a free account.",
+        "answer": "Open the job and choose Apply. Imported jobs continue on the original site, the others need a free account.",
         "question": "How to apply for a job?"
       },
       "deal": {
-        "answer": "Yes, members buy and sell vehicles here. The deal and the payment are between you and the other person, so check the vehicle and its papers first.",
+        "answer": "Yes. The deal and the payment are between you and the other person, so check the vehicle and its papers first.",
         "question": "Can I buy or sell a car here?"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "Will there be a mobile app?",
-        "answer": "There is no app in the app stores. You can add the site to your home screen from your browser and it opens like an app."
+        "answer": "Not in the app stores. Add the site to your home screen from the browser and it opens like an app."
       },
       "languages": {
         "question": "What languages do you support?",
@@ -2095,7 +2086,7 @@
     "block": "Block",
     "unblock": "Unblock",
     "title": "Block {{name}}?",
-    "confirm": "You will not be able to write to each other, make offers or apply for each other's jobs. The other person is not told.",
+    "confirm": "You will not be able to write to each other or make offers. The other person is not told.",
     "blocked": "You blocked this member. Unblock them to write again.",
     "list": "Blocked members"
   },
@@ -2137,7 +2128,7 @@
     "forever": "Your account is blocked.",
     "until": "Your account is blocked until {{date}}.",
     "reason": "Reason: {{reason}}",
-    "what": "You can read the site, but not write or publish anything. In the settings you can download your data or delete the account.",
+    "what": "You can read, but not write. In the settings you can download your data or delete the account.",
     "contact": "Write to us",
     "hidden": "The administrators have hidden this, so it cannot be published. Write to us."
   },

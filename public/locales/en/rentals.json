@@ -1,7 +1,7 @@
 {
   "title": "Gear to borrow",
   "subtitle": "Borrow travel gear from other members, for free or for a small daily price.",
-  "safety": "You make this agreement with the other member, not with this site. No payment, deposit or insurance goes through us. Look the thing over together and take photos at the handover and at the return.",
+  "safety": "You agree with the other member, not with us. No payment, deposit or insurance goes through this site. Take photos at the handover and at the return.",
   "signIn": "Sign in to borrow",
   "signedOut": "Sign in to ask for the days you want.",
   "perDay": "{{price}} per day",
@@ -44,7 +44,7 @@
   "offer": {
     "title": "Lending",
     "text": "Lend this thing to other members. It stays yours, and you can sell it at the same time.",
-    "public": "While it is offered, everybody can see this thing with its photos and its place. A town is enough as the place, never your address.",
+    "public": "Everybody can see the thing, its photos and its place. Name only the town, never your address.",
     "on": "Offer it for rent",
     "price": "Price per day",
     "currency": "Currency",

@@ -7,7 +7,7 @@
   "terms": {
     "title": "Než zaplatíte",
     "start": "Zvýraznění začne, jakmile Stripe potvrdí platbu, a skončí po {{count}} dnech. Samo se neprodlužuje.",
-    "place": "Inzerát bude označený jako zvýrazněný. Jeho místo v běžných výsledcích se nezmění. Do rámečku se vejdou tři inzeráty, při větším počtu se střídají.",
+    "place": "Inzerát je označený jako zvýrazněný. Jeho pořadí ve výsledcích se nemění. V rámečku jsou najednou tři.",
     "end": "Když inzerát prodáte nebo stáhnete dřív, zvýraznění skončí a zbytek se nevrací.",
     "rules": "Inzerát, který porušuje pravidla, můžeme stáhnout, i když je zvýrazněný.",
     "refund": "Pokud zvýraznění nezačne, vrátíme celou částku.",
@@ -35,7 +35,7 @@
   "job": {
     "title": "Zvýraznit nabídku práce",
     "intro": "Nabídka se bude {{count}} dní zobrazovat v samostatném rámečku nad výsledky práce.",
-    "place": "Nabídka bude označená jako zvýrazněná. Její místo v běžných výsledcích se nezmění. Do rámečku se vejdou dvě nabídky, při větším počtu se střídají.",
+    "place": "Nabídka je označená jako zvýrazněná. Její pořadí ve výsledcích se nemění. V rámečku jsou najednou dvě.",
     "end": "Když platnost nabídky skončí nebo ji dřív smažete, zvýraznění skončí a zbytek se nevrací.",
     "not_for_sale": "Zvýraznit lze jen nabídku, která je právě vidět na webu.",
     "already_promoted": "Tato nabídka už zvýrazněná je."

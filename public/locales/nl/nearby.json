@@ -1,7 +1,7 @@
 {
   "title": "Wie is in de buurt",
   "subtitle": "Geef aan waar je bent en zie wie er op hetzelfde moment in dezelfde plaats is.",
-  "signedOut": "Log in om aan te geven waar je bent en te zien wie er nog meer is. Alleen leden met een eigen verblijf dat overlapt, zien het jouwe.",
+  "signedOut": "Log in om aan te geven waar je zult zijn en te zien wie er nog meer is. Alleen leden met dezelfde data kunnen het zien.",
   "signIn": "Inloggen",
   "add": "Verblijf toevoegen",
   "town": "Plaats",

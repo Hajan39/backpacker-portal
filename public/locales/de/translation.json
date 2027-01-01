@@ -91,7 +91,7 @@
     "requestNewLink": "Neuen Link anfordern",
     "resetPasswordTitle": "Passwort zurücksetzen",
     "togglePasswordVisibility": "Passwort anzeigen",
-    "verificationHint": "Wir haben dir eine E-Mail mit einem Link geschickt. Kommt nichts an, sieh im Spam-Ordner nach. Wenn du schon ein Konto hast, melde dich an oder wähle ein neues Passwort.",
+    "verificationHint": "Wir haben dir eine E-Mail mit einem Link geschickt. Kommt nichts an, sieh im Spam-Ordner nach oder melde dich an, wenn du schon ein Konto hast.",
     "accountNote": "Mit dem Konto nimmst du die Bedingungen an. Deine Daten nutzen wir, um das Konto zu führen.",
     "code": {
       "start": "Mit Code aus E-Mail anmelden",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Partnerprogramme und Zusammenarbeit",
         "title": "Geschäftliche Kooperation"
       },
       "feedback": {
-        "description": "Deine Meinung und Verbesserungsvorschläge",
         "title": "Feedback und Vorschläge"
       },
       "support": {
-        "description": "Hilfe bei der Nutzung der Plattform",
         "title": "Nutzersupport"
-      },
-      "title": "Abteilungen"
+      }
     },
     "form": {
       "email": "E-Mail",
@@ -236,12 +232,7 @@
         "title": "Adresse"
       },
       "email": {
-        "description": "Schreib uns jederzeit",
         "title": "E-Mail"
-      },
-      "hours": {
-        "description": "MEZ/MESZ",
-        "title": "Öffnungszeiten"
       },
       "phone": {
         "description": "Mo-Fr 9:00-17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "Werbung",
-      "text": "Hast du eine Website oder Firma, die Reisenden nützt? Wir können hier auf deine Seite verlinken. Schreib uns, wofür du werben möchtest, dann vereinbaren wir Platz, Dauer und Preis.",
+      "text": "Wir können hier auf deine Seite verlinken. Schreib uns, wofür du werben möchtest, dann vereinbaren wir den Preis.",
       "button": "Wegen Werbung schreiben"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "Wie kann ich etwas beitragen?",
-        "answer": "Schreib eine Geschichte oder einen Artikel, beantworte eine Frage oder ergänze einen Tipp unter einem Ratgeber. Beiträge geben wir vor der Veröffentlichung frei."
+        "answer": "Schreib eine Geschichte, beantworte eine Frage oder ergänze einen Tipp unter einem Ratgeber. Wir lesen Beiträge vor der Veröffentlichung."
       },
       "agent": {
         "question": "Kann ich meinen KI-Assistenten verbinden?",
@@ -395,11 +386,11 @@
         "answer": "Öffne „Einstellungen“ und wähle unten „Konto löschen“."
       },
       "apply": {
-        "answer": "Öffne das Angebot und bewirb dich über die Schaltfläche. Übernommene Angebote führen zur ursprünglichen Seite. Auf Angebote von Mitgliedern bewirbst du dich hier, mit einem kostenlosen Konto.",
+        "answer": "Öffne das Angebot und wähle Bewerben. Übernommene Angebote führen zur ursprünglichen Seite, für die anderen brauchst du ein kostenloses Konto.",
         "question": "Wie bewerbe ich mich auf einen Job?"
       },
       "deal": {
-        "answer": "Ja, Mitglieder kaufen und verkaufen hier Fahrzeuge. Vereinbarung und Zahlung laufen zwischen dir und der anderen Person, prüfe also zuerst das Fahrzeug und die Papiere.",
+        "answer": "Ja. Vereinbarung und Zahlung laufen zwischen dir und der anderen Person, prüfe also zuerst das Fahrzeug und die Papiere.",
         "question": "Kann ich über die Plattform ein Fahrzeug kaufen?"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "Wird es eine App geben?",
-        "answer": "In den App-Stores gibt es keine App. Du kannst die Seite aber im Browser zum Startbildschirm hinzufügen, dann öffnet sie sich wie eine App."
+        "answer": "Nicht in den App-Stores. Füge die Seite im Browser zum Startbildschirm hinzu, dann öffnet sie sich wie eine App."
       },
       "languages": {
         "question": "Welche Sprachen unterstützt ihr?",
@@ -1691,7 +1682,7 @@
     "block": "Blockieren",
     "unblock": "Blockierung aufheben",
     "title": "{{name}} blockieren?",
-    "confirm": "Ihr könnt einander nicht mehr schreiben, keine Angebote machen und euch nicht auf Jobs des anderen bewerben. Die andere Person erfährt nichts davon.",
+    "confirm": "Ihr könnt einander nicht mehr schreiben und keine Angebote machen. Die andere Person erfährt nichts davon.",
     "blocked": "Du hast dieses Mitglied blockiert. Hebe die Blockierung auf, um wieder zu schreiben.",
     "list": "Blockierte Mitglieder"
   },
@@ -1733,7 +1724,7 @@
     "forever": "Dein Konto ist gesperrt.",
     "until": "Dein Konto ist bis {{date}} gesperrt.",
     "reason": "Grund: {{reason}}",
-    "what": "Du kannst die Website lesen, aber nichts schreiben oder veröffentlichen. In den Einstellungen kannst du deine Daten herunterladen oder das Konto löschen.",
+    "what": "Du kannst lesen, aber nicht schreiben. In den Einstellungen kannst du deine Daten herunterladen oder das Konto löschen.",
     "contact": "Schreib uns",
     "hidden": "Die Administratoren haben das ausgeblendet, daher kann es nicht veröffentlicht werden. Schreib uns."
   },

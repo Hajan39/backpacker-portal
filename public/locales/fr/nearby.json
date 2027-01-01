@@ -1,7 +1,7 @@
 {
   "title": "Qui est dans le coin",
   "subtitle": "Indiquez où vous serez et voyez qui sera dans la même ville au même moment.",
-  "signedOut": "Connectez-vous pour indiquer où vous serez et voir qui d'autre y sera. Seuls les membres dont le séjour chevauche le vôtre peuvent le voir.",
+  "signedOut": "Connectez-vous pour indiquer où vous serez et voir qui d'autre y sera. Seuls les membres aux mêmes dates peuvent le voir.",
   "signIn": "Se connecter",
   "add": "Ajouter un séjour",
   "town": "Ville",

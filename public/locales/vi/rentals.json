@@ -1,7 +1,7 @@
 {
   "title": "Đồ cho mượn",
   "subtitle": "Mượn đồ du lịch từ các thành viên khác, miễn phí hoặc với giá nhỏ mỗi ngày.",
-  "safety": "Bạn thỏa thuận với thành viên kia, không phải với trang web này. Không có thanh toán, tiền cọc hay bảo hiểm nào qua chúng tôi. Hãy cùng nhau xem đồ và chụp ảnh khi giao và khi trả.",
+  "safety": "Bạn thỏa thuận với thành viên kia, không phải với chúng tôi. Không có thanh toán, tiền cọc hay bảo hiểm qua trang này. Hãy chụp ảnh khi giao và khi trả.",
   "signIn": "Đăng nhập để mượn",
   "signedOut": "Đăng nhập để xin mượn những ngày bạn muốn.",
   "perDay": "{{price}} mỗi ngày",
@@ -43,7 +43,7 @@
   "offer": {
     "title": "Cho mượn",
     "text": "Cho thành viên khác mượn món đồ này. Đồ vẫn là của bạn và bạn vẫn có thể rao bán cùng lúc.",
-    "public": "Khi món đồ đang được cho mượn, ai cũng có thể xem nó cùng ảnh và địa điểm. Chỉ cần ghi thành phố, đừng bao giờ ghi địa chỉ của bạn.",
+    "public": "Ai cũng có thể xem món đồ, ảnh và địa điểm. Chỉ ghi thành phố, đừng bao giờ ghi địa chỉ của bạn.",
     "on": "Cho mượn món này",
     "price": "Giá mỗi ngày",
     "currency": "Loại tiền",

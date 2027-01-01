@@ -91,7 +91,7 @@
     "requestNewLink": "Richiedi nuovo link",
     "resetPasswordTitle": "Reimposta password",
     "togglePasswordVisibility": "Mostra password",
-    "verificationHint": "Ti abbiamo inviato un'e-mail con un link. Se non arriva nulla, controlla lo spam. Se hai già un account, accedi o scegli una nuova password.",
+    "verificationHint": "Ti abbiamo inviato un'e-mail con un link. Se non arriva, controlla lo spam, oppure accedi se hai già un account.",
     "accountNote": "Creando un account accetti i termini. Usiamo i tuoi dati per gestire l'account.",
     "code": {
       "start": "Accedi con un codice via e-mail",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Programmi partner e collaborazioni",
         "title": "Collaborazioni commerciali"
       },
       "feedback": {
-        "description": "Le tue opinioni e proposte di miglioramento",
         "title": "Feedback e suggerimenti"
       },
       "support": {
-        "description": "Aiuto nell'uso della piattaforma",
         "title": "Assistenza utenti"
-      },
-      "title": "Reparti"
+      }
     },
     "form": {
       "email": "E-mail",
@@ -236,12 +232,7 @@
         "title": "Indirizzo"
       },
       "email": {
-        "description": "Scrivici quando vuoi",
         "title": "E-mail"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Orari di apertura"
       },
       "phone": {
         "description": "Lun-ven 9:00-17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "Pubblicità",
-      "text": "Hai un sito o un'azienda utile a chi viaggia? Possiamo mettere qui un link alla tua pagina. Scrivici cosa vuoi promuovere e concorderemo posizione, durata e prezzo.",
+      "text": "Possiamo mettere qui un link alla tua pagina. Scrivici cosa vuoi promuovere e concorderemo il prezzo.",
       "button": "Scrivi per la pubblicità"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "Come posso contribuire?",
-        "answer": "Scrivi un racconto o un articolo, rispondi a una domanda o aggiungi un consiglio sotto una guida. Approviamo i contributi prima di pubblicarli."
+        "answer": "Scrivi un racconto, rispondi a una domanda o aggiungi un consiglio sotto una guida. Leggiamo i contributi prima di pubblicarli."
       },
       "agent": {
         "question": "Posso collegare il mio assistente IA?",
@@ -395,11 +386,11 @@
         "answer": "Apri \"Impostazioni\" e scegli in fondo \"Elimina account\"."
       },
       "apply": {
-        "answer": "Apri l'offerta e usa il pulsante per candidarti. Le offerte importate proseguono sul sito originale. Per un'offerta pubblicata da un membro ti candidi qui, con un account gratuito.",
+        "answer": "Apri l'offerta e scegli Candidati. Le offerte importate proseguono sul sito originale, per le altre serve un account gratuito.",
         "question": "Come ci si candida a un lavoro?"
       },
       "deal": {
-        "answer": "Sì, qui i membri comprano e vendono veicoli. L'accordo e il pagamento sono tra te e l'altra persona, quindi controlla prima il veicolo e i documenti.",
+        "answer": "Sì. L'accordo e il pagamento sono tra te e l'altra persona, quindi controlla prima il veicolo e i documenti.",
         "question": "Posso comprare un veicolo tramite la piattaforma?"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "Ci sarà un'app mobile?",
-        "answer": "Non c'è un'app negli store. Puoi aggiungere il sito alla schermata Home dal browser e si apre come un'app."
+        "answer": "Negli store non c'è. Aggiungi il sito alla schermata Home dal browser e si apre come un'app."
       },
       "languages": {
         "question": "Quali lingue sono supportate?",
@@ -1693,7 +1684,7 @@
     "block": "Blocca",
     "unblock": "Sblocca",
     "title": "Bloccare {{name}}?",
-    "confirm": "Non potrete più scrivervi, fare offerte o candidarvi ai lavori dell'altro. L'altra persona non viene avvisata.",
+    "confirm": "Non potrete più scrivervi né fare offerte. L'altra persona non viene avvisata.",
     "blocked": "Hai bloccato questo membro. Sbloccalo per scrivere di nuovo.",
     "list": "Membri bloccati"
   },
@@ -1735,7 +1726,7 @@
     "forever": "Il tuo account è bloccato.",
     "until": "Il tuo account è bloccato fino al {{date}}.",
     "reason": "Motivo: {{reason}}",
-    "what": "Puoi leggere il sito, ma non scrivere né pubblicare. Nelle impostazioni puoi scaricare i tuoi dati o eliminare l'account.",
+    "what": "Puoi leggere, ma non scrivere. Nelle impostazioni puoi scaricare i tuoi dati o eliminare l'account.",
     "contact": "Scrivici",
     "hidden": "Gli amministratori lo hanno nascosto, quindi non può essere pubblicato. Scrivici."
   },

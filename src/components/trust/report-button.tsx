@@ -63,7 +63,7 @@ function ReportForm({ type, id }: Target) {
       />
       <div>
         <Label
-          className="mb-1 leading-5"
+          className="mb-2 leading-5"
           help="report.details"
           htmlFor={detailsId}
         >

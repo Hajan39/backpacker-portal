@@ -23,7 +23,7 @@
   "code": "Lance cette commande dans un terminal, ouvre Claude Code et pose ta question.",
   "others": {
     "title": "Autres assistants",
-    "intro": "L'adresse fonctionne avec tout assistant qui accepte les serveurs MCP distants sans connexion. Nous n'avons pas essayé ceux-ci, suis donc leur propre aide :"
+    "intro": "Fonctionne avec tout assistant qui accepte les serveurs MCP distants sans connexion. Nous n'avons pas essayé ceux-ci :"
   },
   "claude": "Claude sur le web et l'ordinateur : Customize, Connectors, Add custom connector, colle l'adresse et choisis « No sign-in ».",
   "gemini": "Gemini : selon Google, les applis personnalisées se connectent dans la version web de Gemini et demandent pour l'instant un compte personnel, 18 ans ou plus, d'être aux États-Unis et l'historique activé. D'autres limites, par exemple de langue, sont possibles.",
@@ -36,19 +36,19 @@
   },
   "schedule": {
     "title": "Répéter une recherche",
-    "text": "Certains assistants savent lancer des tâches planifiées. Demande au tien de refaire la recherche, par exemple chaque lundi, et de ne montrer que les nouvelles annonces. La planification et les alertes viennent de l'assistant et dépendent de son offre, de ses réglages et de ta région. Backpacker Portal ne les exécute pas."
+    "text": "Si ton assistant sait lancer des tâches planifiées, demande-lui de refaire la recherche et de ne montrer que les nouvelles annonces. Nous ne l'exécutons pas."
   },
   "data": {
     "title": "Ce que tu reçois",
-    "text": "Les mêmes annonces que sur le site, vieilles d'une minute au plus. Chacune a un identifiant fixe, un lien et sa date de publication. Ouvre toujours le lien et vérifie le salaire, le visa et le logement avant de te décider."
+    "text": "Les mêmes annonces que sur le site. Ouvre le lien et vérifie le salaire, le visa et le logement avant de te décider."
   },
   "limits": {
     "title": "Usage raisonnable",
-    "text": "Une adresse peut faire environ 20 recherches par minute et reçoit 20 résultats à la fois. Les recherches personnelles et planifiées sont les bienvenues. Copier, dupliquer ou revendre toute la base ne l'est pas."
+    "text": "Environ 20 recherches par minute, 20 résultats à la fois. Ne copie pas toute la base."
   },
   "privacy": {
     "title": "Vie privée",
-    "text": "Nous notons seulement l'outil utilisé, la durée et si cela a marché, pas ta question. Notre hébergeur voit l'adresse de la requête, comme pour toute page. Ce que garde l'assistant dépend de son fournisseur."
+    "text": "Nous notons l'outil utilisé, la durée et si cela a marché, pas ta question."
   },
   "trouble": {
     "title": "Quand ça ne marche pas",

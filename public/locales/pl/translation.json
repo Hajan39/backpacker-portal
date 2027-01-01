@@ -91,7 +91,7 @@
     "requestNewLink": "Poproś o nowy link",
     "resetPasswordTitle": "Reset hasła",
     "togglePasswordVisibility": "Pokaż hasło",
-    "verificationHint": "Wysłaliśmy ci e-mail z linkiem. Jeśli nic nie przyjdzie, zajrzyj do spamu. Jeśli masz już konto, zaloguj się albo ustaw nowe hasło.",
+    "verificationHint": "Wysłaliśmy ci e-mail z linkiem. Jeśli nie dojdzie, zajrzyj do spamu albo zaloguj się, jeśli masz już konto.",
     "accountNote": "Zakładając konto, akceptujesz regulamin. Twoich danych używamy do prowadzenia konta.",
     "code": {
       "start": "Zaloguj się kodem z e-maila",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Programy partnerskie i współpraca",
         "title": "Współpraca biznesowa"
       },
       "feedback": {
-        "description": "Twoje opinie i propozycje ulepszeń",
         "title": "Opinie i sugestie"
       },
       "support": {
-        "description": "Pomoc w korzystaniu z platformy",
         "title": "Wsparcie użytkowników"
-      },
-      "title": "Działy"
+      }
     },
     "form": {
       "email": "E-mail",
@@ -236,12 +232,7 @@
         "title": "Adres"
       },
       "email": {
-        "description": "Napisz do nas o każdej porze",
         "title": "E-mail"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Godziny otwarcia"
       },
       "phone": {
         "description": "Pon.-pt. 9:00-17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "Reklama",
-      "text": "Masz stronę lub firmę przydatną podróżnym? Możemy umieścić tu link do twojej strony. Napisz, co chcesz promować, a ustalimy miejsce, czas i cenę.",
+      "text": "Możemy umieścić tu link do twojej strony. Napisz, co chcesz promować, a ustalimy cenę.",
       "button": "Napisz w sprawie reklamy"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "Jak mogę coś dodać?",
-        "answer": "Napisz historię lub artykuł, odpowiedz na pytanie albo dodaj wskazówkę pod poradnikiem. Wpisy zatwierdzamy przed publikacją."
+        "answer": "Napisz historię, odpowiedz na pytanie albo dodaj wskazówkę pod poradnikiem. Wpisy czytamy przed publikacją."
       },
       "agent": {
         "question": "Czy mogę podłączyć swojego asystenta AI?",
@@ -395,11 +386,11 @@
         "answer": "Otwórz „Ustawienia” i na dole wybierz „Usuń konto”."
       },
       "apply": {
-        "answer": "Otwórz ofertę i użyj przycisku aplikowania. Oferty zaimportowane prowadzą do oryginalnej strony. Na ofertę członka aplikujesz tutaj, z darmowym kontem.",
+        "answer": "Otwórz ofertę i wybierz Aplikuj. Oferty zaimportowane prowadzą do oryginalnej strony, przy pozostałych potrzebne jest darmowe konto.",
         "question": "Jak aplikować o pracę?"
       },
       "deal": {
-        "answer": "Tak, członkowie kupują i sprzedają tu pojazdy. Umowa i płatność są między tobą a drugą osobą, więc najpierw sprawdź pojazd i dokumenty.",
+        "answer": "Tak. Umowa i płatność są między tobą a drugą osobą, więc najpierw sprawdź pojazd i dokumenty.",
         "question": "Czy mogę kupić pojazd przez platformę?"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "Czy będzie aplikacja mobilna?",
-        "answer": "W sklepach z aplikacjami nas nie ma. Możesz dodać stronę z przeglądarki do ekranu głównego, wtedy otwiera się jak aplikacja."
+        "answer": "W sklepach z aplikacjami nas nie ma. Dodaj stronę z przeglądarki do ekranu głównego, a będzie otwierać się jak aplikacja."
       },
       "languages": {
         "question": "Jakie języki obsługujecie?",
@@ -1697,7 +1688,7 @@
     "block": "Zablokuj",
     "unblock": "Odblokuj",
     "title": "Zablokować: {{name}}?",
-    "confirm": "Nie będziecie mogli do siebie pisać, składać ofert ani odpowiadać na swoje ogłoszenia o pracę. Druga osoba się o tym nie dowie.",
+    "confirm": "Nie będziecie mogli do siebie pisać ani składać ofert. Druga osoba się o tym nie dowie.",
     "blocked": "Ten użytkownik jest zablokowany. Odblokuj go, aby znów pisać.",
     "list": "Zablokowani użytkownicy"
   },
@@ -1739,7 +1730,7 @@
     "forever": "Twoje konto jest zablokowane.",
     "until": "Twoje konto jest zablokowane do {{date}}.",
     "reason": "Powód: {{reason}}",
-    "what": "Możesz czytać stronę, ale nie możesz pisać ani publikować. W ustawieniach pobierzesz swoje dane lub usuniesz konto.",
+    "what": "Możesz czytać, ale nie możesz pisać. W ustawieniach pobierzesz swoje dane lub usuniesz konto.",
     "contact": "Napisz do nas",
     "hidden": "Administratorzy to ukryli, więc nie można tego opublikować. Napisz do nas."
   },

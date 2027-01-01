@@ -22,7 +22,7 @@
   },
   "empty": {
     "title": "Aún no hay búsquedas guardadas",
-    "text": "Di qué buscas: una furgoneta hasta cierto precio, una tienda prestada, un trabajo en Nueva Zelanda o un viaje a Auckland. Cuando aparezca algo nuevo, recibirás un aviso."
+    "text": "Di qué buscas, como una furgoneta o un trabajo en Nueva Zelanda. Te avisamos cuando aparezca algo nuevo que encaje."
   },
   "list": {
     "lastFound": "Última coincidencia: {{date}}",

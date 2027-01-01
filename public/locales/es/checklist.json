@@ -51,7 +51,7 @@
     "insurance_IE": "Contrata un seguro médico o de viaje y comprueba qué exige tu autorización.",
     "insurance_JP": "Contrata un seguro médico y ten un billete de vuelta o el dinero para comprarlo.",
     "flight": "Reserva el vuelo cuando tu visado o tus papeles estén confirmados.",
-    "licence": "Si piensas conducir, averigua si aceptan tu carné y si necesitas un permiso internacional o una traducción.",
+    "licence": "Averigua si aceptan tu carné o si necesitas un permiso internacional o una traducción.",
     "statement_CA": "Lleva prueba de unos {{amount}} para los primeros {{months}} meses, en un extracto con no más de {{weeks}} semana de antigüedad al salir.",
     "documents_CA": "Lleva la carta de presentación (letter of introduction), la prueba de fondos y el seguro para enseñarlos en la frontera.",
     "documents_GB": "Configura el acceso a tu eVisa antes de viajar.",

@@ -1,7 +1,7 @@
 {
   "title": "Material para pedir prestado",
   "subtitle": "Pide prestado material de viaje a otros miembros, gratis o por un pequeño precio al día.",
-  "safety": "El acuerdo lo haces con la otra persona, no con este sitio. Ningún pago, fianza ni seguro pasa por nosotros. Revisad juntos el objeto y haced fotos al entregarlo y al devolverlo.",
+  "safety": "El acuerdo lo haces con la otra persona, no con nosotros. Ningún pago, fianza ni seguro pasa por este sitio. Haced fotos al entregarlo y al devolverlo.",
   "signIn": "Inicia sesión para pedir prestado",
   "signedOut": "Inicia sesión para pedir los días que quieras.",
   "perDay": "{{price}} al día",
@@ -44,7 +44,7 @@
   "offer": {
     "title": "Prestar",
     "text": "Presta este objeto a otros miembros. Sigue siendo tuyo y puedes venderlo al mismo tiempo.",
-    "public": "Mientras se ofrece, cualquiera puede ver este objeto con sus fotos y su lugar. Como lugar basta la ciudad, nunca tu dirección.",
+    "public": "Cualquiera puede ver el objeto, sus fotos y su lugar. Indica solo la ciudad, nunca tu dirección.",
     "on": "Ofrecerlo en préstamo",
     "price": "Precio por día",
     "currency": "Moneda",

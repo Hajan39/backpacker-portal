@@ -6,7 +6,7 @@
     "title": "Před prodejem: co si ověřit",
     "region": "Kde je vozidlo registrováno?",
     "choose": "Vyberte region",
-    "unchecked": "Pravidla pro tento region jsme na oficiálních stránkách neověřili, proto zde neuvádíme žádné kroky, lhůty ani poplatky. Než předáte peníze nebo klíče, vyhledejte si odpovědi na tyto otázky u příslušného úřadu.",
+    "unchecked": "Pravidla tohoto regionu jsme neověřili. Než předáte peníze nebo klíče, zeptejte se úřadu.",
     "sellerTitle": "Prodávající",
     "buyerTitle": "Kupující",
     "seller": {
@@ -27,7 +27,7 @@
   },
   "form": {
     "title": "Kupní smlouva k vytištění",
-    "privacy": "Co sem napíšete, zůstane ve vašem prohlížeči. Nic se neodesílá k nám ani neukládá na server a po opuštění nebo obnovení stránky údaje zmizí.",
+    "privacy": "Zůstává to ve vašem prohlížeči. My nic nedostaneme a po opuštění stránky se to smaže.",
     "seller": "Prodávající",
     "buyer": "Kupující",
     "vehicle": "Vozidlo",
@@ -93,7 +93,7 @@
     "theftMismatch": "Hledejte v dokladu „{{document}}“ nesrovnalosti, například jinou barvu nebo stav tachometru. U kradených vozidel bývají časté.",
     "insuranceToRegister": "K registraci vozidla potřebujete doklad o pojištění.",
     "lienAgent": "Před koupí nechte přes „{{agent}}“ ověřit zástavní právo (dluh). Pokud existuje, můžete za něj odpovídat.",
-    "billOfSaleShould": "Doklad o prodeji by měl obsahovat datum, jména, adresy a identifikaci obou stran, vozidlo s VIN a počtem kilometrů, cenu a způsob platby a veškeré přísliby o stavu vozidla.",
+    "billOfSaleShould": "Ve smlouvě má být datum, obě strany, vozidlo s VIN a kilometry, cena a případné sliby o stavu.",
     "reuseOwnPlate": "Svou stávající značku můžete na vozidle používat nejvýše {{days}} dnů, než registraci převedete. Mějte u sebe doklad o vlastnictví a pojištění. Neplatí pro užitková (komerční) vozidla.",
     "sellerLiable": "Dokud vozidlo není zaregistrované na kupujícího, zůstáváte jeho majitelem a nesete za něj odpovědnost.",
     "acceptOnline": "Pokud prodávající převede vozidlo online, přijměte převod a zaregistrujte je v {{service}} do {{hours}} pracovních hodin.",

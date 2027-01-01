@@ -91,7 +91,7 @@
     "requestNewLink": "Nieuwe link aanvragen",
     "resetPasswordTitle": "Wachtwoord resetten",
     "togglePasswordVisibility": "Wachtwoord tonen",
-    "verificationHint": "We hebben je een e-mail met een link gestuurd. Komt er niets aan, kijk dan in je spammap. Heb je al een account, log dan in of kies een nieuw wachtwoord.",
+    "verificationHint": "We hebben je een e-mail met een link gestuurd. Komt er niets aan, kijk dan in je spammap, of log in als je al een account hebt.",
     "accountNote": "Met een account ga je akkoord met de voorwaarden. We gebruiken je gegevens om het account te beheren.",
     "code": {
       "start": "Inloggen met een code per e-mail",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Partnerprogramma's en samenwerking",
         "title": "Zakelijke samenwerking"
       },
       "feedback": {
-        "description": "Je mening en suggesties voor verbetering",
         "title": "Feedback en suggesties"
       },
       "support": {
-        "description": "Hulp bij het gebruik van het platform",
         "title": "Gebruikersondersteuning"
-      },
-      "title": "Afdelingen"
+      }
     },
     "form": {
       "email": "E-mail",
@@ -236,12 +232,7 @@
         "title": "Adres"
       },
       "email": {
-        "description": "Mail ons wanneer je wilt",
         "title": "E-mail"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Openingstijden"
       },
       "phone": {
         "description": "Ma-vr 9:00-17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "Adverteren",
-      "text": "Heb je een website of bedrijf waar reizigers iets aan hebben? We kunnen hier een link naar je pagina plaatsen. Vertel ons wat je wilt promoten, dan spreken we plek, duur en prijs af.",
+      "text": "We kunnen hier een link naar je pagina plaatsen. Vertel ons wat je wilt promoten, dan spreken we de prijs af.",
       "button": "Schrijf over adverteren"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "Hoe kan ik bijdragen?",
-        "answer": "Schrijf een verhaal of artikel, beantwoord een vraag of voeg een tip toe onder een gids. We keuren bijdragen goed voordat ze verschijnen."
+        "answer": "Schrijf een verhaal, beantwoord een vraag of voeg een tip toe onder een gids. We lezen bijdragen voordat ze verschijnen."
       },
       "agent": {
         "question": "Kan ik mijn AI-assistent koppelen?",
@@ -395,11 +386,11 @@
         "answer": "Open \"Instellingen\" en kies onderaan \"Account verwijderen\"."
       },
       "apply": {
-        "answer": "Open de vacature en gebruik de knop om te solliciteren. Overgenomen vacatures gaan verder op de oorspronkelijke site. Op een vacature van een lid solliciteer je hier, met een gratis account.",
+        "answer": "Open de vacature en kies Solliciteren. Overgenomen vacatures gaan verder op de oorspronkelijke site, voor de andere heb je een gratis account nodig.",
         "question": "Hoe solliciteer ik op een baan?"
       },
       "deal": {
-        "answer": "Ja, leden kopen en verkopen hier voertuigen. De afspraak en de betaling zijn tussen jou en de ander, dus controleer eerst het voertuig en de papieren.",
+        "answer": "Ja. De afspraak en de betaling zijn tussen jou en de ander, dus controleer eerst het voertuig en de papieren.",
         "question": "Kan ik via het platform een voertuig kopen?"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "Komt er een mobiele app?",
-        "answer": "Er is geen app in de appstores. Je kunt de site vanuit je browser aan je startscherm toevoegen, dan opent hij als een app."
+        "answer": "Niet in de appstores. Voeg de site vanuit je browser toe aan je startscherm, dan opent hij als een app."
       },
       "languages": {
         "question": "Welke talen ondersteunen jullie?",
@@ -1691,7 +1682,7 @@
     "block": "Blokkeren",
     "unblock": "Deblokkeren",
     "title": "{{name}} blokkeren?",
-    "confirm": "Jullie kunnen elkaar niet meer schrijven, geen biedingen doen en niet op elkaars vacatures reageren. De ander krijgt hier geen bericht van.",
+    "confirm": "Jullie kunnen elkaar niet meer schrijven en geen biedingen doen. De ander krijgt hier geen bericht van.",
     "blocked": "Je hebt dit lid geblokkeerd. Deblokkeer om weer te schrijven.",
     "list": "Geblokkeerde leden"
   },
@@ -1733,7 +1724,7 @@
     "forever": "Je account is geblokkeerd.",
     "until": "Je account is geblokkeerd tot {{date}}.",
     "reason": "Reden: {{reason}}",
-    "what": "Je kunt de site lezen, maar niets schrijven of publiceren. In de instellingen kun je je gegevens downloaden of je account verwijderen.",
+    "what": "Je kunt lezen, maar niet schrijven. In de instellingen kun je je gegevens downloaden of je account verwijderen.",
     "contact": "Schrijf ons",
     "hidden": "De beheerders hebben dit verborgen, dus het kan niet worden gepubliceerd. Schrijf ons."
   },
