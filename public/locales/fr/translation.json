@@ -53,7 +53,7 @@
     "login": "Connexion",
     "newPassword": "Nouveau mot de passe",
     "noAccount": "Pas encore de compte ?",
-    "orContinueWith": "Ou continuer avec",
+    "orWithEmail": "ou par e-mail",
     "password": "Mot de passe",
     "passwordPlaceholder": "Saisis ton mot de passe",
     "passwordResetError": "Impossible d'envoyer l'e-mail de réinitialisation. Réessaie.",

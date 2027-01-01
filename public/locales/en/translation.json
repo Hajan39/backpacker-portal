@@ -53,7 +53,7 @@
     "login": "Login",
     "newPassword": "New Password",
     "noAccount": "Don't have an account?",
-    "orContinueWith": "Or continue with",
+    "orWithEmail": "or with e-mail",
     "password": "Password",
     "passwordPlaceholder": "Enter your password",
     "passwordResetError": "Failed to send password reset email. Please try again.",

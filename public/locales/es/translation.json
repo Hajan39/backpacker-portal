@@ -53,7 +53,7 @@
     "login": "Iniciar sesión",
     "newPassword": "Nueva contraseña",
     "noAccount": "¿No tienes cuenta?",
-    "orContinueWith": "O continúa con",
+    "orWithEmail": "o con tu correo electrónico",
     "password": "Contraseña",
     "passwordPlaceholder": "Ingresa tu contraseña",
     "passwordResetError": "No se pudo enviar el correo de restablecimiento de contraseña. Por favor intenta de nuevo.",

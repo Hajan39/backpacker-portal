@@ -53,7 +53,7 @@
     "login": "Accedi",
     "newPassword": "Nuova password",
     "noAccount": "Non hai un account?",
-    "orContinueWith": "Oppure continua con",
+    "orWithEmail": "oppure con l'e-mail",
     "password": "Password",
     "passwordPlaceholder": "Inserisci la tua password",
     "passwordResetError": "Impossibile inviare l'e-mail di reimpostazione. Riprova.",

@@ -53,7 +53,7 @@
     "login": "Giriş yap",
     "newPassword": "Yeni şifre",
     "noAccount": "Hesabın yok mu?",
-    "orContinueWith": "Veya şununla devam et",
+    "orWithEmail": "veya e-posta ile",
     "password": "Şifre",
     "passwordPlaceholder": "Şifreni gir",
     "passwordResetError": "Şifre sıfırlama e-postası gönderilemedi. Lütfen tekrar dene.",

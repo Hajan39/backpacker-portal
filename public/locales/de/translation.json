@@ -53,7 +53,7 @@
     "login": "Anmelden",
     "newPassword": "Neues Passwort",
     "noAccount": "Noch kein Konto?",
-    "orContinueWith": "Oder fortfahren mit",
+    "orWithEmail": "oder mit E-Mail",
     "password": "Passwort",
     "passwordPlaceholder": "Passwort eingeben",
     "passwordResetError": "E-Mail zum Zurücksetzen konnte nicht gesendet werden. Bitte versuche es erneut.",

@@ -53,7 +53,7 @@
     "login": "ログイン",
     "newPassword": "新しいパスワード",
     "noAccount": "アカウントをお持ちでないですか？",
-    "orContinueWith": "または次の方法で続行",
+    "orWithEmail": "またはメールアドレスで",
     "password": "パスワード",
     "passwordPlaceholder": "パスワードを入力",
     "passwordResetError": "パスワード再設定メールを送信できませんでした。もう一度お試しください。",
