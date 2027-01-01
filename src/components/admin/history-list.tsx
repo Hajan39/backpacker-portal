@@ -36,6 +36,8 @@ const ACTIONS: Record<string, string> = {
   feedback_status: "Stav zpětné vazby",
   import_deleted: "Záznam o importu smazán",
   import_taken: "Práce ručně importována",
+  seo_ignored: "Nález pro vyhledávače odložen",
+  seo_restored: "Nález pro vyhledávače vrácen",
   faq_saved: "Častý dotaz uložen",
   faq_published: "Častý dotaz zveřejněn",
   faq_hidden: "Častý dotaz skryt",
