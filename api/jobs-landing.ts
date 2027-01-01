@@ -49,10 +49,15 @@ type Link = { href: string; label: string };
 type Landing = {
   h1: string;
   intro: string;
+  /** For search results: says enough and differs from every other page. */
+  description?: string;
   path: string;
   query: JobQuery;
   related: { heading: string; links: Link[] }[];
 };
+
+const forSearch = (blurb: string, place?: string) =>
+  `${blurb} Current jobs${place ? ` in ${place}` : ""} for people who work while they travel, free to browse without an account.`;
 
 const has = (table: object, key: string | null): key is string =>
   key !== null && Object.hasOwn(table, key);
@@ -133,6 +138,7 @@ export function resolveLanding(
     return {
       h1: `${c.title}${inPlace}`,
       intro: `${c.blurb}${place ? ` Current jobs in ${place.name}.` : ""}`,
+      description: forSearch(c.blurb, place?.name),
       path: `/jobs/category/${value}${suffix}`,
       query: { category: value, country: place?.code },
       related: [
@@ -149,6 +155,7 @@ export function resolveLanding(
     return {
       h1: `${p.title}${inPlace}`,
       intro: p.blurb,
+      description: forSearch(p.blurb, place?.name),
       path: `/jobs/with/${value}${suffix}`,
       query: { perks: [p.value], country: place?.code },
       related: [
@@ -237,6 +244,7 @@ function listJsonLd(jobs: JobRow[], page: { h1: string; url: string }) {
 function renderPage(opts: {
   h1: string;
   intro: string;
+  description?: string;
   url: string;
   jobs: JobRow[];
   total: number;
@@ -248,6 +256,7 @@ function renderPage(opts: {
 }): Response {
   const { h1, intro, url, jobs, total, query } = opts;
   const title = `${esc(h1)} | Backpacker Portal`;
+  const description = esc(opts.description ?? intro);
   const related = (opts.related ?? [])
     .map(
       ({ heading, links }) =>
@@ -273,13 +282,13 @@ function renderPage(opts: {
   const html = `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
-<meta name="description" content="${esc(intro)}">
+<meta name="description" content="${description}">
 <meta name="robots" content="${opts.noindex ? "noindex, follow" : "index, follow"}">
 <link rel="canonical" href="${esc(url)}">
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/rss+xml" title="${esc(h1)}" href="${esc(feedUrl(query))}">
 <meta property="og:title" content="${title}">
-<meta property="og:description" content="${esc(intro)}">
+<meta property="og:description" content="${description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${SITE}/images/og-card.png">

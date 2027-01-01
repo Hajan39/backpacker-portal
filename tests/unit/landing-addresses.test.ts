@@ -31,17 +31,28 @@ function open(path: string) {
   return null;
 }
 
+const topics = [
+  ...Object.keys(CATEGORIES).map((name) => `/jobs/category/${name}`),
+  ...Object.keys(PERKS).map((name) => `/jobs/with/${name}`),
+];
+const inCountries = Object.keys(COUNTRIES).flatMap((country) => [
+  `/jobs/in/${country}`,
+  ...topics.map((topic) => `${topic}/in/${country}`),
+]);
+const pages = [...topics, ...inCountries];
+
 it("every page of jobs in the sitemap opens under its own address", () => {
-  const topics = [
-    ...Object.keys(CATEGORIES).map((name) => `/jobs/category/${name}`),
-    ...Object.keys(PERKS).map((name) => `/jobs/with/${name}`),
-  ];
-  const paths = Object.keys(COUNTRIES).flatMap((country) => [
-    `/jobs/in/${country}`,
-    ...topics.map((topic) => `${topic}/in/${country}`),
-  ]);
-  const wrong = [...topics, ...paths].filter(
-    (path) => open(path)?.path !== path
+  expect(pages.filter((path) => open(path)?.path !== path)).toEqual([]);
+});
+
+it("every page of jobs says enough in search results and nothing twice", () => {
+  const texts = pages.map((path) => {
+    const page = open(path);
+    return page?.description ?? page?.intro ?? "";
+  });
+  expect(new Set(texts).size).toBe(pages.length);
+  expect(texts.filter((text) => text.length < 90)).toEqual([]);
+  expect(open("/jobs/with/meals/in/canada")?.description).toBe(
+    "Jobs that mention meals. Current jobs in Canada for people who work while they travel, free to browse without an account."
   );
-  expect(wrong).toEqual([]);
 });
