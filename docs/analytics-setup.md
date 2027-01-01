@@ -45,3 +45,6 @@ Prozkoumat, Průzkum cesty (trychtýř). Doporučené kroky:
 
 Hledání s `results` = 0 ukazuje, kde na portálu něco chybí. Dokud je
 návštěvníků pár za den, vyplatí se dívat se na delší období, třeba na měsíc.
+
+Kolik lidí z vyhledávačů se zaregistruje nebo odpoví, ukazuje i `/admin/seo`, záložka
+Registrace. Nastavení je v [docs/seo.md](seo.md).

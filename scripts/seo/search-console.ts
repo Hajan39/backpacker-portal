@@ -9,11 +9,13 @@ import type { FetchDeps } from "../shared/http.ts";
 import { askGoogle, googleToken } from "./google-access.ts";
 import {
   callDatabase,
+  codeOf,
   type Database,
   databaseFrom,
   noteProblem,
   SeoProblem,
 } from "./store.ts";
+import { windowsFrom } from "./windows.ts";
 
 const HOST = "backpackerportal.com";
 const SITE = `https://www.${HOST}`;
@@ -21,12 +23,6 @@ const API = "https://www.googleapis.com/webmasters/v3/sites";
 const INSPECT =
   "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect";
 const SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
-const DAY_MS = 86_400_000;
-/** Google finishes the numbers of a day after two or three days. */
-const DELAY_DAYS = 3;
-const WINDOW_DAYS = 28;
-/** Two windows to compare and a week more, should a run be missed. */
-const DAYS_BACK = 2 * WINDOW_DAYS + 7;
 const MOST_ROWS = 25_000;
 const MOST_QUERIES = 500;
 /** Google allows 2000 a day for a site; the rest stays for people. */
@@ -42,8 +38,6 @@ type Row = {
 };
 type Numbers = { clicks: number; impressions: number; position: number };
 type Google = { token: string; site: string; deps: FetchDeps };
-
-const dayOf = (time: number) => new Date(time).toISOString().slice(0, 10);
 
 /** The whole domain when we have it, otherwise the address with www. */
 async function findSite(token: string, deps: FetchDeps): Promise<string> {
@@ -126,29 +120,17 @@ async function saveSearch(
   google: Google,
   started: Date
 ): Promise<void> {
-  const before = (days: number) => dayOf(started.getTime() - days * DAY_MS);
-  const to = before(DELAY_DAYS);
-  const middle = before(DELAY_DAYS + WINDOW_DAYS);
-  const from = before(DELAY_DAYS + DAYS_BACK - 1);
-  const windowFrom = before(DELAY_DAYS + WINDOW_DAYS - 1);
+  const { from, to, nowFrom, beforeFrom, beforeTo } = windowsFrom(started);
   const days = byPathAndDay(await rows(google, from, to, ["date", "page"]));
   if (days.length === 0) {
     throw new SeoProblem("search_empty");
   }
-  const queries = await rows(google, windowFrom, to, ["query"], MOST_QUERIES);
+  const queries = await rows(google, nowFrom, to, ["query"], MOST_QUERIES);
   const totals = {
-    from: windowFrom,
+    from: nowFrom,
     to,
-    now: totalOf(await rows(google, windowFrom, to, [], 1)),
-    before: totalOf(
-      await rows(
-        google,
-        before(DELAY_DAYS + 2 * WINDOW_DAYS - 1),
-        middle,
-        [],
-        1
-      )
-    ),
+    now: totalOf(await rows(google, nowFrom, to, [], 1)),
+    before: totalOf(await rows(google, beforeFrom, beforeTo, [], 1)),
   };
   await callDatabase(
     database,
@@ -259,9 +241,6 @@ async function saveIndex(
   await findChances(database, "index", started, google.deps);
   return pages.length;
 }
-
-const codeOf = (error: unknown): string =>
-  error instanceof SeoProblem ? error.message : "unexpected";
 
 /** The problems of both sources; none when all went well. */
 export async function syncSearchConsole(

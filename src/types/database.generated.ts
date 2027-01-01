@@ -3487,6 +3487,31 @@ export type Database = {
         };
         Relationships: [];
       };
+      seo_visit_days: {
+        Row: {
+          answers: number;
+          day: string;
+          path: string;
+          sign_ups: number;
+          visits: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          answers: number;
+          day: string;
+          path: string;
+          sign_ups: number;
+          visits: number;
+        };
+        Update: {
+          answers?: number;
+          day?: string;
+          path?: string;
+          sign_ups?: number;
+          visits?: number;
+        };
+        Relationships: [];
+      };
       stay_offers: {
         Row: {
           available_from: string | null;
@@ -5525,6 +5550,16 @@ export type Database = {
         };
         Returns: undefined;
       };
+      save_seo_visits: {
+        Args: {
+          p_days: Json;
+          p_from: string;
+          p_started: string;
+          p_to: string;
+          p_totals: Json;
+        };
+        Returns: undefined;
+      };
       search_users: {
         Args: { result_limit?: number; search_term: string };
         Returns: {
@@ -5568,6 +5603,8 @@ export type Database = {
           rest_after: number;
           rest_before: number;
           seen_on: string;
+          sign_ups_after: number;
+          sign_ups_before: number;
           state: string;
         }[];
       };
@@ -5601,6 +5638,21 @@ export type Database = {
       };
       seo_paths_to_inspect: { Args: { p_most: number }; Returns: string[] };
       seo_search_summary: { Args: Record<PropertyKey, never>; Returns: Json };
+      seo_visit_numbers: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          answers: number;
+          expected: number;
+          passed: boolean;
+          path: string;
+          section: string;
+          sign_ups: number;
+          sign_ups_before: number;
+          steps: number;
+          visits: number;
+          visits_before: number;
+        }[];
+      };
       set_plan_member: {
         Args: { p_plan: string; p_role: string; p_user: string };
         Returns: undefined;

@@ -16,7 +16,7 @@ export type SeoState = {
   /** By source: the newest run, and the newest one that went well. */
   runs: Record<SeoSource, { last?: SeoRun; good?: SeoRun }>;
 };
-export const SEO_SOURCES = ["pages", "search", "index"] as const;
+export const SEO_SOURCES = ["pages", "search", "index", "analytics"] as const;
 export type SeoSource = (typeof SEO_SOURCES)[number];
 
 /** Clicks in Google, how often we were shown, and how high. */
@@ -31,6 +31,15 @@ export type SeoTotals = {
   to: string;
   now: SeoNumbers;
   before: SeoNumbers;
+};
+/** Visits from search engines, and what came of them. */
+export type SeoVisits = { visits: number; sign_ups: number; answers: number };
+/** What a run of the source "analytics" keeps about the last four weeks. */
+export type SeoVisitTotals = {
+  from: string;
+  to: string;
+  now: SeoVisits;
+  before: SeoVisits;
 };
 /** The answer of the function seo_search_summary. */
 export type SeoSummary = {
@@ -52,7 +61,8 @@ export type SeoSummary = {
 const CHANGES = 20;
 
 /** Each source runs once a week. */
-const RUNS = 60;
+const RUNS = 80;
+const LANDINGS = 20;
 
 export async function getSeoState(): Promise<SeoState> {
   const [findings, changes, runs] = await Promise.all([
@@ -85,7 +95,12 @@ export async function getSeoState(): Promise<SeoState> {
   return {
     findings: findings.data ?? [],
     changes: changes.data ?? [],
-    runs: { pages: of("pages"), search: of("search"), index: of("index") },
+    runs: {
+      pages: of("pages"),
+      search: of("search"),
+      index: of("index"),
+      analytics: of("analytics"),
+    },
   };
 }
 
@@ -121,6 +136,20 @@ export async function getSeoJobGroups(): Promise<SeoJobGroup[]> {
 
 export async function getSeoChangeEffects(): Promise<SeoChangeEffect[]> {
   const { data, error } = await supabase.rpc("seo_change_effects");
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
+/** Pages where the most visits from search engines begin. */
+export async function getSeoLandings() {
+  const { data, error } = await supabase
+    .rpc("seo_visit_numbers")
+    .gt("visits", 0)
+    .order("visits", { ascending: false })
+    .order("path")
+    .limit(LANDINGS);
   if (error) {
     throw error;
   }

@@ -126,6 +126,16 @@ export const RULES: Record<string, Advice> = {
     why: "Proti předchozím 28 dnům ubyla aspoň pětina kliknutí.",
     todo: "Zkontrolujte nálezy P0 a P1 a nedávné změny. Pokud nic nenajdete, porovnejte se stejným obdobím loni.",
   },
+  leaves: {
+    title: "Lidé přijdou a nic dalšího neudělají",
+    why: "Registrací a odpovědí je výrazně méně než u našich ostatních stránek stejného druhu.",
+    todo: "Otevřete stránku a zkontrolujte, jestli je na ní vidět, co může člověk udělat dál.",
+  },
+  sign_ups_fell: {
+    title: "Ubylo registrací z vyhledávání",
+    why: "Proti předchozím 28 dnům je pokles větší, než jaký dělá náhoda.",
+    todo: "Zkuste se sami zaregistrovat. Pak porovnejte, jestli neklesly i návštěvy.",
+  },
 };
 export const ruleTexts = (rule: string): Advice =>
   RULES[rule] ?? {
@@ -153,6 +163,18 @@ const GOOGLE_PROBLEMS: [RegExp, string][] = [
   ],
   [/^index_(401|403)$/, "Účet úlohy se nesmí ptát na stav stránek."],
   [/_429$/, "Google na dnešek vyčerpal náš limit. Příště to zkusí znovu."],
+  [
+    /^analytics_(401|403|property_missing)$/,
+    "Účet úlohy nemá přístup k našim datům v Google Analytics.",
+  ],
+  [
+    /^analytics_property_unclear$/,
+    "Účet úlohy vidí víc služeb Google Analytics. Má vidět jen naši.",
+  ],
+  [
+    /^analytics_empty$/,
+    "Google Analytics nemá žádné návštěvy. Měření na webu nejspíš nefunguje.",
+  ],
   [/^search_empty$/, "Search Console nevrátila žádná data."],
   [/_(timeout|5\d\d)$/, "Google neodpovídal."],
 ];

@@ -48,38 +48,11 @@ Search Console. Another service gets its own pool, account and workflow.
 
 Set it up once, as an owner of the property in Search Console:
 
-1. Open <https://shell.cloud.google.com> and paste. It may run again and goes on where
-   it stopped:
+1. Open <https://shell.cloud.google.com> and run `scripts/seo/google-setup.sh search`. It
+   may run again and goes on where it stopped:
 
 ```bash
-(
-set -e
-export CLOUDSDK_CORE_DISABLE_PROMPTS=1
-REPO=950071826
-WORKFLOW="Hajan39/backpacker-portal/.github/workflows/seo-search.yml@refs/heads/main"
-P=$(gcloud projects list --filter="projectId:bpp-seo-*" --sort-by=createTime --limit=1 --format="value(projectId)")
-if [ -z "$P" ]; then
-  P="bpp-seo-$RANDOM$RANDOM"
-  gcloud projects create "$P" --name="Backpacker SEO"
-fi
-export CLOUDSDK_CORE_PROJECT="$P"
-ACCOUNT="search-console@$P.iam.gserviceaccount.com"
-IN="--location=global --workload-identity-pool=search-console"
-gcloud services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com searchconsole.googleapis.com
-gcloud iam service-accounts describe "$ACCOUNT" >/dev/null 2>&1 ||
-  gcloud iam service-accounts create search-console --display-name="Search Console, read only"
-gcloud iam workload-identity-pools describe search-console --location=global >/dev/null 2>&1 ||
-  gcloud iam workload-identity-pools create search-console --location=global
-gcloud iam workload-identity-pools providers describe github $IN >/dev/null 2>&1 ||
-  gcloud iam workload-identity-pools providers create-oidc github $IN \
-    --issuer-uri="https://token.actions.githubusercontent.com" \
-    --attribute-mapping="google.subject=assertion.sub,attribute.repository_id=assertion.repository_id,attribute.workflow_ref=assertion.workflow_ref" \
-    --attribute-condition="assertion.repository_id == '$REPO' && assertion.workflow_ref == '$WORKFLOW'"
-POOL="projects/$(gcloud projects describe "$P" --format="value(projectNumber)")/locations/global/workloadIdentityPools/search-console"
-gcloud iam service-accounts add-iam-policy-binding "$ACCOUNT" --role=roles/iam.workloadIdentityUser \
-  --member="principalSet://iam.googleapis.com/$POOL/attribute.repository_id/$REPO" >/dev/null
-printf '\nHOTOVO\nGOOGLE_SEARCH_PROVIDER = %s\nGOOGLE_SEARCH_ACCOUNT  = %s\n' "$POOL/providers/github" "$ACCOUNT"
-)
+curl -fsSLO https://raw.githubusercontent.com/Hajan39/backpacker-portal/main/scripts/seo/google-setup.sh && bash google-setup.sh search
 ```
 
 2. In GitHub, Settings → Secrets and variables → Actions → **Variables**, add both
@@ -100,6 +73,30 @@ To end the access, delete the project and the TXT record.
 | `search_403`, `search_site_missing` | The TXT record in DNS, the enabled API |
 | `index_403` | The permission of the account in Search Console |
 | `…_429` | Nothing, the next run goes on |
+
+## Google Analytics
+
+`.github/workflows/seo-analytics.yml` runs `scripts/seo/analytics.ts` on Sundays, the
+source `analytics`. It reads visits from search engines by day and by the page where
+they began, with the events `sign_up` (a registration) and `job_apply_click`,
+`seller_contacted`, `offer_made` and `rental_requested` (an answer). `seo_visit_days`
+keeps the sums for sixteen months. Nothing in them leads to a person, and nothing more
+is asked for.
+
+Only people who agreed to analytics are counted, so the numbers are good to compare and
+not to add up. No visit from a search engine is a true answer, no visit at all means
+that the measuring is broken (`analytics_empty`).
+
+The access works as above, with a pool, an account and a workflow of its own:
+
+1. In Cloud Shell run `bash google-setup.sh analytics` and add both values as variables in
+   GitHub.
+2. In Google Analytics, Admin → Property access management, add the account as
+   **Viewer**, to this property only. Some new accounts are refused there. Then Google's
+   own [form of its API](https://developers.google.com/analytics/devguides/config/admin/v1/rest/v1alpha/properties.accessBindings/create)
+   does the same with `parent` `properties/NUMBER` and a body with `user` and
+   `"roles": ["predefinedRoles/viewer"]`.
+3. Run Actions → SEO analytics.
 
 ## Areas and priorities
 
@@ -132,6 +129,8 @@ numbers are of the last 28 finished days.
 | `near_top` | Our own page at position 4 to 20 with 100 views or more | P2 |
 | `fell` | Our own page lost clicks by three standard deviations | P2 |
 | `site_fell` | The whole site did, and at least a fifth of them | P1 |
+| `leaves` | Visits end without registration or answer clearly more often than on other pages of the same part | P2 |
+| `sign_ups_fell` | Registrations of the whole site fell by three standard deviations | P1 |
 
 What to expect comes from our other pages in the same part of the results (1 to 3, 4 to
 10, 11 to 20, further) once these have 10 clicks. So few visits make no alarm: from
@@ -139,7 +138,8 @@ three clicks to one says nothing, from twenty to four does.
 
 `seo_job_groups()` counts adverts by source, age, length and marks, to decide about the
 sitemap. `seo_change_effects()` compares 28 days before and after a change, for all
-pages changed in one week together. The check notices a change up to a week late, so that
+pages changed in one week together, with registrations once Google Analytics goes back
+far enough. The check notices a change up to a week late, so that
 week is left out. What our other pages did meanwhile is taken off. The result comes 30
 days after the change, and below 20 clicks it says there is too little data.
 
@@ -157,5 +157,5 @@ Google had read the page again by then.
 
 ## What comes next
 
-Google Analytics for visits that end with a registration, then speed. Each source gets
-access of its own, for reading only.
+The speed of pages, alerts in the overview, Bing. Each source gets access of its own,
+for reading only.

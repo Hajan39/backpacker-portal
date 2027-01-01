@@ -6,17 +6,13 @@ import {
   AdminTable,
 } from "@/components/admin/admin-table";
 import { czechDate } from "@/components/admin/admin-texts";
+import { number, percent } from "@/components/admin/seo-numbers";
 import { CHANGE_STATES, FIELDS } from "@/components/admin/seo-texts";
 import {
   getSeoChangeEffects,
   type SeoChangeEffect,
 } from "@/services/admin/seo-service";
 
-const number = (value: number) => value.toLocaleString("cs");
-const rate = (clicks: number, impressions: number) =>
-  impressions > 0
-    ? `${((100 * clicks) / impressions).toLocaleString("cs", { maximumFractionDigits: 1 })} %`
-    : "–";
 /** Numbers only when both windows are complete, half of one would mislead. */
 const COMPLETE = ["up", "down", "same", "little"];
 
@@ -34,9 +30,14 @@ function Effect({ row }: { row: SeoChangeEffect }) {
       </AdminCell>
       <AdminCell label="Míra prokliku">
         {pair(
-          rate(row.clicks_before, row.impressions_before),
-          rate(row.clicks_after, row.impressions_after)
+          percent(row.clicks_before, row.impressions_before),
+          percent(row.clicks_after, row.impressions_after)
         )}
+      </AdminCell>
+      <AdminCell label="Registrace">
+        {row.sign_ups_before === null || row.sign_ups_after === null
+          ? "–"
+          : pair(number(row.sign_ups_before), number(row.sign_ups_after))}
       </AdminCell>
       <AdminCell label="Ostatní stránky">
         {pair(number(row.rest_before), number(row.rest_after))}
@@ -73,6 +74,7 @@ export function SeoChangeEffects() {
               "Stránek",
               "Kliknutí",
               "Míra prokliku",
+              "Registrace",
               "Ostatní stránky",
               "Výsledek",
             ]}
