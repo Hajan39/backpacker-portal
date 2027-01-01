@@ -1,5 +1,6 @@
 import Stripe from "stripe";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { OPERATOR } from "../../api/_site";
 import handler from "../../api/newsletter";
 
 /* The real library of Stripe signs and reads; only the network is replaced. */
@@ -528,12 +529,15 @@ it("confirms a paid order by e-mail, once, in the language of the buyer", async 
     "do 14 dnů od objednání odstoupit",
     "support@backpackerportal.com",
     "požádali, aby zvýraznění začalo hned",
-    "06328229",
     "/legal/terms-of-service",
   ]) {
     expect(mail.html).toContain(part);
   }
   expect(mail.html).not.toContain("{{");
+  // The owner does not want their name and address in e-mails.
+  for (const part of [OPERATOR.legalName, OPERATOR.registrationNumber, OPERATOR.city]) {
+    expect(mail.html).not.toContain(part);
+  }
 });
 
 it("asks the database for paid, running, real orders only", async () => {

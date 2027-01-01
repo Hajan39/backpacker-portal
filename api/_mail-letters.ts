@@ -107,14 +107,11 @@ export function orderLetter(
       body: ["order_text", "order_asked", "order_withdraw"]
         .map((name) => mailParagraph(escapeHtml(says(name))))
         .join(""),
-      footer: escapeHtml(
-        `${OPERATOR.legalName}, ${OPERATOR.registrationNumber}, ${OPERATOR.postalCode} ${OPERATOR.city}, ${OPERATOR.country}`
-      ).concat(
-        "<br>",
-        mailLink(
-          escapeHtml(`${SITE}/legal/terms-of-service`),
-          `${SITE}/legal/terms-of-service`
-        )
+      // Without the name and address of the operator, by decision of the owner:
+      // the terms say who it is.
+      footer: mailLink(
+        escapeHtml(`${SITE}/legal/terms-of-service`),
+        `${SITE}/legal/terms-of-service`
       ),
     }),
   };
