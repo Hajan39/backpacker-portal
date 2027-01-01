@@ -1550,15 +1550,17 @@
         "feedback": "Providing feedback",
         "jobs": "Finding and offering jobs",
         "title": "Allowed activities",
-        "vehicleSales": "Buying and selling vehicles",
-        "gearLending": "Lending and borrowing gear. The agreement is between the two members only; we are not a party to it, and no payment, deposit or insurance goes through us"
+        "vehicleSales": "Buying and selling vehicles. Check the state, papers and insurance of a vehicle before you make the contract",
+        "gearLending": "Lending and borrowing gear. The agreement is between the two members only; we are not a party to it, and no payment, deposit or insurance goes through us",
+        "rides": "Sharing rides. A driver may ask passengers only for a share of the cost of the trip. The driver is responsible for the licence, the insurance and the state of the car"
       },
       "disclaimer": {
         "accuracy": "Members are responsible for what they write. We do not check every advert, so check important things yourself before you pay or travel",
         "service": "We do our best to keep the site running, but cannot promise that it will always work without a break or an error",
         "thirdParty": "We are not responsible for third-party actions",
         "title": "Disclaimer",
-        "limits": "Nothing in these Terms limits our liability for harm to life or health, for damage caused on purpose or by gross negligence, or the rights that the law gives to consumers"
+        "limits": "Nothing in these Terms limits our liability for harm to life or health, for damage caused on purpose or by gross negligence, or the rights that the law gives to consumers",
+        "importedJobs": "Some job adverts come from other websites, and the original advert applies. Check the pay, the employer and the visa before you travel"
       },
       "governingLaw": {
         "courts": "Disputes are decided by Czech courts, unless the law lets you go to a court where you live",
@@ -1639,6 +1641,12 @@
         "withdrawal": "As a consumer you can withdraw from the contract within 14 days without giving a reason. If you ask us to start sooner, you pay for the part already provided; once the service is provided in full, the right ends",
         "complaints": "Write to {{email}} when a service does not work as it should. We settle the complaint within 30 days",
         "adr": "If we do not agree, a consumer can ask the Czech Trade Inspection Authority (Česká obchodní inspekce, adr.coi.gov.cz) to settle the dispute out of court"
+      },
+      "automated": {
+        "title": "AI assistants and automated access",
+        "use": "You can also search adverts through an AI assistant, within the limits given on the page about AI",
+        "copy": "Do not copy or sell the database, not even in parts",
+        "answers": "We do not write the answers of assistants and are not responsible for them. Check important things in the original advert"
       }
     }
   },
