@@ -43,7 +43,7 @@ JavaScript bundle, so it must never hold a secret.
 
 ### Environment variables
 
-**Browser build** (`.env.local` locally, Vercel project settings in production):
+**Browser build** (`.env.local` locally, variables in hPanel in production):
 
 | Name | Purpose |
 | --- | --- |
@@ -54,6 +54,7 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
 | `VITE_APP_PUSH` | Only for `npm run build:app`: phones with push in the app, such as `android,ios`. |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
+| `VITE_GOOGLE_CLIENT_ID` | Google shows our address when signing in, not the one of Supabase; the old way when unset. |
 | `VITE_JOB_PROMOTION_OFFER` | `1` offers those who posted a job to write about paid promotion, until the administration puts it on sale; see `docs/boost.md`. |
 | `VITE_DISABLED_FEATURES` | Features to switch off, such as `rides,employers`; see `src/settings/features.ts`. |
 
@@ -67,7 +68,15 @@ The key is part of the build, so it needs a new deployment. Once CAPTCHA is on,
 signing in with a password on a preview or on localhost against the live project
 works only when the widget in Cloudflare lists that host and the build has the key.
 
-**Edge functions only** (Vercel project settings, secret):
+`VITE_GOOGLE_CLIENT_ID` is the public ID of the client that Supabase uses for
+Google too (Authentication, Sign In / Providers, Google). Before setting it, add
+`https://www.backpackerportal.com` to its JavaScript origins and
+`https://www.backpackerportal.com/auth/google` to its redirect URIs in
+[Google Cloud](https://console.cloud.google.com/auth/clients), and leave the
+address of Supabase there. The key is part of the build. To go back, remove the
+variable and deploy again. Another host needs its own two addresses there.
+
+**Edge functions only** (variables in hPanel, secret):
 `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `ADMIN_EMAIL`, `CRON_SECRET`,
 `VAPID_PRIVATE_KEY`, and optionally `MAIL_FROM`
 (`BackpackerPortal <noreply@backpackerportal.com>` when unset) and
@@ -143,7 +152,7 @@ The free plan of Vercel allows 100 deployments a day, previews included. Branche
 `claude/*` and `dependabot/*` therefore get no preview, see `git.deploymentEnabled`
 in `vercel.json`. To look at one of them on a phone, add its name there with `true`.
 
-- Pushing to `main` deploys to Vercel (`vercel.json`: rewrites, headers, crons).
+- Pushing to `main` deploys to Vercel (`vercel.json`: rewrites and headers) and to Hostinger, which runs the site.
 - Pushing a change under `supabase/migrations/**` to `main` runs
   `db-migrate.yml`. Each migration and its entry in `_migrations.applied` commit
   in one transaction. Use a new, timestamped file name for every change.
@@ -167,9 +176,9 @@ previous app version.
 | Sunday 02:17 | Schema backup | `db-backup.yml` |
 | Daily 01:41 | Encrypted backup of data and files, when set up | `data-backup.yml` |
 | Monthly, 1st 04:23 | Restore drill with made-up data | `backup-drill.yml` |
-| daily 08:00 | Database keep-alive | Vercel cron `/api/health` |
-| daily 16:00 | Notifications that were not delivered at once, or were refused | Vercel cron `/api/notify` |
-| Monday 09:00 | Job alert emails | Vercel cron `/api/send-job-alerts` |
+| daily 08:00 | Database keep-alive | Cron in hPanel `/api/health` |
+| daily 16:00 | Notifications that were not delivered at once, or were refused | Cron in hPanel `/api/notify` |
+| Monday 09:00 | Job alert emails | Cron in hPanel `/api/send-job-alerts` |
 
 ## Member notifications
 
@@ -210,10 +219,10 @@ Turn it off with `ready: false` for `rentals` in `src/settings/features.ts`.
 
 - **Health**: `GET /health` returns 200 `{"ok":true}` when the database answers
   a query and 503 `{"ok":false}` otherwise. Point an uptime monitor at it.
-- **Errors**: browser errors go to Sentry. Edge function logs are in Vercel,
+- **Errors**: browser errors go to Sentry. Logs of the server are in hPanel,
   job logs in GitHub Actions.
-- **Roll back the app**: use Instant Rollback on a previous deployment in the
-  Vercel dashboard.
+- **Roll back the app**: revert the commit on `main`. Going back to Vercel is in
+  [docs/hosting.md](docs/hosting.md).
 - **Roll back the database**: migrations are forward-only. Write a new migration
   that reverses the change, or restore from a backup.
 

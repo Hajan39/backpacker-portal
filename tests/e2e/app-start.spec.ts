@@ -90,6 +90,23 @@ test("notifications are switched on, renewed and given up", async ({
   expect(await callsTo(page, "PushNotifications.unregister")).toHaveLength(2);
 });
 
+test("the map of places outdoors asks the server, not the phone", async ({
+  page,
+}) => {
+  const asked: string[] = [];
+  page.on("request", (request) => asked.push(request.url()));
+  await page.route("**/api/outdoors?*", (route) =>
+    route.fulfill({ headers: CORS, json: { places: [] } })
+  );
+  await openInApp(page, { path: "/stays/outdoors?at=50.00000,14.50000,10" });
+  await expect
+    .poll(() => asked.filter((url) => url.includes("/api/outdoors")).length)
+    .toBeGreaterThan(0);
+  for (const url of asked.filter((one) => one.includes("/api/outdoors"))) {
+    expect(new URL(url).origin).toBe(SITE);
+  }
+});
+
 test("nothing is for sale", async ({ page }) => {
   const asked: string[] = [];
   page.on("request", (request) => asked.push(request.url()));

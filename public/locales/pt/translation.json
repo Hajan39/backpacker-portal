@@ -332,7 +332,7 @@
         "twoYears": "2 anos",
         "untilTabClosed": "Até você fechar a aba"
       },
-      "note": "Só o Google Analytics usa cookies. O restante fica no armazenamento do seu navegador. Nossa hospedagem, a Vercel, pode definir um cookie técnico quando verifica se há robôs."
+      "note": "Só o Google Analytics usa cookies. O restante fica no armazenamento do seu navegador. Nossa hospedagem, a Hostinger, pode definir um cookie técnico quando verifica se há robôs."
     }
   },
   "error": {

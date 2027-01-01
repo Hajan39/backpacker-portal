@@ -332,7 +332,7 @@
         "twoYears": "2 Jahre",
         "untilTabClosed": "Bis du den Tab schließt"
       },
-      "note": "Nur Google Analytics verwendet Cookies. Alles andere liegt im Speicher deines Browsers. Unser Hoster Vercel kann ein technisches Cookie setzen, wenn er auf Bots prüft."
+      "note": "Nur Google Analytics verwendet Cookies. Alles andere liegt im Speicher deines Browsers. Unser Hoster Hostinger kann ein technisches Cookie setzen, wenn er auf Bots prüft."
     }
   },
   "error": {

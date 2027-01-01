@@ -38,6 +38,7 @@ let blocks: { until: string | null }[];
 let seen: object[];
 let prices: object[];
 let quoted: object[];
+let tries: number;
 let refusal: { status: number; message: string } | null;
 let session: Record<string, unknown>;
 let disputes: { status: string }[];
@@ -63,6 +64,12 @@ function answer(url: string, method: string): Response {
   }
   if (url.includes("/rest/v1/boost_prices")) {
     return reply(prices);
+  }
+  if (url.includes("/rpc/count_write")) {
+    tries -= 1;
+    return tries < 0
+      ? reply({ code: "PT429", message: "too_many_writes" }, 429)
+      : new Response(null, { status: 204 });
   }
   if (url.includes("/rpc/boost_quote")) {
     return reply(quoted);
@@ -93,6 +100,7 @@ beforeEach(() => {
   blocks = [];
   seen = [];
   refusal = null;
+  tries = 100;
   prices = [LISTING_PRICE];
   quoted = [QUOTE];
   disputes = [];
@@ -248,6 +256,31 @@ it("tells the member their price, with a code or without", async () => {
   expect(sentTo("buy_boost")).toBeNull();
   quoted = [];
   expect((await ask({ listing: LISTING, quote: true })).status).toBe(409);
+});
+
+it("tries no more codes once a member has guessed too often", async () => {
+  tries = 1;
+  await ask({ listing: LISTING, quote: true, code: "GUESS1" });
+  expect(sentTo("count_write")).toMatchObject({
+    p_writer: MEMBER,
+    p_action: "boost_code",
+  });
+  calls = [];
+  const quote = await ask({ listing: LISTING, quote: true, code: "START" });
+  expect(await quote.json()).toMatchObject({ code_ok: false, code_wait: true });
+  // Not even a right one is looked up, so nothing is learned.
+  expect(sentTo("boost_quote")).toMatchObject({ p_code: null });
+  const bought = await ask({
+    listing: LISTING,
+    agreed: true,
+    amount: 4950,
+    code: "START",
+  });
+  expect(bought.status).toBe(429);
+  expect(sentTo("buy_boost")).toBeNull();
+  // Without a code everything goes on.
+  const plain = await ask({ listing: LISTING, quote: true });
+  expect(await plain.json()).not.toHaveProperty("code_wait");
 });
 
 it("does not go to Stripe with what is free", async () => {

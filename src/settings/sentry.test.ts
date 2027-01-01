@@ -27,3 +27,9 @@ it("takes out whatever follows # in an address, at any depth", () => {
 it("leaves other texts alone", () => {
   expect(hideSecrets("button#save")).toBe("button#save");
 });
+
+it("does not say which part of the map was open", () => {
+  expect(hideSecrets("/stays/outdoors?at=50.8500,14.3000,12&water=true")).toBe(
+    "/stays/outdoors?at=&water=true"
+  );
+});

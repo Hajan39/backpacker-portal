@@ -6,6 +6,7 @@ const auth = vi.hoisted(() => ({
   resetPasswordForEmail: vi.fn(),
   resend: vi.fn(),
   updateUser: vi.fn(),
+  signInWithOAuth: vi.fn(),
 }));
 vi.mock("@/settings/supabase", () => ({ supabase: { auth } }));
 vi.mock("./captcha", () => ({ getCaptchaToken: () => Promise.resolve("tok") }));
@@ -59,4 +60,25 @@ it("tells Supabase the language for its e-mails", async () => {
     [{ data: { language: "de" } }],
     [{ data: { language: "en" } }],
   ]);
+});
+
+it("goes to Google through Supabase until our own way is set up", async () => {
+  expect(await authService.signInWithGoogle()).toMatchObject({ error: null });
+  expect(auth.signInWithOAuth).toHaveBeenCalledWith(
+    expect.objectContaining({ provider: "google" })
+  );
+});
+
+it("leaves Google to the phone in the app, also with our own way set up", async () => {
+  vi.resetModules();
+  vi.stubEnv("MODE", "app");
+  vi.stubEnv("VITE_GOOGLE_CLIENT_ID", "id.apps.googleusercontent.com");
+  const inBrowser = vi.fn(() => Promise.resolve({ error: null }));
+  vi.doMock("@/app/google", () => ({ signInWithGoogleInBrowser: inBrowser }));
+  const { authService: inApp } = await import("./auth-service");
+  await inApp.signInWithGoogle();
+  expect(inBrowser).toHaveBeenCalledOnce();
+  // Our own way would have left a nonce behind.
+  expect(sessionStorage.getItem("google-sign-in-nonce")).toBeNull();
+  vi.unstubAllEnvs();
 });

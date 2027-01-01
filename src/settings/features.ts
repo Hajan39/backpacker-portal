@@ -44,6 +44,10 @@ type Feature = {
   path: string;
   area: AreaId;
   icon: LucideIcon;
+  /** Another list of the same part, reached from the first one. */
+  second?: string;
+  /** The menus open the second list, while it has more to show. */
+  opensSecond?: boolean;
   /** False until its pages exist. */
   ready: boolean;
 };
@@ -58,7 +62,16 @@ export const FEATURES: Feature[] = [
   },
   { id: "nearby", path: "/nearby", area: "trips", icon: MapPin, ready: true },
   { id: "rides", path: "/rides", area: "trips", icon: Users, ready: true },
-  { id: "stays", path: "/stays", area: "trips", icon: Bed, ready: true },
+  {
+    id: "stays",
+    path: "/stays",
+    second: "/stays/outdoors",
+    // The map has places everywhere. Few people offer a bed so far.
+    opensSecond: true,
+    area: "trips",
+    icon: Bed,
+    ready: true,
+  },
   {
     id: "rentals",
     path: "/marketplace/rentals",
@@ -120,6 +133,12 @@ const disabled = new Set(
     .split(",")
     .map((id: string) => id.trim())
 );
+
+/** Where the menus lead for a feature. */
+export function startOf(id: FeatureId): string {
+  const feature = FEATURES.find((known) => known.id === id);
+  return (feature?.opensSecond && feature.second) || feature?.path || "/";
+}
 
 export const enabledFeatures = (): Feature[] =>
   FEATURES.filter(({ id, ready }) => ready && !disabled.has(id));

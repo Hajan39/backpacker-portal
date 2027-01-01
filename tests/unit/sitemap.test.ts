@@ -2,7 +2,13 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import handler from "../../api/sitemap";
 
-const row = { id: "abc", slug: "farm", updated_at: "2026-12-20T00:00:00Z" };
+const row = {
+  id: "abc",
+  slug: "farm",
+  updated_at: "2026-12-20T00:00:00Z",
+  // Long enough for a place outdoors to be worth finding.
+  note: "A flat meadow above the village. ".repeat(4),
+};
 const fetchMock = vi.fn();
 let empty: string[] = [];
 
@@ -34,6 +40,7 @@ it("names every part that holds something, and Vercel serves each", async () => 
   const names = await named();
   expect(names).toContain("members");
   expect(names).toContain("listings");
+  expect(names).toContain("spots");
   const { rewrites } = JSON.parse(readFileSync("vercel.json", "utf8")) as {
     rewrites: { source: string }[];
   };

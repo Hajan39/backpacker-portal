@@ -43,6 +43,54 @@ In New Zealand and Australia a bed and food for work can make somebody an employ
 who needs a visa for work and at least the minimum wage. The page and the form say
 so and link the official rules (`RULES` in `src/components/stays/stay-parts.tsx`).
 
+## Sleeping outdoors
+
+`/stays/outdoors` is a map of campsites, places for a car or van, shelters, huts
+and hostels, and on request water, showers and toilets. It comes from
+OpenStreetMap and is not kept in our database. Members add places of their own.
+
+- `api/_outdoors.ts` asks the public Overpass server for whole squares of one
+  degree (water a quarter). `api/newsletter.ts` answers `/api/outdoors` with it,
+  because the number of functions is limited. A square is kept for a week, and
+  only one question runs at a time: the public server is shared and allows about
+  10,000 a day. A visitor may ask for 30 squares a minute.
+- Overpass learns the square and the address of our server, nothing about the
+  visitor. "Around me" uses the position only in the browser. It then stands in the
+  address of the page, which the statistics cut off.
+- A mark never means that sleeping is allowed. The page says so and links the
+  official rules (`RULES` in `src/components/outdoors/outdoor-place.tsx`). Do not
+  add a sentence about what a country allows.
+- A fact is shown only when somebody wrote it down. Silence is not a "no".
+- Pins never cover each other: where several would, one stays, a bed or a pitch
+  before a roof and a roof before a tap (`pinsFor`). The list under the map has
+  the nearest places whether they have a pin or not.
+- A web address is passed on only when it is a real `http` or `https` one. The
+  link is marked `nofollow`.
+- An empty list at `/stays` leads to this map.
+- The menus, the tabs and the home page open the map, not the list of beds:
+  `opensSecond` in `src/settings/features.ts`. Take the line away when enough
+  people offer a bed for the list to be the better start.
+
+### Added by members
+
+Members can put a place for a tent or a car, a shelter or water on the map.
+
+- Table `public.outdoor_spots`, rules in `private.guard_outdoor_spots`, tests in
+  `supabase/tests/outdoor-spots.test.sql`. The limits for the form are in
+  `src/services/outdoors/spot-form.ts`.
+- The point is exact, unlike the town of an offer. It is a place, not a home.
+- Everybody sees the places. Who added one, only members see, through `spot_author`.
+  Somebody the author blocked sees nothing.
+- Each says who allows it: `allowed` (official, or a sign says so), `asked` (the
+  owner agreed) or `unknown`. `free` is empty when nobody knows.
+- Ten a day and a hundred altogether for a member. They do not end by themselves.
+- Reports, hiding, blocking, the export and deleting an account work as for other
+  things, with the type `spot`.
+- Each has a page of its own, `/stays/outdoors/<id>`, with its text and position for
+  search engines. With a note under 100 characters (`NOTE_WORTH_FINDING`) it gets
+  `noindex` and is not in `/sitemap-spots.xml`. Places from OpenStreetMap get no
+  pages: copies by the thousand are what Google calls scaled content abuse.
+
 ## Not here yet
 
 Places for money. In the EU, platforms where guests book short stays have duties

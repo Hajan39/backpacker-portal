@@ -19,6 +19,7 @@ export const REPORT_TARGETS = [
   "experience",
   "story",
   "stay",
+  "spot",
 ] as const;
 export type ReportTarget = (typeof REPORT_TARGETS)[number];
 

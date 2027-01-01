@@ -17,6 +17,7 @@ export const CONTENT_NAMES: Record<ContentType, string> = {
   feedback: "Zpětná vazba",
   feedback_comment: "Komentáře u zpětné vazby",
   stay: "Ubytování",
+  spot: "Místa venku",
 };
 
 export const STATE_NAMES: Record<ContentState, string> = {

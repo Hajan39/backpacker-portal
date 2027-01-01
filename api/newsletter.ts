@@ -5,6 +5,7 @@ import { mailService, sendMail } from "./_mail.js";
 import { newsletterMail } from "./_mail-letters.js";
 import { mailTexts } from "./_mail-texts.js";
 import { notificationTexts } from "./_notification-texts.js";
+import { outdoors } from "./_outdoors.js";
 import { page } from "./_page.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 
@@ -22,8 +23,8 @@ export const config = {
  *   GET  ?token=…&lang=…       a page with a button; mail scanners follow links
  *   POST ?token=…&lang=…       the button
  *
- * It also answers for /api/boost, which has nothing to do with it: the hosting
- * plan allows twelve functions and all are taken.
+ * It also answers for /api/boost and /api/outdoors, which have nothing to do with
+ * it: the hosting plan allows twelve functions and all are taken.
  */
 
 const SITE = "https://www.backpackerportal.com";
@@ -138,8 +139,12 @@ const reply = (
 type Context = { waitUntil?: (work: Promise<unknown>) => void };
 
 async function handler(req: Request, context?: Context): Promise<Response> {
-  if (new URL(req.url).searchParams.get("do") === "boost") {
+  const other = new URL(req.url).searchParams.get("do");
+  if (other === "boost") {
     return boost(req);
+  }
+  if (other === "outdoors") {
+    return outdoors(req);
   }
   if (!["GET", "HEAD", "POST"].includes(req.method)) {
     return reply({ error: "Method not allowed" }, 405, {

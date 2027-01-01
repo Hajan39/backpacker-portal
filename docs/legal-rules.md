@@ -74,7 +74,7 @@ Write only what the code does. "Anonymous" is not true for data under a number.
 
 | Purpose | Data | Legal basis | Kept |
 | --- | --- | --- | --- |
-| Account and everything done with it | Profile, adverts, applications, messages, loans, rides, places to stay, trips | Contract | Until the account is deleted; records of loans, reports and moderation as in the policy |
+| Account and everything done with it | Profile, adverts, applications, messages, loans, rides, places to stay, places outside on the map, trips | Contract | Until the account is deleted; records of loans, reports and moderation as in the policy |
 | Job alerts | E-mail address, language, filters | Consent | Until unsubscribed, then the address only as a refusal |
 | Notifications of the browser | Address of the browser at its push service | Consent | Until switched off |
 | Notifications in the apps | Token of the app at Firebase, which hands iPhones over to Apple | Consent | Until switched off or signed out |
@@ -85,7 +85,7 @@ Write only what the code does. "Anonymous" is not true for data under a number.
 | Payments for promotion | Order, amount | Contract, legal duty | As tax law asks |
 | Backups | Encrypted copy of all of it | Legitimate interest | The last three |
 
-Processors: Supabase, Vercel, Hostinger for backups, Resend, Sentry, Google, and
+Processors: Supabase, Hostinger for the site and its backups, Resend, Sentry, Google, and
 Cloudflare and Stripe once they are switched on. The owner keeps the agreements with them (Article 28).
 
 ## Terms and marketplace

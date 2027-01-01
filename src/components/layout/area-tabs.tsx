@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useMainAreas } from "@/components/layout/main-areas";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { type AreaId, enabledFeatures } from "@/settings/features";
+import { type AreaId, enabledFeatures, startOf } from "@/settings/features";
 
 const FIRST = {
   jobs: { to: "/marketplace/jobs", icon: Briefcase, label: "nav.mobile.jobs" },
@@ -42,20 +42,22 @@ export function AreaTabs() {
   }
   const here = pathname.replace(LAST_SLASH, "").replace(LANGUAGE_OF_GUIDES, "");
   const first = FIRST[area.id];
+  const parts = enabledFeatures().filter((feature) => feature.area === area.id);
+  const shown = parts.find(({ second }) => second === here)?.path ?? here;
+  // `at` says which tab a page belongs to, `to` where the tab leads.
   const tabs = [
-    { to: first.to, Icon: first.icon, label: t(first.label) },
-    ...enabledFeatures()
-      .filter((feature) => feature.area === area.id)
-      .map(({ id, path, icon }) => ({
-        to: path,
-        Icon: icon,
-        label:
-          // Short words: three fit next to each other on a phone.
-          id === "rentals" ? t("listings.rental.rent") : t(`areaTabs.${id}`),
-      })),
+    { at: first.to, to: first.to, Icon: first.icon, label: t(first.label) },
+    ...parts.map(({ id, path, icon }) => ({
+      at: path,
+      to: startOf(id),
+      Icon: icon,
+      label:
+        // Short words: three fit next to each other on a phone.
+        id === "rentals" ? t("listings.rental.rent") : t(`areaTabs.${id}`),
+    })),
   ];
   // Only on the lists: a detail has its own way back.
-  if (tabs.length < 2 || !tabs.some(({ to }) => to === here)) {
+  if (tabs.length < 2 || !tabs.some(({ at }) => at === shown)) {
     return null;
   }
   return (
@@ -70,10 +72,10 @@ export function AreaTabs() {
           tabs.length % 3 === 0 ? "grid-cols-3" : "grid-cols-2"
         )}
       >
-        {tabs.map(({ to, Icon, label }) => {
-          const current = to === here;
+        {tabs.map(({ at, to, Icon, label }) => {
+          const current = at === shown;
           return (
-            <li key={to}>
+            <li key={at}>
               <Button
                 asChild
                 className="h-auto w-full gap-1 whitespace-normal px-1 leading-tight max-sm:flex-col max-sm:gap-0.5 max-sm:py-1 max-sm:text-xs sm:gap-1.5 sm:px-3"

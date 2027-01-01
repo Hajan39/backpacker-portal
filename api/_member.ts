@@ -1,6 +1,10 @@
 /**
- * Who is asking, for functions that act with the key of the server. A blocked
- * account is nobody here.
+ * Who is asking, for functions that act with the key of the server. This is the
+ * only place that reads the token of a caller.
+ *
+ *   memberOf   a member who may act; a blocked account is nobody
+ *   signedIn   whoever is signed in, blocked or not
+ *   tokenOf    the token itself, to ask the database as the caller
  */
 const TIMEOUT_MS = 15_000;
 const BEARER_RE = /^Bearer\s+(\S+)$/i;
@@ -43,10 +47,12 @@ function levelOf(token: string): unknown {
   }
 }
 
-export async function memberOf(
-  req: Request
-): Promise<{ id: string; admin: boolean } | null> {
-  const token = req.headers.get("authorization")?.match(BEARER_RE)?.[1];
+export const tokenOf = (req: Request): string | null =>
+  req.headers.get("authorization")?.match(BEARER_RE)?.[1] ?? null;
+
+/** Only where a blocked account has to get through, as when it writes to us. */
+export async function signedIn(req: Request) {
+  const token = tokenOf(req);
   if (!token) {
     return null;
   }
@@ -56,9 +62,17 @@ export async function memberOf(
   const { id, factors = [] } = res.ok
     ? ((await res.json()) as { id?: string; factors?: { status: string }[] })
     : {};
-  if (!(id && UUID_RE.test(id))) {
+  return id && UUID_RE.test(id) ? { id, token, factors } : null;
+}
+
+export async function memberOf(
+  req: Request
+): Promise<{ id: string; admin: boolean } | null> {
+  const caller = await signedIn(req);
+  if (!caller) {
     return null;
   }
+  const { id, token, factors } = caller;
   const [[user], blocks] = await Promise.all([
     rows<{ role: string }>(`users?id=eq.${id}&deleted_at=is.null&select=role`),
     // The key of the server passes the rules of the database, so ask here.

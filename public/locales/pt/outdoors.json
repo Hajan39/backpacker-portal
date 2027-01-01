@@ -1,0 +1,92 @@
+{
+  "title": "Dormir ao ar livre ou no carro",
+  "subtitle": "Parques de campismo, lugares para carro ou carrinha, abrigos, refúgios e hostels num mapa, com a posição exata.",
+  "switchBeds": "Com pessoas",
+  "switchOut": "Ao ar livre",
+  "place": "Cidade ou zona",
+  "search": "Procurar",
+  "notFound": "Este lugar não foi encontrado. Tenta outro nome.",
+  "near": "À minha volta",
+  "water": "Água e duches",
+  "kinds": {
+    "tent": "Tenda",
+    "vehicle": "Carro ou carrinha",
+    "shelter": "Abrigo",
+    "hut": "Refúgio",
+    "hostel": "Hostel",
+    "water": "Água potável",
+    "shower": "Duche",
+    "toilets": "Casas de banho"
+  },
+  "facts": {
+    "free": "Grátis",
+    "paid": "Pago",
+    "water": "Água potável",
+    "shower": "Duche",
+    "toilets": "Casas de banho",
+    "vehicle": "Aceita carros ou carrinhas"
+  },
+  "zoom": "Aproxima o mapa para ver os lugares.",
+  "zoomWater": "A água e os duches aparecem quando aproximas mais o mapa.",
+  "loading": "A procurar lugares…",
+  "empty": "Não há nada nesta parte do mapa. Move-o ou muda o filtro.",
+  "notAll": "Nem todos os lugares cabem aqui. Aproxima o mapa para ver os restantes.",
+  "nearest": "Mais perto",
+  "map": "Mapa de lugares para dormir",
+  "copy": "Copiar posição",
+  "copied": "Copiado",
+  "navigate": "Navegar",
+  "website": "Site",
+  "source": "Registo no OpenStreetMap",
+  "sourceNote": "Estes dados foram escritos por voluntários do OpenStreetMap. O lugar pode já estar diferente.",
+  "mayTitle": "Podes dormir aqui?",
+  "mayText": "Uma marca no mapa não significa que seja permitido dormir. Muitos países só o permitem em lugares assinalados, as áreas protegidas são mais rigorosas e para o carro há muitas vezes regras diferentes das da tenda. Alguns abrigos servem só para descansar ou para emergências. Confirma no local.",
+  "rules": "Regras oficiais",
+  "scotland": "Escócia",
+  "close": "Fechar",
+  "loadError": "Não foi possível carregar.",
+  "spot": {
+    "add": "Adicionar um lugar",
+    "edit": "Alterar o lugar",
+    "intro": "Adiciona só lugares onde qualquer pessoa pode parar. Nunca o jardim, o quintal ou a casa de alguém sem autorização.",
+    "kind": "O que há lá",
+    "name": "Nome",
+    "note": "O que convém saber",
+    "noteHint": "Como lá chegar, quanto espaço há, com que ter cuidado.",
+    "point": "Onde fica",
+    "pointHint": "Toca no mapa ou escreve as coordenadas.",
+    "here": "Estou lá",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "picker": "Mapa para marcar o lugar",
+    "access": "Quem o permite",
+    "accessOptions": {
+      "allowed": "É oficial ou há uma placa que o diz",
+      "asked": "O proprietário autorizou",
+      "unknown": "Não sei"
+    },
+    "price": "Preço",
+    "unknownPrice": "Não sei",
+    "publish": "Pôr no mapa",
+    "deleteTitle": "Eliminar este lugar?",
+    "by": "De um membro",
+    "missing": "Este lugar já não está no mapa.",
+    "signedOut": "Inicia sessão para adicionar um lugar.",
+    "dataNote": "Todos veem o lugar e a sua posição exata. Só os membros com sessão iniciada veem o teu nome.",
+    "errors": {
+      "spot_limit": "Já adicionaste cem lugares. Elimina um primeiro.",
+      "spot_daily": "Podes adicionar dez lugares por dia. Continua amanhã."
+    },
+    "problems": {
+      "name": "Escreve 3 a 80 caracteres.",
+      "note": "Escreve 10 a 1000 caracteres.",
+      "point": "Toca no mapa ou escreve os dois números, por exemplo 50.85312 e 14.30127."
+    },
+    "accessNote": {
+      "allowed": "Segundo o membro, é oficial ou uma placa permite-o.",
+      "asked": "Segundo o membro, o proprietário autorizou. Pergunta tu também.",
+      "unknown": "O membro não sabe se é permitido dormir aqui."
+    },
+    "around": "Mais lugares por perto"
+  }
+}

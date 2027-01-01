@@ -14,7 +14,7 @@ Not a legal opinion. Definitions:
 | Question | Answer | Why |
 | --- | --- | --- |
 | Tracking (Apple) | No | No advertising network, no advertising ID. Google Analytics is not in the app build. |
-| Shared with third parties (Google) | No | Supabase, Vercel, Resend, Sentry, Firebase and Cloudflare work for the operator. What a member publishes or sends to another member is their own action. |
+| Shared with third parties (Google) | No | Supabase, Hostinger, Resend, Sentry, Firebase and Cloudflare work for the operator. What a member publishes or sends to another member is their own action. |
 | Encrypted in transit | Yes | Only HTTPS; Android refuses plain HTTP. |
 | A way to ask for deletion | Yes | In the app: Settings, Delete account. On the web: `https://www.backpackerportal.com/me/settings`, after signing in. |
 | Purpose | App functionality, account management | Data of crashes: to find faults. |

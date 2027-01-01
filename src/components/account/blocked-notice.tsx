@@ -3,16 +3,20 @@ import { Link } from "@tanstack/react-router";
 import { Ban } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { useUser } from "@/contexts/user/user-context";
 import { getMyBlock } from "@/services/user/account-service";
 
 /** Why a blocked member cannot write. The database refuses, not this. */
 export function BlockedNotice() {
   const { t, i18n } = useTranslation();
   const { currentUser } = useAuth();
+  const { profile } = useUser();
   const { data: block } = useQuery({
     queryKey: ["my-block", currentUser?.id],
     queryFn: () => getMyBlock(currentUser?.id ?? ""),
-    enabled: Boolean(currentUser),
+    // The block of a deleted account moves to the new one with its profile. An
+    // earlier answer would say "not blocked" and be kept.
+    enabled: Boolean(currentUser && profile),
     staleTime: 5 * 60 * 1000,
   });
   if (!(currentUser && block)) {

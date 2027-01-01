@@ -332,7 +332,7 @@
         "twoYears": "2 años",
         "untilTabClosed": "Hasta que cierres la pestaña"
       },
-      "note": "Solo Google Analytics usa cookies. El resto se guarda en el almacenamiento de tu navegador. Nuestro alojamiento, Vercel, puede instalar una cookie técnica cuando comprueba si hay robots."
+      "note": "Solo Google Analytics usa cookies. El resto se guarda en el almacenamiento de tu navegador. Nuestro alojamiento, Hostinger, puede instalar una cookie técnica cuando comprueba si hay robots."
     }
   },
   "error": {
@@ -1242,6 +1242,7 @@
         "examples": {
           "stays": "La ciudad y las fechas de una estancia, con tu nota. Las ven quienes tienen allí una estancia que coincide, nunca tu posición exacta.",
           "places": "El alojamiento que ofreces: la ciudad, fotos, qué ofreces y a cambio de qué. La oferta la puede ver cualquiera; tu nombre, solo los miembros con sesión iniciada. La ubicación guardada en una foto se elimina antes de subirla. Termina a los 90 días como máximo si no la guardas de nuevo, y puedes eliminarla cuando quieras.",
+          "spots": "Los sitios al aire libre que añades al mapa: el nombre, una descripción, la posición exacta, quién permite dormir allí y si es gratis. Los puede ver cualquiera; tu nombre, solo los miembros con sesión iniciada. Se quedan hasta que los elimines o elimines tu cuenta.",
           "rides": "Los viajes que ofreces y los asientos que pides. Los próximos viajes los ven los miembros con sesión iniciada; las solicitudes, solo quien conduce.",
           "reviews": "Opiniones sobre empleadores. Se publican tras aprobarse y sin tu nombre, salvo que elijas mostrarlo.",
           "alerts": "Tus búsquedas guardadas de cosas, trabajos, viajes y alojamiento. Solo las ves tú.",
@@ -1342,7 +1343,7 @@
         "data": "Lo que introduces en el sitio, dirección IP",
         "purpose": "Base de datos, acceso, archivos y funcionamiento del sitio",
         "safeguards": "Condiciones de tratamiento de datos, conexión cifrada",
-        "title": "Supabase y Vercel"
+        "title": "Supabase y Hostinger"
       },
       "table": {
         "data": "Datos compartidos",

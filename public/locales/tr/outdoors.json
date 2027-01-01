@@ -1,0 +1,92 @@
+{
+  "title": "Açık havada veya arabada uyumak",
+  "subtitle": "Kamp alanları, araba ve karavan yerleri, barınaklar, dağ evleri ve hosteller, tam konumlarıyla haritada.",
+  "switchBeds": "İnsanların yanında",
+  "switchOut": "Açık havada",
+  "place": "Şehir veya bölge",
+  "search": "Bul",
+  "notFound": "Bu yer bulunamadı. Başka bir ad dene.",
+  "near": "Çevremde",
+  "water": "Su ve duş",
+  "kinds": {
+    "tent": "Çadır",
+    "vehicle": "Araba veya karavan",
+    "shelter": "Barınak",
+    "hut": "Dağ evi",
+    "hostel": "Hostel",
+    "water": "İçme suyu",
+    "shower": "Duş",
+    "toilets": "Tuvalet"
+  },
+  "facts": {
+    "free": "Ücretsiz",
+    "paid": "Ücretli",
+    "water": "İçme suyu",
+    "shower": "Duş",
+    "toilets": "Tuvalet",
+    "vehicle": "Araba veya karavan da olur"
+  },
+  "zoom": "Yerleri görmek için haritayı yakınlaştır.",
+  "zoomWater": "Su ve duşlar haritayı daha da yakınlaştırınca görünür.",
+  "loading": "Yerler aranıyor…",
+  "empty": "Haritanın bu bölümünde bir şey yok. Haritayı kaydır veya filtreyi değiştir.",
+  "notAll": "Bütün yerler buraya sığmıyor. Kalanı görmek için yakınlaştır.",
+  "nearest": "En yakın",
+  "map": "Uyunacak yerlerin haritası",
+  "copy": "Konumu kopyala",
+  "copied": "Kopyalandı",
+  "navigate": "Yol tarifi",
+  "website": "Web sitesi",
+  "source": "OpenStreetMap kaydı",
+  "sourceNote": "Bu bilgileri OpenStreetMap gönüllüleri yazdı. Yer şimdi farklı olabilir.",
+  "mayTitle": "Burada uyuyabilir misin?",
+  "mayText": "Haritadaki işaret, uyumaya izin verildiği anlamına gelmez. Birçok ülke buna yalnızca belirlenmiş yerlerde izin verir, koruma alanları daha katıdır ve araba için kurallar çoğu zaman çadırdan farklıdır. Bazı barınaklar yalnızca mola veya acil durum içindir. Yerinde kontrol et.",
+  "rules": "Resmî kurallar",
+  "scotland": "İskoçya",
+  "close": "Kapat",
+  "loadError": "Yüklenemedi.",
+  "spot": {
+    "add": "Yer ekle",
+    "edit": "Yeri değiştir",
+    "intro": "Yalnızca bir yabancının da durabileceği yerleri ekle. Sahibinin izni olmadan kimsenin bahçesini, avlusunu veya evini ekleme.",
+    "kind": "Orada ne var",
+    "name": "Ad",
+    "note": "Bilinmesi gerekenler",
+    "noteHint": "Nasıl gidilir, ne kadar yer var, nelere dikkat etmeli.",
+    "point": "Nerede",
+    "pointHint": "Haritaya dokun veya koordinatları yaz.",
+    "here": "Şu an oradayım",
+    "lat": "Enlem",
+    "lng": "Boylam",
+    "picker": "Yeri işaretleme haritası",
+    "access": "Kim izin veriyor",
+    "accessOptions": {
+      "allowed": "Resmî bir yer veya tabelada yazıyor",
+      "asked": "Sahibi kabul etti",
+      "unknown": "Bilmiyorum"
+    },
+    "price": "Fiyat",
+    "unknownPrice": "Bilmiyorum",
+    "publish": "Haritaya ekle",
+    "deleteTitle": "Bu yer silinsin mi?",
+    "by": "Bir üye ekledi",
+    "missing": "Bu yer artık haritada değil.",
+    "signedOut": "Yer eklemek için giriş yap.",
+    "dataNote": "Yeri ve tam konumunu herkes görür. Adını yalnızca giriş yapmış üyeler görür.",
+    "errors": {
+      "spot_limit": "Yüz yer ekledin. Önce birini sil.",
+      "spot_daily": "Günde on yer ekleyebilirsin. Lütfen yarın devam et."
+    },
+    "problems": {
+      "name": "3 ile 80 karakter arasında yaz.",
+      "note": "10 ile 1.000 karakter arasında yaz.",
+      "point": "Haritaya dokun veya iki sayıyı da yaz, örneğin 50.85312 ve 14.30127."
+    },
+    "accessNote": {
+      "allowed": "Üyeye göre burası resmî veya bir tabela izin veriyor.",
+      "asked": "Üyeye göre sahibi kabul etti. Sen de sor.",
+      "unknown": "Üye burada uyumanın serbest olup olmadığını bilmiyor."
+    },
+    "around": "Yakındaki diğer yerler"
+  }
+}

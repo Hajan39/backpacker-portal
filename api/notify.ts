@@ -5,6 +5,7 @@ import { type Mail, mailService, sendMails } from "./_mail.js";
 import { mailDocument, mailLink } from "./_mail-design.js";
 import { fill, mailTexts } from "./_mail-texts.js";
 import { type MatchPreview, matchBody } from "./_match-preview.js";
+import { memberOf } from "./_member.js";
 import type { Texts } from "./_notification-texts.js";
 import { sendPush, type Vapid } from "./_push.js";
 import {
@@ -34,7 +35,6 @@ const TIMEOUT_MS = 15_000;
 const LOTS_MS = 10_000;
 // Lets somebody who has the conversation open read the message first.
 const HEAD_START_MS = 4000;
-const BEARER_RE = /^Bearer\s+(\S+)$/i;
 const LINE_BREAKS = /[\r\n]+/g;
 
 export type Notification = {
@@ -111,19 +111,6 @@ async function database(
     throw new Error(`Supabase HTTP ${response.status} for ${path}`);
   }
   return response;
-}
-
-/** Id of the signed-in caller, or null. */
-async function callerId(req: Request, env: Env): Promise<string | null> {
-  const token = req.headers.get("authorization")?.match(BEARER_RE)?.[1];
-  if (!token) {
-    return null;
-  }
-  const response = await fetch(`${env.supabaseUrl}/auth/v1/user`, {
-    headers: { apikey: env.serviceRoleKey, Authorization: `Bearer ${token}` },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  return response.ok ? ((await response.json()) as { id: string }).id : null;
 }
 
 export function notificationText(
@@ -299,12 +286,12 @@ async function handler(req: Request): Promise<Response> {
 
   try {
     if (!fromCron) {
-      const caller = await callerId(req, env);
+      const caller = await memberOf(req);
       if (!caller) {
         return json({ error: "Unauthorized" }, 401);
       }
       cleanupStore();
-      const { allowed, retryAfter } = checkRateLimit(caller, "notify");
+      const { allowed, retryAfter } = checkRateLimit(caller.id, "notify");
       if (!allowed) {
         return new Response(JSON.stringify({ error: "Too many requests" }), {
           status: 429,

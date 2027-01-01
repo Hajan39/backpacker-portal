@@ -9,6 +9,7 @@ import { FilterSelect } from "@/components/common/filter-select";
 import { LoadFailed } from "@/components/common/load-failed";
 import { PageLayout } from "@/components/common/page-layout";
 import { requestAuth } from "@/components/layout/auth-events";
+import { StaySwitch } from "@/components/outdoors/stay-switch";
 import { SEOHead } from "@/components/seo/seo-head";
 import { StayCard } from "@/components/stays/stay-parts";
 import { Button } from "@/components/ui/button";
@@ -52,7 +53,7 @@ function MyStays({ userId }: { userId: string }) {
 }
 
 export const StaysPage: React.FC = () => {
-  const { t, i18n } = useTranslation("stays");
+  const { t, i18n } = useTranslation(["stays", "outdoors"]);
   const { currentUser } = useAuth();
   const search: StaySearch = useSearch({ from: "/stays/" });
   const navigate = useNavigate({ from: "/stays/" });
@@ -94,6 +95,7 @@ export const StaysPage: React.FC = () => {
         noIndex={Boolean(search.kind || search.country || search.town)}
         title={t("title")}
       />
+      <StaySwitch />
       <p className="mb-4 max-w-2xl text-foreground">{t("subtitle")}</p>
       <div className="mb-6 grid grid-cols-2 items-end gap-3 lg:grid-cols-3 max-sm:[&>*:first-child]:col-span-2">
         <FilterInput
@@ -136,6 +138,10 @@ export const StaysPage: React.FC = () => {
       )}
       {data?.length === 0 && (
         <EmptyState
+          action={{
+            label: t("outdoors:title"),
+            onClick: () => void navigate({ to: "/stays/outdoors" }),
+          }}
           description={t("noneHint")}
           icon={Bed}
           title={t("noneFound")}

@@ -178,6 +178,9 @@ type Functions = {
   stay_host: {
     Returns: { member_id: string; name: string; picture: string | null }[];
   };
+  spot_author: {
+    Returns: { member_id: string; name: string; picture: string | null }[];
+  };
   ride_people: {
     Returns: {
       member_id: string;

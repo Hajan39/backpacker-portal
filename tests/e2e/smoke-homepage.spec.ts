@@ -16,7 +16,7 @@ test("the home page leads to every part of the portal", async ({ page }) => {
   expect(addresses).toEqual([
     ...["/marketplace/jobs", "/employers", "/me/watches"],
     ...["/marketplace/listings", "/marketplace/rentals", "/tools/car-sale"],
-    ...["/travel", "/nearby", "/rides", "/stays", "/travel-logs", "/safety"],
+    ...["/travel", "/nearby", "/rides", "/stays/outdoors", "/travel-logs", "/safety"],
     ...["/guides", "/questions", "/tools/budget", "/tools/checklist"],
   ]);
 });
@@ -24,7 +24,7 @@ test("the home page leads to every part of the portal", async ({ page }) => {
 for (const [address, tab, links] of [
   ["/marketplace/jobs", "Jobs", ["/employers", "/me/watches"]],
   ["/marketplace/listings", "Market", ["/marketplace/rentals", "/tools/car-sale"]],
-  ["/travel", "Trips", ["/nearby", "/rides", "/stays", "/travel-logs", "/safety"]],
+  ["/travel", "Trips", ["/nearby", "/rides", "/stays/outdoors", "/travel-logs", "/safety"]],
   ["/guides", "Guides", ["/questions", "/tools/budget", "/tools/checklist"]],
 ] as const) {
   test(`${tab} lead to what belongs to them`, async ({ page }) => {
@@ -163,4 +163,44 @@ test("the home page shows what members wrote, once there is enough", async ({
   await expect(
     page.getByRole("heading", { name: "Tipy od cestovatelů" })
   ).toBeInViewport();
+});
+
+for (const [width, opener] of [
+  [390, "Menu"],
+  [1280, "More"],
+] as const) {
+  test(`the menu leads to places to stay at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.route("**/tile.openstreetmap.org/**", (route) => route.abort());
+    await page.goto("/");
+    const header = page.locator("header");
+    await header.getByRole("button", { name: opener, exact: true }).click();
+    await page
+      .getByRole("dialog")
+      .getByRole("link", { name: "Places to stay" })
+      .click();
+    // The map: it has places everywhere, the list of beds is short so far.
+    await expect(page).toHaveURL(/\/stays\/outdoors$/);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+}
+
+test("a script put into the page does not run", async ({ page }) => {
+  await page.goto("/");
+  const ran = await page.evaluate(async () => {
+    const found: string[] = [];
+    Object.assign(window, { found });
+    const script = document.createElement("script");
+    script.textContent = 'window.found.push("script")';
+    document.body.append(script);
+    const holder = document.createElement("div");
+    holder.innerHTML = `<img alt="" src="/missing.png" onerror="window.found.push('handler')">`;
+    const failed = new Promise((done) =>
+      holder.querySelector("img")?.addEventListener("error", done)
+    );
+    document.body.append(holder);
+    await failed;
+    return found;
+  });
+  expect(ran).toEqual([]);
 });

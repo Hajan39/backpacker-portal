@@ -94,7 +94,7 @@ export function Checkout({
   onPayment,
   free,
 }: CheckoutProps) {
-  const { t: read, i18n } = useTranslation("boost");
+  const { t: read, i18n } = useTranslation(["boost", "trips"]);
   const t = (key: string, values?: object): string =>
     read(
       kind === "job" && OF_JOB.includes(key)
@@ -140,6 +140,7 @@ export function Checkout({
     onError: () => quoted.refetch(),
   });
 
+  const codeProblem = offer?.code_wait ? read("trips:limit") : t("bad_code");
   const state = hasPaidPromotion ? stateText(newest, back) : null;
   const refusal = pay.isError ? pay.error.message : null;
 
@@ -213,7 +214,7 @@ export function Checkout({
               {offer.codes && (
                 <CodeField
                   onUse={setCode}
-                  problem={code && !offer.code_ok ? t("bad_code") : undefined}
+                  problem={code && !offer.code_ok ? codeProblem : undefined}
                 />
               )}
               <h3 className="font-semibold text-lg">{t("terms.title")}</h3>

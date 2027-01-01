@@ -81,17 +81,17 @@ can download them. A name that ends in `-without-backend` was built without
 
 | Name | What it is | Without it |
 | --- | --- | --- |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | The same values as in Vercel | App without data, no upload |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | The same values as for the website | App without data, no upload |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Upload key | AAB is not signed |
 | `PLAY_SERVICE_ACCOUNT_JSON` | Service account with the right to release to testing | No upload to Google Play |
 | `GOOGLE_SERVICES_JSON` | `google-services.json` from Firebase | No push on Android |
 | `GOOGLE_SERVICE_INFO_PLIST` | `GoogleService-Info.plist` from Firebase | No push on iOS |
 | `APPLE_TEAM_ID`, `APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID`, `APPSTORE_PRIVATE_KEY` | Key of App Store Connect | No upload to TestFlight |
 
-Variables, not secret: `VITE_TURNSTILE_SITE_KEY`, `VITE_SENTRY_DSN` (the values from
-Vercel) and `PLAY_RELEASE_STATUS`.
+Variables, not secret: `VITE_TURNSTILE_SITE_KEY`, `VITE_SENTRY_DSN` (the values
+of the website) and `PLAY_RELEASE_STATUS`.
 
-### Variables in Vercel
+### Variables of the website in hPanel
 
 | Name | What it is |
 | --- | --- |
@@ -102,30 +102,21 @@ Vercel) and `PLAY_RELEASE_STATUS`.
 The last two are public. Without them the website does not publish the files that
 let links open in the app. Each needs a new deployment.
 
-## Bot protection of Vercel
+## Protection against robots at the host
 
-A call from the app does not come from a browser that visited the website, so Bot
-Protection can answer it with a challenge (HTTP 403). The app then says that the
-server refused it and to try again later. The crawlers of Google and Apple can be
-refused the two files for links in the same way. Rules under "Configure" run before
-the managed ones
-([order](https://vercel.com/docs/vercel-firewall/firewall-concepts),
-[bot management](https://vercel.com/docs/bot-management),
-[custom rules](https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules)).
-Bypass cannot be set in `vercel.json`. Two rules, both with the action **Bypass** and
-placed first:
+A call from the app does not come from a browser that visited the website, so a
+protection of the host can answer it with a page for people (HTTP 403). The app then
+says that the server refused it and to try again later. The crawlers of Google and
+Apple can be refused the two files for links in the same way.
 
-1. `App API`: Request Path is any of `/api/notify`, `/api/send-email`,
-   `/api/newsletter`, `/api/rental-photo` **and** Method is any of `POST`, `OPTIONS`
-   **and** Request Header `Origin` is any of `https://localhost`,
-   `capacitor://localhost`.
-2. `App links`: Request Path is any of `/.well-known/assetlinks.json`,
-   `/.well-known/apple-app-site-association`, `/app-check.html`, `/app-check.js`
-   **and** Method is any of `GET`, `HEAD`.
+Whether the protection of Hostinger does this was not tried. Before the release check
+from a phone that these get through, and allow them in hPanel if they do not:
 
-`Origin` in the first rule only makes it narrow. Anybody can write it, which is why
-the functions keep their own checks. How many rules the free plan allows was not
-verified.
+- `POST` and `OPTIONS` on `/api/notify`, `/api/send-email`, `/api/newsletter` and
+  `/api/rental-photo`, and `GET` on `/api/outdoors`, with the header `Origin`
+  `https://localhost` or `capacitor://localhost`;
+- `GET` and `HEAD` on `/.well-known/assetlinks.json`,
+  `/.well-known/apple-app-site-association`, `/app-check.html`, `/app-check.js`.
 
 ## New version
 
@@ -204,12 +195,13 @@ where this was written. Check those before you rely on them.
 ## Kroky pro provozovatele
 
 Nic z toho se nestane samo. Hodnoty klíčů nikam neposílejte, vložte je rovnou
-do GitHubu (Settings, Secrets and variables, Actions) nebo do Vercelu.
+do GitHubu (Settings, Secrets and variables, Actions) nebo do proměnných
+webu v hPanelu.
 
 ### A. Vyzkoušení na telefonu, zdarma
 
 1. Do GitHub Secrets vložte `VITE_SUPABASE_URL` a `VITE_SUPABASE_ANON_KEY`. Jsou to
-   stejné hodnoty jako ve Vercelu.
+   stejné hodnoty jako v proměnných webu v hPanelu.
 2. V GitHubu otevřete Actions, Mobile apps, poslední běh a zvolte Re-run all jobs.
 3. Stáhněte `android-apk`, rozbalte a nainstalujte na telefon s Androidem. Je to
    zkušební verze a pracuje s ostrými daty.
@@ -218,16 +210,15 @@ do GitHubu (Settings, Secrets and variables, Actions) nebo do Vercelu.
 ### B. Nasazení na web
 
 5. Rozhodněte o sloučení PR. Sloučením se spustí migrace
-   `20261231090000_push_in_the_apps.sql` na produkci a nasadí se web.
+   `20270101081000_push_in_the_apps.sql` na produkci a nasadí se web.
 6. V Supabase otevřete Authentication, URL Configuration a do Redirect URLs přidejte
    `com.backpackerportal.app://auth/callback`. Bez toho se v aplikaci nepřihlásíte
    přes Google.
-7. Ve Vercelu ve Firewallu přidejte dvě pravidla přesně podle části
-   [Bot protection of Vercel](#bot-protection-of-vercel), dejte je na první místo a
-   změnu zveřejněte.
+7. Ověřte z telefonu, že ochrana proti robotům na Hostingeru aplikaci pouští, podle části
+   [Protection against robots at the host](#protection-against-robots-at-the-host).
 8. Pokud používáte Turnstile, vložte v GitHubu do Variables
-   `VITE_TURNSTILE_SITE_KEY`. Pokud Sentry, tak i `VITE_SENTRY_DSN`. Hodnoty jsou ve
-   Vercelu.
+   `VITE_TURNSTILE_SITE_KEY`. Pokud Sentry, tak i `VITE_SENTRY_DSN`. Hodnoty jsou v
+   proměnných webu v hPanelu.
 
 ### C. Upozornění
 
@@ -239,7 +230,7 @@ do GitHubu (Settings, Secrets and variables, Actions) nebo do Vercelu.
     jako `GOOGLE_SERVICE_INFO_PLIST`.
 11. V Google Cloud u téhož projektu založte servisní účet s rolí Firebase Cloud
     Messaging API Admin, vytvořte k němu klíč JSON a celý jeho obsah vložte do
-    Vercelu jako `FCM_SERVICE_ACCOUNT`. Web znovu nasaďte.
+    proměnných webu v hPanelu jako `FCM_SERVICE_ACCOUNT`. Web znovu nasaďte.
 12. Pro iPhone vytvořte po kroku 18 v Apple Developer v části Keys klíč pro Apple
     Push Notifications a nahrajte ho do Firebase, Project settings, Cloud Messaging.
 
@@ -255,7 +246,7 @@ do GitHubu (Settings, Secrets and variables, Actions) nebo do Vercelu.
 15. V Play Console založte aplikaci. Spusťte workflow, stáhněte `android-aab-signed` a
     první verzi nahrajte ručně do Internal testing.
 16. V Play Console najděte otisk SHA-256 klíče, kterým podepisuje Google (App signing),
-    a vložte ho do Vercelu jako `ANDROID_CERT_SHA256`. Web znovu nasaďte.
+    a vložte ho do proměnných webu v hPanelu jako `ANDROID_CERT_SHA256`. Web znovu nasaďte.
 17. Pro další automatické nahrávání založte v Google Cloud servisní účet, v Play Console
     ho pozvěte v části Users and permissions s právem vydávat jen do testování a jeho
     klíč JSON vložte do GitHub Secrets jako `PLAY_SERVICE_ACCOUNT_JSON`. V Google Cloud
@@ -273,7 +264,7 @@ do GitHubu (Settings, Secrets and variables, Actions) nebo do Vercelu.
     neověřili. Do GitHub Secrets vložte `APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID`,
     `APPSTORE_PRIVATE_KEY` (obsah souboru `.p8`) a `APPLE_TEAM_ID` (deset znaků z části
     Membership).
-21. `APPLE_TEAM_ID` vložte také do Vercelu a web znovu nasaďte.
+21. `APPLE_TEAM_ID` vložte také do proměnných webu v hPanelu a web znovu nasaďte.
 
 ### F. Před zveřejněním
 

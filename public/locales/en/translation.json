@@ -277,7 +277,7 @@
         "twoYears": "2 years",
         "untilTabClosed": "Until you close the tab"
       },
-      "note": "Only Google Analytics uses cookies. The rest is kept in your browser's own storage. Our host, Vercel, may set a technical cookie when it checks for robots."
+      "note": "Only Google Analytics uses cookies. The rest is kept in your browser's own storage. Our host, Hostinger, may set a technical cookie when it checks for robots."
     },
     "hero": {
       "badge": "Cookies",
@@ -1240,6 +1240,7 @@
         "examples": {
           "stays": "The town and dates of a stay, with your note. Shown to members whose own stay there overlaps, never your exact position.",
           "places": "Places to stay you offer: the town, photos, what you offer and for what. Everybody can see the offer, only signed-in members see your name. The place saved in a photo is removed before it is uploaded. It ends after 90 days at most unless you save it again, and you can delete it at any time.",
+          "spots": "Places outdoors you add to the map: the name, a description, the exact position, who allows sleeping there and whether it is free. Everybody can see them, only signed-in members see your name. They stay until you delete them or your account.",
           "rides": "Rides you offer and seats you ask for. Upcoming rides are shown to signed-in members, requests only to the driver.",
           "reviews": "Reviews of employers. Published after approval, without your name unless you choose to show it.",
           "alerts": "What you search for: things, jobs, rides and places to stay. Only you see it.",
@@ -1351,7 +1352,7 @@
         "data": "What you enter on the site, IP address",
         "purpose": "Database, sign-in, files and running the site",
         "safeguards": "Terms on processing personal data, encrypted connection",
-        "title": "Supabase and Vercel"
+        "title": "Supabase and Hostinger"
       },
       "table": {
         "data": "Data Shared",

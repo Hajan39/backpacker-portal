@@ -21,6 +21,8 @@ Both are set in `/admin/boosts` and hold at once, without a deployment.
   both, for the first so many people and until a day. "The first 40 people for
   free" is 100 %, no code, 40 people.
 - One member uses one discount once. Discounts do not add up, the best one counts.
+- A member can try 20 codes an hour and 40 a day (`mayTryCode`). After that the
+  page shows the price without a discount and asks to try later.
 - What costs nothing starts at once, without Stripe. A payment cannot be less than
   15 CZK or 0.50 of another currency, because Stripe refuses it.
 - A free promotion has no payment to return, so it runs to its end. Hide the advert

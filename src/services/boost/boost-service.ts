@@ -17,6 +17,8 @@ export type BoostQuote = AvailableOffer & {
   percent: number;
   /** False when the code is not one this member can use. */
   code_ok: boolean;
+  /** Too many codes were tried, so this one was not looked up. */
+  code_wait?: boolean;
   /** Somebody who has a code can use it. */
   codes: boolean;
 };

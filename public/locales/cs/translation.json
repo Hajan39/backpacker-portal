@@ -277,7 +277,7 @@
         "twoYears": "2 roky",
         "untilTabClosed": "Do zavření karty"
       },
-      "note": "Cookies používá jen Google Analytics. Zbytek je v místním úložišti vašeho prohlížeče. Náš hosting Vercel může nastavit technickou cookie, když ověřuje, že nejste robot."
+      "note": "Cookies používá jen Google Analytics. Zbytek je v místním úložišti vašeho prohlížeče. Náš hosting Hostinger může nastavit technickou cookie, když ověřuje, že nejste robot."
     },
     "hero": {
       "badge": "Cookies",
@@ -1243,6 +1243,7 @@
         "examples": {
           "stays": "Město a termín pobytu s vaší poznámkou. Uvidí je členové, jejichž vlastní pobyt se tam s vaším překrývá, nikdy však vaši přesnou polohu.",
           "places": "Ubytování, které nabízíte: město, fotky, co nabízíte a za co. Nabídku uvidí každý, vaše jméno jen přihlášení členové. Poloha uložená ve fotce se před nahráním odstraní. Skončí nejpozději za 90 dní, pokud ji znovu neuložíte, a smazat ji můžete kdykoli.",
+          "spots": "Místa venku, která přidáte na mapu: název, popis, přesná poloha, kdo spaní dovoluje a jestli je zdarma. Uvidí je každý, vaše jméno jen přihlášení členové. Zůstávají, dokud je nesmažete vy nebo dokud nesmažete účet.",
           "rides": "Jízdy, které nabízíte, a místa, o která žádáte. Nadcházející jízdy vidí přihlášení členové, žádosti jen ten, kdo řídí.",
           "reviews": "Recenze zaměstnavatelů. Zveřejní se po schválení a bez vašeho jména, pokud si nezvolíte jinak.",
           "alerts": "Vaše uložená hledání věcí, práce, spolujízd a ubytování. Vidíte je jen vy.",
@@ -1354,7 +1355,7 @@
         "data": "Co na webu zadáte, IP adresa",
         "purpose": "Databáze, přihlašování, soubory a provoz webu",
         "safeguards": "Podmínky zpracování osobních údajů, šifrované spojení",
-        "title": "Supabase a Vercel"
+        "title": "Supabase a Hostinger"
       },
       "table": {
         "data": "Sdílená data",

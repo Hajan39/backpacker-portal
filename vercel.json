@@ -100,6 +100,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/auth/google",
+      "destination": "/app.html"
+    },
+    {
       "source": "/auth/reset-password",
       "destination": "/app.html"
     },
@@ -252,6 +256,18 @@
       "destination": "/app.html"
     },
     {
+      "source": "/stays/spot",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/stays/outdoors/:id",
+      "destination": "/api/render?type=spot&id=:id"
+    },
+    {
+      "source": "/stays/outdoors",
+      "destination": "/pages/stays-outdoors.html"
+    },
+    {
       "source": "/saved",
       "destination": "/app.html"
     },
@@ -270,6 +286,10 @@
     {
       "source": "/api/boost",
       "destination": "/api/newsletter?do=boost"
+    },
+    {
+      "source": "/api/outdoors",
+      "destination": "/api/newsletter?do=outdoors"
     },
     {
       "source": "/me/boost/job/:id",
@@ -420,7 +440,7 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/sitemap-:part(static|landing|jobs|listings|travel|employers|questions|members).xml",
+      "source": "/sitemap-:part(static|landing|jobs|listings|travel|employers|questions|members|spots).xml",
       "destination": "/api/sitemap?part=:part"
     },
     {
@@ -510,7 +530,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://ywxpegrotohnswhlhjyg.supabase.co https://*.sentry.io https://*.googletagmanager.com https://*.google-analytics.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://ywxpegrotohnswhlhjyg.supabase.co wss://ywxpegrotohnswhlhjyg.supabase.co https://*.sentry.io https://*.google-analytics.com https://*.googletagmanager.com https://nominatim.openstreetmap.org https://api.github.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
+          "value": "default-src 'self'; script-src 'self' 'sha256-0MmtCc+4pex9hsovAzlotrTAD9/GP1NUpG3UIVEzExk=' 'sha256-1hHAlvc5eZCY8m9GH86MKPb+g7Tk3BAyEH0ntmGTF+0=' 'sha256-5Qk/Hgd4oukj1GIc2I7m/uN/8tpCkBNQ36H3mTZF+1o=' 'sha256-FVL5qjHMYS1LjYM/nnDgC5XtWmjGSQTtYLN3tXCDp74=' 'sha256-pPZ1qa6j9oR4Sp6kZqm0aRBJsrtfBknjEaLGun4r+kI=' https://*.googletagmanager.com https://*.google-analytics.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://ywxpegrotohnswhlhjyg.supabase.co wss://ywxpegrotohnswhlhjyg.supabase.co https://*.sentry.io https://*.google-analytics.com https://*.googletagmanager.com https://nominatim.openstreetmap.org https://api.github.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
         },
         {
           "key": "Cache-Control",
@@ -564,7 +584,7 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
-      "source": "/stays/:stayId",
+      "source": "/stays/:stayId([0-9a-f-]+|new|spot)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
@@ -658,20 +678,6 @@
           "value": "application/json"
         }
       ]
-    }
-  ],
-  "crons": [
-    {
-      "path": "/api/health",
-      "schedule": "0 8 * * *"
-    },
-    {
-      "path": "/api/notify",
-      "schedule": "0 16 * * *"
-    },
-    {
-      "path": "/api/send-job-alerts",
-      "schedule": "0 9 * * 1"
     }
   ]
 }

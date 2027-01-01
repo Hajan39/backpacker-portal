@@ -42,6 +42,7 @@ const rows = (items: Row[]) =>
     .join("")}</ul>`;
 
 // The text is English: whoever reads the site in another language waits for it.
+/** Its hash is in vercel.json: a changed script needs a new one. */
 const ENGLISH_ONLY = `<script>try{/^en/.test(localStorage.getItem("i18nextLng")||navigator.language||"en")||document.getElementById("list").remove()}catch(e){}</script>`;
 
 /** Looks like the page of the app, which takes its place in a moment. */

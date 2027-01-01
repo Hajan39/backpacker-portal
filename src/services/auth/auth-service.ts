@@ -9,6 +9,7 @@ import { getStoredRef } from "@/services/referrals/referrals-service";
 import { phone, siteOrigin } from "@/settings/platform";
 import { supabase } from "@/settings/supabase";
 import { getCaptchaToken } from "./captcha";
+import { googleAddress } from "./google-sign-in";
 import { noteGoogleStart } from "./google-start";
 
 export const authService = {
@@ -63,12 +64,18 @@ export const authService = {
   /**
    * Sign in with Google OAuth
    */
-  async signInWithGoogle(): Promise<OAuthResponse> {
-    noteGoogleStart();
+  async signInWithGoogle(): Promise<Pick<OAuthResponse, "error">> {
     if (phone) {
+      noteGoogleStart();
       const { signInWithGoogleInBrowser } = await phone.google();
       return signInWithGoogleInBrowser();
     }
+    const address = await googleAddress();
+    if (address) {
+      window.location.assign(address);
+      return { error: null };
+    }
+    noteGoogleStart();
     const result = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {

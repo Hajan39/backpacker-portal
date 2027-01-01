@@ -24,6 +24,7 @@
     "api/_seo.ts",
     "api/_site.ts",
     "src/settings/page-titles.ts",
-    "src/settings/app-addresses.ts"
+    "src/settings/app-addresses.ts",
+    "src/types/outdoors.ts"
   ]
 }

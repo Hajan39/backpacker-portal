@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { SectionHeading } from "@/components/home/section-heading";
 import { useMainAreas } from "@/components/layout/main-areas";
-import { enabledFeatures } from "@/settings/features";
+import { enabledFeatures, startOf } from "@/settings/features";
 
 /** The four parts of the portal and what is inside each of them. */
 export function HomeAreas() {
@@ -55,7 +55,7 @@ export function HomeAreas() {
                     <Link
                       className="inline-flex min-h-11 items-center font-medium text-primary text-sm hover:underline"
                       // The registry lists only pages that exist.
-                      to={feature.path as "/"}
+                      to={startOf(feature.id) as "/"}
                     >
                       {t(`areaLinks.${feature.id}`)}
                     </Link>
