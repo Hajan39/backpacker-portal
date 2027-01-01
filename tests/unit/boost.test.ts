@@ -30,6 +30,7 @@ const QUOTE = {
   codes: true,
 };
 const SECRET = "whsec_for_this_test";
+const RESEND = "https://api.resend.com/";
 
 type Call = { url: string; body: string; headers: Headers };
 let calls: Call[];
@@ -98,7 +99,7 @@ function answer(url: string, method: string): Response {
   if (url.includes("/rest/v1/mail_texts")) {
     return reply([]);
   }
-  if (url.includes("api.resend.com")) {
+  if (url.startsWith(RESEND)) {
     return mailWorks ? reply({ data: [{}] }) : reply({ name: "down" }, 500);
   }
   if (url.includes("/v1/disputes")) {
@@ -509,7 +510,7 @@ it("lets a moderator compare the order of somebody else", async () => {
 
 const mails = () =>
   calls
-    .filter(({ url }) => url.includes("api.resend.com"))
+    .filter(({ url }) => url.startsWith(RESEND))
     .map(({ body }) => JSON.parse(body)[0]);
 
 it("confirms a paid order by e-mail, once, in the language of the buyer", async () => {
