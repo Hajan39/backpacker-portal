@@ -46,7 +46,8 @@
       "captchaFailed": "로봇이 아님을 확인하지 못했습니다. 다시 시도하거나 광고 차단기를 꺼 주세요.",
       "samePassword": "새 비밀번호는 현재 비밀번호와 달라야 해요.",
       "passwordNotChanged": "비밀번호를 변경하지 못했어요. 다시 시도해 주세요.",
-      "wrongCode": "코드가 맞지 않아요. 앱에 지금 표시된 코드를 입력해 주세요."
+      "wrongCode": "코드가 맞지 않아요. 앱에 지금 표시된 코드를 입력해 주세요.",
+      "codeExpired": "코드가 올바르지 않거나 더 이상 유효하지 않습니다."
     },
     "forgotPassword": "비밀번호를 잊었나요?",
     "forgotPasswordDescription": "이메일 주소를 입력하면 비밀번호 재설정 링크를 보내 드려요.",
@@ -91,7 +92,16 @@
     "resetPasswordTitle": "비밀번호 재설정",
     "togglePasswordVisibility": "비밀번호 표시",
     "verificationHint": "링크가 담긴 이메일을 보냈어요. 오지 않으면 스팸함을 확인해 주세요. 이미 계정이 있다면 로그인하거나 새 비밀번호를 설정해 주세요.",
-    "accountNote": "계정을 만들면 약관에 동의하게 돼요. 데이터는 계정을 운영하는 데 사용해요."
+    "accountNote": "계정을 만들면 약관에 동의하게 돼요. 데이터는 계정을 운영하는 데 사용해요.",
+    "code": {
+      "start": "이메일 코드로 로그인",
+      "title": "코드로 로그인",
+      "hint": "이메일로 코드를 보내 드립니다. 비밀번호는 필요 없습니다.",
+      "send": "코드 보내기",
+      "sent": "{{email}} 계정이 있으면 코드를 보냈습니다. 메일이 오지 않으면 스팸함을 확인하세요.",
+      "label": "이메일로 받은 코드",
+      "again": "새 코드 보내기"
+    }
   },
   "brand": {
     "name": "Backpacker Portal"

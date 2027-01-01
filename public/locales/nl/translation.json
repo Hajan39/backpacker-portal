@@ -46,7 +46,8 @@
       "captchaFailed": "We konden niet controleren dat je geen robot bent. Probeer het opnieuw of zet je adblocker uit.",
       "samePassword": "Het nieuwe wachtwoord moet anders zijn dan het huidige.",
       "passwordNotChanged": "Het wachtwoord kon niet worden gewijzigd. Probeer het opnieuw.",
-      "wrongCode": "De code klopt niet. Vul de code in die de app nu toont."
+      "wrongCode": "De code klopt niet. Vul de code in die de app nu toont.",
+      "codeExpired": "De code klopt niet of werkt niet meer."
     },
     "forgotPassword": "Wachtwoord vergeten?",
     "forgotPasswordDescription": "Vul je e-mailadres in en we sturen je een link om je wachtwoord opnieuw in te stellen.",
@@ -91,7 +92,16 @@
     "resetPasswordTitle": "Wachtwoord resetten",
     "togglePasswordVisibility": "Wachtwoord tonen",
     "verificationHint": "We hebben je een e-mail met een link gestuurd. Komt er niets aan, kijk dan in je spammap. Heb je al een account, log dan in of kies een nieuw wachtwoord.",
-    "accountNote": "Met een account ga je akkoord met de voorwaarden. We gebruiken je gegevens om het account te beheren."
+    "accountNote": "Met een account ga je akkoord met de voorwaarden. We gebruiken je gegevens om het account te beheren.",
+    "code": {
+      "start": "Inloggen met een code per e-mail",
+      "title": "Inloggen met een code",
+      "hint": "We sturen je een code per e-mail. Je hebt geen wachtwoord nodig.",
+      "send": "Code sturen",
+      "sent": "Als er een account is voor {{email}}, hebben we er een code naartoe gestuurd. Komt er niets aan, kijk dan in je spammap.",
+      "label": "Code uit de e-mail",
+      "again": "Nieuwe code sturen"
+    }
   },
   "brand": {
     "name": "Backpacker Portal"

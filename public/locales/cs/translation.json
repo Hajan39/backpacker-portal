@@ -46,7 +46,8 @@
       "captchaFailed": "Nepodařilo se ověřit, že nejste robot. Zkuste to znovu, případně vypněte blokování reklam.",
       "samePassword": "Nové heslo musí být jiné než to současné.",
       "passwordNotChanged": "Heslo se nepodařilo změnit. Zkuste to prosím znovu.",
-      "wrongCode": "Kód nesouhlasí. Zadejte ten, který aplikace ukazuje teď."
+      "wrongCode": "Kód nesouhlasí. Zadejte ten, který aplikace ukazuje teď.",
+      "codeExpired": "Kód nesouhlasí nebo už neplatí."
     },
     "forgotPassword": "Zapomněli jste heslo?",
     "forgotPasswordDescription": "Zadejte svůj e-mail a pošleme vám odkaz pro obnovení hesla.",
@@ -91,7 +92,16 @@
     "resetPasswordTitle": "Obnovení hesla",
     "togglePasswordVisibility": "Zobrazit heslo",
     "verificationHint": "Poslali jsme vám e-mail s odkazem. Pokud nic nepřijde, podívejte se do spamu. Pokud už účet máte, přihlaste se nebo si zvolte nové heslo.",
-    "accountNote": "Založením účtu přijímáte podmínky. Vaše údaje používáme k vedení účtu."
+    "accountNote": "Založením účtu přijímáte podmínky. Vaše údaje používáme k vedení účtu.",
+    "code": {
+      "start": "Přihlásit se kódem z e-mailu",
+      "title": "Přihlášení kódem",
+      "hint": "Pošleme vám na e-mail kód. Heslo nepotřebujete.",
+      "send": "Poslat kód",
+      "sent": "Pokud k adrese {{email}} existuje účet, poslali jsme na ni kód. Když nic nepřijde, podívejte se do spamu.",
+      "label": "Kód z e-mailu",
+      "again": "Poslat nový kód"
+    }
   },
   "brand": {
     "name": "Backpacker Portal"

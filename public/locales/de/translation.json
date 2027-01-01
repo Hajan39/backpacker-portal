@@ -46,7 +46,8 @@
       "captchaFailed": "Wir konnten nicht prüfen, ob du ein Mensch bist. Versuche es erneut oder schalte deinen Werbeblocker aus.",
       "samePassword": "Das neue Passwort muss sich vom aktuellen unterscheiden.",
       "passwordNotChanged": "Das Passwort konnte nicht geändert werden. Bitte versuche es noch einmal.",
-      "wrongCode": "Der Code stimmt nicht. Gib den ein, den die App gerade anzeigt."
+      "wrongCode": "Der Code stimmt nicht. Gib den ein, den die App gerade anzeigt.",
+      "codeExpired": "Der Code stimmt nicht oder gilt nicht mehr."
     },
     "forgotPassword": "Passwort vergessen?",
     "forgotPasswordDescription": "Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum Zurücksetzen deines Passworts.",
@@ -91,7 +92,16 @@
     "resetPasswordTitle": "Passwort zurücksetzen",
     "togglePasswordVisibility": "Passwort anzeigen",
     "verificationHint": "Wir haben dir eine E-Mail mit einem Link geschickt. Kommt nichts an, sieh im Spam-Ordner nach. Wenn du schon ein Konto hast, melde dich an oder wähle ein neues Passwort.",
-    "accountNote": "Mit dem Konto nimmst du die Bedingungen an. Deine Daten nutzen wir, um das Konto zu führen."
+    "accountNote": "Mit dem Konto nimmst du die Bedingungen an. Deine Daten nutzen wir, um das Konto zu führen.",
+    "code": {
+      "start": "Mit Code aus E-Mail anmelden",
+      "title": "Anmelden mit Code",
+      "hint": "Wir schicken dir einen Code per E-Mail. Ein Passwort brauchst du nicht.",
+      "send": "Code senden",
+      "sent": "Wenn es zu {{email}} ein Konto gibt, haben wir einen Code dorthin geschickt. Kommt nichts an, sieh im Spam-Ordner nach.",
+      "label": "Code aus der E-Mail",
+      "again": "Neuen Code senden"
+    }
   },
   "brand": {
     "name": "Backpacker Portal"

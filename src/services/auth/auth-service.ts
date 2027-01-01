@@ -120,6 +120,34 @@ export const authService = {
   },
 
   /**
+   * Send a code to sign in. Nobody learns from it whether there is an account:
+   * the terms are accepted at registration, so the code makes none.
+   */
+  async sendSignInCode(email: string): Promise<{ error: AuthError | null }> {
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: {
+        captchaToken: await getCaptchaToken(),
+        shouldCreateUser: false,
+      },
+    });
+    return { error: error?.code === "otp_disabled" ? null : error };
+  },
+
+  /** Sign in with the code from that e-mail. It works once. */
+  async signInWithCode(
+    email: string,
+    token: string
+  ): Promise<{ error: AuthError | null }> {
+    const { error } = await supabase.auth.verifyOtp({
+      email,
+      token,
+      type: "email",
+    });
+    return { error };
+  },
+
+  /**
    * Update user password (for password reset flow)
    */
   async updatePassword(

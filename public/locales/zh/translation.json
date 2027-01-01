@@ -46,7 +46,8 @@
       "captchaFailed": "无法确认你不是机器人。请重试，或关闭广告拦截器。",
       "samePassword": "新密码必须与当前密码不同。",
       "passwordNotChanged": "无法更改密码，请重试。",
-      "wrongCode": "代码不正确。请输入应用当前显示的代码。"
+      "wrongCode": "代码不正确。请输入应用当前显示的代码。",
+      "codeExpired": "验证码不正确或已失效。"
     },
     "forgotPassword": "忘记密码？",
     "forgotPasswordDescription": "输入你的邮箱，我们会发送重置密码的链接。",
@@ -91,7 +92,16 @@
     "resetPasswordTitle": "重置密码",
     "togglePasswordVisibility": "显示密码",
     "verificationHint": "我们已向你发送一封带链接的邮件。如果没有收到，请查看垃圾邮件。如果你已有账号，请登录或设置新密码。",
-    "accountNote": "创建账户即表示你接受条款。我们使用你的数据来管理账户。"
+    "accountNote": "创建账户即表示你接受条款。我们使用你的数据来管理账户。",
+    "code": {
+      "start": "用邮件验证码登录",
+      "title": "验证码登录",
+      "hint": "我们会把验证码发到你的邮箱，无需密码。",
+      "send": "发送验证码",
+      "sent": "如果 {{email}} 有对应的账户，我们已向其发送验证码。如果没有收到，请查看垃圾邮件文件夹。",
+      "label": "邮件中的验证码",
+      "again": "重新发送验证码"
+    }
   },
   "brand": {
     "name": "Backpacker Portal"
