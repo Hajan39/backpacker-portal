@@ -21,6 +21,7 @@ import {
 import { type ReactNode, Suspense, useLayoutEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Notice } from "@/components/common/notice";
+import { ProfileQuestion } from "@/components/home/profile-question";
 import { StatusText } from "@/components/rentals/rental-ui";
 import { isOnSite } from "@/components/stays/stay-parts";
 import { Button } from "@/components/ui/button";
@@ -624,6 +625,7 @@ export function MemberBoard() {
     >
       <Suspense fallback={<Waiting />}>
         <Heading />
+        <ProfileQuestion />
         <Board />
       </Suspense>
     </div>

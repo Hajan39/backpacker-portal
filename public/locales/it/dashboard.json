@@ -22,5 +22,11 @@
     "ending": "La tua offerta di lavoro scade presto",
     "stayEnding": "La tua offerta di alloggio scade presto",
     "rate": "Valuta com'è andata"
+  },
+  "profile": {
+    "question": "Vuoi che altri backpacker ti trovino?",
+    "explain": "Chiunque, anche senza accedere, vedrà il tuo nome, la foto, la nazionalità, il luogo e quello che scrivi di te. Finché non decidi, nessun estraneo può aprire il tuo profilo. Vede nome e foto solo chi ha qualcosa in corso con te. Puoi cambiarlo nelle impostazioni.",
+    "show": "Mostra il mio profilo",
+    "hide": "Lascialo nascosto"
   }
 }

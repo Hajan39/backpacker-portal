@@ -70,7 +70,8 @@ export const signIn = async (browser: Browser, member: Member) =>
 export async function signInOn(
   page: Page,
   member: Member,
-  site = ""
+  site = "",
+  shown = true
 ): Promise<Page> {
   await page.goto(`${site}/`);
   await page.locator('header [data-auth="login"]').click();
@@ -82,6 +83,15 @@ export async function signInOn(
   await expect
     .poll(async () => (await member.db.rpc("get_my_profile")).data?.length ?? 0)
     .toBeGreaterThan(0);
+  // A new profile is hidden, and most flows are about members who can be found.
+  if (shown) {
+    const { error } = await member.db
+      .from("users")
+      .update({ is_visible_in_community: true })
+      .eq("id", member.id)
+      .is("is_visible_in_community", null);
+    expect(error).toBeNull();
+  }
   return page;
 }
 
@@ -143,7 +153,12 @@ export async function member(name: string): Promise<Member> {
   await must(
     created.db
       .from("users")
-      .insert({ id: created.id, email: created.email, name })
+      .insert({
+        id: created.id,
+        email: created.email,
+        name,
+        is_visible_in_community: true,
+      })
       .select("id")
   );
   return created;

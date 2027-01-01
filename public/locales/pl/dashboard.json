@@ -22,5 +22,11 @@
     "ending": "Twoja oferta pracy wkrótce wygaśnie",
     "stayEnding": "Twoja oferta noclegu wkrótce wygaśnie",
     "rate": "Oceń, jak poszło"
+  },
+  "profile": {
+    "question": "Czy inni backpackerzy mają Cię znaleźć?",
+    "explain": "Każdy, także bez logowania, zobaczy wtedy Twoje imię, zdjęcie, narodowość, miejsce i to, co o sobie napiszesz. Dopóki nie zdecydujesz, nikt obcy nie otworzy Twojego profilu. Imię i zdjęcie widzą tylko osoby, z którymi coś załatwiasz. Możesz to zmienić w ustawieniach.",
+    "show": "Pokaż mój profil",
+    "hide": "Zostaw ukryty"
   }
 }

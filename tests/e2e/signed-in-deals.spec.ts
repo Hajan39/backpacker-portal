@@ -9,7 +9,12 @@ async function newTrader(name: string): Promise<Member> {
   await must(
     member.db
       .from("users")
-      .insert({ id: member.id, email: member.email, name })
+      .insert({
+        id: member.id,
+        email: member.email,
+        name,
+        is_visible_in_community: true,
+      })
       .select("id")
   );
   return member;

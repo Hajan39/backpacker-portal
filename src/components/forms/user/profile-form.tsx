@@ -80,7 +80,7 @@ const LoadedProfileForm: React.FC<
       typedLanguage: "",
       typedInterest: "",
       travelExperience: profile?.travel_experience || "beginner",
-      isPublic: profile?.is_visible_in_community ?? true,
+      isPublic: profile?.is_visible_in_community ?? false,
       socialMedia: profile?.profile_data?.social_media || {},
       linksUnderStories: profile?.profile_data?.links_under_stories ?? false,
     },

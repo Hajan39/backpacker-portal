@@ -22,5 +22,11 @@
     "ending": "A sua oferta de trabalho expira em breve",
     "stayEnding": "A sua oferta de alojamento expira em breve",
     "rate": "Avalie como correu"
+  },
+  "profile": {
+    "question": "Quer que outros mochileiros encontrem você?",
+    "explain": "Qualquer pessoa, mesmo sem entrar na conta, verá seu nome, foto, nacionalidade, local e o que você escrever sobre si. Até você decidir, nenhum desconhecido pode abrir seu perfil. Só quem está tratando algo com você vê seu nome e sua foto. Você pode mudar isso nas configurações.",
+    "show": "Mostrar meu perfil",
+    "hide": "Deixar oculto"
   }
 }
