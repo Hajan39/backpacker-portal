@@ -634,6 +634,7 @@
         "frequency": "Fréquence",
         "location": "Lieu",
         "locationSalary": "Lieu et salaire",
+        "googleHint": "Si vous le remplissez, Google peut l’afficher dans sa recherche d’emploi.",
         "salaryAmount": "Montant du salaire",
         "tags": "Tags",
         "tagsHelp": "Ajoute des tags pertinents pour aider les autres à trouver ton offre",

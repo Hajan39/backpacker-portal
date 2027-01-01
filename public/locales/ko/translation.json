@@ -634,6 +634,7 @@
         "frequency": "급여 단위",
         "location": "근무지",
         "locationSalary": "근무지 및 급여",
+        "googleHint": "입력하면 Google 채용 검색에 표시될 수 있습니다.",
         "salaryAmount": "급여액",
         "tags": "태그",
         "tagsHelp": "다른 사람이 공고를 잘 찾을 수 있도록 관련 태그를 추가하세요",

@@ -634,6 +634,7 @@
         "frequency": "Frequência",
         "location": "Localização",
         "locationSalary": "Localização e salário",
+        "googleHint": "Se preencher, o Google pode mostrá-lo na pesquisa de empregos.",
         "salaryAmount": "Valor do salário",
         "tags": "Tags",
         "tagsHelp": "Adicione tags para ajudar outras pessoas a encontrar sua vaga",

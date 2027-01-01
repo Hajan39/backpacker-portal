@@ -634,6 +634,7 @@
         "frequency": "Kỳ trả lương",
         "location": "Địa điểm",
         "locationSalary": "Địa điểm và lương",
+        "googleHint": "Nếu bạn điền mục này, Google có thể hiển thị trong phần tìm việc.",
         "salaryAmount": "Mức lương",
         "tags": "Thẻ",
         "tagsHelp": "Thêm thẻ phù hợp để người khác dễ tìm thấy tin của bạn",

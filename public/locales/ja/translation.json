@@ -634,6 +634,7 @@
         "frequency": "支払い単位",
         "location": "勤務地",
         "locationSalary": "勤務地と給与",
+        "googleHint": "入力すると、Google の求人検索に表示されることがあります。",
         "salaryAmount": "給与額",
         "tags": "タグ",
         "tagsHelp": "求人が見つかりやすくなるように、関連するタグを追加してください",

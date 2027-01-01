@@ -634,6 +634,7 @@
         "frequency": "Frekvence",
         "location": "Místo",
         "locationSalary": "Místo a plat",
+        "googleHint": "Když to vyplníte, může to Google ukázat ve vyhledávání práce.",
         "salaryAmount": "Výše platu",
         "tags": "Štítky",
         "tagsHelp": "Podle štítků vaši nabídku práce ostatní snáz najdou",

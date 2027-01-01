@@ -287,7 +287,11 @@ export function JobForm({
                   onValueChange={(value) => field.handleChange(value)}
                   value={field.state.value ?? ""}
                 >
-                  <SelectTrigger className="w-full" id="job-employment_type">
+                  <SelectTrigger
+                    aria-describedby="job-employment_type-hint"
+                    className="w-full"
+                    id="job-employment_type"
+                  >
                     <SelectValue
                       placeholder={t(
                         "jobs.create.placeholders.employmentType",
@@ -303,6 +307,12 @@ export function JobForm({
                     ))}
                   </SelectContent>
                 </Select>
+                <p
+                  className="text-muted-foreground text-sm"
+                  id="job-employment_type-hint"
+                >
+                  {t("jobs.create.fields.googleHint")}
+                </p>
               </div>
             )}
           </form.AppField>
@@ -378,6 +388,9 @@ export function JobForm({
             )}
           </form.AppField>
         </div>
+        <p className="text-muted-foreground text-sm">
+          {t("jobs.create.fields.googleHint")}
+        </p>
         <form.AppField name="accommodation">
           {(field) => (
             <field.Checkbox
