@@ -1687,6 +1687,7 @@
     "report_resolved": "Zajęliśmy się Twoim zgłoszeniem. Dziękujemy.",
     "report_dismissed": "Sprawdziliśmy Twoje zgłoszenie i treść nie łamie zasad. Nie zgadzasz się? Napisz do nas.",
     "post_waiting": "Wpis czeka na zatwierdzenie",
+    "seo_report": "Wyszukiwarki w tym tygodniu, do załatwienia: {{total}}",
     "content_approved": "{{title}}: zatwierdzone i widoczne na stronie",
     "content_returned": "{{title}}: jeszcze nie opublikowaliśmy. Powód: {{reason}}"
   },

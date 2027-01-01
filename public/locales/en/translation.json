@@ -2085,6 +2085,7 @@
     "report_resolved": "We dealt with what you reported. Thank you.",
     "report_dismissed": "We looked at what you reported and it does not break the rules. Do you disagree? Write to us.",
     "post_waiting": "A post is waiting for approval",
+    "seo_report": "Search engines this week, to deal with: {{total}}",
     "content_approved": "{{title}} was approved and is on the site",
     "content_returned": "We did not publish {{title}} yet. Reason: {{reason}}"
   },

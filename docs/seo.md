@@ -114,6 +114,19 @@ The access has a pool, an account and a workflow of its own, and the account has
 rights to any data. In Cloud Shell run `bash google-setup.sh speed`, add both values as
 variables in GitHub and run Actions → SEO speed. The service is free of charge.
 
+## Who hears about it
+
+The overview of `/admin` counts what is urgent: open findings P0 and P1 that nobody set
+aside, and sources whose last run failed.
+
+On Sundays `.github/workflows/seo-report.yml` runs `scripts/seo/report.ts`, which calls
+`tell_admins_about_seo`. Every administrator gets one notification with the numbers of
+the week: findings P0 to P2, the new ones, clicks and registrations with the four weeks
+before. A source that is not connected, or whose last good run is older than nine days,
+is left out. The e-mail is sent by `/api/notify`, on Monday at the latest, and is
+switched off with the other e-mails in the settings of the member. Another run within
+three days tells nobody again.
+
 ## Areas and priorities
 
 The areas are technical, search, content and conversion. Search needs Search Console
@@ -175,5 +188,5 @@ Google had read the page again by then.
 
 ## What comes next
 
-Alerts in the overview, Bing. Each source gets access of its own,
+Bing. Each source gets access of its own,
 for reading only.

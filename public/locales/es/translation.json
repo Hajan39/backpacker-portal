@@ -1928,6 +1928,7 @@
     "report_resolved": "Nos hemos ocupado de lo que denunciaste. Gracias.",
     "report_dismissed": "Hemos revisado lo que denunciaste y no incumple las normas. ¿No estás de acuerdo? Escríbenos.",
     "post_waiting": "Una publicación espera aprobación",
+    "seo_report": "Buscadores esta semana, por resolver: {{total}}",
     "content_approved": "{{title}} se ha aprobado y está en el sitio",
     "content_returned": "Todavía no hemos publicado {{title}}. Motivo: {{reason}}"
   },

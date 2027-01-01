@@ -1681,6 +1681,7 @@
     "report_resolved": "Bildirdiğin konuyla ilgilendik. Teşekkürler.",
     "report_dismissed": "Bildirdiğin içeriği inceledik, kurallara aykırı değil. Katılmıyor musun? Bize yaz.",
     "post_waiting": "Bir gönderi onay bekliyor",
+    "seo_report": "Bu hafta arama motorları, yapılacaklar: {{total}}",
     "content_approved": "{{title}} onaylandı ve sitede",
     "content_returned": "{{title}} henüz yayımlanmadı. Neden: {{reason}}"
   },

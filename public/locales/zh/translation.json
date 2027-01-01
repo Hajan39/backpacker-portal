@@ -1680,6 +1680,7 @@
     "report_resolved": "你举报的内容我们已经处理，谢谢。",
     "report_dismissed": "我们查看了你举报的内容，它没有违反规则。如果你不同意，请写信给我们。",
     "post_waiting": "有内容等待审核",
+    "seo_report": "本周搜索引擎，待处理：{{total}}",
     "content_approved": "“{{title}}”已通过审核并发布在网站上",
     "content_returned": "我们暂未发布“{{title}}”。原因：{{reason}}"
   },

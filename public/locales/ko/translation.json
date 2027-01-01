@@ -1680,6 +1680,7 @@
     "report_resolved": "신고하신 내용을 처리했어요. 고마워요.",
     "report_dismissed": "신고하신 내용을 살펴봤지만 규칙을 어기지 않았어요. 동의하지 않으면 우리에게 알려 주세요.",
     "post_waiting": "승인을 기다리는 글이 있습니다",
+    "seo_report": "이번 주 검색 엔진, 처리할 항목: {{total}}",
     "content_approved": "{{title}} 글이 승인되어 사이트에 게시되었습니다",
     "content_returned": "{{title}} 글을 아직 게시하지 않았습니다. 이유: {{reason}}"
   },

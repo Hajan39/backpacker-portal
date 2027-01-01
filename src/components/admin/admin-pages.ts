@@ -108,7 +108,12 @@ export const SECTORS: { title: string; pages: AdminPageLink[] }[] = [
   {
     title: "Správa",
     pages: [
-      { to: "/admin/seo", label: "Vyhledávače", icon: SearchCheck },
+      {
+        to: "/admin/seo",
+        label: "Vyhledávače",
+        icon: SearchCheck,
+        waiting: { key: "seo", task: "Naléhavé ve vyhledávačích" },
+      },
       { to: "/admin/setup", label: "Nastavení webu", icon: SlidersHorizontal },
       { to: "/admin/security", label: "Zabezpečení", icon: ShieldCheck },
       { to: "/admin/log", label: "Záznam zásahů", icon: History },

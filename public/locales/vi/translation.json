@@ -1680,6 +1680,7 @@
     "report_resolved": "Chúng tôi đã xử lý nội dung bạn báo cáo. Cảm ơn bạn.",
     "report_dismissed": "Chúng tôi đã xem nội dung bạn báo cáo và nó không vi phạm quy tắc. Bạn không đồng ý? Hãy viết cho chúng tôi.",
     "post_waiting": "Có bài đang chờ duyệt",
+    "seo_report": "Công cụ tìm kiếm tuần này, cần xử lý: {{total}}",
     "content_approved": "{{title}} đã được duyệt và có trên trang",
     "content_returned": "Chúng tôi chưa đăng {{title}}. Lý do: {{reason}}"
   },

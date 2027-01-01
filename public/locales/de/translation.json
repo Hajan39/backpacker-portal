@@ -1681,6 +1681,7 @@
     "report_resolved": "Wir haben uns um deine Meldung gekümmert. Danke.",
     "report_dismissed": "Wir haben deine Meldung geprüft. Der Inhalt verstößt nicht gegen die Regeln. Siehst du das anders? Schreib uns.",
     "post_waiting": "Ein Beitrag wartet auf Freigabe",
+    "seo_report": "Suchmaschinen diese Woche, zu erledigen: {{total}}",
     "content_approved": "„{{title}}“ wurde freigegeben und ist auf der Website",
     "content_returned": "Wir haben „{{title}}“ noch nicht veröffentlicht. Grund: {{reason}}"
   },

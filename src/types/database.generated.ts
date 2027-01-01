@@ -5788,6 +5788,10 @@ export type Database = {
         Args: { p_email: string; p_filters?: Json; p_source?: string };
         Returns: string;
       };
+      tell_admins_about_seo: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       town_key: { Args: { p_town: string }; Returns: string };
       use_promotion_credit: {
         Args: { p_credit: string; p_listing: string };

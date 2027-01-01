@@ -1,0 +1,32 @@
+name: SEO report
+
+# Tells administrators once a week what search engines need (docs/seo.md). Nothing on
+# the web can start it. The e-mail is sent by /api/notify like every other notification.
+on:
+  schedule:
+    - cron: "20 18 * * 0" # Sundays, after all sources
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    name: Tell administrators
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # Runs without packages, so nothing foreign sees the key.
+      - name: Tell administrators
+        run: node scripts/seo/report.ts
+        env:
+          SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
