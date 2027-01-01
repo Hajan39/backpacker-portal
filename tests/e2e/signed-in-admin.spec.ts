@@ -156,11 +156,14 @@ test("every table a member writes to refuses a blocked one", () => {
     "privacy_settings",
     "profile_visibility",
     "push_subscriptions",
-    // No member writes these, only the check of our pages: supabase/tests/seo.test.sql.
+    // No member writes these, only the SEO workflows: supabase/tests/seo*.test.sql.
     "seo_changes",
     "seo_findings",
+    "seo_index",
     "seo_pages",
     "seo_runs",
+    "seo_search_days",
+    "seo_search_queries",
     "user_settings",
     "write_log",
   ]);

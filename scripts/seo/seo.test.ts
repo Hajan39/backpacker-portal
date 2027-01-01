@@ -175,22 +175,47 @@ describe("a run", () => {
   });
 });
 
-describe("the check", () => {
-  it("prints no address, text or key, because its log is public", () => {
-    const code = readFileSync("scripts/seo/check-pages.ts", "utf8");
-    const printed = [...code.matchAll(/console\.\w+\(([\s\S]*?)\);/g)].map(([, what]) => what);
-    expect(printed).toHaveLength(3);
+describe("the scripts", () => {
+  it("print no address, text or key, because their logs are public", () => {
+    const code = globSync("scripts/seo/*.ts")
+      .filter((file) => !file.endsWith(".test.ts"))
+      .map((file) => readFileSync(file, "utf8"))
+      .join("\n");
+    const printed = [...code.matchAll(/console\.\w+\(([\s\S]*?)\);/g)].map(
+      ([, what]) => what
+    );
+    expect(printed).toHaveLength(6);
     for (const what of printed) {
-      expect(what).not.toMatch(/path|examples|title|key|url|body/);
+      expect(what).not.toMatch(
+        /path|examples|title|key|url|body|token|clicks|impressions|query/i
+      );
     }
   });
   it("cannot be started or read through an address of the site", () => {
     const files = globSync(["api/**/*.ts", "server/**/*.ts", "middleware.ts"]);
     expect(files.length).toBeGreaterThan(10);
-    expect(files.filter((file) => /seo_(runs|pages|findings|changes)|save_seo|scripts\/seo/.test(readFileSync(file, "utf8")))).toEqual([]);
-    const workflow = readFileSync(".github/workflows/seo-check.yml", "utf8");
-    const triggers = workflow.slice(workflow.indexOf("\non:"), workflow.indexOf("\npermissions:"));
-    expect([...triggers.matchAll(/^ {2}(\w+):/gm)].map(([, name]) => name)).toEqual(["schedule", "workflow_dispatch"]);
-    expect(workflow).toMatch(/permissions:\n {2}contents: read\n/);
+    expect(
+      files.filter((file) =>
+        /seo_(runs|pages|findings|changes|search|index|paths)|save_seo|scripts\/seo/.test(
+          readFileSync(file, "utf8")
+        )
+      )
+    ).toEqual([]);
   });
+  it.each(["seo-check", "seo-search"])(
+    "start from %s.yml by the clock or by a person, with the least rights",
+    (name) => {
+      const workflow = readFileSync(`.github/workflows/${name}.yml`, "utf8");
+      const triggers = workflow.slice(
+        workflow.indexOf("\non:"),
+        workflow.indexOf("\npermissions:")
+      );
+      expect(
+        [...triggers.matchAll(/^ {2}(\w+):/gm)].map(([, one]) => one)
+      ).toEqual(["schedule", "workflow_dispatch"]);
+      expect(workflow).toMatch(/\npermissions:\n {2}contents: read\n/);
+      expect(workflow).not.toMatch(/: write(?! # To prove to Google)/);
+      expect(workflow).not.toMatch(/npm (ci|install)/);
+    }
+  );
 });

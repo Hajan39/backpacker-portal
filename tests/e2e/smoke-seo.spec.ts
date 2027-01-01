@@ -44,7 +44,7 @@ async function open(
     findings?: object[];
     changes?: object[];
     runs?: object[];
-    good?: object[];
+    summary?: object;
     fails?: boolean;
   }
 ) {
@@ -71,7 +71,7 @@ async function open(
     })
   );
   await page.route("**/rest/v1/seo_*", (route) => {
-    const { pathname, searchParams } = new URL(route.request().url());
+    const { pathname } = new URL(route.request().url());
     if (state.fails) {
       return route.fulfill({
         status: 403,
@@ -83,10 +83,13 @@ async function open(
     const json = {
       seo_findings: state.findings ?? [],
       seo_changes: state.changes ?? [],
-      seo_runs: searchParams.has("problem") ? (state.good ?? runs) : runs,
+      seo_runs: runs,
     }[pathname.split("/").at(-1) ?? ""];
     return route.fulfill({ headers: CORS, json });
   });
+  await page.route("**/rpc/seo_search_summary", (route) =>
+    route.fulfill({ headers: CORS, json: state.summary })
+  );
   await page.goto("/admin/seo");
   await expect(
     page.getByRole("heading", { level: 1, name: "Vyhledávače" })
@@ -215,8 +218,10 @@ test("before the first check, after a failed one and with old data", async ({
     page.getByText("Výsledky se objeví po první kontrole.")
   ).toBeVisible();
   await open(page, {
-    runs: [run({ problem: "site_unreachable" })],
-    good: [run({ id: 2, started_at: daysAgo(8) })],
+    runs: [
+      run({ problem: "site_unreachable" }),
+      run({ id: 2, started_at: daysAgo(8) }),
+    ],
   });
   await expect(
     page
@@ -230,3 +235,72 @@ test("before the first check, after a failed one and with old data", async ({
     page.getByRole("button", { name: "Zkusit znovu" })
   ).toBeVisible();
 });
+
+const shown = (clicks: number, impressions: number, position: number) => ({
+  clicks,
+  impressions,
+  position,
+});
+const SEARCH = run({
+  id: 5,
+  source: "search",
+  totals: {
+    from: daysAgo(31).slice(0, 10),
+    to: daysAgo(4).slice(0, 10),
+    now: shown(42, 2100, 18.44),
+    before: shown(0, 0, 0),
+  },
+});
+const LONG_JOB = "/marketplace/jobs/6ffd20c9-1656-4dd5-b7e6-b84afccb2acc";
+const SUMMARY = {
+  sections: [
+    { section: "gone", pages: 9, checked: 0, indexed: 0, shown: 9, clicked: 1 },
+    {
+      section: "jobs",
+      pages: 1706,
+      checked: 1500,
+      indexed: 320,
+      shown: 210,
+      clicked: 12,
+    },
+  ],
+  states: [
+    { section: "jobs", state: "Crawled - currently not indexed", pages: 900 },
+    { section: "jobs", state: "Something new", pages: 3 },
+  ],
+  passed: [{ path: LONG_JOB, ...shown(0, 400, 9) }],
+  pages: [{ path: "/guides", ...shown(30, 500, 7.2) }],
+  queries: [{ query: "fruit picking new zealand", ...shown(8, 90, 5) }],
+};
+
+for (const width of [320, 1280]) {
+  test(`says how Google shows us at ${width} pixels`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, {
+      runs: [
+        SEARCH,
+        run({ id: 6, source: "index", problem: "index_403" }),
+        run(),
+      ],
+      summary: SUMMARY,
+    });
+    await expect(
+      page.getByText("Účet úlohy se nesmí ptát na stav stránek.")
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Vyhledávání" }).click();
+    await expect(page.getByText("předtím –").first()).toBeVisible();
+    await expect(page.getByText("18,4")).toBeVisible();
+    await expect(
+      page.getByRole("cell", { name: "Nabídky práce" })
+    ).toBeVisible();
+    await expect(
+      page.getByText(/Google ji přečetl, ale nezařadil: 900/)
+    ).toBeVisible();
+    await expect(page.getByText(/Something new: 3/)).toBeVisible();
+    await expect(page.getByRole("link", { name: LONG_JOB })).toBeVisible();
+    await expect(page.getByText("fruit picking new zealand")).toBeVisible();
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width);
+    expect(await problems(page)).toEqual([]);
+    await shot(page, `seo-search-${width}`);
+  });
+}

@@ -12,6 +12,13 @@ import {
 } from "../shared/http.ts";
 import { type PageFacts, readPage, type Section } from "./page-facts.ts";
 import { closedByRobots, type Finding, findingsIn } from "./page-rules.ts";
+import {
+  callDatabase,
+  type Database,
+  databaseFrom,
+  noteProblem,
+  SeoProblem,
+} from "./store.ts";
 
 const SITE = "https://www.backpackerportal.com";
 const SECTIONS: Section[] = ["static", "landing", "jobs"];
@@ -19,9 +26,6 @@ const AT_ONCE = 3;
 /** More than this unreachable is an outage or a block, and not about single pages. */
 const MOST_UNREACHABLE = 0.1;
 const LOCATION = /<loc>\s*([^<\s]+)\s*<\/loc>/g;
-
-/** A problem with a short name, the only part of it that is stored or printed. */
-export class SeoProblem extends Error {}
 
 type Task = { path: string; section: Section };
 
@@ -110,33 +114,6 @@ export const totalsOf = (pages: PageFacts[]): Record<string, number> =>
     ])
   );
 
-type Database = { url: string; key: string };
-
-async function write(
-  { url, key }: Database,
-  path: string,
-  body: unknown,
-  deps: FetchDeps
-): Promise<void> {
-  const response = await fetchWithRetry(
-    `${url}/rest/v1/${path}`,
-    {
-      method: "POST",
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
-      body: JSON.stringify(body),
-    },
-    deps
-  );
-  if (!response.ok) {
-    throw new SeoProblem(`database_${response.status}`);
-  }
-}
-
 /** The run with all it found, or its problem, so that the page can say it. */
 export async function runCheck(
   database: Database,
@@ -146,7 +123,7 @@ export async function runCheck(
   try {
     const { pages, findings } = await checkPages({}, deps);
     const totals = totalsOf(pages);
-    await write(
+    await callDatabase(
       database,
       "rpc/save_seo_pages",
       {
@@ -160,13 +137,7 @@ export async function runCheck(
     return { totals, findings };
   } catch (error) {
     const problem = error instanceof SeoProblem ? error.message : "unexpected";
-    // The reason of the run matters more than a second failure of the database.
-    await write(
-      database,
-      "seo_runs",
-      { source: "pages", started_at: started.toISOString(), problem },
-      deps
-    ).catch(() => undefined);
+    await noteProblem(database, "pages", started, problem, deps);
     throw new SeoProblem(problem);
   }
 }
@@ -187,11 +158,10 @@ async function main(): Promise<void> {
     report(totalsOf(pages), findings);
     return;
   }
-  const { SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key } = process.env;
-  if (!(url && key)) {
-    throw new SeoProblem("settings_missing");
-  }
-  const { totals, findings } = await runCheck({ url, key }, new Date());
+  const { totals, findings } = await runCheck(
+    databaseFrom(process.env),
+    new Date()
+  );
   report(totals, findings);
 }
 
