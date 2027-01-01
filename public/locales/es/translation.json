@@ -1389,8 +1389,8 @@
       },
       "maps": {
         "title": "OpenStreetMap",
-        "purpose": "Imágenes del mapa, cuando abres uno",
-        "data": "Dirección IP y la parte del mapa que miras",
+        "purpose": "Imágenes del mapa, cuando abres uno, y búsqueda de un lugar por su nombre o posición",
+        "data": "Dirección IP, la parte del mapa que miras, el lugar que buscas y, de forma aproximada, el punto que da una foto para un lugar al aire libre. Nunca la foto",
         "safeguards": "No se envía nada sobre tu cuenta"
       },
       "push": {

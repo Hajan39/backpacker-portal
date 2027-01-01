@@ -79,6 +79,12 @@ Members can put a place for a tent or a car, a shelter or water on the map.
   `supabase/tests/outdoor-spots.test.sql`. The limits for the form are in
   `src/services/outdoors/spot-form.ts`.
 - The point is exact, unlike the town of an offer. It is a place, not a home.
+- A photo can mark the point (`src/services/outdoors/photo-point.ts`). Its position is read
+  in the browser and the photo is not sent or kept. Nominatim of OpenStreetMap then gives
+  the nearest village or town for an empty name, asked with about 100 metres of accuracy.
+  Phones often take the position out of what they hand to a browser, Android nearly always
+  for the gallery. So the field asks for a file, not for a picture, and says when there
+  is no position.
 - Everybody sees the places. Who added one, only members see, through `spot_author`.
   Somebody the author blocked sees nothing.
 - Each says who allows it: `allowed` (official, or a sign says so), `asked` (the

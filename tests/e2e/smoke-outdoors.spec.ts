@@ -339,3 +339,70 @@ test("a guest is asked to sign in before adding", async ({ page }) => {
   await expect(page.getByText("Sign in to add a place.")).toBeVisible();
   await expect(page.getByTestId("spot-form")).toHaveCount(0);
 });
+
+/** The least a phone writes about 50° 51' N, 14° 18' E. */
+function photoWithPosition(): Buffer {
+  const block = Buffer.alloc(128);
+  block.write("II");
+  block.writeUInt16LE(42, 2);
+  block.writeUInt32LE(8, 4);
+  block.writeUInt16LE(1, 8);
+  block.writeUInt16LE(0x8825, 10);
+  block.writeUInt32LE(26, 18);
+  block.writeUInt16LE(4, 26);
+  for (const [n, value] of ["N", 80, "E", 104].entries()) {
+    block.writeUInt16LE(n + 1, 28 + n * 12);
+    if (typeof value === "string") {
+      block.write(value, 36 + n * 12);
+    } else {
+      block.writeUInt32LE(value, 36 + n * 12);
+    }
+  }
+  for (const [n, value] of [50, 51, 0, 14, 18, 0].entries()) {
+    block.writeUInt32LE(value, 80 + n * 8);
+    block.writeUInt32LE(1, 84 + n * 8);
+  }
+  return Buffer.concat([Buffer.from("Exif\0\0"), block]);
+}
+
+test("a photo marks the place and suggests a name", async ({ page }) => {
+  await signInMocked(page);
+  await mockMap(page, () => ({ places: [], more: false }));
+  const writes = await mockSpots(page, ID);
+  const asked: URL[] = [];
+  await page.route("https://nominatim.openstreetmap.org/reverse*", (route) => {
+    asked.push(new URL(route.request().url()));
+    return route.fulfill({ headers: CORS, json: { address: { village: "Kamenice", county: "Far" } } });
+  });
+  await page.goto("/stays/spot");
+  const form = page.getByTestId("spot-form");
+  const choose = async (buffer: Buffer) => {
+    const opened = page.waitForEvent("filechooser");
+    await form.getByRole("button", { name: "Take the position from a photo" }).click();
+    await (await opened).setFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer });
+  };
+  await choose(Buffer.from("a picture"));
+  await expect(form.getByText(/does not say where it was taken/)).toBeVisible();
+  await expect(form.getByLabel("Latitude")).toHaveValue("");
+  expect(asked).toEqual([]);
+
+  await choose(photoWithPosition());
+  await expect(form.getByText(/Marked from the photo/)).toBeVisible();
+  await expect(form.getByLabel("Latitude")).toHaveValue("50.850000");
+  await expect(form.getByLabel("Longitude")).toHaveValue("14.300000");
+  await expect(form.getByLabel("Name")).toHaveValue("Kamenice");
+  expect(asked.map(({ searchParams }) => searchParams.get("lat"))).toEqual(["50.850"]);
+
+  // What somebody wrote stays.
+  await form.getByLabel("Name").fill("Our meadow");
+  await choose(photoWithPosition());
+  await expect.poll(() => asked.length).toBe(2);
+  await expect(form.getByText(/Marked from the photo/)).toBeVisible();
+  await expect(form.getByLabel("Name")).toHaveValue("Our meadow");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  expect(await problems(page)).toEqual([]);
+  expect(writes).toEqual([]);
+  if (process.env.SCREENSHOTS) {
+    await page.screenshot({ path: `${process.env.SCREENSHOTS}/spot-photo.png`, fullPage: true });
+  }
+});

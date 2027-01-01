@@ -51,7 +51,7 @@ const STATIC_PAGES: Record<string, string> = {
   "/info/about": "2026-12-25",
   "/info/contact": "2026-12-23",
   "/faq": "2026-12-28",
-  "/legal/privacy-policy": "2026-12-31",
+  "/legal/privacy-policy": "2027-01-01",
   "/legal/terms-of-service": "2026-12-30",
   "/legal/cookies": "2026-12-31",
 };

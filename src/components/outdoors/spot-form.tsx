@@ -26,6 +26,7 @@ import {
 } from "@/services/outdoors/spot-form";
 import { type Spot, saveSpot } from "@/services/outdoors/spots-service";
 import { dbErrorKey } from "@/utils/db-error";
+import { PhotoPosition } from "./photo-position";
 import { SpotPicker } from "./spot-picker";
 
 const ERRORS = ["spot_limit", "spot_daily"] as const;
@@ -119,6 +120,14 @@ export function SpotForm({
             {here.isError && t("translation:jobs.map.geoDenied")}
           </p>
         </div>
+        <PhotoPosition
+          onName={(name) => {
+            if (!form.getFieldValue("name").trim()) {
+              form.setFieldValue("name", name);
+            }
+          }}
+          onPoint={mark}
+        />
         <div className="grid grid-cols-2 items-start gap-4">
           {(["lat", "lng"] as const).map((name) => (
             <form.AppField key={name} name={name}>
