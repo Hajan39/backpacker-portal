@@ -43,6 +43,8 @@ and links to the privacy policy (Article 13 GDPR). Use `DataNote` from
 - Accepting and refusing look the same and take one click each (T).
 - The Cookies page opens the choice again, also for guests (T). Refusing deletes
   the cookies of Google Analytics.
+- A yes counts only in the browser where it was given, and ends with signing out. A no
+  of a member counts in every browser.
 - The question comes back after twelve months, not sooner than after six.
 - What the browser stores is listed in `src/settings/browser-storage.ts`.
 
