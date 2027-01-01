@@ -650,7 +650,7 @@ test("adds photos to a car, a story and the profile", async ({ browser }) => {
   await nextStep(page, "Price and place");
   // For sale unless the member says otherwise.
   await expect(
-    page.getByLabel("List this item for sale in the marketplace")
+    page.getByLabel("Sell it on the marketplace")
   ).toBeChecked();
   await page.getByLabel("Price").fill("4500");
   await nextStep(page, "Check");

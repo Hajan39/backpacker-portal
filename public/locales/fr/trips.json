@@ -52,7 +52,7 @@
   "contactName": "Nom",
   "contactPhone": "Téléphone",
   "saved": "Enregistré",
-  "noWatch": "Ce site ne surveille pas où tu es. En danger, appelle toi-même le numéro d'urgence local.",
+  "noWatch": "Ce site ne surveille pas où tu es et n'appelle jamais les secours. En danger, appelle toi-même le numéro d'urgence local.",
   "safety": "En sécurité sur la route",
   "shared": "Un voyage partagé",
   "sharedBy": "Partagé par {{name}}.",

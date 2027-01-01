@@ -52,7 +52,7 @@
   "contactName": "Imię i nazwisko",
   "contactPhone": "Telefon",
   "saved": "Zapisano",
-  "noWatch": "Ta strona nie śledzi, gdzie jesteś. W niebezpieczeństwie sam zadzwoń na lokalny numer alarmowy.",
+  "noWatch": "Ta strona nie śledzi, gdzie jesteś, i nigdy nie wzywa pomocy. W niebezpieczeństwie zadzwoń na lokalny numer alarmowy.",
   "safety": "Bezpiecznie w drodze",
   "shared": "Udostępniona podróż",
   "sharedBy": "Udostępnia {{name}}.",

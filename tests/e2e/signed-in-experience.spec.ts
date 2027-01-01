@@ -51,7 +51,7 @@ test("a member shows one section and nothing else", async ({ browser }) => {
 
   await page.goto("/me/experience");
   await page.getByRole("button", { name: "Add experience" }).click();
-  await page.getByTestId("choice-kind").getByLabel("Work", { exact: true }).check();
+  await page.getByTestId("choice-section").getByLabel("Work", { exact: true }).check();
   await page.getByLabel("What it was").fill("Kiwi picking");
   await page.getByLabel("From year").fill("2023");
   await page.getByLabel("To year").fill("2024");

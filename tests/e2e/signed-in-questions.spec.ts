@@ -269,6 +269,8 @@ test("a member adds a tip to a guide and a guest reads it", async ({
   // Written and sent without a mouse.
   await page.keyboard.type(tip);
   await page.keyboard.press("Tab");
+  await expect(page.locator("#tips form").getByRole("button", { name: "Help" })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Add the tip" })).toBeFocused();
   expect(await problems(page)).toEqual([]);
   expect(
