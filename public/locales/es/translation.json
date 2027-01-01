@@ -300,13 +300,13 @@
       },
       "duration": "Plazo de conservación",
       "essential": {
-        "description": "Estas cookies son necesarias para el funcionamiento básico del sitio y no se pueden desactivar.",
+        "description": "Sin ellos el sitio no funciona, por eso no se pueden desactivar. No son cookies, se guardan en el almacenamiento local de tu navegador.",
         "examples": {
-          "preferences": "Preferencias básicas",
-          "security": "Cookies de seguridad",
-          "session": "Cookies de sesión para iniciar sesión"
+          "preferences": "Idioma y apariencia",
+          "security": "Protección del acceso contra usos indebidos",
+          "session": "Tu sesión"
         },
-        "title": "Cookies esenciales"
+        "title": "Datos necesarios"
       },
       "title": "Tipos de cookies que usamos"
     },
@@ -326,9 +326,10 @@
         "appearance": "Aspecto claro u oscuro",
         "lists": "Empleos que guardaste o viste sin cuenta",
         "analytics": "Cuenta las visitas. Solo si lo aceptas",
-        "small": "Mensajes leídos, tu lista de preparativos, quién te invitó y que cerraste la oferta de instalación",
+        "small": "Tu lista de preparativos, quién te invitó y que cerraste la oferta de instalación o de notificaciones",
         "page": "Adónde volver tras iniciar sesión y la recuperación tras una actualización del sitio",
-        "draft": "Lo que estás escribiendo, para que no se pierda al recargar la página"
+        "draft": "Lo que estás escribiendo, para que no se pierda al recargar la página",
+        "offline": "La página que ves cuando no tienes conexión"
       },
       "duration": {
         "untilSignOut": "Hasta que cierres sesión",
@@ -1212,7 +1213,9 @@
           "photo": "Foto de perfil",
           "preferences": "Preferencias de viaje",
           "skills": "Habilidades y calificaciones",
-          "links": "Enlaces a tu sitio web y redes sociales, si los rellenas. Todos los ven en tu perfil público, y bajo tus artículos si lo activas"
+          "links": "Enlaces a tu sitio web y redes sociales, si los rellenas. Todos los ven en tu perfil público, y bajo tus artículos si lo activas",
+          "details": "Nacionalidad y fecha de nacimiento, si los rellenas. Nadie más ve la fecha de nacimiento",
+          "visible": "Un perfil nuevo está oculto hasta que lo haces público. Cualquiera puede leer un perfil público, también sin iniciar sesión"
         },
         "purpose": "Para ayudarte a conectarte con otros viajeros y encontrar oportunidades relevantes",
         "title": "Información del perfil"
@@ -1241,7 +1244,7 @@
           "reviews": "Opiniones sobre empleadores. Se publican tras aprobarse y sin tu nombre, salvo que elijas mostrarlo.",
           "alerts": "Tus búsquedas guardadas de cosas, trabajos, viajes y alojamiento. Solo las ves tú.",
           "loans": "El material que prestas o pides prestado: los días, el precio, tu solicitud, la nota de entrega y las fotos del estado. Solo lo ven las dos personas; los demás solo ven qué días están ocupados. Cuando eliminas tu cuenta, la otra persona conserva el registro del préstamo sin tu perfil, y tus fotos se borran.",
-          "reports": "Lo que denuncias: el motivo, tus palabras y una copia de cómo estaba. Solo lo ve la moderación. Se borra un año después de la decisión; si eliminas tu cuenta, queda sin tu nombre.",
+          "reports": "Lo que denuncias: el motivo, tus palabras y una copia de cómo estaba, con el nombre de quien lo publicó. Solo lo ve la moderación. Se borra un año después de la decisión; si eliminas tu propia cuenta, queda sin tu nombre.",
           "moderation": "Cuando los administradores ocultan algo tuyo o bloquean tu cuenta: qué, cuándo, por qué y quién lo decidió. Guardamos el registro tres años; si eliminas la cuenta, queda sin tu nombre. Si eliminas una cuenta bloqueada, guardamos el motivo y una marca codificada de tu correo hasta que termine el bloqueo, tres años como máximo, para que siga valiendo si te registras de nuevo.",
           "trust": "Las valoraciones después de una venta o un préstamo terminados. Todos las ven, pero no quién las escribió. El número de tratos terminados solo se muestra si lo activas.",
           "employerChecks": "Lo que nos envías para mostrar que actúas en nombre de una empresa. Solo lo veis tú y la moderación; el público ve solo la fecha. Se borra cuando lo retiras o eliminas tu cuenta. De cada decisión guardamos el nombre de la empresa.",
@@ -1368,7 +1371,7 @@
         "title": "Sentry",
         "purpose": "Encontrar errores en el sitio",
         "data": "Descripción del error, dirección de la página, navegador, número de tu cuenta. Sin nombre, correo ni mensajes",
-        "safeguards": "Lo que sigue a # en una dirección se elimina antes del envío"
+        "safeguards": "Lo que sigue a ? y # en una dirección se elimina antes del envío"
       },
       "maps": {
         "title": "OpenStreetMap",
@@ -1379,8 +1382,32 @@
       "members": {
         "title": "Otros miembros",
         "purpose": "Lo que publicas o les envías",
-        "data": "Los anuncios y un perfil público los ve todo el mundo. Cuando te presentas a un trabajo, quien lo publicó recibe también tu correo",
-        "safeguards": "Tú decides qué publicas"
+        "data": "Los anuncios y un perfil público los ve todo el mundo; tus ideas y comentarios, los demás miembros. Cuando te presentas a un trabajo, quien lo publicó recibe tu carta, el enlace a tu currículum, tu perfil y tu correo",
+        "safeguards": "Tú decides qué publicas. Puedes retirar una candidatura y el empleador dejará de verla en el sitio. No podemos borrar lo que haya guardado por su cuenta"
+      },
+      "payments": {
+        "title": "Stripe",
+        "purpose": "Pago de un anuncio destacado, si compras alguno",
+        "data": "Número del pedido, importe, título del anuncio y los datos que introduces al pagar. El número de tu tarjeta no nos llega",
+        "safeguards": "Pagas en una página de Stripe, que también trata los datos del pago según sus propias normas"
+      },
+      "google": {
+        "title": "Google (acceso)",
+        "purpose": "Iniciar sesión con una cuenta de Google, si lo eliges",
+        "data": "Nombre, correo y foto de perfil de tu cuenta de Google. Cuando alguien ve tu foto, Google ve su dirección IP",
+        "safeguards": "No conocemos tu contraseña de Google. También puedes entrar con tu correo"
+      },
+      "github": {
+        "title": "GitHub",
+        "purpose": "En sus servidores se crea la copia de seguridad diaria y se ejecuta el mantenimiento periódico de la base de datos",
+        "data": "Una copia de la base de datos, las cuentas y las fotos antes de cifrarse",
+        "safeguards": "La copia sin cifrar se borra junto con el servidor al terminar la tarea. Solo queda la cifrada"
+      },
+      "push": {
+        "title": "El fabricante de tu navegador",
+        "purpose": "Entregar las notificaciones que actives",
+        "data": "La dirección de tu dispositivo para notificaciones y el texto cifrado",
+        "safeguards": "Solo si activas las notificaciones. Puedes desactivarlas en Ajustes"
       }
     },
     "hero": {
@@ -1406,7 +1433,9 @@
       "account": "Tu cuenta y lo que has añadido: hasta que la elimines. Puedes hacerlo en Ajustes. Lo que queda después y durante cuánto tiempo se indica arriba en cada tipo de datos.",
       "alerts": "Avisos de trabajo: hasta que te des de baja. Después conservamos la dirección solo para saber que no debemos escribirte; si nos lo pides, la borramos.",
       "contact": "Lo que nos escribes: hasta que se resuelva y mientras pudiera surgir una disputa, como máximo tres años.",
-      "statistics": "Estadísticas de visitas: las cookies de Google Analytics duran dos años, o hasta que retires el consentimiento."
+      "statistics": "Estadísticas de visitas: las cookies de Google Analytics duran dos años, o hasta que retires el consentimiento.",
+      "applications": "Candidaturas: 180 días después de que termine la oferta, o hasta que elimines tu cuenta.",
+      "payments": "Pagos: el registro de un pedido y su pago se conserva aunque elimines la cuenta, durante el tiempo que exigen las normas contables y fiscales."
     },
     "transfers": {
       "title": "Fuera de la Unión Europea",

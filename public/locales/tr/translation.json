@@ -300,13 +300,13 @@
       },
       "duration": "Saklama süresi",
       "essential": {
-        "description": "Bu çerezler sitenin temel işlevleri için gereklidir ve kapatılamaz.",
+        "description": "Bunlar olmadan site çalışmaz, bu yüzden kapatılamaz. Çerez değildirler, tarayıcının yerel depolama alanında tutulurlar.",
         "examples": {
-          "preferences": "Temel tercihler",
-          "security": "Güvenlik çerezleri",
-          "session": "Giriş için oturum çerezleri"
+          "preferences": "Dil ve görünüm",
+          "security": "Girişin kötüye kullanıma karşı korunması",
+          "session": "Oturumun"
         },
-        "title": "Zorunlu çerezler"
+        "title": "Gerekli veriler"
       },
       "title": "Kullandığımız çerez türleri"
     },
@@ -326,9 +326,10 @@
         "appearance": "Açık veya koyu görünüm",
         "lists": "Hesapsız kaydettiğin veya baktığın ilanlar",
         "analytics": "Ziyaretleri sayar. Yalnızca onay verirsen",
-        "small": "Okunan mesajlar, kontrol listen, seni kimin davet ettiği ve yükleme önerisini kapattığın",
+        "small": "Kontrol listen, seni kimin davet ettiği ve yükleme ya da bildirim önerisini kapattığın",
         "page": "Giriş yaptıktan sonra dönülecek sayfa ve site güncellemesinden sonra kurtarma",
-        "draft": "Yazmakta oldukların, sayfa yenilenince kaybolmasın diye"
+        "draft": "Yazmakta oldukların, sayfa yenilenince kaybolmasın diye",
+        "offline": "Çevrimdışıyken gördüğün sayfa"
       },
       "duration": {
         "untilSignOut": "Çıkış yapana kadar",

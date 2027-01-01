@@ -9,8 +9,8 @@ import { CONTACT_CONFIG, fullAddress } from "./contact-config";
 /** A date changes together with the text, see docs/legal-rules.md. */
 export const LEGAL_UPDATED = {
   terms: "2026-12-30",
-  privacy: "2027-01-01",
-  cookies: "2026-12-31",
+  privacy: "2027-01-02",
+  cookies: "2027-01-02",
 } as const;
 
 export type LegalPart = {
@@ -167,7 +167,15 @@ export function termsParts(t: Translate, language: string): LegalPart[] {
 
 const COLLECTED = {
   personal: ["name", "email", "phone", "location", "passkey"],
-  profile: ["bio", "skills", "preferences", "photo", "links"],
+  profile: [
+    "bio",
+    "skills",
+    "preferences",
+    "details",
+    "photo",
+    "links",
+    "visible",
+  ],
   usage: ["pages", "actions", "preferences", "device"],
   communication: ["messages", "feedback", "reviews"],
   road: [
@@ -205,7 +213,11 @@ export function privacyParts(
     "errors",
     "maps",
     "members",
+    "payments",
+    "google",
+    "push",
     "backups",
+    "github",
     "analytics",
     ...(captcha ? ["captcha"] : []),
     "legal",
@@ -248,7 +260,14 @@ export function privacyParts(
       items: all(t, `privacy.data.${name}.examples`, examples),
     })),
     list("basis", ["contract", "consent", "interest", "law", "required"]),
-    list("keeping", ["account", "alerts", "contact", "statistics"]),
+    list("keeping", [
+      "account",
+      "applications",
+      "payments",
+      "alerts",
+      "contact",
+      "statistics",
+    ]),
     { title: t("privacy.sharing.title") },
     ...recipients.map((name) => ({
       sub: true,

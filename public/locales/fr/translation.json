@@ -300,13 +300,13 @@
       },
       "duration": "Durée de conservation",
       "essential": {
-        "description": "Ces cookies sont nécessaires au fonctionnement de base du site et ne peuvent pas être désactivés.",
+        "description": "Le site ne fonctionne pas sans elles, elles ne peuvent donc pas être désactivées. Ce ne sont pas des cookies, elles sont gardées dans le stockage local de ton navigateur.",
         "examples": {
-          "preferences": "Préférences de base",
-          "security": "Cookies de sécurité",
-          "session": "Cookies de session pour la connexion"
+          "preferences": "Langue et apparence",
+          "security": "Protection de la connexion contre les abus",
+          "session": "Ta connexion"
         },
-        "title": "Cookies essentiels"
+        "title": "Données nécessaires"
       },
       "title": "Les types de cookies que nous utilisons"
     },
@@ -326,9 +326,10 @@
         "appearance": "Apparence claire ou sombre",
         "lists": "Offres enregistrées ou consultées sans compte",
         "analytics": "Compte les visites. Seulement avec ton accord",
-        "small": "Messages lus, ta liste de préparatifs, qui t'a invité et le fait d'avoir fermé la proposition d'installation",
+        "small": "Ta liste de préparatifs, qui t'a invité et le fait d'avoir fermé la proposition d'installation ou de notifications",
         "page": "Où revenir après la connexion, et la reprise après une mise à jour du site",
-        "draft": "Ce que tu écris, pour ne pas le perdre si la page se recharge"
+        "draft": "Ce que tu écris, pour ne pas le perdre si la page se recharge",
+        "offline": "La page affichée quand tu es hors ligne"
       },
       "duration": {
         "untilSignOut": "Jusqu'à la déconnexion",

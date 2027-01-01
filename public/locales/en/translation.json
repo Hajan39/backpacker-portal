@@ -273,9 +273,10 @@
         "appearance": "Light or dark appearance",
         "lists": "Jobs you saved or viewed without an account",
         "analytics": "Counts visits. Only after you agree",
-        "small": "Read messages, your checklist, who invited you, that you closed the install offer",
+        "small": "Your checklist, who invited you, that you closed the offer to install or to get notifications",
         "page": "Where to return after signing in, and recovery after an update of the site",
-        "draft": "What you are writing, so that a reload does not lose it"
+        "draft": "What you are writing, so that a reload does not lose it",
+        "offline": "The page you see when you are offline"
       },
       "duration": {
         "untilSignOut": "Until you sign out",
@@ -328,13 +329,13 @@
       },
       "duration": "Retention period",
       "essential": {
-        "description": "These cookies are necessary for basic website functionality and cannot be turned off.",
+        "description": "The site does not work without them, so they cannot be turned off. They are not cookies, they are kept in the local storage of your browser.",
         "examples": {
-          "preferences": "Basic preferences",
-          "security": "Security cookies",
-          "session": "Session cookies for login"
+          "preferences": "Language and appearance",
+          "security": "Protection of the sign-in against misuse",
+          "session": "Your sign-in"
         },
-        "title": "Essential cookies"
+        "title": "Necessary data"
       },
       "title": "Types of cookies we use"
     }
@@ -1210,7 +1211,9 @@
           "photo": "Profile photo",
           "preferences": "Travel preferences",
           "skills": "Skills and qualifications",
-          "links": "Links to your website and social networks, if you fill them in. Everybody sees them on your public profile, and under your articles when you switch that on"
+          "links": "Links to your website and social networks, if you fill them in. Everybody sees them on your public profile, and under your articles when you switch that on",
+          "details": "Nationality and date of birth, if you fill them in. Nobody else sees the date of birth",
+          "visible": "A new profile is hidden until you make it public. Anybody can read a public profile, also without signing in"
         },
         "purpose": "To help you connect with other travelers and find relevant opportunities",
         "title": "Profile Information"
@@ -1239,7 +1242,7 @@
           "reviews": "Reviews of employers. Published after approval, without your name unless you choose to show it.",
           "alerts": "What you search for: things, jobs, rides and places to stay. Only you see it.",
           "loans": "Gear you lend or borrow: the days, the price, your request, the handover note and photos of the condition. Only the two people see them; everyone else sees only which days are taken. After you delete your account, the other person keeps the record of the loan without your profile, and your photos are deleted.",
-          "reports": "What you report: the reason, your words and a copy of the thing as it was. Only moderators see it. It is deleted a year after the decision; after you delete your account it stays without your name.",
+          "reports": "What you report: the reason, your words and a copy of the thing as it was, with the name of whoever published it. Only moderators see it. It is deleted a year after the decision; if you delete your own account, it stays without your name.",
           "moderation": "When administrators hide something of yours or block your account: what, when, why and who decided. We keep the record for three years; after you delete your account it stays without your name. If you delete a blocked account, we keep the reason and a coded mark of your email until the block ends, three years at most, so that it applies after a new registration too.",
           "trust": "Ratings after a finished sale or loan. Everybody sees them, but not who wrote them. How many deals you have finished is shown only if you switch it on.",
           "employerChecks": "What you send us to show that you act for a business. Only you and the moderators see it; the public sees only the date of the check. It is deleted when you withdraw it or delete your account. Of every decision we keep the name of the business.",
@@ -1371,7 +1374,7 @@
         "title": "Sentry",
         "purpose": "Finding errors on the site",
         "data": "Description of the error, address of the page, browser, number of your account. No name, e-mail address or messages",
-        "safeguards": "What follows # in an address is removed before sending"
+        "safeguards": "What follows ? and # in an address is removed before sending"
       },
       "maps": {
         "title": "OpenStreetMap",
@@ -1382,8 +1385,32 @@
       "members": {
         "title": "Other members",
         "purpose": "What you publish or send to them",
-        "data": "Adverts and a public profile are for everybody. When you apply for a job, whoever published it also gets your e-mail address",
-        "safeguards": "You decide what you publish"
+        "data": "Adverts and a public profile are for everybody, your ideas and feedback for other members. When you apply for a job, whoever published it gets your letter, the link to your CV, your profile and your e-mail address",
+        "safeguards": "You decide what you publish. You can withdraw an application, and the employer no longer sees it on the site. We cannot delete what they saved for themselves"
+      },
+      "payments": {
+        "title": "Stripe",
+        "purpose": "Payment for promotion, if you buy any",
+        "data": "Number of the order, the amount, the title of the advert and what you enter when paying. The number of your card does not reach us",
+        "safeguards": "You pay on a page of Stripe, which also handles payment data under its own rules"
+      },
+      "google": {
+        "title": "Google (sign-in)",
+        "purpose": "Signing in with a Google account, if you choose it",
+        "data": "Name, e-mail address and profile photo from your Google account. When somebody sees your photo, Google sees their IP address",
+        "safeguards": "We do not know your Google password. You can also sign in by e-mail"
+      },
+      "github": {
+        "title": "GitHub",
+        "purpose": "The daily backup is made and the regular upkeep of the database runs on its servers",
+        "data": "A copy of the database, accounts and photos before it is encrypted",
+        "safeguards": "The copy that is not encrypted is deleted together with the server when the job ends. Only the encrypted one stays"
+      },
+      "push": {
+        "title": "The maker of your browser",
+        "purpose": "Delivering notifications you switch on",
+        "data": "The address of your device for notifications and the encrypted text",
+        "safeguards": "Only when you switch notifications on. You can switch them off in Settings"
       }
     },
     "lastUpdated": "Last updated",
@@ -1404,7 +1431,9 @@
       "account": "Your account and what you added: until you delete it. You can do that in Settings. What stays afterwards and for how long is written above at each kind of data.",
       "alerts": "Job alerts: until you unsubscribe. After that we keep the address only so that we know not to write to it; ask us and we will delete it.",
       "contact": "What you write to us: until it is settled and for as long as a dispute about it could follow, at most three years.",
-      "statistics": "Visit statistics: the cookies of Google Analytics last two years, or until you take the consent back."
+      "statistics": "Visit statistics: the cookies of Google Analytics last two years, or until you take the consent back.",
+      "applications": "Job applications: 180 days after the job ends, or until you delete your account.",
+      "payments": "Payments: the record of an order and its payment stays after you delete your account, for as long as accounting and tax rules require."
     },
     "transfers": {
       "title": "Outside the European Union",

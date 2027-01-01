@@ -300,13 +300,13 @@
       },
       "duration": "Thời gian lưu giữ",
       "essential": {
-        "description": "Những cookie này cần thiết cho chức năng cơ bản của trang web và không thể tắt.",
+        "description": "Trang web không hoạt động nếu thiếu chúng nên không thể tắt. Đây không phải cookie mà được lưu trong bộ nhớ cục bộ của trình duyệt.",
         "examples": {
-          "preferences": "Tùy chọn cơ bản",
-          "security": "Cookie bảo mật",
-          "session": "Cookie phiên để đăng nhập"
+          "preferences": "Ngôn ngữ và giao diện",
+          "security": "Bảo vệ đăng nhập khỏi bị lạm dụng",
+          "session": "Đăng nhập của bạn"
         },
-        "title": "Cookie thiết yếu"
+        "title": "Dữ liệu cần thiết"
       },
       "title": "Các loại cookie chúng tôi sử dụng"
     },
@@ -326,9 +326,10 @@
         "appearance": "Giao diện sáng hoặc tối",
         "lists": "Việc làm bạn đã lưu hoặc xem khi không có tài khoản",
         "analytics": "Đếm lượt truy cập. Chỉ khi bạn đồng ý",
-        "small": "Tin nhắn đã đọc, danh sách chuẩn bị của bạn, ai đã mời bạn và việc bạn đã đóng đề nghị cài đặt",
+        "small": "Danh sách chuẩn bị của bạn, ai đã mời bạn và việc bạn đã đóng đề nghị cài đặt hoặc thông báo",
         "page": "Trang quay lại sau khi đăng nhập và khôi phục sau khi trang web cập nhật",
-        "draft": "Nội dung bạn đang viết, để không bị mất khi tải lại trang"
+        "draft": "Nội dung bạn đang viết, để không bị mất khi tải lại trang",
+        "offline": "Trang hiện ra khi bạn không có mạng"
       },
       "duration": {
         "untilSignOut": "Cho đến khi bạn đăng xuất",

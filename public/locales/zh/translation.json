@@ -300,13 +300,13 @@
       },
       "duration": "保留期限",
       "essential": {
-        "description": "这些 Cookie 是网站基本功能所必需的，无法关闭。",
+        "description": "没有这些数据网站就无法运行，因此不能关闭。它们不是 Cookie，而是保存在你浏览器的本地存储中。",
         "examples": {
-          "preferences": "基本偏好设置",
-          "security": "安全类 Cookie",
-          "session": "用于登录的会话 Cookie"
+          "preferences": "语言和外观",
+          "security": "防止登录被滥用",
+          "session": "登录状态"
         },
-        "title": "必要 Cookie"
+        "title": "必要数据"
       },
       "title": "我们使用的 Cookie 类型"
     },
@@ -326,9 +326,10 @@
         "appearance": "浅色或深色外观",
         "lists": "未登录时保存或浏览的职位",
         "analytics": "统计访问量，仅在你同意后",
-        "small": "已读消息、你的清单、谁邀请了你，以及你关闭了安装提示",
+        "small": "你的清单、谁邀请了你，以及你关闭了安装或通知提示",
         "page": "登录后返回的页面，以及网站更新后的恢复",
-        "draft": "你正在填写的内容，避免刷新页面后丢失"
+        "draft": "你正在填写的内容，避免刷新页面后丢失",
+        "offline": "离线时显示的页面"
       },
       "duration": {
         "untilSignOut": "直到退出登录",

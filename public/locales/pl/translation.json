@@ -300,13 +300,13 @@
       },
       "duration": "Okres przechowywania",
       "essential": {
-        "description": "Te pliki cookie są niezbędne do podstawowego działania strony i nie można ich wyłączyć.",
+        "description": "Bez nich strona nie działa, dlatego nie można ich wyłączyć. To nie są pliki cookie, są w pamięci lokalnej Twojej przeglądarki.",
         "examples": {
-          "preferences": "Podstawowe preferencje",
-          "security": "Cookies bezpieczeństwa",
-          "session": "Sesyjne cookies do logowania"
+          "preferences": "Język i wygląd",
+          "security": "Ochrona logowania przed nadużyciem",
+          "session": "Zalogowanie"
         },
-        "title": "Niezbędne pliki cookie"
+        "title": "Niezbędne dane"
       },
       "title": "Rodzaje używanych plików cookie"
     },
@@ -326,9 +326,10 @@
         "appearance": "Jasny lub ciemny wygląd",
         "lists": "Oferty zapisane lub oglądane bez konta",
         "analytics": "Liczy wizyty. Tylko za twoją zgodą",
-        "small": "Przeczytane wiadomości, twoja lista przygotowań, kto cię zaprosił i zamknięcie propozycji instalacji",
+        "small": "Twoja lista przygotowań, kto Cię zaprosił i zamknięcie propozycji instalacji lub powiadomień",
         "page": "Dokąd wrócić po zalogowaniu i przywrócenie po aktualizacji strony",
-        "draft": "To, co piszesz, żeby nie zniknęło po odświeżeniu strony"
+        "draft": "To, co piszesz, żeby nie zniknęło po odświeżeniu strony",
+        "offline": "Strona widoczna bez połączenia"
       },
       "duration": {
         "untilSignOut": "Do wylogowania",
