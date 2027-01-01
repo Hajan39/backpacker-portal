@@ -6,7 +6,7 @@
     "title": "Trước khi mua bán: cần kiểm tra gì",
     "region": "Xe được đăng ký ở đâu?",
     "choose": "Chọn khu vực",
-    "unchecked": "Chúng tôi chưa kiểm tra quy định của khu vực này trên các trang chính thức nên không nêu bước thực hiện, thời hạn hay lệ phí nào ở đây. Hãy tìm hiểu các câu hỏi sau tại cơ quan chức năng trước khi trao tiền hoặc chìa khóa.",
+    "unchecked": "Chúng tôi chưa kiểm tra quy định của khu vực này. Hãy hỏi cơ quan chức năng trước khi trao tiền hoặc chìa khóa.",
     "sellerTitle": "Người bán",
     "buyerTitle": "Người mua",
     "seller": {
@@ -27,7 +27,7 @@
   },
   "form": {
     "title": "Hợp đồng mua bán để in",
-    "privacy": "Những gì bạn nhập ở đây chỉ nằm trong trình duyệt của bạn. Dữ liệu không được gửi cho chúng tôi hay lưu trên máy chủ, và sẽ mất khi bạn rời hoặc tải lại trang.",
+    "privacy": "Nội dung này chỉ nằm trong trình duyệt của bạn. Chúng tôi không nhận gì, và nó mất khi bạn rời trang.",
     "seller": "Người bán",
     "buyer": "Người mua",
     "vehicle": "Xe",
@@ -93,7 +93,7 @@
     "theftMismatch": "Tìm điểm sai trong “{{document}}”, như sai màu hay số công-tơ-mét. Xe bị trộm thường có.",
     "insuranceToRegister": "Bạn cần giấy tờ bảo hiểm để đăng ký xe.",
     "lienAgent": "Trước khi mua, nhờ “{{agent}}” kiểm tra quyền cầm giữ (nợ). Nếu có, bạn có thể phải chịu trách nhiệm.",
-    "billOfSaleShould": "Giấy bán xe nên ghi ngày, tên, địa chỉ và giấy tờ tùy thân của hai bên, xe kèm VIN và số ki-lô-mét, giá và cách thanh toán, cùng mọi cam kết về tình trạng xe.",
+    "billOfSaleShould": "Giấy bán xe nên ghi ngày, hai bên, xe kèm VIN và số ki-lô-mét, giá và mọi cam kết.",
     "reuseOwnPlate": "Bạn có thể dùng biển số hiện có của mình trên xe tối đa {{days}} ngày trước khi sang tên. Mang theo giấy tờ sở hữu và bảo hiểm. Không áp dụng cho xe thương mại.",
     "sellerLiable": "Bạn vẫn là chủ và chịu trách nhiệm về xe cho đến khi xe được đăng ký tên người mua.",
     "acceptOnline": "Nếu người bán chuyển xe trực tuyến, hãy chấp nhận và đăng ký xe trên {{service}} trong vòng {{hours}} giờ làm việc.",

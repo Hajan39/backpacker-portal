@@ -1,0 +1,13 @@
+{
+  "title": "Clés d'accès",
+  "text": "Connecte-toi avec ton empreinte, ton visage, un code PIN ou une clé de sécurité. Ton mot de passe marche toujours.",
+  "add": "Ajouter une clé d'accès",
+  "added": "Ajoutée le {{date}}",
+  "unnamed": "Clé d'accès",
+  "remove": "Supprimer",
+  "removeOne": "Supprimer {{name}}",
+  "removeText": "Tu ne pourras plus te connecter avec. Supprime-la aussi sur ton appareil.",
+  "already": "Cet appareil a déjà une clé d'accès pour ton compte.",
+  "failed": "Ça n'a pas marché. Réessaie.",
+  "unsupported": "Ce navigateur ne prend pas en charge les clés d'accès."
+}

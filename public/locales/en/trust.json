@@ -11,7 +11,7 @@
       "spam": "Advertising or repeated posts",
       "other": "Something else"
     },
-    "details": "What happened? (optional)",
+    "details": "What happened?",
     "privacy": "Only moderators read your report. The person it is about is not told who sent it.",
     "send": "Send report",
     "done": "Thank you. A moderator will look at it.",

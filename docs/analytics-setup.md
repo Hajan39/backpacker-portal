@@ -3,13 +3,14 @@
 Portál posílá údaje do služby `G-Q0VRH72SLS`. Jinou nastavíte proměnnou
 `VITE_MEASUREMENT_ID`, nebo `VITE_GA_MEASUREMENT_ID`. Měří se jen návštěvníci,
 kteří v liště cookies povolili analytiku, takže čísla budou vždy nižší než
-skutečnost. Používejte je k porovnání, ne jako přesný počet lidí.
+skutečnost. Souhlas platí jen v prohlížeči, kde ho člověk dal, a odhlášením končí.
+Odmítnutí platí u člena ve všech prohlížečích. Používejte je k porovnání, ne jako přesný počet lidí.
 
 ## Co se posílá
 
 | Událost | Kdy | Podrobnosti |
 | --- | --- | --- |
-| `page_view` | každá stránka | adresa bez části za `#` |
+| `page_view` | každá stránka | adresa bez hledání a bez čísla člena; místo názvu stránky také adresa, v názvu může být jméno |
 | `search` | hledání nebo filtr, až se ustálí | `area` (jobs, sale, rent, trips), `results` |
 | `job_view`, `job_apply_click` | otevřená nabídka, klik na odpověď | kategorie |
 | `view_item` | otevřený inzerát | `category` |

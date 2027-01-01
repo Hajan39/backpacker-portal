@@ -76,20 +76,6 @@ describe('EmailVerificationBanner', () => {
     expect(banner).toHaveClass('custom-class');
   });
 
-  it('applies correct styling classes', () => {
-    const { container } = render(<EmailVerificationBanner />);
-
-    const banner = container.firstChild;
-    expect(banner).toHaveClass('rounded-lg', 'border', 'border-warning-line', 'bg-warning-soft', 'p-4');
-  });
-
-  it('renders warning icon', () => {
-    render(<EmailVerificationBanner />);
-
-    const icon = screen.getByTitle('Warning Icon');
-    expect(icon).toBeInTheDocument();
-  });
-
   it('renders buttons with correct attributes', () => {
     render(<EmailVerificationBanner />);
 

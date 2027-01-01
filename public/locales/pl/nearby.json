@@ -1,7 +1,7 @@
 {
   "title": "Kto jest w pobliżu",
   "subtitle": "Podaj, gdzie będziesz, i zobacz, kto będzie w tym samym mieście w tym samym czasie.",
-  "signedOut": "Zaloguj się, aby podać, gdzie będziesz, i zobaczyć, kto jeszcze tam będzie. Twój pobyt widzą tylko osoby, których własny pobyt się z nim pokrywa.",
+  "signedOut": "Zaloguj się, aby podać, gdzie będziesz, i zobaczyć, kto jeszcze tam będzie. Widzą to tylko osoby z tym samym terminem.",
   "signIn": "Zaloguj się",
   "add": "Dodaj pobyt",
   "town": "Miasto",
@@ -9,8 +9,7 @@
   "chooseCountry": "Wybierz kraj",
   "from": "Od",
   "to": "Do",
-  "note": "Notatka (opcjonalnie)",
-  "privacyHint": "Podaj tylko miasto. Nie pisz, gdzie dokładnie śpisz: bez adresu i nazwy hostelu.",
+  "note": "Notatka",
   "safety": "Najpierw spotkajcie się w miejscu publicznym i powiedz komuś, dokąd i z kim idziesz.",
   "hidden": "Twój profil jest ukryty przed społecznością, więc inni nie zobaczą tu Ciebie, a Ty ich.",
   "hiddenLink": "Zmień to w ustawieniach",

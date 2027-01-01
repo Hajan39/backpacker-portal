@@ -69,10 +69,9 @@ function OfferForm({
     name: string,
     label: string,
     value: number,
-    limits: { min: number; max: number; step?: string },
-    hint?: string
+    limits: { min: number; max: number; step?: string }
   ) => (
-    <Field hint={hint} label={label}>
+    <Field help={`rental.${name}`} label={label}>
       <input
         className={fieldClass}
         defaultValue={value}
@@ -97,14 +96,12 @@ function OfferForm({
       </label>
       {active && (
         <div className="grid gap-4 sm:grid-cols-2">
-          {number(
-            "price",
-            t("offer.price"),
-            offer?.price_per_day ?? 0,
-            { min: 0, max: 100_000, step: "0.01" },
-            t("offer.priceHint")
-          )}
-          <Field label={t("offer.currency")}>
+          {number("price", t("offer.price"), offer?.price_per_day ?? 0, {
+            min: 0,
+            max: 100_000,
+            step: "0.01",
+          })}
+          <Field help="common.currency" label={t("offer.currency")}>
             <NativeSelect
               defaultValue={offer?.currency ?? listing.sale?.currency ?? "EUR"}
               name="currency"
@@ -117,13 +114,11 @@ function OfferForm({
             </NativeSelect>
           </Field>
           <div className="sm:col-span-2">
-            {number(
-              "deposit",
-              t("deposit"),
-              offer?.deposit ?? 0,
-              { min: 0, max: 1_000_000, step: "0.01" },
-              t("depositHint")
-            )}
+            {number("deposit", t("deposit"), offer?.deposit ?? 0, {
+              min: 0,
+              max: 1_000_000,
+              step: "0.01",
+            })}
           </div>
           {number("min", t("offer.min"), offer?.min_days ?? 1, {
             min: 1,
@@ -133,7 +128,7 @@ function OfferForm({
             min: 1,
             max: 90,
           })}
-          <Field label={t("offer.from")}>
+          <Field help="rental.from" label={t("offer.from")}>
             <input
               className={fieldClass}
               defaultValue={offer?.available_from ?? ""}
@@ -141,7 +136,7 @@ function OfferForm({
               type="date"
             />
           </Field>
-          <Field label={t("offer.to")}>
+          <Field help="rental.to" label={t("offer.to")}>
             <input
               className={fieldClass}
               defaultValue={offer?.available_to ?? ""}
@@ -150,7 +145,7 @@ function OfferForm({
             />
           </Field>
           <div className="sm:col-span-2">
-            <Field hint={t("offer.conditionsHint")} label={t("conditions")}>
+            <Field help="rental.conditions" label={t("conditions")}>
               <textarea
                 className={fieldClass}
                 defaultValue={offer?.conditions ?? ""}

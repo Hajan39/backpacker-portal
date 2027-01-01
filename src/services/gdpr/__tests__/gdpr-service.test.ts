@@ -156,17 +156,43 @@ describe("gdprService.getConsent", () => {
     expect(result).toEqual(essentialOnly);
   });
 
-  it("returns DB consent for authenticated users", async () => {
-    mockAuthUser("user-123");
+  it.each([
+    ["asks in a new browser although the account agreed elsewhere", null],
+    ["a newer yes here holds", allAccepted],
+  ])("%s", async (_, here) => {
+    mockAuthUser();
+    if (here) {
+      setLocalConsent(here);
+    }
+    mockSingle.mockResolvedValue({
+      data: mockDbSettings(here ? essentialOnly : allAccepted),
+      error: null,
+    });
+    expect(await gdprService.getConsent()).toEqual(here);
+  });
+
+  it("does not ask who refused in another browser, also after an older yes here", async () => {
+    mockAuthUser();
+    mockSingle.mockResolvedValue({
+      data: mockDbSettings(essentialOnly),
+      error: null,
+    });
+    expect(await gdprService.getConsent()).toEqual(essentialOnly);
+    setLocalConsent(allAccepted, new Date(Date.now() - 2 * 86_400_000));
+    expect(await gdprService.getConsent()).toEqual(essentialOnly);
+  });
+
+  it("a guest who refused stays refused after signing in to an account that agreed", async () => {
+    mockGuest();
+    await gdprService.saveConsent(essentialOnly);
+    mockAuthUser();
     mockSingle.mockResolvedValue({
       data: mockDbSettings(allAccepted),
       error: null,
     });
-
-    const result = await gdprService.getConsent();
-
-    expect(result).toEqual(allAccepted);
-    expect(mockFrom).toHaveBeenCalledWith("privacy_settings");
+    expect(await gdprService.getConsent()).toEqual(essentialOnly);
+    expect(await gdprService.getConsent()).toEqual(essentialOnly);
+    expect(mockUpsert).not.toHaveBeenCalled();
   });
 
   it("falls back to localStorage if DB has no record for authenticated user", async () => {
@@ -190,76 +216,6 @@ describe("gdprService.getConsent", () => {
     const result = await gdprService.getConsent();
 
     expect(result).toEqual(allAccepted);
-  });
-});
-
-// ─── migrateLocalStorageToDatabase ─────────────────────────────
-
-describe("gdprService.migrateLocalStorageToDatabase", () => {
-  it("does nothing if localStorage is empty", async () => {
-    await gdprService.migrateLocalStorageToDatabase("user-123");
-
-    expect(mockFrom).not.toHaveBeenCalled();
-  });
-
-  it("migrates localStorage to DB and clears localStorage", async () => {
-    setLocalConsent(allAccepted);
-    // No existing DB settings
-    mockSingle.mockResolvedValue({
-      data: null,
-      error: { code: "PGRST116", message: "No rows found" },
-    });
-    mockUpsert.mockResolvedValue({ error: null });
-
-    await gdprService.migrateLocalStorageToDatabase("user-789");
-
-    // Should save to DB
-    expect(mockUpsert).toHaveBeenCalledWith(
-      expect.objectContaining({
-        user_id: "user-789",
-        allow_analytics: true,
-        allow_marketing: false,
-        allow_data_processing: false,
-        allow_cookies: true,
-      }),
-      { onConflict: "user_id" }
-    );
-
-    // localStorage should be cleared
-    expect(localStorage.getItem(LOCALSTORAGE_KEY)).toBeNull();
-  });
-
-  it("does NOT overwrite existing DB settings", async () => {
-    setLocalConsent(allAccepted);
-    // DB already has settings
-    mockSingle.mockResolvedValue({
-      data: mockDbSettings(essentialOnly),
-      error: null,
-    });
-
-    await gdprService.migrateLocalStorageToDatabase("user-123");
-
-    // Should NOT call upsert
-    expect(mockUpsert).not.toHaveBeenCalled();
-
-    // localStorage should still be cleared
-    expect(localStorage.getItem(LOCALSTORAGE_KEY)).toBeNull();
-  });
-
-  it("keeps localStorage if migration fails", async () => {
-    setLocalConsent(essentialOnly);
-    mockSingle.mockResolvedValue({
-      data: null,
-      error: { code: "PGRST116", message: "No rows found" },
-    });
-    mockUpsert.mockResolvedValue({
-      error: { message: "Permission denied", code: "42501" },
-    });
-
-    await gdprService.migrateLocalStorageToDatabase("user-123");
-
-    // localStorage should remain (migration failed)
-    expect(localStorage.getItem(LOCALSTORAGE_KEY)).not.toBeNull();
   });
 });
 
@@ -289,20 +245,15 @@ describe("gdprService.hasConsent", () => {
   });
 });
 
-// ─── clearLocalConsent ─────────────────────────────────────────
-
-describe("gdprService.clearLocalConsent", () => {
-  it("removes consent from localStorage", () => {
-    setLocalConsent(allAccepted);
-    expect(localStorage.getItem(LOCALSTORAGE_KEY)).not.toBeNull();
-
-    gdprService.clearLocalConsent();
-
-    expect(localStorage.getItem(LOCALSTORAGE_KEY)).toBeNull();
-  });
-
-  it("does not throw if localStorage is already empty", () => {
-    expect(() => gdprService.clearLocalConsent()).not.toThrow();
+describe("gdprService.forgetPermission", () => {
+  it.each([
+    ["forgets a yes, so that the next person is asked", allAccepted, null],
+    ["keeps a no", essentialOnly, essentialOnly],
+  ])("%s", async (_, answer, left) => {
+    mockGuest();
+    setLocalConsent(answer);
+    gdprService.forgetPermission();
+    expect(await gdprService.getConsent()).toEqual(left);
   });
 });
 
@@ -404,7 +355,7 @@ describe("how long an answer lasts", () => {
     mockAuthUser();
     mockSingle.mockResolvedValue({
       data: {
-        ...mockDbSettings(allAccepted),
+        ...mockDbSettings(essentialOnly),
         last_updated: monthsAgo(13).toISOString(),
       },
       error: null,

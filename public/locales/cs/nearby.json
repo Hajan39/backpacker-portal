@@ -1,7 +1,7 @@
 {
   "title": "Kdo je poblíž",
   "subtitle": "Napište, kde budete, a uvidíte, kdo bude ve stejném městě ve stejnou dobu.",
-  "signedOut": "Po přihlášení můžete uvést, kde budete, a uvidíte, kdo tam bude také. Váš pobyt uvidí jen členové, jejichž vlastní pobyt se s ním překrývá.",
+  "signedOut": "Přihlaste se, napište, kde budete, a uvidíte, kdo tam bude také. Vidí to jen členové se stejným termínem.",
   "signIn": "Přihlásit se",
   "add": "Přidat pobyt",
   "town": "Město",
@@ -9,8 +9,7 @@
   "chooseCountry": "Vyberte zemi",
   "from": "Od",
   "to": "Do",
-  "note": "Poznámka (nepovinná)",
-  "privacyHint": "Uveďte jen město. Nepište, kde přesně spíte: žádnou adresu ani název hostelu.",
+  "note": "Poznámka",
   "safety": "Poprvé se sejděte na veřejném místě a někomu řekněte, kam jdete a s kým.",
   "hidden": "Váš profil je před komunitou skrytý, takže ostatní tu neuvidí vás a vy neuvidíte je.",
   "hiddenLink": "Změnit v nastavení",

@@ -18,14 +18,8 @@ import {
   LocationSelect,
 } from "@/components/forms/user/location-select";
 import { Button } from "@/components/ui/button";
+import { Choice } from "@/components/ui/choice";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useDraft, useKeepDraft } from "@/hooks/use-draft";
 import { uploadPhotos } from "@/services/photos-service";
@@ -105,6 +99,7 @@ const LocationItem: React.FC<{
       <div className="min-w-0 flex-1">
         <LocationSelect
           className="w-full"
+          help="listing.location"
           label={
             index === 0
               ? t("listings.form.primaryLocation", "Primary Location")
@@ -126,7 +121,7 @@ const LocationItem: React.FC<{
       {canRemove && (
         <Button
           aria-label={t("common.remove", "Remove")}
-          className="mt-5 h-11 w-11 shrink-0 p-0 text-danger hover:text-danger"
+          className="mt-7 h-11 w-11 shrink-0 p-0 text-danger hover:text-danger"
           onClick={onRemove}
           size="sm"
           type="button"
@@ -396,7 +391,6 @@ export function ListingForm({
     editing,
     resumed: Boolean(draft),
   });
-  const categoryProblem = steps.problem("category");
   const photosLost = values.newPhotos > 0 && photoFiles.length === 0;
 
   const photosStep = (
@@ -404,7 +398,9 @@ export function ListingForm({
       <form.AppField name="photos">
         {(field) => (
           <div className="space-y-2">
-            <Label>{t("listings.form.photos", "Photos")}</Label>
+            <Label help="listing.photos">
+              {t("listings.form.photos", "Photos")}
+            </Label>
             <Suspense
               fallback={
                 <div className="flex h-32 items-center justify-center rounded-lg border-2 border-border border-dashed bg-muted">
@@ -425,59 +421,27 @@ export function ListingForm({
                 }}
               />
             </Suspense>
-            <p className="text-muted-foreground text-xs">
-              {photosLost
-                ? t("listings.form.photosLost")
-                : t(
-                    "listings.form.photosHint",
-                    "You can upload up to 10 photos. Files will be uploaded when you submit the form."
-                  )}
-            </p>
+            {photosLost && (
+              <p className="text-danger text-sm">
+                {t("listings.form.photosLost")}
+              </p>
+            )}
           </div>
         )}
       </form.AppField>
       <form.AppField name="category">
         {(field) => (
-          <div className="space-y-2">
-            <Label htmlFor="listing-category" required>
-              {t("listings.form.category", "Category")}
-            </Label>
-            <Select
-              onValueChange={(value) => field.handleChange(value)}
-              value={field.state.value}
-            >
-              <SelectTrigger
-                aria-describedby={categoryProblem && "listing-category-error"}
-                aria-invalid={Boolean(categoryProblem)}
-                aria-required="true"
-                className="w-full"
-                id="listing-category"
-              >
-                <SelectValue
-                  placeholder={t(
-                    "jobs.create.placeholders.category",
-                    "Select category"
-                  )}
-                />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.entries(LISTING_CATEGORIES).map(([key, value]) => (
-                  <SelectItem key={key} value={value}>
-                    {getListingCategoryLabel(t, value)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            {categoryProblem && (
-              <p
-                className="text-danger text-sm"
-                id="listing-category-error"
-                role="alert"
-              >
-                {categoryProblem}
-              </p>
-            )}
-          </div>
+          <field.Choice
+            error={steps.problem("category")}
+            help="listing.category"
+            label={t("listings.form.category", "Category")}
+            name="category"
+            options={Object.values(LISTING_CATEGORIES).map((value) => ({
+              value,
+              label: getListingCategoryLabel(t, value),
+            }))}
+            required
+          />
         )}
       </form.AppField>
     </>
@@ -488,6 +452,7 @@ export function ListingForm({
       {(field) => (
         <field.TextField
           error={steps.problem("title")}
+          help="listing.title"
           label={t("listings.form.title", "Title")}
           name="title"
           placeholder={t(
@@ -503,26 +468,15 @@ export function ListingForm({
   const condition = (
     <form.AppField name="condition">
       {(field) => (
-        <div className="space-y-2">
-          <Label htmlFor="listing-condition">
-            {t("listings.form.condition", "Condition")}
-          </Label>
-          <Select
-            onValueChange={(value) => field.handleChange(value)}
-            value={field.state.value || ""}
-          >
-            <SelectTrigger className="w-full" id="listing-condition">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {Object.entries(LISTING_CONDITION).map(([key, value]) => (
-                <SelectItem key={key} value={value}>
-                  {getListingConditionLabel(t, value)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+        <field.Choice
+          help="listing.condition"
+          label={t("listings.form.condition", "Condition")}
+          name="condition"
+          options={Object.values(LISTING_CONDITION).map((value) => ({
+            value,
+            label: getListingConditionLabel(t, value),
+          }))}
+        />
       )}
     </form.AppField>
   );
@@ -532,6 +486,7 @@ export function ListingForm({
       {(field) => (
         <field.Textarea
           error={steps.problem("description")}
+          help="listing.description"
           label={t("listings.form.description", "Description")}
           name="description"
           placeholder={t(
@@ -553,6 +508,7 @@ export function ListingForm({
           {(field) => (
             <field.TextField
               error={steps.problem("vehicleDetails.make")}
+              help="listing.make"
               label={t("listings.form.make", "Make")}
               name="vehicleDetails.make"
               placeholder={t("listings.form.makePlaceholder", "e.g. Toyota")}
@@ -564,6 +520,7 @@ export function ListingForm({
           {(field) => (
             <field.TextField
               error={steps.problem("vehicleDetails.model")}
+              help="listing.model"
               label={t("listings.form.model", "Model")}
               name="vehicleDetails.model"
               placeholder={t("listings.form.modelPlaceholder", "e.g. Camry")}
@@ -575,6 +532,7 @@ export function ListingForm({
           {(field) => (
             <field.TextField
               error={steps.problem("vehicleDetails.year")}
+              help="listing.year"
               id="vehicle-year"
               inputMode="numeric"
               label={t("listings.form.year", "Year")}
@@ -589,6 +547,7 @@ export function ListingForm({
           {(field) => (
             <field.TextField
               error={steps.problem("vehicleDetails.mileage_km")}
+              help="listing.mileage"
               id="vehicle-mileage"
               inputMode="numeric"
               label={t("listings.form.mileage", "Mileage (km)")}
@@ -608,6 +567,7 @@ export function ListingForm({
   const equipmentStep = (
     <>
       <WordList
+        help="listing.equipment"
         label={t("listings.form.equipment", "Equipment")}
         onChange={(words) =>
           form.setFieldValue("vehicleDetails.equipment", words)
@@ -631,6 +591,7 @@ export function ListingForm({
         <form.AppField name="vehicleDetails.inspection_valid_until">
           {(field) => (
             <field.TextField
+              help="listing.inspectionUntil"
               id="vehicle-inspection"
               label={t(
                 "listings.form.inspectionValidUntil",
@@ -644,6 +605,7 @@ export function ListingForm({
         <form.AppField name="vehicleDetails.inspection_notes">
           {(field) => (
             <field.Textarea
+              help="listing.inspectionNotes"
               label={t("listings.form.inspectionNotes", "Inspection Notes")}
               name="vehicleDetails.inspection_notes"
               rows={3}
@@ -653,6 +615,7 @@ export function ListingForm({
         <form.AppField name="vehicleDetails.vin">
           {(field) => (
             <field.TextField
+              help="listing.vin"
               label={t("listings.form.vin", "VIN")}
               maxLength={17}
               name="vehicleDetails.vin"
@@ -745,43 +708,23 @@ export function ListingForm({
       </form.AppField>
       <form.AppField name="forSale">
         {(field) => (
-          <fieldset className="space-y-2">
-            <legend className="mb-2 font-medium text-foreground text-sm">
-              {t("listings.form.whatNext", "What do you want to do with it?")}
-            </legend>
-            {[
+          <Choice
+            help="listing.whatNext"
+            label={t(
+              "listings.form.whatNext",
+              "What do you want to do with it?"
+            )}
+            name="forSale"
+            onChange={field.handleChange}
+            options={[
+              { value: true, label: t("listings.form.listForSale") },
               {
-                sale: true,
-                label: t(
-                  "listings.form.listForSale",
-                  "List this item for sale in the marketplace"
-                ),
+                value: false,
+                label: t("listings.form.onlySaveVehicle", "Only save it"),
               },
-              {
-                sale: false,
-                label: isVehicle
-                  ? t("listings.form.onlySaveVehicle", "Only save it")
-                  : t(
-                      "listings.form.onlySave",
-                      "Only save it. You can set up lending afterwards."
-                    ),
-              },
-            ].map(({ sale, label }) => (
-              <label
-                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-border px-4 py-2 text-foreground has-checked:border-primary"
-                key={label}
-              >
-                <input
-                  checked={field.state.value === sale}
-                  className="size-5 shrink-0 accent-primary"
-                  name="forSale"
-                  onChange={() => field.handleChange(sale)}
-                  type="radio"
-                />
-                {label}
-              </label>
-            ))}
-          </fieldset>
+            ]}
+            value={field.state.value}
+          />
         )}
       </form.AppField>
 
@@ -791,6 +734,7 @@ export function ListingForm({
             {(field) => (
               <field.TextField
                 error={steps.problem("price")}
+                help="listing.price"
                 id="listing-price"
                 inputMode="decimal"
                 label={t("listings.form.price", "Price")}
@@ -807,6 +751,7 @@ export function ListingForm({
           <form.AppField name="currency">
             {(field) => (
               <CurrencySelect
+                help="common.currency"
                 label={t("listings.form.currency", "Currency")}
                 onChange={(value) => {
                   setCurrencyChosen(true);
@@ -821,7 +766,7 @@ export function ListingForm({
       <form.AppField name="sellerBusiness">
         {(field) => (
           <field.Checkbox
-            helperText={t("listings.form.businessHint")}
+            help="listing.business"
             label={t("listings.form.business")}
             name="sellerBusiness"
           />

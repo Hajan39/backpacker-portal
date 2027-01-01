@@ -2,9 +2,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { Notice } from "@/components/common/notice";
 import { Field, fieldClass } from "@/components/meet/meet-ui";
 import { Button } from "@/components/ui/button";
-import { NativeSelect } from "@/components/ui/native-select";
+import { Choice } from "@/components/ui/choice";
 import {
   createPlanLink,
   type LinkKind,
@@ -52,42 +53,45 @@ export function PlanLinks({ planId }: { planId: string }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Field label={t("linkKind")}>
-          <NativeSelect
-            onChange={(event) => setKind(event.target.value as LinkKind)}
-            value={kind}
-          >
-            <option value="share">{t("share")}</option>
-            <option value="invite">{t("invite")}</option>
-          </NativeSelect>
-        </Field>
-        <Field label={t("days")}>
-          <NativeSelect
-            onChange={(event) => setDays(Number(event.target.value))}
-            value={days}
-          >
-            {DAYS.map((count) => (
-              <option key={count} value={count}>
-                {count.toLocaleString(locale, {
-                  style: "unit",
-                  unit: "day",
-                  unitDisplay: "long",
-                })}
-              </option>
-            ))}
-          </NativeSelect>
-        </Field>
+      <div className="space-y-4">
+        <Choice
+          help="trip.linkKind"
+          label={t("linkKind")}
+          name="kind"
+          onChange={setKind}
+          options={(["share", "invite"] as const).map((value) => ({
+            value,
+            label: t(value),
+          }))}
+          value={kind}
+        />
+        <Choice
+          help="trip.linkDays"
+          label={t("days")}
+          name="days"
+          onChange={setDays}
+          options={DAYS.map((value) => ({
+            value,
+            label: value.toLocaleString(locale, {
+              style: "unit",
+              unit: "day",
+              unitDisplay: "long",
+            }),
+          }))}
+          value={days}
+        />
         {kind === "invite" && (
-          <Field label={t("role")}>
-            <NativeSelect
-              onChange={(event) => setRole(event.target.value as MemberRole)}
-              value={role}
-            >
-              <option value="viewer">{t("viewer")}</option>
-              <option value="editor">{t("editor")}</option>
-            </NativeSelect>
-          </Field>
+          <Choice
+            help="trip.role"
+            label={t("role")}
+            name="role"
+            onChange={setRole}
+            options={(["viewer", "editor"] as const).map((value) => ({
+              value,
+              label: t(value),
+            }))}
+            value={role}
+          />
         )}
       </div>
       <p className="text-muted-foreground text-sm">
@@ -97,7 +101,7 @@ export function PlanLinks({ planId }: { planId: string }) {
         {t("createLink")}
       </Button>
       {create.data && (
-        <div className="space-y-2 rounded-xl border border-success-line bg-success-soft p-4">
+        <Notice className="space-y-2">
           <Field label={t("once")}>
             <input
               className={fieldClass}
@@ -110,7 +114,7 @@ export function PlanLinks({ planId }: { planId: string }) {
           <Button onClick={() => void copy(create.data)} variant="outline">
             {t("copy")}
           </Button>
-        </div>
+        </Notice>
       )}
       <ul className="space-y-2">
         {links.map((link) => (

@@ -8,7 +8,7 @@ import { CountrySelect, PerkChips } from "@/components/jobs/job-filters";
 import { categoryLabel } from "@/components/jobs/labels";
 import { Field, fieldClass } from "@/components/meet/meet-ui";
 import { Button } from "@/components/ui/button";
-import { NativeSelect } from "@/components/ui/native-select";
+import { Choice } from "@/components/ui/choice";
 import { STAY_KINDS } from "@/services/stays/stay-form";
 import {
   MAX_NAME,
@@ -85,6 +85,7 @@ function ThingFields({
   return (
     <>
       <FilterInput
+        help="watch.search"
         id={`${id}-search`}
         label={t("watches:form.search")}
         onChange={(search) => set({ search })}
@@ -92,6 +93,7 @@ function ThingFields({
       />
       <div className="grid grid-cols-2 items-end gap-3 sm:col-span-2 sm:gap-4">
         <FilterSelect
+          help="watch.category"
           id={`${id}-category`}
           label={t("watches:form.category")}
           onChange={(category) => set({ category })}
@@ -102,6 +104,7 @@ function ThingFields({
           value={values.category}
         />
         <FilterSelect
+          help="listing.condition"
           id={`${id}-condition`}
           label={t("translation:listings.filters.condition")}
           onChange={(condition) => set({ condition })}
@@ -114,6 +117,7 @@ function ThingFields({
       </div>
       <div className="grid grid-cols-2 items-end gap-3 sm:col-span-2 sm:gap-4">
         <FilterInput
+          help="watch.price"
           id={`${id}-min-price`}
           label={t("watches:form.minPrice")}
           onChange={(minPrice) => set({ minPrice })}
@@ -121,6 +125,7 @@ function ThingFields({
           value={values.minPrice}
         />
         <FilterInput
+          help="watch.price"
           id={`${id}-price`}
           label={t("watches:form.maxPrice")}
           onChange={(maxPrice) => set({ maxPrice })}
@@ -129,20 +134,19 @@ function ThingFields({
         />
       </div>
       <CurrencySelect
-        className="min-w-0 [&_button]:min-h-11"
+        className="min-w-0 [&_[role=combobox]]:min-h-11"
+        help="watch.currency"
         label={t("watches:form.currency")}
         onChange={(currency) => set({ currency })}
         value={values.currency as "CZK"}
       />
       <FilterInput
+        help="watch.place"
         id={`${id}-place`}
         label={t("watches:form.place")}
         onChange={(place) => set({ place })}
         value={values.place}
       />
-      <p className="text-muted-foreground text-sm sm:col-span-2">
-        {t("watches:form.currencyNote")}
-      </p>
     </>
   );
 }
@@ -153,24 +157,27 @@ function JobFields({ values, set }: FieldsProps) {
   return (
     <>
       <FilterInput
+        help="watch.search"
         id={`${id}-search`}
         label={t("watches:form.search")}
         onChange={(search) => set({ search })}
         value={values.search}
       />
-      <Field label={t("jobs.browse.country")}>
+      <Field help="watch.country" label={t("jobs.browse.country")}>
         <CountrySelect
           onChange={(country) => set({ country })}
           value={values.country}
         />
       </Field>
       <FilterInput
+        help="watch.place"
         id={`${id}-place`}
         label={t("jobs.browse.city")}
         onChange={(place) => set({ place })}
         value={values.place}
       />
       <FilterSelect
+        help="watch.category"
         id={`${id}-category`}
         label={t("jobs.browse.category")}
         onChange={(category) => set({ category })}
@@ -200,18 +207,20 @@ function RideFields({ values, set }: FieldsProps) {
   return (
     <>
       <FilterInput
+        help="watch.place"
         id={`${id}-place`}
         label={t("form.from")}
         onChange={(place) => set({ place })}
         value={values.place}
       />
       <FilterInput
+        help="watch.to"
         id={`${id}-to`}
         label={t("form.to")}
         onChange={(toPlace) => set({ toPlace })}
         value={values.toPlace}
       />
-      <Field label={t("form.dateFrom")}>
+      <Field help="watch.dates" label={t("form.dateFrom")}>
         <input
           className={fieldClass}
           min={earliestToday()}
@@ -220,7 +229,7 @@ function RideFields({ values, set }: FieldsProps) {
           value={values.dateFrom}
         />
       </Field>
-      <Field label={t("form.dateTo")}>
+      <Field help="watch.dates" label={t("form.dateTo")}>
         <input
           className={fieldClass}
           min={values.dateFrom || earliestToday()}
@@ -239,12 +248,14 @@ function StayFields({ values, set }: FieldsProps) {
   return (
     <>
       <FilterInput
+        help="watch.place"
         id={`${id}-town`}
         label={t("form.town")}
         onChange={(place) => set({ place })}
         value={values.place}
       />
       <FilterSelect
+        help="watch.country"
         id={`${id}-country`}
         label={t("form.country")}
         onChange={(country) => set({ country })}
@@ -254,6 +265,7 @@ function StayFields({ values, set }: FieldsProps) {
         value={values.country}
       />
       <FilterSelect
+        help="stay.kind"
         id={`${id}-kind`}
         label={t("form.kind")}
         onChange={(category) => set({ category })}
@@ -327,24 +339,24 @@ export function WatchForm({ ownerId, watch, full, onSaved }: WatchFormProps) {
       <p className="text-muted-foreground text-sm">{t("form.hint")}</p>
       <div className="grid gap-4 sm:grid-cols-2">
         {!watch && (
-          <Field label={t("form.kind")}>
-            <NativeSelect
-              onChange={(event) => {
-                setKind(event.target.value as WatchKind);
-                // A category or a place means something else elsewhere.
-                set({ ...EMPTY, name: values.name });
-              }}
-              value={kind}
-            >
-              {WATCH_KINDS.map((value) => (
-                <option key={value} value={value}>
-                  {t(`kinds.${value}`)}
-                </option>
-              ))}
-            </NativeSelect>
-          </Field>
+          <Choice
+            className="sm:col-span-2"
+            help="watch.kind"
+            label={t("form.kind")}
+            name="kind"
+            onChange={(next) => {
+              setKind(next);
+              // A category or a place means something else elsewhere.
+              set({ ...EMPTY, name: values.name });
+            }}
+            options={WATCH_KINDS.map((value) => ({
+              value,
+              label: t(`kinds.${value}`),
+            }))}
+            value={kind}
+          />
         )}
-        <Field label={t("form.name")}>
+        <Field help="watch.name" label={t("form.name")}>
           <input
             className={fieldClass}
             maxLength={MAX_NAME}

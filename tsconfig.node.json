@@ -23,6 +23,9 @@
     "api/_lists.ts",
     "api/_seo.ts",
     "api/_site.ts",
+    "src/settings/browser-storage.ts",
+    "src/settings/contact-config.ts",
+    "src/settings/legal-texts.ts",
     "src/settings/page-titles.ts",
     "src/settings/app-addresses.ts",
     "src/types/outdoors.ts"

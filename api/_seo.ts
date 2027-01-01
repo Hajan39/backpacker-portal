@@ -261,7 +261,7 @@ function spotMeta(
     bodyHtml: contentHtml({
       heading: name,
       facts: [
-        ["What is there", kind],
+        ["Kind of place", kind],
         ["Position", `${lat}, ${lng}`],
         ["Who allows it", SPOT_ACCESS[String(entity.access)] ?? ""],
       ],

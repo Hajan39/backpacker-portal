@@ -9,6 +9,7 @@ import { Field, fieldClass, SafetyNote } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Choice } from "@/components/ui/choice";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Switch } from "@/components/ui/switch";
@@ -72,7 +73,7 @@ function EntryForm({
     },
   });
   const yearField = (name: "from" | "to", min: string) => (
-    <Field label={t(`form.${name}`)}>
+    <Field help="experience.year" label={t(`form.${name}`)}>
       <input
         className={fieldClass}
         inputMode="numeric"
@@ -93,21 +94,18 @@ function EntryForm({
           save.mutate();
         }}
       >
-        <Field label={t("form.section")}>
-          <NativeSelect
-            onChange={(event) =>
-              set({ section: event.target.value as Section })
-            }
-            value={draft.section}
-          >
-            {SECTIONS.map((section) => (
-              <option key={section} value={section}>
-                {t(`sections.${section}`)}
-              </option>
-            ))}
-          </NativeSelect>
-        </Field>
-        <Field hint={t("form.titleHint")} label={t("form.title")}>
+        <Choice
+          help="experience.section"
+          label={t("form.section")}
+          name="section"
+          onChange={(section) => set({ section })}
+          options={SECTIONS.map((value) => ({
+            value,
+            label: t(`sections.${value}`),
+          }))}
+          value={draft.section}
+        />
+        <Field help="experience.title" label={t("form.title")}>
           <input
             className={fieldClass}
             maxLength={100}
@@ -118,7 +116,7 @@ function EntryForm({
           />
         </Field>
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label={t("form.country")}>
+          <Field help="experience.country" label={t("form.country")}>
             <NativeSelect
               onChange={(event) => set({ country: event.target.value })}
               value={draft.country}
@@ -137,7 +135,7 @@ function EntryForm({
           {yearField("from", "1950")}
           {yearField("to", draft.from || "1950")}
         </div>
-        <Field hint={t("form.detailsHint")} label={t("form.details")}>
+        <Field help="experience.details" label={t("form.details")}>
           <textarea
             className={fieldClass}
             maxLength={1000}

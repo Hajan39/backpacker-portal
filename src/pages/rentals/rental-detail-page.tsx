@@ -92,7 +92,7 @@ function AnswerRequest({ rental }: { rental: Rental }) {
   const [declining, setDeclining] = useState(false);
   return (
     <section className={cardClass}>
-      <Field hint={t("detail.handoverHint")} label={t("detail.handover")}>
+      <Field help="rental.handover" label={t("detail.handover")}>
         <textarea
           className={fieldClass}
           maxLength={500}
@@ -209,7 +209,7 @@ function Handover({ rental, isOwner }: { rental: Rental; isOwner: boolean }) {
             void run(() => saveHandoverNote(rental.id, note));
           }}
         >
-          <Field hint={t("detail.handoverHint")} label={t("detail.handover")}>
+          <Field help="rental.handover" label={t("detail.handover")}>
             <textarea
               className={fieldClass}
               maxLength={500}

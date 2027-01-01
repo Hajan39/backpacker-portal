@@ -23,7 +23,7 @@
   "code": "Execute este comando em um terminal, abra o Claude Code e pergunte.",
   "others": {
     "title": "Outros assistentes",
-    "intro": "O endereço funciona com qualquer assistente que aceite servidores MCP remotos sem login. Estes nós não testamos, então siga a ajuda de cada um:"
+    "intro": "Funciona com qualquer assistente que aceite servidores MCP remotos sem login. Estes nós não testamos:"
   },
   "claude": "Claude na web e no computador: Customize, Connectors, Add custom connector, cole o endereço e escolha “No sign-in”.",
   "gemini": "Gemini: segundo o Google, apps personalizados são conectados na versão web do Gemini e por enquanto exigem conta pessoal, 18 anos ou mais, estar nos EUA e histórico ativado. Pode haver outros limites, por exemplo de idioma.",
@@ -36,19 +36,19 @@
   },
   "schedule": {
     "title": "Repetir uma busca",
-    "text": "Alguns assistentes conseguem executar tarefas agendadas. Peça ao seu que repita a busca, por exemplo toda segunda-feira, e mostre só anúncios novos. O agendamento e os avisos são do assistente e dependem do plano, das configurações e da sua região. O Backpacker Portal não os executa."
+    "text": "Se o seu assistente consegue executar tarefas agendadas, peça que repita a busca e mostre só anúncios novos. Nós não a executamos."
   },
   "data": {
     "title": "O que você recebe",
-    "text": "Os mesmos anúncios do site, com no máximo um minuto de atraso. Cada um tem um ID fixo, um link e o dia da publicação. Sempre abra o link e confira salário, visto e alojamento antes de decidir."
+    "text": "Os mesmos anúncios do site. Abra o link e confira salário, visto e alojamento antes de decidir."
   },
   "limits": {
     "title": "Uso justo",
-    "text": "Um endereço pode fazer cerca de 20 buscas por minuto e recebe 20 resultados por vez. Buscas pessoais e agendadas são bem-vindas. Copiar, espelhar ou revender todo o banco de dados, não."
+    "text": "Cerca de 20 buscas por minuto, 20 resultados por vez. Não copie todo o banco de dados."
   },
   "privacy": {
     "title": "Privacidade",
-    "text": "Anotamos apenas qual ferramenta foi usada, quanto demorou e se funcionou, não o que você perguntou. Nossa hospedagem vê o endereço da solicitação, como em qualquer página. O que o assistente guarda depende do fornecedor dele."
+    "text": "Anotamos qual ferramenta foi usada, quanto demorou e se funcionou, não o que você perguntou."
   },
   "trouble": {
     "title": "Quando não funciona",

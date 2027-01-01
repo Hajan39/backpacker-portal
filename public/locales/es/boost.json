@@ -7,7 +7,7 @@
   "terms": {
     "title": "Antes de pagar",
     "start": "Empieza cuando Stripe confirma el pago y termina a los {{count}} días. No se renueva.",
-    "place": "El anuncio se marca como destacado. Su lugar en los resultados normales no cambia. En el recuadro caben tres anuncios; si hay más, se turnan.",
+    "place": "El anuncio se marca como destacado. Su lugar en los resultados no cambia. El recuadro muestra tres a la vez.",
     "end": "Si vendes o retiras el anuncio antes, el destacado termina y no se devuelve el resto.",
     "rules": "Un anuncio que incumple las normas puede retirarse aunque esté destacado.",
     "refund": "Si el destacado no empieza, devolvemos todo el importe.",
@@ -35,7 +35,7 @@
   "job": {
     "title": "Destacar una oferta de trabajo",
     "intro": "Tu oferta aparecerá {{count}} días en un recuadro aparte, encima de los resultados de trabajo.",
-    "place": "La oferta se marca como destacada. Su lugar en los resultados normales no cambia. En el recuadro caben dos ofertas; si hay más, se turnan.",
+    "place": "La oferta se marca como destacada. Su lugar en los resultados no cambia. El recuadro muestra dos a la vez.",
     "end": "Si la oferta caduca o la eliminas antes, el destacado termina y no se devuelve el resto.",
     "not_for_sale": "Solo se puede destacar una oferta que ahora se ve en la web.",
     "already_promoted": "Esta oferta ya está destacada."

@@ -7,7 +7,7 @@
   "terms": {
     "title": "Trước khi thanh toán",
     "start": "Bắt đầu khi Stripe xác nhận thanh toán và kết thúc sau {{count}} ngày. Không tự gia hạn.",
-    "place": "Tin được ghi rõ là tin quảng bá. Vị trí trong kết quả thường không đổi. Khung chứa được ba tin; nếu nhiều hơn, các tin thay phiên nhau.",
+    "place": "Tin được ghi rõ là tin quảng bá. Vị trí trong kết quả không đổi. Khung hiện ba tin một lúc.",
     "end": "Nếu bạn bán hoặc gỡ tin sớm hơn, việc quảng bá kết thúc và phần còn lại không được hoàn tiền.",
     "rules": "Tin vi phạm quy định có thể bị gỡ dù đang được quảng bá.",
     "refund": "Nếu việc quảng bá không bắt đầu, chúng tôi hoàn lại toàn bộ số tiền.",
@@ -35,7 +35,7 @@
   "job": {
     "title": "Quảng bá tin tuyển dụng",
     "intro": "Tin tuyển dụng của bạn sẽ hiện {{count}} ngày trong một khung riêng phía trên kết quả việc làm.",
-    "place": "Tin được ghi rõ là tin quảng bá. Vị trí trong kết quả thường không đổi. Khung chứa được hai tin; nếu nhiều hơn, các tin thay phiên nhau.",
+    "place": "Tin được ghi rõ là tin quảng bá. Vị trí trong kết quả không đổi. Khung hiện hai tin một lúc.",
     "end": "Nếu tin hết hạn hoặc bạn xóa sớm hơn, việc quảng bá kết thúc và phần còn lại không được hoàn tiền.",
     "not_for_sale": "Chỉ quảng bá được tin tuyển dụng đang hiện trên trang.",
     "already_promoted": "Tin tuyển dụng này đang được quảng bá."

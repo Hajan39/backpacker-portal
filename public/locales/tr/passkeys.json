@@ -1,0 +1,13 @@
+{
+  "title": "Geçiş anahtarları",
+  "text": "Parmak izi, yüz, PIN veya güvenlik anahtarıyla giriş yap. Şifren çalışmaya devam eder.",
+  "add": "Geçiş anahtarı ekle",
+  "added": "Eklendi: {{date}}",
+  "unnamed": "Geçiş anahtarı",
+  "remove": "Kaldır",
+  "removeOne": "Kaldır: {{name}}",
+  "removeText": "Artık bununla giriş yapamazsın. Cihazından da sil.",
+  "already": "Bu cihazda hesabın için zaten bir geçiş anahtarı var.",
+  "failed": "Olmadı. Lütfen tekrar dene.",
+  "unsupported": "Bu tarayıcı geçiş anahtarlarını desteklemiyor."
+}

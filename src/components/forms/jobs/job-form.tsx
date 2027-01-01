@@ -8,14 +8,6 @@ import { StepForm } from "@/components/forms/steps/step-form";
 import { StepSummary } from "@/components/forms/steps/step-summary";
 import { useFormSteps } from "@/components/forms/steps/use-form-steps";
 import { WordList } from "@/components/forms/steps/word-list";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useDraft, useKeepDraft } from "@/hooks/use-draft";
 import type { CreateJobData, Job, UpdateJobData } from "@/types/jobs";
@@ -169,7 +161,6 @@ export function JobForm({
     editing,
     resumed: Boolean(draft),
   });
-  const categoryProblem = steps.problem("category");
 
   const content: Record<string, ReactNode> = {
     job: (
@@ -178,6 +169,7 @@ export function JobForm({
           {(field) => (
             <field.TextField
               error={steps.problem("title")}
+              help="job.title"
               label={t("jobs.create.fields.title", "Job title")}
               name="title"
               placeholder={t(
@@ -192,6 +184,7 @@ export function JobForm({
           {(field) => (
             <field.TextField
               error={steps.problem("company")}
+              help="job.company"
               label={t("jobs.create.fields.company", "Company name")}
               name="company"
               placeholder={t(
@@ -204,116 +197,41 @@ export function JobForm({
         </form.AppField>
         <form.AppField name="category">
           {(field) => (
-            <div className="space-y-2">
-              <Label htmlFor="job-category" required>
-                {t("jobs.create.fields.category", "Category")}
-              </Label>
-              <Select
-                onValueChange={(value) => field.handleChange(value)}
-                value={field.state.value}
-              >
-                <SelectTrigger
-                  aria-describedby={categoryProblem && "job-category-error"}
-                  aria-invalid={Boolean(categoryProblem)}
-                  aria-required="true"
-                  className="w-full"
-                  id="job-category"
-                >
-                  <SelectValue
-                    placeholder={t(
-                      "jobs.create.placeholders.category",
-                      "Select category"
-                    )}
-                  />
-                </SelectTrigger>
-                <SelectContent>
-                  {categoryOptions.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {categoryProblem && (
-                <p
-                  className="text-danger text-sm"
-                  id="job-category-error"
-                  role="alert"
-                >
-                  {categoryProblem}
-                </p>
-              )}
-            </div>
+            <field.Choice
+              error={steps.problem("category")}
+              help="job.category"
+              label={t("jobs.create.fields.category", "Category")}
+              name="category"
+              options={categoryOptions}
+              required
+            />
           )}
         </form.AppField>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <form.AppField name="duration">
             {(field) => (
-              <div className="space-y-2">
-                <Label htmlFor="job-duration">
-                  {t("jobs.create.fields.duration", "Duration")}
-                </Label>
-                <Select
-                  onValueChange={(value) => field.handleChange(value)}
-                  value={field.state.value}
-                >
-                  <SelectTrigger className="w-full" id="job-duration">
-                    <SelectValue
-                      placeholder={t(
-                        "jobs.create.placeholders.duration",
-                        "Select duration"
-                      )}
-                    />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {durationOptions.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+              <field.Choice
+                help="job.duration"
+                label={t("jobs.create.fields.duration", "Duration")}
+                name="duration"
+                optional
+                options={durationOptions}
+              />
             )}
           </form.AppField>
           <form.AppField name="employment_type">
             {(field) => (
-              <div className="space-y-2">
-                <Label htmlFor="job-employment_type">
-                  {t("jobs.create.fields.employmentType", "Employment type")}
-                </Label>
-                <Select
-                  onValueChange={(value) => field.handleChange(value)}
-                  value={field.state.value ?? ""}
-                >
-                  <SelectTrigger
-                    aria-describedby="job-employment_type-hint"
-                    className="w-full"
-                    id="job-employment_type"
-                  >
-                    <SelectValue
-                      placeholder={t(
-                        "jobs.create.placeholders.employmentType",
-                        "Select employment type"
-                      )}
-                    />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {employmentTypeOptions.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <p
-                  className="text-muted-foreground text-sm"
-                  id="job-employment_type-hint"
-                >
-                  {t("jobs.create.fields.googleHint")}
-                </p>
-              </div>
+              <field.Choice
+                help="job.employmentType"
+                label={t(
+                  "jobs.create.fields.employmentType",
+                  "Employment type"
+                )}
+                name="employment_type"
+                optional
+                options={employmentTypeOptions}
+              />
             )}
           </form.AppField>
         </div>
@@ -325,6 +243,7 @@ export function JobForm({
           {(field) => (
             <field.TextField
               error={steps.problem("location")}
+              help="job.location"
               label={t("jobs.create.fields.location", "Location")}
               name="location"
               placeholder={t(
@@ -341,6 +260,7 @@ export function JobForm({
             {(field) => (
               <field.TextField
                 error={steps.problem("salary_amount")}
+                help="job.salary"
                 label={t("jobs.create.fields.salaryAmount", "Salary Amount")}
                 min={0}
                 name="salary_amount"
@@ -352,6 +272,7 @@ export function JobForm({
           <form.AppField name="salary_currency">
             {(field) => (
               <CurrencySelect
+                help="common.currency"
                 label={t("jobs.create.fields.currency", "Currency")}
                 onChange={(value) => field.handleChange(value)}
                 value={field.state.value as CurrencyCode}
@@ -360,40 +281,19 @@ export function JobForm({
           </form.AppField>
           <form.AppField name="salary_frequency">
             {(field) => (
-              <div className="space-y-2">
-                <Label htmlFor="job-salary_frequency">
-                  {t("jobs.create.fields.frequency", "Frequency")}
-                </Label>
-                <Select
-                  onValueChange={(value) => field.handleChange(value)}
-                  value={field.state.value || ""}
-                >
-                  <SelectTrigger className="w-full" id="job-salary_frequency">
-                    <SelectValue
-                      placeholder={t(
-                        "jobs.create.placeholders.frequency",
-                        "Select frequency"
-                      )}
-                    />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {frequencies.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+              <field.Choice
+                help="job.frequency"
+                label={t("jobs.create.fields.frequency", "Frequency")}
+                name="salary_frequency"
+                options={frequencies}
+              />
             )}
           </form.AppField>
         </div>
-        <p className="text-muted-foreground text-sm">
-          {t("jobs.create.fields.googleHint")}
-        </p>
         <form.AppField name="accommodation">
           {(field) => (
             <field.Checkbox
+              help="job.accommodation"
               label={t(
                 "jobs.create.fields.accommodation",
                 "Accommodation is included"
@@ -410,6 +310,7 @@ export function JobForm({
           {(field) => (
             <field.Textarea
               error={steps.problem("description")}
+              help="job.description"
               helperText={t(
                 "jobs.create.fields.descriptionCounter",
                 "{{used}} / {{max}} characters",
@@ -432,6 +333,7 @@ export function JobForm({
         </form.AppField>
 
         <WordList
+          help="job.tags"
           label={t("jobs.create.fields.tags", "Tags")}
           onChange={(tags) => form.setFieldValue("tags", tags)}
           onTyped={(typed) => form.setFieldValue("typedTag", typed)}
@@ -442,12 +344,6 @@ export function JobForm({
           typed={values.typedTag}
           words={values.tags}
         />
-        <p className="text-muted-foreground text-xs">
-          {t(
-            "jobs.create.fields.tagsHelp",
-            "Add relevant tags to help others find your job offer"
-          )}
-        </p>
       </>
     ),
     check: (
@@ -481,7 +377,7 @@ export function JobForm({
                     i18n.language
                   ),
                   labelOf(frequencies, values.salary_frequency),
-                ].join(", "),
+                ].join(" "),
             ],
             [
               t(

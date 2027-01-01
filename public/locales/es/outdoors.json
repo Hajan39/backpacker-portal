@@ -9,14 +9,18 @@
   "near": "Cerca de mí",
   "water": "Agua y duchas",
   "kinds": {
-    "tent": "Tienda",
-    "vehicle": "Coche o furgoneta",
+    "tent": "Sitio para una tienda",
+    "vehicle": "Sitio para coche o furgoneta",
     "shelter": "Refugio abierto",
     "hut": "Cabaña",
     "hostel": "Hostal",
     "water": "Agua potable",
     "shower": "Ducha",
     "toilets": "Aseos"
+  },
+  "filters": {
+    "tent": "Tienda",
+    "vehicle": "Coche o furgoneta"
   },
   "facts": {
     "free": "Gratis",
@@ -40,7 +44,7 @@
   "source": "Ficha en OpenStreetMap",
   "sourceNote": "Estos datos los escribieron voluntarios de OpenStreetMap. El sitio puede haber cambiado.",
   "mayTitle": "¿Se puede dormir aquí?",
-  "mayText": "Una marca en el mapa no significa que esté permitido dormir. Muchos países solo lo permiten en sitios señalados, los espacios naturales son más estrictos y para el coche suele haber normas distintas que para la tienda. Algunos refugios son solo para descansar o para emergencias. Compruébalo en el lugar.",
+  "mayText": "Una marca en el mapa no significa que esté permitido dormir. Las normas cambian según el país, el parque y el vehículo. Compruébalo en el lugar.",
   "rules": "Normas oficiales",
   "scotland": "Escocia",
   "close": "Cerrar",
@@ -49,7 +53,7 @@
     "add": "Añadir un sitio",
     "edit": "Cambiar el sitio",
     "intro": "Añade solo sitios donde pueda parar cualquier persona. Nunca el jardín, el patio o la casa de alguien sin su permiso.",
-    "kind": "Qué hay",
+    "kind": "Qué tipo de lugar es",
     "name": "Nombre",
     "note": "Qué conviene saber",
     "noteHint": "Cómo llegar, cuánto espacio hay, con qué tener cuidado.",
@@ -59,7 +63,7 @@
     "photo": "Tomar la posición de una foto",
     "photoHint": "La foto se queda en tu dispositivo, solo leemos dónde se hizo.",
     "photoFound": "Marcado según la foto. Comprueba el punto y el nombre.",
-    "photoNone": "Esta foto no dice dónde se hizo. Los móviles suelen quitarlo al elegir desde la galería. Elige el original en tus archivos o toca el mapa.",
+    "photoNone": "Esta foto no dice dónde se hizo. Elige el original en tus archivos o toca el mapa.",
     "lat": "Latitud",
     "lng": "Longitud",
     "picker": "Mapa para marcar el sitio",

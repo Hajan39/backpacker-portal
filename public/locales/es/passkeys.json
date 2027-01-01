@@ -1,0 +1,13 @@
+{
+  "title": "Llaves de acceso",
+  "text": "Entra con la huella, la cara, un PIN o una llave de seguridad. Tu contraseña sigue funcionando.",
+  "add": "Añadir una llave de acceso",
+  "added": "Añadida el {{date}}",
+  "unnamed": "Llave de acceso",
+  "remove": "Quitar",
+  "removeOne": "Quitar {{name}}",
+  "removeText": "Ya no podrás entrar con ella. Bórrala también en tu dispositivo.",
+  "already": "Este dispositivo ya tiene una llave de acceso para tu cuenta.",
+  "failed": "No ha funcionado. Inténtalo de nuevo.",
+  "unsupported": "Este navegador no admite llaves de acceso."
+}

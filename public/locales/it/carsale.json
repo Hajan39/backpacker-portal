@@ -6,7 +6,7 @@
     "title": "Prima della vendita: cosa verificare",
     "region": "Dove è immatricolato il veicolo?",
     "choose": "Scegli una regione",
-    "unchecked": "Non abbiamo verificato le regole di questa regione sulle pagine ufficiali, quindi qui non indichiamo passaggi, scadenze o costi. Cerca le risposte a queste domande presso l'ente competente prima di consegnare denaro o chiavi.",
+    "unchecked": "Non abbiamo verificato le regole di questa regione. Chiedi all'ente competente prima di consegnare denaro o chiavi.",
     "sellerTitle": "Parte venditrice",
     "buyerTitle": "Parte acquirente",
     "seller": {
@@ -27,7 +27,7 @@
   },
   "form": {
     "title": "Contratto di vendita da stampare",
-    "privacy": "Ciò che scrivi qui resta nel tuo browser. Non ci viene inviato né salvato su un server, e scompare quando lasci o ricarichi la pagina.",
+    "privacy": "Questo resta nel tuo browser. Noi non riceviamo nulla, e scompare quando lasci la pagina.",
     "seller": "Parte venditrice",
     "buyer": "Parte acquirente",
     "vehicle": "Veicolo",
@@ -93,7 +93,7 @@
     "theftMismatch": "Cerca errori nel documento «{{document}}», come colore o chilometraggio sbagliati. I veicoli rubati spesso ne hanno.",
     "insuranceToRegister": "Per immatricolare il veicolo serve la prova dell'assicurazione.",
     "lienAgent": "Prima di comprare, fai verificare da un «{{agent}}» se c'è un privilegio (debito). Se c'è, potresti risponderne.",
-    "billOfSaleShould": "L'atto di vendita dovrebbe indicare data, nomi, indirizzi e documenti di entrambe le parti, il veicolo con VIN e chilometri, prezzo e modalità di pagamento ed eventuali promesse sulle condizioni.",
+    "billOfSaleShould": "L'atto di vendita dovrebbe indicare data, entrambe le parti, il veicolo con VIN e chilometri, il prezzo ed eventuali promesse.",
     "reuseOwnPlate": "Puoi usare la tua targa attuale sul veicolo fino a {{days}} giorni prima di trasferire l'immatricolazione. Porta con te la prova di proprietà e l'assicurazione. Non vale per i veicoli commerciali.",
     "sellerLiable": "Resti proprietario e responsabile del veicolo finché non è immatricolato a nome della parte acquirente.",
     "acceptOnline": "Se la parte venditrice fa il trasferimento online, accettalo e immatricola il veicolo in {{service}} entro {{hours}} ore lavorative.",

@@ -636,6 +636,8 @@ test("added questions are edited, hidden, moved and deleted", async ({
   const polish = live.getByRole("group", { name: "polština" });
   await polish.getByLabel("Otázka").fill("Tak?");
   await polish.getByLabel("Odpověď").fill("Tak.");
+  // From the top: what is half under the header would count as too small.
+  await page.evaluate(() => window.scrollTo(0, 0));
   expect(await problems(page)).toEqual([]);
   expect(
     await sent("admin_save_faq", () =>
@@ -671,7 +673,7 @@ test("a job is highlighted by its link, and ended", async ({ page }) => {
   await expect(send).toBeDisabled();
   await link.fill(`https://www.backpackerportal.com/marketplace/jobs/${OTHER}?a=1`);
   await page.getByLabel("Poslední den").fill("2999-01-01");
-  await page.getByLabel("Číslo faktury (do historie)").fill("2026-001");
+  await page.getByLabel("Číslo faktury").fill("2026-001");
   expect(await problems(page)).toEqual([]);
   const sent = page.waitForRequest("**/rpc/admin_promote_job");
   await send.click();
@@ -732,7 +734,7 @@ test("prices and discounts are set in the administration", async ({ page }) => {
   await expect(items.last()).toContainText("Skončila.");
   await page.getByLabel("Sleva v %").fill("100");
   await page.getByLabel("Jen pro prvních").fill("40");
-  await page.getByLabel("Kód (prázdné").fill("leto-2027");
+  await page.getByLabel("Kód", { exact: true }).fill("leto-2027");
   expect(await problems(page)).toEqual([]);
   const added = page.waitForRequest("**/rpc/admin_add_boost_discount");
   await page.getByRole("button", { name: "Přidat slevu" }).click();

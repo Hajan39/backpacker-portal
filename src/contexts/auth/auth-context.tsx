@@ -223,12 +223,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const prepareMember = useCallback(
     async (user: User): Promise<void> => {
       await ensureUserProfile(user);
-      try {
-        // Cookie consents given before signing in.
-        await gdprService.migrateLocalStorageToDatabase(user.id);
-      } catch (error) {
-        console.error("Failed to migrate cookie consents:", error);
-      }
     },
     [ensureUserProfile]
   );
@@ -317,6 +311,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           // The next person at this computer must not see any of it.
           queryClient.removeQueries({ type: "inactive" });
           clearAllDrafts();
+          gdprService.forgetPermission();
         }
         for (const key of [
           "user-profile",

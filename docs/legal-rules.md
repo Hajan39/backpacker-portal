@@ -43,6 +43,8 @@ and links to the privacy policy (Article 13 GDPR). Use `DataNote` from
 - Accepting and refusing look the same and take one click each (T).
 - The Cookies page opens the choice again, also for guests (T). Refusing deletes
   the cookies of Google Analytics.
+- A yes counts only in the browser where it was given, and ends with signing out. A no
+  of a member counts in every browser.
 - The question comes back after twelve months, not sooner than after six.
 - What the browser stores is listed in `src/settings/browser-storage.ts`.
 
@@ -64,7 +66,7 @@ consent back and to complain, and what is required (T).
 
 1. the table of recipients or the kinds of data in the policy, in all its
    languages (en, cs, es);
-2. the date `LAST_UPDATED` in `src/pages/legal/privacy-policy-page.tsx`;
+2. the date `privacy` in `LEGAL_UPDATED` in `src/settings/legal-texts.ts`;
 3. the export and the deletion of an account, when the data belong to a member;
 4. the register below.
 
@@ -74,7 +76,7 @@ Write only what the code does. "Anonymous" is not true for data under a number.
 
 | Purpose | Data | Legal basis | Kept |
 | --- | --- | --- | --- |
-| Account and everything done with it | Profile, adverts, applications, messages, loans, rides, places to stay, places outside on the map, trips | Contract | Until the account is deleted; records of loans, reports and moderation as in the policy |
+| Account and everything done with it | Sign-in with its passkeys, profile, adverts, applications, messages, loans, rides, places to stay, places outside on the map, trips | Contract | Until the account is deleted; records of loans, reports and moderation as in the policy |
 | Job alerts | E-mail address, language, filters | Consent | Until unsubscribed, then the address only as a refusal |
 | Notifications of the browser | Address of the browser at its push service | Consent | Until switched off |
 | Notifications in the apps | Token of the app at Firebase, which hands iPhones over to Apple | Consent | Until switched off or signed out |
@@ -106,8 +108,8 @@ Cloudflare and Stripe once they are switched on. The owner keeps the agreements 
   Do not link the former European ODR platform: it closed in July 2025.
 - Do not exclude liability for intent, gross negligence, harm to health, or
   rights of consumers.
-- A change of the terms is announced 30 days ahead. Change `lastUpdated` in
-  `src/pages/legal/terms-of-service-page.tsx` with the text (en, cs).
+- A change of the terms is announced 30 days ahead. Change `terms` in `LEGAL_UPDATED` in
+  `src/settings/legal-texts.ts` with the text (en, cs).
 
 ## Reports and moderation
 

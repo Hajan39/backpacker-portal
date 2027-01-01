@@ -6,7 +6,7 @@
     "title": "Voor de verkoop: wat je moet navragen",
     "region": "Waar is het voertuig geregistreerd?",
     "choose": "Kies een regio",
-    "unchecked": "We hebben de regels voor deze regio niet op de officiële pagina's gecontroleerd en noemen hier daarom geen stappen, termijnen of kosten. Zoek deze vragen uit bij de instantie voordat geld of sleutels van eigenaar wisselen.",
+    "unchecked": "We hebben de regels van deze regio niet gecontroleerd. Vraag het de instantie voordat geld of sleutels van eigenaar wisselen.",
     "sellerTitle": "Verkoper",
     "buyerTitle": "Koper",
     "seller": {
@@ -27,7 +27,7 @@
   },
   "form": {
     "title": "Koopovereenkomst om af te drukken",
-    "privacy": "Wat je hier invult, blijft in je browser. Het wordt niet naar ons verzonden of op een server opgeslagen en verdwijnt als je de pagina verlaat of opnieuw laadt.",
+    "privacy": "Dit blijft in je browser. Wij krijgen niets en het is weg als je de pagina verlaat.",
     "seller": "Verkoper",
     "buyer": "Koper",
     "vehicle": "Voertuig",
@@ -93,7 +93,7 @@
     "theftMismatch": "Let op fouten in het document ‘{{document}}’, zoals een verkeerde kleur of kilometerstand. Gestolen voertuigen hebben die vaak.",
     "insuranceToRegister": "Voor registratie heb je een verzekeringsbewijs nodig.",
     "lienAgent": "Laat vóór aankoop een ‘{{agent}}’ controleren op een pandrecht (schuld). Is dat er, dan kun je ervoor aansprakelijk zijn.",
-    "billOfSaleShould": "Het verkoopbewijs hoort de datum, namen, adressen en identificatie van beide partijen, het voertuig met VIN en kilometerstand, de prijs en betaalwijze en toezeggingen over de staat te vermelden.",
+    "billOfSaleShould": "Het verkoopbewijs hoort de datum, beide partijen, het voertuig met VIN en kilometerstand, de prijs en eventuele toezeggingen te vermelden.",
     "reuseOwnPlate": "Je mag je eigen kentekenplaat tot {{days}} dagen op het voertuig gebruiken voordat je de registratie overschrijft. Neem eigendoms- en verzekeringsbewijs mee. Dit geldt niet voor bedrijfsvoertuigen.",
     "sellerLiable": "Je blijft eigenaar en verantwoordelijk tot het voertuig op naam van de koper staat.",
     "acceptOnline": "Zet de verkoper het voertuig online over, accepteer en registreer het dan in {{service}} binnen {{hours}} werkuren.",

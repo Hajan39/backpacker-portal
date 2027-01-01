@@ -1,7 +1,7 @@
 {
   "title": "Who is nearby",
   "subtitle": "Say where you will be and see who is in the same town at the same time.",
-  "signedOut": "Sign in to say where you will be and to see who else will be there. Only members whose own stay overlaps with yours can see it.",
+  "signedOut": "Sign in to say where you will be and see who else will be there. Only members with the same dates can see it.",
   "signIn": "Sign in",
   "add": "Add a stay",
   "town": "Town",
@@ -9,8 +9,7 @@
   "chooseCountry": "Choose a country",
   "from": "From",
   "to": "To",
-  "note": "Note (optional)",
-  "privacyHint": "Name only the town. Do not write where exactly you sleep: no address and no hostel name.",
+  "note": "Note",
   "safety": "Meet in a public place first and tell somebody where you are going and with whom.",
   "hidden": "Your profile is hidden from the community, so you and the others will not see each other here.",
   "hiddenLink": "Change this in the settings",

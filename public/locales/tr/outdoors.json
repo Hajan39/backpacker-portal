@@ -9,14 +9,18 @@
   "near": "Çevremde",
   "water": "Su ve duş",
   "kinds": {
-    "tent": "Çadır",
-    "vehicle": "Araba veya karavan",
+    "tent": "Çadır yeri",
+    "vehicle": "Araba veya karavan yeri",
     "shelter": "Barınak",
     "hut": "Dağ evi",
     "hostel": "Hostel",
     "water": "İçme suyu",
     "shower": "Duş",
     "toilets": "Tuvalet"
+  },
+  "filters": {
+    "tent": "Çadır",
+    "vehicle": "Araba veya karavan"
   },
   "facts": {
     "free": "Ücretsiz",
@@ -40,7 +44,7 @@
   "source": "OpenStreetMap kaydı",
   "sourceNote": "Bu bilgileri OpenStreetMap gönüllüleri yazdı. Yer şimdi farklı olabilir.",
   "mayTitle": "Burada uyuyabilir misin?",
-  "mayText": "Haritadaki işaret, uyumaya izin verildiği anlamına gelmez. Birçok ülke buna yalnızca belirlenmiş yerlerde izin verir, koruma alanları daha katıdır ve araba için kurallar çoğu zaman çadırdan farklıdır. Bazı barınaklar yalnızca mola veya acil durum içindir. Yerinde kontrol et.",
+  "mayText": "Haritadaki işaret, uyumaya izin verildiği anlamına gelmez. Kurallar ülkeye, parka ve araca göre değişir. Yerinde kontrol et.",
   "rules": "Resmî kurallar",
   "scotland": "İskoçya",
   "close": "Kapat",
@@ -49,7 +53,7 @@
     "add": "Yer ekle",
     "edit": "Yeri değiştir",
     "intro": "Yalnızca bir yabancının da durabileceği yerleri ekle. Sahibinin izni olmadan kimsenin bahçesini, avlusunu veya evini ekleme.",
-    "kind": "Orada ne var",
+    "kind": "Nasıl bir yer",
     "name": "Ad",
     "note": "Bilinmesi gerekenler",
     "noteHint": "Nasıl gidilir, ne kadar yer var, nelere dikkat etmeli.",
@@ -59,7 +63,7 @@
     "photo": "Konumu bir fotoğraftan al",
     "photoHint": "Fotoğraf cihazında kalır, yalnızca çekildiği yeri okuruz.",
     "photoFound": "Fotoğrafa göre işaretlendi. Noktayı ve adı kontrol et.",
-    "photoNone": "Bu fotoğraf nerede çekildiğini söylemiyor. Telefonlar galeriden seçerken bunu çoğu zaman çıkarır. Dosyalarından aslını seç veya haritaya dokun.",
+    "photoNone": "Bu fotoğraf nerede çekildiğini söylemiyor. Dosyalarından aslını seç veya haritaya dokun.",
     "lat": "Enlem",
     "lng": "Boylam",
     "picker": "Yeri işaretleme haritası",

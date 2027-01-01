@@ -119,7 +119,10 @@ export const ContractBuilder: React.FC<{ prefill: Prefill }> = ({
                       )}
                       key={field}
                     >
-                      <Label htmlFor={`car-sale-${field}`}>
+                      <Label
+                        help={`contract.${name}`}
+                        htmlFor={`car-sale-${field}`}
+                      >
                         {t(`form.${name}`)}
                       </Label>
                       <div className="flex gap-2">
@@ -150,7 +153,7 @@ export const ContractBuilder: React.FC<{ prefill: Prefill }> = ({
             ))}
             {(["defects", "included"] as const).map((field) => (
               <div className="space-y-1" key={field}>
-                <Label htmlFor={`car-sale-${field}`}>
+                <Label help={`contract.${field}`} htmlFor={`car-sale-${field}`}>
                   {t(`form.${field}`)}
                 </Label>
                 <Textarea

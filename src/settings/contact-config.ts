@@ -86,3 +86,10 @@ export const CONTACT_CONFIG = {
 export const getContactEmail = (
   type: keyof typeof CONTACT_CONFIG.email = "general"
 ): string => CONTACT_CONFIG.email[type];
+
+/** On one line. Languages without an address of their own get the English one. */
+export function fullAddress(locale = "en"): string {
+  const { cs, es, ...english } = CONTACT_CONFIG.address;
+  const { street, postalCode, city, country } = { cs, es }[locale] ?? english;
+  return `${street}, ${postalCode} ${city}, ${country}`;
+}

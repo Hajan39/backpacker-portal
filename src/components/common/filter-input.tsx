@@ -1,4 +1,5 @@
 import type * as React from "react";
+import { Label } from "@/components/ui/label";
 
 export type FilterInputProps = {
   id: string;
@@ -8,6 +9,8 @@ export type FilterInputProps = {
   placeholder?: string;
   type?: "text" | "number";
   className?: string;
+  /** A key of `help.json`. */
+  help?: string;
 };
 
 export const FilterInput: React.FC<FilterInputProps> = ({
@@ -18,14 +21,12 @@ export const FilterInput: React.FC<FilterInputProps> = ({
   placeholder,
   type = "text",
   className = "",
+  help,
 }) => (
   <div className={className}>
-    <label
-      className="mb-1 block font-medium text-foreground text-sm"
-      htmlFor={id}
-    >
+    <Label className="mb-2 text-foreground leading-5" help={help} htmlFor={id}>
       {label}
-    </label>
+    </Label>
     <input
       className="h-11 w-full rounded-lg border border-input bg-card px-3 text-base focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring sm:text-sm"
       id={id}

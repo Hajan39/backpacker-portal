@@ -6,7 +6,7 @@
     "title": "Antes da venda: o que confirmar",
     "region": "Onde está registado o veículo?",
     "choose": "Escolha uma região",
-    "unchecked": "Não verificámos as regras desta região nas páginas oficiais, por isso não indicamos aqui passos, prazos nem taxas. Esclareça estas questões junto da entidade competente antes de entregar dinheiro ou chaves.",
+    "unchecked": "Não verificámos as regras desta região. Pergunte à entidade competente antes de entregar dinheiro ou chaves.",
     "sellerTitle": "Parte vendedora",
     "buyerTitle": "Parte compradora",
     "seller": {
@@ -27,7 +27,7 @@
   },
   "form": {
     "title": "Contrato de venda para imprimir",
-    "privacy": "O que escreve aqui fica no seu navegador. Não nos é enviado nem guardado num servidor, e desaparece quando sai da página ou a recarrega.",
+    "privacy": "Isto fica no seu navegador. Não recebemos nada e desaparece quando sai da página.",
     "seller": "Parte vendedora",
     "buyer": "Parte compradora",
     "vehicle": "Veículo",
@@ -93,7 +93,7 @@
     "theftMismatch": "Procure erros no documento “{{document}}”, como cor ou quilometragem erradas. Os veículos roubados têm-nos com frequência.",
     "insuranceToRegister": "Precisa de comprovativo de seguro para registar o veículo.",
     "lienAgent": "Antes de comprar, peça a um “{{agent}}” que verifique se há um ónus (dívida). Se houver, pode ter de responder por ele.",
-    "billOfSaleShould": "O comprovativo de venda deve indicar a data, os nomes, moradas e identificação de ambas as partes, o veículo com VIN e quilómetros, o preço e a forma de pagamento e quaisquer promessas sobre o estado.",
+    "billOfSaleShould": "O comprovativo de venda deve indicar a data, ambas as partes, o veículo com VIN e quilómetros, o preço e quaisquer promessas.",
     "reuseOwnPlate": "Pode usar a sua matrícula atual no veículo até {{days}} dias antes de transferir o registo. Leve a prova de propriedade e o seguro. Não se aplica a veículos comerciais.",
     "sellerLiable": "Continua a ser proprietário e responsável pelo veículo até este ser registado em nome da parte compradora.",
     "acceptOnline": "Se a parte vendedora transferir online, aceite e registe o veículo em {{service}} no prazo de {{hours}} horas úteis.",

@@ -9,14 +9,18 @@
   "near": "Intorno a me",
   "water": "Acqua e docce",
   "kinds": {
-    "tent": "Tenda",
-    "vehicle": "Auto o van",
+    "tent": "Posto per una tenda",
+    "vehicle": "Posto per auto o van",
     "shelter": "Riparo",
     "hut": "Rifugio",
     "hostel": "Ostello",
     "water": "Acqua potabile",
     "shower": "Doccia",
     "toilets": "Bagni"
+  },
+  "filters": {
+    "tent": "Tenda",
+    "vehicle": "Auto o van"
   },
   "facts": {
     "free": "Gratis",
@@ -40,7 +44,7 @@
   "source": "Scheda in OpenStreetMap",
   "sourceNote": "Questi dati sono stati scritti dai volontari di OpenStreetMap. Il posto può essere cambiato.",
   "mayTitle": "Si può dormire qui?",
-  "mayText": "Un segno sulla mappa non significa che dormire sia permesso. Molti Paesi lo permettono solo nei posti indicati, le aree protette sono più severe e per l'auto valgono spesso regole diverse dalla tenda. Alcuni ripari servono solo per una sosta o un'emergenza. Controlla sul posto.",
+  "mayText": "Un segno sulla mappa non significa che dormire sia permesso. Le regole cambiano secondo il Paese, il parco e il veicolo. Controlla sul posto.",
   "rules": "Regole ufficiali",
   "scotland": "Scozia",
   "close": "Chiudi",
@@ -49,7 +53,7 @@
     "add": "Aggiungi un posto",
     "edit": "Modifica il posto",
     "intro": "Aggiungi solo posti dove può fermarsi anche un estraneo. Mai il giardino, il cortile o la casa di qualcuno senza il suo consenso.",
-    "kind": "Cosa c'è",
+    "kind": "Che tipo di posto è",
     "name": "Nome",
     "note": "Cosa sapere",
     "noteHint": "Come arrivarci, quanto spazio c'è, a cosa fare attenzione.",
@@ -59,7 +63,7 @@
     "photo": "Prendi la posizione da una foto",
     "photoHint": "La foto resta sul tuo dispositivo, leggiamo solo dove è stata scattata.",
     "photoFound": "Segnato in base alla foto. Controlla il punto e il nome.",
-    "photoNone": "Questa foto non dice dove è stata scattata. I telefoni spesso lo tolgono quando si sceglie dalla galleria. Scegli l'originale nei tuoi file o tocca la mappa.",
+    "photoNone": "Questa foto non dice dove è stata scattata. Scegli l'originale nei tuoi file o tocca la mappa.",
     "lat": "Latitudine",
     "lng": "Longitudine",
     "picker": "Mappa per segnare il posto",

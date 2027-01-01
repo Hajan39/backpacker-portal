@@ -23,7 +23,7 @@
   "code": "Führe diesen Befehl im Terminal aus, starte Claude Code und frag los.",
   "others": {
     "title": "Andere Assistenten",
-    "intro": "Die Adresse funktioniert für jeden Assistenten, der entfernte MCP-Server ohne Anmeldung unterstützt. Diese haben wir nicht selbst ausprobiert, richte dich also nach ihrer Hilfe:"
+    "intro": "Funktioniert mit jedem Assistenten, der entfernte MCP-Server ohne Anmeldung unterstützt. Diese haben wir nicht ausprobiert:"
   },
   "claude": "Claude im Web und am Computer: Customize, Connectors, Add custom connector, Adresse einfügen und „No sign-in“ wählen.",
   "gemini": "Gemini: Laut Google verbindet man eigene Apps in der Web-App von Gemini und braucht derzeit ein privates Konto, ein Alter ab 18, einen Standort in den USA und einen eingeschalteten Verlauf. Weitere Einschränkungen, etwa bei der Sprache, sind möglich.",
@@ -36,19 +36,19 @@
   },
   "schedule": {
     "title": "Eine Suche wiederholen",
-    "text": "Manche Assistenten können Aufgaben nach Zeitplan ausführen. Bitte deinen, die Suche zum Beispiel jeden Montag zu wiederholen und nur neue Anzeigen zu zeigen. Zeitplan und Hinweise kommen vom Assistenten und hängen von Tarif, Einstellungen und deiner Region ab. Backpacker Portal führt sie nicht aus."
+    "text": "Wenn dein Assistent Aufgaben nach Zeitplan ausführen kann, bitte ihn, die Suche zu wiederholen und nur neue Anzeigen zu zeigen. Wir führen das nicht aus."
   },
   "data": {
     "title": "Was du bekommst",
-    "text": "Dieselben Anzeigen wie auf der Website, höchstens eine Minute alt. Jede hat eine feste ID, einen Link und das Datum der Veröffentlichung. Öffne immer den Link und prüfe Lohn, Visum und Unterkunft, bevor du dich entscheidest."
+    "text": "Dieselben Anzeigen wie auf der Website. Öffne den Link und prüfe Lohn, Visum und Unterkunft, bevor du dich entscheidest."
   },
   "limits": {
     "title": "Faire Nutzung",
-    "text": "Eine Adresse kann etwa 20 Suchen pro Minute machen und bekommt 20 Ergebnisse auf einmal. Persönliche und regelmäßige Suchen sind willkommen. Die ganze Datenbank kopieren, spiegeln oder weiterverkaufen ist nicht erlaubt."
+    "text": "Etwa 20 Suchen pro Minute, 20 Ergebnisse auf einmal. Kopiere nicht die ganze Datenbank."
   },
   "privacy": {
     "title": "Datenschutz",
-    "text": "Wir notieren nur, welches Werkzeug benutzt wurde, wie lange es dauerte und ob es klappte, nicht deine Frage. Unser Hosting sieht die Adresse der Anfrage wie bei jeder Seite. Was der Assistent speichert, bestimmt sein Anbieter."
+    "text": "Wir notieren, welches Werkzeug benutzt wurde, wie lange es dauerte und ob es klappte, nicht deine Frage."
   },
   "trouble": {
     "title": "Wenn es nicht klappt",

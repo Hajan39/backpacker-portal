@@ -1,0 +1,272 @@
+{
+  "common": {
+    "country": "Ở nước nào.",
+    "currency": "Loại tiền của số tiền."
+  },
+  "auth": {
+    "email": "Email bạn dùng để đăng nhập. Người khác không thấy.",
+    "password": "Mật khẩu tài khoản. Nếu quên, hãy xin mã.",
+    "newPassword": "Chọn mật khẩu bạn không dùng ở nơi khác.",
+    "confirm": "Nhập lại đúng mật khẩu đó.",
+    "code": "Các chữ số trong email chúng tôi gửi.",
+    "secondStep": "Sáu chữ số từ ứng dụng xác thực trên điện thoại."
+  },
+  "contact": {
+    "name": "Chúng tôi nên gọi bạn là gì.",
+    "email": "Trả lời vào đây.",
+    "subject": "Vài từ về nội dung.",
+    "message": "Bạn cần gì. Nếu là lỗi, ghi rõ ở trang nào."
+  },
+  "job": {
+    "title": "Bạn tìm ai, ví dụ lễ tân hoặc người hái trái cây.",
+    "company": "Ai tuyển. Mọi người đều thấy tên.",
+    "category": "Lĩnh vực để mọi người tìm thấy tin.",
+    "duration": "Bạn cần người trong bao lâu.",
+    "employmentType": "Bán thời gian là ít giờ hơn một tuần làm việc đầy đủ.",
+    "location": "Thành phố và nước nơi làm việc.",
+    "salary": "Chỉ ghi số, không dấu cách hay đơn vị tiền.",
+    "frequency": "Trả cho bao lâu làm việc.",
+    "accommodation": "Đánh dấu nếu công việc kèm chỗ ở.",
+    "description": "Làm gì, khi nào, cần gì và ứng tuyển ra sao.",
+    "tags": "Từ mà người ta hay tìm. Xác nhận từng từ.",
+    "coverLetter": "Bạn là ai, làm được gì và khi nào bắt đầu được.",
+    "resume": "Liên kết tới CV. Phải mở được không cần mật khẩu."
+  },
+  "listing": {
+    "photos": "Tối đa 10 ảnh. Ảnh đầu hiện trong danh sách.",
+    "category": "Thuộc mục nào. Với xe, chúng tôi hỏi thêm hãng, năm và số km.",
+    "title": "Đó là gì, tốt nhất kèm hãng và cỡ.",
+    "condition": "Mới là chưa dùng, tốt có vết dùng bình thường, cũ nhìn là thấy.",
+    "description": "Cỡ, tuổi, lỗi và đồ kèm theo.",
+    "make": "Hãng sản xuất, ví dụ Toyota.",
+    "model": "Dòng và phiên bản, ví dụ Hiace 2.5.",
+    "year": "Năm sản xuất theo giấy tờ.",
+    "mileage": "Số trên đồng hồ, tính bằng km.",
+    "equipment": "Đồ đi kèm xe, ví dụ giường hoặc bếp. Xác nhận từng món.",
+    "inspectionUntil": "Ngày đăng kiểm hết hạn.",
+    "inspectionNotes": "Đăng kiểm phát hiện gì và đã sửa gì.",
+    "vin": "17 ký tự trên giấy tờ.",
+    "location": "Xem đồ ở đâu. Ghi thành phố là đủ.",
+    "whatNext": "Bán thì đăng lên chợ. Món đã lưu vẫn là của riêng bạn, cho mượn thiết lập sau.",
+    "price": "Bạn muốn bán giá bao nhiêu.",
+    "business": "Luật yêu cầu doanh nghiệp ghi rõ. Cá nhân thì để trống."
+  },
+  "offer": {
+    "price": "Giá bạn muốn trả. Người bán có thể nhận, từ chối hoặc đề giá khác.",
+    "message": "Ví dụ khi nào bạn đến lấy được.",
+    "counterPrice": "Giá bạn chịu bán.",
+    "counterNote": "Ví dụ lý do, hoặc khi nào gặp được."
+  },
+  "stay": {
+    "kind": "Miễn phí là chỉ có chỗ ngủ. Giúp việc là làm vài giờ mỗi tuần.",
+    "place": "Khách ngủ trong gì hoặc trên gì.",
+    "guests": "Bao nhiêu người ngủ được cùng lúc.",
+    "perks": "Khách được gì mà không trả thêm.",
+    "title": "Bạn có gì và ở đâu, ví dụ Phòng ở nông trại ven biển.",
+    "town": "Chỉ ghi thành phố. Gửi địa chỉ qua tin nhắn.",
+    "description": "Nơi đó ra sao, ai sống ở đó và cần biết gì.",
+    "photos": "Ảnh đầu hiện trong danh sách. Đừng chụp số nhà hay biển tên đường.",
+    "tasks": "Khách làm chính xác việc gì, ví dụ cho vật nuôi ăn.",
+    "hours": "Tối đa 30 giờ. Cần nhiều hơn thì đăng tin tuyển dụng.",
+    "days": "Khách giúp mấy ngày mỗi tuần.",
+    "pay": "Tiền tiêu vặt ngoài chỗ ngủ. Không có thì để trống.",
+    "from": "Ngày trống đầu tiên. Để trống nếu đang trống.",
+    "to": "Ngày trống cuối cùng. Để trống nếu không quan trọng.",
+    "minNights": "Thời gian ở ngắn nhất bạn nhận.",
+    "maxNights": "Thời gian ở dài nhất bạn nhận."
+  },
+  "spot": {
+    "position": "Tự điền khi bạn chạm vào bản đồ.",
+    "kind": "Chọn nơi này hợp nhất để làm gì.",
+    "name": "Cách nhận ra nơi này, ví dụ Bãi cỏ bên sông.",
+    "note": "Đường đến, rộng bao nhiêu và cần coi chừng gì.",
+    "access": "Sao bạn biết được phép ở lại đó.",
+    "price": "Chỗ này có mất tiền không."
+  },
+  "trip": {
+    "title": "Bạn gọi chuyến đi là gì.",
+    "start": "Ngày đi. Chưa biết thì để trống.",
+    "end": "Ngày về. Chưa biết thì để trống.",
+    "notes": "Những gì cần có sẵn. Người được chia sẻ kế hoạch cũng thấy.",
+    "destinations": "Thành phố hoặc nước bạn đến. Xác nhận từng nơi.",
+    "stop": "Bạn làm gì, khi nào, ở đâu. Chỉ cần tên.",
+    "visibility": "Ai thấy kế hoạch.",
+    "participants": "Ai đi cùng bạn. Tìm theo tên trên trang này.",
+    "stopTitle": "Bạn sẽ làm gì, ví dụ leo núi Triglav.",
+    "stopDate": "Vào ngày nào.",
+    "stopPlace": "Thành phố hoặc địa điểm.",
+    "stopLink": "Ví dụ đặt chỗ hoặc trang web của nơi đó.",
+    "stopCost": "Tốn khoảng bao nhiêu.",
+    "stopNote": "Đừng quên gì, ví dụ giờ hoặc vé vào cửa.",
+    "contactName": "Báo cho ai nếu có chuyện.",
+    "contactPhone": "Kèm mã nước, ví dụ +84.",
+    "contactNote": "Ví dụ đó là ai và nói tiếng gì.",
+    "linkKind": "Đọc chỉ cần liên kết. Tham gia cần tài khoản.",
+    "linkDays": "Khi nào liên kết hết dùng được.",
+    "role": "Người đọc không sửa gì. Người sửa đổi được điểm dừng.",
+    "total": "Chi phí chuyến đi cho tất cả mọi người.",
+    "perPerson": "Tính ra mỗi người bao nhiêu.",
+    "split": "Các bạn chia chi phí ra sao.",
+    "deposit": "Mỗi người trả trước bao nhiêu.",
+    "depositDue": "Hạn nộp tiền cọc.",
+    "sharedCosts": "Ví dụ xe, xăng và chỗ ở.",
+    "ownCosts": "Ví dụ ăn uống, vé bay và bảo hiểm.",
+    "settling": "Ai gửi tiền, khi nào, cách nào. Chỉ người trong kế hoạch thấy.",
+    "budgetNote": "Các bạn còn thỏa thuận gì.",
+    "inLinks": "Ai có liên kết thấy mọi thứ trừ cách các bạn thanh toán."
+  },
+  "ride": {
+    "from": "Thành phố bạn xuất phát.",
+    "to": "Thành phố bạn đến.",
+    "country": "Nước nơi chuyến đi bắt đầu.",
+    "date": "Ngày đi, xa nhất là một năm tới.",
+    "time": "Giờ địa phương nơi xuất phát.",
+    "seats": "Bạn chở được mấy người.",
+    "contribution": "Mỗi người góp bao nhiêu tiền xăng. Chia chi phí, không kiếm lời. Tự trả cho nhau.",
+    "note": "Ví dụ chở được bao nhiêu hành lý. Đừng ghi chính xác nơi bạn ngủ.",
+    "askSeats": "Bạn cần mấy chỗ.",
+    "askMessage": "Bạn muốn lên xe ở đâu và có bao nhiêu hành lý."
+  },
+  "nearby": {
+    "town": "Thành phố bạn sẽ ở.",
+    "from": "Ngày đến.",
+    "to": "Ngày đi.",
+    "note": "Bạn muốn làm gì. Không ghi địa chỉ hay tên nhà trọ."
+  },
+  "question": {
+    "title": "Hỏi trong một câu.",
+    "country": "Hỏi về nước nào.",
+    "place": "Nếu địa điểm quan trọng.",
+    "body": "Bạn đã biết gì và đã thử gì.",
+    "context": "Ví dụ ba tháng từ tháng Năm, đi ô tô.",
+    "tags": "Tối đa năm từ, cách nhau bằng dấu phẩy.",
+    "answer": "Điều bạn biết từ trải nghiệm của mình.",
+    "comment": "Bổ sung hoặc đính chính ngắn.",
+    "log": "Bài của bạn kể rõ hơn."
+  },
+  "experience": {
+    "section": "Thuộc phần nào trong kinh nghiệm của bạn.",
+    "title": "Ví dụ hái kiwi hoặc pha cà phê.",
+    "country": "Ở đâu.",
+    "year": "Chỉ ghi năm, ví dụ 2025.",
+    "details": "Bạn đã làm gì và học được gì."
+  },
+  "employer": {
+    "name": "Tên công ty dùng khi tuyển người.",
+    "town": "Thành phố nơi làm việc.",
+    "kind": "Loại hình kinh doanh gì.",
+    "from": "Bạn bắt đầu khi nào.",
+    "to": "Bạn nghỉ khi nào.",
+    "role": "Bạn làm gì ở đó.",
+    "pay": "1 là rất tệ, 5 là rất tốt.",
+    "conditions": "Giờ làm, đối xử và an toàn. 1 là rất tệ, 5 là rất tốt.",
+    "accommodation": "1 là rất tệ, 5 là rất tốt.",
+    "return": "Nếu họ mời bạn làm lại.",
+    "text": "Điều tốt, điều xấu và người sau nên biết gì. Không nêu tên cá nhân.",
+    "position": "Bạn làm gì trong công ty.",
+    "registerUrl": "Trang của công ty trong sổ đăng ký kinh doanh.",
+    "website": "Địa chỉ đầy đủ, bắt đầu bằng https://.",
+    "note": "Ví dụ email từ trang web công ty. Đừng gửi giấy tờ hay bản sao."
+  },
+  "rental": {
+    "price": "Giá một ngày. 0 là miễn phí.",
+    "deposit": "Bạn nhận tận tay và trả lại sau. Chúng tôi không thu cọc.",
+    "min": "Số ngày cho mượn ít nhất.",
+    "max": "Số ngày cho mượn nhiều nhất.",
+    "from": "Cho mượn từ ngày nào. Để trống nếu mượn được ngay.",
+    "to": "Cho mượn đến ngày nào. Để trống nếu không quan trọng.",
+    "conditions": "Đồ kèm theo và cách giữ gìn. Ai cũng thấy, nên không ghi địa chỉ, số điện thoại.",
+    "first": "Ngày bạn đến lấy.",
+    "last": "Ngày bạn trả.",
+    "message": "Bạn cần để làm gì. Đừng ghi chính xác nơi bạn ở.",
+    "handover": "Gặp ở đâu, khi nào. Chỉ người mượn thấy, sau khi bạn duyệt."
+  },
+  "watch": {
+    "kind": "Các ô bên dưới đổi theo mục này.",
+    "name": "Tên thông báo. Để trống thì chúng tôi đặt.",
+    "search": "Từ mà tin đăng cần có.",
+    "category": "Chỉ mục này, hoặc tất cả.",
+    "price": "Giá từ và đến. Điền một ô là đủ.",
+    "currency": "Chỉ tìm tin ghi giá cùng loại tiền.",
+    "place": "Thành phố bạn đang tìm.",
+    "country": "Nước bạn đang tìm.",
+    "to": "Thành phố bạn muốn đến.",
+    "dates": "Những ngày bạn đi được."
+  },
+  "report": {
+    "reason": "Chọn lý do hợp nhất.",
+    "details": "Chuyện gì xảy ra. Giúp chúng tôi quyết định."
+  },
+  "feedback": {
+    "type": "Có gì hỏng, thiếu gì hay bạn có câu hỏi.",
+    "category": "Về phần nào.",
+    "priority": "Phiền đến mức nào. Nghiêm trọng là không dùng được trang.",
+    "title": "Nội dung gì, trong một câu.",
+    "description": "Nếu là lỗi, ghi rõ ở trang nào và sau thao tác gì."
+  },
+  "story": {
+    "kind": "Câu chuyện kể chuyến đi của bạn, bài viết đưa lời khuyên.",
+    "language": "Ngôn ngữ bạn viết.",
+    "title": "Nói về gì và diễn ra ở đâu.",
+    "text": "Bạn đã trải qua hoặc tìm ra gì. Các nút thêm tiêu đề, danh sách và liên kết.",
+    "location": "Thành phố hoặc nước bạn viết về.",
+    "photos": "Chỉ đăng ảnh bạn được phép đăng."
+  },
+  "profile": {
+    "displayName": "Tên hoặc biệt danh người khác thấy.",
+    "firstName": "Hiện ra nếu bạn để trống tên hiển thị.",
+    "lastName": "Không bắt buộc điền.",
+    "bio": "Vài câu về bạn và cách bạn du lịch.",
+    "makeProfilePublic": "Không bật thì không ai khác mở được hồ sơ của bạn.",
+    "location": "Bạn đang ở đâu. Ghi thành phố là đủ.",
+    "nationality": "Bạn từ đâu đến.",
+    "dateOfBirth": "Chỉ bạn thấy.",
+    "travelExperience": "Đến giờ bạn đã đi nhiều chưa.",
+    "languages": "Ngôn ngữ bạn giao tiếp được. Xác nhận từng cái.",
+    "interests": "Bạn thích làm gì. Xác nhận từng cái.",
+    "website": "Địa chỉ đầy đủ, bắt đầu bằng https://.",
+    "link": "Tên tài khoản hoặc địa chỉ đầy đủ.",
+    "showLinks": "Liên kết hiện dưới mỗi bài viết của bạn."
+  },
+  "contract": {
+    "name": "Họ tên đầy đủ như trên giấy tờ tùy thân.",
+    "address": "Địa chỉ thường trú.",
+    "contact": "Liên lạc người này ở đâu.",
+    "make": "Hãng sản xuất theo giấy tờ xe.",
+    "model": "Dòng xe theo giấy tờ xe.",
+    "year": "Năm sản xuất theo giấy tờ xe.",
+    "registration": "Biển số hiện tại của xe.",
+    "vin": "17 ký tự trên giấy tờ. Đối chiếu với số trên xe.",
+    "odometer": "Số km lúc giao xe.",
+    "price": "Số tiền hai bên đã thỏa thuận.",
+    "currency": "Ví dụ NZD, AUD hoặc EUR.",
+    "date": "Ngày giao xe.",
+    "time": "Giờ giao xe.",
+    "defects": "Mọi điều người bán biết.",
+    "included": "Ví dụ chìa khóa, bánh dự phòng, đồ ngủ."
+  },
+  "budget": {
+    "country": "Bạn sẽ làm ở đâu. Loại tiền và lương đổi theo.",
+    "region": "Lương khác nhau giữa các vùng.",
+    "weeks": "Bạn sẽ kiếm tiền mấy tuần.",
+    "hours": "Bạn sẽ làm mấy giờ mỗi tuần.",
+    "wage": "Lương giờ trước thuế.",
+    "accommodation": "Tiền nhà mỗi tuần.",
+    "food": "Tiền ăn mỗi tuần.",
+    "transport": "Tiền đi lại mỗi tuần.",
+    "other": "Điện thoại, vui chơi, khác, mỗi tuần.",
+    "visa": "Phí visa, một lần mỗi chuyến.",
+    "flight": "Vé bay đi và về.",
+    "insurance": "Bảo hiểm cho cả thời gian."
+  },
+  "checklist": {
+    "country": "Bạn đi đâu.",
+    "date": "Dùng để tính việc gì cần xong trước khi nào."
+  },
+  "boost": {
+    "code": "Nếu có mã, nhập và xác nhận. Không thì để trống."
+  },
+  "rating": {
+    "comment": "Điều gì tốt, điều gì chưa. Ai cũng đọc được."
+  }
+}

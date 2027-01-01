@@ -92,9 +92,7 @@ const contact = getLocalizedContactInfo(i18n.language as "en" | "cs" | "es");
 
 ### Pages
 - `src/pages/info/contact-page.tsx` - Main contact page with form
-- `src/pages/legal/privacy-policy-page.tsx` - Privacy policy contact section
-- `src/pages/legal/terms-of-service-page.tsx` - Terms of service contact info
-- `src/pages/legal/cookies-policy-page.tsx` - Cookie policy (if applicable)
+- `src/settings/legal-texts.ts` - Privacy policy, terms and cookies
 
 ### Translation Files
 - `public/locales/en/translation.json` - English translations

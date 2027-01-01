@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { CodeField } from "@/components/boost/code-field";
 import { useBoostOffer } from "@/components/boost/use-boost-offer";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Notice } from "@/components/common/notice";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
@@ -154,18 +155,16 @@ export function Checkout({
           <h2 className="wrap-anywhere font-semibold text-xl">{title}</h2>
           <div aria-live="polite" className="space-y-2">
             {until && (
-              <p className="rounded-xl bg-success-soft p-4">
+              <Notice>
                 {t("active", {
                   date: new Date(until).toLocaleDateString(
                     i18n.resolvedLanguage,
                     { dateStyle: "long" }
                   ),
                 })}
-              </p>
+              </Notice>
             )}
-            {!until && state && (
-              <p className="rounded-xl bg-warning-soft p-4">{t(state)}</p>
-            )}
+            {!until && state && <Notice tone="warning">{t(state)}</Notice>}
           </div>
           {!until && state === "waiting" && newest && (
             <>
@@ -230,9 +229,7 @@ export function Checkout({
                   </li>
                 ))}
               </ul>
-              {offer.test && (
-                <p className="rounded-xl bg-info-soft p-4">{t("test")}</p>
-              )}
+              {offer.test && <Notice>{t("test")}</Notice>}
               <label className="flex min-h-11 items-start gap-3">
                 <input
                   checked={agreed}

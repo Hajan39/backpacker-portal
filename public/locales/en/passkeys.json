@@ -1,0 +1,13 @@
+{
+  "title": "Passkeys",
+  "text": "Sign in with a fingerprint, your face, a PIN or a security key. Your password keeps working.",
+  "add": "Add a passkey",
+  "added": "Added {{date}}",
+  "unnamed": "Passkey",
+  "remove": "Remove",
+  "removeOne": "Remove {{name}}",
+  "removeText": "You will not be able to sign in with it any more. Delete it on your device too.",
+  "already": "This device already has a passkey for your account.",
+  "failed": "That did not work. Please try again.",
+  "unsupported": "This browser does not support passkeys."
+}

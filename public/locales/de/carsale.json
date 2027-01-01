@@ -6,7 +6,7 @@
     "title": "Vor dem Verkauf: was zu klären ist",
     "region": "Wo ist das Fahrzeug zugelassen?",
     "choose": "Region wählen",
-    "unchecked": "Wir haben die Regeln für diese Region nicht auf den offiziellen Seiten geprüft und nennen hier deshalb keine Schritte, Fristen oder Gebühren. Kläre diese Fragen bei der Behörde, bevor Geld oder Schlüssel den Besitzer wechseln.",
+    "unchecked": "Wir haben die Regeln dieser Region nicht geprüft. Frag bei der Behörde, bevor Geld oder Schlüssel den Besitzer wechseln.",
     "sellerTitle": "Verkäuferseite",
     "buyerTitle": "Käuferseite",
     "seller": {
@@ -27,7 +27,7 @@
   },
   "form": {
     "title": "Kaufvertrag zum Ausdrucken",
-    "privacy": "Was du hier eingibst, bleibt in deinem Browser. Es wird weder an uns gesendet noch auf einem Server gespeichert und ist weg, sobald du die Seite verlässt oder neu lädst.",
+    "privacy": "Das bleibt in deinem Browser. Wir bekommen nichts, und es ist weg, sobald du die Seite verlässt.",
     "seller": "Verkäuferseite",
     "buyer": "Käuferseite",
     "vehicle": "Fahrzeug",
@@ -93,7 +93,7 @@
     "theftMismatch": "Achte im Dokument „{{document}}“ auf Fehler, etwa bei Farbe oder Kilometerstand. Gestohlene Fahrzeuge haben sie oft.",
     "insuranceToRegister": "Für die Anmeldung brauchst du einen Versicherungsnachweis.",
     "lienAgent": "Lass vor dem Kauf über „{{agent}}“ prüfen, ob ein Pfandrecht (offene Schulden) besteht. Falls ja, haftest du womöglich dafür.",
-    "billOfSaleShould": "Der Verkaufsbeleg sollte Datum, Namen, Anschriften und Ausweisdaten beider Seiten, das Fahrzeug mit FIN und Kilometerstand, Preis und Zahlungsweise sowie Zusagen zum Zustand enthalten.",
+    "billOfSaleShould": "Der Verkaufsbeleg sollte Datum, beide Seiten, das Fahrzeug mit FIN und Kilometerstand, den Preis und alle Zusagen enthalten.",
     "reuseOwnPlate": "Du darfst dein vorhandenes Kennzeichen bis zu {{days}} Tage am Fahrzeug nutzen, bevor du die Zulassung umschreibst. Führe Eigentums- und Versicherungsnachweis mit. Gilt nicht für Nutzfahrzeuge.",
     "sellerLiable": "Du bleibst Eigentümer und verantwortlich, bis das Fahrzeug auf die Käuferseite zugelassen ist.",
     "acceptOnline": "Überträgt die Verkäuferseite online, bestätige und registriere das Fahrzeug in {{service}} innerhalb von {{hours}} Geschäftsstunden.",

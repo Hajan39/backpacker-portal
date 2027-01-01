@@ -118,7 +118,7 @@ export function RequestRental({
   let action = (
     <form className="space-y-4" onSubmit={submit}>
       {days}
-      <Field hint={t("messageHint")} label={t("message")}>
+      <Field help="rental.message" label={t("message")}>
         <textarea
           className={fieldClass}
           maxLength={500}

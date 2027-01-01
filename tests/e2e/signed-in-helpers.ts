@@ -67,8 +67,12 @@ export async function openPage(browser: Browser): Promise<Page> {
 export const signIn = async (browser: Browser, member: Member) =>
   signInOn(await openPage(browser), member);
 
-export async function signInOn(page: Page, member: Member): Promise<Page> {
-  await page.goto("/");
+export async function signInOn(
+  page: Page,
+  member: Member,
+  site = ""
+): Promise<Page> {
+  await page.goto(`${site}/`);
   await page.locator('header [data-auth="login"]').click();
   await page.getByLabel(EMAIL_LABEL).first().fill(member.email);
   await page.locator('input[type="password"]').fill(member.password);

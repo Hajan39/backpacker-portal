@@ -55,6 +55,7 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_APP_PUSH` | Only for `npm run build:app`: phones with push in the app, such as `android,ios`. |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
 | `VITE_GOOGLE_CLIENT_ID` | Google shows our address when signing in, not the one of Supabase; the old way when unset. |
+| `VITE_PASSKEYS` | `0` switches off signing in with a passkey; on when unset. See [docs/passkeys.md](docs/passkeys.md). |
 | `VITE_JOB_PROMOTION_OFFER` | `1` offers those who posted a job to write about paid promotion, until the administration puts it on sale; see `docs/boost.md`. |
 | `VITE_DISABLED_FEATURES` | Features to switch off, such as `rides,employers`; see `src/settings/features.ts`. |
 

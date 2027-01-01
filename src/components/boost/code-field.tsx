@@ -19,7 +19,9 @@ export function CodeField({ onUse, problem }: CodeFieldProps) {
   };
   return (
     <form className="space-y-2" onSubmit={submit}>
-      <Label htmlFor={id}>{t("code")}</Label>
+      <Label help="boost.code" htmlFor={id}>
+        {t("code")}
+      </Label>
       <div className="flex gap-2">
         <Input
           aria-describedby={problem && `${id}-problem`}

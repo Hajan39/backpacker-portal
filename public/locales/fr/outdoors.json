@@ -9,14 +9,18 @@
   "near": "Autour de moi",
   "water": "Eau et douches",
   "kinds": {
-    "tent": "Tente",
-    "vehicle": "Voiture ou van",
+    "tent": "Place pour une tente",
+    "vehicle": "Place pour une voiture ou un van",
     "shelter": "Abri",
     "hut": "Refuge",
     "hostel": "Auberge",
     "water": "Eau potable",
     "shower": "Douche",
     "toilets": "Toilettes"
+  },
+  "filters": {
+    "tent": "Tente",
+    "vehicle": "Voiture ou van"
   },
   "facts": {
     "free": "Gratuit",
@@ -40,7 +44,7 @@
   "source": "Fiche dans OpenStreetMap",
   "sourceNote": "Ces informations viennent de bénévoles d'OpenStreetMap. Le lieu a pu changer depuis.",
   "mayTitle": "As-tu le droit de dormir ici ?",
-  "mayText": "Un repère sur la carte ne veut pas dire qu'il est permis d'y dormir. Beaucoup de pays ne l'autorisent qu'aux endroits prévus, les espaces protégés sont plus stricts et les règles pour une voiture diffèrent souvent de celles pour une tente. Certains abris servent seulement à une pause ou en cas d'urgence. Vérifie sur place.",
+  "mayText": "Un repère sur la carte ne veut pas dire qu'il est permis d'y dormir. Les règles varient selon le pays, le parc et le véhicule. Vérifie sur place.",
   "rules": "Règles officielles",
   "scotland": "Écosse",
   "close": "Fermer",
@@ -49,7 +53,7 @@
     "add": "Ajouter un lieu",
     "edit": "Modifier le lieu",
     "intro": "Ajoute seulement des lieux où un inconnu peut s'arrêter. Jamais le jardin, la cour ou la maison de quelqu'un sans son accord.",
-    "kind": "Ce qu'il y a",
+    "kind": "Quel type d'endroit est-ce",
     "name": "Nom",
     "note": "Bon à savoir",
     "noteHint": "Comment y aller, combien de place il y a, à quoi faire attention.",
@@ -59,7 +63,7 @@
     "photo": "Prendre la position d'une photo",
     "photoHint": "La photo reste sur ton appareil, nous lisons seulement où elle a été prise.",
     "photoFound": "Marqué d'après la photo. Vérifie le point et le nom.",
-    "photoNone": "Cette photo ne dit pas où elle a été prise. Les téléphones l'enlèvent souvent quand on choisit dans la galerie. Choisis l'original dans tes fichiers, ou touche la carte.",
+    "photoNone": "Cette photo ne dit pas où elle a été prise. Choisis l'original dans tes fichiers, ou touche la carte.",
     "lat": "Latitude",
     "lng": "Longitude",
     "picker": "Carte pour marquer le lieu",

@@ -7,7 +7,7 @@
   "mine": "As minhas ofertas",
   "signedOut": "Inicie sessão para oferecer um lugar.",
   "signInToWrite": "Inicie sessão para ver quem oferece e escrever-lhe.",
-  "safety": "Leia primeiro o perfil e as avaliações e combinem tudo por escrito. Diga a alguém para onde vai. Nunca envie dinheiro adiantado.",
+  "safety": "Leia o perfil e as avaliações, combinem tudo por escrito e nunca envie dinheiro adiantado.",
   "noneFound": "Nenhum lugar encontrado",
   "noneHint": "Tente outro país ou outra cidade, ou ofereça um lugar.",
   "notFound": "Esta oferta não existe ou já não está no site.",
@@ -33,7 +33,7 @@
     "transport": "Transporte"
   },
   "form": {
-    "kind": "Em troca de quê",
+    "kind": "Preço",
     "place": "Onde se dorme",
     "title": "Título",
     "town": "Cidade",
@@ -61,7 +61,7 @@
   "save": "Guardar",
   "dataNote": "Qualquer pessoa pode ler a oferta. Só os membros com sessão iniciada veem o seu nome.",
   "workAdvice": "Recomendamos até 2 horas de ajuda por dia pelo alojamento e no máximo 4 por alojamento e refeições.",
-  "workNote": "Em muitos países, ajudar em troca de cama e comida conta como trabalho. Nesse caso precisa de um visto que o permita e pode aplicar-se o salário mínimo. Verifique as regras antes de aceitar.",
+  "workNote": "Ajudar em troca de cama e comida conta muitas vezes como trabalho: pode precisar de um visto e pode aplicar-se o salário mínimo.",
   "workRules": "Regras: {{country}}",
   "host": "Quem oferece",
   "listedUntil": "No site até {{date}}",
@@ -94,5 +94,11 @@
     "guests": "Indique de 1 a 8 pessoas."
   },
   "signIn": "Iniciar sessão",
-  "loadError": "Não foi possível carregar."
+  "loadError": "Não foi possível carregar.",
+  "steps": {
+    "offer": "O que oferece",
+    "about": "Descrição e local",
+    "help": "A ajuda",
+    "when": "Quando"
+  }
 }

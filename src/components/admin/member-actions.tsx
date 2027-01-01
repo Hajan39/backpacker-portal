@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { Notice } from "@/components/common/notice";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -69,7 +70,7 @@ export function MemberActions({ member }: { member: MemberDetail }) {
     onCancel: () => show(null),
   };
   const noteField = (
-    <Field label="Poznámka jen pro správce (nepovinná)">
+    <Field help="Člen ji neuvidí." label="Poznámka jen pro správce">
       {(id) => (
         <Input
           id={id}
@@ -85,13 +86,13 @@ export function MemberActions({ member }: { member: MemberDetail }) {
     <Card className="gap-4 p-4">
       <h2 className="font-semibold text-xl">Účet</h2>
       {member.block && (
-        <p className="wrap-anywhere rounded-lg bg-danger-soft p-3 text-danger">
+        <Notice className="wrap-anywhere" tone="danger">
           Zablokovaný od {czechDate(member.block.created_at)}
           {member.block.until
             ? ` do ${czechDate(member.block.until)}`
             : ", trvale"}
           . Důvod: {member.block.reason}
-        </p>
+        </Notice>
       )}
       {open === null && (
         <div className="flex flex-wrap gap-2">
@@ -143,19 +144,21 @@ export function MemberActions({ member }: { member: MemberDetail }) {
             )
           }
         >
-          <label className="block text-sm">
-            <span className="font-medium">Na jak dlouho</span>
-            <NativeSelect
-              onChange={(event) => setDays(event.target.value)}
-              value={days}
-            >
-              {LENGTHS.map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </NativeSelect>
-          </label>
+          <Field help="Potom se účet odblokuje sám." label="Na jak dlouho">
+            {(id) => (
+              <NativeSelect
+                id={id}
+                onChange={(event) => setDays(event.target.value)}
+                value={days}
+              >
+                {LENGTHS.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </NativeSelect>
+            )}
+          </Field>
           <label className={checkClass}>
             <input
               checked={hideContent}

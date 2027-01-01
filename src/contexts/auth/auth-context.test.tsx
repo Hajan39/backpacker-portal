@@ -49,6 +49,13 @@ it("leaves nothing of a member who signed out in the browser", async () => {
   await change("SIGNED_IN", "ann");
   expect(screen.getByText("ann")).toBeInTheDocument();
   sessionStorage.setItem("draft:listing:ann", "{}");
+  localStorage.setItem(
+    "cookie_consents",
+    JSON.stringify({
+      consents: { essential: true, analytics: true },
+      timestamp: new Date().toISOString(),
+    })
+  );
   queries.setQueryData(["conversations"], ["secret"]);
   queries.setQueryData(["anything", "else"], ["secret"]);
 
@@ -56,5 +63,7 @@ it("leaves nothing of a member who signed out in the browser", async () => {
   expect(screen.getByText("guest")).toBeInTheDocument();
   expect(sessionStorage).toHaveLength(0);
   expect(localStorage.getItem("backpacker-portal-user-state")).toBeNull();
+  // The next person was not asked about statistics.
+  expect(localStorage.getItem("cookie_consents")).toBeNull();
   expect(queries.getQueryCache().getAll()).toEqual([]);
 });

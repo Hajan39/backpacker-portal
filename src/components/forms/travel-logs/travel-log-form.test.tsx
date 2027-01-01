@@ -70,7 +70,7 @@ const open = () =>
 it("sends an article in two languages for approval", async () => {
   open();
   fireEvent.click(
-    screen.getByRole("button", { name: "travelLogs.kind.article" })
+    screen.getByRole("radio", { name: "travelLogs.kind.article" })
   );
   type("travel-log-title", " Picking ");
   type("travel-log-content", "Text");

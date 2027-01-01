@@ -91,7 +91,7 @@
     "requestNewLink": "Poproś o nowy link",
     "resetPasswordTitle": "Reset hasła",
     "togglePasswordVisibility": "Pokaż hasło",
-    "verificationHint": "Wysłaliśmy ci e-mail z linkiem. Jeśli nic nie przyjdzie, zajrzyj do spamu. Jeśli masz już konto, zaloguj się albo ustaw nowe hasło.",
+    "verificationHint": "Wysłaliśmy ci e-mail z linkiem. Jeśli nie dojdzie, zajrzyj do spamu albo zaloguj się, jeśli masz już konto.",
     "accountNote": "Zakładając konto, akceptujesz regulamin. Twoich danych używamy do prowadzenia konta.",
     "code": {
       "start": "Zaloguj się kodem z e-maila",
@@ -101,6 +101,11 @@
       "sent": "Jeśli istnieje konto dla {{email}}, wysłaliśmy na nie kod. Jeśli nic nie przyjdzie, sprawdź folder ze spamem.",
       "label": "Kod z e-maila",
       "again": "Wyślij nowy kod"
+    },
+    "passkey": {
+      "signIn": "Zaloguj się kluczem dostępu",
+      "none": "Nie użyto żadnego klucza. Spróbuj ponownie lub zaloguj się inaczej.",
+      "failed": "Logowanie kluczem się nie udało. Zaloguj się inaczej."
     }
   },
   "brand": {
@@ -139,7 +144,6 @@
       "title": "Powiadomienia"
     },
     "offline": "Brak połączenia z internetem",
-    "optional": "opcjonalnie",
     "otherParty": "Druga strona",
     "rejecting": "Odrzucanie...",
     "results": "Wyświetlane pozycje: {{count}}",
@@ -167,7 +171,8 @@
       "search": "Szukaj walut...",
       "notFound": "Nie znaleziono walut",
       "select": "Wybierz walutę"
-    }
+    },
+    "fieldHelp": "Pomoc"
   },
   "community": {
     "endOfList": "To już wszyscy podróżnicy w społeczności",
@@ -198,18 +203,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Programy partnerskie i współpraca",
         "title": "Współpraca biznesowa"
       },
       "feedback": {
-        "description": "Twoje opinie i propozycje ulepszeń",
         "title": "Opinie i sugestie"
       },
       "support": {
-        "description": "Pomoc w korzystaniu z platformy",
         "title": "Wsparcie użytkowników"
-      },
-      "title": "Działy"
+      }
     },
     "form": {
       "email": "E-mail",
@@ -236,12 +237,7 @@
         "title": "Adres"
       },
       "email": {
-        "description": "Napisz do nas o każdej porze",
         "title": "E-mail"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Godziny otwarcia"
       },
       "phone": {
         "description": "Pon.-pt. 9:00-17:00",
@@ -251,7 +247,7 @@
     },
     "advertising": {
       "title": "Reklama",
-      "text": "Masz stronę lub firmę przydatną podróżnym? Możemy umieścić tu link do twojej strony. Napisz, co chcesz promować, a ustalimy miejsce, czas i cenę.",
+      "text": "Możemy umieścić tu link do twojej strony. Napisz, co chcesz promować, a ustalimy cenę.",
       "button": "Napisz w sprawie reklamy"
     }
   },
@@ -312,8 +308,6 @@
         },
         "title": "Niezbędne pliki cookie"
       },
-      "examples": "Przykłady:",
-      "required": "Wymagane",
       "title": "Rodzaje używanych plików cookie"
     },
     "details": {
@@ -384,7 +378,7 @@
       },
       "contribute": {
         "question": "Jak mogę coś dodać?",
-        "answer": "Napisz historię lub artykuł, odpowiedz na pytanie albo dodaj wskazówkę pod poradnikiem. Wpisy zatwierdzamy przed publikacją."
+        "answer": "Napisz historię, odpowiedz na pytanie albo dodaj wskazówkę pod poradnikiem. Wpisy czytamy przed publikacją."
       },
       "agent": {
         "question": "Czy mogę podłączyć swojego asystenta AI?",
@@ -395,11 +389,11 @@
         "answer": "Otwórz „Ustawienia” i na dole wybierz „Usuń konto”."
       },
       "apply": {
-        "answer": "Otwórz ofertę i użyj przycisku aplikowania. Oferty zaimportowane prowadzą do oryginalnej strony. Na ofertę członka aplikujesz tutaj, z darmowym kontem.",
+        "answer": "Otwórz ofertę i wybierz Aplikuj. Oferty zaimportowane prowadzą do oryginalnej strony, przy pozostałych potrzebne jest darmowe konto.",
         "question": "Jak aplikować o pracę?"
       },
       "deal": {
-        "answer": "Tak, członkowie kupują i sprzedają tu pojazdy. Umowa i płatność są między tobą a drugą osobą, więc najpierw sprawdź pojazd i dokumenty.",
+        "answer": "Tak. Umowa i płatność są między tobą a drugą osobą, więc najpierw sprawdź pojazd i dokumenty.",
         "question": "Czy mogę kupić pojazd przez platformę?"
       },
       "password": {
@@ -408,7 +402,7 @@
       },
       "phone": {
         "question": "Czy będzie aplikacja mobilna?",
-        "answer": "W sklepach z aplikacjami nas nie ma. Możesz dodać stronę z przeglądarki do ekranu głównego, wtedy otwiera się jak aplikacja."
+        "answer": "W sklepach z aplikacjami nas nie ma. Dodaj stronę z przeglądarki do ekranu głównego, a będzie otwierać się jak aplikacja."
       },
       "languages": {
         "question": "Jakie języki obsługujecie?",
@@ -421,14 +415,14 @@
     "authRequired": "Zaloguj się, aby wysłać opinię",
     "categories": {
       "accessibility": "Dostępność",
-      "documentation": "Dokumentacja",
-      "functionality": "Funkcjonalność",
-      "internationalization": "Wersje językowe",
-      "mobile": "Urządzenia mobilne",
+      "documentation": "Poradniki",
+      "functionality": "Co umie serwis",
+      "internationalization": "Tłumaczenia",
+      "mobile": "Na telefonie",
       "other": "Inne",
-      "performance": "Wydajność",
+      "performance": "Szybkość",
       "security": "Bezpieczeństwo",
-      "ui-ux": "UI/UX"
+      "ui-ux": "Wygląd i obsługa"
     },
     "category": "Kategoria",
     "description": "Opis",
@@ -468,8 +462,6 @@
     "submitTitle": "Wyślij opinię",
     "successTitle": "Opinia wysłana!",
     "tags": "Tagi",
-    "tagsHelp": "Dodaj pasujące tagi, aby lepiej skategoryzować opinię",
-    "tagsPlaceholder": "Dodaj tagi...",
     "title": "Tytuł",
     "titlePlaceholder": "Krótki opis opinii",
     "type": "Typ opinii",
@@ -613,8 +605,7 @@
         "failed": "Nie udało się wysłać aplikacji",
         "loginRequired": "Zaloguj się, aby aplikować o pracę"
       },
-      "resumeUrl": "Link do CV (opcjonalnie)",
-      "resumeUrlHint": "Podaj link do CV lub portfolio online (Google Drive, Dropbox, własna strona itp.)",
+      "resumeUrl": "Link do CV",
       "submit": "Wyślij aplikację",
       "title": "Aplikuj o pracę",
       "submitting": "Wysyłanie...",
@@ -641,25 +632,19 @@
         "descriptionTags": "Opis i tagi",
         "duration": "Czas trwania",
         "employmentType": "Forma zatrudnienia",
-        "frequency": "Częstotliwość",
+        "frequency": "Płatne",
         "location": "Lokalizacja",
         "locationSalary": "Lokalizacja i wynagrodzenie",
-        "googleHint": "Jeśli to wypełnisz, Google może pokazać to w wyszukiwarce ofert pracy.",
         "salaryAmount": "Kwota wynagrodzenia",
         "tags": "Tagi",
-        "tagsHelp": "Dodaj pasujące tagi, aby łatwiej było znaleźć Twoją ofertę",
         "title": "Nazwa stanowiska",
         "accommodation": "Zakwaterowanie w pakiecie",
         "descriptionCounter": "{{used}} / {{max}} znaków"
       },
       "new": "Utwórz ofertę",
       "placeholders": {
-        "category": "Wybierz kategorię",
         "company": "np. Hotel Prague",
         "description": "Szczegółowy opis stanowiska, wymagania i benefity...",
-        "duration": "Wybierz czas trwania",
-        "employmentType": "Wybierz formę zatrudnienia",
-        "frequency": "Wybierz częstotliwość",
         "location": "np. Praga, Czechy",
         "salary": "np. 1200",
         "tags": "Wpisz tag i zatwierdź Enterem",
@@ -708,11 +693,11 @@
       "duration": "Czas trwania"
     },
     "frequency": {
-      "daily": "Dziennie",
-      "monthly": "Miesięcznie",
-      "weekly": "Tygodniowo",
-      "yearly": "Rocznie",
-      "hourly": "Za godzinę"
+      "daily": "za dzień",
+      "monthly": "za miesiąc",
+      "weekly": "za tydzień",
+      "yearly": "za rok",
+      "hourly": "za godzinę"
     },
     "map": {
       "geoDenied": "Nie udało się ustalić Twojej lokalizacji. Sprawdź uprawnienia przeglądarki.",
@@ -945,7 +930,7 @@
     "offerSuccessDescription": "Sprzedający dostanie powiadomienie o Twojej ofercie.",
     "offerError": "Nie udało się złożyć oferty",
     "submitOffer": "Wyślij ofertę",
-    "messagePlaceholder": "Dodaj wiadomość do sprzedającego (opcjonalnie)",
+    "messagePlaceholder": "Dodaj wiadomość do sprzedającego",
     "filters": {
       "category": "Kategoria",
       "condition": "Stan",
@@ -967,7 +952,7 @@
       "equipmentPlaceholder": "np. GPS, bagażnik dachowy itp. (Enter, aby dodać)",
       "inspectionNotes": "Uwagi z przeglądu",
       "inspectionValidUntil": "Przegląd ważny do",
-      "listForSale": "Wystaw ten przedmiot na sprzedaż na rynku",
+      "listForSale": "Sprzedaj na rynku",
       "locationN": "Lokalizacja {{n}}",
       "locations": "Lokalizacje",
       "make": "Marka",
@@ -977,7 +962,6 @@
       "model": "Model",
       "modelPlaceholder": "np. Camry",
       "photos": "Zdjęcia",
-      "photosHint": "Możesz dodać do 10 zdjęć. Pliki zostaną przesłane po wysłaniu formularza.",
       "price": "Cena",
       "primaryLocation": "Główna lokalizacja",
       "searchLocation": "Szukaj kraju lub miasta...",
@@ -991,12 +975,10 @@
       "priceRequired": "Aby wystawić przedmiot na sprzedaż, wpisz cenę większą niż 0.",
       "saveError": "Nie udało się zapisać ogłoszenia.",
       "loadingGallery": "Ładowanie galerii…",
-      "onlySave": "Tylko zapisz. Wypożyczanie możesz ustawić później.",
       "whatNext": "Co chcesz z tym zrobić?",
-      "moreVehicle": "Więcej o pojeździe (opcjonalnie)",
+      "moreVehicle": "Więcej o pojeździe",
       "onlySaveVehicle": "Tylko zapisz",
       "business": "Sprzedaję lub wypożyczam jako firma",
-      "businessHint": "Firmy muszą to podać zgodnie z prawem. Zostaw puste, jeśli jesteś osobą prywatną.",
       "photosAndCategory": "Zdjęcia i kategoria",
       "priceAndPlace": "Cena i miejsce",
       "equipmentAndDescription": "Wyposażenie i opis",
@@ -1071,7 +1053,7 @@
       "suggest": "Zaproponuj inną cenę",
       "description": "Kupujący może przyjąć twoją cenę albo zmienić swoją ofertę.",
       "price": "Twoja cena",
-      "note": "Notatka (opcjonalnie)",
+      "note": "Notatka",
       "send": "Wyślij",
       "waiting": "Twoja propozycja: {{price}}. Czekamy na kupującego.",
       "fromSeller": "Sprzedający proponuje {{price}}",
@@ -1082,11 +1064,11 @@
       "failed": "Nie udało się. Spróbuj ponownie."
     },
     "conditions": {
-      "new": "Nowy",
-      "excellent": "Doskonały",
-      "good": "Dobry",
-      "fair": "Zadowalający",
-      "poor": "Słaby"
+      "new": "Nowe",
+      "excellent": "Jak nowe",
+      "good": "Dobry stan",
+      "fair": "Zużyte",
+      "poor": "Mocno zużyte"
     },
     "status": {
       "deleted": "Usunięte"
@@ -1200,9 +1182,9 @@
     "displayName": "Nazwa wyświetlana",
     "displayNamePlaceholder": "Tak będą Cię widzieć inni",
     "editProfile": "Edytuj profil",
-    "experienceBeginner": "Początkujący",
-    "experienceExpert": "Ekspert",
-    "experienceIntermediate": "Średnio zaawansowany",
+    "experienceBeginner": "Zaczynam",
+    "experienceExpert": "Dużo podróżuję",
+    "experienceIntermediate": "Kilka podróży",
     "firstName": "Imię",
     "imageUploadFailed": "Nie udało się przesłać zdjęcia",
     "imageUploadSuccess": "Zdjęcie przesłane",
@@ -1313,7 +1295,7 @@
     },
     "itinerary": {
       "location": "Lokalizacja",
-      "note": "Notatka (opcjonalnie)",
+      "note": "Notatka",
       "title": "Aktywność",
       "titlePlaceholder": "Nazwa aktywności",
       "date": "Data"
@@ -1415,7 +1397,7 @@
       "titlePlaceholder": "np. Moja przygoda na Islandii",
       "kind": "Co piszesz?",
       "language": "Język",
-      "addLanguage": "Dodaj inny język (nieobowiązkowo)",
+      "addLanguage": "Dodaj inny język",
       "removeLanguage": "Usuń tę wersję",
       "approval": "Pojawi się po zatwierdzeniu.",
       "editWarning": "Zmieniony tekst trzeba zatwierdzić ponownie.",
@@ -1498,7 +1480,6 @@
     },
     "errorIcon": "Ikona błędu",
     "successIcon": "Ikona powodzenia",
-    "warningIcon": "Ikona ostrzeżenia",
     "brandLogo": "Logo BackpackerPortal",
     "languageSelector": "Wybór języka",
     "userMenu": "Menu użytkownika",
@@ -1695,7 +1676,7 @@
     "rate": "Jak poszło z {{name}}?",
     "rateHint": "Twoja ocena jest publiczna i pomaga innym w decyzji.",
     "stars": "{{rating}} z 5 gwiazdek",
-    "comment": "Komentarz (opcjonalnie)",
+    "comment": "Komentarz",
     "send": "Wyślij ocenę",
     "title": "Oceny od innych",
     "average": "{{rating}} ★, liczba ocen: {{total}}"
@@ -1710,7 +1691,7 @@
     "block": "Zablokuj",
     "unblock": "Odblokuj",
     "title": "Zablokować: {{name}}?",
-    "confirm": "Nie będziecie mogli do siebie pisać, składać ofert ani odpowiadać na swoje ogłoszenia o pracę. Druga osoba się o tym nie dowie.",
+    "confirm": "Nie będziecie mogli do siebie pisać ani składać ofert. Druga osoba się o tym nie dowie.",
     "blocked": "Ten użytkownik jest zablokowany. Odblokuj go, aby znów pisać.",
     "list": "Zablokowani użytkownicy"
   },
@@ -1752,7 +1733,7 @@
     "forever": "Twoje konto jest zablokowane.",
     "until": "Twoje konto jest zablokowane do {{date}}.",
     "reason": "Powód: {{reason}}",
-    "what": "Możesz czytać stronę, ale nie możesz pisać ani publikować. W ustawieniach pobierzesz swoje dane lub usuniesz konto.",
+    "what": "Możesz czytać, ale nie możesz pisać. W ustawieniach pobierzesz swoje dane lub usuniesz konto.",
     "contact": "Napisz do nas",
     "hidden": "Administratorzy to ukryli, więc nie można tego opublikować. Napisz do nas."
   },

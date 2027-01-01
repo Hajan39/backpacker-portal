@@ -1,7 +1,6 @@
 import { useStore } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { LocateFixed } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DataNote } from "@/components/common/data-note";
@@ -113,7 +112,6 @@ export function SpotForm({
             type="button"
             variant="outline"
           >
-            <LocateFixed aria-hidden="true" className="mr-2 size-4" />
             {t("spot.here")}
           </Button>
           <p className="text-danger text-sm" role="status">
@@ -135,6 +133,7 @@ export function SpotForm({
                 <field.TextField
                   autoComplete="off"
                   error={error(name)}
+                  help="spot.position"
                   label={t(`spot.${name}`)}
                   name={name}
                   required
@@ -147,7 +146,8 @@ export function SpotForm({
       <Card className="gap-4 p-4 sm:p-6">
         <form.AppField name="kind">
           {(field) => (
-            <field.Select
+            <field.Choice
+              help="spot.kind"
               label={t("spot.kind")}
               name="kind"
               options={options(SPOT_KINDS, (key) => t(`kinds.${key}`))}
@@ -158,6 +158,7 @@ export function SpotForm({
           {(field) => (
             <field.TextField
               error={error("name")}
+              help="spot.name"
               label={t("spot.name")}
               maxLength={80}
               name="name"
@@ -169,7 +170,7 @@ export function SpotForm({
           {(field) => (
             <field.Textarea
               error={error("note")}
-              helperText={t("spot.noteHint")}
+              help="spot.note"
               label={t("spot.note")}
               maxLength={1000}
               name="note"
@@ -178,32 +179,32 @@ export function SpotForm({
             />
           )}
         </form.AppField>
-        <div className="grid items-start gap-4 sm:grid-cols-2">
-          <form.AppField name="access">
-            {(field) => (
-              <field.Select
-                label={t("spot.access")}
-                name="access"
-                options={options(SPOT_ACCESS, (key) =>
-                  t(`spot.accessOptions.${key}`)
-                )}
-              />
-            )}
-          </form.AppField>
-          <form.AppField name="price">
-            {(field) => (
-              <field.Select
-                label={t("spot.price")}
-                name="price"
-                options={[
-                  { value: "", label: t("spot.unknownPrice") },
-                  { value: "free", label: t("facts.free") },
-                  { value: "paid", label: t("facts.paid") },
-                ]}
-              />
-            )}
-          </form.AppField>
-        </div>
+        <form.AppField name="access">
+          {(field) => (
+            <field.Choice
+              help="spot.access"
+              label={t("spot.access")}
+              name="access"
+              options={options(SPOT_ACCESS, (key) =>
+                t(`spot.accessOptions.${key}`)
+              )}
+            />
+          )}
+        </form.AppField>
+        <form.AppField name="price">
+          {(field) => (
+            <field.Choice
+              help="spot.price"
+              label={t("spot.price")}
+              name="price"
+              options={[
+                { value: "", label: t("spot.unknownPrice") },
+                { value: "free", label: t("facts.free") },
+                { value: "paid", label: t("facts.paid") },
+              ]}
+            />
+          )}
+        </form.AppField>
       </Card>
       {save.isError && (
         <p className="text-danger text-sm" role="alert">

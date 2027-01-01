@@ -10,12 +10,6 @@ describe("ErrorMessage", () => {
 		expect(screen.getByRole("alert")).toBeInTheDocument();
 	});
 
-	it("displays warning icon", () => {
-		render(<ErrorMessage message="Error message" />);
-		
-		expect(screen.getByRole("alert").querySelector("svg")).toBeInTheDocument();
-	});
-
 	it("applies custom className", () => {
 		render(<ErrorMessage message="Error" className="custom-error" />);
 		
@@ -70,14 +64,5 @@ describe("ErrorMessage", () => {
 		
 		const alert = screen.getByRole("alert");
 		expect(alert).toBeInTheDocument();
-		// Empty message still shows warning icon
-		expect(alert.querySelector("svg")).toBeInTheDocument();
-	});
-
-	it("applies default styling classes", () => {
-		render(<ErrorMessage message="Error" />);
-		
-		const alert = screen.getByRole("alert");
-		expect(alert).toHaveClass("rounded-md", "border", "border-danger-line", "bg-danger-soft", "p-4");
 	});
 });

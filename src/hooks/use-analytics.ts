@@ -70,8 +70,8 @@ export const useAnalytics = () => {
   }, []);
 
   // Track page view
-  const trackPageView = useCallback((path: string, title?: string): void => {
-    analyticsService.trackPageView(path, title);
+  const trackPageView = useCallback((path: string): void => {
+    analyticsService.trackPageView(path);
   }, []);
 
   // Track custom event

@@ -91,7 +91,7 @@
     "requestNewLink": "새 링크 요청",
     "resetPasswordTitle": "비밀번호 재설정",
     "togglePasswordVisibility": "비밀번호 표시",
-    "verificationHint": "링크가 담긴 이메일을 보냈어요. 오지 않으면 스팸함을 확인해 주세요. 이미 계정이 있다면 로그인하거나 새 비밀번호를 설정해 주세요.",
+    "verificationHint": "링크가 담긴 이메일을 보냈어요. 오지 않으면 스팸함을 확인하거나, 이미 계정이 있다면 로그인해 주세요.",
     "accountNote": "계정을 만들면 약관에 동의하게 돼요. 데이터는 계정을 운영하는 데 사용해요.",
     "code": {
       "start": "이메일 코드로 로그인",
@@ -101,6 +101,11 @@
       "sent": "{{email}} 계정이 있으면 코드를 보냈습니다. 메일이 오지 않으면 스팸함을 확인하세요.",
       "label": "이메일로 받은 코드",
       "again": "새 코드 보내기"
+    },
+    "passkey": {
+      "signIn": "패스키로 로그인",
+      "none": "패스키를 사용하지 않았어요. 다시 시도하거나 다른 방법으로 로그인하세요.",
+      "failed": "패스키로 로그인하지 못했어요. 다른 방법으로 로그인하세요."
     }
   },
   "brand": {
@@ -139,7 +144,6 @@
       "title": "알림"
     },
     "offline": "인터넷 연결 없음",
-    "optional": "선택",
     "otherParty": "상대방",
     "rejecting": "거절하는 중...",
     "results": "{{count}}개 항목 표시 중",
@@ -167,7 +171,8 @@
       "search": "통화 검색...",
       "notFound": "통화를 찾을 수 없습니다",
       "select": "통화 선택"
-    }
+    },
+    "fieldHelp": "도움말"
   },
   "community": {
     "endOfList": "커뮤니티의 모든 여행자를 확인했어요",
@@ -198,18 +203,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "파트너 프로그램 및 협업",
         "title": "비즈니스 제휴"
       },
       "feedback": {
-        "description": "개선을 위한 의견과 제안",
         "title": "피드백 및 제안"
       },
       "support": {
-        "description": "플랫폼 이용 도움",
         "title": "사용자 지원"
-      },
-      "title": "담당 부서"
+      }
     },
     "form": {
       "email": "이메일",
@@ -236,12 +237,7 @@
         "title": "주소"
       },
       "email": {
-        "description": "언제든지 메일을 보내 주세요",
         "title": "이메일"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "운영 시간"
       },
       "phone": {
         "description": "월~금 9:00~17:00",
@@ -251,7 +247,7 @@
     },
     "advertising": {
       "title": "광고 문의",
-      "text": "여행자에게 도움이 되는 웹사이트나 사업을 운영하시나요? 이곳에 페이지 링크를 실어 드릴 수 있습니다. 홍보할 내용을 알려 주시면 위치, 기간, 가격을 함께 정하겠습니다.",
+      "text": "이곳에 페이지 링크를 실어 드릴 수 있습니다. 홍보할 내용을 알려 주시면 가격을 함께 정하겠습니다.",
       "button": "광고 문의하기"
     }
   },
@@ -312,8 +308,6 @@
         },
         "title": "필수 쿠키"
       },
-      "examples": "예:",
-      "required": "필수",
       "title": "사용하는 쿠키 종류"
     },
     "details": {
@@ -384,7 +378,7 @@
       },
       "contribute": {
         "question": "어떻게 참여할 수 있나요?",
-        "answer": "이야기나 글을 쓰거나, 질문에 답하거나, 가이드에 팁을 추가하세요. 글은 승인 후 공개됩니다."
+        "answer": "이야기를 쓰거나, 질문에 답하거나, 가이드에 팁을 추가하세요. 글은 공개 전에 읽어 봅니다."
       },
       "agent": {
         "question": "AI 비서를 연결할 수 있나요?",
@@ -395,11 +389,11 @@
         "answer": "‘설정’을 열고 맨 아래에서 ‘계정 삭제’를 선택하세요."
       },
       "apply": {
-        "answer": "일자리를 열고 지원 버튼을 선택하세요. 가져온 일자리는 원래 사이트에서 이어져요. 회원이 올린 일자리는 무료 계정으로 여기서 지원해요.",
+        "answer": "일자리를 열고 ‘지원하기’를 선택하세요. 가져온 일자리는 원래 사이트에서 이어지고, 나머지는 무료 계정이 필요해요.",
         "question": "일자리에는 어떻게 지원하나요?"
       },
       "deal": {
-        "answer": "네, 회원들이 여기서 차량을 사고팔아요. 합의와 결제는 당사자끼리 하므로 먼저 차량과 서류를 확인하세요.",
+        "answer": "네. 합의와 결제는 당사자끼리 하므로 먼저 차량과 서류를 확인하세요.",
         "question": "플랫폼에서 차량을 살 수 있나요?"
       },
       "password": {
@@ -408,7 +402,7 @@
       },
       "phone": {
         "question": "모바일 앱이 나오나요?",
-        "answer": "앱 스토어에는 앱이 없어요. 브라우저에서 사이트를 홈 화면에 추가하면 앱처럼 열려요."
+        "answer": "앱 스토어에는 없어요. 브라우저에서 사이트를 홈 화면에 추가하면 앱처럼 열려요."
       },
       "languages": {
         "question": "어떤 언어를 지원하나요?",
@@ -421,14 +415,14 @@
     "authRequired": "피드백을 보내려면 로그인하세요",
     "categories": {
       "accessibility": "접근성",
-      "documentation": "문서",
-      "functionality": "기능",
-      "internationalization": "국제화",
-      "mobile": "모바일",
+      "documentation": "안내서",
+      "functionality": "사이트 기능",
+      "internationalization": "번역",
+      "mobile": "휴대폰에서",
       "other": "기타",
-      "performance": "성능",
+      "performance": "속도",
       "security": "보안",
-      "ui-ux": "UI/UX"
+      "ui-ux": "디자인과 조작"
     },
     "category": "카테고리",
     "description": "설명",
@@ -468,8 +462,6 @@
     "submitTitle": "피드백 보내기",
     "successTitle": "피드백을 보냈어요!",
     "tags": "태그",
-    "tagsHelp": "피드백을 더 잘 분류할 수 있도록 관련 태그를 추가하세요",
-    "tagsPlaceholder": "태그 추가...",
     "title": "제목",
     "titlePlaceholder": "피드백을 간단히 요약해 주세요",
     "type": "피드백 유형",
@@ -613,8 +605,7 @@
         "failed": "지원하지 못했어요",
         "loginRequired": "일자리에 지원하려면 로그인해야 해요"
       },
-      "resumeUrl": "이력서 URL(선택)",
-      "resumeUrlHint": "온라인 이력서나 포트폴리오 링크를 입력하세요(Google Drive, Dropbox, 개인 웹사이트 등)",
+      "resumeUrl": "이력서 URL",
       "submit": "지원서 제출",
       "title": "일자리 지원",
       "submitting": "제출하는 중...",
@@ -644,22 +635,16 @@
         "frequency": "급여 단위",
         "location": "근무지",
         "locationSalary": "근무지 및 급여",
-        "googleHint": "입력하면 Google 채용 검색에 표시될 수 있습니다.",
         "salaryAmount": "급여액",
         "tags": "태그",
-        "tagsHelp": "다른 사람이 공고를 잘 찾을 수 있도록 관련 태그를 추가하세요",
         "title": "직무명",
         "accommodation": "숙소 포함",
         "descriptionCounter": "{{used}} / {{max}}자"
       },
       "new": "공고 만들기",
       "placeholders": {
-        "category": "카테고리 선택",
         "company": "예: Hotel Prague",
         "description": "자세한 업무 설명, 자격 요건, 복리후생...",
-        "duration": "기간 선택",
-        "employmentType": "고용 형태 선택",
-        "frequency": "급여 단위 선택",
         "location": "예: 체코 프라하",
         "salary": "예: 1200",
         "tags": "태그를 입력하고 Enter를 누르세요",
@@ -941,7 +926,7 @@
     "offerSuccessDescription": "판매자에게 제안 알림이 전달돼요.",
     "offerError": "제안을 만들지 못했어요",
     "submitOffer": "제안 보내기",
-    "messagePlaceholder": "판매자에게 남길 메시지(선택)",
+    "messagePlaceholder": "판매자에게 남길 메시지",
     "filters": {
       "category": "카테고리",
       "condition": "상태",
@@ -963,7 +948,7 @@
       "equipmentPlaceholder": "예: GPS, 루프랙 등(Enter로 추가)",
       "inspectionNotes": "차량 검사 메모",
       "inspectionValidUntil": "차량 검사 만료일",
-      "listForSale": "이 물품을 마켓에서 판매하기",
+      "listForSale": "마켓에서 판매",
       "locationN": "위치 {{n}}",
       "locations": "위치",
       "make": "제조사",
@@ -973,7 +958,6 @@
       "model": "모델",
       "modelPlaceholder": "예: Camry",
       "photos": "사진",
-      "photosHint": "사진은 최대 10장까지 올릴 수 있어요. 파일은 양식을 제출할 때 업로드돼요.",
       "price": "가격",
       "primaryLocation": "주요 위치",
       "searchLocation": "나라 또는 도시 검색...",
@@ -987,12 +971,10 @@
       "priceRequired": "판매하려면 0보다 큰 가격을 입력하세요.",
       "saveError": "상품을 저장하지 못했어요.",
       "loadingGallery": "갤러리 불러오는 중…",
-      "onlySave": "저장만 하기. 대여는 나중에 설정할 수 있어요.",
       "whatNext": "이 물건을 어떻게 할까요?",
-      "moreVehicle": "차량 추가 정보 (선택)",
+      "moreVehicle": "차량 추가 정보",
       "onlySaveVehicle": "저장만 하기",
       "business": "사업자로 판매하거나 빌려줘요",
-      "businessHint": "사업자는 법에 따라 표시해야 해요. 개인이라면 비워 두세요.",
       "photosAndCategory": "사진과 카테고리",
       "priceAndPlace": "가격과 위치",
       "equipmentAndDescription": "장비와 설명",
@@ -1067,7 +1049,7 @@
       "suggest": "다른 가격 제안하기",
       "description": "구매자는 이 가격을 수락하거나 제안을 바꿀 수 있어요.",
       "price": "내 가격",
-      "note": "메모 (선택)",
+      "note": "메모",
       "send": "보내기",
       "waiting": "{{price}}에 제안했어요. 구매자를 기다리는 중이에요.",
       "fromSeller": "판매자 제안 가격: {{price}}",
@@ -1079,10 +1061,10 @@
     },
     "conditions": {
       "new": "새 상품",
-      "excellent": "최상",
+      "excellent": "새것 같음",
       "good": "양호",
       "fair": "보통",
-      "poor": "나쁨"
+      "poor": "많이 닳음"
     },
     "status": {
       "deleted": "삭제됨"
@@ -1196,9 +1178,9 @@
     "displayName": "표시 이름",
     "displayNamePlaceholder": "다른 사람에게 보이는 이름",
     "editProfile": "프로필 편집",
-    "experienceBeginner": "초보",
-    "experienceExpert": "전문가",
-    "experienceIntermediate": "중급",
+    "experienceBeginner": "이제 시작",
+    "experienceExpert": "자주 여행함",
+    "experienceIntermediate": "몇 번 여행함",
     "firstName": "이름",
     "imageUploadFailed": "이미지를 업로드하지 못했어요",
     "imageUploadSuccess": "이미지를 업로드했어요",
@@ -1309,7 +1291,7 @@
     },
     "itinerary": {
       "location": "장소",
-      "note": "메모(선택)",
+      "note": "메모",
       "title": "활동",
       "titlePlaceholder": "활동 제목",
       "date": "날짜"
@@ -1408,7 +1390,7 @@
       "titlePlaceholder": "예: 아이슬란드에서의 모험",
       "kind": "무엇을 쓰나요?",
       "language": "언어",
-      "addLanguage": "다른 언어 추가 (선택)",
+      "addLanguage": "다른 언어 추가",
       "removeLanguage": "이 언어 글 삭제",
       "approval": "승인 후 공개됩니다.",
       "editWarning": "수정한 글은 다시 승인받아야 합니다.",
@@ -1491,7 +1473,6 @@
     },
     "errorIcon": "오류 아이콘",
     "successIcon": "성공 아이콘",
-    "warningIcon": "경고 아이콘",
     "brandLogo": "BackpackerPortal 로고",
     "languageSelector": "언어 선택",
     "userMenu": "사용자 메뉴",
@@ -1688,7 +1669,7 @@
     "rate": "{{name}} 님과의 거래는 어땠나요?",
     "rateHint": "평가는 공개되며 다른 사람의 결정에 도움이 돼요.",
     "stars": "별 5개 중 {{rating}}개",
-    "comment": "의견 (선택)",
+    "comment": "의견",
     "send": "평가 보내기",
     "title": "다른 회원의 평가",
     "average": "{{rating}} ★ (평가 {{total}}개)"
@@ -1703,7 +1684,7 @@
     "block": "차단",
     "unblock": "차단 해제",
     "title": "{{name}} 님을 차단할까요?",
-    "confirm": "서로 메시지를 보내거나 가격을 제안하거나 구인에 지원할 수 없게 됩니다. 상대방에게는 알리지 않습니다.",
+    "confirm": "서로 메시지를 보내거나 가격을 제안할 수 없게 됩니다. 상대방에게는 알리지 않습니다.",
     "blocked": "차단한 회원입니다. 다시 메시지를 보내려면 차단을 해제하세요.",
     "list": "차단한 회원"
   },
@@ -1745,7 +1726,7 @@
     "forever": "계정이 차단되었습니다.",
     "until": "계정이 {{date}}까지 차단되었습니다.",
     "reason": "사유: {{reason}}",
-    "what": "사이트를 읽을 수는 있지만 글을 쓰거나 게시할 수 없습니다. 설정에서 데이터를 내려받거나 계정을 삭제할 수 있습니다.",
+    "what": "읽을 수는 있지만 쓸 수는 없습니다. 설정에서 데이터를 내려받거나 계정을 삭제할 수 있습니다.",
     "contact": "문의하기",
     "hidden": "관리자가 숨긴 항목이라 게시할 수 없습니다. 문의해 주세요."
   },

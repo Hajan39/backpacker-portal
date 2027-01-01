@@ -1,5 +1,6 @@
 import { cn } from "@lib/utils";
 import { createFormHook, createFormHookContexts } from "@tanstack/react-form";
+import { Choice } from "@ui/choice";
 import { Input } from "@ui/input";
 import { Label } from "@ui/label";
 import { NativeSelect } from "@ui/native-select";
@@ -12,12 +13,69 @@ import { useTranslation } from "react-i18next";
 export const { fieldContext, formContext, useFieldContext, useFormContext } =
   createFormHookContexts();
 
+function FieldLabel({
+  id,
+  label,
+  help,
+  required,
+}: {
+  id: string;
+  label?: string;
+  help?: string;
+  required?: boolean;
+}) {
+  return label ? (
+    <Label
+      className="font-medium text-foreground text-sm"
+      help={help}
+      htmlFor={id}
+      required={required}
+    >
+      {label}
+    </Label>
+  ) : null;
+}
+
+const describedBy = (id: string, error?: string, helperText?: string) => {
+  if (error) {
+    return `${id}-error`;
+  }
+  return helperText ? `${id}-description` : undefined;
+};
+
+/** Under a field: what is wrong, or what changes while it is filled in. */
+function FieldNotes({
+  id,
+  error,
+  helperText,
+}: {
+  id: string;
+  error?: string;
+  helperText?: string;
+}) {
+  return (
+    <>
+      {error && (
+        <p className="text-danger text-sm" id={`${id}-error`} role="alert">
+          {error}
+        </p>
+      )}
+      {helperText && !error && (
+        <p className="text-muted-foreground text-sm" id={`${id}-description`}>
+          {helperText}
+        </p>
+      )}
+    </>
+  );
+}
+
 // Pre-bound field components
 function TextField({
   name,
   label,
   error,
   helperText,
+  help,
   className,
   ...props
 }: {
@@ -25,6 +83,7 @@ function TextField({
   label?: string;
   error?: string;
   helperText?: string;
+  help?: string;
   className?: string;
 } & Omit<ComponentProps<"input">, "name">) {
   const field = useFieldContext<string>();
@@ -37,21 +96,14 @@ function TextField({
 
   return (
     <div className="space-y-2">
-      {label && (
-        <Label
-          className="font-medium text-foreground text-sm"
-          htmlFor={finalId}
-          required={props.required}
-        >
-          {label}
-        </Label>
-      )}
+      <FieldLabel
+        help={help}
+        id={finalId}
+        label={label}
+        required={props.required}
+      />
       <Input
-        aria-describedby={
-          displayError || helperText
-            ? `${finalId}-${displayError ? "error" : "description"}`
-            : undefined
-        }
+        aria-describedby={describedBy(finalId, displayError, helperText)}
         aria-invalid={displayError ? "true" : "false"}
         className={className}
         id={finalId}
@@ -61,19 +113,7 @@ function TextField({
         value={field.state.value}
         {...props}
       />
-      {displayError && (
-        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
-          {displayError}
-        </p>
-      )}
-      {helperText && !displayError && (
-        <p
-          className="text-muted-foreground text-sm"
-          id={`${finalId}-description`}
-        >
-          {helperText}
-        </p>
-      )}
+      <FieldNotes error={displayError} helperText={helperText} id={finalId} />
     </div>
   );
 }
@@ -83,6 +123,7 @@ function Textarea({
   label,
   error,
   helperText,
+  help,
   className,
   ...props
 }: {
@@ -90,6 +131,7 @@ function Textarea({
   label?: string;
   error?: string;
   helperText?: string;
+  help?: string;
   className?: string;
 } & Omit<ComponentProps<"textarea">, "name">) {
   const field = useFieldContext<string>();
@@ -102,21 +144,14 @@ function Textarea({
 
   return (
     <div className="space-y-2">
-      {label && (
-        <Label
-          className="font-medium text-foreground text-sm"
-          htmlFor={finalId}
-          required={props.required}
-        >
-          {label}
-        </Label>
-      )}
+      <FieldLabel
+        help={help}
+        id={finalId}
+        label={label}
+        required={props.required}
+      />
       <TextareaField
-        aria-describedby={
-          displayError || helperText
-            ? `${finalId}-${displayError ? "error" : "description"}`
-            : undefined
-        }
+        aria-describedby={describedBy(finalId, displayError, helperText)}
         aria-invalid={displayError ? "true" : "false"}
         className={className}
         id={finalId}
@@ -126,19 +161,7 @@ function Textarea({
         value={field.state.value}
         {...props}
       />
-      {displayError && (
-        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
-          {displayError}
-        </p>
-      )}
-      {helperText && !displayError && (
-        <p
-          className="text-muted-foreground text-sm"
-          id={`${finalId}-description`}
-        >
-          {helperText}
-        </p>
-      )}
+      <FieldNotes error={displayError} helperText={helperText} id={finalId} />
     </div>
   );
 }
@@ -149,6 +172,7 @@ function Select({
   options,
   error,
   helperText,
+  help,
   className,
   ...props
 }: {
@@ -157,6 +181,7 @@ function Select({
   options: Array<{ value: string; label: string }>;
   error?: string;
   helperText?: string;
+  help?: string;
   className?: string;
 } & Omit<ComponentProps<"select">, "name">) {
   const field = useFieldContext<string>();
@@ -169,21 +194,14 @@ function Select({
 
   return (
     <div className="space-y-2">
-      {label && (
-        <Label
-          className="font-medium text-foreground text-sm"
-          htmlFor={finalId}
-          required={props.required}
-        >
-          {label}
-        </Label>
-      )}
+      <FieldLabel
+        help={help}
+        id={finalId}
+        label={label}
+        required={props.required}
+      />
       <NativeSelect
-        aria-describedby={
-          displayError || helperText
-            ? `${finalId}-${displayError ? "error" : "description"}`
-            : undefined
-        }
+        aria-describedby={describedBy(finalId, displayError, helperText)}
         aria-invalid={displayError ? "true" : "false"}
         className={className}
         id={finalId}
@@ -198,20 +216,35 @@ function Select({
           </option>
         ))}
       </NativeSelect>
-      {displayError && (
-        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
-          {displayError}
-        </p>
-      )}
-      {helperText && !displayError && (
-        <p
-          className="text-muted-foreground text-sm"
-          id={`${finalId}-description`}
-        >
-          {helperText}
-        </p>
-      )}
+      <FieldNotes error={displayError} helperText={helperText} id={finalId} />
     </div>
+  );
+}
+
+/** A few answers, one tap each. For more than about nine use `Select`. */
+function ChoiceField({
+  name,
+  optional,
+  ...props
+}: {
+  name: string;
+  label: string;
+  help?: string;
+  options: readonly { value: string; label: string }[];
+  error?: string;
+  required?: boolean;
+  /** A second tap takes the answer back. */
+  optional?: boolean;
+}) {
+  const field = useFieldContext<string>();
+  return (
+    <Choice
+      name={name}
+      onChange={field.handleChange}
+      onClear={optional ? () => field.handleChange("") : undefined}
+      value={field.state.value}
+      {...props}
+    />
   );
 }
 
@@ -220,6 +253,7 @@ function Checkbox({
   label,
   error,
   helperText,
+  help,
   className,
   ...props
 }: {
@@ -227,6 +261,7 @@ function Checkbox({
   label?: string;
   error?: string;
   helperText?: string;
+  help?: string;
   className?: string;
 } & Omit<ComponentProps<"input">, "name" | "type">) {
   const field = useFieldContext<boolean>();
@@ -241,11 +276,7 @@ function Checkbox({
     <div className="space-y-2">
       <div className="flex items-center space-x-2">
         <Input
-          aria-describedby={
-            displayError || helperText
-              ? `${finalId}-${displayError ? "error" : "description"}`
-              : undefined
-          }
+          aria-describedby={describedBy(finalId, displayError, helperText)}
           aria-invalid={displayError ? "true" : "false"}
           checked={field.state.value}
           className={cn(
@@ -259,29 +290,16 @@ function Checkbox({
           type="checkbox"
           {...props}
         />
-        {label && (
-          <Label
-            className="font-medium text-foreground text-sm"
-            htmlFor={finalId}
+        <div className="min-w-0 flex-1">
+          <FieldLabel
+            help={help}
+            id={finalId}
+            label={label}
             required={props.required}
-          >
-            {label}
-          </Label>
-        )}
+          />
+        </div>
       </div>
-      {displayError && (
-        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
-          {displayError}
-        </p>
-      )}
-      {helperText && !displayError && (
-        <p
-          className="text-muted-foreground text-sm"
-          id={`${finalId}-description`}
-        >
-          {helperText}
-        </p>
-      )}
+      <FieldNotes error={displayError} helperText={helperText} id={finalId} />
     </div>
   );
 }
@@ -292,6 +310,7 @@ function ImagesUpload({
   label,
   error,
   helperText,
+  help,
   className,
   maxFiles = 5,
   accept = "image/*",
@@ -301,6 +320,7 @@ function ImagesUpload({
   label?: string;
   error?: string;
   helperText?: string;
+  help?: string;
   className?: string;
   maxFiles?: number;
   accept?: string;
@@ -315,22 +335,15 @@ function ImagesUpload({
 
   return (
     <div className="space-y-2">
-      {label && (
-        <Label
-          className="font-medium text-foreground text-sm"
-          htmlFor={finalId}
-          required={props.required}
-        >
-          {label}
-        </Label>
-      )}
+      <FieldLabel
+        help={help}
+        id={finalId}
+        label={label}
+        required={props.required}
+      />
       <input
         accept={accept}
-        aria-describedby={
-          displayError || helperText
-            ? `${finalId}-${displayError ? "error" : "description"}`
-            : undefined
-        }
+        aria-describedby={describedBy(finalId, displayError, helperText)}
         aria-invalid={displayError ? "true" : "false"}
         className={cn(
           "block w-full text-muted-foreground text-sm file:mr-4 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-white hover:file:bg-primary",
@@ -347,135 +360,11 @@ function ImagesUpload({
         type="file"
         {...props}
       />
-      {displayError && (
-        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
-          {displayError}
-        </p>
-      )}
-      {helperText && !displayError && (
-        <p
-          className="text-muted-foreground text-sm"
-          id={`${finalId}-description`}
-        >
-          {helperText}
-        </p>
-      )}
+      <FieldNotes error={displayError} helperText={helperText} id={finalId} />
     </div>
   );
 }
 
-function TagsInput({
-  name,
-  label,
-  error,
-  helperText,
-  className,
-  placeholder,
-  onAddTag,
-  onRemoveTag,
-  ...props
-}: {
-  name: string;
-  label?: string;
-  error?: string;
-  helperText?: string;
-  className?: string;
-  placeholder?: string;
-  onAddTag?: (tag: string) => void;
-  onRemoveTag?: (tag: string) => void;
-} & Omit<ComponentProps<"input">, "name" | "type">) {
-  const field = useFieldContext<string[]>();
-  const inputId = useId();
-  const finalId = props.id || inputId;
-  const fieldError = field.state.meta.isTouched
-    ? field.state.meta.errors?.[0]
-    : undefined;
-  const displayError = error || fieldError;
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      const value = e.currentTarget.value.trim();
-      if (value && !field.state.value?.includes(value)) {
-        const newTags = [...(field.state.value ?? []), value];
-        field.handleChange(newTags);
-        onAddTag?.(value);
-        e.currentTarget.value = "";
-      }
-    }
-  };
-
-  const { t } = useTranslation();
-  const handleRemoveTag = (tagToRemove: string) => {
-    const newTags =
-      field.state.value?.filter((tag) => tag !== tagToRemove) ?? [];
-    field.handleChange(newTags);
-    onRemoveTag?.(tagToRemove);
-  };
-
-  return (
-    <div className="space-y-2">
-      {label && (
-        <Label
-          className="font-medium text-foreground text-sm"
-          htmlFor={finalId}
-          required={props.required}
-        >
-          {label}
-        </Label>
-      )}
-      <input
-        aria-describedby={
-          displayError || helperText
-            ? `${finalId}-${displayError ? "error" : "description"}`
-            : undefined
-        }
-        aria-invalid={displayError ? "true" : "false"}
-        className={className}
-        id={finalId}
-        onKeyDown={handleKeyDown}
-        placeholder={placeholder}
-        type="text"
-        {...props}
-      />
-      {field.state.value && field.state.value.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-2">
-          {field.state.value.map((tag) => (
-            <span
-              className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2 py-1 text-primary text-xs"
-              key={tag}
-            >
-              {tag}
-              <button
-                aria-label={`${t("common.remove", "Remove")}: ${tag}`}
-                className="-my-1 -mr-1 inline-flex size-8 items-center justify-center rounded-full text-base text-primary hover:bg-primary-line"
-                onClick={() => handleRemoveTag(tag)}
-                type="button"
-              >
-                ×
-              </button>
-            </span>
-          ))}
-        </div>
-      )}
-      {displayError && (
-        <p className="text-danger text-sm" id={`${finalId}-error`} role="alert">
-          {displayError}
-        </p>
-      )}
-      {helperText && !displayError && (
-        <p
-          className="text-muted-foreground text-sm"
-          id={`${finalId}-description`}
-        >
-          {helperText}
-        </p>
-      )}
-    </div>
-  );
-}
-
-// Pre-bound form components
 function Button({
   children,
   className,
@@ -562,9 +451,9 @@ export const { useAppForm } = createFormHook({
     TextField,
     Textarea,
     Select,
+    Choice: ChoiceField,
     Checkbox,
     ImagesUpload,
-    TagsInput,
   },
   formComponents: {
     Button,

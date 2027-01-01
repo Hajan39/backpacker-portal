@@ -23,7 +23,7 @@
   "code": "Chạy lệnh này trong terminal, mở Claude Code rồi hỏi.",
   "others": {
     "title": "Các trợ lý khác",
-    "intro": "Địa chỉ này dùng được với mọi trợ lý hỗ trợ máy chủ MCP từ xa không cần đăng nhập. Chúng tôi chưa tự thử những trợ lý dưới đây, vì vậy hãy làm theo trợ giúp của họ:"
+    "intro": "Dùng được với mọi trợ lý hỗ trợ máy chủ MCP từ xa không cần đăng nhập. Chúng tôi chưa thử những trợ lý này:"
   },
   "claude": "Claude trên web và máy tính: mở Customize, Connectors, Add custom connector, dán địa chỉ và chọn “No sign-in”.",
   "gemini": "Gemini: theo Google, ứng dụng tùy chỉnh được kết nối trong Gemini bản web và hiện cần tài khoản cá nhân, từ 18 tuổi, ở Hoa Kỳ và bật lịch sử. Có thể có giới hạn khác, ví dụ về ngôn ngữ.",
@@ -36,19 +36,19 @@
   },
   "schedule": {
     "title": "Lặp lại tìm kiếm",
-    "text": "Một số trợ lý có thể chạy tác vụ theo lịch. Hãy nhờ trợ lý lặp lại tìm kiếm, ví dụ mỗi thứ Hai, và chỉ hiện các tin mới. Lịch và thông báo do trợ lý thực hiện, tùy vào gói, cài đặt và khu vực của bạn. Backpacker Portal không chạy chúng."
+    "text": "Nếu trợ lý của bạn chạy được tác vụ theo lịch, hãy nhờ nó lặp lại tìm kiếm và chỉ hiện tin mới. Chúng tôi không chạy việc đó."
   },
   "data": {
     "title": "Bạn nhận được gì",
-    "text": "Các tin giống trên trang web, cũ nhất là một phút. Mỗi tin có ID cố định, liên kết và ngày đăng. Luôn mở liên kết và kiểm tra lương, thị thực và chỗ ở trước khi quyết định."
+    "text": "Các tin giống trên trang web. Hãy mở liên kết và kiểm tra lương, thị thực và chỗ ở trước khi quyết định."
   },
   "limits": {
     "title": "Sử dụng hợp lý",
-    "text": "Một địa chỉ có thể tìm khoảng 20 lần mỗi phút và nhận 20 kết quả mỗi lần. Tìm kiếm cá nhân và theo lịch đều được hoan nghênh. Không được sao chép, nhân bản hay bán lại toàn bộ cơ sở dữ liệu."
+    "text": "Khoảng 20 lần tìm mỗi phút, 20 kết quả mỗi lần. Không sao chép toàn bộ cơ sở dữ liệu."
   },
   "privacy": {
     "title": "Quyền riêng tư",
-    "text": "Chúng tôi chỉ ghi lại công cụ nào được dùng, mất bao lâu và có thành công không, không ghi câu hỏi của bạn. Dịch vụ lưu trữ của chúng tôi thấy địa chỉ của yêu cầu như với mọi trang. Trợ lý lưu gì tùy vào nhà cung cấp."
+    "text": "Chúng tôi ghi lại công cụ nào được dùng, mất bao lâu và có thành công không, không ghi câu hỏi của bạn."
   },
   "trouble": {
     "title": "Khi không hoạt động",

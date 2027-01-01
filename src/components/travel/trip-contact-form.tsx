@@ -47,7 +47,7 @@ export function TripContactForm({ planId }: { planId: string }) {
     <form className="space-y-3" key={JSON.stringify(contact)} onSubmit={submit}>
       <p className="text-muted-foreground text-sm">{t("contactHint")}</p>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label={t("contactName")}>
+        <Field help="trip.contactName" label={t("contactName")}>
           <input
             className={fieldClass}
             defaultValue={contact?.name}
@@ -56,7 +56,7 @@ export function TripContactForm({ planId }: { planId: string }) {
             required
           />
         </Field>
-        <Field label={t("contactPhone")}>
+        <Field help="trip.contactPhone" label={t("contactPhone")}>
           <input
             className={fieldClass}
             defaultValue={contact?.phone}
@@ -69,7 +69,7 @@ export function TripContactForm({ planId }: { planId: string }) {
           />
         </Field>
       </div>
-      <Field label={tr("travel.itinerary.note")}>
+      <Field help="trip.contactNote" label={tr("travel.itinerary.note")}>
         <input
           className={fieldClass}
           defaultValue={contact?.note ?? ""}

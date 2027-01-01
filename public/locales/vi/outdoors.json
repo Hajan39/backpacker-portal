@@ -9,14 +9,18 @@
   "near": "Quanh tôi",
   "water": "Nước và vòi sen",
   "kinds": {
-    "tent": "Lều",
-    "vehicle": "Ô tô hoặc xe van",
+    "tent": "Chỗ dựng lều",
+    "vehicle": "Chỗ cho ô tô hoặc xe van",
     "shelter": "Chòi trú",
     "hut": "Nhà nghỉ trên núi",
     "hostel": "Hostel",
     "water": "Nước uống",
     "shower": "Vòi sen",
     "toilets": "Nhà vệ sinh"
+  },
+  "filters": {
+    "tent": "Lều",
+    "vehicle": "Ô tô hoặc xe van"
   },
   "facts": {
     "free": "Miễn phí",
@@ -40,7 +44,7 @@
   "source": "Mục trong OpenStreetMap",
   "sourceNote": "Tình nguyện viên OpenStreetMap đã ghi các thông tin này. Thực tế tại chỗ có thể đã khác.",
   "mayTitle": "Bạn có được ngủ ở đây không?",
-  "mayText": "Dấu trên bản đồ không có nghĩa là được phép ngủ. Nhiều nước chỉ cho phép ở nơi quy định, khu bảo tồn thiên nhiên nghiêm ngặt hơn, và quy định cho ô tô thường khác với lều. Một số chòi chỉ dành để nghỉ chân hoặc khi khẩn cấp. Hãy kiểm tra tại chỗ.",
+  "mayText": "Dấu trên bản đồ không có nghĩa là được phép ngủ. Quy định khác nhau theo nước, công viên và xe. Hãy kiểm tra tại chỗ.",
   "rules": "Quy định chính thức",
   "scotland": "Scotland",
   "close": "Đóng",
@@ -49,7 +53,7 @@
     "add": "Thêm địa điểm",
     "edit": "Sửa địa điểm",
     "intro": "Chỉ thêm nơi mà người lạ cũng được dừng lại. Không bao giờ thêm vườn, sân hay nhà của người khác khi chưa được họ đồng ý.",
-    "kind": "Ở đó có gì",
+    "kind": "Đây là nơi như thế nào",
     "name": "Tên",
     "note": "Điều nên biết",
     "noteHint": "Đường đi, chỗ rộng bao nhiêu, cần lưu ý gì.",
@@ -59,7 +63,7 @@
     "photo": "Lấy vị trí từ ảnh",
     "photoHint": "Ảnh vẫn ở trên thiết bị của bạn, chúng tôi chỉ đọc nơi chụp.",
     "photoFound": "Đã đánh dấu theo ảnh. Hãy kiểm tra điểm và tên.",
-    "photoNone": "Ảnh này không cho biết nơi chụp. Điện thoại thường bỏ thông tin này khi chọn từ thư viện. Hãy chọn ảnh gốc trong tệp của bạn hoặc chạm vào bản đồ.",
+    "photoNone": "Ảnh này không cho biết nơi chụp. Hãy chọn ảnh gốc trong tệp của bạn hoặc chạm vào bản đồ.",
     "lat": "Vĩ độ",
     "lng": "Kinh độ",
     "picker": "Bản đồ để đánh dấu địa điểm",
