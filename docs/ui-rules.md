@@ -119,6 +119,7 @@ link or colour for it.
   shared field, `Label`, `Legend` or `Choice`. The text is in `help.json`, one or
   two short sentences about what to fill in. No hints under the fields.
   Filters and search have none, and the labels do not say "optional".
+  The administration is in Czech only: there `Field` takes the sentence itself.
 - The answers fit the question: "What kind of place is it" is not answered by
   "Tent". An answer the form does not offer is not in the help either.
 - No decorative icons in forms and notices.

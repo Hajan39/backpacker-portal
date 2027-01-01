@@ -79,7 +79,7 @@ export function FaqForm({
           <legend className="mb-2 font-semibold first-letter:uppercase">
             {languageName(code, "cs")}
           </legend>
-          <Field label="Otázka">
+          <Field help="Tak, jak by se zeptal návštěvník." label="Otázka">
             {(id) => (
               // The whole of it has to be seen: a name may be at the end.
               <Textarea
@@ -94,7 +94,7 @@ export function FaqForm({
               />
             )}
           </Field>
-          <Field label="Odpověď">
+          <Field help="Jedna až tři krátké věty." label="Odpověď">
             {(id) => (
               <Textarea
                 id={id}

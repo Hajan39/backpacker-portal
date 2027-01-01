@@ -70,7 +70,10 @@ function ReviewItem({ review }: { review: OwnReview }) {
       </p>
       <p className="text-sm">{scores}</p>
       <p className="whitespace-pre-line break-words">{review.text}</p>
-      <Field label="Odpověď za firmu (zveřejní se s recenzí)">
+      <Field
+        help="Co firma k recenzi napsala. Uvidí to každý."
+        label="Odpověď za firmu (zveřejní se s recenzí)"
+      >
         {(id) => (
           <Textarea
             id={id}
@@ -80,7 +83,10 @@ function ReviewItem({ review }: { review: OwnReview }) {
           />
         )}
       </Field>
-      <Field label="Důvod zamítnutí (autor ho uvidí)">
+      <Field
+        help="Napište, co má autor změnit."
+        label="Důvod zamítnutí (autor ho uvidí)"
+      >
         {(id) => (
           <Input
             id={id}

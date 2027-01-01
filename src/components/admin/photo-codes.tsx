@@ -79,7 +79,10 @@ export function PhotoCodes() {
       </Button>
       {reply && (
         <>
-          <Field label="Odpověď k odeslání">
+          <Field
+            help="Text s kódem. Zkopírujte ho a pošlete."
+            label="Odpověď k odeslání"
+          >
             {(id) => (
               <Textarea id={id} lang="en" readOnly rows={12} value={reply} />
             )}

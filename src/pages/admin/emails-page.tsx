@@ -40,7 +40,11 @@ const EmailsPage: React.FC = () => {
     <AdminPage
       filters={
         <div className="flex flex-wrap gap-3">
-          <Field className="min-w-0 grow basis-64" label="E-mail">
+          <Field
+            className="min-w-0 grow basis-64"
+            help="Který e-mail chcete upravit."
+            label="E-mail"
+          >
             {(field) => (
               <NativeSelect
                 id={field}
@@ -61,7 +65,11 @@ const EmailsPage: React.FC = () => {
               </NativeSelect>
             )}
           </Field>
-          <Field className="w-full sm:w-48" label="Jazyk">
+          <Field
+            className="w-full sm:w-48"
+            help="Každý jazyk má vlastní text."
+            label="Jazyk"
+          >
             {(field) => (
               <NativeSelect
                 id={field}
