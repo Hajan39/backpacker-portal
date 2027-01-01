@@ -52,7 +52,7 @@
   "contactName": "Nome",
   "contactPhone": "Telefone",
   "saved": "Salvo",
-  "noWatch": "Este site não acompanha onde você está. Em perigo, ligue você para o número de emergência local.",
+  "noWatch": "Este site não acompanha onde você está e nunca chama ajuda. Em perigo, ligue você para o número de emergência local.",
   "safety": "Segurança na estrada",
   "shared": "Uma viagem compartilhada",
   "sharedBy": "Compartilhada por {{name}}.",

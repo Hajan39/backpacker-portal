@@ -52,7 +52,7 @@
   "contactName": "Tên",
   "contactPhone": "Điện thoại",
   "saved": "Đã lưu",
-  "noWatch": "Trang này không theo dõi bạn ở đâu. Khi gặp nguy hiểm, hãy tự gọi số khẩn cấp địa phương.",
+  "noWatch": "Trang này không theo dõi bạn ở đâu và không bao giờ gọi trợ giúp. Khi gặp nguy hiểm, hãy tự gọi số khẩn cấp địa phương.",
   "safety": "An toàn trên đường",
   "shared": "Chuyến đi được chia sẻ",
   "sharedBy": "Người chia sẻ: {{name}}.",
