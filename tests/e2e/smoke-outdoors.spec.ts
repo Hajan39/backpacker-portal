@@ -305,6 +305,15 @@ test("a member marks a place and adds it", async ({ page }) => {
   await page.getByTestId("spot-picker").click();
   await expect(form.getByLabel("Latitude")).toHaveValue(/^50\.8[45]/);
   await form.getByLabel("Longitude").fill("14,3005");
+  // The answers have to fit the question, "Tent" did not.
+  await expect(
+    form.getByLabel("What kind of place is it").locator("option")
+  ).toHaveText([
+    "Place for a tent",
+    "Place for a car or van",
+    "Shelter",
+    "Drinking water",
+  ]);
   await form.getByLabel("Name").fill(SPOT.name);
   await form.getByLabel("What to know").fill(SPOT.note);
   await form.getByLabel("Who allows it").selectOption("asked");

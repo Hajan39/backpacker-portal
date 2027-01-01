@@ -9,14 +9,18 @@
   "near": "Um mich herum",
   "water": "Wasser und Duschen",
   "kinds": {
-    "tent": "Zelt",
-    "vehicle": "Auto oder Van",
+    "tent": "Platz für ein Zelt",
+    "vehicle": "Platz für Auto oder Van",
     "shelter": "Unterstand",
     "hut": "Hütte",
     "hostel": "Hostel",
     "water": "Trinkwasser",
     "shower": "Dusche",
     "toilets": "Toiletten"
+  },
+  "filters": {
+    "tent": "Zelt",
+    "vehicle": "Auto oder Van"
   },
   "facts": {
     "free": "Kostenlos",
@@ -49,7 +53,7 @@
     "add": "Platz hinzufügen",
     "edit": "Platz ändern",
     "intro": "Trage nur Plätze ein, an denen auch Fremde halten dürfen. Nie einen Garten, Hof oder ein Haus ohne Zustimmung der Besitzer.",
-    "kind": "Was es dort gibt",
+    "kind": "Was für ein Platz ist es",
     "name": "Name",
     "note": "Gut zu wissen",
     "noteHint": "Wie man hinkommt, wie viel Platz es gibt, worauf man achten muss.",

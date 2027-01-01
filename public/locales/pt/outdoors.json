@@ -9,14 +9,18 @@
   "near": "À minha volta",
   "water": "Água e duches",
   "kinds": {
-    "tent": "Tenda",
-    "vehicle": "Carro ou carrinha",
+    "tent": "Lugar para uma tenda",
+    "vehicle": "Lugar para carro ou carrinha",
     "shelter": "Abrigo",
     "hut": "Refúgio",
     "hostel": "Hostel",
     "water": "Água potável",
     "shower": "Duche",
     "toilets": "Casas de banho"
+  },
+  "filters": {
+    "tent": "Tenda",
+    "vehicle": "Carro ou carrinha"
   },
   "facts": {
     "free": "Grátis",
@@ -49,7 +53,7 @@
     "add": "Adicionar um lugar",
     "edit": "Alterar o lugar",
     "intro": "Adiciona só lugares onde qualquer pessoa pode parar. Nunca o jardim, o quintal ou a casa de alguém sem autorização.",
-    "kind": "O que há lá",
+    "kind": "Que tipo de lugar é",
     "name": "Nome",
     "note": "O que convém saber",
     "noteHint": "Como lá chegar, quanto espaço há, com que ter cuidado.",

@@ -9,14 +9,18 @@
   "near": "Autour de moi",
   "water": "Eau et douches",
   "kinds": {
-    "tent": "Tente",
-    "vehicle": "Voiture ou van",
+    "tent": "Place pour une tente",
+    "vehicle": "Place pour une voiture ou un van",
     "shelter": "Abri",
     "hut": "Refuge",
     "hostel": "Auberge",
     "water": "Eau potable",
     "shower": "Douche",
     "toilets": "Toilettes"
+  },
+  "filters": {
+    "tent": "Tente",
+    "vehicle": "Voiture ou van"
   },
   "facts": {
     "free": "Gratuit",
@@ -49,7 +53,7 @@
     "add": "Ajouter un lieu",
     "edit": "Modifier le lieu",
     "intro": "Ajoute seulement des lieux où un inconnu peut s'arrêter. Jamais le jardin, la cour ou la maison de quelqu'un sans son accord.",
-    "kind": "Ce qu'il y a",
+    "kind": "Quel type d'endroit est-ce",
     "name": "Nom",
     "note": "Bon à savoir",
     "noteHint": "Comment y aller, combien de place il y a, à quoi faire attention.",
