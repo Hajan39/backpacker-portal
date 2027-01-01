@@ -70,7 +70,7 @@ export function MemberActions({ member }: { member: MemberDetail }) {
     onCancel: () => show(null),
   };
   const noteField = (
-    <Field label="Poznámka jen pro správce (nepovinná)">
+    <Field help="Člen ji neuvidí." label="Poznámka jen pro správce">
       {(id) => (
         <Input
           id={id}
@@ -144,19 +144,21 @@ export function MemberActions({ member }: { member: MemberDetail }) {
             )
           }
         >
-          <label className="block text-sm">
-            <span className="font-medium">Na jak dlouho</span>
-            <NativeSelect
-              onChange={(event) => setDays(event.target.value)}
-              value={days}
-            >
-              {LENGTHS.map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </NativeSelect>
-          </label>
+          <Field help="Potom se účet odblokuje sám." label="Na jak dlouho">
+            {(id) => (
+              <NativeSelect
+                id={id}
+                onChange={(event) => setDays(event.target.value)}
+                value={days}
+              >
+                {LENGTHS.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </NativeSelect>
+            )}
+          </Field>
           <label className={checkClass}>
             <input
               checked={hideContent}

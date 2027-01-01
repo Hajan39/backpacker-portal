@@ -70,7 +70,7 @@ export function BoostDiscountsAdmin() {
           });
         }}
       >
-        <Field label="Sleva v % (100 = zdarma)">
+        <Field help="Od 1 do 100. Sto znamená zdarma." label="Sleva v %">
           {(id) => (
             <Input
               id={id}
@@ -83,7 +83,10 @@ export function BoostDiscountsAdmin() {
             />
           )}
         </Field>
-        <Field label="Kód (prázdné = sleva pro všechny)">
+        <Field
+          help="Bez kódu platí sleva pro všechny. Písmena bez diakritiky, číslice a pomlčka."
+          label="Kód"
+        >
           {(id) => (
             <Input
               autoComplete="off"
@@ -99,7 +102,7 @@ export function BoostDiscountsAdmin() {
             />
           )}
         </Field>
-        <Field label="Na co platí">
+        <Field help="Co si člen se slevou může zvýraznit." label="Na co platí">
           {(id) => (
             <NativeSelect
               id={id}
@@ -115,7 +118,10 @@ export function BoostDiscountsAdmin() {
             </NativeSelect>
           )}
         </Field>
-        <Field label="Jen pro prvních … lidí">
+        <Field
+          help="Potom sleva skončí. Prázdné znamená bez omezení."
+          label="Jen pro prvních … lidí"
+        >
           {(id) => (
             <Input
               id={id}
@@ -127,7 +133,10 @@ export function BoostDiscountsAdmin() {
             />
           )}
         </Field>
-        <Field label="Platí do (včetně)">
+        <Field
+          help="Tento den ještě platí. Prázdné znamená bez konce."
+          label="Platí do"
+        >
           {(id) => (
             <Input
               id={id}

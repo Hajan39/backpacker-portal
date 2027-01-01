@@ -142,7 +142,10 @@ function CheckItem({
       </ul>
       {(check.status === "pending" || check.status === "approved") && (
         <>
-          <Field label="Důvod (člen ho uvidí; bez něj jde jen schválit)">
+          <Field
+            help="Napište, co chybí nebo nesedí."
+            label="Důvod (člen ho uvidí; bez něj jde jen schválit)"
+          >
             {(id) => (
               <Input
                 id={id}

@@ -59,7 +59,7 @@ function PriceForm({ price }: { price: BoostPrice }) {
       >
         <h3 className="font-semibold">{GOODS[price.kind]}</h3>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-          <Field label="Cena">
+          <Field help="Kolik člen zaplatí za celou dobu." label="Cena">
             {(id) => (
               <Input
                 id={id}
@@ -70,7 +70,7 @@ function PriceForm({ price }: { price: BoostPrice }) {
               />
             )}
           </Field>
-          <Field label="Měna">
+          <Field help="V této měně se platí." label="Měna">
             {(id) => (
               <NativeSelect
                 id={id}
@@ -83,7 +83,10 @@ function PriceForm({ price }: { price: BoostPrice }) {
               </NativeSelect>
             )}
           </Field>
-          <Field label="Počet dní">
+          <Field
+            help="Jak dlouho zvýraznění trvá, nejvýš 90 dní."
+            label="Počet dní"
+          >
             {(id) => (
               <Input
                 id={id}

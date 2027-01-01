@@ -126,33 +126,22 @@ export function MailEditor({
           {Object.entries(mail.texts).map(([name, usual]) => {
             const help = helpOf(name, usual);
             return (
-              <Field key={name} label={labelOf(name)}>
+              <Field help={help || undefined} key={name} label={labelOf(name)}>
                 {(id) => (
-                  <>
-                    <Textarea
-                      aria-describedby={help ? `${id}-help` : undefined}
-                      className="field-sizing-content min-h-11"
-                      id={id}
-                      lang={language}
-                      maxLength={MAX}
-                      onChange={(event) =>
-                        // An e-mail keeps no line breaks.
-                        write({
-                          [name]: event.target.value.replace(/\n/g, " "),
-                        })
-                      }
-                      rows={1}
-                      value={texts[name]}
-                    />
-                    {help && (
-                      <p
-                        className="text-muted-foreground text-sm"
-                        id={`${id}-help`}
-                      >
-                        {help}
-                      </p>
-                    )}
-                  </>
+                  <Textarea
+                    className="field-sizing-content min-h-11"
+                    id={id}
+                    lang={language}
+                    maxLength={MAX}
+                    onChange={(event) =>
+                      // An e-mail keeps no line breaks.
+                      write({
+                        [name]: event.target.value.replace(/\n/g, " "),
+                      })
+                    }
+                    rows={1}
+                    value={texts[name]}
+                  />
                 )}
               </Field>
             );
@@ -194,7 +183,10 @@ export function MailEditor({
             trial.mutate();
           }}
         >
-          <Field label="Poslat zkušební e-mail na adresu">
+          <Field
+            help="Přijde jen sem. Můžete zkusit i neuložený text."
+            label="Poslat zkušební e-mail na adresu"
+          >
             {(id) => (
               <div className="flex flex-wrap gap-2">
                 <Input

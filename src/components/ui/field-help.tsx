@@ -15,12 +15,19 @@ function HelpText({ topic }: { topic: string }) {
  * make two things with the name of the field.
  */
 export function FieldHelp({
-  topic,
   labelId,
   className,
-}: {
-  /** A key of `help.json`. */
-  topic: string;
+  ...help
+}: (
+  | {
+      /** A key of `help.json`. */
+      topic: string;
+    }
+  | {
+      /** The sentence itself, for the administration, which is in Czech only. */
+      text: string;
+    }
+) & {
   labelId?: string;
   className?: string;
 }) {
@@ -42,9 +49,13 @@ export function FieldHelp({
         align="end"
         className="w-auto max-w-72 px-3 py-2 text-sm leading-5"
       >
-        <Suspense fallback="…">
-          <HelpText topic={topic} />
-        </Suspense>
+        {"text" in help ? (
+          help.text
+        ) : (
+          <Suspense fallback="…">
+            <HelpText topic={help.topic} />
+          </Suspense>
+        )}
       </PopoverContent>
     </Popover>
   );

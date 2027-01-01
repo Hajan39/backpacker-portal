@@ -182,7 +182,10 @@ function ReportItem({ report }: { report: Report }) {
           ))}
         </ul>
       )}
-      <Field label="Poznámka jen pro správce">
+      <Field
+        help="Autor ani ten, kdo to nahlásil, ji neuvidí."
+        label="Poznámka jen pro správce"
+      >
         {(id) => (
           <Input
             id={id}
