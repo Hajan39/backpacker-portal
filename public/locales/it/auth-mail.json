@@ -14,5 +14,9 @@
     "text": "L’e-mail del tuo account sta per cambiare da {{from}} a {{to}}.",
     "action": "Conferma modifica"
   },
+  "magic_link": {
+    "title": "Il tuo codice di accesso",
+    "text": "Inserisci questo codice per accedere a Backpacker Portal. Funziona una sola volta e per poco tempo. Non darlo a nessuno, nemmeno a noi."
+  },
   "ignore": "Se non l’hai richiesto, non fare nulla."
 }

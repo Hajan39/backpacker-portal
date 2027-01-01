@@ -123,8 +123,8 @@ changed one has to have `{{reason}}` as well.
 
 ### Sign-in e-mails
 
-Supabase sends the e-mails for a registration, a new password and a new address
-from `supabase/templates`, whatever is in `/admin/emails`. With its Send Email hook
+Supabase sends the e-mails for a registration, a new password, a new address and a
+code to sign in from `supabase/templates`, whatever is in `/admin/emails`. With its Send Email hook
 on, it asks `/api/send-email?do=sign-in` to send them (`api/_sign-in-mail.ts`), and
 the changed words apply. The steps are in `/admin/setup`: first the secret
 `SEND_EMAIL_HOOK_SECRET` in Vercel and a new deployment, then the switch. Bot

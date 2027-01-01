@@ -14,5 +14,9 @@
     "text": "El correo de tu cuenta va a cambiar de {{from}} a {{to}}.",
     "action": "Confirmar cambio"
   },
+  "magic_link": {
+    "title": "Tu código para iniciar sesión",
+    "text": "Escribe este código al iniciar sesión en Backpacker Portal. Sirve una sola vez y por poco tiempo. No se lo des a nadie, tampoco a nosotros."
+  },
   "ignore": "Si no lo has pedido, no hagas nada."
 }

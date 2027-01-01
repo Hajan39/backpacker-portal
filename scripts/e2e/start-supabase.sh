@@ -47,7 +47,7 @@ TOML
 # The sign-in e-mails as they are in production. The CLI reads them only from its
 # own project. A JSON string is one of TOML too.
 cp -r "$TEMPLATES" "$STACK/supabase/templates"
-for mail in confirmation recovery email_change; do
+for mail in confirmation recovery email_change magic_link; do
   cat >>"$STACK/supabase/config.toml" <<TOML
 [auth.email.template.$mail]
 subject = $(jq ".$mail" "$TEMPLATES/subjects.json")

@@ -111,6 +111,19 @@ it("sends each address its own link when the address changes", async () => {
   expect(mails()[0].html).toContain("z old@example.test na new@example.test");
 });
 
+it("sends a code to sign in, without any link that would do it", async () => {
+  await ask({
+    user,
+    email_data: { email_action_type: "magiclink", token: "048213", token_hash: "secret" },
+  });
+  const [mail] = mails();
+  expect(mail.subject).toBe("Váš přihlašovací kód");
+  expect(mail.html).toContain(">048213</p>");
+  expect(mail.html).not.toMatch(/token_hash|secret|undefined/);
+  const nothing = { email_action_type: "magiclink", token_hash: "secret" };
+  expect((await ask({ user, email_data: nothing })).status).toBe(500);
+});
+
 it("believes only Supabase", async () => {
   const wrong = [
     await ask(undefined, { key: Buffer.from("another") }),

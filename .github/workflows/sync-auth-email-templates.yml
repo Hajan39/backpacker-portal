@@ -25,13 +25,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for file in confirmation.html email_change.html recovery.html; do
+          for file in confirmation.html email_change.html recovery.html magic_link.html; do
             test -s "supabase/templates/$file"
           done
           grep -q '{{ .TokenHash }}' supabase/templates/confirmation.html
           grep -q '{{ .TokenHash }}' supabase/templates/email_change.html
           grep -q '{{ .TokenHash }}' supabase/templates/recovery.html
-          jq -e '[.confirmation, .email_change, .recovery] | all(type == "string" and length > 0)' \
+          grep -q '{{ .Token }}' supabase/templates/magic_link.html
+          jq -e '[.confirmation, .email_change, .recovery, .magic_link] | all(type == "string" and length > 0)' \
             supabase/templates/subjects.json >/dev/null
 
       - name: Update Supabase Auth templates
@@ -50,14 +51,17 @@ jobs:
             --rawfile confirmation supabase/templates/confirmation.html \
             --rawfile email_change supabase/templates/email_change.html \
             --rawfile recovery supabase/templates/recovery.html \
+            --rawfile magic_link supabase/templates/magic_link.html \
             --slurpfile subjects supabase/templates/subjects.json \
             '{
               mailer_subjects_confirmation: $subjects[0].confirmation,
               mailer_subjects_email_change: $subjects[0].email_change,
               mailer_subjects_recovery: $subjects[0].recovery,
+              mailer_subjects_magic_link: $subjects[0].magic_link,
               mailer_templates_confirmation_content: $confirmation,
               mailer_templates_email_change_content: $email_change,
-              mailer_templates_recovery_content: $recovery
+              mailer_templates_recovery_content: $recovery,
+              mailer_templates_magic_link_content: $magic_link
             }')"
 
           curl --fail-with-body --silent --show-error \
@@ -87,13 +91,16 @@ jobs:
             --rawfile confirmation supabase/templates/confirmation.html \
             --rawfile email_change supabase/templates/email_change.html \
             --rawfile recovery supabase/templates/recovery.html \
+            --rawfile magic_link supabase/templates/magic_link.html \
             --slurpfile subjects supabase/templates/subjects.json \
             '.mailer_subjects_confirmation == $subjects[0].confirmation
              and .mailer_subjects_email_change == $subjects[0].email_change
              and .mailer_subjects_recovery == $subjects[0].recovery
+             and .mailer_subjects_magic_link == $subjects[0].magic_link
              and .mailer_templates_confirmation_content == $confirmation
              and .mailer_templates_email_change_content == $email_change
-             and .mailer_templates_recovery_content == $recovery' \
+             and .mailer_templates_recovery_content == $recovery
+             and .mailer_templates_magic_link_content == $magic_link' \
             /tmp/supabase-auth-config.json >/dev/null
 
-          echo "Verified: all three Auth email templates and their subjects match the repository."
+          echo "Verified: all four Auth email templates and their subjects match the repository."

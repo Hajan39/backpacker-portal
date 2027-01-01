@@ -1,6 +1,6 @@
 import { escapeHtml } from "./_jobs.js";
 import type { Mail } from "./_mail.js";
-import { mailDocument, mailParagraph } from "./_mail-design.js";
+import { mailCode, mailDocument, mailParagraph } from "./_mail-design.js";
 import { fill } from "./_mail-texts.js";
 import type { Texts } from "./_notification-texts.js";
 
@@ -26,7 +26,11 @@ export function newsletterMail(
   };
 }
 
-export type SignInKind = "confirmation" | "recovery" | "email_change";
+export type SignInKind =
+  | "confirmation"
+  | "recovery"
+  | "email_change"
+  | "magic_link";
 
 /** The same as supabase/templates, which Supabase sends without our hook. */
 export function signInLetter(
@@ -34,7 +38,7 @@ export function signInLetter(
   to: string,
   language: string,
   texts: Texts,
-  url: string,
+  open: { url: string } | { code: string },
   change: { from: string; to: string }
 ): Mail {
   const title = texts[`auth_${kind}_title`];
@@ -45,11 +49,15 @@ export function signInLetter(
     html: mailDocument({
       language,
       title: escapeHtml(title),
-      body: mailParagraph(escapeHtml(fill(text, change))),
-      action: {
-        label: escapeHtml(texts[`auth_${kind}_action`]),
-        url: escapeHtml(url),
-      },
+      body:
+        mailParagraph(escapeHtml(fill(text, change))) +
+        ("code" in open ? mailCode(escapeHtml(open.code)) : ""),
+      ...("url" in open && {
+        action: {
+          label: escapeHtml(texts[`auth_${kind}_action`]),
+          url: escapeHtml(open.url),
+        },
+      }),
     }),
   };
 }

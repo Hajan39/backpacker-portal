@@ -21,6 +21,10 @@ export type MailParts = {
 export const mailParagraph = (html: string): string =>
   `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#1a1f1d">${html}</p>`;
 
+/** A code to copy by hand: large, and one piece for whoever copies it at once. */
+export const mailCode = (code: string): string =>
+  `<p style="margin:24px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:32px;line-height:1.3;font-weight:600;letter-spacing:0.15em;color:#1a1f1d">${code}</p>`;
+
 export const mailLink = (label: string, url: string): string =>
   `<a href="${url}" style="color:#5a605c;text-decoration:underline">${label}</a>`;
 
