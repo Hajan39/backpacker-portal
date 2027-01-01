@@ -3344,6 +3344,34 @@ export type Database = {
         };
         Relationships: [];
       };
+      seo_index: {
+        Row: {
+          checked_at: string;
+          crawled_at: string | null;
+          google_canonical: string | null;
+          indexed: boolean;
+          path: string;
+          state: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          checked_at: string;
+          crawled_at?: string | null;
+          google_canonical?: string | null;
+          indexed: boolean;
+          path: string;
+          state: string;
+        };
+        Update: {
+          checked_at?: string;
+          crawled_at?: string | null;
+          google_canonical?: string | null;
+          indexed?: boolean;
+          path?: string;
+          state?: string;
+        };
+        Relationships: [];
+      };
       seo_pages: {
         Row: {
           canonical: string;
@@ -3409,6 +3437,53 @@ export type Database = {
           source?: string;
           started_at?: string;
           totals?: NonNullable<Json>;
+        };
+        Relationships: [];
+      };
+      seo_search_days: {
+        Row: {
+          clicks: number;
+          day: string;
+          impressions: number;
+          path: string;
+          position: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          clicks: number;
+          day: string;
+          impressions: number;
+          path: string;
+          position: number;
+        };
+        Update: {
+          clicks?: number;
+          day?: string;
+          impressions?: number;
+          path?: string;
+          position?: number;
+        };
+        Relationships: [];
+      };
+      seo_search_queries: {
+        Row: {
+          clicks: number;
+          impressions: number;
+          position: number;
+          query: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          clicks: number;
+          impressions: number;
+          position: number;
+          query: string;
+        };
+        Update: {
+          clicks?: number;
+          impressions?: number;
+          position?: number;
+          query?: string;
         };
         Relationships: [];
       };
@@ -5422,11 +5497,26 @@ export type Database = {
         };
         Returns: undefined;
       };
+      save_seo_index: {
+        Args: { p_pages: Json; p_started: string };
+        Returns: undefined;
+      };
       save_seo_pages: {
         Args: {
           p_findings: Json;
           p_pages: Json;
           p_started: string;
+          p_totals: Json;
+        };
+        Returns: undefined;
+      };
+      save_seo_search: {
+        Args: {
+          p_days: Json;
+          p_from: string;
+          p_queries: Json;
+          p_started: string;
+          p_to: string;
           p_totals: Json;
         };
         Returns: undefined;
@@ -5461,6 +5551,8 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      seo_paths_to_inspect: { Args: { p_most: number }; Returns: string[] };
+      seo_search_summary: { Args: Record<PropertyKey, never>; Returns: Json };
       set_plan_member: {
         Args: { p_plan: string; p_role: string; p_user: string };
         Returns: undefined;

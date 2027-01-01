@@ -1,0 +1,41 @@
+name: SEO search
+
+# Brings visits and the state of our pages from Google Search Console into the
+# database, for /admin/seo (docs/seo.md). Nothing on the web can start it. Google
+# lends the rights to read only to this file on main, so there is no key to steal.
+# The log of this repository is public: the script prints no visits or searches.
+on:
+  schedule:
+    - cron: "40 14 * * 0" # Sundays, after the check of our own pages
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-search
+  cancel-in-progress: false
+
+jobs:
+  search:
+    name: Read Search Console
+    # Waits until the owner has set up the access.
+    if: vars.GOOGLE_SEARCH_PROVIDER != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write # To prove to Google who is asking.
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # Runs without packages, so nothing foreign sees the key or the token.
+      - name: Read Search Console
+        run: node scripts/seo/search-console.ts
+        env:
+          SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GOOGLE_SEARCH_PROVIDER: ${{ vars.GOOGLE_SEARCH_PROVIDER }}
+          GOOGLE_SEARCH_ACCOUNT: ${{ vars.GOOGLE_SEARCH_ACCOUNT }}

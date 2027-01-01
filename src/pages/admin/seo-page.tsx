@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { AdminPage, Choices, ListState } from "@/components/admin/admin-page";
 import { czechTime } from "@/components/admin/admin-texts";
 import { ChangeTable, FindingList } from "@/components/admin/seo-findings";
+import { SeoSearch } from "@/components/admin/seo-search";
 import {
   AREAS,
   type Area,
@@ -16,7 +17,9 @@ import { Card } from "@/components/ui/card";
 import {
   getSeoState,
   ignoreSeoFinding,
+  SEO_SOURCES,
   type SeoFinding,
+  type SeoSource,
   type SeoState,
 } from "@/services/admin/seo-service";
 
@@ -33,39 +36,36 @@ const KEY = ["admin", "seo"];
 /** The check runs once a week; two days of patience. */
 const FRESH_MS = 9 * 24 * 60 * 60 * 1000;
 
-const isConnected = (
-  area: Filter
-): area is Exclude<Filter, "search" | "conversion"> =>
-  area !== "search" && area !== "conversion";
+const SOURCES: Record<SeoSource, { name: string; job: string }> = {
+  pages: { name: "Kontrola vlastních stránek", job: "SEO check" },
+  search: { name: "Návštěvy ze Search Console", job: "SEO search" },
+  index: { name: "Stav stránek v Googlu", job: "SEO search" },
+};
 
-function Source({ state: { lastRun, lastGood } }: { state: SeoState }) {
-  const old =
-    lastGood && Date.now() - Date.parse(lastGood.started_at) > FRESH_MS;
+function Source({ source, state }: { source: SeoSource; state: SeoState }) {
+  const { last, good } = state.runs[source];
+  const { name, job } = SOURCES[source];
+  const old = good && Date.now() - Date.parse(good.started_at) > FRESH_MS;
   return (
-    <Card className="gap-2 p-4 text-sm sm:p-4">
+    <li className="space-y-1">
       <p>
-        <strong>Kontrola vlastních stránek:</strong>{" "}
-        {lastGood
-          ? `naposledy ${czechTime(lastGood.started_at)}`
-          : "zatím neproběhla"}
+        <strong>{name}:</strong>{" "}
+        {good ? `naposledy ${czechTime(good.started_at)}` : "zatím neproběhlo"}
       </p>
-      {lastRun?.problem && (
+      {last?.problem && (
         <p className="text-danger" role="status">
-          Poslední pokus {czechTime(lastRun.started_at)} se nepovedl.{" "}
-          {problemText(lastRun.problem)} Níže jsou výsledky z poslední povedené
-          kontroly.
+          Poslední pokus {czechTime(last.started_at)} se nepovedl.{" "}
+          {problemText(last.problem)}
+          {good && " Zobrazují se výsledky z posledního povedeného."}
         </p>
       )}
-      {old && !lastRun?.problem && (
+      {old && !last?.problem && (
         <p className="text-danger" role="status">
-          Data jsou starší než týden. Podívejte se v GitHubu do Actions na úlohu
-          SEO check.
+          Data jsou starší než týden. Podívejte se v GitHubu do Actions na úlohu{" "}
+          {job}.
         </p>
       )}
-      <p className="text-muted-foreground">
-        Search Console, Google Analytics a rychlost stránek: nepřipojeno.
-      </p>
-    </Card>
+    </li>
   );
 }
 
@@ -77,8 +77,11 @@ function Findings({ state, filter }: { state: SeoState; filter: Filter }) {
     onError: () => toast.error("Nepovedlo se. Načtěte stránku znovu."),
     onSettled: () => client.invalidateQueries({ queryKey: KEY }),
   });
-  if (!isConnected(filter)) {
-    return <EmptyState icon={Unplug} title={NOT_CONNECTED[filter]} />;
+  if (filter === "conversion") {
+    return <EmptyState icon={Unplug} title={NOT_CONNECTED.conversion} />;
+  }
+  if (filter === "search") {
+    return <SeoSearch runs={state.runs} />;
   }
   const shown = state.findings.filter(
     ({ area }) => filter === "all" || area === (filter satisfies Area)
@@ -91,7 +94,7 @@ function Findings({ state, filter }: { state: SeoState; filter: Filter }) {
     <>
       {open.length === 0 ? (
         <p>
-          {state.lastGood
+          {state.runs.pages.good
             ? "Poslední kontrola tu nic nenašla."
             : "Výsledky se objeví po první kontrole."}
         </p>
@@ -142,12 +145,23 @@ const SeoPage: React.FC = () => {
       {state && (
         <div className="space-y-6">
           <section className="space-y-3">
-            <h2 className="font-semibold text-xl">Co udělat</h2>
+            <h2 className="font-semibold text-xl">
+              {filter === "search" ? "Jak nás Google ukazuje" : "Co udělat"}
+            </h2>
             <Findings filter={filter} state={state} />
           </section>
           <section className="space-y-3">
             <h2 className="font-semibold text-xl">Zdroje dat</h2>
-            <Source state={state} />
+            <Card className="p-4 text-sm sm:p-4">
+              <ul className="space-y-3">
+                {SEO_SOURCES.map((source) => (
+                  <Source key={source} source={source} state={state} />
+                ))}
+                <li className="text-muted-foreground">
+                  Google Analytics a rychlost stránek: nepřipojeno.
+                </li>
+              </ul>
+            </Card>
           </section>
           <section className="space-y-3">
             <h2 className="font-semibold text-xl">Změny na stránkách</h2>

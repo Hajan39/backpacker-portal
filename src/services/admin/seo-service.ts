@@ -9,23 +9,48 @@ export type SeoRun = Tables["seo_runs"]["Row"];
 export type SeoState = {
   findings: SeoFinding[];
   changes: SeoChange[];
-  /** The newest run, and the newest one that went well. */
-  lastRun: SeoRun | null;
-  lastGood: SeoRun | null;
+  /** By source: the newest run, and the newest one that went well. */
+  runs: Record<SeoSource, { last?: SeoRun; good?: SeoRun }>;
+};
+export const SEO_SOURCES = ["pages", "search", "index"] as const;
+export type SeoSource = (typeof SEO_SOURCES)[number];
+
+/** Clicks in Google, how often we were shown, and how high. */
+export type SeoNumbers = {
+  clicks: number;
+  impressions: number;
+  position: number;
+};
+/** What a run of the source "search" keeps about the last four weeks. */
+export type SeoTotals = {
+  from: string;
+  to: string;
+  now: SeoNumbers;
+  before: SeoNumbers;
+};
+/** The answer of the function seo_search_summary. */
+export type SeoSummary = {
+  sections: {
+    section: string;
+    pages: number;
+    checked: number;
+    indexed: number;
+    shown: number;
+    clicked: number;
+  }[];
+  states: { section: string; state: string; pages: number }[];
+  pages: (SeoNumbers & { path: string })[];
+  passed: (SeoNumbers & { path: string })[];
+  queries: (SeoNumbers & { query: string })[];
 };
 
 const CHANGES = 20;
 
-const newestRun = () =>
-  supabase
-    .from("seo_runs")
-    .select("*")
-    .eq("source", "pages")
-    .order("started_at", { ascending: false })
-    .limit(1);
+/** Each source runs once a week. */
+const RUNS = 60;
 
 export async function getSeoState(): Promise<SeoState> {
-  const [findings, changes, runs, good] = await Promise.all([
+  const [findings, changes, runs] = await Promise.all([
     supabase
       .from("seo_findings")
       .select("*")
@@ -38,18 +63,24 @@ export async function getSeoState(): Promise<SeoState> {
       .order("seen_at", { ascending: false })
       .order("id")
       .limit(CHANGES),
-    newestRun(),
-    newestRun().is("problem", null),
+    supabase
+      .from("seo_runs")
+      .select("*")
+      .order("started_at", { ascending: false })
+      .limit(RUNS),
   ]);
-  const failed = [findings, changes, runs, good].find(({ error }) => error);
+  const failed = [findings, changes, runs].find(({ error }) => error);
   if (failed?.error) {
     throw failed.error;
   }
+  const of = (source: SeoSource) => {
+    const own = (runs.data ?? []).filter((run) => run.source === source);
+    return { last: own[0], good: own.find(({ problem }) => !problem) };
+  };
   return {
     findings: findings.data ?? [],
     changes: changes.data ?? [],
-    lastRun: runs.data?.[0] ?? null,
-    lastGood: good.data?.[0] ?? null,
+    runs: { pages: of("pages"), search: of("search"), index: of("index") },
   };
 }
 
@@ -64,4 +95,13 @@ export async function ignoreSeoFinding(
   if (error) {
     throw error;
   }
+}
+
+export async function getSeoSummary(): Promise<SeoSummary> {
+  const { data, error } = await supabase.rpc("seo_search_summary");
+  if (error) {
+    throw error;
+  }
+  // The database says only that it is JSON; its shape is in the migration.
+  return data as SeoSummary;
 }

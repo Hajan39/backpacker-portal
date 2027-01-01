@@ -25,10 +25,74 @@ Try it without storing anything: `node scripts/seo/check-pages.ts --dry-run --mo
 Administrators read the tables, only the key of the server writes them. A finding that
 is not found again is resolved by itself. One put aside stays aside.
 
+## Search Console
+
+`.github/workflows/seo-search.yml` runs `scripts/seo/search-console.ts` on Sundays. It
+has two sources, and when one fails the other is still stored:
+
+| Source | What it brings | Limits |
+| --- | --- | --- |
+| `search` | Clicks, views and position by page and day for nine weeks, the 500 main searches of four weeks | Google returns the main rows, not all, and finishes a day after about three |
+| `index` | Whether Google has a page and why not | 2000 addresses a day; we ask about 1800, first those never asked, then the oldest |
+
+Tables: `seo_search_days` (sixteen months), `seo_search_queries` (replaced each run),
+`seo_index`. `seo_search_summary()` adds up the last four weeks for the page. Google
+leaves out rare searches by itself.
+
+### Access
+
+No key is stored anywhere. GitHub vouches for the workflow, and Google lends it the
+rights of one service account for an hour. Google believes only `seo-search.yml` on
+`main` of this repository. The account has no role in Google Cloud, only a place as a
+reader in Search Console. Another service gets its own pool, account and workflow.
+
+Set it up once, as an owner of the property in Search Console:
+
+1. Open <https://shell.cloud.google.com> and paste:
+
+```bash
+PROJECT="bpp-seo-$RANDOM$RANDOM"
+WORKFLOW="Hajan39/backpacker-portal/.github/workflows/seo-search.yml@refs/heads/main"
+gcloud projects create "$PROJECT" --name="Backpacker SEO" &&
+gcloud config set project "$PROJECT" &&
+gcloud services enable iam.googleapis.com iamcredentials.googleapis.com \
+  sts.googleapis.com searchconsole.googleapis.com &&
+gcloud iam service-accounts create search-console --display-name="Search Console, read only" &&
+gcloud iam workload-identity-pools create search-console --location=global &&
+gcloud iam workload-identity-pools providers create-oidc github \
+  --location=global --workload-identity-pool=search-console \
+  --issuer-uri="https://token.actions.githubusercontent.com" \
+  --attribute-mapping="google.subject=assertion.sub,attribute.repository_id=assertion.repository_id,attribute.workflow_ref=assertion.workflow_ref" \
+  --attribute-condition="assertion.repository_id == '950071826' && assertion.workflow_ref == '$WORKFLOW'" &&
+POOL="projects/$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')/locations/global/workloadIdentityPools/search-console" &&
+ACCOUNT="search-console@$PROJECT.iam.gserviceaccount.com" &&
+gcloud iam service-accounts add-iam-policy-binding "$ACCOUNT" \
+  --role=roles/iam.workloadIdentityUser \
+  --member="principalSet://iam.googleapis.com/$POOL/attribute.repository_id/950071826" &&
+printf '\nGOOGLE_SEARCH_PROVIDER = %s\nGOOGLE_SEARCH_ACCOUNT  = %s\n' "$POOL/providers/github" "$ACCOUNT"
+```
+
+2. In GitHub, Settings → Secrets and variables → Actions → **Variables**, add both
+   values it prints. They are names, not secrets.
+3. In Search Console, Settings → Users and permissions → Add user: the address of the
+   account, permission **Restricted**. If the run then says `index_403`, change it to
+   Full; the scope of the token still allows reading only.
+4. Run Actions → SEO search. New rights may take some minutes.
+
+To end the access, remove the user in Search Console or delete the project.
+
+| Code of a problem | Look at |
+| --- | --- |
+| `google_identity_…` | The condition of the provider, `GOOGLE_SEARCH_PROVIDER` |
+| `google_account_…` | `GOOGLE_SEARCH_ACCOUNT` and the role on the account |
+| `search_403`, `search_site_missing` | The user in Search Console, the enabled API |
+| `index_403` | The permission of the user |
+| `…_429` | Nothing, the next run goes on |
+
 ## Areas and priorities
 
-The areas are technical, search, content and conversion. The last two need Search
-Console and Google Analytics and say so until these are connected.
+The areas are technical, search, content and conversion. Search needs Search Console
+and conversion Google Analytics. Each says so until it is connected.
 
 | Effect | Meaning | Priority |
 | --- | --- | --- |
@@ -55,7 +119,7 @@ Against false alarms:
 
 ## What comes next
 
-Search Console (visits, positions, which adverts Google knows), then rules over these
-numbers, Google Analytics, speed. Each source gets access of its own, for reading only.
+Rules over the numbers of Search Console, Google Analytics, speed. Each source gets
+access of its own, for reading only.
 A change in `seo_changes` can then be compared 28 days before and after. Data about
 visits of adverts come first: they are most of the sitemap.
