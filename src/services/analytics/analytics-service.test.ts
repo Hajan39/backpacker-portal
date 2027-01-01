@@ -31,7 +31,7 @@ describe("analytics", () => {
   it("reports the landing page once consent is given", async () => {
     const analytics = await service();
     analytics.updateConsent(false);
-    analytics.trackPageView("/jobs", "Jobs");
+    analytics.trackPageView("/jobs");
     analytics.updateConsent(true);
     analytics.updateConsent(true);
     expect(scripts()).toBe(1);
@@ -48,13 +48,39 @@ describe("analytics", () => {
     );
     const analytics = await service();
     analytics.updateConsent(true);
-    analytics.trackPageView("/jobs", "Jobs");
+    analytics.trackPageView("/jobs");
     const address = `${window.location.origin}/jobs?utm_source=flyer`;
     // Later events take the address from here instead of the address bar.
-    expect(commands()).toContainEqual(["set", { page_location: address }]);
+    expect(commands()).toContainEqual([
+      "set",
+      { page_location: address, page_title: "/jobs" },
+    ]);
     expect(commands().at(-1)?.[2]).toMatchObject({ page_location: address });
     expect(JSON.stringify(commands())).not.toContain("secret");
     window.history.replaceState(null, "", "/");
+  });
+
+  it.each(["/community/0a1b", "/cs/users/0a1b"])(
+    "does not say whose profile %s was",
+    async (path) => {
+      document.title = "Jane Roe | Backpacker Portal";
+      window.history.replaceState(null, "", path);
+      const analytics = await service();
+      analytics.updateConsent(true);
+      analytics.trackPageView(path);
+      const sent = JSON.stringify(commands());
+      expect(sent).not.toMatch(/Jane|0a1b/);
+      expect(sent).toContain("/member");
+      window.history.replaceState(null, "", "/");
+    }
+  );
+
+  it("switches Google's script off when the consent is taken back", async () => {
+    const analytics = await service();
+    analytics.updateConsent(true);
+    expect(window).toHaveProperty("ga-disable-G-TEST", false);
+    analytics.updateConsent(false);
+    expect(window).toHaveProperty("ga-disable-G-TEST", true);
   });
 
   it("pushes arguments objects, the only form gtag.js runs", async () => {
