@@ -196,7 +196,7 @@ describe("the scripts", () => {
     expect(files.length).toBeGreaterThan(10);
     expect(
       files.filter((file) =>
-        /seo_(runs|pages|findings|changes|search|index|paths)|save_seo|scripts\/seo/.test(
+        /seo_(runs|pages|findings|changes|search|index|paths)|save_seo|find_seo|store_seo|scripts\/seo/.test(
           readFileSync(file, "utf8")
         )
       )

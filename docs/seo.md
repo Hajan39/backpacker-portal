@@ -120,6 +120,32 @@ Against false alarms:
 - Adverts end while the check runs. Less than two hundredths of them is no finding.
 - The browser draws the rest of the static pages, so their words are not counted.
 
+## Rules over the numbers
+
+`find_seo_chances()` runs in the database after each source of Search Console. All
+numbers are of the last 28 finished days.
+
+| Rule | Speaks when | Priority |
+| --- | --- | --- |
+| `not_in_google` | Google does not have a page that opens and allows it; of adverts more than 2 in 100 | P1 from a fifth of our own pages on, otherwise P2 |
+| `passed_by` | At least 5 clicks were to be expected and there are fewer than that minus two standard deviations | P1 from a tenth of all clicks on, otherwise P2 |
+| `near_top` | Our own page at position 4 to 20 with 100 views or more | P2 |
+| `fell` | Our own page lost clicks by three standard deviations | P2 |
+| `site_fell` | The whole site did, and at least a fifth of them | P1 |
+
+What to expect comes from our other pages in the same part of the results (1 to 3, 4 to
+10, 11 to 20, further) once these have 10 clicks. So few visits make no alarm: from
+three clicks to one says nothing, from twenty to four does.
+
+`seo_job_groups()` counts adverts by source, age, length and marks, to decide about the
+sitemap. `seo_change_effects()` compares 28 days before and after a change, for all
+pages changed in one week together. The check notices a change up to a week late, so that
+week is left out. What our other pages did meanwhile is taken off. The result comes 30
+days after the change, and below 20 clicks it says there is too little data.
+
+Two things it cannot know: which of two changes of the same week did it, and whether
+Google had read the page again by then.
+
 ## Rules for changes
 
 - The repository is public and so is the log of the workflow. Print numbers, never an
@@ -131,7 +157,5 @@ Against false alarms:
 
 ## What comes next
 
-Rules over the numbers of Search Console, Google Analytics, speed. Each source gets
+Google Analytics for visits that end with a registration, then speed. Each source gets
 access of its own, for reading only.
-A change in `seo_changes` can then be compared 28 days before and after. Data about
-visits of adverts come first: they are most of the sitemap.

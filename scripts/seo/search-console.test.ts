@@ -56,7 +56,7 @@ async function run(own: Answer = () => undefined, env: Partial<typeof ENV> = ENV
     fetchImpl: fetchImpl as typeof fetch,
     sleep: () => Promise.resolve(),
   });
-  const saved = calls.filter(({ url }) => /db\.test.*(save_|seo_runs)/.test(url));
+  const saved = calls.filter(({ url }) => /db\.test.*(save_|seo_runs|find_seo)/.test(url));
   return { ...result, calls, saved: saved.map(({ url, body }) => ({ to: url.split("/").at(-1), body })) };
 }
 const on = (part: string, status: number, body: unknown = { error: "github-jwt google-token" }): Answer =>
@@ -81,7 +81,7 @@ it("gets in without a stored key and only to read", async () => {
 it("saves finished days, two windows to compare and the state in the index", async () => {
   const { saved, problems, inspected, calls } = await run();
   expect({ problems, inspected }).toEqual({ problems: [], inspected: 3 });
-  expect(saved.map(({ to }) => to)).toEqual(["save_seo_search", "save_seo_index"]);
+  expect(saved.map(({ to }) => to)).toEqual(["save_seo_search", "find_seo_chances", "save_seo_index", "find_seo_chances"]);
   expect(saved[0].body).toMatchObject({
     p_from: "2026-11-06",
     p_to: "2027-01-07",
@@ -151,14 +151,14 @@ it.each([
 ])("with %s in visits still saves the index", async (_, own, problem) => {
   const { saved, problems } = await run(own);
   expect(problems).toEqual([problem]);
-  expect(saved.map(({ to }) => to)).toEqual(["seo_runs", "save_seo_index"]);
+  expect(saved.map(({ to }) => to)).toEqual(["seo_runs", "save_seo_index", "find_seo_chances"]);
   expect(saved[0].body).toMatchObject({ source: "search", problem });
 });
 
 it("without a right to ask about pages still saves visits", async () => {
   const { saved, problems, calls } = await run(on("searchconsole", 403));
   expect(problems).toEqual(["index_403"]);
-  expect(saved.map(({ to }) => to)).toEqual(["save_seo_search", "seo_runs"]);
+  expect(saved.map(({ to }) => to)).toEqual(["save_seo_search", "find_seo_chances", "seo_runs"]);
   expect(calls.filter(({ url }) => url.includes("searchconsole")).length).toBeLessThanOrEqual(4);
 });
 
@@ -172,7 +172,17 @@ it("keeps what it learned before a limit, and understands the other shape", asyn
       : Response.json({}, { status: 429 });
   });
   expect({ problems, inspected }).toEqual({ problems: [], inspected: 1 });
-  expect(saved[1].body.p_pages).toEqual([
+  expect(saved[2].body.p_pages).toEqual([
     { path: "/guides", indexed: false, state: "Crawled - currently not indexed", google_canonical: null, crawled_at: "2027-01-02T00:00:00Z" },
   ]);
+});
+
+it("finds the work to do after each source, and says when that failed", async () => {
+  const { saved } = await run();
+  expect(saved.filter(({ to }) => to === "find_seo_chances").map(({ body }) => body)).toEqual(
+    ["search", "index"].map((p_source) => ({ p_source, p_started: STARTED.toISOString() }))
+  );
+  const failed = await run(on("find_seo_chances", 400));
+  expect(failed.problems).toEqual(["database_400", "database_400"]);
+  expect(failed.saved.map(({ to }) => to)).toContain("save_seo_index");
 });
