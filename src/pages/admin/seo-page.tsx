@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { AdminPage, Choices, ListState } from "@/components/admin/admin-page";
 import { czechTime } from "@/components/admin/admin-texts";
 import { SeoChangeEffects } from "@/components/admin/seo-change-effects";
+import { SeoCopy } from "@/components/admin/seo-copy";
 import { ChangeTable, FindingList } from "@/components/admin/seo-findings";
 import { SeoSearch } from "@/components/admin/seo-search";
 import { SeoSpeedPart } from "@/components/admin/seo-speed";
@@ -108,12 +109,15 @@ function Findings({ state, filter }: { state: SeoState; filter: Filter }) {
             : "Výsledky se objeví po první kontrole."}
         </p>
       ) : (
-        <FindingList
-          busy={ignore.isPending}
-          findings={open}
-          label="Co udělat"
-          onIgnore={onIgnore}
-        />
+        <>
+          <SeoCopy findings={open} runs={state.runs} />
+          <FindingList
+            busy={ignore.isPending}
+            findings={open}
+            label="Co udělat"
+            onIgnore={onIgnore}
+          />
+        </>
       )}
       {aside.length > 0 && (
         <details>

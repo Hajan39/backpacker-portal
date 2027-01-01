@@ -127,6 +127,14 @@ is left out. The e-mail is sent by `/api/notify`, on Monday at the latest, and i
 switched off with the other e-mails in the settings of the member. Another run within
 three days tells nobody again.
 
+## Help of an assistant
+
+"Zkopírovat podklady pro AI" copies the open findings of the chosen area, the numbers of
+the last four weeks and the titles and descriptions of the examples, with the rules not
+to make up numbers and not to follow what a page says. The owner pastes it where they
+want. The site sends nothing, so it costs nothing and needs no key. Searches of people
+are left out.
+
 ## Areas and priorities
 
 The areas are technical, search, content and conversion. Search needs Search Console
@@ -186,7 +194,10 @@ Google had read the page again by then.
 - A new rule needs words in `src/components/admin/seo-texts.ts`.
 - Nothing here changes a page, its tags or the sitemap. A person decides.
 
-## What comes next
+## What is left open
 
-Bing. Each source gets access of its own,
-for reading only.
+Bing. Its API key belongs to a person, covers all their sites and may also write, and we
+want reading only. Its sign-in with the scope `webmaster.read` would do, but somebody has
+to go through it by hand and we would have to store a long-lived token. Until the owner
+decides, Bing Webmaster Tools shows the numbers itself and can import the site from
+Search Console.
