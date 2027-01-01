@@ -1,0 +1,13 @@
+{
+  "title": "Passkeys",
+  "text": "Melde dich mit Fingerabdruck, Gesicht, PIN oder Sicherheitsschlüssel an. Dein Passwort gilt weiter.",
+  "add": "Passkey hinzufügen",
+  "added": "Hinzugefügt am {{date}}",
+  "unnamed": "Passkey",
+  "remove": "Entfernen",
+  "removeOne": "{{name}} entfernen",
+  "removeText": "Du kannst dich damit nicht mehr anmelden. Lösch ihn auch auf deinem Gerät.",
+  "already": "Dieses Gerät hat schon einen Passkey für dein Konto.",
+  "failed": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+  "unsupported": "Dieser Browser unterstützt keine Passkeys."
+}

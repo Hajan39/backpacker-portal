@@ -35,6 +35,12 @@ enable_confirmations = false
 [auth.mfa.totp]
 enroll_enabled = true
 verify_enabled = true
+[auth.passkey]
+enabled = true
+[auth.webauthn]
+rp_display_name = "Backpacker Portal"
+rp_id = "localhost"
+rp_origins = ["http://localhost:4175"]
 [auth.rate_limit]
 sign_in_sign_ups = 1000
 email_sent = 1000

@@ -18,6 +18,7 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { Switch } from "@/components/ui/switch";
 import { AccountData } from "@/components/user/account-data";
 import { BlockedMembers } from "@/components/user/blocked-members";
+import { Passkeys } from "@/components/user/passkeys";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useUser } from "@/contexts/user/user-context";
 import { showError, showSuccess } from "@/utils/toast";
@@ -317,6 +318,7 @@ const SettingsPage: React.FC = () => {
               </Button>
             </div>
 
+            {currentUser && <Passkeys userId={currentUser.id} />}
             <BlockedMembers />
             {currentUser && <AccountData userId={currentUser.id} />}
           </div>

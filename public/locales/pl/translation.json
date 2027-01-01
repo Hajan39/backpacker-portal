@@ -101,6 +101,11 @@
       "sent": "Jeśli istnieje konto dla {{email}}, wysłaliśmy na nie kod. Jeśli nic nie przyjdzie, sprawdź folder ze spamem.",
       "label": "Kod z e-maila",
       "again": "Wyślij nowy kod"
+    },
+    "passkey": {
+      "signIn": "Zaloguj się kluczem dostępu",
+      "none": "Nie użyto żadnego klucza. Spróbuj ponownie lub zaloguj się inaczej.",
+      "failed": "Logowanie kluczem się nie udało. Zaloguj się inaczej."
     }
   },
   "brand": {

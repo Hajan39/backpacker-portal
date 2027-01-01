@@ -174,7 +174,7 @@ export function termsParts(t: Translate, language: string): LegalPart[] {
 }
 
 const COLLECTED = {
-  personal: ["name", "email", "phone", "location"],
+  personal: ["name", "email", "phone", "location", "passkey"],
   profile: ["bio", "skills", "preferences", "photo", "links"],
   usage: ["pages", "actions", "preferences", "device"],
   communication: ["messages", "feedback", "reviews"],
