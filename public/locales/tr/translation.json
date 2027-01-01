@@ -634,6 +634,7 @@
         "frequency": "Ödeme sıklığı",
         "location": "Konum",
         "locationSalary": "Konum ve ücret",
+        "googleHint": "Bunu doldurursanız Google iş aramasında gösterebilir.",
         "salaryAmount": "Ücret tutarı",
         "tags": "Etiketler",
         "tagsHelp": "Başkalarının ilanını bulabilmesi için ilgili etiketler ekle",

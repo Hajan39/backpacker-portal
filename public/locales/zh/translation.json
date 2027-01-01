@@ -634,6 +634,7 @@
         "frequency": "计薪周期",
         "location": "地点",
         "locationSalary": "地点与薪资",
+        "googleHint": "填写后，Google 可能会在职位搜索中显示此信息。",
         "salaryAmount": "薪资金额",
         "tags": "标签",
         "tagsHelp": "添加相关标签，方便他人找到你的招聘信息",

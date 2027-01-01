@@ -289,7 +289,10 @@ test("the last look leads back to every step", async ({ page }) => {
   await page.getByLabel("Company name").fill("Orchard");
   await page.getByLabel("Category").click();
   await page.getByRole("option").first().click();
+  const forGoogle = page.getByText("Google can show it in its job search");
+  await expect(forGoogle).toBeVisible();
   await nextStep(page, "Location & Salary");
+  await expect(forGoogle).toBeVisible();
   await page.getByLabel("Location").fill("Nelson");
   await page.getByLabel("Salary Amount").fill("-5");
   await button(page, "Next").click();

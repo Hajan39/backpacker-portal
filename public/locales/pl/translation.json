@@ -634,6 +634,7 @@
         "frequency": "Częstotliwość",
         "location": "Lokalizacja",
         "locationSalary": "Lokalizacja i wynagrodzenie",
+        "googleHint": "Jeśli to wypełnisz, Google może pokazać to w wyszukiwarce ofert pracy.",
         "salaryAmount": "Kwota wynagrodzenia",
         "tags": "Tagi",
         "tagsHelp": "Dodaj pasujące tagi, aby łatwiej było znaleźć Twoją ofertę",
