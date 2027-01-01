@@ -59,6 +59,30 @@ it("leaves no tag that is put together from the rest of others", () => {
   }
 });
 
+it("leaves no HTML that was written with entities, and nothing for the next night", () => {
+  for (const [html, text] of [
+    ["&lt;p&gt;Pick &lt;b&gt;apples&lt;/b&gt;&lt;/p&gt;", "Pick apples"],
+    ["<p>Pay</p>&lt;img src=x onerror=steal()&gt;", "Pay"],
+    ["&amp;lt;script&amp;gt;steal()&amp;lt;/script&amp;gt;Farm", "Farm"],
+    ["&#60;b&#x3e;Work", "Work"],
+    ["R&amp;amp;D", "R&D"],
+  ]) {
+    expect(readableText(html)).toBe(text);
+    expect(readableText(text)).toBe(text);
+  }
+});
+
+it("reads HTML that is not closed or closed badly", () => {
+  for (const [html, text] of [
+    ["<p>Pick <b>apples<p>Every day", "Pick apples\n\nEvery day"],
+    ["<ul><li>One<li>Two</ol>", "• One\n• Two"],
+    ["<p>One</b></p></div><br/>Two", "One\n\nTwo"],
+  ]) {
+    expect(readableText(html)).toBe(text);
+    expect(readableText(text)).toBe(text);
+  }
+});
+
 describe("adverts of Remote OK", () => {
   it("are stored as text", () => {
     expect(advert(HTML)).toMatchObject({
