@@ -13,7 +13,7 @@
     "place": "Città o paese",
     "submit": "Crea avviso",
     "kind": "Che cosa cerchi?",
-    "name": "Nome (facoltativo)",
+    "name": "Nome",
     "from": "Da",
     "to": "A",
     "dateFrom": "Non prima del",
@@ -22,7 +22,7 @@
   },
   "empty": {
     "title": "Ancora nessuna ricerca salvata",
-    "text": "Scrivi che cosa cerchi: un furgone fino a un certo prezzo, una tenda in prestito, un lavoro in Nuova Zelanda o un passaggio per Auckland. Quando c'è qualcosa di nuovo, ricevi una notifica."
+    "text": "Scrivi che cosa cerchi, per esempio un furgone o un lavoro in Nuova Zelanda. Ti avvisiamo quando c'è qualcosa di nuovo adatto."
   },
   "list": {
     "lastFound": "Ultima corrispondenza: {{date}}",

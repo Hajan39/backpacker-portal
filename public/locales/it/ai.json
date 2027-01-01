@@ -23,7 +23,7 @@
   "code": "Esegui questo comando in un terminale, avvia Claude Code e chiedi.",
   "others": {
     "title": "Altri assistenti",
-    "intro": "L'indirizzo funziona con ogni assistente che supporta server MCP remoti senza accesso. Questi non li abbiamo provati, quindi segui la loro guida:"
+    "intro": "Funziona con ogni assistente che supporta server MCP remoti senza accesso. Questi non li abbiamo provati:"
   },
   "claude": "Claude sul web e sul computer: Customize, Connectors, Add custom connector, incolla l'indirizzo e scegli «No sign-in».",
   "gemini": "Gemini: secondo Google le app personalizzate si collegano nella versione web di Gemini e per ora servono un account personale, almeno 18 anni, trovarsi negli Stati Uniti e la cronologia attiva. Possono valere altri limiti, per esempio di lingua.",
@@ -36,19 +36,19 @@
   },
   "schedule": {
     "title": "Ripetere una ricerca",
-    "text": "Alcuni assistenti sanno eseguire attività programmate. Chiedi al tuo di ripetere la ricerca, per esempio ogni lunedì, e di mostrare solo gli annunci nuovi. Programma e avvisi vengono dall'assistente e dipendono dal suo piano, dalle impostazioni e dalla tua regione. Backpacker Portal non li esegue."
+    "text": "Se il tuo assistente sa eseguire attività programmate, chiedigli di ripetere la ricerca e di mostrare solo gli annunci nuovi. Non la eseguiamo noi."
   },
   "data": {
     "title": "Cosa ricevi",
-    "text": "Gli stessi annunci del sito, vecchi al massimo un minuto. Ognuno ha un ID fisso, un link e la data di pubblicazione. Apri sempre il link e controlla paga, visto e alloggio prima di decidere."
+    "text": "Gli stessi annunci del sito. Apri il link e controlla paga, visto e alloggio prima di decidere."
   },
   "limits": {
     "title": "Uso corretto",
-    "text": "Un indirizzo può fare circa 20 ricerche al minuto e riceve 20 risultati alla volta. Ricerche personali e programmate sono benvenute. Copiare, duplicare o rivendere tutto il database no."
+    "text": "Circa 20 ricerche al minuto, 20 risultati alla volta. Non copiare tutto il database."
   },
   "privacy": {
     "title": "Privacy",
-    "text": "Annotiamo solo quale strumento è stato usato, quanto ci ha messo e se ha funzionato, non cosa hai chiesto. Il nostro hosting vede l'indirizzo della richiesta, come per ogni pagina. Cosa conserva l'assistente dipende dal suo fornitore."
+    "text": "Annotiamo quale strumento è stato usato, quanto ci ha messo e se ha funzionato, non cosa hai chiesto."
   },
   "trouble": {
     "title": "Se non funziona",

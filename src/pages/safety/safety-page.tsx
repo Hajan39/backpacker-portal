@@ -1,5 +1,6 @@
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { PageLayout } from "@/components/common/page-layout";
 import { Field, SafetyNote } from "@/components/meet/meet-ui";
 import { SEOHead } from "@/components/seo/seo-head";
@@ -57,12 +58,9 @@ const SafetyPage: React.FC = () => {
             {t("emergency")}
           </h2>
           {isStale(new Date().toISOString().slice(0, 10)) && (
-            <p
-              className="rounded-xl border border-warning-line bg-warning-soft p-3 text-sm text-warning"
-              role="alert"
-            >
+            <Notice role="alert" tone="warning">
               {t("stale")}
-            </p>
+            </Notice>
           )}
           <ul className="grid gap-4 sm:grid-cols-2">
             {lines.map(({ kind, number, source }) => (

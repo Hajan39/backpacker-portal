@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Award, Gift, UserPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { usePromotionCredits } from "@/components/boost/use-promotion-credits";
+import { Notice } from "@/components/common/notice";
 import { PageLayout } from "@/components/common/page-layout";
 import { InviteShare } from "@/components/invite/invite-share";
 import { SEOHead } from "@/components/seo/seo-head";
@@ -117,7 +118,7 @@ const InvitePage: React.FC = () => {
     <PageLayout description={t("intro")} maxWidth="lg" title={t("title")}>
       <SEOHead description={t("intro")} noIndex={true} title={t("title")} />
       <div className="space-y-4">
-        <div className="flex flex-col gap-3 rounded-2xl border border-primary-line bg-primary-soft p-4 sm:flex-row sm:p-6">
+        <Notice className="flex flex-col gap-3 sm:flex-row">
           <input
             aria-label={t("translation:invite.linkLabel")}
             className="min-h-11 min-w-0 flex-1 rounded-md border border-input bg-card px-3 text-base text-foreground"
@@ -126,7 +127,7 @@ const InvitePage: React.FC = () => {
             value={buildInviteUrl(id)}
           />
           <InviteShare userId={id} />
-        </div>
+        </Notice>
 
         <section className={BOX}>
           <dl className="space-y-3 text-foreground">

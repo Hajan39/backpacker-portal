@@ -41,7 +41,11 @@ export function MemberLinksFields({
         const field = `${id}-${service}`;
         return (
           <div className="space-y-1.5" key={service}>
-            <Label className="gap-2" htmlFor={field}>
+            <Label
+              className="gap-2"
+              help={service === "website" ? "profile.website" : "profile.link"}
+              htmlFor={field}
+            >
               <ServiceIcon service={service} />
               {service === "website"
                 ? t("memberLinks.website")

@@ -87,7 +87,12 @@ export function ApplyJobForm({
     <form className="space-y-6" onSubmit={handleSubmit}>
       {/* Cover Letter */}
       <div>
-        <Label className="mb-1 leading-5" htmlFor="cover-letter" required>
+        <Label
+          className="mb-2 leading-5"
+          help="job.coverLetter"
+          htmlFor="cover-letter"
+          required
+        >
           {t("jobs.apply.coverLetter")}
         </Label>
         <Textarea
@@ -103,7 +108,11 @@ export function ApplyJobForm({
 
       {/* Resume URL */}
       <div>
-        <Label className="mb-1 leading-5" htmlFor="resume-url">
+        <Label
+          className="mb-2 leading-5"
+          help="job.resume"
+          htmlFor="resume-url"
+        >
           {t("jobs.apply.resumeUrl")}
         </Label>
         <Input
@@ -115,9 +124,6 @@ export function ApplyJobForm({
           type="url"
           value={formData.resume_url || ""}
         />
-        <p className="mt-1 text-muted-foreground text-xs">
-          {t("jobs.apply.resumeUrlHint")}
-        </p>
       </div>
 
       <DataNote>{t("jobs.apply.dataNote")}</DataNote>

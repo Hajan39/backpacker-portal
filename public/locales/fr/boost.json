@@ -7,7 +7,7 @@
   "terms": {
     "title": "Avant de payer",
     "start": "La mise en avant commence quand Stripe confirme le paiement et se termine après {{count}} jours. Elle ne se renouvelle pas.",
-    "place": "L'annonce est signalée comme mise en avant. Sa place dans les résultats normaux ne change pas. Le cadre contient trois annonces ; s'il y en a plus, elles alternent.",
+    "place": "L'annonce est signalée comme mise en avant. Sa place dans les résultats ne change pas. Le cadre en montre trois à la fois.",
     "end": "Si tu vends ou retires l'annonce avant, la mise en avant s'arrête et le reste n'est pas remboursé.",
     "rules": "Une annonce contraire aux règles peut être retirée même si elle est mise en avant.",
     "refund": "Si la mise en avant ne démarre pas, nous remboursons tout.",
@@ -35,7 +35,7 @@
   "job": {
     "title": "Mettre une offre d'emploi en avant",
     "intro": "Ton offre s'affichera pendant {{count}} jours dans un cadre à part, au-dessus des résultats d'emploi.",
-    "place": "L'offre est signalée comme mise en avant. Sa place dans les résultats normaux ne change pas. Le cadre contient deux offres ; s'il y en a plus, elles alternent.",
+    "place": "L'offre est signalée comme mise en avant. Sa place dans les résultats ne change pas. Le cadre en montre deux à la fois.",
     "end": "Si l'offre expire ou si tu la supprimes avant, la mise en avant s'arrête et le reste n'est pas remboursé.",
     "not_for_sale": "Seule une offre visible sur le site en ce moment peut être mise en avant.",
     "already_promoted": "Cette offre est déjà mise en avant."

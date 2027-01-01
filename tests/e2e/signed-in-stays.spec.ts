@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import sharp from "sharp";
+import { nextStep } from "./form-steps";
 import {
   anonymous,
   expectClean,
@@ -22,13 +23,18 @@ test("offers a bed for help, and another member finds it", async ({ browser }) =
   ]);
   const title = `Bed on an orchard ${id}`;
   await hostPage.goto("/stays/new");
+  await hostPage.getByLabel("For help", { exact: true }).check();
+  await nextStep(hostPage, "Description and place");
   await hostPage.getByLabel("Heading").fill(title);
   await hostPage.getByLabel("Town").fill(`Nelson ${id}`);
   await hostPage.getByLabel("Country").selectOption("NZ");
   await hostPage.getByLabel("Description").fill("A room in the house by the beach.");
+  await nextStep(hostPage, "The help");
   await hostPage.getByLabel("What the work is").fill("Feeding the chickens");
   await hostPage.getByLabel("Hours a week").fill("20");
-  await hostPage.getByLabel("Days a week").fill("5");
+  await hostPage.getByTestId("choice-days_per_week").getByLabel("5").check();
+  await nextStep(hostPage, "When");
+  await nextStep(hostPage, "Check");
   await hostPage.getByRole("button", { name: "Publish" }).click();
   await expect(hostPage).toHaveURL(/\/stays\/[0-9a-f-]{36}$/);
   await expect(hostPage.getByText("On the site until")).toBeVisible();
@@ -75,7 +81,8 @@ test("photos belong to the host, do not tell who it is and go with the offer", a
   ]);
   const page = await signIn(browser, host);
   await page.goto("/stays/new");
-  await page.getByLabel("What for").selectOption("free");
+  await page.getByLabel("Free", { exact: true }).check();
+  await nextStep(page, "Description and place");
   await page.getByLabel("Heading").fill(`Couch ${id}`);
   await page.getByLabel("Town").fill(`Nelson ${id}`);
   await page.getByLabel("Country").selectOption("NZ");
@@ -91,6 +98,8 @@ test("photos belong to the host, do not tell who it is and go with the offer", a
   await page
     .locator('input[type="file"]')
     .setInputFiles([await photo("#0a0"), await photo("#00a")]);
+  await nextStep(page, "When");
+  await nextStep(page, "Check");
   await page.getByRole("button", { name: "Publish" }).click();
   await expect(page).toHaveURL(/\/stays\/[0-9a-f-]{36}$/);
   await expect(page.getByRole("img", { name: `Couch ${id}` })).toBeVisible();
@@ -139,6 +148,7 @@ test("photos belong to the host, do not tell who it is and go with the offer", a
   const mine = async () =>
     (await must(host.db.storage.from("stays").list())).map(({ name }) => name);
   await page.getByRole("link", { name: "Change the offer" }).click();
+  await page.getByRole("button", { name: "Description and place" }).click();
   await page.getByRole("button", { name: "Remove 1" }).click();
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("On the site until")).toBeVisible();

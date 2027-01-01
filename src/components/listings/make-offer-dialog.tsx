@@ -155,22 +155,19 @@ export function MakeOfferDialog({
 
         <form onSubmit={handleSubmit}>
           <div className="grid gap-4 py-4">
-            {/* Asking Price Display */}
-            <div className="rounded-lg bg-muted p-4">
-              <div className="text-muted-foreground text-sm">
-                {t("listings.askingPrice", "Asking Price")}
-              </div>
-              <div className="font-bold text-2xl">
+            <p className="text-sm">
+              {t("listings.askingPrice", "Asking Price")}:{" "}
+              <span className="font-semibold">
                 {askingPrice.toLocaleString(locale)}{" "}
                 {listing.sale?.currency || "EUR"}
-              </div>
-            </div>
-
-            {/* Offered Price */}
+              </span>
+            </p>
             <div className="grid grid-cols-3 items-center gap-4">
-              <Label className="col-span-3" htmlFor="offered-price" required>
-                {t("listings.yourOffer", "Your Offer")}
-              </Label>
+              <div className="col-span-3">
+                <Label help="offer.price" htmlFor="offered-price" required>
+                  {t("listings.yourOffer", "Your Offer")}
+                </Label>
+              </div>
               <Input
                 className="col-span-2"
                 id="offered-price"
@@ -226,10 +223,8 @@ export function MakeOfferDialog({
                 </SelectContent>
               </Select>
             </div>
-
-            {/* Price Comparison */}
             {offeredPriceNum > 0 && currency === listing.sale?.currency && (
-              <div className="rounded-lg border border-border p-3">
+              <div>
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">
                     {t("listings.difference", "Difference")}
@@ -246,14 +241,9 @@ export function MakeOfferDialog({
                 </div>
               </div>
             )}
-
-            {/* Message */}
             <div className="grid gap-2">
-              <Label htmlFor="message">
-                {t("listings.message", "Message")}{" "}
-                <span className="text-muted-foreground">
-                  ({t("common.optional", "optional")})
-                </span>
+              <Label help="offer.message" htmlFor="message">
+                {t("listings.message", "Message")}
               </Label>
               <Textarea
                 id="message"
@@ -266,12 +256,10 @@ export function MakeOfferDialog({
                 value={message}
               />
             </div>
-
-            {/* Error Display */}
             {createOfferMutation.error && (
-              <div className="rounded-lg bg-danger/10 p-3 text-danger text-sm">
+              <p className="text-danger text-sm" role="alert">
                 {t("listings.offerError", "Failed to create offer")}
-              </div>
+              </p>
             )}
           </div>
 

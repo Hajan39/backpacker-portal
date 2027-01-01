@@ -6,8 +6,10 @@ export const stepHeading = (page: Page) =>
 
 /** The first step of an advert. Nothing is chosen in advance. */
 export async function chooseCategory(page: Page, name: string) {
-  await page.getByLabel("Category").click();
-  await page.getByRole("option", { name, exact: true }).click();
+  await page
+    .getByRole("group", { name: "Category" })
+    .getByLabel(name, { exact: true })
+    .check();
 }
 
 /** Goes on to the step with this name. */
@@ -27,12 +29,22 @@ export const fieldsOf = (page: Page) =>
       required: [] as string[],
       refused: [] as string[],
     };
-    for (const label of form.querySelectorAll("label")) {
-      const { control } = label;
+    for (const label of form.querySelectorAll("label, legend")) {
+      // One star for a whole group of choices.
+      const inGroup = label.matches("fieldset[data-testid^=choice-] label");
+      const control = (
+        label instanceof HTMLLabelElement
+          ? label.control
+          : label.parentElement?.querySelector("input")
+      ) as HTMLElement | null | undefined;
+      if (inGroup) {
+        continue;
+      }
       if (!control?.checkVisibility()) {
         continue;
       }
-      const name = label.querySelector("span")?.textContent || label.innerText;
+      const name =
+        label.querySelector("span")?.textContent || label.textContent || "";
       const mark = label.querySelector('[data-slot="required-mark"]');
       if (mark?.checkVisibility()) {
         found.marked.push(name);

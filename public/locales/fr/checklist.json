@@ -51,7 +51,7 @@
     "insurance_IE": "Prenez une assurance santé ou voyage et vérifiez ce qu’exige votre autorisation.",
     "insurance_JP": "Prenez une assurance médicale et ayez un billet retour ou de quoi l’acheter.",
     "flight": "Réservez le vol une fois votre visa ou vos papiers confirmés.",
-    "licence": "Si vous comptez conduire, renseignez-vous : votre permis est-il accepté, et faut-il un permis international ou une traduction ?",
+    "licence": "Vérifiez si votre permis est accepté ou s'il faut un permis international ou une traduction.",
     "statement_CA": "Emportez la preuve d’environ {{amount}} pour les {{months}} premiers mois, sur un relevé datant de {{weeks}} semaine au plus à votre départ.",
     "documents_CA": "Emportez la lettre d’introduction, la preuve de fonds et l’assurance à montrer à la frontière.",
     "documents_GB": "Configurez l’accès à votre eVisa avant de partir.",

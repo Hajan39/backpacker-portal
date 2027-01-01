@@ -220,6 +220,7 @@ const LoadedProfileForm: React.FC<
         <form.AppField name="displayName">
           {(field) => (
             <field.TextField
+              help="profile.displayName"
               label={t("profile.displayName")}
               name="displayName"
               placeholder={t("profile.displayNamePlaceholder")}
@@ -231,6 +232,7 @@ const LoadedProfileForm: React.FC<
             {(field) => (
               <field.TextField
                 autoComplete="given-name"
+                help="profile.firstName"
                 label={t("profile.firstName")}
                 name="first_name"
               />
@@ -240,6 +242,7 @@ const LoadedProfileForm: React.FC<
             {(field) => (
               <field.TextField
                 autoComplete="family-name"
+                help="profile.lastName"
                 label={t("profile.lastName")}
                 name="last_name"
               />
@@ -248,12 +251,18 @@ const LoadedProfileForm: React.FC<
         </div>
         <form.AppField name="bio">
           {(field) => (
-            <field.Textarea label={t("profile.bio")} name="bio" rows={4} />
+            <field.Textarea
+              help="profile.bio"
+              label={t("profile.bio")}
+              name="bio"
+              rows={4}
+            />
           )}
         </form.AppField>
         <form.AppField name="isPublic">
           {(field) => (
             <field.Checkbox
+              help="profile.makeProfilePublic"
               label={t("profile.makeProfilePublic")}
               name="isPublic"
             />
@@ -269,6 +278,7 @@ const LoadedProfileForm: React.FC<
           {(field) => (
             <LocationSelect
               error={field.state.meta.errors?.[0]}
+              help="profile.location"
               label={t("profile.location")}
               onChange={(value) =>
                 field.handleChange(
@@ -287,6 +297,7 @@ const LoadedProfileForm: React.FC<
           <form.AppField name="nationality">
             {(field) => (
               <field.TextField
+                help="profile.nationality"
                 label={t("profile.nationality")}
                 name="nationality"
               />
@@ -296,6 +307,7 @@ const LoadedProfileForm: React.FC<
             {(field) => (
               <field.TextField
                 autoComplete="bday"
+                help="profile.dateOfBirth"
                 label={t("profile.dateOfBirth")}
                 name="dateOfBirth"
                 type="date"
@@ -305,7 +317,8 @@ const LoadedProfileForm: React.FC<
         </div>
         <form.AppField name="travelExperience">
           {(field) => (
-            <field.Select
+            <field.Choice
+              help="profile.travelExperience"
               label={t("profile.travelExperience")}
               name="travelExperience"
               options={[
@@ -324,6 +337,7 @@ const LoadedProfileForm: React.FC<
             <form.Field name="typedLanguage">
               {(typed) => (
                 <TagsField
+                  help="profile.languages"
                   label={t("profile.languages")}
                   onChange={field.handleChange}
                   onTyped={typed.handleChange}
@@ -340,6 +354,7 @@ const LoadedProfileForm: React.FC<
             <form.Field name="typedInterest">
               {(typed) => (
                 <TagsField
+                  help="profile.interests"
                   label={t("profile.interests")}
                   onChange={field.handleChange}
                   onTyped={typed.handleChange}
@@ -371,6 +386,7 @@ const LoadedProfileForm: React.FC<
           <form.AppField name="linksUnderStories">
             {(field) => (
               <field.Checkbox
+                help="profile.showLinks"
                 label={t("memberLinks.show")}
                 name="linksUnderStories"
               />

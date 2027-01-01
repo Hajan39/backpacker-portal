@@ -12,6 +12,7 @@ import { ConfirmDialog } from "@ui/confirm-dialog";
 import { Check, Loader2, Package, User, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import {
   cancelTransfer,
   confirmTransferAsBuyer,
@@ -337,37 +338,29 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
           {(confirmAsBuyerMutation.error ||
             confirmAsSellerMutation.error ||
             cancelTransferMutation.error) && (
-            <div className="rounded-lg bg-danger/10 p-3 text-danger text-sm">
-              {t("listings.transfer.failed")}
-            </div>
+            <Notice tone="danger">{t("listings.transfer.failed")}</Notice>
           )}
 
           {/* Completion Message */}
           {isCompleted && (
-            <div className="rounded-lg bg-success-soft p-4 text-success">
-              <div className="flex items-start gap-3">
-                <Check className="mt-0.5 h-5 w-5" />
-                <div>
-                  <div className="font-medium">
-                    {t(
-                      "listings.transfer.completedTitle",
-                      "Transfer Completed"
+            <Notice
+              title={t(
+                "listings.transfer.completedTitle",
+                "Transfer Completed"
+              )}
+            >
+              <p>
+                {isBuyer
+                  ? t(
+                      "listings.transfer.youAreNowOwner",
+                      "You are now the owner of this item."
+                    )
+                  : t(
+                      "listings.transfer.ownershipTransferred",
+                      "Ownership has been transferred to the buyer."
                     )}
-                  </div>
-                  <p className="mt-1 text-sm">
-                    {isBuyer
-                      ? t(
-                          "listings.transfer.youAreNowOwner",
-                          "You are now the owner of this item."
-                        )
-                      : t(
-                          "listings.transfer.ownershipTransferred",
-                          "Ownership has been transferred to the buyer."
-                        )}
-                  </p>
-                </div>
-              </div>
-            </div>
+              </p>
+            </Notice>
           )}
         </div>
       </CardContent>

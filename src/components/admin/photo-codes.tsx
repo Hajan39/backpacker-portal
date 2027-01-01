@@ -1,5 +1,7 @@
 /** A free promotion for whoever sent a photo of our sticker. */
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Notice } from "@/components/common/notice";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -51,16 +53,16 @@ export function PhotoCodes() {
         </p>
       )}
       {price && !price.on_sale && (
-        <p className="rounded-xl bg-warning-soft p-4 text-sm">
+        <Notice tone="warning">
           Zvýraznění zboží teď není v prodeji, takže kód nepůjde použít. Zapněte
           ho v Placených inzerátech.
-        </p>
+        </Notice>
       )}
       {price && price.days !== PHOTO_OFFER.days && (
-        <p className="rounded-xl bg-warning-soft p-4 text-sm">
+        <Notice tone="warning">
           Kartička slibuje {PHOTO_OFFER.days} dní, v Placených inzerátech je
           nastaveno {price.days}.
-        </p>
+        </Notice>
       )}
       {failure && (
         <p className="text-danger text-sm" role="alert">

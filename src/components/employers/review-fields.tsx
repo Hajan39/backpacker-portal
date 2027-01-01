@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { RequiredMark } from "@/components/ui/label";
+import { Legend } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { currentMonth, FIRST_YEAR } from "@/services/employers/review-form";
 
@@ -13,11 +13,14 @@ const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 export function MonthSelect({
   id,
   legend,
+  help,
   value,
   onChange,
 }: {
   id: string;
   legend: string;
+  /** A key of `help.json`. */
+  help: string;
   value: string;
   onChange: (value: string) => void;
 }) {
@@ -34,11 +37,10 @@ export function MonthSelect({
       timeZone: "UTC",
     });
   return (
-    <fieldset className="min-w-0">
-      <legend className={labelClass}>
+    <fieldset aria-labelledby={`${id}-legend`} className="min-w-0">
+      <Legend help={help} id={`${id}-legend`} required>
         {legend}
-        <RequiredMark />
-      </legend>
+      </Legend>
       <div className="grid grid-cols-2 gap-2">
         <NativeSelect
           aria-label={`${legend}: ${t("form.month")}`}
@@ -68,50 +70,6 @@ export function MonthSelect({
             </option>
           ))}
         </NativeSelect>
-      </div>
-    </fieldset>
-  );
-}
-
-/** A row of radio buttons; `options` are [value, visible text]. */
-export function Choice<T extends number | boolean>({
-  name,
-  legend,
-  options,
-  value,
-  onChange,
-  required,
-}: {
-  name: string;
-  legend: string;
-  options: [T, string][];
-  value: T | null;
-  onChange: (value: T) => void;
-  required?: boolean;
-}) {
-  return (
-    <fieldset data-testid={`choice-${name}`}>
-      <legend className={labelClass}>
-        {legend}
-        {required && <RequiredMark />}
-      </legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map(([option, text]) => (
-          <label
-            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-xl border border-input bg-card px-3 text-foreground text-sm has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2"
-            key={String(option)}
-          >
-            <input
-              checked={value === option}
-              className="sr-only"
-              name={name}
-              onChange={() => onChange(option)}
-              required={required}
-              type="radio"
-            />
-            {text}
-          </label>
-        ))}
       </div>
     </fieldset>
   );

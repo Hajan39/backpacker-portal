@@ -1,7 +1,7 @@
 {
   "title": "Qui est dans le coin",
   "subtitle": "Indiquez où vous serez et voyez qui sera dans la même ville au même moment.",
-  "signedOut": "Connectez-vous pour indiquer où vous serez et voir qui d'autre y sera. Seuls les membres dont le séjour chevauche le vôtre peuvent le voir.",
+  "signedOut": "Connectez-vous pour indiquer où vous serez et voir qui d'autre y sera. Seuls les membres aux mêmes dates peuvent le voir.",
   "signIn": "Se connecter",
   "add": "Ajouter un séjour",
   "town": "Ville",
@@ -9,8 +9,7 @@
   "chooseCountry": "Choisissez un pays",
   "from": "Du",
   "to": "Au",
-  "note": "Note (facultative)",
-  "privacyHint": "Indiquez seulement la ville. N'écrivez pas où vous dormez exactement : ni adresse ni nom d'auberge.",
+  "note": "Note",
   "safety": "Rencontrez-vous d'abord dans un lieu public et dites à quelqu'un où vous allez et avec qui.",
   "hidden": "Votre profil est masqué pour la communauté : ici, les autres ne vous voient pas et vous ne les voyez pas.",
   "hiddenLink": "Modifier dans les paramètres",

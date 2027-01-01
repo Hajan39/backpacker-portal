@@ -13,7 +13,7 @@
     "place": "Thành phố hoặc quốc gia",
     "submit": "Tạo thông báo",
     "kind": "Bạn đang tìm gì?",
-    "name": "Tên (không bắt buộc)",
+    "name": "Tên",
     "from": "Từ",
     "to": "Đến",
     "dateFrom": "Không trước ngày",
@@ -22,7 +22,7 @@
   },
   "empty": {
     "title": "Chưa có tìm kiếm nào được lưu",
-    "text": "Hãy cho biết bạn tìm gì: xe van dưới một mức giá, lều để mượn, việc làm ở New Zealand hay chuyến đi tới Auckland. Khi có thứ mới phù hợp, bạn sẽ nhận thông báo."
+    "text": "Cho biết bạn tìm gì, ví dụ xe van hay việc làm ở New Zealand. Chúng tôi báo cho bạn khi có thứ mới phù hợp."
   },
   "list": {
     "lastFound": "Lần khớp gần nhất: {{date}}",

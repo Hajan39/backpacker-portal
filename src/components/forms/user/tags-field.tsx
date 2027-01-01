@@ -8,6 +8,8 @@ import { TAG_MAX_LENGTH } from "@/utils/sanitization";
 
 type TagsFieldProps = {
   label: string;
+  /** A key of `help.json`. */
+  help?: string;
   placeholder: string;
   value: string[];
   onChange: (value: string[]) => void;
@@ -33,6 +35,7 @@ export const withTag = (tags: string[], typed: string): string[] => [
  */
 export function TagsField({
   label,
+  help,
   placeholder,
   value,
   onChange,
@@ -47,7 +50,9 @@ export function TagsField({
   };
   return (
     <div className="space-y-2">
-      <Label htmlFor={id}>{label}</Label>
+      <Label help={help} htmlFor={id}>
+        {label}
+      </Label>
       <div className="flex gap-2">
         <Input
           id={id}

@@ -46,6 +46,7 @@ const TravelBasicsForm: React.FC<TravelBasicsFormProps> = ({
       <form.AppField name="title">
         {(field) => (
           <field.TextField
+            help="trip.title"
             label={t("travel.basics.title", "Title")}
             name="title"
             placeholder={t(
@@ -60,6 +61,7 @@ const TravelBasicsForm: React.FC<TravelBasicsFormProps> = ({
       <form.AppField name="notes">
         {(field) => (
           <field.Textarea
+            help="trip.notes"
             label={t("travel.basics.notes", "Notes")}
             name="notes"
             placeholder={t(
@@ -73,7 +75,8 @@ const TravelBasicsForm: React.FC<TravelBasicsFormProps> = ({
 
       <form.AppField name="visibility">
         {(field) => (
-          <field.Select
+          <field.Choice
+            help="trip.visibility"
             label={t("travel.basics.visibility", "Visibility")}
             name="visibility"
             options={visibilityOptions}

@@ -87,7 +87,7 @@ function StopForm({
       onSubmit={submit}
     >
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label={tr("travel.itinerary.title")}>
+        <Field help="trip.stopTitle" label={tr("travel.itinerary.title")}>
           <input
             className={fieldClass}
             maxLength={200}
@@ -96,7 +96,7 @@ function StopForm({
             value={draft.title}
           />
         </Field>
-        <Field label={tr("travel.itinerary.date")}>
+        <Field help="trip.stopDate" label={tr("travel.itinerary.date")}>
           <input
             className={fieldClass}
             onChange={(event) => set({ day: event.target.value })}
@@ -104,7 +104,7 @@ function StopForm({
             value={draft.day}
           />
         </Field>
-        <Field label={tr("travel.itinerary.location")}>
+        <Field help="trip.stopPlace" label={tr("travel.itinerary.location")}>
           <input
             className={fieldClass}
             maxLength={200}
@@ -112,7 +112,7 @@ function StopForm({
             value={draft.place}
           />
         </Field>
-        <Field label={t("link")}>
+        <Field help="trip.stopLink" label={t("link")}>
           <input
             className={fieldClass}
             inputMode="url"
@@ -121,7 +121,7 @@ function StopForm({
             value={draft.link}
           />
         </Field>
-        <Field label={t("cost")}>
+        <Field help="trip.stopCost" label={t("cost")}>
           <input
             className={fieldClass}
             inputMode="decimal"
@@ -133,7 +133,7 @@ function StopForm({
             value={draft.cost}
           />
         </Field>
-        <Field label={t("currency")}>
+        <Field help="common.currency" label={t("currency")}>
           <NativeSelect
             onChange={(event) => set({ currency: event.target.value })}
             value={draft.currency}
@@ -146,7 +146,7 @@ function StopForm({
           </NativeSelect>
         </Field>
       </div>
-      <Field label={tr("travel.itinerary.note")}>
+      <Field help="trip.stopNote" label={tr("travel.itinerary.note")}>
         <textarea
           className={fieldClass}
           maxLength={5000}

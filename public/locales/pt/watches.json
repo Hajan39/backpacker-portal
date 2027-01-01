@@ -13,7 +13,7 @@
     "place": "Cidade ou país",
     "submit": "Criar alerta",
     "kind": "O que você procura?",
-    "name": "Nome (opcional)",
+    "name": "Nome",
     "from": "De",
     "to": "Para",
     "dateFrom": "Não antes de",
@@ -22,7 +22,7 @@
   },
   "empty": {
     "title": "Ainda não há buscas salvas",
-    "text": "Diga o que procura: uma van até certo preço, uma barraca emprestada, um trabalho na Nova Zelândia ou uma carona para Auckland. Quando aparecer algo novo, você recebe uma notificação."
+    "text": "Diga o que procura, como uma van ou um trabalho na Nova Zelândia. Avisamos quando aparecer algo novo que combine."
   },
   "list": {
     "lastFound": "Última correspondência: {{date}}",

@@ -1,7 +1,7 @@
 {
   "title": "Wie is in de buurt",
   "subtitle": "Geef aan waar je bent en zie wie er op hetzelfde moment in dezelfde plaats is.",
-  "signedOut": "Log in om aan te geven waar je bent en te zien wie er nog meer is. Alleen leden met een eigen verblijf dat overlapt, zien het jouwe.",
+  "signedOut": "Log in om aan te geven waar je zult zijn en te zien wie er nog meer is. Alleen leden met dezelfde data kunnen het zien.",
   "signIn": "Inloggen",
   "add": "Verblijf toevoegen",
   "town": "Plaats",
@@ -9,8 +9,7 @@
   "chooseCountry": "Kies een land",
   "from": "Van",
   "to": "Tot",
-  "note": "Notitie (optioneel)",
-  "privacyHint": "Noem alleen de plaats. Schrijf niet waar je precies slaapt: geen adres en geen naam van een hostel.",
+  "note": "Notitie",
   "safety": "Spreek eerst op een openbare plek af en vertel iemand waar je heen gaat en met wie.",
   "hidden": "Je profiel is verborgen voor de community, dus jij en de anderen zien elkaar hier niet.",
   "hiddenLink": "Wijzig dit in de instellingen",

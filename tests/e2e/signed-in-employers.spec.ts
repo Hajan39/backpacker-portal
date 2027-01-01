@@ -37,7 +37,7 @@ test("a review is public only after approval, without its author", async ({
   await page.locator("#review-name").fill(name);
   await page.locator("#review-town").fill("Nelson");
   await page.locator("#review-country").selectOption("NZ");
-  await page.locator("#review-kind").selectOption("farm");
+  await pick(page, "kind", "Farm");
   await month(page, "review-from", "2025", "02");
   await month(page, "review-to", "2025", "04");
   await page.locator("#review-role").fill("Picker");

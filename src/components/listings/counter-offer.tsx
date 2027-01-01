@@ -113,7 +113,7 @@ export function SuggestPrice({ offer }: { offer: ListingOffer }) {
             }}
           >
             <div className="space-y-2">
-              <Label htmlFor="counter-price" required>
+              <Label help="offer.counterPrice" htmlFor="counter-price" required>
                 {t("listings.counter.price", "Your price")} ({offer.currency})
               </Label>
               <Input
@@ -129,7 +129,7 @@ export function SuggestPrice({ offer }: { offer: ListingOffer }) {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="counter-note">
+              <Label help="offer.counterNote" htmlFor="counter-note">
                 {t("listings.counter.note", "Note (optional)")}
               </Label>
               <Textarea

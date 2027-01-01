@@ -126,7 +126,7 @@ test("marketplace filters are translated and reach the database", async ({
   const category = page.locator("#category-filter");
   await expect(category).not.toContainText("Camping Gear");
   await category.selectOption({ label: "Kempingové vybavení" });
-  await page.locator("#condition-filter").selectOption({ label: "Dobrý" });
+  await page.locator("#condition-filter").selectOption({ label: "Dobrý stav" });
   await expect
     .poll(() => asked.at(-1))
     .toMatch(/category=eq\.camping_gear.*condition=eq\.good/);

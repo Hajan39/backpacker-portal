@@ -91,7 +91,7 @@
     "requestNewLink": "申请新链接",
     "resetPasswordTitle": "重置密码",
     "togglePasswordVisibility": "显示密码",
-    "verificationHint": "我们已向你发送一封带链接的邮件。如果没有收到，请查看垃圾邮件。如果你已有账号，请登录或设置新密码。",
+    "verificationHint": "我们已向你发送一封带链接的邮件。如果没有收到，请查看垃圾邮件；如果你已有账号，请登录。",
     "accountNote": "创建账户即表示你接受条款。我们使用你的数据来管理账户。",
     "code": {
       "start": "用邮件验证码登录",
@@ -139,7 +139,6 @@
       "title": "通知"
     },
     "offline": "无网络连接",
-    "optional": "选填",
     "otherParty": "对方",
     "rejecting": "拒绝中...",
     "results": "共显示 {{count}} 项",
@@ -167,7 +166,8 @@
       "search": "搜索货币...",
       "notFound": "未找到货币",
       "select": "选择货币"
-    }
+    },
+    "fieldHelp": "帮助"
   },
   "community": {
     "endOfList": "社区里的旅行者你都看完了",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "合作伙伴计划与业务合作",
         "title": "商务合作"
       },
       "feedback": {
-        "description": "你的意见和改进建议",
         "title": "反馈与建议"
       },
       "support": {
-        "description": "平台使用帮助",
         "title": "用户支持"
-      },
-      "title": "部门"
+      }
     },
     "form": {
       "email": "邮箱",
@@ -236,12 +232,7 @@
         "title": "地址"
       },
       "email": {
-        "description": "随时给我们写信",
         "title": "邮箱"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "营业时间"
       },
       "phone": {
         "description": "周一至周五 9:00-17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "广告合作",
-      "text": "您有对旅行者有用的网站或业务吗？我们可以在这里放置指向您页面的链接。请告诉我们您想推广什么，再一起商定位置、时间和价格。",
+      "text": "我们可以在这里放置指向您页面的链接。请告诉我们您想推广什么，再商定价格。",
       "button": "咨询广告"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "我可以怎样参与？",
-        "answer": "写故事或文章、回答问题，或在指南下添加小贴士。内容审核后才会发布。"
+        "answer": "写故事、回答问题，或在指南下添加小贴士。内容发布前我们会先阅读。"
       },
       "agent": {
         "question": "可以连接我的 AI 助手吗？",
@@ -395,11 +386,11 @@
         "answer": "打开“设置”，在底部选择“删除账号”。"
       },
       "apply": {
-        "answer": "打开职位并点击申请按钮。导入的职位会转到原网站继续。会员发布的职位可用免费账户在这里申请。",
+        "answer": "打开职位并选择“申请”。导入的职位会转到原网站继续，其他职位需要免费账户。",
         "question": "如何申请工作？"
       },
       "deal": {
-        "answer": "可以，会员在这里买卖车辆。交易约定和付款由你与对方自行完成，请先检查车辆和证件。",
+        "answer": "可以。交易约定和付款由你与对方自行完成，请先检查车辆和证件。",
         "question": "可以通过平台买车吗？"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "会推出手机应用吗？",
-        "answer": "应用商店中没有我们的应用。你可以在浏览器中把网站添加到主屏幕，打开时就像应用一样。"
+        "answer": "应用商店中没有。在浏览器中把网站添加到主屏幕，打开时就像应用一样。"
       },
       "languages": {
         "question": "你们支持哪些语言？",
@@ -421,14 +412,14 @@
     "authRequired": "登录后即可提交反馈",
     "categories": {
       "accessibility": "无障碍",
-      "documentation": "文档",
-      "functionality": "功能",
-      "internationalization": "国际化",
-      "mobile": "移动端",
+      "documentation": "指南",
+      "functionality": "网站功能",
+      "internationalization": "翻译",
+      "mobile": "手机端",
       "other": "其他",
-      "performance": "性能",
+      "performance": "速度",
       "security": "安全",
-      "ui-ux": "UI/UX"
+      "ui-ux": "外观与操作"
     },
     "category": "分类",
     "description": "描述",
@@ -468,8 +459,6 @@
     "submitTitle": "提交反馈",
     "successTitle": "反馈已提交！",
     "tags": "标签",
-    "tagsHelp": "添加相关标签，便于更好地归类你的反馈",
-    "tagsPlaceholder": "添加标签...",
     "title": "标题",
     "titlePlaceholder": "简要描述你的反馈",
     "type": "反馈类型",
@@ -613,8 +602,7 @@
         "failed": "工作申请失败",
         "loginRequired": "登录后才能申请工作"
       },
-      "resumeUrl": "简历链接（选填）",
-      "resumeUrlHint": "提供在线简历或作品集的链接（Google Drive、Dropbox、个人网站等）",
+      "resumeUrl": "简历链接",
       "submit": "提交申请",
       "title": "申请工作",
       "submitting": "提交中...",
@@ -644,22 +632,16 @@
         "frequency": "计薪周期",
         "location": "地点",
         "locationSalary": "地点与薪资",
-        "googleHint": "填写后，Google 可能会在职位搜索中显示此信息。",
         "salaryAmount": "薪资金额",
         "tags": "标签",
-        "tagsHelp": "添加相关标签，方便他人找到你的招聘信息",
         "title": "职位名称",
         "accommodation": "包含住宿",
         "descriptionCounter": "{{used}} / {{max}} 个字符"
       },
       "new": "创建招聘",
       "placeholders": {
-        "category": "选择类别",
         "company": "例如：Hotel Prague",
         "description": "详细的职位描述、要求和福利...",
-        "duration": "选择期限",
-        "employmentType": "选择雇用类型",
-        "frequency": "选择计薪周期",
         "location": "例如：捷克布拉格",
         "salary": "例如：1200",
         "tags": "输入标签后按回车确认",
@@ -941,7 +923,7 @@
     "offerSuccessDescription": "卖家会收到你的出价通知。",
     "offerError": "出价失败",
     "submitOffer": "提交出价",
-    "messagePlaceholder": "给卖家留言（选填）",
+    "messagePlaceholder": "给卖家留言",
     "filters": {
       "category": "类别",
       "condition": "成色",
@@ -963,7 +945,7 @@
       "equipmentPlaceholder": "例如：GPS、车顶行李架等（按回车添加）",
       "inspectionNotes": "年检备注",
       "inspectionValidUntil": "年检有效期至",
-      "listForSale": "在市场中出售此物品",
+      "listForSale": "在市场出售",
       "locationN": "地点 {{n}}",
       "locations": "地点",
       "make": "品牌",
@@ -973,7 +955,6 @@
       "model": "型号",
       "modelPlaceholder": "例如：Camry",
       "photos": "照片",
-      "photosHint": "最多可上传 10 张照片。文件会在提交表单时上传。",
       "price": "价格",
       "primaryLocation": "主要地点",
       "searchLocation": "搜索国家或城市...",
@@ -987,12 +968,10 @@
       "priceRequired": "要出售物品，请输入大于 0 的价格。",
       "saveError": "信息保存失败。",
       "loadingGallery": "相册加载中…",
-      "onlySave": "仅保存。之后可以再设置出借。",
       "whatNext": "你想怎么处理它？",
-      "moreVehicle": "更多车辆信息（选填）",
+      "moreVehicle": "更多车辆信息",
       "onlySaveVehicle": "仅保存",
       "business": "我以商家身份出售或出借",
-      "businessHint": "法律要求商家说明这一点。如果你是个人，请留空。",
       "photosAndCategory": "照片和类别",
       "priceAndPlace": "价格和地点",
       "equipmentAndDescription": "配备和描述",
@@ -1067,7 +1046,7 @@
       "suggest": "建议其他价格",
       "description": "买家可以接受你的价格，或修改出价。",
       "price": "你的价格",
-      "note": "备注（选填）",
+      "note": "备注",
       "send": "发送",
       "waiting": "你建议了{{price}}，等待买家回应。",
       "fromSeller": "卖家建议价格：{{price}}",
@@ -1079,10 +1058,10 @@
     },
     "conditions": {
       "new": "全新",
-      "excellent": "极佳",
+      "excellent": "几乎全新",
       "good": "良好",
       "fair": "一般",
-      "poor": "较差"
+      "poor": "磨损严重"
     },
     "status": {
       "deleted": "已删除"
@@ -1196,9 +1175,9 @@
     "displayName": "显示名称",
     "displayNamePlaceholder": "别人看到的你的名字",
     "editProfile": "编辑个人资料",
-    "experienceBeginner": "新手",
-    "experienceExpert": "资深",
-    "experienceIntermediate": "有一定经验",
+    "experienceBeginner": "刚起步",
+    "experienceExpert": "经常旅行",
+    "experienceIntermediate": "去过几次",
     "firstName": "名",
     "imageUploadFailed": "图片上传失败",
     "imageUploadSuccess": "图片上传成功",
@@ -1309,7 +1288,7 @@
     },
     "itinerary": {
       "location": "地点",
-      "note": "备注（选填）",
+      "note": "备注",
       "title": "活动",
       "titlePlaceholder": "活动名称",
       "date": "日期"
@@ -1408,7 +1387,7 @@
       "titlePlaceholder": "例如：我的冰岛冒险",
       "kind": "你要写什么？",
       "language": "语言",
-      "addLanguage": "添加另一种语言（可选）",
+      "addLanguage": "添加另一种语言",
       "removeLanguage": "删除此版本",
       "approval": "审核后发布。",
       "editWarning": "修改后的内容需要重新审核。",
@@ -1491,7 +1470,6 @@
     },
     "errorIcon": "错误图标",
     "successIcon": "成功图标",
-    "warningIcon": "警告图标",
     "brandLogo": "BackpackerPortal 标志",
     "languageSelector": "语言选择",
     "userMenu": "用户菜单",
@@ -1688,7 +1666,7 @@
     "rate": "与 {{name}} 的交易怎么样？",
     "rateHint": "你的评价是公开的，可帮助他人做决定。",
     "stars": "{{rating}} 星（满分 5 星）",
-    "comment": "评论（可选）",
+    "comment": "评论",
     "send": "发送评价",
     "title": "其他成员的评价",
     "average": "{{rating}} ★，共 {{total}} 条评价"
@@ -1703,7 +1681,7 @@
     "block": "屏蔽",
     "unblock": "取消屏蔽",
     "title": "屏蔽{{name}}？",
-    "confirm": "你们将无法互发消息、出价或应聘对方的工作。对方不会收到通知。",
+    "confirm": "你们将无法互发消息或出价。对方不会收到通知。",
     "blocked": "你已屏蔽该会员。取消屏蔽后才能再次发消息。",
     "list": "已屏蔽的会员"
   },
@@ -1745,7 +1723,7 @@
     "forever": "你的账号已被封禁。",
     "until": "你的账号被封禁至 {{date}}。",
     "reason": "原因：{{reason}}",
-    "what": "你可以浏览网站，但不能发言或发布内容。你可以在设置中下载自己的数据或删除账号。",
+    "what": "你可以浏览，但不能发言。你可以在设置中下载数据或删除账号。",
     "contact": "联系我们",
     "hidden": "管理员已隐藏此内容，因此无法发布。请联系我们。"
   },

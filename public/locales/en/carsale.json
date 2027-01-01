@@ -6,7 +6,7 @@
     "title": "Before the sale: what to check",
     "region": "Where is the vehicle registered?",
     "choose": "Choose a region",
-    "unchecked": "We have not checked the rules for this region on the official pages, so we state no steps, deadlines or fees here. Look these questions up with the authority before money or keys change hands.",
+    "unchecked": "We have not checked the rules of this region. Ask the authority before money or keys change hands.",
     "sellerTitle": "Seller",
     "buyerTitle": "Buyer",
     "seller": {
@@ -27,7 +27,7 @@
   },
   "form": {
     "title": "Sale contract to print",
-    "privacy": "What you type here stays in your browser. It is not sent to us or stored on a server, and it is gone when you leave or reload the page.",
+    "privacy": "This stays in your browser. We get nothing, and it is gone when you leave the page.",
     "seller": "Seller",
     "buyer": "Buyer",
     "vehicle": "Vehicle",
@@ -93,7 +93,7 @@
     "theftMismatch": "Look for mistakes in the “{{document}}”, such as a wrong colour or odometer reading. Stolen vehicles often have them.",
     "insuranceToRegister": "You need proof of insurance to register the vehicle.",
     "lienAgent": "Ask an “{{agent}}” to check for a lien (money owed) before you buy. If there is one, you may be responsible for it.",
-    "billOfSaleShould": "The bill of sale should show the date, both parties' names, addresses and identification, the vehicle with its VIN and kilometres, the price and how it is paid, and any promises about its condition.",
+    "billOfSaleShould": "The bill of sale should show the date, both parties, the vehicle with its VIN and kilometres, the price and any promises.",
     "reuseOwnPlate": "You may use your own existing plate on the vehicle for up to {{days}} days before you transfer the registration. Carry proof of ownership and insurance. This does not apply to commercial vehicles.",
     "sellerLiable": "You remain the owner and responsible for the vehicle until it is registered in the buyer's name.",
     "acceptOnline": "If the seller transfers the vehicle online, accept and register it in {{service}} within {{hours}} business hours.",

@@ -70,7 +70,7 @@ function RideForm({ userId }: { userId: string }) {
       className="grid gap-4 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2 sm:p-6"
       onSubmit={(event) => void submit(event)}
     >
-      <Field label={t("fromTown")}>
+      <Field help="ride.from" label={t("fromTown")}>
         <input
           className={fieldClass}
           maxLength={80}
@@ -79,7 +79,7 @@ function RideForm({ userId }: { userId: string }) {
           required
         />
       </Field>
-      <Field label={t("toTown")}>
+      <Field help="ride.to" label={t("toTown")}>
         <input
           className={fieldClass}
           maxLength={80}
@@ -89,7 +89,7 @@ function RideForm({ userId }: { userId: string }) {
         />
       </Field>
       <div className="sm:col-span-2">
-        <Field label={t("country")}>
+        <Field help="ride.country" label={t("country")}>
           <NativeSelect defaultValue="" name="country" required>
             <option disabled value="">
               {t("chooseCountry")}
@@ -102,7 +102,7 @@ function RideForm({ userId }: { userId: string }) {
           </NativeSelect>
         </Field>
       </div>
-      <Field label={t("date")}>
+      <Field help="ride.date" label={t("date")}>
         <input
           className={fieldClass}
           max={addMonths(today, 12)}
@@ -112,11 +112,11 @@ function RideForm({ userId }: { userId: string }) {
           type="date"
         />
       </Field>
-      <Field hint={t("timeHint")} label={t("time")}>
+      <Field help="ride.time" label={t("time")}>
         <input className={fieldClass} name="time" required type="time" />
       </Field>
       <div className="sm:col-span-2">
-        <Field label={t("seats")}>
+        <Field help="ride.seats" label={t("seats")}>
           <input
             className={fieldClass}
             defaultValue={1}
@@ -128,7 +128,7 @@ function RideForm({ userId }: { userId: string }) {
           />
         </Field>
       </div>
-      <Field label={t("contribution")}>
+      <Field help="ride.contribution" label={t("contribution")}>
         <input
           className={fieldClass}
           max={contributionCap(currency)}
@@ -138,7 +138,7 @@ function RideForm({ userId }: { userId: string }) {
           type="number"
         />
       </Field>
-      <Field label={t("currency")}>
+      <Field help="common.currency" label={t("currency")}>
         <NativeSelect
           onChange={(event) => setCurrency(event.target.value)}
           value={currency}
@@ -150,11 +150,8 @@ function RideForm({ userId }: { userId: string }) {
           ))}
         </NativeSelect>
       </Field>
-      <p className="text-muted-foreground text-sm sm:col-span-2">
-        {t("contributionHint")}
-      </p>
       <div className="sm:col-span-2">
-        <Field hint={t("noteHint")} label={t("note")}>
+        <Field help="ride.note" label={t("note")}>
           <textarea
             className={fieldClass}
             maxLength={500}

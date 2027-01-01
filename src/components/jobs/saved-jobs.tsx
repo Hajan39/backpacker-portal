@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { JobCard } from "@/components/jobs/job-card";
 import { JobCardSkeletons } from "@/components/jobs/job-card-skeleton";
 import { SourceCredits } from "@/components/jobs/source-credits";
@@ -83,7 +84,7 @@ export function SavedJobs() {
         </h1>
 
         {!(currentUser || authLoading) && (
-          <div className="mt-4 rounded-2xl border border-primary-line bg-primary-soft p-4">
+          <Notice className="mt-4">
             <p className="text-foreground text-sm">
               {t(
                 "jobs.saved.guestNote",
@@ -97,15 +98,15 @@ export function SavedJobs() {
             >
               {t("jobs.saved.signIn", "Sign in to keep them")}
             </button>
-          </div>
+          </Notice>
         )}
 
         {gone > 0 && (
-          <output className="mt-4 block rounded-xl border border-warning-line bg-warning-soft p-3 text-sm text-warning">
+          <Notice className="mt-4 block" role="status" tone="warning">
             {t("jobs.saved.gone", "No longer available: {{count}}", {
               count: gone,
             })}
-          </output>
+          </Notice>
         )}
 
         {(jobs.isError || account.isError) && (

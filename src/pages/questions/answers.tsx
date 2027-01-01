@@ -4,6 +4,7 @@ import { Check, ThumbsUp } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { Notice } from "@/components/common/notice";
 import { requestAuth } from "@/components/layout/auth-events";
 import { Field } from "@/components/meet/meet-ui";
 import { ReportButton } from "@/components/trust/report-button";
@@ -108,7 +109,7 @@ function CommentForm({
         save.mutate();
       }}
     >
-      <Field label={t("comment")}>
+      <Field help="question.comment" label={t("comment")}>
         <Textarea
           maxLength={1000}
           minLength={2}
@@ -249,7 +250,7 @@ export function AnswerForm({
         save.mutate();
       }}
     >
-      <Field hint={hint ?? t("public")} label={label ?? t("yourAnswer")}>
+      <Field help="question.answer" label={label ?? t("yourAnswer")}>
         <Textarea
           maxLength={5000}
           minLength={20}
@@ -259,8 +260,9 @@ export function AnswerForm({
           value={body}
         />
       </Field>
+      <p className="text-muted-foreground text-sm">{hint ?? t("public")}</p>
       {logs.length > 0 && (
-        <Field label={t("log")}>
+        <Field help="question.log" label={t("log")}>
           <NativeSelect
             onChange={(event) => setLog(event.target.value)}
             value={log}
@@ -333,11 +335,7 @@ export function AnswerCard({
           {t("accepted")}
         </p>
       )}
-      {answer.waiting && (
-        <p className="rounded-lg bg-warning-soft p-3 text-sm text-warning">
-          {t("tips.waiting")}
-        </p>
-      )}
+      {answer.waiting && <Notice tone="warning">{t("tips.waiting")}</Notice>}
       {editing && userId ? (
         <AnswerForm
           answer={answer}

@@ -22,6 +22,8 @@ export type CurrencySelectProps = {
   value?: CurrencyCode;
   onChange?: (value: CurrencyCode) => void;
   label?: string;
+  /** A key of `help.json`. */
+  help?: string;
   placeholder?: string;
   disabled?: boolean;
   className?: string;
@@ -33,6 +35,7 @@ export function CurrencySelect({
   value,
   onChange,
   label,
+  help,
   placeholder,
   disabled = false,
   className,
@@ -104,7 +107,8 @@ export function CurrencySelect({
     <div className={className}>
       {label && (
         <Label
-          className="mb-2 block font-medium text-foreground text-sm"
+          className="mb-2 font-medium text-foreground text-sm"
+          help={help}
           htmlFor={id}
         >
           {label}

@@ -1,7 +1,7 @@
 {
   "title": "Ai đang ở gần",
   "subtitle": "Cho biết bạn sẽ ở đâu và xem ai ở cùng thị trấn vào cùng thời gian.",
-  "signedOut": "Đăng nhập để cho biết bạn sẽ ở đâu và xem còn ai ở đó. Chỉ những thành viên có đợt lưu trú trùng thời gian với bạn mới thấy được.",
+  "signedOut": "Đăng nhập để cho biết bạn sẽ ở đâu và xem còn ai ở đó. Chỉ thành viên có ngày trùng mới thấy.",
   "signIn": "Đăng nhập",
   "add": "Thêm đợt lưu trú",
   "town": "Thị trấn",
@@ -9,8 +9,7 @@
   "chooseCountry": "Chọn quốc gia",
   "from": "Từ ngày",
   "to": "Đến ngày",
-  "note": "Ghi chú (không bắt buộc)",
-  "privacyHint": "Chỉ ghi tên thị trấn. Đừng viết chính xác nơi bạn ngủ: không địa chỉ, không tên nhà nghỉ.",
+  "note": "Ghi chú",
   "safety": "Hãy gặp ở nơi công cộng trước và báo cho ai đó biết bạn đi đâu, đi với ai.",
   "hidden": "Hồ sơ của bạn đang ẩn với cộng đồng, nên ở đây bạn và người khác không thấy nhau.",
   "hiddenLink": "Thay đổi trong phần cài đặt",

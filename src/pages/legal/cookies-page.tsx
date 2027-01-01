@@ -7,11 +7,11 @@ import {
   Clock,
   Cookie,
   Globe,
-  Info,
   Settings,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ContentCard } from "@/components/common/content-card";
+import { Notice } from "@/components/common/notice";
 import { PageHeader } from "@/components/common/page-header";
 import { TwoColumnInfoGrid } from "@/components/common/two-column-info-grid";
 import { CookiesPageSEO } from "@/components/seo/seo-wrapper";
@@ -259,9 +259,8 @@ const CookiesPage: React.FC = () => {
               <p className="text-foreground">
                 {t("cookies.thirdParty.description")}
               </p>
-              <div className="rounded-lg border border-primary-line bg-primary-soft p-4">
+              <Notice>
                 <div className="flex items-start gap-3">
-                  <Info className="mt-0.5 h-5 w-5 text-primary-text" />
                   <div>
                     <h4 className="mb-1 font-semibold text-primary-text">
                       {t("cookies.thirdParty.important")}
@@ -271,7 +270,7 @@ const CookiesPage: React.FC = () => {
                     </p>
                   </div>
                 </div>
-              </div>
+              </Notice>
             </div>
           </ContentCard>
 

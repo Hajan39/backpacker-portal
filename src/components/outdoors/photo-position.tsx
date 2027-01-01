@@ -1,5 +1,4 @@
 import { useMutation } from "@tanstack/react-query";
-import { ImageUp } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -56,7 +55,6 @@ export function PhotoPosition({
         type="button"
         variant="outline"
       >
-        <ImageUp aria-hidden="true" className="mr-2 size-4" />
         {t("spot.photo")}
       </Button>
       <p className="text-muted-foreground text-sm">{t("spot.photoHint")}</p>

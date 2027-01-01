@@ -91,7 +91,7 @@
     "requestNewLink": "Nieuwe link aanvragen",
     "resetPasswordTitle": "Wachtwoord resetten",
     "togglePasswordVisibility": "Wachtwoord tonen",
-    "verificationHint": "We hebben je een e-mail met een link gestuurd. Komt er niets aan, kijk dan in je spammap. Heb je al een account, log dan in of kies een nieuw wachtwoord.",
+    "verificationHint": "We hebben je een e-mail met een link gestuurd. Komt er niets aan, kijk dan in je spammap, of log in als je al een account hebt.",
     "accountNote": "Met een account ga je akkoord met de voorwaarden. We gebruiken je gegevens om het account te beheren.",
     "code": {
       "start": "Inloggen met een code per e-mail",
@@ -139,7 +139,6 @@
       "title": "Meldingen"
     },
     "offline": "Geen internetverbinding",
-    "optional": "optioneel",
     "otherParty": "Andere partij",
     "rejecting": "Afwijzen...",
     "results": "{{count}} items weergegeven",
@@ -167,7 +166,8 @@
       "search": "Valuta zoeken...",
       "notFound": "Geen valuta gevonden",
       "select": "Kies valuta"
-    }
+    },
+    "fieldHelp": "Hulp"
   },
   "community": {
     "endOfList": "Je hebt alle reizigers in de community gezien",
@@ -198,18 +198,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Partnerprogramma's en samenwerking",
         "title": "Zakelijke samenwerking"
       },
       "feedback": {
-        "description": "Je mening en suggesties voor verbetering",
         "title": "Feedback en suggesties"
       },
       "support": {
-        "description": "Hulp bij het gebruik van het platform",
         "title": "Gebruikersondersteuning"
-      },
-      "title": "Afdelingen"
+      }
     },
     "form": {
       "email": "E-mail",
@@ -236,12 +232,7 @@
         "title": "Adres"
       },
       "email": {
-        "description": "Mail ons wanneer je wilt",
         "title": "E-mail"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Openingstijden"
       },
       "phone": {
         "description": "Ma-vr 9:00-17:00",
@@ -251,7 +242,7 @@
     },
     "advertising": {
       "title": "Adverteren",
-      "text": "Heb je een website of bedrijf waar reizigers iets aan hebben? We kunnen hier een link naar je pagina plaatsen. Vertel ons wat je wilt promoten, dan spreken we plek, duur en prijs af.",
+      "text": "We kunnen hier een link naar je pagina plaatsen. Vertel ons wat je wilt promoten, dan spreken we de prijs af.",
       "button": "Schrijf over adverteren"
     }
   },
@@ -384,7 +375,7 @@
       },
       "contribute": {
         "question": "Hoe kan ik bijdragen?",
-        "answer": "Schrijf een verhaal of artikel, beantwoord een vraag of voeg een tip toe onder een gids. We keuren bijdragen goed voordat ze verschijnen."
+        "answer": "Schrijf een verhaal, beantwoord een vraag of voeg een tip toe onder een gids. We lezen bijdragen voordat ze verschijnen."
       },
       "agent": {
         "question": "Kan ik mijn AI-assistent koppelen?",
@@ -395,11 +386,11 @@
         "answer": "Open \"Instellingen\" en kies onderaan \"Account verwijderen\"."
       },
       "apply": {
-        "answer": "Open de vacature en gebruik de knop om te solliciteren. Overgenomen vacatures gaan verder op de oorspronkelijke site. Op een vacature van een lid solliciteer je hier, met een gratis account.",
+        "answer": "Open de vacature en kies Solliciteren. Overgenomen vacatures gaan verder op de oorspronkelijke site, voor de andere heb je een gratis account nodig.",
         "question": "Hoe solliciteer ik op een baan?"
       },
       "deal": {
-        "answer": "Ja, leden kopen en verkopen hier voertuigen. De afspraak en de betaling zijn tussen jou en de ander, dus controleer eerst het voertuig en de papieren.",
+        "answer": "Ja. De afspraak en de betaling zijn tussen jou en de ander, dus controleer eerst het voertuig en de papieren.",
         "question": "Kan ik via het platform een voertuig kopen?"
       },
       "password": {
@@ -408,7 +399,7 @@
       },
       "phone": {
         "question": "Komt er een mobiele app?",
-        "answer": "Er is geen app in de appstores. Je kunt de site vanuit je browser aan je startscherm toevoegen, dan opent hij als een app."
+        "answer": "Niet in de appstores. Voeg de site vanuit je browser toe aan je startscherm, dan opent hij als een app."
       },
       "languages": {
         "question": "Welke talen ondersteunen jullie?",
@@ -421,14 +412,14 @@
     "authRequired": "Log in om feedback te geven",
     "categories": {
       "accessibility": "Toegankelijkheid",
-      "documentation": "Documentatie",
-      "functionality": "Functionaliteit",
-      "internationalization": "Internationalisering",
-      "mobile": "Mobiel",
+      "documentation": "Handleidingen",
+      "functionality": "Wat de site kan",
+      "internationalization": "Vertalingen",
+      "mobile": "Op de telefoon",
       "other": "Overig",
-      "performance": "Prestaties",
+      "performance": "Snelheid",
       "security": "Beveiliging",
-      "ui-ux": "UI/UX"
+      "ui-ux": "Uiterlijk en bediening"
     },
     "category": "Categorie",
     "description": "Beschrijving",
@@ -468,8 +459,6 @@
     "submitTitle": "Feedback geven",
     "successTitle": "Feedback verstuurd!",
     "tags": "Tags",
-    "tagsHelp": "Voeg passende tags toe om je feedback beter in te delen",
-    "tagsPlaceholder": "Tags toevoegen...",
     "title": "Titel",
     "titlePlaceholder": "Korte omschrijving van je feedback",
     "type": "Soort feedback",
@@ -613,8 +602,7 @@
         "failed": "Solliciteren mislukt",
         "loginRequired": "Je moet ingelogd zijn om te solliciteren"
       },
-      "resumeUrl": "Link naar cv (optioneel)",
-      "resumeUrlHint": "Geef een link naar je online cv of portfolio (Google Drive, Dropbox, eigen website, enz.)",
+      "resumeUrl": "Link naar cv",
       "submit": "Sollicitatie versturen",
       "title": "Solliciteren",
       "submitting": "Versturen...",
@@ -641,25 +629,19 @@
         "descriptionTags": "Omschrijving & tags",
         "duration": "Duur",
         "employmentType": "Dienstverband",
-        "frequency": "Frequentie",
+        "frequency": "Betaald",
         "location": "Locatie",
         "locationSalary": "Locatie & salaris",
-        "googleHint": "Als je dit invult, kan Google het tonen bij het zoeken naar vacatures.",
         "salaryAmount": "Salarisbedrag",
         "tags": "Tags",
-        "tagsHelp": "Voeg passende tags toe zodat anderen je vacature vinden",
         "title": "Functietitel",
         "accommodation": "Inclusief accommodatie",
         "descriptionCounter": "{{used}} / {{max}} tekens"
       },
       "new": "Vacature plaatsen",
       "placeholders": {
-        "category": "Kies categorie",
         "company": "bijv. Hotel Praag",
         "description": "Uitgebreide functieomschrijving, eisen en voordelen...",
-        "duration": "Kies duur",
-        "employmentType": "Kies dienstverband",
-        "frequency": "Kies frequentie",
         "location": "bijv. Praag, Tsjechië",
         "salary": "bijv. 1200",
         "tags": "Typ een tag en bevestig met Enter",
@@ -708,11 +690,11 @@
       "duration": "Duur"
     },
     "frequency": {
-      "daily": "Per dag",
-      "monthly": "Per maand",
-      "weekly": "Per week",
-      "yearly": "Per jaar",
-      "hourly": "Per uur"
+      "daily": "per dag",
+      "monthly": "per maand",
+      "weekly": "per week",
+      "yearly": "per jaar",
+      "hourly": "per uur"
     },
     "map": {
       "geoDenied": "Je locatie kon niet worden bepaald. Check de toestemmingen van je browser.",
@@ -941,7 +923,7 @@
     "offerSuccessDescription": "De verkoper krijgt een melding van je bod.",
     "offerError": "Bod plaatsen mislukt",
     "submitOffer": "Bod versturen",
-    "messagePlaceholder": "Voeg een bericht voor de verkoper toe (optioneel)",
+    "messagePlaceholder": "Voeg een bericht voor de verkoper toe",
     "filters": {
       "category": "Categorie",
       "condition": "Staat",
@@ -963,7 +945,7 @@
       "equipmentPlaceholder": "bijv. GPS, dakdrager, enz. (druk op Enter om toe te voegen)",
       "inspectionNotes": "Opmerkingen bij de keuring",
       "inspectionValidUntil": "Keuring geldig tot",
-      "listForSale": "Zet dit item te koop op de marktplaats",
+      "listForSale": "Verkopen op marktplaats",
       "locationN": "Locatie {{n}}",
       "locations": "Locaties",
       "make": "Merk",
@@ -973,7 +955,6 @@
       "model": "Model",
       "modelPlaceholder": "bijv. Camry",
       "photos": "Foto's",
-      "photosHint": "Je kunt tot 10 foto's uploaden. De bestanden worden geüpload als je het formulier verstuurt.",
       "price": "Prijs",
       "primaryLocation": "Hoofdlocatie",
       "searchLocation": "Zoek land of stad...",
@@ -987,12 +968,10 @@
       "priceRequired": "Voer een prijs hoger dan 0 in om het item te koop te zetten.",
       "saveError": "Advertentie opslaan mislukt.",
       "loadingGallery": "Galerij laden…",
-      "onlySave": "Alleen bewaren. Uitlenen kun je daarna instellen.",
       "whatNext": "Wat wil je ermee doen?",
-      "moreVehicle": "Meer over het voertuig (optioneel)",
+      "moreVehicle": "Meer over het voertuig",
       "onlySaveVehicle": "Alleen bewaren",
       "business": "Ik verkoop of verhuur als bedrijf",
-      "businessHint": "Bedrijven moeten dit volgens de wet melden. Laat het leeg als je een particulier bent.",
       "photosAndCategory": "Foto's en categorie",
       "priceAndPlace": "Prijs en plaats",
       "equipmentAndDescription": "Uitrusting en beschrijving",
@@ -1067,7 +1046,7 @@
       "suggest": "Andere prijs voorstellen",
       "description": "De koper kan je prijs accepteren of het bod aanpassen.",
       "price": "Jouw prijs",
-      "note": "Opmerking (optioneel)",
+      "note": "Opmerking",
       "send": "Versturen",
       "waiting": "Jouw voorstel: {{price}}. Wachten op de koper.",
       "fromSeller": "De verkoper stelt {{price}} voor",
@@ -1079,10 +1058,10 @@
     },
     "conditions": {
       "new": "Nieuw",
-      "excellent": "Uitstekend",
+      "excellent": "Als nieuw",
       "good": "Goed",
-      "fair": "Redelijk",
-      "poor": "Slecht"
+      "fair": "Versleten",
+      "poor": "Erg versleten"
     },
     "status": {
       "deleted": "Verwijderd"
@@ -1196,9 +1175,9 @@
     "displayName": "Weergavenaam",
     "displayNamePlaceholder": "Zo zien anderen je",
     "editProfile": "Profiel bewerken",
-    "experienceBeginner": "Beginner",
-    "experienceExpert": "Expert",
-    "experienceIntermediate": "Gevorderd",
+    "experienceBeginner": "Net begonnen",
+    "experienceExpert": "Reis veel",
+    "experienceIntermediate": "Paar reizen gedaan",
     "firstName": "Voornaam",
     "imageUploadFailed": "Afbeelding uploaden mislukt",
     "imageUploadSuccess": "Afbeelding geüpload",
@@ -1309,7 +1288,7 @@
     },
     "itinerary": {
       "location": "Locatie",
-      "note": "Notitie (optioneel)",
+      "note": "Notitie",
       "title": "Activiteit",
       "titlePlaceholder": "Titel van de activiteit",
       "date": "Datum"
@@ -1409,7 +1388,7 @@
       "titlePlaceholder": "bijv. Mijn avontuur in IJsland",
       "kind": "Wat schrijf je?",
       "language": "Taal",
-      "addLanguage": "Nog een taal toevoegen (niet verplicht)",
+      "addLanguage": "Nog een taal toevoegen",
       "removeLanguage": "Deze versie verwijderen",
       "approval": "Verschijnt na goedkeuring.",
       "editWarning": "Een gewijzigde tekst moet opnieuw worden goedgekeurd.",
@@ -1492,7 +1471,6 @@
     },
     "errorIcon": "Foutpictogram",
     "successIcon": "Succespictogram",
-    "warningIcon": "Waarschuwingspictogram",
     "brandLogo": "BackpackerPortal-logo",
     "languageSelector": "Taalkeuze",
     "userMenu": "Gebruikersmenu",
@@ -1689,7 +1667,7 @@
     "rate": "Hoe ging het met {{name}}?",
     "rateHint": "Je beoordeling is openbaar en helpt anderen kiezen.",
     "stars": "{{rating}} van 5 sterren",
-    "comment": "Opmerking (optioneel)",
+    "comment": "Opmerking",
     "send": "Beoordeling versturen",
     "title": "Beoordelingen van andere leden",
     "average": "{{rating}} ★ uit {{total}} beoordelingen"
@@ -1704,7 +1682,7 @@
     "block": "Blokkeren",
     "unblock": "Deblokkeren",
     "title": "{{name}} blokkeren?",
-    "confirm": "Jullie kunnen elkaar niet meer schrijven, geen biedingen doen en niet op elkaars vacatures reageren. De ander krijgt hier geen bericht van.",
+    "confirm": "Jullie kunnen elkaar niet meer schrijven en geen biedingen doen. De ander krijgt hier geen bericht van.",
     "blocked": "Je hebt dit lid geblokkeerd. Deblokkeer om weer te schrijven.",
     "list": "Geblokkeerde leden"
   },
@@ -1746,7 +1724,7 @@
     "forever": "Je account is geblokkeerd.",
     "until": "Je account is geblokkeerd tot {{date}}.",
     "reason": "Reden: {{reason}}",
-    "what": "Je kunt de site lezen, maar niets schrijven of publiceren. In de instellingen kun je je gegevens downloaden of je account verwijderen.",
+    "what": "Je kunt lezen, maar niet schrijven. In de instellingen kun je je gegevens downloaden of je account verwijderen.",
     "contact": "Schrijf ons",
     "hidden": "De beheerders hebben dit verborgen, dus het kan niet worden gepubliceerd. Schrijf ons."
   },

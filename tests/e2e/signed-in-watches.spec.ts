@@ -67,7 +67,7 @@ test("watches the marketplace and hears about a matching listing", async ({
 
   await page.goto("/me/watches");
   await expect(page.getByText("No saved searches yet")).toBeVisible();
-  await page.getByLabel("Name (optional)").fill("My van");
+  await page.getByLabel("Name").fill("My van");
   await page.getByLabel("Search words").fill(word);
   await page.getByLabel("Highest price").fill("5000");
   await page.getByLabel("City or country").fill("auckland");
@@ -201,7 +201,7 @@ test("a saved ride can be changed, paused and switched on again", async ({
     ).id as string;
 
   await page.goto("/me/watches");
-  await page.getByLabel("What are you looking for?").selectOption("ride");
+  await page.getByLabel("A ride", { exact: true }).check();
   await page.getByLabel("From", { exact: true }).fill(town.toUpperCase());
   await page.getByLabel("Not after").fill(day(5));
   await page.getByRole("button", { name: "Create alert" }).click();
@@ -236,7 +236,7 @@ test("a saved ride can be changed, paused and switched on again", async ({
   await page.getByRole("button", { name: /^Change/ }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("To", { exact: true }).fill("wellington");
-  await dialog.getByLabel("Name (optional)").fill("Going south");
+  await dialog.getByLabel("Name").fill("Going south");
   expect(await problems(page)).toEqual([]);
   await dialog.getByRole("button", { name: "Save" }).click();
   await expect(watch).toContainText("Going south");

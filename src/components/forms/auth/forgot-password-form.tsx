@@ -2,6 +2,7 @@ import { authService } from "@services/auth/auth-service";
 import { Button } from "@ui/button";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { useAppForm } from "@/components/forms/form-context";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthDescription, AuthTitle } from "./auth-heading";
@@ -112,12 +113,9 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
       </div>
 
       {error && (
-        <div
-          className="rounded-md border border-danger-line bg-danger-soft p-3"
-          role="alert"
-        >
-          <p className="text-danger text-sm">{error}</p>
-        </div>
+        <Notice role="alert" tone="danger">
+          {error}
+        </Notice>
       )}
 
       <form
@@ -132,6 +130,7 @@ const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
           {(field) => (
             <field.TextField
               autoComplete="email"
+              help="auth.email"
               label={t("auth.email")}
               name="email"
               placeholder={t("auth.emailPlaceholder")}

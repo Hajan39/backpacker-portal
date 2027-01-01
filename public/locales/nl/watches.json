@@ -13,7 +13,7 @@
     "place": "Stad of land",
     "submit": "Melding maken",
     "kind": "Wat zoek je?",
-    "name": "Naam (optioneel)",
+    "name": "Naam",
     "from": "Van",
     "to": "Naar",
     "dateFrom": "Niet voor",
@@ -22,7 +22,7 @@
   },
   "empty": {
     "title": "Nog geen opgeslagen zoekopdrachten",
-    "text": "Geef aan wat je zoekt: een busje tot een bepaalde prijs, een tent om te lenen, werk in Nieuw-Zeeland of een lift naar Auckland. Past er iets nieuws, dan krijg je een melding."
+    "text": "Geef aan wat je zoekt, zoals een busje of werk in Nieuw-Zeeland. We laten het weten als er iets nieuws past."
   },
   "list": {
     "lastFound": "Laatste match: {{date}}",

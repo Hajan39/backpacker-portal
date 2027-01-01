@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { MessageButton } from "@/components/meet/meet-ui";
 import { Button } from "@/components/ui/button";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
@@ -35,10 +36,7 @@ export function SimilarStories({ title, place, except }: SimilarStoriesProps) {
     return null;
   }
   return (
-    <section
-      aria-labelledby="similar-stories"
-      className="space-y-3 rounded-lg bg-info-soft p-3 text-sm"
-    >
+    <Notice aria-labelledby="similar-stories" className="space-y-3">
       <h2 className="font-medium text-info" id="similar-stories">
         {t("travelLogs.similar.title")}
       </h2>
@@ -92,6 +90,6 @@ export function SimilarStories({ title, place, except }: SimilarStoriesProps) {
       >
         {t("travelLogs.similar.different")}
       </Button>
-    </section>
+    </Notice>
   );
 }

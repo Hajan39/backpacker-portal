@@ -1,8 +1,8 @@
 import type { TFunction } from "i18next";
-import { CheckCircle2, Mail } from "lucide-react";
 import { type FormEvent, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DataNote } from "@/components/common/data-note";
+import { Notice } from "@/components/common/notice";
 import { FIELD_CLASS } from "@/components/jobs/job-filters";
 import { categoryLabel, perkLabel } from "@/components/jobs/labels";
 import { analyticsService } from "@/services/analytics/analytics-service";
@@ -69,16 +69,11 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
     status === "subscribed" || status === "confirm" || status === "already";
 
   return (
-    <section
-      aria-labelledby={`${id}-title`}
-      className="rounded-2xl border border-primary-line bg-primary-soft p-4 sm:p-5"
-      data-testid="job-alert"
-    >
+    <Notice aria-labelledby={`${id}-title`} data-testid="job-alert">
       <h2
-        className="flex items-center gap-2 font-semibold text-base text-foreground"
+        className="font-semibold text-base text-foreground"
         id={`${id}-title`}
       >
-        <Mail aria-hidden="true" className="size-5 text-primary" />
         {t("jobs.alert.title", "Email me jobs like these")}
       </h2>
       <p className="mt-1 break-words text-foreground text-sm">
@@ -98,8 +93,7 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
       )}
 
       {done ? (
-        <output className="mt-3 flex items-start gap-2 font-medium text-sm text-success">
-          <CheckCircle2 aria-hidden="true" className="size-5 shrink-0" />
+        <output className="mt-3 block font-medium text-sm text-success">
           {doneMessage(t, status)}
         </output>
       ) : (
@@ -150,6 +144,6 @@ export function JobAlertForm({ search }: { search: JobSearch }) {
           )}
         </DataNote>
       )}
-    </section>
+    </Notice>
   );
 }

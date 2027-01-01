@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { nextStep } from "./form-steps";
+import { chooseCategory, nextStep } from "./form-steps";
 import { CORS, mockSite } from "./smoke-helpers";
 import { signInMocked } from "./smoke-member";
 
@@ -40,8 +40,7 @@ test("a job that was not saved says so next to the button", async ({
   await expect(alert).toHaveText("Choose a category.");
   await expect(alert).toBeInViewport();
 
-  await page.getByLabel("Category").click();
-  await page.getByRole("option").first().click();
+  await chooseCategory(page, "Agriculture");
   await expect(alert).toHaveCount(0);
   await nextStep(page, "Location & Salary");
   await page.getByLabel("Location").first().fill("Nelson");

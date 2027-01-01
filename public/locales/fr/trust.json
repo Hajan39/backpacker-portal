@@ -11,7 +11,7 @@
       "spam": "Publicité ou messages répétés",
       "other": "Autre chose"
     },
-    "details": "Que s'est-il passé ? (facultatif)",
+    "details": "Que s'est-il passé ?",
     "privacy": "Seule la modération lit ton signalement. La personne concernée ne saura pas qui l'a envoyé.",
     "send": "Envoyer le signalement",
     "done": "Merci. La modération va regarder.",

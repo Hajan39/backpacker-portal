@@ -256,7 +256,7 @@ test("a report is written, read by a moderator and decided", async ({
   const dialog = page.getByRole("dialog");
   await dialog.getByText("Fraud or a demand for money").click();
   await dialog
-    .getByLabel("What happened? (optional)")
+    .getByLabel("What happened?")
     .fill("Asked for a deposit first.");
   expect(await problems(page)).toEqual([]);
   await dialog.getByRole("button", { name: "Send report" }).click();
