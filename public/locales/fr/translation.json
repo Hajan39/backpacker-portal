@@ -139,7 +139,6 @@
       "title": "Notifications"
     },
     "offline": "Pas de connexion internet",
-    "optional": "optionnel",
     "otherParty": "Autre partie",
     "rejecting": "Refus en cours...",
     "results": "Éléments affichés : {{count}}",
@@ -167,7 +166,8 @@
       "search": "Rechercher une devise...",
       "notFound": "Aucune devise trouvée",
       "select": "Choisir une devise"
-    }
+    },
+    "fieldHelp": "Aide"
   },
   "community": {
     "endOfList": "Tu as vu tous les voyageurs de la communauté",
@@ -421,14 +421,14 @@
     "authRequired": "Connecte-toi pour envoyer un retour",
     "categories": {
       "accessibility": "Accessibilité",
-      "documentation": "Documentation",
-      "functionality": "Fonctionnalités",
-      "internationalization": "Internationalisation",
-      "mobile": "Mobile",
+      "documentation": "Guides",
+      "functionality": "Fonctions du site",
+      "internationalization": "Traductions",
+      "mobile": "Sur téléphone",
       "other": "Autre",
-      "performance": "Performances",
+      "performance": "Vitesse",
       "security": "Sécurité",
-      "ui-ux": "UI/UX"
+      "ui-ux": "Apparence et usage"
     },
     "category": "Catégorie",
     "description": "Description",
@@ -468,8 +468,6 @@
     "submitTitle": "Envoyer un retour",
     "successTitle": "Retour envoyé !",
     "tags": "Tags",
-    "tagsHelp": "Ajoute des tags pertinents pour mieux classer ton retour",
-    "tagsPlaceholder": "Ajouter des tags...",
     "title": "Titre",
     "titlePlaceholder": "Résume ton retour en quelques mots",
     "type": "Type de retour",
@@ -613,8 +611,7 @@
         "failed": "Impossible d'envoyer la candidature",
         "loginRequired": "Connecte-toi pour postuler"
       },
-      "resumeUrl": "URL du CV (facultatif)",
-      "resumeUrlHint": "Indique un lien vers ton CV ou portfolio en ligne (Google Drive, Dropbox, site personnel, etc.)",
+      "resumeUrl": "URL du CV",
       "submit": "Envoyer ma candidature",
       "title": "Postuler",
       "submitting": "Envoi...",
@@ -641,25 +638,19 @@
         "descriptionTags": "Description et tags",
         "duration": "Durée",
         "employmentType": "Type de contrat",
-        "frequency": "Fréquence",
+        "frequency": "Payé",
         "location": "Lieu",
         "locationSalary": "Lieu et salaire",
-        "googleHint": "Si vous le remplissez, Google peut l’afficher dans sa recherche d’emploi.",
         "salaryAmount": "Montant du salaire",
         "tags": "Tags",
-        "tagsHelp": "Ajoute des tags pertinents pour aider les autres à trouver ton offre",
         "title": "Intitulé du poste",
         "accommodation": "Logement inclus",
         "descriptionCounter": "{{used}} / {{max}} caractères"
       },
       "new": "Créer une offre",
       "placeholders": {
-        "category": "Choisir une catégorie",
         "company": "ex. Hotel Prague",
         "description": "Description détaillée du poste, profil recherché et avantages...",
-        "duration": "Choisir la durée",
-        "employmentType": "Choisir le type de contrat",
-        "frequency": "Choisir la fréquence",
         "location": "ex. Prague, République tchèque",
         "salary": "ex. 1200",
         "tags": "Saisis un tag et valide avec Entrée",
@@ -708,11 +699,11 @@
       "duration": "Durée"
     },
     "frequency": {
-      "daily": "Par jour",
-      "monthly": "Par mois",
-      "weekly": "Par semaine",
-      "yearly": "Par an",
-      "hourly": "Par heure"
+      "daily": "par jour",
+      "monthly": "par mois",
+      "weekly": "par semaine",
+      "yearly": "par an",
+      "hourly": "par heure"
     },
     "map": {
       "geoDenied": "Impossible d'obtenir ta position. Vérifie les autorisations de ton navigateur.",
@@ -943,7 +934,7 @@
     "offerSuccessDescription": "Le vendeur sera averti de ton offre.",
     "offerError": "Impossible de créer l'offre",
     "submitOffer": "Envoyer l'offre",
-    "messagePlaceholder": "Ajoute un message pour le vendeur (facultatif)",
+    "messagePlaceholder": "Ajoute un message pour le vendeur",
     "filters": {
       "category": "Catégorie",
       "condition": "État",
@@ -965,7 +956,7 @@
       "equipmentPlaceholder": "ex. GPS, galerie de toit, etc. (Entrée pour ajouter)",
       "inspectionNotes": "Notes sur le contrôle technique",
       "inspectionValidUntil": "Contrôle technique valable jusqu'au",
-      "listForSale": "Mettre cet article en vente sur le marché",
+      "listForSale": "Vendre sur le marché",
       "locationN": "Lieu {{n}}",
       "locations": "Lieux",
       "make": "Marque",
@@ -975,7 +966,6 @@
       "model": "Modèle",
       "modelPlaceholder": "ex. Camry",
       "photos": "Photos",
-      "photosHint": "Tu peux ajouter jusqu'à 10 photos. Les fichiers seront importés à l'envoi du formulaire.",
       "price": "Prix",
       "primaryLocation": "Lieu principal",
       "searchLocation": "Rechercher un pays ou une ville...",
@@ -989,12 +979,10 @@
       "priceRequired": "Saisis un prix supérieur à 0 pour mettre l'article en vente.",
       "saveError": "Impossible d'enregistrer l'annonce.",
       "loadingGallery": "Chargement de la galerie…",
-      "onlySave": "Seulement l’enregistrer. Tu pourras régler le prêt ensuite.",
       "whatNext": "Que veux-tu en faire ?",
-      "moreVehicle": "Plus de détails sur le véhicule (facultatif)",
+      "moreVehicle": "Plus de détails sur le véhicule",
       "onlySaveVehicle": "Seulement l’enregistrer",
       "business": "Je vends ou prête à titre professionnel",
-      "businessHint": "La loi demande aux professionnels de l'indiquer. Laisse vide si tu es un particulier.",
       "photosAndCategory": "Photos et catégorie",
       "priceAndPlace": "Prix et lieu",
       "equipmentAndDescription": "Équipement et description",
@@ -1069,7 +1057,7 @@
       "suggest": "Proposer un autre prix",
       "description": "L'acheteur peut accepter ton prix ou modifier son offre.",
       "price": "Ton prix",
-      "note": "Note (facultatif)",
+      "note": "Note",
       "send": "Envoyer",
       "waiting": "Ta proposition : {{price}}. En attente de l'acheteur.",
       "fromSeller": "Le vendeur propose {{price}}",
@@ -1081,10 +1069,10 @@
     },
     "conditions": {
       "new": "Neuf",
-      "excellent": "Excellent",
+      "excellent": "Comme neuf",
       "good": "Bon",
-      "fair": "Correct",
-      "poor": "Mauvais"
+      "fair": "Usé",
+      "poor": "Très usé"
     },
     "status": {
       "deleted": "Supprimée"
@@ -1198,9 +1186,9 @@
     "displayName": "Nom affiché",
     "displayNamePlaceholder": "Comment les autres te verront",
     "editProfile": "Modifier le profil",
-    "experienceBeginner": "Débutant",
-    "experienceExpert": "Expert",
-    "experienceIntermediate": "Intermédiaire",
+    "experienceBeginner": "Je débute",
+    "experienceExpert": "Je voyage beaucoup",
+    "experienceIntermediate": "Quelques voyages",
     "firstName": "Prénom",
     "imageUploadFailed": "Impossible d'importer l'image",
     "imageUploadSuccess": "Image importée",
@@ -1311,7 +1299,7 @@
     },
     "itinerary": {
       "location": "Lieu",
-      "note": "Note (facultatif)",
+      "note": "Note",
       "title": "Activité",
       "titlePlaceholder": "Titre de l'activité",
       "date": "Date"
@@ -1411,7 +1399,7 @@
       "titlePlaceholder": "ex. Mon aventure en Islande",
       "kind": "Qu’écrivez-vous ?",
       "language": "Langue",
-      "addLanguage": "Ajouter une autre langue (facultatif)",
+      "addLanguage": "Ajouter une autre langue",
       "removeLanguage": "Retirer cette version",
       "approval": "Publié après validation.",
       "editWarning": "Un texte modifié doit être validé à nouveau.",
@@ -1494,7 +1482,6 @@
     },
     "errorIcon": "Icône d'erreur",
     "successIcon": "Icône de réussite",
-    "warningIcon": "Icône d'avertissement",
     "brandLogo": "Logo BackpackerPortal",
     "languageSelector": "Sélecteur de langue",
     "userMenu": "Menu utilisateur",
@@ -1691,7 +1678,7 @@
     "rate": "Comment ça s’est passé avec {{name}} ?",
     "rateHint": "Ta note est publique et aide les autres à décider.",
     "stars": "{{rating}} étoiles sur 5",
-    "comment": "Commentaire (facultatif)",
+    "comment": "Commentaire",
     "send": "Envoyer la note",
     "title": "Avis des autres membres",
     "average": "{{rating}} ★ sur {{total}} avis"

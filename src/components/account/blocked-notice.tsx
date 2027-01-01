@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Ban } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useUser } from "@/contexts/user/user-context";
@@ -27,8 +26,7 @@ export function BlockedNotice() {
       className="border-danger border-b bg-danger-soft px-4 py-3 text-danger"
       data-testid="blocked-notice"
     >
-      <div className="mx-auto flex max-w-5xl gap-3">
-        <Ban aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
+      <div className="mx-auto max-w-5xl">
         <div className="wrap-anywhere min-w-0 text-sm">
           <p className="font-semibold">
             {block.until

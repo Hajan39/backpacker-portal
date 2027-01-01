@@ -3,9 +3,9 @@ import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Notice } from "@/components/common/notice";
 import { PageLayout } from "@/components/common/page-layout";
 import {
-  Choice,
   fieldClass,
   labelClass,
   MonthSelect,
@@ -13,6 +13,7 @@ import {
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Choice } from "@/components/ui/choice";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { useAuth } from "@/contexts/auth/auth-context";
@@ -44,7 +45,10 @@ const NEW_EMPLOYER: EmployerChoice = {
   country: "",
   kind: "",
 };
-const SCORES = [1, 2, 3, 4, 5].map((n): [number, string] => [n, String(n)]);
+const SCORES = [1, 2, 3, 4, 5].map((value) => ({
+  value,
+  label: String(value),
+}));
 
 const toDraft = (review: OwnReview): ReviewDraft => ({
   from: review.worked_from.slice(0, 7),
@@ -80,7 +84,12 @@ function EmployerFields({
   return (
     <>
       <div>
-        <Label className="mb-1 leading-5" htmlFor="review-name" required>
+        <Label
+          className="mb-1 leading-5"
+          help="employer.name"
+          htmlFor="review-name"
+          required
+        >
           {t("form.name")}
         </Label>
         <input
@@ -123,7 +132,12 @@ function EmployerFields({
         )}
       </div>
       <div>
-        <Label className="mb-1 leading-5" htmlFor="review-town" required>
+        <Label
+          className="mb-1 leading-5"
+          help="employer.town"
+          htmlFor="review-town"
+          required
+        >
           {t("form.town")}
         </Label>
         <input
@@ -137,7 +151,12 @@ function EmployerFields({
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <Label className="mb-1 leading-5" htmlFor="review-country" required>
+          <Label
+            className="mb-1 leading-5"
+            help="common.country"
+            htmlFor="review-country"
+            required
+          >
             {t("list.country")}
           </Label>
           <NativeSelect
@@ -154,25 +173,19 @@ function EmployerFields({
             ))}
           </NativeSelect>
         </div>
-        <div>
-          <Label className="mb-1 leading-5" htmlFor="review-kind" required>
-            {t("list.kind")}
-          </Label>
-          <NativeSelect
-            id="review-kind"
-            onChange={(e) => onChange({ ...employer, kind: e.target.value })}
-            required
-            value={employer.kind}
-          >
-            <option value="">{t("form.choose")}</option>
-            {EMPLOYER_KINDS.map((kind) => (
-              <option key={kind} value={kind}>
-                {t(`kinds.${kind}`)}
-              </option>
-            ))}
-          </NativeSelect>
-        </div>
       </div>
+      <Choice
+        help="employer.kind"
+        label={t("list.kind")}
+        name="kind"
+        onChange={(kind) => onChange({ ...employer, kind })}
+        options={EMPLOYER_KINDS.map((value) => ({
+          value,
+          label: t(`kinds.${value}`),
+        }))}
+        required
+        value={employer.kind as (typeof EMPLOYER_KINDS)[number]}
+      />
     </>
   );
 }
@@ -260,12 +273,14 @@ function ReviewForm({
           <>
             <div className="grid gap-4 sm:grid-cols-2">
               <MonthSelect
+                help="employer.from"
                 id="review-from"
                 legend={t("form.from")}
                 onChange={(from) => set({ from })}
                 value={draft.from}
               />
               <MonthSelect
+                help="employer.to"
                 id="review-to"
                 legend={t("form.to")}
                 onChange={(to) => set({ to })}
@@ -273,7 +288,12 @@ function ReviewForm({
               />
             </div>
             <div>
-              <Label className="mb-1 leading-5" htmlFor="review-role" required>
+              <Label
+                className="mb-1 leading-5"
+                help="employer.role"
+                htmlFor="review-role"
+                required
+              >
                 {t("form.role")}
               </Label>
               <input
@@ -285,11 +305,9 @@ function ReviewForm({
                 value={draft.role}
               />
             </div>
-            <p className="text-muted-foreground text-sm">
-              {t("form.ratingHint")}
-            </p>
             <Choice
-              legend={t("ratings.pay")}
+              help="employer.pay"
+              label={t("ratings.pay")}
               name="pay"
               onChange={(ratingPay) => set({ ratingPay })}
               options={SCORES}
@@ -297,7 +315,8 @@ function ReviewForm({
               value={draft.ratingPay}
             />
             <Choice
-              legend={t("ratings.conditions")}
+              help="employer.conditions"
+              label={t("ratings.conditions")}
               name="conditions"
               onChange={(ratingConditions) => set({ ratingConditions })}
               options={SCORES}
@@ -305,25 +324,35 @@ function ReviewForm({
               value={draft.ratingConditions}
             />
             <Choice
-              legend={t("ratings.accommodation")}
+              help="employer.accommodation"
+              label={t("ratings.accommodation")}
               name="accommodation"
               onChange={(ratingAccommodation) => set({ ratingAccommodation })}
-              options={[[0, t("form.noAccommodation")], ...SCORES]}
+              options={[
+                { value: 0, label: t("form.noAccommodation") },
+                ...SCORES,
+              ]}
               value={draft.ratingAccommodation}
             />
             <Choice
-              legend={t("ratings.wouldReturn")}
+              help="employer.return"
+              label={t("ratings.wouldReturn")}
               name="return"
               onChange={(wouldReturn) => set({ wouldReturn })}
               options={[
-                [true, t("ratings.yes")],
-                [false, t("ratings.no")],
+                { value: true, label: t("ratings.yes") },
+                { value: false, label: t("ratings.no") },
               ]}
               required
               value={draft.wouldReturn}
             />
             <div>
-              <Label className="mb-1 leading-5" htmlFor="review-text" required>
+              <Label
+                className="mb-1 leading-5"
+                help="employer.text"
+                htmlFor="review-text"
+                required
+              >
                 {t("form.text")}
               </Label>
               <textarea
@@ -442,7 +471,7 @@ const ReviewPage: React.FC = () => {
       title={review ? t("form.editTitle") : t("list.write")}
     >
       <SEOHead description={t("form.guide1")} noIndex title={t("list.write")} />
-      <div className="mb-4 rounded-2xl border border-warning-line bg-warning-soft p-4 text-foreground text-sm">
+      <Notice className="mb-4" tone="warning">
         <h2 className="font-semibold">{t("form.guideTitle")}</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>{t("form.guide1")}</li>
@@ -451,7 +480,7 @@ const ReviewPage: React.FC = () => {
           <li>{t("form.guide4")}</li>
           <li>{t("form.guide5")}</li>
         </ul>
-      </div>
+      </Notice>
       {renderForm()}
     </PageLayout>
   );

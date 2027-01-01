@@ -2,9 +2,10 @@ import { authService } from "@services/auth/auth-service";
 import type { Session } from "@supabase/supabase-js";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui/button";
-import { CheckCircle, Eye, EyeOff, KeyRound, Loader2 } from "lucide-react";
+import { CheckCircle, Eye, EyeOff, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { getAuthErrorMessage } from "@/components/forms/auth/auth-error-messages";
 import {
   MIN_PASSWORD_LENGTH,
@@ -200,9 +201,6 @@ const ResetPasswordPage: React.FC = () => {
       />
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft">
-            <KeyRound className="h-6 w-6 text-accent" />
-          </div>
           <h1 className="font-semibold text-2xl text-foreground">
             {t("auth.setNewPassword", "Set New Password")}
           </h1>
@@ -212,17 +210,19 @@ const ResetPasswordPage: React.FC = () => {
         </div>
 
         {error && (
-          <div
-            className="rounded-md border border-danger-line bg-danger-soft p-3"
-            role="alert"
-          >
-            <p className="text-danger text-sm">{error}</p>
-          </div>
+          <Notice role="alert" tone="danger">
+            {error}
+          </Notice>
         )}
 
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
-            <Label className="mb-1 leading-5" htmlFor="password" required>
+            <Label
+              className="mb-1 leading-5"
+              help="auth.newPassword"
+              htmlFor="password"
+              required
+            >
               {t("auth.newPassword", "New Password")}
             </Label>
             <div className="relative">
@@ -265,6 +265,7 @@ const ResetPasswordPage: React.FC = () => {
           <div>
             <Label
               className="mb-1 leading-5"
+              help="auth.confirm"
               htmlFor="confirmPassword"
               required
             >
@@ -284,7 +285,7 @@ const ResetPasswordPage: React.FC = () => {
 
           {factor && (
             <div className="space-y-1">
-              <Label htmlFor="second-step" required>
+              <Label help="auth.secondStep" htmlFor="second-step" required>
                 {t("auth.secondStepCode")}
               </Label>
               <Input

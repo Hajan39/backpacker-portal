@@ -94,5 +94,11 @@
     "guests": "Vul 1 tot 8 personen in."
   },
   "signIn": "Inloggen",
-  "loadError": "Laden is niet gelukt."
+  "loadError": "Laden is niet gelukt.",
+  "steps": {
+    "offer": "Wat je aanbiedt",
+    "about": "Beschrijving en plaats",
+    "help": "De hulp",
+    "when": "Wanneer"
+  }
 }

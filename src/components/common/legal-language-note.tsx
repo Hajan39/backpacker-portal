@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 
 /** The legal texts exist in these languages; elsewhere people get English. */
 const LANGUAGES = {
@@ -13,12 +14,13 @@ export function useLegalLanguage(document: keyof typeof LANGUAGES) {
     /** For the `lang` attribute, so that screen readers read it properly. */
     lang: own ? undefined : "en",
     note: own ? null : (
-      <p
-        className="mx-auto mb-8 max-w-4xl rounded-lg border border-warning-line bg-warning-soft p-4 text-warning"
+      <Notice
+        className="mx-auto mb-8 max-w-4xl"
         lang={i18n.language}
+        tone="warning"
       >
         {t("footer.legal.inEnglish", "This document is shown in English.")}
-      </p>
+      </Notice>
     ),
   };
 }

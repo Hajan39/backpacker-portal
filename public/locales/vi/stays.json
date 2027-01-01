@@ -33,7 +33,7 @@
     "transport": "Đưa đón"
   },
   "form": {
-    "kind": "Đổi lấy gì",
+    "kind": "Chi phí",
     "place": "Chỗ ngủ",
     "title": "Tiêu đề",
     "town": "Thành phố",
@@ -94,5 +94,11 @@
     "guests": "Nhập từ 1 đến 8 người."
   },
   "signIn": "Đăng nhập",
-  "loadError": "Không tải được."
+  "loadError": "Không tải được.",
+  "steps": {
+    "offer": "Bạn có gì",
+    "about": "Mô tả và nơi ở",
+    "help": "Giúp việc",
+    "when": "Khi nào"
+  }
 }

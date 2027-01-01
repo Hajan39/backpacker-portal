@@ -94,5 +94,11 @@
     "guests": "Indiquez de 1 à 8 personnes."
   },
   "signIn": "Se connecter",
-  "loadError": "Le chargement a échoué."
+  "loadError": "Le chargement a échoué.",
+  "steps": {
+    "offer": "Votre offre",
+    "about": "Description et lieu",
+    "help": "L'aide",
+    "when": "Quand"
+  }
 }

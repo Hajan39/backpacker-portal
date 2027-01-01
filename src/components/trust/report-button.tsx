@@ -5,6 +5,7 @@ import { Flag } from "lucide-react";
 import { type FormEvent, Suspense, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { Choice } from "@/components/ui/choice";
 import {
   Dialog,
   DialogContent,
@@ -12,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { RequiredMark } from "@/components/ui/label";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   REPORT_REASONS,
@@ -48,36 +49,26 @@ function ReportForm({ type, id }: Target) {
   const limited = (send.error as { code?: string } | null)?.code === "PT429";
   return (
     <form className="space-y-4" onSubmit={submit}>
-      <fieldset>
-        <legend className="mb-1 font-medium text-foreground text-sm">
-          {t("report.reason")}
-          <RequiredMark />
-        </legend>
-        {REPORT_REASONS.map((value) => (
-          <label
-            className="flex min-h-11 cursor-pointer items-center gap-3 text-foreground"
-            key={value}
-          >
-            <input
-              checked={reason === value}
-              className="size-5 shrink-0 accent-primary"
-              name="reason"
-              onChange={() => setReason(value)}
-              required
-              type="radio"
-              value={value}
-            />
-            {t(`report.reasons.${value}`)}
-          </label>
-        ))}
-      </fieldset>
+      <Choice
+        help="report.reason"
+        label={t("report.reason")}
+        name="reason"
+        onChange={setReason}
+        options={REPORT_REASONS.map((value) => ({
+          value,
+          label: t(`report.reasons.${value}`),
+        }))}
+        required
+        value={reason}
+      />
       <div>
-        <label
-          className="mb-1 block font-medium text-foreground text-sm"
+        <Label
+          className="mb-1 leading-5"
+          help="report.details"
           htmlFor={detailsId}
         >
           {t("report.details")}
-        </label>
+        </Label>
         <Textarea
           id={detailsId}
           maxLength={1000}

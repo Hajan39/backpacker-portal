@@ -1,0 +1,272 @@
+{
+  "common": {
+    "country": "V jaké zemi to je.",
+    "currency": "V jaké měně je částka."
+  },
+  "auth": {
+    "email": "E-mail, se kterým se přihlašujete. Ostatní ho neuvidí.",
+    "password": "Heslo k vašemu účtu. Když ho nevíte, nechte si poslat kód.",
+    "newPassword": "Vymyslete heslo, které nepoužíváte jinde.",
+    "confirm": "Napište stejné heslo ještě jednou.",
+    "code": "Číslice z e-mailu, který jsme vám poslali.",
+    "secondStep": "Šest číslic z ověřovací aplikace v telefonu."
+  },
+  "contact": {
+    "name": "Jak vás máme oslovit.",
+    "email": "Sem vám odpovíme.",
+    "subject": "Pár slov o tom, co řešíte.",
+    "message": "Co potřebujete. U chyby napište, na které stránce se stala."
+  },
+  "job": {
+    "title": "Koho hledáte, třeba recepční nebo sběrač jahod.",
+    "company": "Kdo zaměstnává. Název uvidí každý.",
+    "category": "Obor, pod kterým lidé nabídku najdou.",
+    "duration": "Na jak dlouho člověka hledáte.",
+    "employmentType": "Částečný úvazek je méně hodin než celý pracovní týden.",
+    "location": "Město a země, kde se pracuje.",
+    "salary": "Jen číslo, bez mezer a měny.",
+    "frequency": "Za jak dlouhou práci se tolik platí.",
+    "accommodation": "Zaškrtněte, když k práci patří i bydlení.",
+    "description": "Co se dělá, kdy, co je potřeba umět a jak se přihlásit.",
+    "tags": "Slova, podle kterých nabídku lidé najdou. Každé zvlášť potvrďte.",
+    "coverLetter": "Kdo jste, co umíte a kdy můžete nastoupit.",
+    "resume": "Odkaz na životopis na internetu. Musí jít otevřít bez hesla."
+  },
+  "listing": {
+    "photos": "Až 10 fotek. První se ukáže v seznamu.",
+    "category": "Kam věc patří. U vozidla se doptáme na značku, rok a kilometry.",
+    "title": "Co to je, nejlépe i se značkou a velikostí.",
+    "condition": "Nové je nepoužité, dobrý stav má běžné stopy, opotřebené je vidět na první pohled.",
+    "description": "Velikost, stáří, vady a co je v ceně.",
+    "make": "Výrobce, třeba Toyota.",
+    "model": "Model a verze, třeba Hiace 2.5.",
+    "year": "Rok výroby z technického průkazu.",
+    "mileage": "Kolik ukazuje tachometr, v kilometrech.",
+    "equipment": "Co s vozem zůstane, třeba postel nebo vařič. Každou věc zvlášť potvrďte.",
+    "inspectionUntil": "Den, do kdy platí technická kontrola.",
+    "inspectionNotes": "Co kontrola našla a co už je opravené.",
+    "vin": "17 znaků z technického průkazu.",
+    "location": "Kde si věc jde prohlédnout. Stačí město.",
+    "whatNext": "Prodej dá inzerát na tržiště. Uložená věc zůstane jen u vás a půjčování nastavíte potom.",
+    "price": "Za kolik to dáte.",
+    "business": "Podnikatel to musí ze zákona uvést. Soukromá osoba nechá prázdné."
+  },
+  "offer": {
+    "price": "Kolik za to dáte. Prodávající může přijmout, odmítnout nebo navrhnout jinou cenu.",
+    "message": "Třeba kdy si věc vyzvednete.",
+    "counterPrice": "Cena, za kterou to dáte.",
+    "counterNote": "Třeba proč tolik nebo kdy se můžete sejít."
+  },
+  "stay": {
+    "kind": "Zdarma je jen nocleh. Za pomoc znamená pár hodin práce týdně.",
+    "place": "Co hostovi nabízíte na spaní.",
+    "guests": "Kolik lidí u vás může spát najednou.",
+    "perks": "Co host dostane bez placení navíc.",
+    "title": "Co nabízíte a kde, třeba Pokoj na farmě u moře.",
+    "town": "Jen město. Adresu pošlete až ve zprávě.",
+    "description": "Jak to u vás vypadá, kdo tam bydlí a co je potřeba vědět.",
+    "photos": "První se ukáže v seznamu. Nefoťte číslo domu ani název ulice.",
+    "tasks": "Co přesně má host dělat, třeba krmit zvířata.",
+    "hours": "Nejvýš 30 hodin. Když potřebujete víc, vložte nabídku práce.",
+    "days": "Kolik dní v týdnu host pomáhá.",
+    "pay": "Kapesné kromě ubytování. Když žádné není, nechte prázdné.",
+    "from": "Od kdy je místo volné. Když hned, nechte prázdné.",
+    "to": "Do kdy je místo volné. Když na tom nezáleží, nechte prázdné.",
+    "minNights": "Nejkratší pobyt, který berete.",
+    "maxNights": "Nejdelší pobyt, který berete."
+  },
+  "spot": {
+    "position": "Vyplní se samo, když klepnete do mapy.",
+    "kind": "Vyberte, k čemu se místo hodí nejvíc.",
+    "name": "Jak místo lidé poznají, třeba Louka u Labe.",
+    "note": "Jak se tam dostat, kolik je tam prostoru a na co dát pozor.",
+    "access": "Odkud víte, že se tam smí zůstat.",
+    "price": "Jestli se za místo platí."
+  },
+  "trip": {
+    "title": "Jak si cestu pojmenujete.",
+    "start": "Den odjezdu. Když ho ještě nevíte, nechte prázdné.",
+    "end": "Den návratu. Když ho ještě nevíte, nechte prázdné.",
+    "notes": "Co chcete mít po ruce. Uvidí to i lidé, se kterými plán sdílíte.",
+    "destinations": "Města nebo země, kam jedete. Každé místo zvlášť potvrďte.",
+    "stop": "Co budete dělat, kdy a kde. Povinný je jen název.",
+    "visibility": "Kdo plán uvidí.",
+    "participants": "Kdo jede s vámi. Hledejte podle jména na tomto webu.",
+    "stopTitle": "Co budete dělat, třeba výstup na Triglav.",
+    "stopDate": "Který den.",
+    "stopPlace": "Město nebo místo, kde to je.",
+    "stopLink": "Třeba rezervace nebo web místa.",
+    "stopCost": "Kolik to asi bude stát.",
+    "stopNote": "Co nezapomenout, třeba čas nebo vstupné.",
+    "contactName": "Komu dát vědět, kdyby se něco stalo.",
+    "contactPhone": "I s předvolbou země, třeba +420.",
+    "contactNote": "Třeba kdo to je a jak s ním mluvit.",
+    "linkKind": "Ke čtení stačí odkaz. Kdo se chce přidat, musí se přihlásit.",
+    "linkDays": "Za jak dlouho odkaz přestane fungovat.",
+    "role": "Kdo čte, nic nezmění. Kdo upravuje, může měnit zastávky.",
+    "total": "Kolik bude stát cesta pro všechny dohromady.",
+    "perPerson": "Kolik vyjde na jednoho člověka.",
+    "split": "Jak si náklady rozdělíte.",
+    "deposit": "Kolik každý zaplatí předem.",
+    "depositDue": "Do kterého dne zálohu poslat.",
+    "sharedCosts": "Třeba auto, benzin a ubytování.",
+    "ownCosts": "Třeba jídlo, letenky a pojištění.",
+    "settling": "Kdo, kdy a jak pošle peníze. Vidí to jen lidé v plánu.",
+    "budgetNote": "Na čem jste se ještě domluvili.",
+    "inLinks": "Kdo má odkaz, uvidí všechno kromě toho, jak se vyrovnáte."
+  },
+  "ride": {
+    "from": "Město, odkud vyjíždíte.",
+    "to": "Město, kam jedete.",
+    "country": "Země, kde jízda začíná.",
+    "date": "Kdy vyjíždíte, nejvýš rok dopředu.",
+    "time": "Místní čas v místě odjezdu.",
+    "seats": "Kolik lidí můžete vzít.",
+    "contribution": "Kolik dá každý na palivo. Jen podíl na nákladech, ne výdělek. Platíte si mezi sebou.",
+    "note": "Třeba kolik zavazadel se vejde. Nepište, kde přesně spíte.",
+    "askSeats": "Kolik míst potřebujete.",
+    "askMessage": "Kde chcete nastoupit a kolik máte zavazadel."
+  },
+  "nearby": {
+    "town": "Město, kde budete.",
+    "from": "Den příjezdu.",
+    "to": "Den odjezdu.",
+    "note": "Co chcete podniknout. Nepište adresu ani název hostelu."
+  },
+  "question": {
+    "title": "Zeptejte se jednou větou.",
+    "country": "Které země se to týká.",
+    "place": "Když na místě záleží.",
+    "body": "Co už víte a co jste zkusili.",
+    "context": "Třeba tři měsíce od května, autem.",
+    "tags": "Nejvýš pět slov, oddělte je čárkou.",
+    "answer": "Co víte z vlastní zkušenosti.",
+    "comment": "Krátké doplnění nebo upřesnění.",
+    "log": "Váš příběh, ve kterém je víc."
+  },
+  "experience": {
+    "section": "Kam to ve vašich zkušenostech patří.",
+    "title": "Třeba sběr kiwi nebo barista.",
+    "country": "Kde to bylo.",
+    "year": "Jen rok, třeba 2025.",
+    "details": "Co jste dělali a co jste se naučili."
+  },
+  "employer": {
+    "name": "Název, pod kterým firma nabízí práci.",
+    "town": "Město, kde se pracuje.",
+    "kind": "O jaký podnik jde.",
+    "from": "Kdy jste nastoupili.",
+    "to": "Kdy jste skončili.",
+    "role": "Co jste tam dělali.",
+    "pay": "1 je velmi špatné, 5 velmi dobré.",
+    "conditions": "Pracovní doba, zacházení a bezpečnost. 1 je velmi špatné, 5 velmi dobré.",
+    "accommodation": "1 je velmi špatné, 5 velmi dobré.",
+    "return": "Kdyby vám tu práci nabídli znovu.",
+    "text": "Co bylo dobré, co špatné a co by měl vědět další. Bez jmen soukromých osob.",
+    "position": "Co ve firmě děláte.",
+    "registerUrl": "Stránka firmy v obchodním nebo živnostenském rejstříku.",
+    "website": "Celá adresa, začíná https://.",
+    "note": "Třeba e-mail z webu firmy. Neposílejte doklady ani jejich kopie."
+  },
+  "rental": {
+    "price": "Kolik stojí jeden den. 0 znamená zdarma.",
+    "deposit": "Kolik dostanete na ruku a pak vrátíte. My kauci nevybíráme.",
+    "min": "Na kolik dní nejméně věc půjčíte.",
+    "max": "Na kolik dní nejvýš věc půjčíte.",
+    "from": "Od kdy jde půjčit. Když hned, nechte prázdné.",
+    "to": "Do kdy jde půjčit. Když na tom nezáleží, nechte prázdné.",
+    "conditions": "Co k věci patří a jak s ní zacházet. Vidí to všichni, nepište adresu ani telefon.",
+    "first": "Den, kdy si věc vyzvednete.",
+    "last": "Den, kdy ji vrátíte.",
+    "message": "Na co věc potřebujete. Nepište, kde přesně bydlíte.",
+    "handover": "Kde a kdy se sejdete. Uvidí to jen zájemce, až žádost schválíte."
+  },
+  "watch": {
+    "kind": "Podle toho se změní políčka níže.",
+    "name": "Jak si hlídání pojmenujete. Prázdné pojmenujeme za vás.",
+    "search": "Slova, která mají být v inzerátu.",
+    "category": "Jen z této kategorie, nebo ze všech.",
+    "price": "Cena od a do. Stačí vyplnit jednu.",
+    "currency": "Najdou se jen inzeráty s cenou ve stejné měně.",
+    "place": "Město, kde hledáte.",
+    "country": "Země, kde hledáte.",
+    "to": "Město, kam chcete dojet.",
+    "dates": "Dny, kdy můžete jet."
+  },
+  "report": {
+    "reason": "Vyberte, co sedí nejvíc.",
+    "details": "Co se stalo, pomůže nám to rozhodnout."
+  },
+  "feedback": {
+    "type": "O co jde: něco nefunguje, něco chybí, nebo se ptáte.",
+    "category": "Čeho se to týká.",
+    "priority": "Jak moc vám to vadí. Kritická znamená, že web nejde používat.",
+    "title": "Jedna věta, o co jde.",
+    "description": "U chyby napište, na které stránce a po čem nastala."
+  },
+  "story": {
+    "kind": "Příběh je o vaší cestě, článek radí ostatním.",
+    "language": "V jakém jazyce text píšete.",
+    "title": "O čem text je a kde se odehrává.",
+    "text": "Co jste zažili nebo zjistili. Tlačítky přidáte nadpis, seznam a odkaz.",
+    "location": "Město nebo země, o které píšete.",
+    "photos": "Jen fotky, které smíte zveřejnit."
+  },
+  "profile": {
+    "displayName": "Jméno nebo přezdívka, kterou uvidí ostatní.",
+    "firstName": "Ukáže se, když nevyplníte zobrazované jméno.",
+    "lastName": "Vyplnit ho nemusíte.",
+    "bio": "Pár vět o tom, kdo jste a jak cestujete.",
+    "makeProfilePublic": "Bez zaškrtnutí váš profil nikdo jiný neotevře.",
+    "location": "Kde teď jste. Stačí město.",
+    "nationality": "Odkud jste.",
+    "dateOfBirth": "Vidíte ho jen vy.",
+    "travelExperience": "Kolik už toho máte procestováno.",
+    "languages": "Jazyky, kterými se domluvíte. Každý zvlášť potvrďte.",
+    "interests": "Co rádi děláte. Každou věc zvlášť potvrďte.",
+    "website": "Celá adresa, začíná https://.",
+    "link": "Jméno účtu nebo celá adresa.",
+    "showLinks": "Odkazy se ukážou pod každým vaším článkem."
+  },
+  "contract": {
+    "name": "Celé jméno jako v dokladu.",
+    "address": "Trvalá adresa.",
+    "contact": "Kde se dá ten člověk zastihnout.",
+    "make": "Výrobce podle dokladů k vozu.",
+    "model": "Model podle dokladů k vozu.",
+    "year": "Rok výroby podle dokladů k vozu.",
+    "registration": "Značka, kterou má vůz teď.",
+    "vin": "17 znaků z dokladů. Porovnejte je s číslem na voze.",
+    "odometer": "Číslo při předání.",
+    "price": "Částka, na které jste se dohodli.",
+    "currency": "Třeba CZK, EUR nebo NZD.",
+    "date": "Den, kdy si vůz předáte.",
+    "time": "V kolik si vůz předáte.",
+    "defects": "Všechno, o čem prodávající ví.",
+    "included": "Třeba klíče, kola navíc, vybavení na spaní."
+  },
+  "budget": {
+    "country": "Kde budete pracovat. Podle ní se změní měna i mzda.",
+    "region": "Mzda se v každé části země liší.",
+    "weeks": "Kolik týdnů budete vydělávat.",
+    "hours": "Kolik hodin týdně budete pracovat.",
+    "wage": "Hodinová mzda před zdaněním.",
+    "accommodation": "Kolik dáte týdně za bydlení.",
+    "food": "Kolik dáte týdně za jídlo.",
+    "transport": "Kolik dáte týdně za dopravu.",
+    "other": "Telefon, zábava a ostatní, za týden.",
+    "visa": "Kolik stojí vízum, jednou za cestu.",
+    "flight": "Letenka tam i zpátky.",
+    "insurance": "Pojištění na celou dobu."
+  },
+  "checklist": {
+    "country": "Kam jedete.",
+    "date": "Podle něj spočítáme, co je potřeba kdy zařídit."
+  },
+  "boost": {
+    "code": "Když kód máte, napište ho a potvrďte. Jinak nechte prázdné."
+  },
+  "rating": {
+    "comment": "Co bylo dobré a co ne. Přečte si to každý."
+  }
+}

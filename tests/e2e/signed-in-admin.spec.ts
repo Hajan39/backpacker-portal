@@ -794,7 +794,7 @@ test("an article is read, sent back, approved and rated", async ({ browser }) =>
   await page.locator("#travel-log-title").fill(title);
   await page.locator("#travel-log-content").fill(`## Money\n- Paid by the bin, says ${author.id}`);
   await page
-    .getByRole("button", { name: "Add another language (optional)" })
+    .getByRole("button", { name: "Add another language" })
     .click();
   await page.locator("#travel-log-0-language").selectOption("cs");
   await page.locator("#travel-log-0-title").fill(`${title} česky`);

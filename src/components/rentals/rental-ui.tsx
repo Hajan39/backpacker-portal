@@ -141,7 +141,7 @@ export function DaysPicker({
         onChoose={choose}
       />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t("from")}>
+        <Field help="rental.first" label={t("from")}>
           <input
             className={fieldClass}
             max={max ?? undefined}
@@ -153,7 +153,7 @@ export function DaysPicker({
             value={first}
           />
         </Field>
-        <Field label={t("to")}>
+        <Field help="rental.last" label={t("to")}>
           <input
             className={fieldClass}
             max={max ?? undefined}

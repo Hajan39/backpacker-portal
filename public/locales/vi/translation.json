@@ -139,7 +139,6 @@
       "title": "Thông báo"
     },
     "offline": "Không có kết nối internet",
-    "optional": "không bắt buộc",
     "otherParty": "Bên kia",
     "rejecting": "Đang từ chối...",
     "results": "Đang hiển thị {{count}} mục",
@@ -167,7 +166,8 @@
       "search": "Tìm tiền tệ...",
       "notFound": "Không tìm thấy tiền tệ",
       "select": "Chọn tiền tệ"
-    }
+    },
+    "fieldHelp": "Trợ giúp"
   },
   "community": {
     "endOfList": "Bạn đã xem hết lữ khách trong cộng đồng",
@@ -421,14 +421,14 @@
     "authRequired": "Đăng nhập để gửi phản hồi",
     "categories": {
       "accessibility": "Khả năng tiếp cận",
-      "documentation": "Tài liệu",
-      "functionality": "Chức năng",
-      "internationalization": "Quốc tế hóa",
-      "mobile": "Di động",
+      "documentation": "Hướng dẫn",
+      "functionality": "Tính năng của trang",
+      "internationalization": "Bản dịch",
+      "mobile": "Trên điện thoại",
       "other": "Khác",
-      "performance": "Hiệu năng",
+      "performance": "Tốc độ",
       "security": "Bảo mật",
-      "ui-ux": "UI/UX"
+      "ui-ux": "Giao diện, thao tác"
     },
     "category": "Danh mục",
     "description": "Mô tả",
@@ -468,8 +468,6 @@
     "submitTitle": "Gửi phản hồi",
     "successTitle": "Đã gửi phản hồi!",
     "tags": "Thẻ",
-    "tagsHelp": "Thêm thẻ phù hợp để phân loại phản hồi tốt hơn",
-    "tagsPlaceholder": "Thêm thẻ...",
     "title": "Tiêu đề",
     "titlePlaceholder": "Mô tả ngắn gọn phản hồi của bạn",
     "type": "Loại phản hồi",
@@ -613,8 +611,7 @@
         "failed": "Ứng tuyển không thành công",
         "loginRequired": "Bạn cần đăng nhập để ứng tuyển"
       },
-      "resumeUrl": "Liên kết CV (không bắt buộc)",
-      "resumeUrlHint": "Cung cấp liên kết đến CV trực tuyến hoặc hồ sơ năng lực (Google Drive, Dropbox, trang web cá nhân, v.v.)",
+      "resumeUrl": "Liên kết CV",
       "submit": "Gửi đơn",
       "title": "Ứng tuyển",
       "submitting": "Đang gửi...",
@@ -641,25 +638,19 @@
         "descriptionTags": "Mô tả và thẻ",
         "duration": "Thời hạn",
         "employmentType": "Hình thức làm việc",
-        "frequency": "Kỳ trả lương",
+        "frequency": "Trả lương",
         "location": "Địa điểm",
         "locationSalary": "Địa điểm và lương",
-        "googleHint": "Nếu bạn điền mục này, Google có thể hiển thị trong phần tìm việc.",
         "salaryAmount": "Mức lương",
         "tags": "Thẻ",
-        "tagsHelp": "Thêm thẻ phù hợp để người khác dễ tìm thấy tin của bạn",
         "title": "Tên công việc",
         "accommodation": "Bao gồm chỗ ở",
         "descriptionCounter": "{{used}} / {{max}} ký tự"
       },
       "new": "Tạo tin",
       "placeholders": {
-        "category": "Chọn danh mục",
         "company": "vd: Hotel Prague",
         "description": "Mô tả chi tiết công việc, yêu cầu và quyền lợi...",
-        "duration": "Chọn thời hạn",
-        "employmentType": "Chọn hình thức làm việc",
-        "frequency": "Chọn kỳ trả lương",
         "location": "vd: Praha, Cộng hòa Séc",
         "salary": "vd: 1200",
         "tags": "Nhập thẻ rồi nhấn Enter",
@@ -708,11 +699,11 @@
       "duration": "Thời hạn"
     },
     "frequency": {
-      "daily": "Theo ngày",
-      "monthly": "Theo tháng",
-      "weekly": "Theo tuần",
-      "yearly": "Theo năm",
-      "hourly": "Theo giờ"
+      "daily": "theo ngày",
+      "monthly": "theo tháng",
+      "weekly": "theo tuần",
+      "yearly": "theo năm",
+      "hourly": "theo giờ"
     },
     "map": {
       "geoDenied": "Không lấy được vị trí của bạn. Hãy kiểm tra quyền của trình duyệt.",
@@ -941,7 +932,7 @@
     "offerSuccessDescription": "Người bán sẽ được thông báo về giá bạn trả.",
     "offerError": "Không tạo được lượt trả giá",
     "submitOffer": "Gửi giá",
-    "messagePlaceholder": "Thêm lời nhắn cho người bán (không bắt buộc)",
+    "messagePlaceholder": "Thêm lời nhắn cho người bán",
     "filters": {
       "category": "Danh mục",
       "condition": "Tình trạng",
@@ -963,7 +954,7 @@
       "equipmentPlaceholder": "vd: GPS, giá nóc, v.v. (nhấn Enter để thêm)",
       "inspectionNotes": "Ghi chú đăng kiểm",
       "inspectionValidUntil": "Đăng kiểm có hiệu lực đến",
-      "listForSale": "Rao bán món này trên chợ",
+      "listForSale": "Bán trên chợ",
       "locationN": "Địa điểm {{n}}",
       "locations": "Địa điểm",
       "make": "Hãng",
@@ -973,7 +964,6 @@
       "model": "Mẫu",
       "modelPlaceholder": "vd: Camry",
       "photos": "Ảnh",
-      "photosHint": "Bạn có thể tải lên tối đa 10 ảnh. Tệp sẽ được tải lên khi bạn gửi biểu mẫu.",
       "price": "Giá",
       "primaryLocation": "Địa điểm chính",
       "searchLocation": "Tìm quốc gia hoặc thành phố...",
@@ -987,12 +977,10 @@
       "priceRequired": "Nhập giá lớn hơn 0 để rao bán món này.",
       "saveError": "Không lưu được tin đăng.",
       "loadingGallery": "Đang tải thư viện ảnh…",
-      "onlySave": "Chỉ lưu lại. Bạn có thể thiết lập cho mượn sau.",
       "whatNext": "Bạn muốn làm gì với món này?",
-      "moreVehicle": "Thêm thông tin về xe (không bắt buộc)",
+      "moreVehicle": "Thêm thông tin về xe",
       "onlySaveVehicle": "Chỉ lưu lại",
       "business": "Tôi bán hoặc cho mượn với tư cách doanh nghiệp",
-      "businessHint": "Luật yêu cầu doanh nghiệp nêu rõ điều này. Để trống nếu bạn là cá nhân.",
       "photosAndCategory": "Ảnh và danh mục",
       "priceAndPlace": "Giá và địa điểm",
       "equipmentAndDescription": "Trang bị và mô tả",
@@ -1067,7 +1055,7 @@
       "suggest": "Đề xuất giá khác",
       "description": "Người mua có thể chấp nhận giá của bạn hoặc đổi giá họ trả.",
       "price": "Giá của bạn",
-      "note": "Ghi chú (không bắt buộc)",
+      "note": "Ghi chú",
       "send": "Gửi",
       "waiting": "Bạn đã đề xuất {{price}}. Đang chờ người mua.",
       "fromSeller": "Người bán đề xuất {{price}}",
@@ -1079,10 +1067,10 @@
     },
     "conditions": {
       "new": "Mới",
-      "excellent": "Rất tốt",
-      "good": "Tốt",
-      "fair": "Khá",
-      "poor": "Kém"
+      "excellent": "Như mới",
+      "good": "Còn tốt",
+      "fair": "Đã cũ",
+      "poor": "Rất cũ"
     },
     "status": {
       "deleted": "Đã xóa"
@@ -1196,9 +1184,9 @@
     "displayName": "Tên hiển thị",
     "displayNamePlaceholder": "Tên người khác sẽ thấy",
     "editProfile": "Chỉnh sửa hồ sơ",
-    "experienceBeginner": "Người mới",
-    "experienceExpert": "Dày dạn",
-    "experienceIntermediate": "Đã có kinh nghiệm",
+    "experienceBeginner": "Mới bắt đầu",
+    "experienceExpert": "Đi nhiều",
+    "experienceIntermediate": "Đã đi vài chuyến",
     "firstName": "Tên",
     "imageUploadFailed": "Không tải được ảnh lên",
     "imageUploadSuccess": "Đã tải ảnh lên",
@@ -1309,7 +1297,7 @@
     },
     "itinerary": {
       "location": "Địa điểm",
-      "note": "Ghi chú (không bắt buộc)",
+      "note": "Ghi chú",
       "title": "Hoạt động",
       "titlePlaceholder": "Tên hoạt động",
       "date": "Ngày"
@@ -1408,7 +1396,7 @@
       "titlePlaceholder": "vd: Chuyến phiêu lưu của tôi ở Iceland",
       "kind": "Bạn viết gì?",
       "language": "Ngôn ngữ",
-      "addLanguage": "Thêm ngôn ngữ khác (không bắt buộc)",
+      "addLanguage": "Thêm ngôn ngữ khác",
       "removeLanguage": "Xóa bản này",
       "approval": "Đăng sau khi được duyệt.",
       "editWarning": "Bài đã sửa phải được duyệt lại.",
@@ -1491,7 +1479,6 @@
     },
     "errorIcon": "Biểu tượng lỗi",
     "successIcon": "Biểu tượng thành công",
-    "warningIcon": "Biểu tượng cảnh báo",
     "brandLogo": "Logo BackpackerPortal",
     "languageSelector": "Chọn ngôn ngữ",
     "userMenu": "Menu người dùng",
@@ -1688,7 +1675,7 @@
     "rate": "Giao dịch với {{name}} thế nào?",
     "rateHint": "Đánh giá của bạn được công khai và giúp người khác quyết định.",
     "stars": "{{rating}} trên 5 sao",
-    "comment": "Nhận xét (không bắt buộc)",
+    "comment": "Nhận xét",
     "send": "Gửi đánh giá",
     "title": "Đánh giá từ thành viên khác",
     "average": "{{rating}} ★ từ {{total}} đánh giá"

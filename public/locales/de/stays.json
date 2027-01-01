@@ -94,5 +94,11 @@
     "guests": "Gib 1 bis 8 Personen ein."
   },
   "signIn": "Anmelden",
-  "loadError": "Das konnte nicht geladen werden."
+  "loadError": "Das konnte nicht geladen werden.",
+  "steps": {
+    "offer": "Dein Angebot",
+    "about": "Beschreibung und Ort",
+    "help": "Die Hilfe",
+    "when": "Wann"
+  }
 }

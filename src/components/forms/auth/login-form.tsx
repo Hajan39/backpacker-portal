@@ -3,6 +3,7 @@ import { useAuthThrottling } from "@hooks/use-auth-throttling";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DataNote } from "@/components/common/data-note";
+import { Notice } from "@/components/common/notice";
 import { useAppForm } from "@/components/forms/form-context";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthTitle } from "./auth-heading";
@@ -130,31 +131,24 @@ const LoginForm: React.FC<LoginFormProps> = ({
       </div>
 
       {error && (
-        <div
-          className="rounded-md border border-danger-line bg-danger-soft p-3"
-          role="alert"
-        >
-          <p className="text-danger text-sm">{error}</p>
-        </div>
+        <Notice role="alert" tone="danger">
+          {error}
+        </Notice>
       )}
 
       {/* Throttling Warning */}
       {isBlocked && (
-        <div className="rounded-md border border-warning-line bg-warning-soft p-3">
-          <p className="text-sm text-warning">
-            {t("auth.tooManyAttempts")}{" "}
-            {t("auth.tryAgainIn", { time: formatTimeRemaining() })}
-          </p>
-        </div>
+        <Notice tone="warning">
+          {t("auth.tooManyAttempts")}{" "}
+          {t("auth.tryAgainIn", { time: formatTimeRemaining() })}
+        </Notice>
       )}
 
       {/* Remaining Attempts */}
       {!isBlocked && remainingAttempts < WARNING_THRESHOLD && (
-        <div className="rounded-md border border-info-line bg-info-soft p-3">
-          <p className="text-info text-sm">
-            {t("auth.remainingAttempts", { count: remainingAttempts })}
-          </p>
-        </div>
+        <Notice tone="info">
+          {t("auth.remainingAttempts", { count: remainingAttempts })}
+        </Notice>
       )}
 
       <GoogleOption disabled={loading} onClick={handleGoogleSignIn} />
@@ -172,6 +166,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
           {(field) => (
             <field.TextField
               autoComplete="email"
+              help="auth.email"
               label={t("auth.email")}
               name="email"
               placeholder={t("auth.emailPlaceholder")}
@@ -185,6 +180,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
           {(field) => (
             <field.TextField
               autoComplete="current-password"
+              help="auth.password"
               label={t("auth.password")}
               name="password"
               placeholder={t("auth.passwordPlaceholder")}

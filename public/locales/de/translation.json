@@ -139,7 +139,6 @@
       "title": "Benachrichtigungen"
     },
     "offline": "Keine Internetverbindung",
-    "optional": "optional",
     "otherParty": "Gegenseite",
     "rejecting": "Wird abgelehnt...",
     "results": "{{count}} Einträge angezeigt",
@@ -167,7 +166,8 @@
       "search": "Währungen suchen...",
       "notFound": "Keine Währungen gefunden",
       "select": "Währung wählen"
-    }
+    },
+    "fieldHelp": "Hilfe"
   },
   "community": {
     "endOfList": "Du hast alle Reisenden in der Community gesehen",
@@ -421,14 +421,14 @@
     "authRequired": "Melde dich an, um Feedback zu senden",
     "categories": {
       "accessibility": "Barrierefreiheit",
-      "documentation": "Dokumentation",
-      "functionality": "Funktionalität",
-      "internationalization": "Internationalisierung",
-      "mobile": "Mobil",
+      "documentation": "Anleitungen",
+      "functionality": "Funktionen",
+      "internationalization": "Übersetzungen",
+      "mobile": "Auf dem Handy",
       "other": "Sonstiges",
-      "performance": "Performance",
+      "performance": "Tempo",
       "security": "Sicherheit",
-      "ui-ux": "UI/UX"
+      "ui-ux": "Design und Bedienung"
     },
     "category": "Kategorie",
     "description": "Beschreibung",
@@ -468,8 +468,6 @@
     "submitTitle": "Feedback senden",
     "successTitle": "Feedback gesendet!",
     "tags": "Tags",
-    "tagsHelp": "Füge passende Tags hinzu, damit dein Feedback besser eingeordnet werden kann",
-    "tagsPlaceholder": "Tags hinzufügen...",
     "title": "Titel",
     "titlePlaceholder": "Kurze Beschreibung deines Feedbacks",
     "type": "Art des Feedbacks",
@@ -613,8 +611,7 @@
         "failed": "Bewerbung fehlgeschlagen",
         "loginRequired": "Du musst angemeldet sein, um dich auf einen Job zu bewerben"
       },
-      "resumeUrl": "Link zum Lebenslauf (optional)",
-      "resumeUrlHint": "Gib einen Link zu deinem Online-Lebenslauf oder Portfolio an (Google Drive, Dropbox, eigene Website usw.)",
+      "resumeUrl": "Link zum Lebenslauf",
       "submit": "Bewerbung senden",
       "title": "Auf Job bewerben",
       "submitting": "Wird gesendet...",
@@ -641,25 +638,19 @@
         "descriptionTags": "Beschreibung & Tags",
         "duration": "Dauer",
         "employmentType": "Beschäftigungsart",
-        "frequency": "Zahlungsintervall",
+        "frequency": "Bezahlt",
         "location": "Standort",
         "locationSalary": "Standort & Gehalt",
-        "googleHint": "Wenn Sie das ausfüllen, kann Google es in der Jobsuche anzeigen.",
         "salaryAmount": "Gehaltshöhe",
         "tags": "Tags",
-        "tagsHelp": "Füge passende Tags hinzu, damit andere dein Stellenangebot finden",
         "title": "Jobtitel",
         "accommodation": "Unterkunft inbegriffen",
         "descriptionCounter": "{{used}} / {{max}} Zeichen"
       },
       "new": "Angebot erstellen",
       "placeholders": {
-        "category": "Kategorie wählen",
         "company": "z. B. Hotel Prag",
         "description": "Ausführliche Stellenbeschreibung, Anforderungen und Benefits...",
-        "duration": "Dauer wählen",
-        "employmentType": "Beschäftigungsart wählen",
-        "frequency": "Intervall wählen",
         "location": "z. B. Prag, Tschechien",
         "salary": "z. B. 1200",
         "tags": "Tag eingeben und mit Enter bestätigen",
@@ -708,11 +699,11 @@
       "duration": "Dauer"
     },
     "frequency": {
-      "daily": "Täglich",
-      "monthly": "Monatlich",
-      "weekly": "Wöchentlich",
-      "yearly": "Jährlich",
-      "hourly": "Stündlich"
+      "daily": "pro Tag",
+      "monthly": "pro Monat",
+      "weekly": "pro Woche",
+      "yearly": "pro Jahr",
+      "hourly": "pro Stunde"
     },
     "map": {
       "geoDenied": "Dein Standort konnte nicht ermittelt werden. Prüfe deine Browserberechtigungen.",
@@ -941,7 +932,7 @@
     "offerSuccessDescription": "Der Verkäufer wird über dein Angebot benachrichtigt.",
     "offerError": "Angebot konnte nicht erstellt werden",
     "submitOffer": "Angebot senden",
-    "messagePlaceholder": "Nachricht an den Verkäufer (optional)",
+    "messagePlaceholder": "Nachricht an den Verkäufer",
     "filters": {
       "category": "Kategorie",
       "condition": "Zustand",
@@ -963,7 +954,7 @@
       "equipmentPlaceholder": "z. B. GPS, Dachträger usw. (Enter zum Hinzufügen)",
       "inspectionNotes": "Hinweise zur Prüfung",
       "inspectionValidUntil": "Prüfung gültig bis",
-      "listForSale": "Diesen Artikel auf dem Marktplatz zum Verkauf anbieten",
+      "listForSale": "Auf dem Marktplatz verkaufen",
       "locationN": "Standort {{n}}",
       "locations": "Standorte",
       "make": "Marke",
@@ -973,7 +964,6 @@
       "model": "Modell",
       "modelPlaceholder": "z. B. Camry",
       "photos": "Fotos",
-      "photosHint": "Du kannst bis zu 10 Fotos hochladen. Die Dateien werden beim Absenden des Formulars hochgeladen.",
       "price": "Preis",
       "primaryLocation": "Hauptstandort",
       "searchLocation": "Land oder Stadt suchen...",
@@ -987,12 +977,10 @@
       "priceRequired": "Gib einen Preis über 0 ein, um den Artikel zum Verkauf anzubieten.",
       "saveError": "Anzeige konnte nicht gespeichert werden.",
       "loadingGallery": "Galerie wird geladen…",
-      "onlySave": "Nur speichern. Verleihen kannst du danach einrichten.",
       "whatNext": "Was möchtest du damit machen?",
-      "moreVehicle": "Weitere Angaben zum Fahrzeug (freiwillig)",
+      "moreVehicle": "Weitere Angaben zum Fahrzeug",
       "onlySaveVehicle": "Nur speichern",
       "business": "Ich verkaufe oder verleihe gewerblich",
-      "businessHint": "Gewerbliche Anbieter müssen das angeben. Lass es leer, wenn du privat anbietest.",
       "photosAndCategory": "Fotos und Kategorie",
       "priceAndPlace": "Preis und Ort",
       "equipmentAndDescription": "Ausstattung und Beschreibung",
@@ -1067,7 +1055,7 @@
       "suggest": "Anderen Preis vorschlagen",
       "description": "Der Käufer kann deinen Preis annehmen oder sein Angebot ändern.",
       "price": "Dein Preis",
-      "note": "Notiz (optional)",
+      "note": "Notiz",
       "send": "Senden",
       "waiting": "Dein Vorschlag: {{price}}. Warten auf den Käufer.",
       "fromSeller": "Der Verkäufer schlägt {{price}} vor",
@@ -1079,10 +1067,10 @@
     },
     "conditions": {
       "new": "Neu",
-      "excellent": "Ausgezeichnet",
+      "excellent": "Wie neu",
       "good": "Gut",
-      "fair": "Akzeptabel",
-      "poor": "Schlecht"
+      "fair": "Abgenutzt",
+      "poor": "Stark abgenutzt"
     },
     "status": {
       "deleted": "Gelöscht"
@@ -1196,9 +1184,9 @@
     "displayName": "Anzeigename",
     "displayNamePlaceholder": "So sehen dich andere",
     "editProfile": "Profil bearbeiten",
-    "experienceBeginner": "Anfänger",
-    "experienceExpert": "Experte",
-    "experienceIntermediate": "Fortgeschritten",
+    "experienceBeginner": "Ich fange an",
+    "experienceExpert": "Viel gereist",
+    "experienceIntermediate": "Ein paar Reisen",
     "firstName": "Vorname",
     "imageUploadFailed": "Bild konnte nicht hochgeladen werden",
     "imageUploadSuccess": "Bild erfolgreich hochgeladen",
@@ -1309,7 +1297,7 @@
     },
     "itinerary": {
       "location": "Ort",
-      "note": "Notiz (optional)",
+      "note": "Notiz",
       "title": "Aktivität",
       "titlePlaceholder": "Titel der Aktivität",
       "date": "Datum"
@@ -1409,7 +1397,7 @@
       "titlePlaceholder": "z.B. Mein Abenteuer in Island",
       "kind": "Was schreibst du?",
       "language": "Sprache",
-      "addLanguage": "Weitere Sprache hinzufügen (freiwillig)",
+      "addLanguage": "Weitere Sprache hinzufügen",
       "removeLanguage": "Diese Fassung entfernen",
       "approval": "Erscheint nach Freigabe.",
       "editWarning": "Ein geänderter Text muss neu freigegeben werden.",
@@ -1492,7 +1480,6 @@
     },
     "errorIcon": "Fehlersymbol",
     "successIcon": "Erfolgssymbol",
-    "warningIcon": "Warnsymbol",
     "brandLogo": "BackpackerPortal-Logo",
     "languageSelector": "Sprachauswahl",
     "userMenu": "Benutzermenü",
@@ -1689,7 +1676,7 @@
     "rate": "Wie lief es mit {{name}}?",
     "rateHint": "Deine Bewertung ist öffentlich und hilft anderen bei der Entscheidung.",
     "stars": "{{rating}} von 5 Sternen",
-    "comment": "Kommentar (optional)",
+    "comment": "Kommentar",
     "send": "Bewertung senden",
     "title": "Bewertungen von anderen Mitgliedern",
     "average": "{{rating}} ★ aus {{total}} Bewertungen"

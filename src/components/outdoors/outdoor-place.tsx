@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Copy, Globe, Navigation, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -203,10 +204,11 @@ export function MaySleepNote() {
     [t("scotland"), SCOTLAND] as const,
   ].sort(([a], [b]) => a.localeCompare(b, i18n.resolvedLanguage));
   return (
-    <section
-      className="scroll-mt-40 space-y-2 rounded-xl border border-warning-line bg-warning-soft p-4 text-sm text-warning"
+    <Notice
+      className="scroll-mt-40 space-y-2"
       data-testid="may-sleep"
       id="may-sleep"
+      tone="warning"
     >
       <h2 className="font-semibold">{t("mayTitle")}</h2>
       <p>{t("mayText")}</p>
@@ -225,6 +227,6 @@ export function MaySleepNote() {
           </li>
         ))}
       </ul>
-    </section>
+    </Notice>
   );
 }

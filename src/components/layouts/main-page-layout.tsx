@@ -5,6 +5,7 @@ import {
   type ActiveFilter,
   ActiveFilters,
 } from "@/components/common/active-filters";
+import { Notice } from "@/components/common/notice";
 import { PageHeader } from "@/components/common/page-header";
 import { PageLayout } from "@/components/common/page-layout";
 import { SearchBar } from "@/components/common/search-bar";
@@ -220,9 +221,9 @@ export const MainPageLayout: React.FC<MainPageLayoutProps> = ({
 
           {/* Error State */}
           {error && (
-            <div className="mb-6 rounded-md border border-danger-line bg-danger-soft p-3 text-danger">
+            <Notice className="mb-6" tone="danger">
               {error}
-            </div>
+            </Notice>
           )}
 
           {/* Loading State */}

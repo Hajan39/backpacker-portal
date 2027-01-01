@@ -247,7 +247,7 @@ function PassengerSide({ ride, requests, userId }: Props) {
       onSubmit={ask}
     >
       <h2 className="font-semibold text-foreground text-xl">{t("askTitle")}</h2>
-      <Field label={t("seats")}>
+      <Field help="ride.askSeats" label={t("seats")}>
         <input
           className={fieldClass}
           defaultValue={1}
@@ -258,7 +258,7 @@ function PassengerSide({ ride, requests, userId }: Props) {
           type="number"
         />
       </Field>
-      <Field label={t("message")}>
+      <Field help="ride.askMessage" label={t("message")}>
         <textarea
           className={fieldClass}
           maxLength={500}

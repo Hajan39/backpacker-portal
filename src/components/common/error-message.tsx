@@ -1,6 +1,8 @@
-import { TriangleAlert, X } from "lucide-react";
+import { X } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
+import { Notice } from "./notice";
 
 type ErrorMessageProps = {
   message: string;
@@ -11,33 +13,28 @@ type ErrorMessageProps = {
 export const ErrorMessage: React.FC<ErrorMessageProps> = ({
   message,
   onDismiss,
-  className = "",
+  className,
 }) => {
   const { t } = useTranslation();
 
   return (
-    <div
-      className={`rounded-md border border-danger-line bg-danger-soft p-4 ${className}`}
+    <Notice
+      className={cn("flex items-start", className)}
       role="alert"
+      tone="danger"
     >
-      <div className="flex items-start">
-        <TriangleAlert
-          aria-hidden="true"
-          className="mr-3 size-5 shrink-0 text-danger"
-        />
-        <span className="flex-1 text-danger text-sm">{message}</span>
-        {onDismiss && (
-          <button
-            aria-label={t("ui.error.dismiss", "Dismiss error")}
-            className="-my-3 -mr-3 inline-flex size-11 shrink-0 items-center justify-center text-danger"
-            onClick={onDismiss}
-            type="button"
-          >
-            <X aria-hidden="true" className="size-4" />
-          </button>
-        )}
-      </div>
-    </div>
+      <span className="min-w-0 flex-1">{message}</span>
+      {onDismiss && (
+        <button
+          aria-label={t("ui.error.dismiss", "Dismiss error")}
+          className="-my-3 -mr-3 inline-flex size-11 shrink-0 items-center justify-center text-danger"
+          onClick={onDismiss}
+          type="button"
+        >
+          <X aria-hidden="true" className="size-4" />
+        </button>
+      )}
+    </Notice>
   );
 };
 

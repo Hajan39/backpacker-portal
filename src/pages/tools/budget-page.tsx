@@ -1,10 +1,12 @@
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { cn } from "@/lib/utils";
 import { isFeatureEnabled } from "@/settings/features";
@@ -57,9 +59,11 @@ const NumberField: React.FC<{
   return (
     <div className={cn("flex min-w-0 flex-col", children && "col-span-2")}>
       {/* Two next to each other can have labels of different length. */}
-      <label className="mt-auto mb-1 block font-medium text-sm" htmlFor={id}>
-        {label}
-      </label>
+      <div className="mt-auto mb-1">
+        <Label help={`budget.${name}`} htmlFor={id}>
+          {label}
+        </Label>
+      </div>
       <Input
         aria-describedby={`${id}-note`}
         aria-invalid={invalid}
@@ -202,19 +206,18 @@ const BudgetPage: React.FC = () => {
     <PageLayout maxWidth="lg" title={t("title")}>
       <SEOHead description={t("subtitle")} title={t("title")} />
       <div className="space-y-6">
-        <p className="rounded-lg border border-warning-line bg-warning-soft p-4 text-sm text-warning">
-          {t("disclaimer")}
-        </p>
+        <Notice tone="warning">{t("disclaimer")}</Notice>
 
         <Card>
           <CardContent className="grid grid-cols-2 gap-x-3 gap-y-4">
             <div className="col-span-2 min-w-0 sm:col-span-1">
-              <label
-                className="mb-1 block font-medium text-sm"
+              <Label
+                className="mb-1"
+                help="budget.country"
                 htmlFor="budget-country"
               >
                 {t("fields.country")}
-              </label>
+              </Label>
               <NativeSelect
                 id="budget-country"
                 // Amounts are in one country's currency: start them afresh.
@@ -236,12 +239,13 @@ const BudgetPage: React.FC = () => {
             </div>
             {regions.length > 0 && (
               <div className="col-span-2 min-w-0 sm:col-span-1">
-                <label
-                  className="mb-1 block font-medium text-sm"
+                <Label
+                  className="mb-1"
+                  help="budget.region"
                   htmlFor="budget-region"
                 >
                   {t(`region.${country}`)}
-                </label>
+                </Label>
                 <NativeSelect
                   id="budget-region"
                   onChange={(e) =>

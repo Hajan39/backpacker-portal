@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Gift } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { Button } from "@/components/ui/button";
 import {
   daysText,
@@ -31,7 +31,7 @@ export function FreePromotion({
   const refusal = REFUSALS.find((key) => spend.error?.message.includes(key));
 
   return (
-    <div className="space-y-3 rounded-xl border border-primary-line bg-primary-soft p-4">
+    <Notice className="space-y-3">
       <p>{t("freeNote")}</p>
       {spend.isError && (
         <p className="text-danger" role="alert">
@@ -44,9 +44,8 @@ export function FreePromotion({
         loading={spend.isPending}
         onClick={() => spend.mutate()}
       >
-        <Gift aria-hidden="true" className="mr-2 size-5" />
         {t("free", { days: daysText(credit.days, i18n.language) })}
       </Button>
-    </div>
+    </Notice>
   );
 }

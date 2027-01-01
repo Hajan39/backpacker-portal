@@ -139,7 +139,6 @@
       "title": "การแจ้งเตือน"
     },
     "offline": "ไม่มีการเชื่อมต่ออินเทอร์เน็ต",
-    "optional": "ไม่บังคับ",
     "otherParty": "อีกฝ่าย",
     "rejecting": "กำลังปฏิเสธ...",
     "results": "แสดง {{count}} รายการ",
@@ -167,7 +166,8 @@
       "search": "ค้นหาสกุลเงิน...",
       "notFound": "ไม่พบสกุลเงิน",
       "select": "เลือกสกุลเงิน"
-    }
+    },
+    "fieldHelp": "ช่วยเหลือ"
   },
   "community": {
     "endOfList": "คุณดูนักเดินทางในชุมชนครบทุกคนแล้ว",
@@ -421,14 +421,14 @@
     "authRequired": "เข้าสู่ระบบเพื่อส่งความคิดเห็น",
     "categories": {
       "accessibility": "การเข้าถึง",
-      "documentation": "เอกสาร",
-      "functionality": "การทำงาน",
-      "internationalization": "การรองรับนานาชาติ",
-      "mobile": "มือถือ",
+      "documentation": "คู่มือ",
+      "functionality": "สิ่งที่เว็บทำได้",
+      "internationalization": "คำแปล",
+      "mobile": "บนมือถือ",
       "other": "อื่นๆ",
-      "performance": "ประสิทธิภาพ",
+      "performance": "ความเร็ว",
       "security": "ความปลอดภัย",
-      "ui-ux": "UI/UX"
+      "ui-ux": "หน้าตาและการใช้"
     },
     "category": "หมวดหมู่",
     "description": "รายละเอียด",
@@ -468,8 +468,6 @@
     "submitTitle": "ส่งความคิดเห็น",
     "successTitle": "ส่งความคิดเห็นแล้ว!",
     "tags": "แท็ก",
-    "tagsHelp": "เพิ่มแท็กที่เกี่ยวข้องเพื่อจัดหมวดหมู่ความคิดเห็นได้ดีขึ้น",
-    "tagsPlaceholder": "เพิ่มแท็ก...",
     "title": "ชื่อเรื่อง",
     "titlePlaceholder": "สรุปความคิดเห็นสั้นๆ",
     "type": "ประเภทความคิดเห็น",
@@ -613,8 +611,7 @@
         "failed": "สมัครงานไม่สำเร็จ",
         "loginRequired": "ต้องเข้าสู่ระบบก่อนจึงจะสมัครงานได้"
       },
-      "resumeUrl": "ลิงก์เรซูเม่ (ไม่บังคับ)",
-      "resumeUrlHint": "ใส่ลิงก์เรซูเม่หรือพอร์ตโฟลิโอออนไลน์ (Google Drive, Dropbox, เว็บไซต์ส่วนตัว ฯลฯ)",
+      "resumeUrl": "ลิงก์เรซูเม่",
       "submit": "ส่งใบสมัคร",
       "title": "สมัครงาน",
       "submitting": "กำลังส่ง...",
@@ -641,25 +638,19 @@
         "descriptionTags": "รายละเอียดและแท็ก",
         "duration": "ระยะเวลา",
         "employmentType": "ประเภทการจ้าง",
-        "frequency": "รอบการจ่าย",
+        "frequency": "จ่ายค่าจ้าง",
         "location": "สถานที่",
         "locationSalary": "สถานที่และค่าจ้าง",
-        "googleHint": "หากกรอกข้อมูลนี้ Google อาจแสดงในการค้นหางาน",
         "salaryAmount": "จำนวนค่าจ้าง",
         "tags": "แท็ก",
-        "tagsHelp": "เพิ่มแท็กที่เกี่ยวข้องเพื่อให้คนอื่นเจอประกาศงานของคุณ",
         "title": "ชื่อตำแหน่ง",
         "accommodation": "มีที่พักรวมให้",
         "descriptionCounter": "{{used}} / {{max}} ตัวอักษร"
       },
       "new": "สร้างประกาศ",
       "placeholders": {
-        "category": "เลือกหมวดหมู่",
         "company": "เช่น Hotel Prague",
         "description": "รายละเอียดงาน คุณสมบัติ และสวัสดิการ...",
-        "duration": "เลือกระยะเวลา",
-        "employmentType": "เลือกประเภทการจ้าง",
-        "frequency": "เลือกรอบการจ่าย",
         "location": "เช่น ปราก สาธารณรัฐเช็ก",
         "salary": "เช่น 1200",
         "tags": "พิมพ์แท็กแล้วกด Enter",
@@ -708,11 +699,11 @@
       "duration": "ระยะเวลา"
     },
     "frequency": {
-      "daily": "รายวัน",
-      "monthly": "รายเดือน",
-      "weekly": "รายสัปดาห์",
-      "yearly": "รายปี",
-      "hourly": "รายชั่วโมง"
+      "daily": "ต่อวัน",
+      "monthly": "ต่อเดือน",
+      "weekly": "ต่อสัปดาห์",
+      "yearly": "ต่อปี",
+      "hourly": "ต่อชั่วโมง"
     },
     "map": {
       "geoDenied": "ระบุตำแหน่งของคุณไม่ได้ โปรดตรวจสอบสิทธิ์ในเบราว์เซอร์",
@@ -941,7 +932,7 @@
     "offerSuccessDescription": "ผู้ขายจะได้รับแจ้งเรื่องข้อเสนอของคุณ",
     "offerError": "สร้างข้อเสนอไม่สำเร็จ",
     "submitOffer": "ส่งข้อเสนอ",
-    "messagePlaceholder": "เพิ่มข้อความถึงผู้ขาย (ไม่บังคับ)",
+    "messagePlaceholder": "เพิ่มข้อความถึงผู้ขาย",
     "filters": {
       "category": "หมวดหมู่",
       "condition": "สภาพ",
@@ -963,7 +954,7 @@
       "equipmentPlaceholder": "เช่น GPS, แร็คหลังคา ฯลฯ (กด Enter เพื่อเพิ่ม)",
       "inspectionNotes": "บันทึกการตรวจสภาพ",
       "inspectionValidUntil": "ผลตรวจสภาพใช้ได้ถึง",
-      "listForSale": "ประกาศขายของชิ้นนี้ในตลาด",
+      "listForSale": "ขายในตลาด",
       "locationN": "สถานที่ {{n}}",
       "locations": "สถานที่",
       "make": "ยี่ห้อ",
@@ -973,7 +964,6 @@
       "model": "รุ่น",
       "modelPlaceholder": "เช่น Camry",
       "photos": "รูปภาพ",
-      "photosHint": "อัปโหลดได้สูงสุด 10 รูป ไฟล์จะอัปโหลดเมื่อคุณส่งฟอร์ม",
       "price": "ราคา",
       "primaryLocation": "สถานที่หลัก",
       "searchLocation": "ค้นหาประเทศหรือเมือง...",
@@ -987,12 +977,10 @@
       "priceRequired": "กรอกราคามากกว่า 0 เพื่อประกาศขาย",
       "saveError": "บันทึกประกาศไม่สำเร็จ",
       "loadingGallery": "กำลังโหลดแกลเลอรี…",
-      "onlySave": "บันทึกไว้อย่างเดียว ตั้งค่าการให้ยืมทีหลังได้",
       "whatNext": "คุณอยากทำอะไรกับของชิ้นนี้",
-      "moreVehicle": "รายละเอียดรถเพิ่มเติม (ไม่บังคับ)",
+      "moreVehicle": "รายละเอียดรถเพิ่มเติม",
       "onlySaveVehicle": "บันทึกไว้อย่างเดียว",
       "business": "ฉันขายหรือให้ยืมในฐานะธุรกิจ",
-      "businessHint": "กฎหมายกำหนดให้ธุรกิจแจ้งข้อมูลนี้ หากคุณเป็นบุคคลทั่วไปให้เว้นว่างไว้",
       "photosAndCategory": "รูปภาพและหมวดหมู่",
       "priceAndPlace": "ราคาและสถานที่",
       "equipmentAndDescription": "อุปกรณ์และรายละเอียด",
@@ -1067,7 +1055,7 @@
       "suggest": "เสนอราคาอื่น",
       "description": "ผู้ซื้อสามารถรับราคาของคุณหรือเปลี่ยนข้อเสนอได้",
       "price": "ราคาของคุณ",
-      "note": "หมายเหตุ (ไม่บังคับ)",
+      "note": "หมายเหตุ",
       "send": "ส่ง",
       "waiting": "คุณเสนอราคา {{price}} กำลังรอผู้ซื้อ",
       "fromSeller": "ผู้ขายเสนอราคา {{price}}",
@@ -1079,10 +1067,10 @@
     },
     "conditions": {
       "new": "ใหม่",
-      "excellent": "ดีเยี่ยม",
-      "good": "ดี",
-      "fair": "พอใช้",
-      "poor": "แย่"
+      "excellent": "เหมือนใหม่",
+      "good": "สภาพดี",
+      "fair": "มีรอยใช้งาน",
+      "poor": "เก่ามาก"
     },
     "status": {
       "deleted": "ลบแล้ว"
@@ -1196,9 +1184,9 @@
     "displayName": "ชื่อที่แสดง",
     "displayNamePlaceholder": "ชื่อที่คนอื่นจะเห็น",
     "editProfile": "แก้ไขโปรไฟล์",
-    "experienceBeginner": "มือใหม่",
-    "experienceExpert": "ผู้เชี่ยวชาญ",
-    "experienceIntermediate": "ระดับกลาง",
+    "experienceBeginner": "เพิ่งเริ่ม",
+    "experienceExpert": "เดินทางบ่อย",
+    "experienceIntermediate": "ไปมาบ้างแล้ว",
     "firstName": "ชื่อ",
     "imageUploadFailed": "อัปโหลดรูปไม่สำเร็จ",
     "imageUploadSuccess": "อัปโหลดรูปแล้ว",
@@ -1309,7 +1297,7 @@
     },
     "itinerary": {
       "location": "สถานที่",
-      "note": "บันทึก (ไม่บังคับ)",
+      "note": "บันทึก",
       "title": "กิจกรรม",
       "titlePlaceholder": "ชื่อกิจกรรม",
       "date": "วันที่"
@@ -1408,7 +1396,7 @@
       "titlePlaceholder": "เช่น ผจญภัยในไอซ์แลนด์",
       "kind": "คุณจะเขียนอะไร",
       "language": "ภาษา",
-      "addLanguage": "เพิ่มภาษาอื่น (ไม่บังคับ)",
+      "addLanguage": "เพิ่มภาษาอื่น",
       "removeLanguage": "ลบฉบับนี้",
       "approval": "เผยแพร่หลังได้รับอนุมัติ",
       "editWarning": "ข้อความที่แก้ไขต้องได้รับอนุมัติอีกครั้ง",
@@ -1491,7 +1479,6 @@
     },
     "errorIcon": "ไอคอนข้อผิดพลาด",
     "successIcon": "ไอคอนสำเร็จ",
-    "warningIcon": "ไอคอนคำเตือน",
     "brandLogo": "โลโก้ BackpackerPortal",
     "languageSelector": "ตัวเลือกภาษา",
     "userMenu": "เมนูผู้ใช้",
@@ -1688,7 +1675,7 @@
     "rate": "การซื้อขายกับ {{name}} เป็นอย่างไรบ้าง",
     "rateHint": "คะแนนของคุณเปิดเผยต่อสาธารณะและช่วยให้คนอื่นตัดสินใจ",
     "stars": "{{rating}} จาก 5 ดาว",
-    "comment": "ความคิดเห็น (ไม่บังคับ)",
+    "comment": "ความคิดเห็น",
     "send": "ส่งคะแนน",
     "title": "คะแนนจากสมาชิกคนอื่น",
     "average": "{{rating}} ★ จาก {{total}} คะแนน"

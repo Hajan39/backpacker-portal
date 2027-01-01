@@ -63,17 +63,9 @@ test("posts a job, another member saves it, applies and writes", async ({
   await employerPage.goto("/me/jobs/create");
   await employerPage.locator('input[name="title"]').fill(title);
   await employerPage.locator('input[name="company"]').fill("Hill Orchard");
-  const selects = employerPage.locator('main form button[role="combobox"]');
-  const chooseFirst = async () => {
-    for (let i = 0; i < (await selects.count()); i++) {
-      await selects.nth(i).click();
-      await employerPage.getByRole("option").first().click();
-    }
-  };
-  await chooseFirst();
+  await chooseCategory(employerPage, "Agriculture");
   await nextStep(employerPage, "Location & Salary");
   await employerPage.locator('input[name="location"]').fill("Nelson");
-  await chooseFirst();
   await nextStep(employerPage, "Description & Tags");
   await employerPage
     .locator('textarea[name="description"]')
@@ -279,7 +271,7 @@ test("sells an item: offer, acceptance, both confirmations, new owner", async ({
   // Both sides are asked how it went; others see the answer.
   await expect(buyerPage.getByText("How did it go with Seller?")).toBeVisible();
   await buyerPage.getByRole("button", { name: "5 out of 5 stars" }).click();
-  await buyerPage.getByLabel("Comment (optional)").fill("Quick and friendly");
+  await buyerPage.getByLabel("Comment").fill("Quick and friendly");
   await buyerPage.getByRole("button", { name: "Send rating" }).click();
   await expect(buyerPage.getByText("How did it go with Seller?")).toHaveCount(
     0

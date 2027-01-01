@@ -1,4 +1,4 @@
-import { Check, ChevronsUpDown, MapPin } from "lucide-react";
+import { Check, ChevronsUpDown } from "lucide-react";
 import { useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -32,6 +32,8 @@ type LocationSelectProps = {
   value: string | LocationData | null;
   onChange: (value: string | LocationData) => void;
   label?: string;
+  /** A key of `help.json`. */
+  help?: string;
   placeholder?: string;
   className?: string;
   error?: string;
@@ -42,6 +44,7 @@ export function LocationSelect({
   value,
   onChange,
   label,
+  help,
   placeholder,
   className,
   error,
@@ -223,7 +226,12 @@ export function LocationSelect({
   return (
     <div className={className}>
       {label && (
-        <Label className="mb-1.5 block text-sm" htmlFor={id} id={`${id}-label`}>
+        <Label
+          className="mb-1.5 block text-sm"
+          help={help}
+          htmlFor={id}
+          id={`${id}-label`}
+        >
           {label}
         </Label>
       )}
@@ -243,7 +251,6 @@ export function LocationSelect({
             variant="outline"
           >
             <div className="flex items-center gap-2 truncate">
-              <MapPin className="h-3.5 w-3.5 shrink-0 opacity-60" />
               <span className="truncate text-sm">
                 {displayValue === defaultPlaceholder
                   ? t(

@@ -1,0 +1,272 @@
+{
+  "common": {
+    "country": "Het land waar het is.",
+    "currency": "De valuta van het bedrag."
+  },
+  "auth": {
+    "email": "Het e-mailadres waarmee je inlogt. Anderen zien het niet.",
+    "password": "Het wachtwoord van je account. Vergeten? Vraag een code aan.",
+    "newPassword": "Kies een wachtwoord dat je nergens anders gebruikt.",
+    "confirm": "Typ hetzelfde wachtwoord nog eens.",
+    "code": "De cijfers uit onze e-mail.",
+    "secondStep": "Zes cijfers uit de authenticatie-app op je telefoon."
+  },
+  "contact": {
+    "name": "Hoe we je mogen noemen.",
+    "email": "Hier antwoorden we.",
+    "subject": "Een paar woorden erover.",
+    "message": "Wat je nodig hebt. Bij een fout: op welke pagina."
+  },
+  "job": {
+    "title": "Wie je zoekt, zoals een receptionist of fruitplukker.",
+    "company": "Wie er aanneemt. Iedereen ziet de naam.",
+    "category": "Het vakgebied waaronder men het vindt.",
+    "duration": "Hoe lang je iemand nodig hebt.",
+    "employmentType": "Parttime is minder uren dan een volle werkweek.",
+    "location": "De plaats en het land van het werk.",
+    "salary": "Alleen een getal, zonder spaties of valuta.",
+    "frequency": "Voor hoeveel werk dit wordt betaald.",
+    "accommodation": "Vink aan als er een slaapplek bij het werk hoort.",
+    "description": "Wat het werk is, wanneer, wat nodig is en hoe je solliciteert.",
+    "tags": "Woorden waarop men zoekt. Bevestig elk woord.",
+    "coverLetter": "Wie je bent, wat je kunt en wanneer je kunt beginnen.",
+    "resume": "Een link naar je cv, te openen zonder wachtwoord."
+  },
+  "listing": {
+    "photos": "Tot 10 foto's. De eerste staat in de lijst.",
+    "category": "Waar het bij hoort. Bij een voertuig ook merk, jaar en kilometerstand.",
+    "title": "Wat het is, liefst met merk en maat.",
+    "condition": "Nieuw is nooit gebruikt, goed heeft gewone sporen, versleten zie je meteen.",
+    "description": "Maat, leeftijd, gebreken en wat erbij zit.",
+    "make": "De fabrikant, zoals Toyota.",
+    "model": "Model en versie, zoals Hiace 2.5.",
+    "year": "Het bouwjaar uit de papieren.",
+    "mileage": "De stand van de teller, in kilometers.",
+    "equipment": "Wat in het voertuig blijft, zoals een bed of fornuis. Bevestig elk ding.",
+    "inspectionUntil": "De dag waarop de keuring verloopt.",
+    "inspectionNotes": "Wat de keuring vond en wat is gerepareerd.",
+    "vin": "17 tekens uit de papieren.",
+    "location": "Waar je het kunt bekijken. De plaats is genoeg.",
+    "whatNext": "Verkopen zet het op de marktplaats. Bewaard blijft het bij jou, uitlenen stel je daarna in.",
+    "price": "Wat je ervoor wilt.",
+    "business": "Bedrijven moeten dit melden. Particulier? Laat leeg."
+  },
+  "offer": {
+    "price": "Wat jij zou betalen. De verkoper kan ja, nee of een andere prijs zeggen.",
+    "message": "Bijvoorbeeld wanneer je het kunt ophalen.",
+    "counterPrice": "De prijs waarvoor je het zou verkopen.",
+    "counterNote": "Bijvoorbeeld waarom, of wanneer je kunt afspreken."
+  },
+  "stay": {
+    "kind": "Gratis is alleen een bed. In ruil voor hulp is een paar uur werk per week.",
+    "place": "Waarin of waarop de gast slaapt.",
+    "guests": "Hoeveel mensen er tegelijk kunnen slapen.",
+    "perks": "Wat de gast krijgt zonder bij te betalen.",
+    "title": "Wat je waar aanbiedt, zoals Kamer op een boerderij aan zee.",
+    "town": "Alleen de plaats. Stuur het adres in een bericht.",
+    "description": "Hoe de plek is, wie er woont en wat je moet weten.",
+    "photos": "De eerste staat in de lijst. Geen huisnummer of straatnaambord.",
+    "tasks": "Wat de gast precies doet, zoals dieren voeren.",
+    "hours": "Hoogstens 30 uur. Meer nodig? Plaats een vacature.",
+    "days": "Hoeveel dagen per week de gast helpt.",
+    "pay": "Zakgeld naast het bed. Niets? Laat leeg.",
+    "from": "De eerste vrije dag. Leeg als het nu vrij is.",
+    "to": "De laatste vrije dag. Leeg als het niet uitmaakt.",
+    "minNights": "Het kortste verblijf dat je aanneemt.",
+    "maxNights": "Het langste verblijf dat je aanneemt."
+  },
+  "spot": {
+    "position": "Wordt ingevuld als je op de kaart tikt.",
+    "kind": "Kies waar de plek het best voor is.",
+    "name": "Hoe men het herkent, zoals Wei bij de rivier.",
+    "note": "Hoe je er komt, hoeveel ruimte er is en waar je op moet letten.",
+    "access": "Hoe je weet dat je daar mag blijven.",
+    "price": "Of de plek geld kost."
+  },
+  "trip": {
+    "title": "Hoe je de reis noemt.",
+    "start": "De dag van vertrek. Weet je het nog niet? Laat leeg.",
+    "end": "De dag van terugkomst. Weet je het nog niet? Laat leeg.",
+    "notes": "Wat je bij de hand wilt. Wie het plan met je deelt, ziet het ook.",
+    "destinations": "Plaatsen of landen waar je heen gaat. Bevestig elk.",
+    "stop": "Wat je doet, wanneer en waar. Alleen de naam is nodig.",
+    "visibility": "Wie het plan ziet.",
+    "participants": "Wie meegaat. Zoek op hun naam op deze site.",
+    "stopTitle": "Wat je gaat doen, zoals de Triglav beklimmen.",
+    "stopDate": "Op welke dag.",
+    "stopPlace": "De plaats waar het is.",
+    "stopLink": "Bijvoorbeeld een boeking of de website van de plek.",
+    "stopCost": "Wat het ongeveer kost.",
+    "stopNote": "Wat je niet mag vergeten, zoals de tijd of entree.",
+    "contactName": "Wie men moet inlichten als er iets gebeurt.",
+    "contactPhone": "Met landcode, zoals +31.",
+    "contactNote": "Bijvoorbeeld wie het is en welke taal die spreekt.",
+    "linkKind": "Lezen kan met alleen de link. Meedoen vraagt een account.",
+    "linkDays": "Wanneer de link niet meer werkt.",
+    "role": "Lezers wijzigen niets. Bewerkers kunnen de stops wijzigen.",
+    "total": "Wat de reis voor iedereen samen kost.",
+    "perPerson": "Wat het per persoon is.",
+    "split": "Hoe jullie de kosten delen.",
+    "deposit": "Wat iedereen vooraf betaalt.",
+    "depositDue": "Wanneer de aanbetaling binnen moet zijn.",
+    "sharedCosts": "Bijvoorbeeld auto, brandstof en slaapplekken.",
+    "ownCosts": "Bijvoorbeeld eten, vluchten en verzekering.",
+    "settling": "Wie wanneer en hoe betaalt. Alleen mensen in het plan zien dit.",
+    "budgetNote": "Wat jullie verder hebben afgesproken.",
+    "inLinks": "Wie de link heeft, ziet alles behalve hoe jullie afrekenen."
+  },
+  "ride": {
+    "from": "De plaats waar je vertrekt.",
+    "to": "De plaats waar je heen gaat.",
+    "country": "Het land waar de rit begint.",
+    "date": "Wanneer je vertrekt, hoogstens een jaar vooruit.",
+    "time": "Plaatselijke tijd waar je vertrekt.",
+    "seats": "Hoeveel mensen je kunt meenemen.",
+    "contribution": "Wat ieder aan brandstof geeft. Een deel van de kosten, geen winst. Dat regelen jullie zelf.",
+    "note": "Bijvoorbeeld hoeveel bagage past. Schrijf niet waar je precies slaapt.",
+    "askSeats": "Hoeveel plekken je nodig hebt.",
+    "askMessage": "Waar je wilt instappen en hoeveel bagage je hebt."
+  },
+  "nearby": {
+    "town": "De plaats waar je zult zijn.",
+    "from": "De dag van aankomst.",
+    "to": "De dag van vertrek.",
+    "note": "Wat je wilt doen. Geen adres en geen naam van een hostel."
+  },
+  "question": {
+    "title": "Stel je vraag in één zin.",
+    "country": "Over welk land het gaat.",
+    "place": "Als de plaats ertoe doet.",
+    "body": "Wat je al weet en hebt geprobeerd.",
+    "context": "Bijvoorbeeld drie maanden vanaf mei, met de auto.",
+    "tags": "Hoogstens vijf woorden, met komma's ertussen.",
+    "answer": "Wat je uit eigen ervaring weet.",
+    "comment": "Een korte aanvulling of verbetering.",
+    "log": "Een verhaal van jou dat meer vertelt."
+  },
+  "experience": {
+    "section": "Waar het bij je ervaring hoort.",
+    "title": "Bijvoorbeeld kiwi's plukken of barista.",
+    "country": "Waar het was.",
+    "year": "Alleen het jaar, zoals 2025.",
+    "details": "Wat je deed en leerde."
+  },
+  "employer": {
+    "name": "De naam waaronder het bedrijf werk aanbiedt.",
+    "town": "De plaats van het werk.",
+    "kind": "Wat voor bedrijf het is.",
+    "from": "Wanneer je begon.",
+    "to": "Wanneer je stopte.",
+    "role": "Wat je er deed.",
+    "pay": "1 is heel slecht, 5 heel goed.",
+    "conditions": "Uren, behandeling en veiligheid. 1 is heel slecht, 5 heel goed.",
+    "accommodation": "1 is heel slecht, 5 heel goed.",
+    "return": "Of je het werk weer zou aannemen.",
+    "text": "Wat goed en slecht was en wat de volgende moet weten. Geen namen van privépersonen.",
+    "position": "Wat je bij het bedrijf doet.",
+    "registerUrl": "De pagina van het bedrijf in het handelsregister.",
+    "website": "Het hele adres, begint met https://.",
+    "note": "Bijvoorbeeld een e-mail via de bedrijfswebsite. Stuur geen documenten of kopieën."
+  },
+  "rental": {
+    "price": "Wat één dag kost. 0 is gratis.",
+    "deposit": "Wat je contant krijgt en later teruggeeft. Wij innen geen borg.",
+    "min": "Het minste aantal dagen dat je uitleent.",
+    "max": "Het meeste aantal dagen dat je uitleent.",
+    "from": "Vanaf wanneer je uitleent. Leeg als het nu kan.",
+    "to": "Tot wanneer je uitleent. Leeg als het niet uitmaakt.",
+    "conditions": "Wat erbij zit en hoe je ermee omgaat. Iedereen ziet het, dus geen adres of nummer.",
+    "first": "De dag waarop je het ophaalt.",
+    "last": "De dag waarop je het terugbrengt.",
+    "message": "Waarvoor je het nodig hebt. Schrijf niet waar je precies woont.",
+    "handover": "Waar en wanneer jullie afspreken. Alleen de lener ziet dit, na jouw akkoord."
+  },
+  "watch": {
+    "kind": "De velden hieronder veranderen mee.",
+    "name": "Naam van de zoekopdracht. Leeg: wij kiezen er een.",
+    "search": "Woorden die in de advertentie moeten staan.",
+    "category": "Alleen deze categorie, of alle.",
+    "price": "De prijs van en tot. Eén is genoeg.",
+    "currency": "Alleen advertenties in dezelfde valuta worden gevonden.",
+    "place": "De plaats waar je zoekt.",
+    "country": "Het land waar je zoekt.",
+    "to": "De plaats waar je heen wilt.",
+    "dates": "De dagen waarop je kunt."
+  },
+  "report": {
+    "reason": "Kies wat het best past.",
+    "details": "Wat er gebeurde. Het helpt ons beslissen."
+  },
+  "feedback": {
+    "type": "Of iets kapot is, iets mist of je een vraag hebt.",
+    "category": "Waarover het gaat.",
+    "priority": "Hoe erg het stoort. Kritiek: de site is niet te gebruiken.",
+    "title": "Waar het om gaat, in één zin.",
+    "description": "Bij een fout: op welke pagina en na wat."
+  },
+  "story": {
+    "kind": "Een verhaal gaat over je reis, een artikel geeft advies.",
+    "language": "De taal waarin je schrijft.",
+    "title": "Waarover het gaat en waar het speelt.",
+    "text": "Wat je meemaakte of ontdekte. De knoppen voegen een kop, lijst en link toe.",
+    "location": "De plaats of het land waarover je schrijft.",
+    "photos": "Alleen foto's die je mag publiceren."
+  },
+  "profile": {
+    "displayName": "De naam of bijnaam die anderen zien.",
+    "firstName": "Zichtbaar als je de weergavenaam leeg laat.",
+    "lastName": "Hoef je niet in te vullen.",
+    "bio": "Een paar zinnen over wie je bent en hoe je reist.",
+    "makeProfilePublic": "Zonder dit kan niemand je profiel openen.",
+    "location": "Waar je nu bent. De plaats is genoeg.",
+    "nationality": "Waar je vandaan komt.",
+    "dateOfBirth": "Alleen jij ziet het.",
+    "travelExperience": "Hoeveel je tot nu toe hebt gereisd.",
+    "languages": "Talen waarin je je redt. Bevestig elke taal.",
+    "interests": "Wat je graag doet. Bevestig elk ding.",
+    "website": "Het hele adres, begint met https://.",
+    "link": "De accountnaam of het hele adres.",
+    "showLinks": "De links staan onder elk van je artikelen."
+  },
+  "contract": {
+    "name": "Volledige naam zoals in het identiteitsbewijs.",
+    "address": "Het vaste adres.",
+    "contact": "Waar deze persoon te bereiken is.",
+    "make": "De fabrikant uit de voertuigpapieren.",
+    "model": "Het model uit de voertuigpapieren.",
+    "year": "Het bouwjaar uit de voertuigpapieren.",
+    "registration": "Het huidige kenteken.",
+    "vin": "17 tekens uit de papieren. Vergelijk met het nummer op het voertuig.",
+    "odometer": "De stand bij de overdracht.",
+    "price": "Het afgesproken bedrag.",
+    "currency": "Bijvoorbeeld NZD, AUD of EUR.",
+    "date": "De dag van de overdracht.",
+    "time": "Het tijdstip van de overdracht.",
+    "defects": "Alles wat de verkoper weet.",
+    "included": "Bijvoorbeeld sleutels, reservewielen, slaapspullen."
+  },
+  "budget": {
+    "country": "Waar je gaat werken. Valuta en loon veranderen mee.",
+    "region": "Het loon verschilt per regio.",
+    "weeks": "Hoeveel weken je verdient.",
+    "hours": "Hoeveel uur per week je werkt.",
+    "wage": "Het uurloon vóór belasting.",
+    "accommodation": "Wat je per week aan wonen betaalt.",
+    "food": "Wat je per week aan eten betaalt.",
+    "transport": "Wat je per week aan vervoer betaalt.",
+    "other": "Telefoon, uitgaan en de rest, per week.",
+    "visa": "Wat het visum kost, eens per reis.",
+    "flight": "De vlucht heen en terug.",
+    "insurance": "Verzekering voor de hele periode."
+  },
+  "checklist": {
+    "country": "Waar je heen gaat.",
+    "date": "Hiermee rekenen we uit wat je wanneer moet doen."
+  },
+  "boost": {
+    "code": "Heb je een code, typ die en bevestig. Anders leeg laten."
+  },
+  "rating": {
+    "comment": "Wat goed was en wat niet. Iedereen kan het lezen."
+  }
+}

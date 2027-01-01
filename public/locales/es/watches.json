@@ -13,7 +13,7 @@
     "place": "Ciudad o país",
     "submit": "Crear alerta",
     "kind": "¿Qué buscas?",
-    "name": "Nombre (opcional)",
+    "name": "Nombre",
     "from": "Desde",
     "to": "Hasta",
     "dateFrom": "No antes del",

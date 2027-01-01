@@ -50,11 +50,16 @@ vi.mock('../../form-context', () => ({
           <input type="file" id={name} name={name} {...props} />
         </div>
       ),
-      TagsInput: ({ name, label, ...props }: any) => (
-        <div>
-          <label htmlFor={name}>{label}</label>
-          <input type="text" id={name} name={name} {...props} />
-        </div>
+      Choice: ({ name, label, options }: any) => (
+        <fieldset>
+          <legend>{label}</legend>
+          {options.map((option: any) => (
+            <label key={option.value}>
+              <input name={name} type="radio" value={option.value} />
+              {option.label}
+            </label>
+          ))}
+        </fieldset>
       ),
     }),
     SubmitButton: ({ children, ...props }: any) => (

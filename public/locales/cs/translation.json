@@ -139,7 +139,6 @@
       "title": "Notifikace"
     },
     "offline": "Žádné připojení k internetu",
-    "optional": "nepovinné",
     "otherParty": "Druhá strana",
     "rejecting": "Odmítání...",
     "results": "Zobrazeno položek: {{count}}",
@@ -167,7 +166,8 @@
       "search": "Hledat měny...",
       "notFound": "Žádné měny nenalezeny",
       "select": "Vyberte měnu"
-    }
+    },
+    "fieldHelp": "Nápověda"
   },
   "community": {
     "endOfList": "To jsou všichni cestovatelé v komunitě",
@@ -421,14 +421,14 @@
     "authRequired": "Přihlaste se pro odeslání zpětné vazby",
     "categories": {
       "accessibility": "Přístupnost",
-      "documentation": "Dokumentace",
-      "functionality": "Funkčnost",
-      "internationalization": "Mezinárodní podpora",
-      "mobile": "Mobilní",
+      "documentation": "Návody",
+      "functionality": "Co web umí",
+      "internationalization": "Překlady",
+      "mobile": "Na telefonu",
       "other": "Jiné",
-      "performance": "Výkon",
+      "performance": "Rychlost",
       "security": "Bezpečnost",
-      "ui-ux": "UI/UX"
+      "ui-ux": "Vzhled a ovládání"
     },
     "category": "Kategorie",
     "description": "Popis",
@@ -468,8 +468,6 @@
     "submitTitle": "Odeslat zpětnou vazbu",
     "successTitle": "Zpětná vazba odeslána!",
     "tags": "Štítky",
-    "tagsHelp": "Podle štítků se zpětná vazba lépe hledá",
-    "tagsPlaceholder": "Přidat štítky...",
     "title": "Název",
     "titlePlaceholder": "Stručný popis vaší zpětné vazby",
     "type": "Typ zpětné vazby",
@@ -613,8 +611,7 @@
         "failed": "Nepodařilo se přihlásit na práci",
         "loginRequired": "Pro přihlášení na práci musíte být přihlášeni"
       },
-      "resumeUrl": "Odkaz na životopis (nepovinný)",
-      "resumeUrlHint": "Vložte odkaz na svůj online životopis nebo portfolio (Google Drive, Dropbox, vlastní web atd.)",
+      "resumeUrl": "Odkaz na životopis",
       "submit": "Odeslat přihlášku",
       "title": "Odpovědět na nabídku",
       "submitting": "Odesílám...",
@@ -627,8 +624,8 @@
       "healthcare": "Zdravotnictví",
       "other": "Jiné",
       "remote": "Práce na dálku",
-      "retail": "Maloobchod",
-      "tourism": "Turistika",
+      "retail": "Obchod",
+      "tourism": "Cestovní ruch",
       "hospitality": "Pohostinství"
     },
     "create": {
@@ -639,27 +636,21 @@
         "currency": "Měna",
         "description": "Popis práce",
         "descriptionTags": "Popis a štítky",
-        "duration": "Délka",
+        "duration": "Na jak dlouho",
         "employmentType": "Typ úvazku",
-        "frequency": "Frekvence",
+        "frequency": "Platí se",
         "location": "Místo",
         "locationSalary": "Místo a plat",
-        "googleHint": "Když to vyplníte, může to Google ukázat ve vyhledávání práce.",
         "salaryAmount": "Výše platu",
         "tags": "Štítky",
-        "tagsHelp": "Podle štítků vaši nabídku práce ostatní snáz najdou",
         "title": "Název pozice",
         "accommodation": "Ubytování je zahrnuto",
         "descriptionCounter": "{{used}} / {{max}} znaků"
       },
       "new": "Vytvořit nabídku",
       "placeholders": {
-        "category": "Vyberte kategorii",
         "company": "např. Hotel Praha",
         "description": "Podrobný popis práce, požadavky a benefity...",
-        "duration": "Vyberte délku",
-        "employmentType": "Vyberte typ úvazku",
-        "frequency": "Vyberte frekvenci",
         "location": "např. Praha, Česká republika",
         "salary": "např. 1200",
         "tags": "Napište štítek a potvrďte klávesou Enter",
@@ -682,13 +673,13 @@
     "durations": {
       "3-6 months": "3–6 měsíců",
       "6+ months": "6 a více měsíců",
-      "permanent": "Trvalá pozice",
+      "permanent": "Natrvalo",
       "1-3 months": "1–3 měsíce"
     },
     "employmentTypes": {
       "PART_TIME": "Částečný úvazek",
       "FULL_TIME": "Plný úvazek",
-      "CONTRACT": "Kontrakt",
+      "CONTRACT": "Živnost nebo kontrakt",
       "TEMPORARY": "Dočasná práce",
       "CASUAL": "Brigáda"
     },
@@ -708,11 +699,11 @@
       "duration": "Délka"
     },
     "frequency": {
-      "daily": "Denně",
-      "monthly": "Měsíčně",
-      "weekly": "Týdně",
-      "yearly": "Ročně",
-      "hourly": "Za hodinu"
+      "daily": "za den",
+      "monthly": "za měsíc",
+      "weekly": "za týden",
+      "yearly": "za rok",
+      "hourly": "za hodinu"
     },
     "map": {
       "geoDenied": "Nepodařilo se zjistit vaši polohu. Zkontrolujte oprávnění v prohlížeči.",
@@ -944,7 +935,7 @@
     "offerSuccessDescription": "Prodávající byl upozorněn na vaši nabídku.",
     "offerError": "Nepodařilo se odeslat nabídku",
     "submitOffer": "Odeslat nabídku",
-    "messagePlaceholder": "Přidejte zprávu pro prodávajícího (nepovinné)",
+    "messagePlaceholder": "Přidejte zprávu pro prodávajícího",
     "filters": {
       "category": "Kategorie",
       "condition": "Stav",
@@ -966,7 +957,7 @@
       "equipmentPlaceholder": "např. GPS, střešní nosič (potvrďte klávesou Enter)",
       "inspectionNotes": "Poznámky k STK",
       "inspectionValidUntil": "Platnost STK do",
-      "listForSale": "Nabídnout tuto položku k prodeji na tržišti",
+      "listForSale": "Prodat na tržišti",
       "locationN": "Místo {{n}}",
       "locations": "Místo",
       "make": "Značka",
@@ -976,7 +967,6 @@
       "model": "Model",
       "modelPlaceholder": "např. Camry",
       "photos": "Fotografie",
-      "photosHint": "Můžete nahrát až 10 fotografií. Soubory budou nahrány po odeslání formuláře.",
       "price": "Cena",
       "primaryLocation": "Hlavní místo",
       "searchLocation": "Hledat zemi nebo město...",
@@ -990,12 +980,10 @@
       "priceRequired": "Chcete-li věc nabídnout k prodeji, zadejte cenu vyšší než 0.",
       "saveError": "Inzerát se nepodařilo uložit.",
       "loadingGallery": "Načítání galerie…",
-      "onlySave": "Jen uložit. Půjčování můžete nastavit potom.",
       "whatNext": "Co s tím chcete udělat?",
-      "moreVehicle": "Další údaje o vozidle (nepovinné)",
+      "moreVehicle": "Další údaje o vozidle",
       "onlySaveVehicle": "Jen uložit",
       "business": "Prodávám nebo půjčuji jako podnikatel",
-      "businessHint": "Podnikatel to musí ze zákona uvést. Pokud jste soukromá osoba, nechte prázdné.",
       "photosAndCategory": "Fotky a kategorie",
       "priceAndPlace": "Cena a místo",
       "equipmentAndDescription": "Výbava a popis",
@@ -1070,7 +1058,7 @@
       "suggest": "Navrhnout jinou cenu",
       "description": "Kupující může vaši cenu přijmout, nebo svou nabídku změnit.",
       "price": "Vaše cena",
-      "note": "Poznámka (nepovinná)",
+      "note": "Poznámka",
       "send": "Odeslat",
       "waiting": "Váš návrh: {{price}}. Čeká se na kupujícího.",
       "fromSeller": "Prodávající navrhuje {{price}}",
@@ -1082,10 +1070,10 @@
     },
     "conditions": {
       "new": "Nové",
-      "excellent": "Výborný",
-      "good": "Dobrý",
-      "fair": "Ucházející",
-      "poor": "Špatný"
+      "excellent": "Jako nové",
+      "good": "Dobrý stav",
+      "fair": "Opotřebené",
+      "poor": "Hodně opotřebené"
     },
     "status": {
       "deleted": "Smazáno"
@@ -1444,9 +1432,9 @@
     "displayName": "Zobrazované jméno",
     "displayNamePlaceholder": "Jak vás uvidí ostatní",
     "editProfile": "Upravit profil",
-    "experienceBeginner": "Začátečník",
-    "experienceExpert": "Expert",
-    "experienceIntermediate": "Pokročilý",
+    "experienceBeginner": "Začínám",
+    "experienceExpert": "Cestuji hodně",
+    "experienceIntermediate": "Mám za sebou pár cest",
     "firstName": "Křestní jméno",
     "imageUploadFailed": "Nepodařilo se nahrát obrázek",
     "imageUploadSuccess": "Obrázek byl úspěšně nahrán",
@@ -1716,7 +1704,7 @@
     },
     "itinerary": {
       "location": "Místo",
-      "note": "Poznámka (nepovinné)",
+      "note": "Poznámka",
       "title": "Aktivita",
       "titlePlaceholder": "Název aktivity",
       "date": "Datum"
@@ -1818,7 +1806,7 @@
       "titlePlaceholder": "např. Můj týden v Praze",
       "kind": "Co píšete?",
       "language": "Jazyk",
-      "addLanguage": "Přidat další jazyk (nepovinné)",
+      "addLanguage": "Přidat další jazyk",
       "removeLanguage": "Odebrat tuto verzi",
       "approval": "Zveřejníme po schválení.",
       "editWarning": "Změněný text musíme znovu schválit.",
@@ -1901,7 +1889,6 @@
     },
     "errorIcon": "Ikona chyby",
     "successIcon": "Ikona úspěchu",
-    "warningIcon": "Ikona varování",
     "brandLogo": "Logo BackpackerPortal",
     "languageSelector": "Výběr jazyka",
     "userMenu": "Uživatelská nabídka",
@@ -2098,7 +2085,7 @@
     "rate": "Jaký byl obchod s {{name}}?",
     "rateHint": "Hodnocení je veřejné a pomůže ostatním s rozhodnutím.",
     "stars": "{{rating}} z 5 hvězdiček",
-    "comment": "Komentář (nepovinný)",
+    "comment": "Komentář",
     "send": "Odeslat hodnocení",
     "title": "Hodnocení od ostatních",
     "average": "{{rating}} ★, počet hodnocení: {{total}}"

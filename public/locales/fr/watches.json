@@ -13,7 +13,7 @@
     "place": "Ville ou pays",
     "submit": "Créer l’alerte",
     "kind": "Que cherches-tu ?",
-    "name": "Nom (facultatif)",
+    "name": "Nom",
     "from": "De",
     "to": "À",
     "dateFrom": "Pas avant le",

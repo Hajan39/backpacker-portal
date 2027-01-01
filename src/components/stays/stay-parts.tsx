@@ -6,6 +6,7 @@ import {
   cardLinkClass,
   clickableCardClass,
 } from "@/components/common/clickable-card";
+import { Notice } from "@/components/common/notice";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -27,10 +28,7 @@ export function WorkNote({ country }: { country?: string }) {
   const { t, i18n } = useTranslation("stays");
   const rules = country ? RULES[country] : undefined;
   return (
-    <div
-      className="space-y-2 rounded-xl border border-warning-line bg-warning-soft p-4 text-sm text-warning"
-      data-testid="work-note"
-    >
+    <Notice className="space-y-2" data-testid="work-note" tone="warning">
       <p>{t("workAdvice")}</p>
       <p>
         {t("workNote")}
@@ -50,7 +48,7 @@ export function WorkNote({ country }: { country?: string }) {
           </>
         )}
       </p>
-    </div>
+    </Notice>
   );
 }
 

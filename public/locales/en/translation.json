@@ -139,7 +139,6 @@
       "title": "Notifications"
     },
     "offline": "No internet connection",
-    "optional": "optional",
     "otherParty": "Other Party",
     "rejecting": "Rejecting...",
     "results": "Showing {{count}} items",
@@ -167,7 +166,8 @@
       "search": "Search currencies...",
       "notFound": "No currencies found",
       "select": "Select currency"
-    }
+    },
+    "fieldHelp": "Help"
   },
   "community": {
     "endOfList": "You've seen all travelers in the community",
@@ -421,14 +421,14 @@
     "authRequired": "Sign in to submit feedback",
     "categories": {
       "accessibility": "Accessibility",
-      "documentation": "Documentation",
-      "functionality": "Functionality",
-      "internationalization": "Internationalization",
-      "mobile": "Mobile",
+      "documentation": "Guides",
+      "functionality": "What the site can do",
+      "internationalization": "Translations",
+      "mobile": "On a phone",
       "other": "Other",
-      "performance": "Performance",
+      "performance": "Speed",
       "security": "Security",
-      "ui-ux": "UI/UX"
+      "ui-ux": "Look and controls"
     },
     "category": "Category",
     "description": "Description",
@@ -468,8 +468,6 @@
     "submitTitle": "Submit Feedback",
     "successTitle": "Feedback submitted!",
     "tags": "Tags",
-    "tagsHelp": "Add relevant tags for better categorization of your feedback",
-    "tagsPlaceholder": "Add tags...",
     "title": "Title",
     "titlePlaceholder": "Brief description of your feedback",
     "type": "Feedback type",
@@ -613,8 +611,7 @@
         "failed": "Failed to apply for job",
         "loginRequired": "You must be logged in to apply for a job"
       },
-      "resumeUrl": "Resume URL (optional)",
-      "resumeUrlHint": "Provide a link to your online resume or portfolio (Google Drive, Dropbox, personal website, etc.)",
+      "resumeUrl": "Resume URL",
       "submit": "Submit Application",
       "title": "Apply for Job",
       "submitting": "Submitting...",
@@ -641,25 +638,19 @@
         "descriptionTags": "Description & Tags",
         "duration": "Duration",
         "employmentType": "Employment type",
-        "frequency": "Frequency",
+        "frequency": "Paid",
         "location": "Location",
         "locationSalary": "Location & Salary",
-        "googleHint": "If you fill this in, Google can show it in its job search.",
         "salaryAmount": "Salary Amount",
         "tags": "Tags",
-        "tagsHelp": "Add relevant tags to help others find your job offer",
         "title": "Job title",
         "accommodation": "Accommodation is included",
         "descriptionCounter": "{{used}} / {{max}} characters"
       },
       "new": "Create Offer",
       "placeholders": {
-        "category": "Select category",
         "company": "e.g. Hotel Prague",
         "description": "Detailed job description, requirements and benefits...",
-        "duration": "Select duration",
-        "employmentType": "Select employment type",
-        "frequency": "Select frequency",
         "location": "e.g. Prague, Czech Republic",
         "salary": "e.g. 1200",
         "tags": "Enter tag and confirm with Enter",
@@ -708,11 +699,11 @@
       "duration": "Duration"
     },
     "frequency": {
-      "daily": "Daily",
-      "monthly": "Monthly",
-      "weekly": "Weekly",
-      "yearly": "Yearly",
-      "hourly": "Hourly"
+      "daily": "per day",
+      "monthly": "per month",
+      "weekly": "per week",
+      "yearly": "per year",
+      "hourly": "per hour"
     },
     "map": {
       "geoDenied": "Couldn't get your location. Check your browser permissions.",
@@ -941,7 +932,7 @@
     "offerSuccessDescription": "The seller will be notified about your offer.",
     "offerError": "Failed to create offer",
     "submitOffer": "Submit Offer",
-    "messagePlaceholder": "Add a message to the seller (optional)",
+    "messagePlaceholder": "Add a message to the seller",
     "filters": {
       "category": "Category",
       "condition": "Condition",
@@ -963,7 +954,7 @@
       "equipmentPlaceholder": "e.g. GPS, Roof Rack, etc. (Press Enter to add)",
       "inspectionNotes": "Inspection Notes",
       "inspectionValidUntil": "Inspection Valid Until",
-      "listForSale": "List this item for sale in the marketplace",
+      "listForSale": "Sell it on the marketplace",
       "locationN": "Location {{n}}",
       "locations": "Locations",
       "make": "Make",
@@ -973,7 +964,6 @@
       "model": "Model",
       "modelPlaceholder": "e.g. Camry",
       "photos": "Photos",
-      "photosHint": "You can upload up to 10 photos. Files will be uploaded when you submit the form.",
       "price": "Price",
       "primaryLocation": "Primary Location",
       "searchLocation": "Search country or city...",
@@ -987,12 +977,10 @@
       "priceRequired": "Enter a price greater than 0 to list the item for sale.",
       "saveError": "Failed to save the listing.",
       "loadingGallery": "Loading gallery…",
-      "onlySave": "Only save it. You can set up lending afterwards.",
       "whatNext": "What do you want to do with it?",
-      "moreVehicle": "More about the vehicle (optional)",
+      "moreVehicle": "More about the vehicle",
       "onlySaveVehicle": "Only save it",
       "business": "I sell or lend as a business",
-      "businessHint": "The law asks businesses to say so. Leave it empty if you are a private person.",
       "photosAndCategory": "Photos and category",
       "priceAndPlace": "Price and place",
       "equipmentAndDescription": "Equipment and description",
@@ -1067,7 +1055,7 @@
       "suggest": "Suggest another price",
       "description": "The buyer can accept your price or change their offer.",
       "price": "Your price",
-      "note": "Note (optional)",
+      "note": "Note",
       "send": "Send",
       "waiting": "You suggested {{price}}. Waiting for the buyer.",
       "fromSeller": "The seller suggests {{price}}",
@@ -1079,10 +1067,10 @@
     },
     "conditions": {
       "new": "New",
-      "excellent": "Excellent",
+      "excellent": "Like new",
       "good": "Good",
-      "fair": "Fair",
-      "poor": "Poor"
+      "fair": "Worn",
+      "poor": "Heavily worn"
     },
     "status": {
       "deleted": "Deleted"
@@ -1441,9 +1429,9 @@
     "displayName": "Display Name",
     "displayNamePlaceholder": "How others will see you",
     "editProfile": "Edit Profile",
-    "experienceBeginner": "Beginner",
-    "experienceExpert": "Expert",
-    "experienceIntermediate": "Intermediate",
+    "experienceBeginner": "Just starting",
+    "experienceExpert": "Travel a lot",
+    "experienceIntermediate": "A few trips",
     "firstName": "First Name",
     "imageUploadFailed": "Failed to upload image",
     "imageUploadSuccess": "Image uploaded successfully",
@@ -1713,7 +1701,7 @@
     },
     "itinerary": {
       "location": "Location",
-      "note": "Note (optional)",
+      "note": "Note",
       "title": "Activity",
       "titlePlaceholder": "Activity title",
       "date": "Date"
@@ -1813,7 +1801,7 @@
       "titlePlaceholder": "e.g., My Adventure in Iceland",
       "kind": "What are you writing?",
       "language": "Language",
-      "addLanguage": "Add another language (optional)",
+      "addLanguage": "Add another language",
       "removeLanguage": "Remove this version",
       "approval": "Published after approval.",
       "editWarning": "A changed text has to be approved again.",
@@ -1896,7 +1884,6 @@
     },
     "errorIcon": "Error Icon",
     "successIcon": "Success Icon",
-    "warningIcon": "Warning Icon",
     "brandLogo": "BackpackerPortal logo",
     "languageSelector": "Language selector",
     "userMenu": "User menu",
@@ -2093,7 +2080,7 @@
     "rate": "How did it go with {{name}}?",
     "rateHint": "Your rating is public and helps others decide.",
     "stars": "{{rating}} out of 5 stars",
-    "comment": "Comment (optional)",
+    "comment": "Comment",
     "send": "Send rating",
     "title": "Ratings from other members",
     "average": "{{rating}} ★ from {{total}} ratings"

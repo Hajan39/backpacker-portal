@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Notice } from "@/components/common/notice";
 import { NotificationsList } from "@/components/common/notifications-list";
 import { PageLayout } from "@/components/common/page-layout";
 import { PhoneAppButton } from "@/components/common/phone-app";
@@ -28,15 +29,12 @@ const NotificationsPage: React.FC = () => {
           </div>
         )}
         {isError && (
-          <div
-            className="rounded-md border border-danger-line bg-danger-soft p-3 text-danger"
-            role="alert"
-          >
+          <Notice role="alert" tone="danger">
             {t(
               "common.notifications.loadError",
               "Failed to load notifications."
             )}
-          </div>
+          </Notice>
         )}
         {!(isLoading || isError) && (
           <Card className="gap-0 overflow-hidden py-0">

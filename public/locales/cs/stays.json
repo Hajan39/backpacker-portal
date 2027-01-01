@@ -33,8 +33,8 @@
     "transport": "Doprava"
   },
   "form": {
-    "kind": "Za co",
-    "place": "Kde budete spát",
+    "kind": "Cena",
+    "place": "Kde se spí",
     "title": "Nadpis",
     "town": "Město",
     "townHint": "Uveďte jen město. Adresu pošlete až ve zprávě.",
@@ -94,5 +94,11 @@
     "guests": "Zadejte 1 až 8 lidí."
   },
   "signIn": "Přihlásit se",
-  "loadError": "Nepodařilo se načíst."
+  "loadError": "Nepodařilo se načíst.",
+  "steps": {
+    "offer": "Co nabízíte",
+    "about": "Popis a místo",
+    "help": "Pomoc",
+    "when": "Kdy"
+  }
 }

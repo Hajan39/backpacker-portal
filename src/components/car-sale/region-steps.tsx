@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { QUESTIONS, type Region, type Side } from "./regions";
 
 const LINK = "break-all text-primary underline";
@@ -13,9 +14,7 @@ export const RegionSteps: React.FC<{ region: Region }> = ({ region }) => {
   return (
     <div className="space-y-4">
       {region.facts.length === 0 && (
-        <p className="rounded-lg bg-warning-soft p-3 text-sm text-warning">
-          {t("steps.unchecked")}
-        </p>
+        <Notice tone="warning">{t("steps.unchecked")}</Notice>
       )}
       <div className="grid gap-4 sm:grid-cols-2">
         {SIDES.map((side) => {

@@ -68,6 +68,7 @@ function BudgetEditor({
           {(field) => (
             <field.TextField
               autoComplete="off"
+              help="trip.total"
               inputMode="decimal"
               label={t("budget.total")}
               name="total"
@@ -78,6 +79,7 @@ function BudgetEditor({
           {(field) => (
             <field.TextField
               autoComplete="off"
+              help="trip.perPerson"
               inputMode="decimal"
               label={t("budget.perPerson")}
               name="per_person"
@@ -87,6 +89,7 @@ function BudgetEditor({
         <form.AppField name="currency">
           {(field) => (
             <field.Select
+              help="common.currency"
               label={t("currency")}
               name="currency"
               options={getAllCurrencies().map(({ code }) => ({
@@ -98,7 +101,8 @@ function BudgetEditor({
         </form.AppField>
         <form.AppField name="split">
           {(field) => (
-            <field.Select
+            <field.Choice
+              help="trip.split"
               label={t("budget.split")}
               name="split"
               options={SPLITS.map((split) => ({
@@ -112,6 +116,7 @@ function BudgetEditor({
           {(field) => (
             <field.TextField
               autoComplete="off"
+              help="trip.deposit"
               inputMode="decimal"
               label={t("budget.deposit")}
               name="deposit"
@@ -121,6 +126,7 @@ function BudgetEditor({
         <form.AppField name="deposit_due">
           {(field) => (
             <field.TextField
+              help="trip.depositDue"
               label={t("budget.depositDue")}
               name="deposit_due"
               type="date"
@@ -131,6 +137,7 @@ function BudgetEditor({
       <form.AppField name="shared_costs">
         {(field) => (
           <field.Textarea
+            help="trip.sharedCosts"
             label={t("budget.sharedCosts")}
             maxLength={MAX_TEXT}
             name="shared_costs"
@@ -140,6 +147,7 @@ function BudgetEditor({
       <form.AppField name="own_costs">
         {(field) => (
           <field.Textarea
+            help="trip.ownCosts"
             label={t("budget.ownCosts")}
             maxLength={MAX_TEXT}
             name="own_costs"
@@ -149,7 +157,7 @@ function BudgetEditor({
       <form.AppField name="settling">
         {(field) => (
           <field.Textarea
-            helperText={t("budget.settlingHint")}
+            help="trip.settling"
             label={t("budget.settling")}
             maxLength={MAX_TEXT}
             name="settling"
@@ -159,6 +167,7 @@ function BudgetEditor({
       <form.AppField name="note">
         {(field) => (
           <field.Textarea
+            help="trip.budgetNote"
             label={t("budget.note")}
             maxLength={MAX_TEXT}
             name="note"
@@ -169,21 +178,18 @@ function BudgetEditor({
         {(field) => (
           <div className="flex items-start gap-3">
             <Switch
-              aria-describedby="budget-in-links-hint"
               checked={field.state.value}
               id="budget-in-links"
               onCheckedChange={field.handleChange}
             />
-            <div className="space-y-1">
-              <Label className="leading-6" htmlFor="budget-in-links">
+            <div className="min-w-0 flex-1">
+              <Label
+                className="leading-6"
+                help="trip.inLinks"
+                htmlFor="budget-in-links"
+              >
                 {t("budget.inLinks")}
               </Label>
-              <p
-                className="text-muted-foreground text-sm"
-                id="budget-in-links-hint"
-              >
-                {t("budget.inLinksHint")}
-              </p>
             </div>
           </div>
         )}

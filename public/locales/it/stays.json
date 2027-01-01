@@ -33,7 +33,7 @@
     "transport": "Trasporto"
   },
   "form": {
-    "kind": "In cambio di cosa",
+    "kind": "Costo",
     "place": "Dove si dorme",
     "title": "Titolo",
     "town": "Città",
@@ -94,5 +94,11 @@
     "guests": "Inserisci da 1 a 8 persone."
   },
   "signIn": "Accedi",
-  "loadError": "Caricamento non riuscito."
+  "loadError": "Caricamento non riuscito.",
+  "steps": {
+    "offer": "Cosa offri",
+    "about": "Descrizione e luogo",
+    "help": "L'aiuto",
+    "when": "Quando"
+  }
 }

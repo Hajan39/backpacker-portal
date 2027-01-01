@@ -11,7 +11,6 @@ import {
   Megaphone,
   MessageSquare,
   Phone,
-  Send,
   User,
 } from "lucide-react";
 import { useState } from "react";
@@ -189,6 +188,7 @@ const ContactPage: React.FC = () => {
                     <div>
                       <Label
                         className="mb-1 leading-5"
+                        help="contact.name"
                         htmlFor="contact-name"
                         required
                       >
@@ -210,6 +210,7 @@ const ContactPage: React.FC = () => {
                     <div>
                       <Label
                         className="mb-1 leading-5"
+                        help="contact.email"
                         htmlFor="contact-email"
                         required
                       >
@@ -231,7 +232,11 @@ const ContactPage: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <Label className="mb-1 leading-5" htmlFor="contact-subject">
+                    <Label
+                      className="mb-1 leading-5"
+                      help="contact.subject"
+                      htmlFor="contact-subject"
+                    >
                       {t("contact.form.subject", "Subject")}
                     </Label>
                     <Input
@@ -249,6 +254,7 @@ const ContactPage: React.FC = () => {
                   <div>
                     <Label
                       className="mb-1 leading-5"
+                      help="contact.message"
                       htmlFor="contact-message"
                       required
                     >
@@ -269,7 +275,6 @@ const ContactPage: React.FC = () => {
                     />
                   </div>
                   <Button className="w-full" disabled={loading} type="submit">
-                    <Send className="mr-2 h-4 w-4" />
                     {t("contact.form.send", "Send Message")}
                   </Button>
                   <DataNote>{t("contact.form.dataNote")}</DataNote>

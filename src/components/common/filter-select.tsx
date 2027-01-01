@@ -1,5 +1,6 @@
 import type * as React from "react";
 import { useTranslation } from "react-i18next";
+import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 
 export type FilterSelectOption = {
@@ -14,6 +15,8 @@ export type FilterSelectProps = {
   onChange: (value: string) => void;
   options: FilterSelectOption[];
   className?: string;
+  /** A key of `help.json`. */
+  help?: string;
 };
 
 export const FilterSelect: React.FC<FilterSelectProps> = ({
@@ -23,17 +26,19 @@ export const FilterSelect: React.FC<FilterSelectProps> = ({
   onChange,
   options,
   className = "",
+  help,
 }) => {
   const { t } = useTranslation();
 
   return (
     <div className={className}>
-      <label
-        className="mb-1 block font-medium text-foreground text-sm"
+      <Label
+        className="mb-1 block text-foreground leading-5"
+        help={help}
         htmlFor={id}
       >
         {label}
-      </label>
+      </Label>
       <NativeSelect
         id={id}
         onChange={(e) => onChange(e.target.value)}

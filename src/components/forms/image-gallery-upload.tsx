@@ -1,10 +1,4 @@
-import {
-  ArrowLeft,
-  ArrowRight,
-  Image as ImageIcon,
-  Plus,
-  X,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Plus, X } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -192,7 +186,6 @@ export function PhotoGallery({
           onClick={() => fileInputRef.current?.click()}
           type="button"
         >
-          <ImageIcon className="mb-2 h-8 w-8 text-muted-foreground" />
           <span className="text-muted-foreground text-sm">
             {t("ui.image.add", "Add image")}
           </span>

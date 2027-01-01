@@ -5,7 +5,7 @@ import { chooseCategory, nextStep } from "./form-steps";
 import { mockSite } from "./smoke-helpers";
 import { signInMocked } from "./smoke-member";
 
-const SALE = "List this item for sale in the marketplace";
+const SALE = "Sell it on the marketplace";
 
 async function openForm(page: Page, query = "") {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -35,7 +35,7 @@ test("a new advert is for sale and asks for a price", async ({ page }) => {
   await page.getByLabel("Model").fill("Hiace");
   await nextStep(page, "Equipment and description");
   await expect(page.getByLabel("VIN")).toBeHidden();
-  await page.getByText("More about the vehicle (optional)").click();
+  await page.getByText("More about the vehicle").click();
   await expect(page.getByLabel("VIN")).toBeVisible();
   expect(await problems(page)).toEqual([]);
   if (process.env.SCREENSHOTS) {
@@ -74,7 +74,7 @@ test("who comes to lend does not have to sell", async ({ page }) => {
   await openForm(page, "?for=rent");
   await toPrice(page);
   await expect(page.getByLabel(SALE)).not.toBeChecked();
-  await expect(page.getByLabel(/^Only save it/)).toBeChecked();
+  await expect(page.getByLabel("Only save it")).toBeChecked();
   await expect(page.getByLabel("Price")).toHaveCount(0);
 });
 
@@ -84,7 +84,11 @@ test("an advert says whether a business sells", async ({ page }) => {
   const box = page.getByLabel("I sell or lend as a business");
   await expect(box).not.toBeChecked();
   await box.check();
-  await expect(box).toHaveAccessibleDescription(/The law asks businesses/);
+  await expect(
+    page.getByRole("button", { name: "Help" }).last()
+  ).toHaveAccessibleDescription("I sell or lend as a business");
+  await page.getByRole("button", { name: "Help" }).last().click();
+  await expect(page.getByText("The law asks a business")).toBeVisible();
 });
 
 for (const [business, text] of [

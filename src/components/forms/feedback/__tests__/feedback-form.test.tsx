@@ -84,11 +84,16 @@ vi.mock("../../form-context", () => ({
         Button: ({ children, ...props }: any) => (
           <button {...props}>{children}</button>
         ),
-        TagsInput: ({ name, label, ...props }: any) => (
-          <div>
-            <label htmlFor={name}>{label}</label>
-            <input type="text" id={name} name={name} {...props} />
-          </div>
+        Choice: ({ name, label, options }: any) => (
+          <fieldset>
+            <legend>{label}</legend>
+            {options.map((option: any) => (
+              <label key={option.value}>
+                <input name={name} type="radio" value={option.value} />
+                {option.label}
+              </label>
+            ))}
+          </fieldset>
         ),
       });
     },
@@ -146,7 +151,6 @@ describe("FeedbackForm", () => {
     expect(screen.getByText("Priority")).toBeInTheDocument();
     expect(screen.getByText("Title")).toBeInTheDocument();
     expect(screen.getByText("Description")).toBeInTheDocument();
-    expect(screen.getByText("Tags")).toBeInTheDocument();
   });
 
   it("renders submit button", () => {

@@ -81,7 +81,7 @@ function CheckForm({
       <form className="space-y-4" onSubmit={submit}>
         <div className="grid gap-4 sm:grid-cols-2">
           {TEXTS.map(([name, label, maxLength, required]) => (
-            <Field key={name} label={t(label)}>
+            <Field help={`employer.${name}`} key={name} label={t(label)}>
               <input
                 className={fieldClass}
                 inputMode={maxLength === 500 ? "url" : undefined}
@@ -92,7 +92,7 @@ function CheckForm({
               />
             </Field>
           ))}
-          <Field label={t("list.country")}>
+          <Field help="common.country" label={t("list.country")}>
             <NativeSelect
               onChange={(event) => set({ country: event.target.value })}
               required
@@ -109,7 +109,7 @@ function CheckForm({
             </NativeSelect>
           </Field>
         </div>
-        <Field hint={t("check.noteHint")} label={t("check.note")}>
+        <Field help="employer.note" label={t("check.note")}>
           <textarea
             className={fieldClass}
             maxLength={1000}

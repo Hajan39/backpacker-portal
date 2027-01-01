@@ -164,11 +164,11 @@ test("a new advert asks what it is, and a car gets its own steps", async ({
   page,
 }) => {
   await open(page, "/me/listings/create");
-  const category = page.getByLabel("Category");
-  await expect(category).toHaveText("Select category");
+  const category = page.getByRole("group", { name: "Category" });
+  await expect(category.getByRole("radio", { checked: true })).toHaveCount(0);
   await button(page, "Next").click();
   await expect(stepHeading(page)).toContainText("Step 1 of 4");
-  await expect(category).toBeFocused();
+  await expect(category.getByRole("radio").first()).toBeFocused();
   await expect(category).toHaveAccessibleDescription("Choose a category.");
   expect(await problems(page)).toEqual([]);
   await shot(page, "steps-category");
@@ -195,6 +195,8 @@ test("next stops at the first wrong field of this step", async ({ page }) => {
     /^Enter a year between 1900/
   );
   await expect(page.getByRole("alert")).toHaveCount(2);
+  // From the top: what is half under the header would count as too small.
+  await page.evaluate(() => window.scrollTo(0, 0));
   expect(await problems(page)).toEqual([]);
   await shot(page, "steps-wrong");
 
@@ -238,7 +240,7 @@ test("the back button of the phone goes one step back and loses nothing", async 
   );
   await page.goBack();
   await page.goBack();
-  await expect(page.getByLabel("Category")).toContainText("Vehicle");
+  await expect(page.getByLabel("Vehicle", { exact: true })).toBeChecked();
   await page.goBack();
   await expect(page).toHaveURL(/\/me\/listings$/);
 });
@@ -287,12 +289,8 @@ test("the last look leads back to every step", async ({ page }) => {
   await open(page, "/me/jobs/create");
   await page.getByLabel("Job title").fill("Fruit picker");
   await page.getByLabel("Company name").fill("Orchard");
-  await page.getByLabel("Category").click();
-  await page.getByRole("option").first().click();
-  const forGoogle = page.getByText("Google can show it in its job search");
-  await expect(forGoogle).toBeVisible();
+  await chooseCategory(page, "Agriculture");
   await nextStep(page, "Location & Salary");
-  await expect(forGoogle).toBeVisible();
   await page.getByLabel("Location").fill("Nelson");
   await page.getByLabel("Salary Amount").fill("-5");
   await button(page, "Next").click();
@@ -431,8 +429,7 @@ test("a job marks exactly what it refuses when empty", async ({ page }) => {
   await shot(page, "required-job");
   await page.getByLabel("Job title").fill("Fruit picker");
   await page.getByLabel("Company name").fill("Orchard");
-  await page.getByLabel("Category").click();
-  await page.getByRole("option").first().click();
+  await chooseCategory(page, "Agriculture");
   await nextStep(page, "Location & Salary");
   await marksWhatItRefuses(page, ["Location"]);
   await page.getByLabel("Location").fill("Nelson");

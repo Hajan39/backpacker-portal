@@ -94,5 +94,11 @@
     "guests": "请填写 1 到 8 人。"
   },
   "signIn": "登录",
-  "loadError": "加载失败。"
+  "loadError": "加载失败。",
+  "steps": {
+    "offer": "你提供什么",
+    "about": "说明和地点",
+    "help": "帮忙内容",
+    "when": "时间"
+  }
 }

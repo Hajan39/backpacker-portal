@@ -1,0 +1,272 @@
+{
+  "common": {
+    "country": "Bulunduğu ülke.",
+    "currency": "Tutarın para birimi."
+  },
+  "auth": {
+    "email": "Giriş yaptığın e-posta. Başkaları görmez.",
+    "password": "Hesabının şifresi. Unuttuysan kod iste.",
+    "newPassword": "Başka yerde kullanmadığın bir şifre seç.",
+    "confirm": "Aynı şifreyi tekrar yaz.",
+    "code": "Gönderdiğimiz e-postadaki rakamlar.",
+    "secondStep": "Telefonundaki doğrulama uygulamasından altı rakam."
+  },
+  "contact": {
+    "name": "Sana nasıl hitap edelim.",
+    "email": "Buraya yanıt vereceğiz.",
+    "subject": "Konuyla ilgili birkaç kelime.",
+    "message": "Neye ihtiyacın var. Hata ise hangi sayfada olduğunu yaz."
+  },
+  "job": {
+    "title": "Kimi arıyorsun, örneğin resepsiyonist ya da meyve toplayıcı.",
+    "company": "İşveren kim. Adı herkes görür.",
+    "category": "İnsanların onu bulacağı alan.",
+    "duration": "Birine ne kadar süre ihtiyacın var.",
+    "employmentType": "Yarı zamanlı, tam bir iş haftasından az saat demektir.",
+    "location": "İşin olduğu şehir ve ülke.",
+    "salary": "Yalnızca sayı, boşluk ya da para birimi olmadan.",
+    "frequency": "Bu ücret ne kadarlık iş için.",
+    "accommodation": "İşle birlikte kalacak yer veriliyorsa işaretle.",
+    "description": "İş nedir, ne zaman, ne gerekir ve nasıl başvurulur.",
+    "tags": "İnsanların aradığı kelimeler. Her birini onayla.",
+    "coverLetter": "Kimsin, neler yapabilirsin ve ne zaman başlayabilirsin.",
+    "resume": "CV bağlantın. Şifresiz açılmalı."
+  },
+  "listing": {
+    "photos": "En fazla 10 fotoğraf. İlki listede görünür.",
+    "category": "Nereye ait. Araçlarda marka, yıl ve kilometre de sorulur.",
+    "title": "Ne olduğu, tercihen marka ve bedenle.",
+    "condition": "Yeni: hiç kullanılmamış. İyi: olağan izler. Yıpranmış: ilk bakışta belli.",
+    "description": "Boyut, yaş, kusurlar ve neler dahil.",
+    "make": "Üretici, örneğin Toyota.",
+    "model": "Model ve sürüm, örneğin Hiace 2.5.",
+    "year": "Belgelerdeki üretim yılı.",
+    "mileage": "Kilometre sayacının gösterdiği, kilometre olarak.",
+    "equipment": "Araçta kalanlar, örneğin yatak ya da ocak. Her birini onayla.",
+    "inspectionUntil": "Muayenenin bittiği gün.",
+    "inspectionNotes": "Muayenede ne bulundu ve ne onarıldı.",
+    "vin": "Belgelerdeki 17 karakter.",
+    "location": "Nerede görülebilir. Şehir yeterli.",
+    "whatNext": "Satış pazar yerine koyar. Kaydedilen sende kalır, sonra ödünç verebilirsin.",
+    "price": "Bunun için istediğin tutar.",
+    "business": "Yasa işletmelerin belirtmesini ister. Bireysel isen boş bırak."
+  },
+  "offer": {
+    "price": "Ödeyeceğin tutar. Satıcı kabul edebilir, reddedebilir ya da başka fiyat önerebilir.",
+    "message": "Örneğin ne zaman alabileceğin.",
+    "counterPrice": "Satacağın fiyat.",
+    "counterNote": "Örneğin nedeni ya da ne zaman buluşabileceğin."
+  },
+  "stay": {
+    "kind": "Ücretsiz yalnızca yataktır. Yardım karşılığı haftada birkaç saat iştir.",
+    "place": "Misafir neyde uyuyor.",
+    "guests": "Aynı anda kaç kişi uyuyabilir.",
+    "perks": "Misafirin ek ücretsiz aldıkları.",
+    "title": "Ne sunuyorsun ve nerede, örneğin Deniz kenarındaki çiftlikte oda.",
+    "town": "Yalnızca şehir. Adresi mesajla gönder.",
+    "description": "Yer nasıl, kimler yaşıyor ve ne bilinmeli.",
+    "photos": "İlki listede görünür. Kapı numarasını ya da sokak tabelasını çekme.",
+    "tasks": "Misafir tam olarak ne yapar, örneğin hayvan besleme.",
+    "hours": "En fazla 30 saat. Daha fazlası gerekiyorsa iş ilanı ver.",
+    "days": "Misafir haftada kaç gün yardım eder.",
+    "pay": "Yatağa ek cep harçlığı. Yoksa boş bırak.",
+    "from": "İlk boş gün. Şu an boşsa boş bırak.",
+    "to": "Son boş gün. Fark etmiyorsa boş bırak.",
+    "minNights": "Kabul ettiğin en kısa konaklama.",
+    "maxNights": "Kabul ettiğin en uzun konaklama."
+  },
+  "spot": {
+    "position": "Haritaya dokununca dolar.",
+    "kind": "Yerin en çok neye uygun olduğunu seç.",
+    "name": "İnsanlar nasıl tanıyacak, örneğin Nehir kenarındaki çayır.",
+    "note": "Nasıl gidilir, ne kadar yer var ve neye dikkat etmeli.",
+    "access": "Orada kalmanın serbest olduğunu nereden biliyorsun.",
+    "price": "Yerin ücretli olup olmadığı."
+  },
+  "trip": {
+    "title": "Geziye verdiğin ad.",
+    "start": "Yola çıkacağın gün. Henüz bilmiyorsan boş bırak.",
+    "end": "Döneceğin gün. Henüz bilmiyorsan boş bırak.",
+    "notes": "Elinin altında olsun istediklerin. Planı paylaştıkların da görür.",
+    "destinations": "Gideceğin şehir ya da ülkeler. Her birini onayla.",
+    "stop": "Ne yapacaksın, ne zaman ve nerede. Yalnızca ad gerekli.",
+    "visibility": "Planı kim görür.",
+    "participants": "Seninle kim geliyor. Bu sitedeki adıyla ara.",
+    "stopTitle": "Ne yapacaksın, örneğin Triglav tırmanışı.",
+    "stopDate": "Hangi gün.",
+    "stopPlace": "Bulunduğu şehir ya da yer.",
+    "stopLink": "Örneğin bir rezervasyon ya da yerin web sitesi.",
+    "stopCost": "Yaklaşık ne kadar tutacak.",
+    "stopNote": "Unutulmaması gerekenler, örneğin saat ya da giriş ücreti.",
+    "contactName": "Bir şey olursa kime haber verilecek.",
+    "contactPhone": "Ülke koduyla, örneğin +90.",
+    "contactNote": "Örneğin kim olduğu ve hangi dili konuştuğu.",
+    "linkKind": "Okumak için bağlantı yeter. Katılmak için hesap gerekir.",
+    "linkDays": "Bağlantının çalışmayacağı zaman.",
+    "role": "Okuyanlar değiştiremez. Düzenleyenler durakları değiştirebilir.",
+    "total": "Gezinin herkes için toplam maliyeti.",
+    "perPerson": "Kişi başına düşen tutar.",
+    "split": "Masrafları nasıl paylaşıyorsunuz.",
+    "deposit": "Herkesin peşin ödediği tutar.",
+    "depositDue": "Kaporanın son ödeme günü.",
+    "sharedCosts": "Örneğin araba, yakıt ve konaklama.",
+    "ownCosts": "Örneğin yemek, uçuşlar ve sigorta.",
+    "settling": "Parayı kim, ne zaman, nasıl gönderir. Yalnızca plandakiler görür.",
+    "budgetNote": "Başka neyde anlaştınız.",
+    "inLinks": "Bağlantıyı alan, hesaplaşma dışında her şeyi görür."
+  },
+  "ride": {
+    "from": "Yola çıktığın şehir.",
+    "to": "Gittiğin şehir.",
+    "country": "Yolculuğun başladığı ülke.",
+    "date": "Ne zaman yola çıkıyorsun, en fazla bir yıl sonrası.",
+    "time": "Kalkış yerinin yerel saati.",
+    "seats": "Kaç kişi alabilirsin.",
+    "contribution": "Kişi başı yakıt payı. Masraf paylaşımıdır, kâr değil. Aranızda ödersiniz.",
+    "note": "Örneğin ne kadar bagaj sığar. Tam olarak nerede uyuduğunu yazma.",
+    "askSeats": "Kaç koltuk gerekiyor.",
+    "askMessage": "Nerede binmek istiyorsun ve ne kadar bagajın var."
+  },
+  "nearby": {
+    "town": "Bulunacağın şehir.",
+    "from": "Varacağın gün.",
+    "to": "Ayrılacağın gün.",
+    "note": "Ne yapmak istersin. Adres ve hostel adı yazma."
+  },
+  "question": {
+    "title": "Tek cümleyle sor.",
+    "country": "İlgili ülke.",
+    "place": "Yer önemliyse.",
+    "body": "Neleri biliyorsun ve neleri denedin.",
+    "context": "Örneğin mayıstan itibaren üç ay, arabayla.",
+    "tags": "En fazla beş kelime, virgülle ayır.",
+    "answer": "Kendi deneyiminden bildiklerin.",
+    "comment": "Kısa bir ek ya da düzeltme.",
+    "log": "Daha fazlasını anlatan bir hikâyen."
+  },
+  "experience": {
+    "section": "Deneyiminde nereye ait.",
+    "title": "Örneğin kivi toplama ya da barista.",
+    "country": "Nerede olduğu.",
+    "year": "Yalnızca yıl, örneğin 2025.",
+    "details": "Ne yaptın ve ne öğrendin."
+  },
+  "employer": {
+    "name": "Şirketin iş sunarken kullandığı ad.",
+    "town": "İşin olduğu şehir.",
+    "kind": "Ne tür bir işletme.",
+    "from": "Ne zaman başladın.",
+    "to": "Ne zaman bitirdin.",
+    "role": "Orada ne yaptın.",
+    "pay": "1 çok kötü, 5 çok iyi.",
+    "conditions": "Saatler, davranış ve güvenlik. 1 çok kötü, 5 çok iyi.",
+    "accommodation": "1 çok kötü, 5 çok iyi.",
+    "return": "İşi sana tekrar teklif etseler.",
+    "text": "Neler iyiydi, neler kötüydü, sonraki kişi ne bilmeli. Özel kişi adı yazma.",
+    "position": "Şirkette ne yapıyorsun.",
+    "registerUrl": "Şirketin ticaret sicilindeki sayfası.",
+    "website": "https:// ile başlayan tam adres.",
+    "note": "Örneğin şirket sitesinden bir e-posta. Belge ya da kopya gönderme."
+  },
+  "rental": {
+    "price": "Bir günün ücreti. 0 ücretsiz demek.",
+    "deposit": "Elden aldığın ve sonra geri verdiğin tutar. Depozito almayız.",
+    "min": "En az kaç gün ödünç verirsin.",
+    "max": "En çok kaç gün ödünç verirsin.",
+    "from": "Ödünç ne zaman başlar. Şimdi verilebiliyorsa boş bırak.",
+    "to": "Ödünç ne zaman biter. Fark etmiyorsa boş bırak.",
+    "conditions": "Neler dahil, nasıl kullanılmalı. Herkes görür; adres ya da telefon yazma.",
+    "first": "Teslim aldığın gün.",
+    "last": "İade ettiğin gün.",
+    "message": "Ne için gerekiyor. Tam olarak nerede oturduğunu yazma.",
+    "handover": "Nerede ve ne zaman buluşacaksınız. Yalnızca alan, onayından sonra görür."
+  },
+  "watch": {
+    "kind": "Aşağıdaki alanlar buna göre değişir.",
+    "name": "Uyarıya verdiğin ad. Boş bırakırsan biz veririz.",
+    "search": "İlanda geçmesi gereken kelimeler.",
+    "category": "Yalnızca bu kategori ya da hepsi.",
+    "price": "Alt ve üst fiyat. Biri yeterli.",
+    "currency": "Yalnızca aynı para birimindeki ilanlar bulunur.",
+    "place": "Aradığın şehir.",
+    "country": "Aradığın ülke.",
+    "to": "Gitmek istediğin şehir.",
+    "dates": "Gidebileceğin günler."
+  },
+  "report": {
+    "reason": "En uygun olanı seç.",
+    "details": "Ne oldu. Karar vermemize yardımcı olur."
+  },
+  "feedback": {
+    "type": "Bir şey bozuk mu, eksik mi, yoksa sorun mu var.",
+    "category": "Neyle ilgili.",
+    "priority": "Seni ne kadar rahatsız ediyor. Kritik, site kullanılamıyor demek.",
+    "title": "Neyle ilgili, tek cümleyle.",
+    "description": "Hata ise hangi sayfada ve neden sonra olduğunu yaz."
+  },
+  "story": {
+    "kind": "Hikâye gezini anlatır, makale tavsiye verir.",
+    "language": "Yazdığın dil.",
+    "title": "Neyle ilgili ve nerede geçiyor.",
+    "text": "Yaşadıkların ya da öğrendiklerin. Düğmeler başlık, liste ve bağlantı ekler.",
+    "location": "Hakkında yazdığın şehir ya da ülke.",
+    "photos": "Yalnızca yayımlama iznin olan fotoğraflar."
+  },
+  "profile": {
+    "displayName": "Başkalarının gördüğü ad ya da takma ad.",
+    "firstName": "Görünen adı boş bırakırsan gösterilir.",
+    "lastName": "Doldurmak zorunda değilsin.",
+    "bio": "Kim olduğun ve nasıl gezdiğin hakkında birkaç cümle.",
+    "makeProfilePublic": "Bu olmadan profilini kimse açamaz.",
+    "location": "Şu an neredesin. Şehir yeterli.",
+    "nationality": "Nereli olduğun.",
+    "dateOfBirth": "Yalnızca sen görürsün.",
+    "travelExperience": "Şimdiye kadar ne kadar gezdin.",
+    "languages": "İdare edebildiğin diller. Her birini onayla.",
+    "interests": "Yapmayı sevdiklerin. Her birini onayla.",
+    "website": "https:// ile başlayan tam adres.",
+    "link": "Hesap adı ya da tam adres.",
+    "showLinks": "Bağlantılar her yazının altında görünür."
+  },
+  "contract": {
+    "name": "Kimlik belgesindeki tam ad.",
+    "address": "Sürekli ikamet adresi.",
+    "contact": "Bu kişiye nereden ulaşılır.",
+    "make": "Araç belgelerindeki üretici.",
+    "model": "Araç belgelerindeki model.",
+    "year": "Araç belgelerindeki üretim yılı.",
+    "registration": "Aracın şu anki plakası.",
+    "vin": "Belgelerdeki 17 karakter. Araçtaki numarayla karşılaştır.",
+    "odometer": "Teslim anındaki sayı.",
+    "price": "Anlaştığınız tutar.",
+    "currency": "Örneğin NZD, AUD ya da EUR.",
+    "date": "Aracın el değiştirdiği gün.",
+    "time": "Aracın el değiştirdiği saat.",
+    "defects": "Satıcının bildiği her şey.",
+    "included": "Örneğin anahtarlar, yedek tekerlekler, uyku malzemesi."
+  },
+  "budget": {
+    "country": "Nerede çalışacaksın. Para birimi ve ücret buna göre değişir.",
+    "region": "Ücret ülkenin bölgelerine göre değişir.",
+    "weeks": "Kaç hafta kazanacaksın.",
+    "hours": "Haftada kaç saat çalışacaksın.",
+    "wage": "Vergi öncesi saatlik ücret.",
+    "accommodation": "Haftalık konaklama masrafın.",
+    "food": "Haftalık yemek masrafın.",
+    "transport": "Haftalık ulaşım masrafın.",
+    "other": "Telefon, eğlence ve kalanı, haftalık.",
+    "visa": "Vizenin ücreti, gezi başına bir kez.",
+    "flight": "Gidiş dönüş uçuşu.",
+    "insurance": "Tüm süre için sigorta."
+  },
+  "checklist": {
+    "country": "Nereye gidiyorsun.",
+    "date": "Neyin ne zamana kadar yapılacağını hesaplamak için."
+  },
+  "boost": {
+    "code": "Kodun varsa yazıp onayla. Yoksa boş bırak."
+  },
+  "rating": {
+    "comment": "Neler iyiydi, neler değildi. Herkes okuyabilir."
+  }
+}

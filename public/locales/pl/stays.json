@@ -94,5 +94,11 @@
     "guests": "Podaj od 1 do 8 osób."
   },
   "signIn": "Zaloguj się",
-  "loadError": "Nie udało się wczytać."
+  "loadError": "Nie udało się wczytać.",
+  "steps": {
+    "offer": "Co oferujesz",
+    "about": "Opis i miejsce",
+    "help": "Pomoc",
+    "when": "Kiedy"
+  }
 }
