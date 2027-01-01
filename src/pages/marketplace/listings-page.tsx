@@ -501,7 +501,7 @@ const ListingsPage: React.FC<ListingsPageProps> = ({ mode = "sale" }) => {
         )}
 
         {viewMode === "map" && (
-          <div className="h-[calc(100vh-300px)] min-h-[600px]">
+          <div className="h-112 sm:h-[calc(100vh-300px)] sm:min-h-[600px]">
             <Suspense
               fallback={
                 <div className="flex h-full items-center justify-center rounded-lg border bg-muted/50">

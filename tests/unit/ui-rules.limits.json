@@ -138,12 +138,6 @@
     "input": 1,
     "card": 1
   },
-  "src/components/jobs/jobs-map.tsx": {
-    "button": 1,
-    "card": 1,
-    "size": 1,
-    "style": 2
-  },
   "src/components/jobs/recent-jobs.tsx": {
     "card": 1
   },

@@ -154,5 +154,7 @@ many times each file does, and the numbers may only go down.
 
 - Server-rendered pages in `api/` and e-mails cannot use React components. They
   follow the colours and sizes only.
-- A map and other parts drawn by a library keep the library's elements.
+- A map and other parts drawn by a library keep the library's elements. A map starts
+  with `src/components/maps/street-map.ts`, or `map-setup.tsx` in react-leaflet: they name
+  its buttons and stop its movement for people who asked for less. Each pin has a `title`.
 - A hidden field for choosing files stays `<input type="file">`.

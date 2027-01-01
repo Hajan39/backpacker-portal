@@ -1697,7 +1697,8 @@
   "maps": {
     "selectLocations": "Haritada görmek için konum seç",
     "unknownCity": "Bilinmeyen şehir",
-    "unknownCountry": "Bilinmeyen ülke"
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır"
   },
   "blocking": {
     "block": "Engelle",

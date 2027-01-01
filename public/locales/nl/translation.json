@@ -1697,7 +1697,8 @@
   "maps": {
     "selectLocations": "Kies locaties om ze op de kaart te zien",
     "unknownCity": "Onbekende stad",
-    "unknownCountry": "Onbekend land"
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen"
   },
   "blocking": {
     "block": "Blokkeren",
