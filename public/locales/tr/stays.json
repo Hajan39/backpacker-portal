@@ -7,7 +7,7 @@
   "mine": "İlanlarım",
   "signedOut": "Yer sunmak için giriş yap.",
   "signInToWrite": "Kimin sunduğunu görmek ve yazmak için giriş yap.",
-  "safety": "Önce profili ve yorumları oku, her şeyi yazılı olarak kararlaştır. Nereye gittiğini birine söyle. Asla önceden para gönderme.",
+  "safety": "Profili ve yorumları oku, her şeyi yazılı olarak kararlaştır ve asla önceden para gönderme.",
   "noneFound": "Yer bulunamadı",
   "noneHint": "Başka bir ülke ya da şehir dene veya kendin bir yer sun.",
   "notFound": "Bu ilan yok ya da artık sitede değil.",
@@ -33,8 +33,8 @@
     "transport": "Ulaşım"
   },
   "form": {
-    "kind": "Ne karşılığında",
-    "place": "Uyunacak yer",
+    "kind": "Ücret",
+    "place": "Uyku yeri",
     "title": "Başlık",
     "town": "Şehir",
     "townHint": "Yalnızca şehir. Adresi mesajla gönder.",
@@ -61,7 +61,7 @@
   "save": "Kaydet",
   "dataNote": "İlanı herkes okuyabilir. Adını yalnızca giriş yapmış üyeler görür.",
   "workAdvice": "Konaklama için günde en fazla 2 saat, konaklama ve yemek için en fazla 4 saat yardım öneriyoruz.",
-  "workNote": "Birçok ülkede yatak ve yemek karşılığında yardım çalışma sayılır. O zaman buna izin veren bir vize gerekir ve asgari ücret geçerli olabilir. Kabul etmeden önce kuralları kontrol et.",
+  "workNote": "Yatak ve yemek karşılığında yardım çoğu zaman çalışma sayılır: bunun için vize gerekebilir ve asgari ücret geçerli olabilir.",
   "workRules": "Kurallar: {{country}}",
   "host": "Yeri sunan kişi",
   "listedUntil": "{{date}} tarihine kadar sitede",
@@ -94,5 +94,11 @@
     "guests": "1 ile 8 kişi arasında gir."
   },
   "signIn": "Giriş yap",
-  "loadError": "Yüklenemedi."
+  "loadError": "Yüklenemedi.",
+  "steps": {
+    "offer": "Ne sunuyorsun",
+    "about": "Açıklama ve yer",
+    "help": "Yardım",
+    "when": "Ne zaman"
+  }
 }

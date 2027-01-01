@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Notice } from "@/components/common/notice";
 import { PageLayout } from "@/components/common/page-layout";
 import { TravelLogForm } from "@/components/forms/travel-logs/travel-log-form";
 import { SEOHead } from "@/components/seo/seo-head";
@@ -79,7 +80,7 @@ const EditTravelLogPage: React.FC = () => {
         maxWidth="lg"
         title={t("travelLogs.edit.title", "Edit Travel Log")}
       >
-        <div className="rounded-lg border border-danger-line bg-danger-soft p-6 text-center">
+        <Notice className="text-center" tone="danger">
           <p className="text-danger">
             {error || t("travelLogs.errors.notFound", "Travel log not found")}
           </p>
@@ -90,7 +91,7 @@ const EditTravelLogPage: React.FC = () => {
           >
             {t("travelLogs.backToMyLogs", "Back to My Travel Logs")}
           </Button>
-        </div>
+        </Notice>
       </PageLayout>
     );
   }

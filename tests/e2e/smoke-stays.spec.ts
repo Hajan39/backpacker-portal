@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import sharp from "sharp";
 import { problems } from "./accessibility";
+import { nextStep } from "./form-steps";
 import { CORS, mockSite } from "./smoke-helpers";
 import { ID, signInMocked } from "./smoke-member";
 
@@ -75,7 +76,7 @@ test("a guest finds a place and reads the rules, not whose it is", async ({
   const { reads } = await mockStays(page);
 
   await page.goto("/stays");
-  await page.getByLabel("What for").selectOption("work");
+  await page.getByLabel("Cost").selectOption("work");
   await page.getByLabel("Town").fill("Nelson");
   await expect.poll(() => reads.at(-1)?.search).toContain("town_key=ilike");
   expect(reads.at(-1)?.searchParams.get("kind")).toBe("eq.work");
@@ -114,20 +115,31 @@ test("a member offers a place for help", async ({ page }) => {
   const { writes } = await mockStays(page, ID);
   await page.goto("/stays/new");
   const publish = page.getByRole("button", { name: "Publish" });
-  await publish.click();
-  await expect(page.getByText("Enter 1 to 30 hours.")).toBeVisible();
-  await expect(page.getByLabel("Heading")).toBeFocused();
-  expect(writes).toEqual([]);
+  await page.getByLabel("For help", { exact: true }).check();
+  await page.getByLabel("Meals").check();
+  // From the top: what is half under the header would count as too small.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  expect(await problems(page)).toEqual([]);
+  await nextStep(page, "Description and place");
 
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByLabel("Heading")).toBeFocused();
   await page.getByLabel("Heading").fill(STAY.title);
   await page.getByLabel("Town").fill(STAY.town);
   await page.getByLabel("Country").selectOption("NZ");
   await page.getByLabel("Description").fill(STAY.description);
-  await page.getByLabel("Meals").check();
-  await page.getByLabel("What the work is").fill(STAY.tasks);
-  await page.getByLabel("Hours a week").fill("20");
-  await page.getByLabel("Days a week").fill("5");
   expect(await problems(page)).toEqual([]);
+  await nextStep(page, "The help");
+
+  await page.getByLabel("What the work is").fill(STAY.tasks);
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByText("Enter 1 to 30 hours.")).toBeVisible();
+  await page.getByLabel("Hours a week").fill("20");
+  await page.getByTestId("choice-days_per_week").getByLabel("5").check();
+  expect(await problems(page)).toEqual([]);
+  await nextStep(page, "When");
+  await nextStep(page, "Check");
+  expect(writes).toEqual([]);
   await publish.click();
   await expect(page).toHaveURL(new RegExp(`/stays/${STAY.id}$`));
   expect(writes[0]).toMatchObject({
@@ -138,7 +150,7 @@ test("a member offers a place for help", async ({ page }) => {
   await page.getByRole("button", { name: "Take off the site" }).click();
   await expect.poll(() => writes.at(-1)?.row).toHaveProperty("ended_at");
   await page.getByRole("link", { name: "Change the offer" }).click();
-  await page.getByLabel("What for").selectOption("free");
+  await page.getByLabel("Free", { exact: true }).check();
   await expect(page.getByLabel("Hours a week")).toHaveCount(0);
   await page.getByRole("button", { name: "Save" }).click();
   await expect
@@ -220,6 +232,8 @@ test("photos are sent without the place, in the chosen order", async ({
   });
 
   await page.goto(`/stays/${STAY.id}/edit`);
+  await page.getByRole("button", { name: "Essential Only" }).click();
+  await page.getByRole("button", { name: "Description and place" }).click();
   const photos = [
     await phonePhoto("image.jpg", "#0a0"),
     await phonePhoto("image.jpg", "#00a"),
@@ -228,7 +242,17 @@ test("photos are sent without the place, in the chosen order", async ({
   expect(seen.exif?.includes("Secret Phone")).toBe(true);
   await page.locator('input[type="file"]').setInputFiles(photos);
   await expect(page.getByRole("img", { name: /^Preview/ })).toHaveCount(3);
+  // What the photos must not show is behind the question mark.
+  await page
+    .getByRole("group", { name: "Photos" })
+    .getByRole("button", { name: "Help" })
+    .click();
   await expect(page.getByText("Do not photograph the house number")).toBeVisible();
+  await page.keyboard.press("Escape");
+  // The focus goes back to the question mark and scrolls to it.
+  await expect(page.getByText("Do not photograph the house number")).toHaveCount(0);
+  // From the top: what is half under the header would count as too small.
+  await page.evaluate(() => window.scrollTo(0, 0));
   // Many photos do not make the page wider than the phone.
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth)
@@ -341,9 +365,9 @@ test("a member asks to be told about new places", async ({ page }) => {
 
   // The same can be written by hand among the saved searches.
   await page.getByRole("link", { name: "Manage alerts" }).click();
-  await page.getByLabel("What are you looking for?").selectOption("stay");
+  await page.getByLabel("A place to stay", { exact: true }).check();
   await page.getByLabel("Country").selectOption("AU");
-  await page.getByLabel("What for").selectOption("work");
+  await page.getByLabel("Cost").selectOption("work");
   expect(await problems(page)).toEqual([]);
   await page.getByRole("button", { name: "Create alert" }).click();
   await expect

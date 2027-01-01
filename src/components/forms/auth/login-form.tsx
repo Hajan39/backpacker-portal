@@ -3,7 +3,14 @@ import { useAuthThrottling } from "@hooks/use-auth-throttling";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DataNote } from "@/components/common/data-note";
+import { Notice } from "@/components/common/notice";
 import { useAppForm } from "@/components/forms/form-context";
+import { Button } from "@/components/ui/button";
+import {
+  canUsePasskeys,
+  isCancelled,
+  signInWithPasskey,
+} from "@/services/auth/passkey-service";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthTitle } from "./auth-heading";
 import { CaptchaSlot } from "./captcha-slot";
@@ -93,6 +100,31 @@ const LoginForm: React.FC<LoginFormProps> = ({
     },
   });
 
+  const handlePasskey = async () => {
+    if (!canAttempt()) {
+      setError(t("auth.tooManyAttempts"));
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      const { error: problem } = await signInWithPasskey();
+      if (!problem) {
+        onSuccess?.();
+      } else if (isCancelled(problem)) {
+        // Nothing was guessed, so it is no attempt.
+        setError(t("auth.passkey.none"));
+      } else {
+        recordAttempt();
+        setError(getAuthErrorMessage(problem, t, t("auth.passkey.failed")));
+      }
+    } catch (err: unknown) {
+      setError(getAuthErrorMessage(err, t, t("auth.passkey.failed")));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleGoogleSignIn = async () => {
     if (!canAttempt()) {
       setError(t("auth.tooManyAttempts"));
@@ -130,34 +162,39 @@ const LoginForm: React.FC<LoginFormProps> = ({
       </div>
 
       {error && (
-        <div
-          className="rounded-md border border-danger-line bg-danger-soft p-3"
-          role="alert"
-        >
-          <p className="text-danger text-sm">{error}</p>
-        </div>
+        <Notice role="alert" tone="danger">
+          {error}
+        </Notice>
       )}
 
       {/* Throttling Warning */}
       {isBlocked && (
-        <div className="rounded-md border border-warning-line bg-warning-soft p-3">
-          <p className="text-sm text-warning">
-            {t("auth.tooManyAttempts")}{" "}
-            {t("auth.tryAgainIn", { time: formatTimeRemaining() })}
-          </p>
-        </div>
+        <Notice tone="warning">
+          {t("auth.tooManyAttempts")}{" "}
+          {t("auth.tryAgainIn", { time: formatTimeRemaining() })}
+        </Notice>
       )}
 
       {/* Remaining Attempts */}
       {!isBlocked && remainingAttempts < WARNING_THRESHOLD && (
-        <div className="rounded-md border border-info-line bg-info-soft p-3">
-          <p className="text-info text-sm">
-            {t("auth.remainingAttempts", { count: remainingAttempts })}
-          </p>
-        </div>
+        <Notice tone="info">
+          {t("auth.remainingAttempts", { count: remainingAttempts })}
+        </Notice>
       )}
 
-      <GoogleOption disabled={loading} onClick={handleGoogleSignIn} />
+      <GoogleOption disabled={loading} onClick={handleGoogleSignIn}>
+        {canUsePasskeys() && (
+          <Button
+            className="h-11 w-full"
+            disabled={loading}
+            onClick={handlePasskey}
+            type="button"
+            variant="outline"
+          >
+            {t("auth.passkey.signIn")}
+          </Button>
+        )}
+      </GoogleOption>
 
       <form
         className="space-y-4"
@@ -172,6 +209,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
           {(field) => (
             <field.TextField
               autoComplete="email"
+              help="auth.email"
               label={t("auth.email")}
               name="email"
               placeholder={t("auth.emailPlaceholder")}
@@ -185,6 +223,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
           {(field) => (
             <field.TextField
               autoComplete="current-password"
+              help="auth.password"
               label={t("auth.password")}
               name="password"
               placeholder={t("auth.passwordPlaceholder")}

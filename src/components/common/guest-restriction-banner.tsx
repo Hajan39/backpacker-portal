@@ -1,6 +1,6 @@
 import { Button } from "@ui/button";
-import { Lock, LogIn, UserPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 
 type GuestRestrictionBannerProps = {
   title: string;
@@ -17,7 +17,7 @@ const GuestRestrictionBanner: React.FC<GuestRestrictionBannerProps> = ({
   actionType = "both",
   onLoginClick,
   onRegisterClick,
-  className = "",
+  className,
 }) => {
   const { t } = useTranslation();
 
@@ -46,37 +46,17 @@ const GuestRestrictionBanner: React.FC<GuestRestrictionBannerProps> = ({
   };
 
   return (
-    <div
-      className={`rounded-lg border border-warning-line bg-warning-soft p-6 text-center ${className}`}
-    >
-      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-warning-soft">
-        <Lock className="h-8 w-8 text-warning" />
-      </div>
-
-      <h3 className="mb-2 font-semibold text-lg text-warning">{title}</h3>
-
-      <p className="mb-6 text-warning">{message}</p>
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
+    <div className={cn("py-6", className)}>
+      <h3 className="mb-1 font-semibold text-foreground text-lg">{title}</h3>
+      <p className="mb-4 text-foreground">{message}</p>
+      <div className="flex flex-wrap gap-3">
         {actionType === "login" || actionType === "both" ? (
-          <Button
-            className="flex items-center gap-2"
-            onClick={handleLoginClick}
-            size="sm"
-            variant="default"
-          >
-            <LogIn className="h-4 w-4" />
+          <Button onClick={handleLoginClick} variant="default">
             {t("auth.signIn", "Sign In")}
           </Button>
         ) : null}
         {actionType === "register" || actionType === "both" ? (
-          <Button
-            className="flex items-center gap-2"
-            onClick={handleRegisterClick}
-            size="lg"
-            variant="outline"
-          >
-            <UserPlus className="h-4 w-4" />
+          <Button onClick={handleRegisterClick} variant="outline">
             {t("auth.signUp", "Sign Up")}
           </Button>
         ) : null}

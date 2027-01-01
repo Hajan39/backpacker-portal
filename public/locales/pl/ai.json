@@ -23,7 +23,7 @@
   "code": "Uruchom to polecenie w terminalu, włącz Claude Code i pytaj.",
   "others": {
     "title": "Inni asystenci",
-    "intro": "Adres działa z każdym asystentem, który obsługuje zdalne serwery MCP bez logowania. Tych sami nie wypróbowaliśmy, więc kieruj się ich pomocą:"
+    "intro": "Działa z każdym asystentem, który obsługuje zdalne serwery MCP bez logowania. Tych nie wypróbowaliśmy:"
   },
   "claude": "Claude w przeglądarce i na komputerze: Customize, Connectors, Add custom connector, wklej adres i wybierz „No sign-in”.",
   "gemini": "Gemini: według Google własne aplikacje łączy się w internetowej wersji Gemini i na razie potrzebne są konto osobiste, ukończone 18 lat, pobyt w USA i włączona historia. Mogą obowiązywać inne ograniczenia, na przykład językowe.",
@@ -36,19 +36,19 @@
   },
   "schedule": {
     "title": "Powtarzanie wyszukiwania",
-    "text": "Niektórzy asystenci potrafią wykonywać zadania według harmonogramu. Poproś swojego, aby powtarzał wyszukiwanie, na przykład w każdy poniedziałek, i pokazywał tylko nowe ogłoszenia. Harmonogram i powiadomienia zapewnia asystent, zależą one od jego planu, ustawień i twojego regionu. Backpacker Portal ich nie uruchamia."
+    "text": "Jeśli twój asystent potrafi wykonywać zadania według harmonogramu, poproś, aby powtarzał wyszukiwanie i pokazywał tylko nowe ogłoszenia. My tego nie uruchamiamy."
   },
   "data": {
     "title": "Co otrzymasz",
-    "text": "Te same ogłoszenia co na stronie, najwyżej sprzed minuty. Każde ma stały identyfikator, link i dzień publikacji. Zanim zdecydujesz, zawsze otwórz link i sprawdź płacę, wizę i zakwaterowanie."
+    "text": "Te same ogłoszenia co na stronie. Zanim zdecydujesz, otwórz link i sprawdź płacę, wizę i zakwaterowanie."
   },
   "limits": {
     "title": "Uczciwe korzystanie",
-    "text": "Z jednego adresu można wykonać około 20 wyszukiwań na minutę i otrzymać 20 wyników naraz. Wyszukiwania osobiste i cykliczne są mile widziane. Kopiowanie, powielanie lub odsprzedaż całej bazy nie."
+    "text": "Około 20 wyszukiwań na minutę, 20 wyników naraz. Nie kopiuj całej bazy."
   },
   "privacy": {
     "title": "Prywatność",
-    "text": "Zapisujemy tylko, jakiego narzędzia użyto, ile to trwało i czy się udało, a nie treść pytania. Nasz hosting widzi adres żądania, jak przy każdej stronie. To, co zachowuje asystent, zależy od jego dostawcy."
+    "text": "Zapisujemy, jakiego narzędzia użyto, ile to trwało i czy się udało, a nie treść pytania."
   },
   "trouble": {
     "title": "Gdy nie działa",

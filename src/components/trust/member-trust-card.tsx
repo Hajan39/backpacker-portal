@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, Handshake, Mail, Star } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { Card, CardContent } from "@/components/ui/card";
 import { getMemberTrust } from "@/services/trust/trust-service";
 
@@ -85,9 +86,7 @@ export function MemberTrustCard({ userId }: { userId: string }) {
             })}
           />
         </ul>
-        <p className="rounded-xl bg-warning-soft p-3 text-sm text-warning">
-          {t("trust:trust.note")}
-        </p>
+        <Notice tone="warning">{t("trust:trust.note")}</Notice>
       </CardContent>
     </Card>
   );

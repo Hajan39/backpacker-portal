@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { EmptyState } from "@/components/common/empty-state";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Notice } from "@/components/common/notice";
 import { PageLayout } from "@/components/common/page-layout";
 import {
   Field,
@@ -84,7 +85,7 @@ function StayForm({
       className="grid gap-4 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2 sm:p-6"
       onSubmit={(event) => void submit(event)}
     >
-      <Field label={t("town")}>
+      <Field help="nearby.town" label={t("town")}>
         <input
           className={fieldClass}
           defaultValue={stay?.town}
@@ -94,7 +95,7 @@ function StayForm({
           required
         />
       </Field>
-      <Field label={t("country")}>
+      <Field help="common.country" label={t("country")}>
         <NativeSelect
           defaultValue={stay?.country_code ?? ""}
           name="country"
@@ -110,7 +111,7 @@ function StayForm({
           ))}
         </NativeSelect>
       </Field>
-      <Field label={t("from")}>
+      <Field help="nearby.from" label={t("from")}>
         <input
           className={fieldClass}
           max={addMonths(today, 24)}
@@ -121,7 +122,7 @@ function StayForm({
           value={from}
         />
       </Field>
-      <Field label={t("to")}>
+      <Field help="nearby.to" label={t("to")}>
         <input
           className={fieldClass}
           defaultValue={stay?.to_date}
@@ -133,7 +134,7 @@ function StayForm({
         />
       </Field>
       <div className="sm:col-span-2">
-        <Field hint={t("privacyHint")} label={t("note")}>
+        <Field help="nearby.note" label={t("note")}>
           <textarea
             className={fieldClass}
             defaultValue={stay?.note ?? ""}
@@ -269,7 +270,7 @@ function MyStays({ userId }: { userId: string }) {
   return (
     <div className="space-y-6">
       {hidden.data && (
-        <p className="rounded-xl border border-info-line bg-info-soft p-4 text-info text-sm">
+        <Notice>
           {t("hidden")}{" "}
           <Link
             className="inline-flex min-h-11 items-center font-semibold underline"
@@ -277,7 +278,7 @@ function MyStays({ userId }: { userId: string }) {
           >
             {t("hiddenLink")}
           </Link>
-        </p>
+        </Notice>
       )}
       {editing === "new" && (
         <StayForm onDone={() => setEditing(undefined)} userId={userId} />

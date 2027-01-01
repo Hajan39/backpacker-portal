@@ -13,6 +13,7 @@ import { Check, User, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadFailed } from "@/components/common/load-failed";
+import { Notice } from "@/components/common/notice";
 import { SuggestPrice } from "@/components/listings/counter-offer";
 import {
   acceptOffer,
@@ -275,9 +276,9 @@ export function OffersList({
 
                 {/* Error Display */}
                 {(acceptOfferMutation.error || rejectOfferMutation.error) && (
-                  <div className="rounded-lg bg-danger/10 p-3 text-danger text-sm">
+                  <Notice tone="danger">
                     {t("listings.offers.error", "An error occurred")}
-                  </div>
+                  </Notice>
                 )}
               </div>
             </CardContent>

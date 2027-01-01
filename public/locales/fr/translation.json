@@ -91,7 +91,7 @@
     "requestNewLink": "Nouveau lien",
     "resetPasswordTitle": "Réinitialiser le mot de passe",
     "togglePasswordVisibility": "Afficher le mot de passe",
-    "verificationHint": "Nous t'avons envoyé un e-mail avec un lien. Si rien n'arrive, regarde dans tes spams. Si tu as déjà un compte, connecte-toi ou choisis un nouveau mot de passe.",
+    "verificationHint": "Nous t'avons envoyé un e-mail avec un lien. S'il n'arrive pas, regarde dans tes spams, ou connecte-toi si tu as déjà un compte.",
     "accountNote": "En créant un compte, tu acceptes les conditions. Nous utilisons tes données pour gérer le compte.",
     "code": {
       "start": "Se connecter avec un code par e-mail",
@@ -101,6 +101,11 @@
       "sent": "S’il existe un compte pour {{email}}, nous y avons envoyé un code. Si rien n’arrive, regarde dans tes spams.",
       "label": "Code reçu par e-mail",
       "again": "Envoyer un nouveau code"
+    },
+    "passkey": {
+      "signIn": "Se connecter avec une clé d'accès",
+      "none": "Aucune clé d'accès n'a été utilisée. Réessaie ou connecte-toi autrement.",
+      "failed": "La connexion avec la clé d'accès n'a pas marché. Connecte-toi autrement."
     }
   },
   "brand": {
@@ -139,7 +144,6 @@
       "title": "Notifications"
     },
     "offline": "Pas de connexion internet",
-    "optional": "optionnel",
     "otherParty": "Autre partie",
     "rejecting": "Refus en cours...",
     "results": "Éléments affichés : {{count}}",
@@ -167,7 +171,8 @@
       "search": "Rechercher une devise...",
       "notFound": "Aucune devise trouvée",
       "select": "Choisir une devise"
-    }
+    },
+    "fieldHelp": "Aide"
   },
   "community": {
     "endOfList": "Tu as vu tous les voyageurs de la communauté",
@@ -198,18 +203,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Programmes partenaires et collaboration",
         "title": "Partenariats commerciaux"
       },
       "feedback": {
-        "description": "Tes avis et idées d'amélioration",
         "title": "Avis et suggestions"
       },
       "support": {
-        "description": "Aide à l'utilisation de la plateforme",
         "title": "Assistance utilisateurs"
-      },
-      "title": "Services"
+      }
     },
     "form": {
       "email": "E-mail",
@@ -236,12 +237,7 @@
         "title": "Adresse"
       },
       "email": {
-        "description": "Écris-nous à tout moment",
         "title": "E-mail"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Horaires d'ouverture"
       },
       "phone": {
         "description": "Lun.-ven. 9:00-17:00",
@@ -251,7 +247,7 @@
     },
     "advertising": {
       "title": "Publicité",
-      "text": "Tu as un site ou une entreprise utile aux voyageurs ? Nous pouvons placer ici un lien vers ta page. Dis-nous ce que tu veux promouvoir et nous conviendrons de l'emplacement, de la durée et du prix.",
+      "text": "Nous pouvons placer ici un lien vers ta page. Dis-nous ce que tu veux promouvoir et nous conviendrons du prix.",
       "button": "Écrire au sujet de la publicité"
     }
   },
@@ -312,8 +308,6 @@
         },
         "title": "Cookies essentiels"
       },
-      "examples": "Exemples :",
-      "required": "Obligatoires",
       "title": "Les types de cookies que nous utilisons"
     },
     "details": {
@@ -384,7 +378,7 @@
       },
       "contribute": {
         "question": "Comment contribuer ?",
-        "answer": "Écris un récit ou un article, réponds à une question ou ajoute un conseil sous un guide. Nous validons les textes avant publication."
+        "answer": "Écris un récit, réponds à une question ou ajoute un conseil sous un guide. Nous lisons les textes avant publication."
       },
       "agent": {
         "question": "Puis-je connecter mon assistant IA ?",
@@ -395,11 +389,11 @@
         "answer": "Ouvre \"Paramètres\" et choisis \"Supprimer le compte\", tout en bas."
       },
       "apply": {
-        "answer": "Ouvre l'offre et utilise le bouton pour postuler. Les offres importées continuent sur le site d'origine. Pour une offre publiée par un membre, tu postules ici, avec un compte gratuit.",
+        "answer": "Ouvre l'offre et choisis Postuler. Les offres importées continuent sur le site d'origine, les autres demandent un compte gratuit.",
         "question": "Comment postuler à une offre ?"
       },
       "deal": {
-        "answer": "Oui, les membres achètent et vendent des véhicules ici. L'accord et le paiement se font entre toi et l'autre personne : vérifie d'abord le véhicule et ses papiers.",
+        "answer": "Oui. L'accord et le paiement se font entre toi et l'autre personne : vérifie d'abord le véhicule et ses papiers.",
         "question": "Puis-je acheter un véhicule via la plateforme ?"
       },
       "password": {
@@ -408,7 +402,7 @@
       },
       "phone": {
         "question": "Y aura-t-il une application mobile ?",
-        "answer": "Il n'y a pas d'application dans les boutiques. Tu peux ajouter le site à ton écran d'accueil depuis le navigateur : il s'ouvre comme une application."
+        "answer": "Pas dans les boutiques d'applications. Ajoute le site à ton écran d'accueil depuis le navigateur : il s'ouvre comme une application."
       },
       "languages": {
         "question": "Quelles langues sont disponibles ?",
@@ -421,14 +415,14 @@
     "authRequired": "Connecte-toi pour envoyer un retour",
     "categories": {
       "accessibility": "Accessibilité",
-      "documentation": "Documentation",
-      "functionality": "Fonctionnalités",
-      "internationalization": "Internationalisation",
-      "mobile": "Mobile",
+      "documentation": "Guides",
+      "functionality": "Fonctions du site",
+      "internationalization": "Traductions",
+      "mobile": "Sur téléphone",
       "other": "Autre",
-      "performance": "Performances",
+      "performance": "Vitesse",
       "security": "Sécurité",
-      "ui-ux": "UI/UX"
+      "ui-ux": "Apparence et usage"
     },
     "category": "Catégorie",
     "description": "Description",
@@ -468,8 +462,6 @@
     "submitTitle": "Envoyer un retour",
     "successTitle": "Retour envoyé !",
     "tags": "Tags",
-    "tagsHelp": "Ajoute des tags pertinents pour mieux classer ton retour",
-    "tagsPlaceholder": "Ajouter des tags...",
     "title": "Titre",
     "titlePlaceholder": "Résume ton retour en quelques mots",
     "type": "Type de retour",
@@ -613,8 +605,7 @@
         "failed": "Impossible d'envoyer la candidature",
         "loginRequired": "Connecte-toi pour postuler"
       },
-      "resumeUrl": "URL du CV (facultatif)",
-      "resumeUrlHint": "Indique un lien vers ton CV ou portfolio en ligne (Google Drive, Dropbox, site personnel, etc.)",
+      "resumeUrl": "URL du CV",
       "submit": "Envoyer ma candidature",
       "title": "Postuler",
       "submitting": "Envoi...",
@@ -641,25 +632,19 @@
         "descriptionTags": "Description et tags",
         "duration": "Durée",
         "employmentType": "Type de contrat",
-        "frequency": "Fréquence",
+        "frequency": "Payé",
         "location": "Lieu",
         "locationSalary": "Lieu et salaire",
-        "googleHint": "Si vous le remplissez, Google peut l’afficher dans sa recherche d’emploi.",
         "salaryAmount": "Montant du salaire",
         "tags": "Tags",
-        "tagsHelp": "Ajoute des tags pertinents pour aider les autres à trouver ton offre",
         "title": "Intitulé du poste",
         "accommodation": "Logement inclus",
         "descriptionCounter": "{{used}} / {{max}} caractères"
       },
       "new": "Créer une offre",
       "placeholders": {
-        "category": "Choisir une catégorie",
         "company": "ex. Hotel Prague",
         "description": "Description détaillée du poste, profil recherché et avantages...",
-        "duration": "Choisir la durée",
-        "employmentType": "Choisir le type de contrat",
-        "frequency": "Choisir la fréquence",
         "location": "ex. Prague, République tchèque",
         "salary": "ex. 1200",
         "tags": "Saisis un tag et valide avec Entrée",
@@ -708,11 +693,11 @@
       "duration": "Durée"
     },
     "frequency": {
-      "daily": "Par jour",
-      "monthly": "Par mois",
-      "weekly": "Par semaine",
-      "yearly": "Par an",
-      "hourly": "Par heure"
+      "daily": "par jour",
+      "monthly": "par mois",
+      "weekly": "par semaine",
+      "yearly": "par an",
+      "hourly": "par heure"
     },
     "map": {
       "geoDenied": "Impossible d'obtenir ta position. Vérifie les autorisations de ton navigateur.",
@@ -943,7 +928,7 @@
     "offerSuccessDescription": "Le vendeur sera averti de ton offre.",
     "offerError": "Impossible de créer l'offre",
     "submitOffer": "Envoyer l'offre",
-    "messagePlaceholder": "Ajoute un message pour le vendeur (facultatif)",
+    "messagePlaceholder": "Ajoute un message pour le vendeur",
     "filters": {
       "category": "Catégorie",
       "condition": "État",
@@ -965,7 +950,7 @@
       "equipmentPlaceholder": "ex. GPS, galerie de toit, etc. (Entrée pour ajouter)",
       "inspectionNotes": "Notes sur le contrôle technique",
       "inspectionValidUntil": "Contrôle technique valable jusqu'au",
-      "listForSale": "Mettre cet article en vente sur le marché",
+      "listForSale": "Vendre sur le marché",
       "locationN": "Lieu {{n}}",
       "locations": "Lieux",
       "make": "Marque",
@@ -975,7 +960,6 @@
       "model": "Modèle",
       "modelPlaceholder": "ex. Camry",
       "photos": "Photos",
-      "photosHint": "Tu peux ajouter jusqu'à 10 photos. Les fichiers seront importés à l'envoi du formulaire.",
       "price": "Prix",
       "primaryLocation": "Lieu principal",
       "searchLocation": "Rechercher un pays ou une ville...",
@@ -989,12 +973,10 @@
       "priceRequired": "Saisis un prix supérieur à 0 pour mettre l'article en vente.",
       "saveError": "Impossible d'enregistrer l'annonce.",
       "loadingGallery": "Chargement de la galerie…",
-      "onlySave": "Seulement l’enregistrer. Tu pourras régler le prêt ensuite.",
       "whatNext": "Que veux-tu en faire ?",
-      "moreVehicle": "Plus de détails sur le véhicule (facultatif)",
+      "moreVehicle": "Plus de détails sur le véhicule",
       "onlySaveVehicle": "Seulement l’enregistrer",
       "business": "Je vends ou prête à titre professionnel",
-      "businessHint": "La loi demande aux professionnels de l'indiquer. Laisse vide si tu es un particulier.",
       "photosAndCategory": "Photos et catégorie",
       "priceAndPlace": "Prix et lieu",
       "equipmentAndDescription": "Équipement et description",
@@ -1069,7 +1051,7 @@
       "suggest": "Proposer un autre prix",
       "description": "L'acheteur peut accepter ton prix ou modifier son offre.",
       "price": "Ton prix",
-      "note": "Note (facultatif)",
+      "note": "Note",
       "send": "Envoyer",
       "waiting": "Ta proposition : {{price}}. En attente de l'acheteur.",
       "fromSeller": "Le vendeur propose {{price}}",
@@ -1081,10 +1063,10 @@
     },
     "conditions": {
       "new": "Neuf",
-      "excellent": "Excellent",
+      "excellent": "Comme neuf",
       "good": "Bon",
-      "fair": "Correct",
-      "poor": "Mauvais"
+      "fair": "Usé",
+      "poor": "Très usé"
     },
     "status": {
       "deleted": "Supprimée"
@@ -1198,9 +1180,9 @@
     "displayName": "Nom affiché",
     "displayNamePlaceholder": "Comment les autres te verront",
     "editProfile": "Modifier le profil",
-    "experienceBeginner": "Débutant",
-    "experienceExpert": "Expert",
-    "experienceIntermediate": "Intermédiaire",
+    "experienceBeginner": "Je débute",
+    "experienceExpert": "Je voyage beaucoup",
+    "experienceIntermediate": "Quelques voyages",
     "firstName": "Prénom",
     "imageUploadFailed": "Impossible d'importer l'image",
     "imageUploadSuccess": "Image importée",
@@ -1311,7 +1293,7 @@
     },
     "itinerary": {
       "location": "Lieu",
-      "note": "Note (facultatif)",
+      "note": "Note",
       "title": "Activité",
       "titlePlaceholder": "Titre de l'activité",
       "date": "Date"
@@ -1411,7 +1393,7 @@
       "titlePlaceholder": "ex. Mon aventure en Islande",
       "kind": "Qu’écrivez-vous ?",
       "language": "Langue",
-      "addLanguage": "Ajouter une autre langue (facultatif)",
+      "addLanguage": "Ajouter une autre langue",
       "removeLanguage": "Retirer cette version",
       "approval": "Publié après validation.",
       "editWarning": "Un texte modifié doit être validé à nouveau.",
@@ -1494,7 +1476,6 @@
     },
     "errorIcon": "Icône d'erreur",
     "successIcon": "Icône de réussite",
-    "warningIcon": "Icône d'avertissement",
     "brandLogo": "Logo BackpackerPortal",
     "languageSelector": "Sélecteur de langue",
     "userMenu": "Menu utilisateur",
@@ -1691,7 +1672,7 @@
     "rate": "Comment ça s’est passé avec {{name}} ?",
     "rateHint": "Ta note est publique et aide les autres à décider.",
     "stars": "{{rating}} étoiles sur 5",
-    "comment": "Commentaire (facultatif)",
+    "comment": "Commentaire",
     "send": "Envoyer la note",
     "title": "Avis des autres membres",
     "average": "{{rating}} ★ sur {{total}} avis"
@@ -1706,7 +1687,7 @@
     "block": "Bloquer",
     "unblock": "Débloquer",
     "title": "Bloquer {{name}} ?",
-    "confirm": "Vous ne pourrez plus vous écrire, faire d'offres ni postuler aux annonces de l'autre. L'autre personne n'en est pas informée.",
+    "confirm": "Vous ne pourrez plus vous écrire ni faire d'offres. L'autre personne n'en est pas informée.",
     "blocked": "Vous avez bloqué ce membre. Débloquez-le pour lui écrire à nouveau.",
     "list": "Membres bloqués"
   },
@@ -1748,7 +1729,7 @@
     "forever": "Ton compte est bloqué.",
     "until": "Ton compte est bloqué jusqu'au {{date}}.",
     "reason": "Motif : {{reason}}",
-    "what": "Tu peux lire le site, mais pas écrire ni publier. Dans les paramètres, tu peux télécharger tes données ou supprimer le compte.",
+    "what": "Tu peux lire, mais pas écrire. Dans les paramètres, tu peux télécharger tes données ou supprimer le compte.",
     "contact": "Écris-nous",
     "hidden": "Les administrateurs ont masqué ceci, impossible de le publier. Écris-nous."
   },

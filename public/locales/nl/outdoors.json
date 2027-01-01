@@ -9,14 +9,18 @@
   "near": "Om me heen",
   "water": "Water en douches",
   "kinds": {
-    "tent": "Tent",
-    "vehicle": "Auto of busje",
+    "tent": "Plek voor een tent",
+    "vehicle": "Plek voor een auto of busje",
     "shelter": "Schuilplek",
     "hut": "Hut",
     "hostel": "Hostel",
     "water": "Drinkwater",
     "shower": "Douche",
     "toilets": "Toiletten"
+  },
+  "filters": {
+    "tent": "Tent",
+    "vehicle": "Auto of busje"
   },
   "facts": {
     "free": "Gratis",
@@ -40,7 +44,7 @@
   "source": "Gegevens in OpenStreetMap",
   "sourceNote": "Vrijwilligers van OpenStreetMap schreven deze gegevens. Ter plaatse kan het nu anders zijn.",
   "mayTitle": "Mag je hier slapen?",
-  "mayText": "Een teken op de kaart betekent niet dat slapen er mag. In veel landen mag het alleen op aangewezen plekken, natuurgebieden zijn strenger en voor een auto gelden vaak andere regels dan voor een tent. Sommige schuilplekken zijn alleen voor een pauze of voor nood. Controleer het ter plaatse.",
+  "mayText": "Een teken op de kaart betekent niet dat slapen er mag. De regels verschillen per land, park en voertuig. Controleer het ter plaatse.",
   "rules": "Officiële regels",
   "scotland": "Schotland",
   "close": "Sluiten",
@@ -49,7 +53,7 @@
     "add": "Plek toevoegen",
     "edit": "Plek wijzigen",
     "intro": "Voeg alleen plekken toe waar ook een vreemde mag stoppen. Nooit iemands tuin, erf of huis zonder toestemming.",
-    "kind": "Wat er is",
+    "kind": "Wat voor plek is het",
     "name": "Naam",
     "note": "Goed om te weten",
     "noteHint": "Hoe je er komt, hoeveel ruimte er is, waar je op moet letten.",
@@ -59,7 +63,7 @@
     "photo": "Positie uit een foto halen",
     "photoHint": "De foto blijft op je apparaat, we lezen alleen waar hij is gemaakt.",
     "photoFound": "Gemarkeerd op basis van de foto. Controleer het punt en de naam.",
-    "photoNone": "Deze foto zegt niet waar hij is gemaakt. Telefoons laten dat vaak weg als je uit de galerij kiest. Kies het origineel in je bestanden of tik op de kaart.",
+    "photoNone": "Deze foto zegt niet waar hij is gemaakt. Kies het origineel in je bestanden of tik op de kaart.",
     "lat": "Breedtegraad",
     "lng": "Lengtegraad",
     "picker": "Kaart om de plek aan te geven",

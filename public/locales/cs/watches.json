@@ -13,7 +13,7 @@
     "place": "Město nebo země",
     "submit": "Vytvořit hlídání",
     "kind": "Co hledáte?",
-    "name": "Název (nepovinný)",
+    "name": "Název",
     "from": "Odkud",
     "to": "Kam",
     "dateFrom": "Nejdřív",
@@ -22,7 +22,7 @@
   },
   "empty": {
     "title": "Zatím žádná uložená hledání",
-    "text": "Napište, co hledáte: dodávku do určité ceny, stan k půjčení, práci na Novém Zélandu nebo jízdu do Aucklandu. Když se objeví něco nového, dostanete upozornění."
+    "text": "Napište, co hledáte, třeba dodávku nebo práci na Zélandu. Až se objeví něco nového, dáme vám vědět."
   },
   "list": {
     "lastFound": "Poslední nález: {{date}}",

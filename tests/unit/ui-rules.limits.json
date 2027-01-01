@@ -27,9 +27,6 @@
     "button": 2,
     "size": 2
   },
-  "src/components/common/content-card.tsx": {
-    "card": 1
-  },
   "src/components/common/error-boundary.tsx": {
     "button": 2
   },
@@ -65,8 +62,7 @@
     "card": 1
   },
   "src/components/employers/review-fields.tsx": {
-    "input": 1,
-    "card": 2
+    "card": 1
   },
   "src/components/feedback/feedback-list.tsx": {
     "button": 3,
@@ -79,23 +75,15 @@
     "input": 1,
     "size": 1
   },
-  "src/components/forms/feedback/feedback-form.tsx": {
-    "button": 2
-  },
   "src/components/forms/form-context.tsx": {
-    "button": 4,
-    "input": 1,
+    "button": 3,
     "size": 3
   },
   "src/components/forms/image-gallery-upload.tsx": {
     "button": 2
   },
   "src/components/forms/listings/listing-form.tsx": {
-    "input": 1,
     "size": 1
-  },
-  "src/components/forms/travel/travel-plan-form.tsx": {
-    "input": 2
   },
   "src/components/home/assistant-teaser.tsx": {
     "card": 1
@@ -227,8 +215,7 @@
     "input": 3
   },
   "src/components/trust/report-button.tsx": {
-    "button": 1,
-    "input": 1
+    "button": 1
   },
   "src/components/user/profile-display.tsx": {
     "card": 6
@@ -271,13 +258,10 @@
     "card": 1
   },
   "src/pages/info/contact-page.tsx": {
-    "card": 3
+    "card": 1
   },
   "src/pages/legal/cookies-page.tsx": {
     "card": 1
-  },
-  "src/pages/legal/privacy-policy-page.tsx": {
-    "card": 3
   },
   "src/pages/marketplace/job-detail-page.tsx": {
     "button": 1,

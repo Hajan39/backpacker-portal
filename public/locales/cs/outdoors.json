@@ -9,14 +9,18 @@
   "near": "Kolem mě",
   "water": "Voda a sprchy",
   "kinds": {
-    "tent": "Stan",
-    "vehicle": "Auto a dodávka",
+    "tent": "Místo pro stan",
+    "vehicle": "Místo pro auto nebo dodávku",
     "shelter": "Přístřešek",
     "hut": "Chata",
     "hostel": "Hostel",
     "water": "Pitná voda",
     "shower": "Sprcha",
     "toilets": "WC"
+  },
+  "filters": {
+    "tent": "Stan",
+    "vehicle": "Auto a dodávka"
   },
   "facts": {
     "free": "Zdarma",
@@ -40,7 +44,7 @@
   "source": "Záznam v OpenStreetMap",
   "sourceNote": "Údaje zapsali dobrovolníci OpenStreetMap. Na místě už to může vypadat jinak.",
   "mayTitle": "Smíte tu spát?",
-  "mayText": "Značka na mapě neznamená, že je spaní povolené. V řadě zemí smíte nocovat jen na vyhrazených místech, v chráněné přírodě platí přísnější pravidla a pro auto bývají jiná než pro stan. Některé přístřešky slouží jen k odpočinku nebo v nouzi. Ověřte si to na místě.",
+  "mayText": "Značka na mapě neznamená, že se tu smí spát. Pravidla se liší podle země, parku i vozidla. Ověřte je na místě.",
   "rules": "Oficiální pravidla",
   "scotland": "Skotsko",
   "close": "Zavřít",
@@ -49,7 +53,7 @@
     "add": "Přidat místo",
     "edit": "Upravit místo",
     "intro": "Přidávejte jen místa, kde se může zastavit i cizí člověk. Nikdy ne cizí zahradu, dvůr nebo dům bez souhlasu majitele.",
-    "kind": "Co tam je",
+    "kind": "Jaké je to místo",
     "name": "Název",
     "note": "Co je dobré vědět",
     "noteHint": "Jak se tam dostat, kolik je tam prostoru, na co si dát pozor.",
@@ -59,7 +63,7 @@
     "photo": "Vzít polohu z fotky",
     "photoHint": "Fotka zůstane ve vašem zařízení, přečteme z ní jen místo pořízení.",
     "photoFound": "Označeno podle fotky. Zkontrolujte bod i název.",
-    "photoNone": "Tato fotka neříká, kde vznikla. Telefony polohu při výběru z galerie často vynechají. Vyberte originál v souborech, nebo klepněte do mapy.",
+    "photoNone": "Fotka neříká, kde vznikla. Vyberte originál v souborech, nebo klepněte do mapy.",
     "lat": "Zeměpisná šířka",
     "lng": "Zeměpisná délka",
     "picker": "Mapa k označení místa",

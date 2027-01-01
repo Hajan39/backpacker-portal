@@ -30,6 +30,6 @@
     "swim": "Cankurtaran olan yerlerde yüz ve akıntıları yerel halka sor."
   },
   "plan": "Gezi planı hazırla",
-  "planHint": "Tarihleri, yerleri ve acil durum kişisini ekle; güvendiğin birine yalnızca okunabilen ve sonlandırabileceğin bir bağlantı ver.",
+  "planHint": "Tarihleri, yerleri ve acil durum kişisini ekle, sonra güvendiğin birine yalnızca okunabilen bir bağlantı gönder.",
   "checklist": "Yola çıkmadan önce"
 }

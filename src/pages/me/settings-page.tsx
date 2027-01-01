@@ -18,6 +18,7 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { Switch } from "@/components/ui/switch";
 import { AccountData } from "@/components/user/account-data";
 import { BlockedMembers } from "@/components/user/blocked-members";
+import { Passkeys } from "@/components/user/passkeys";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useUser } from "@/contexts/user/user-context";
 import { showError, showSuccess } from "@/utils/toast";
@@ -44,6 +45,7 @@ const SettingsPage: React.FC = () => {
   const savedPublic = profile?.is_visible_in_community ?? true;
   useEffect(() => setIsPublic(savedPublic), [savedPublic]);
   const [cookies, setCookies] = useState<CookieConsents>(defaultCookies);
+  const [savedCookies, setSavedCookies] = useState(defaultCookies);
 
   // Saving what could not be read would replace it with the defaults.
   const [failed, setFailed] = useState(false);
@@ -65,6 +67,7 @@ const SettingsPage: React.FC = () => {
         const consents = await gdprService.getConsent();
         if (consents) {
           setCookies(consents);
+          setSavedCookies(consents);
         }
       } catch (error) {
         console.error("Failed to load settings:", error);
@@ -106,11 +109,12 @@ const SettingsPage: React.FC = () => {
         await updateProfile({ is_visible_in_community: isPublic });
       }
 
-      // Save cookie consents
-      await gdprService.saveConsent(cookies);
-
-      // Update analytics consent
-      analyticsService.updateConsent(cookies.analytics);
+      // Only a change is an answer: saving the rest must not renew its date.
+      if (cookies.analytics !== savedCookies.analytics) {
+        await gdprService.saveConsent(cookies);
+        analyticsService.updateConsent(cookies.analytics);
+        setSavedCookies(cookies);
+      }
 
       showSuccess(t("settings.saveSuccess", "Settings saved successfully!"));
     } catch (error) {
@@ -121,7 +125,16 @@ const SettingsPage: React.FC = () => {
     } finally {
       setSaving(false);
     }
-  }, [notifications, isPublic, savedPublic, updateProfile, cookies, saving, t]);
+  }, [
+    notifications,
+    isPublic,
+    savedPublic,
+    updateProfile,
+    cookies,
+    savedCookies,
+    saving,
+    t,
+  ]);
 
   if (loading) {
     return (
@@ -317,6 +330,7 @@ const SettingsPage: React.FC = () => {
               </Button>
             </div>
 
+            {currentUser && <Passkeys userId={currentUser.id} />}
             <BlockedMembers />
             {currentUser && <AccountData userId={currentUser.id} />}
           </div>

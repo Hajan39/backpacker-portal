@@ -6,7 +6,6 @@ import {
   CheckCircle,
   Clock,
   DollarSign,
-  LogIn,
   MapPin,
   MessageSquare,
   Package,
@@ -20,6 +19,7 @@ import { TopBadge } from "@/components/boost/top-badge";
 import { CarSaleLink } from "@/components/car-sale/car-sale-link";
 import { readPrefill } from "@/components/car-sale/contract";
 import { LoadFailed } from "@/components/common/load-failed";
+import { Notice } from "@/components/common/notice";
 import { OthersOnly, OwnerBar } from "@/components/common/owner-bar";
 import { PageLayout } from "@/components/common/page-layout";
 import { PriceDisplay } from "@/components/common/price-display";
@@ -138,7 +138,7 @@ const ListingDetailPage: React.FC = () => {
   if (!listing) {
     return (
       <PageLayout title={t("listings.detail.title", "Listing Details")}>
-        <div className="rounded-lg bg-danger-soft p-4 text-danger">
+        <Notice tone="danger">
           <p>{t("listings.detail.notFound")}</p>
           {!currentUser && (
             <Button
@@ -150,11 +150,10 @@ const ListingDetailPage: React.FC = () => {
               }
               type="button"
             >
-              <LogIn className="mr-2 h-4 w-4" />
               {t("auth.signIn", "Sign In")}
             </Button>
           )}
-        </div>
+        </Notice>
       </PageLayout>
     );
   }
@@ -172,12 +171,12 @@ const ListingDetailPage: React.FC = () => {
   if (!(isOwner || isForSale || forRent || hasPendingTransfer)) {
     return (
       <PageLayout title={t("listings.detail.title", "Listing Details")}>
-        <div className="rounded-lg bg-warning-soft p-4 text-warning">
+        <Notice tone="warning">
           {t(
             "listings.detail.notAvailable",
             "This listing is not currently available."
           )}
-        </div>
+        </Notice>
       </PageLayout>
     );
   }
@@ -375,7 +374,6 @@ const ListingDetailPage: React.FC = () => {
                         }
                         type="button"
                       >
-                        <LogIn className="h-4 w-4" />
                         {t(
                           "listings.detail.signInToOffer",
                           "Sign in to make an offer"

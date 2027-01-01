@@ -14,13 +14,16 @@ import { CookiePreferences } from "./cookie-preferences";
 
 const CookieBanner: React.FC = () => {
   const { t } = useTranslation();
-  const { currentUser: _currentUser } = useAuth();
+  const { currentUser } = useAuth();
+  const member = currentUser?.id;
   const [isVisible, setIsVisible] = useState(false);
   const [loading, setLoading] = useState(true);
   const [showPreferences, setShowPreferences] = useState(false);
   const [analytics, setAnalytics] = useState(false);
 
-  // Re-check consent whenever auth state changes
+  // Whoever signs in may have refused before, and after signing out the next
+  // person has to be asked.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the answer depends on who is signed in
   useEffect(() => {
     const checkConsent = async (): Promise<void> => {
       try {
@@ -41,7 +44,7 @@ const CookieBanner: React.FC = () => {
     };
 
     checkConsent();
-  }, []);
+  }, [member]);
 
   // Taking consent back has to be as easy as giving it, also for guests.
   useEffect(() => {

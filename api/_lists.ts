@@ -49,7 +49,9 @@ const ENGLISH_ONLY = `<script>try{/^en/.test(localStorage.getItem("i18nextLng")|
 export function page(
   heading: string,
   intro: string,
-  sections: [heading: string, items: Row[]][] = []
+  sections: [heading: string, items: Row[]][] = [],
+  /** Ready HTML for the end. */
+  more = ""
 ): string {
   const parts = sections
     .filter(([, items]) => items.length > 0)
@@ -58,7 +60,7 @@ export function page(
         `<h2 class="mt-6 mb-3 font-semibold text-foreground text-xl">${escapeHtml(title)}</h2>${rows(items)}`
     )
     .join("");
-  return `<article class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8" id="list"><h1 class="font-semibold text-2xl text-foreground tracking-tight sm:text-3xl">${escapeHtml(heading)}</h1><p class="text-muted-foreground">${escapeHtml(intro)}</p>${parts}</article>${ENGLISH_ONLY}`;
+  return `<article class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8" id="list"><h1 class="font-semibold text-2xl text-foreground tracking-tight sm:text-3xl">${escapeHtml(heading)}</h1><p class="text-muted-foreground">${escapeHtml(intro)}</p>${parts}${more}</article>${ENGLISH_ONLY}`;
 }
 
 const note = (...parts: (string | null | undefined)[]) =>

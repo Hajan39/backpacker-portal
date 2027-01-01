@@ -7,7 +7,7 @@
   "terms": {
     "title": "Bevor du zahlst",
     "start": "Die Hervorhebung beginnt, sobald Stripe die Zahlung bestätigt, und endet nach {{count}} Tagen. Sie verlängert sich nicht.",
-    "place": "Die Anzeige wird als hervorgehoben gekennzeichnet. Ihr Platz in den normalen Ergebnissen bleibt gleich. Im Kasten ist Platz für drei Anzeigen; sind es mehr, wechseln sie sich ab.",
+    "place": "Die Anzeige wird als hervorgehoben gekennzeichnet. Ihr Platz in den Ergebnissen bleibt gleich. Der Kasten zeigt drei gleichzeitig.",
     "end": "Wenn du die Anzeige früher verkaufst oder zurückziehst, endet die Hervorhebung, und der Rest wird nicht erstattet.",
     "rules": "Eine Anzeige, die gegen die Regeln verstößt, kann auch dann entfernt werden, wenn sie hervorgehoben ist.",
     "refund": "Startet die Hervorhebung nicht, erstatten wir den ganzen Betrag.",
@@ -35,7 +35,7 @@
   "job": {
     "title": "Jobangebot hervorheben",
     "intro": "Dein Jobangebot steht {{count}} Tage in einem eigenen Kasten über den Job-Ergebnissen.",
-    "place": "Das Angebot wird als hervorgehoben gekennzeichnet. Sein Platz in den normalen Ergebnissen bleibt gleich. Im Kasten ist Platz für zwei Angebote; sind es mehr, wechseln sie sich ab.",
+    "place": "Das Angebot wird als hervorgehoben gekennzeichnet. Sein Platz in den Ergebnissen bleibt gleich. Der Kasten zeigt zwei gleichzeitig.",
     "end": "Wenn das Angebot abläuft oder du es früher löschst, endet die Hervorhebung, und der Rest wird nicht erstattet.",
     "not_for_sale": "Nur ein Angebot, das gerade auf der Website zu sehen ist, lässt sich hervorheben.",
     "already_promoted": "Dieses Angebot ist schon hervorgehoben."

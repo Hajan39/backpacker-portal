@@ -7,7 +7,7 @@
   "mine": "Moje oferty",
   "signedOut": "Zaloguj się, aby zaproponować miejsce.",
   "signInToWrite": "Zaloguj się, aby zobaczyć, kto oferuje miejsce, i napisać.",
-  "safety": "Najpierw przeczytaj profil i opinie i ustalcie wszystko na piśmie. Powiedz komuś, dokąd jedziesz. Nigdy nie wysyłaj pieniędzy z góry.",
+  "safety": "Przeczytaj profil i opinie, ustalcie wszystko na piśmie i nigdy nie wysyłaj pieniędzy z góry.",
   "noneFound": "Nie znaleziono miejsc",
   "noneHint": "Spróbuj innego kraju lub miasta albo zaproponuj miejsce.",
   "notFound": "Ta oferta nie istnieje albo nie ma jej już na stronie.",
@@ -61,7 +61,7 @@
   "save": "Zapisz",
   "dataNote": "Ofertę może przeczytać każdy. Twoje imię widzą tylko zalogowani członkowie.",
   "workAdvice": "Zalecamy do 2 godzin pomocy dziennie za nocleg i najwyżej 4 za nocleg z posiłkami.",
-  "workNote": "W wielu krajach pomoc za łóżko i jedzenie liczy się jako praca. Potrzebujesz wtedy wizy, która na to pozwala, i może obowiązywać płaca minimalna. Sprawdź przepisy, zanim się zgodzisz.",
+  "workNote": "Pomoc za łóżko i jedzenie często liczy się jako praca: możesz potrzebować wizy i może obowiązywać płaca minimalna.",
   "workRules": "Przepisy: {{country}}",
   "host": "Kto oferuje miejsce",
   "listedUntil": "Na stronie do {{date}}",
@@ -94,5 +94,11 @@
     "guests": "Podaj od 1 do 8 osób."
   },
   "signIn": "Zaloguj się",
-  "loadError": "Nie udało się wczytać."
+  "loadError": "Nie udało się wczytać.",
+  "steps": {
+    "offer": "Co oferujesz",
+    "about": "Opis i miejsce",
+    "help": "Pomoc",
+    "when": "Kiedy"
+  }
 }

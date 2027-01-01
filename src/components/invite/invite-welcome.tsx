@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { Gift } from "lucide-react";
 import { Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import {
   captureRefFromUrl,
   getInviterName,
@@ -16,18 +16,14 @@ function Welcome({ code }: { code: string }) {
     staleTime: Number.POSITIVE_INFINITY,
   });
   return (
-    <div
-      className="flex items-start gap-3 rounded-xl border border-primary-line bg-primary-soft p-4 text-left text-foreground"
-      data-testid="invite-welcome"
-    >
-      <Gift aria-hidden="true" className="size-6 shrink-0 text-primary" />
+    <Notice className="text-left" data-testid="invite-welcome">
       <div className="min-w-0">
         <p className="wrap-anywhere min-h-6 font-semibold">
           {!isLoading && (name ? t("from", { name }) : t("fromMember"))}
         </p>
         <p className="text-sm">{t("welcome")}</p>
       </div>
-    </div>
+    </Notice>
   );
 }
 

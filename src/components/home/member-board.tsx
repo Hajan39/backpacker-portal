@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { type ReactNode, Suspense, useLayoutEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { StatusText } from "@/components/rentals/rental-ui";
 import { isOnSite } from "@/components/stays/stay-parts";
 import { Button } from "@/components/ui/button";
@@ -507,15 +508,16 @@ function Board() {
   return (
     <div className="space-y-4 sm:space-y-6">
       {(isError || data?.incomplete) && (
-        <div
-          className="flex flex-wrap items-center gap-3 rounded-2xl border border-warning-line bg-warning-soft p-4 text-warning"
+        <Notice
+          className="flex flex-wrap items-center gap-3"
           role="alert"
+          tone="warning"
         >
           <p className="min-w-0 flex-1">{t("incomplete")}</p>
           <Button onClick={() => void refetch()} variant="outline">
             {t("translation:common.retry")}
           </Button>
-        </div>
+        </Notice>
       )}
       {data && (hasThings || todos.length > 0) && (
         <section aria-labelledby="board-todo">

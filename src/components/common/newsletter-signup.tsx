@@ -1,4 +1,3 @@
-import { CheckCircle2, Mail } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DataNote } from "@/components/common/data-note";
@@ -43,15 +42,13 @@ export function NewsletterSignup() {
     <section className="md:mt-10 md:border-night-line md:border-t md:pt-8">
       <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
         <div className="max-w-md">
-          <h3 className="flex items-center gap-2 font-semibold text-base text-white">
-            <Mail className="h-5 w-5 text-night-primary" />
+          <h3 className="font-semibold text-base text-white">
             {t("newsletter.title", "Get travel job alerts")}
           </h3>
         </div>
 
         {done ? (
-          <p className="flex items-center gap-2 font-medium text-night-primary text-sm">
-            <CheckCircle2 className="h-5 w-5" />
+          <p className="font-medium text-night-primary text-sm">
             {status === "confirm" && t("newsletter.confirm")}
             {status === "already" &&
               t("newsletter.already", "You're already subscribed.")}

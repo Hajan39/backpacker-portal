@@ -23,7 +23,7 @@
   "code": "Run this command in a terminal, start Claude Code and ask.",
   "others": {
     "title": "Other assistants",
-    "intro": "The address works for any assistant that supports remote MCP servers without sign-in. We have not tried these ourselves, so follow their own help:"
+    "intro": "Works with any assistant that supports remote MCP servers without sign-in. We have not tried these:"
   },
   "claude": "Claude on the web and desktop: Customize, Connectors, Add custom connector, paste the address and choose “No sign-in”.",
   "gemini": "Gemini: according to Google, custom apps are connected in the Gemini web app and for now need a personal account, age 18 or over, a location in the US and history turned on. Other limits, for example of language, may apply.",
@@ -36,19 +36,19 @@
   },
   "schedule": {
     "title": "Repeating a search",
-    "text": "Some assistants can run a task on a schedule. Ask yours to repeat the search, for example every Monday, and show only adverts it has not shown yet. The schedule and the alerts come from the assistant and depend on its plan, settings and your region. Backpacker Portal does not run them."
+    "text": "If your assistant can run tasks on a schedule, ask it to repeat the search and show only new adverts. We do not run it."
   },
   "data": {
     "title": "What you get back",
-    "text": "The same adverts as on the website, at most a minute old. Each has a permanent ID, a link and the day it was published. Always open the link and check pay, visa and accommodation before you decide."
+    "text": "The same adverts as on the website. Open the link and check pay, visa and accommodation before you decide."
   },
   "limits": {
     "title": "Fair use",
-    "text": "One address can make about 20 searches a minute and gets 20 results at a time. Personal and scheduled searches are welcome. Copying, mirroring or reselling the whole database is not."
+    "text": "About 20 searches a minute, 20 results at a time. Do not copy the whole database."
   },
   "privacy": {
     "title": "Privacy",
-    "text": "We write down only which tool was used, how long it took and whether it worked, not what you asked. Our hosting sees the address of the request, as with any page. What the assistant keeps is up to its provider."
+    "text": "We write down which tool was used, how long it took and whether it worked, not what you asked."
   },
   "trouble": {
     "title": "When it does not work",

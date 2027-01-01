@@ -1,7 +1,7 @@
 {
   "title": "Chi è nei dintorni",
   "subtitle": "Indica dove sarai e scopri chi sarà nella stessa città nello stesso periodo.",
-  "signedOut": "Accedi per indicare dove sarai e vedere chi altro ci sarà. Il tuo soggiorno è visibile solo a chi ha un soggiorno che si sovrappone al tuo.",
+  "signedOut": "Accedi per indicare dove sarai e vedere chi altro ci sarà. Lo vede solo chi ha le stesse date.",
   "signIn": "Accedi",
   "add": "Aggiungi soggiorno",
   "town": "Città",
@@ -9,8 +9,7 @@
   "chooseCountry": "Scegli un paese",
   "from": "Dal",
   "to": "Al",
-  "note": "Nota (facoltativa)",
-  "privacyHint": "Indica solo la città. Non scrivere dove dormi esattamente: niente indirizzo né nome dell'ostello.",
+  "note": "Nota",
   "safety": "Incontratevi prima in un luogo pubblico e di' a qualcuno dove vai e con chi.",
   "hidden": "Il tuo profilo è nascosto alla community, quindi qui gli altri non vedono te e tu non vedi loro.",
   "hiddenLink": "Cambialo nelle impostazioni",

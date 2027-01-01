@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { getMyTransfers } from "@/services/listings/listings-service";
@@ -95,9 +96,9 @@ function RateDeal({ deal, userId }: { deal: Deal; userId: string }) {
         </fieldset>
         {rating && (
           <>
-            <label className="block text-sm" htmlFor={commentId}>
+            <Label help="rating.comment" htmlFor={commentId}>
               {t("reviews.comment", "Comment (optional)")}
-            </label>
+            </Label>
             <Textarea
               id={commentId}
               maxLength={MAX_COMMENT}

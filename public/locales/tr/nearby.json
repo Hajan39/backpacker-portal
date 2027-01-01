@@ -1,7 +1,7 @@
 {
   "title": "Yakınlarda kim var",
   "subtitle": "Nerede olacağını yaz, aynı zamanda aynı şehirde kimlerin olacağını gör.",
-  "signedOut": "Nerede olacağını belirtmek ve başka kimlerin orada olacağını görmek için giriş yap. Konaklamanı yalnızca tarihleri seninkiyle çakışan üyeler görür.",
+  "signedOut": "Nerede olacağını belirtmek ve başka kimlerin orada olacağını görmek için giriş yap. Yalnızca aynı tarihlerdeki üyeler görür.",
   "signIn": "Giriş yap",
   "add": "Konaklama ekle",
   "town": "Şehir",
@@ -9,8 +9,7 @@
   "chooseCountry": "Ülke seç",
   "from": "Başlangıç",
   "to": "Bitiş",
-  "note": "Not (isteğe bağlı)",
-  "privacyHint": "Yalnızca şehri yaz. Tam olarak nerede uyuduğunu yazma: adres ya da hostel adı olmasın.",
+  "note": "Not",
   "safety": "Önce herkese açık bir yerde buluşun ve birine nereye, kiminle gittiğini söyle.",
   "hidden": "Profiliniz topluluktan gizli, bu yüzden burada siz ve diğerleri birbirinizi göremezsiniz.",
   "hiddenLink": "Ayarlardan değiştir",

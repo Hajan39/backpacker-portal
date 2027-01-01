@@ -61,7 +61,10 @@ export function PromotedJobsAdmin() {
           }
         }}
       >
-        <Field label="Odkaz na nabídku práce">
+        <Field
+          help="Adresa stránky s nabídkou na tomto webu."
+          label="Odkaz na nabídku práce"
+        >
           {(id) => (
             <Input
               id={id}
@@ -71,7 +74,10 @@ export function PromotedJobsAdmin() {
             />
           )}
         </Field>
-        <Field label="Poslední den">
+        <Field
+          help="Tento den je nabídka zvýrazněná ještě celý."
+          label="Poslední den"
+        >
           {(id) => (
             <Input
               id={id}
@@ -82,7 +88,10 @@ export function PromotedJobsAdmin() {
             />
           )}
         </Field>
-        <Field label="Číslo faktury (do historie)">
+        <Field
+          help="Uloží se jen do historie pro správce."
+          label="Číslo faktury"
+        >
           {(id) => (
             <Input
               id={id}

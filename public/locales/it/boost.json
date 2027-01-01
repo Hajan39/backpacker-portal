@@ -7,7 +7,7 @@
   "terms": {
     "title": "Prima di pagare",
     "start": "L'evidenza inizia quando Stripe conferma il pagamento e finisce dopo {{count}} giorni. Non si rinnova.",
-    "place": "L'annuncio viene segnalato come in evidenza. Il suo posto nei risultati normali non cambia. Nel riquadro ci stanno tre annunci; se sono di più, si alternano.",
+    "place": "L'annuncio viene segnalato come in evidenza. Il suo posto nei risultati non cambia. Il riquadro ne mostra tre alla volta.",
     "end": "Se vendi o ritiri l'annuncio prima, l'evidenza finisce e il resto non viene rimborsato.",
     "rules": "Un annuncio che viola le regole può essere rimosso anche se è in evidenza.",
     "refund": "Se l'evidenza non parte, rimborsiamo l'intero importo.",
@@ -35,7 +35,7 @@
   "job": {
     "title": "Metti in evidenza un'offerta di lavoro",
     "intro": "La tua offerta comparirà per {{count}} giorni in un riquadro a parte, sopra i risultati di lavoro.",
-    "place": "L'offerta viene segnalata come in evidenza. Il suo posto nei risultati normali non cambia. Nel riquadro ci stanno due offerte; se sono di più, si alternano.",
+    "place": "L'offerta viene segnalata come in evidenza. Il suo posto nei risultati non cambia. Il riquadro ne mostra due alla volta.",
     "end": "Se l'offerta scade o la elimini prima, l'evidenza finisce e il resto non viene rimborsato.",
     "not_for_sale": "Si può mettere in evidenza solo un'offerta che ora è visibile sul sito.",
     "already_promoted": "Questa offerta è già in evidenza."

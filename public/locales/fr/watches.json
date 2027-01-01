@@ -13,7 +13,7 @@
     "place": "Ville ou pays",
     "submit": "Créer l’alerte",
     "kind": "Que cherches-tu ?",
-    "name": "Nom (facultatif)",
+    "name": "Nom",
     "from": "De",
     "to": "À",
     "dateFrom": "Pas avant le",
@@ -22,7 +22,7 @@
   },
   "empty": {
     "title": "Pas encore de recherche enregistrée",
-    "text": "Dis ce que tu cherches : un van jusqu'à un certain prix, une tente à emprunter, un job en Nouvelle-Zélande ou un trajet vers Auckland. Quand quelque chose de nouveau correspond, tu reçois une notification."
+    "text": "Dis ce que tu cherches, par exemple un van ou un job en Nouvelle-Zélande. Nous te prévenons quand une nouveauté correspond."
   },
   "list": {
     "lastFound": "Dernière correspondance : {{date}}",

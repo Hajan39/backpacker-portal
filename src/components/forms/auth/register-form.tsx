@@ -1,6 +1,7 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { useState } from "react";
 import { DataNote } from "@/components/common/data-note";
+import { Notice } from "@/components/common/notice";
 import { useAppForm } from "@/components/forms/form-context";
 import { InviteWelcome } from "@/components/invite/invite-welcome";
 import { useTranslation } from "@/utils/i18n-helpers";
@@ -130,9 +131,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           </AuthDescription>
         </div>
 
-        <div className="rounded-md border border-info-line bg-info-soft p-4">
-          <p className="text-info text-sm">{t("auth.verificationHint")}</p>
-        </div>
+        <Notice tone="info">{t("auth.verificationHint")}</Notice>
 
         <div className="text-center">
           <button
@@ -158,12 +157,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       <InviteWelcome />
 
       {error && (
-        <div
-          className="rounded-md border border-danger-line bg-danger-soft p-3"
-          role="alert"
-        >
-          <p className="text-danger text-sm">{error}</p>
-        </div>
+        <Notice role="alert" tone="danger">
+          {error}
+        </Notice>
       )}
 
       <GoogleOption disabled={loading} onClick={handleGoogleSignIn} />
@@ -181,6 +177,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           {(field) => (
             <field.TextField
               autoComplete="email"
+              help="auth.email"
               label={t("auth.email")}
               name="email"
               placeholder={t("auth.emailPlaceholder")}
@@ -194,6 +191,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           {(field) => (
             <field.TextField
               autoComplete="new-password"
+              help="auth.newPassword"
               helperText={t(
                 "auth.passwordRules",
                 "At least 8 characters, including a lowercase letter (a–z), an uppercase letter (A–Z) and a number."
@@ -212,6 +210,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           {(field) => (
             <field.TextField
               autoComplete="new-password"
+              help="auth.confirm"
               label={t("auth.confirmPassword")}
               minLength={MIN_PASSWORD_LENGTH}
               name="confirmPassword"

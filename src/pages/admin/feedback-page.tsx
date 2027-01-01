@@ -8,6 +8,7 @@ import {
   Pager,
 } from "@/components/admin/admin-page";
 import { czechTime, problemOf } from "@/components/admin/admin-texts";
+import { Field } from "@/components/admin/field";
 import { ReasonForm } from "@/components/admin/reason-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -87,24 +88,30 @@ function Item({ item }: { item: FeedbackItem }) {
           Odesláno ze stránky {item.page_url}
         </p>
       )}
-      <label className="block text-sm sm:max-w-xs">
-        <span className="font-medium">Stav (vidí ho i ostatní)</span>
-        <NativeSelect
-          disabled={act.isPending}
-          onChange={(event) => {
-            const status = event.target.value;
-            act.mutate(() => setFeedbackStatus(item.id, status));
-          }}
-          value={item.status}
-        >
-          {!known && <option value={item.status}>{item.status}</option>}
-          {FEEDBACK_STATUSES.map((status) => (
-            <option key={status} value={status}>
-              {STATUS_NAMES[status]}
-            </option>
-          ))}
-        </NativeSelect>
-      </label>
+      <Field
+        className="sm:max-w-xs"
+        help="Uvidí ho každý, kdo podnět čte."
+        label="Stav"
+      >
+        {(id) => (
+          <NativeSelect
+            disabled={act.isPending}
+            id={id}
+            onChange={(event) => {
+              const status = event.target.value;
+              act.mutate(() => setFeedbackStatus(item.id, status));
+            }}
+            value={item.status}
+          >
+            {!known && <option value={item.status}>{item.status}</option>}
+            {FEEDBACK_STATUSES.map((status) => (
+              <option key={status} value={status}>
+                {STATUS_NAMES[status]}
+              </option>
+            ))}
+          </NativeSelect>
+        )}
+      </Field>
       {act.isError && !asking && (
         <p className="text-danger text-sm" role="alert">
           {problemOf(act.error)}

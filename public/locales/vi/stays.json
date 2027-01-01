@@ -7,7 +7,7 @@
   "mine": "Tin của tôi",
   "signedOut": "Đăng nhập để đăng chỗ ở.",
   "signInToWrite": "Đăng nhập để xem ai đăng và nhắn tin cho họ.",
-  "safety": "Hãy đọc hồ sơ và đánh giá trước, thỏa thuận mọi thứ bằng văn bản. Báo cho ai đó biết bạn đi đâu. Đừng bao giờ gửi tiền trước.",
+  "safety": "Đọc hồ sơ và đánh giá, thỏa thuận mọi thứ bằng văn bản và đừng bao giờ gửi tiền trước.",
   "noneFound": "Không tìm thấy chỗ ở",
   "noneHint": "Hãy thử quốc gia hoặc thành phố khác, hoặc tự đăng một chỗ ở.",
   "notFound": "Tin này không tồn tại hoặc không còn trên trang.",
@@ -33,7 +33,7 @@
     "transport": "Đưa đón"
   },
   "form": {
-    "kind": "Đổi lấy gì",
+    "kind": "Chi phí",
     "place": "Chỗ ngủ",
     "title": "Tiêu đề",
     "town": "Thành phố",
@@ -61,7 +61,7 @@
   "save": "Lưu",
   "dataNote": "Ai cũng đọc được tin này. Chỉ thành viên đã đăng nhập mới thấy tên bạn.",
   "workAdvice": "Chúng tôi khuyên nên giúp tối đa 2 giờ mỗi ngày để đổi chỗ ở và tối đa 4 giờ để đổi chỗ ở kèm bữa ăn.",
-  "workNote": "Ở nhiều nước, giúp việc để đổi lấy chỗ ngủ và đồ ăn được coi là làm việc. Khi đó bạn cần thị thực cho phép và có thể phải áp dụng lương tối thiểu. Hãy kiểm tra quy định trước khi đồng ý.",
+  "workNote": "Giúp việc để đổi chỗ ngủ và đồ ăn thường được coi là làm việc: bạn có thể cần thị thực, và có thể áp dụng lương tối thiểu.",
   "workRules": "Quy định: {{country}}",
   "host": "Người đăng",
   "listedUntil": "Có trên trang đến {{date}}",
@@ -94,5 +94,11 @@
     "guests": "Nhập từ 1 đến 8 người."
   },
   "signIn": "Đăng nhập",
-  "loadError": "Không tải được."
+  "loadError": "Không tải được.",
+  "steps": {
+    "offer": "Bạn có gì",
+    "about": "Mô tả và nơi ở",
+    "help": "Giúp việc",
+    "when": "Khi nào"
+  }
 }

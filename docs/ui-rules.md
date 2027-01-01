@@ -28,13 +28,14 @@ Outside `src/components/ui`:
 
 | Need | Component |
 | --- | --- |
-| One choice of up to 5 in a form, all visible | `RadioGroup` |
+| One choice of up to 9 short answers in a form | `Choice`, or `field.Choice`: one tap each |
 | Switching a view or a filter, up to 5 | `Segmented`; `Tabs` when a panel changes in place |
 | One choice of more | `NativeSelect`: phones show their own picker |
 | A choice with a search, icons or groups | `Command` in a `Popover` |
 | On or off, takes effect at once | `Switch` |
 | On or off, sent with a form | `Checkbox` |
 | Actions behind one button | `DropdownMenu` |
+| Something to know before going on | `Notice`: text under a line, without a box and an icon |
 | A question before something is deleted | `ConfirmDialog` |
 | A short form or detail | `Dialog`; on a phone `Sheet` from the bottom |
 | Filters on a phone | `Sheet` |
@@ -114,6 +115,14 @@ link or colour for it.
 
 - Every field has a `Label` that stays visible. A placeholder is an example,
   not a label.
+- Every field a member fills in has a question mark: `help="stay.title"` on the
+  shared field, `Label`, `Legend` or `Choice`. The text is in `help.json`, one or
+  two short sentences about what to fill in. No hints under the fields.
+  Filters and search have none, and the labels do not say "optional".
+  The administration is in Czech only: there `Field` takes the sentence itself.
+- The answers fit the question: "What kind of place is it" is not answered by
+  "Tent". An answer the form does not offer is not in the help either.
+- No decorative icons in forms and notices.
 - What the form refuses when it is empty has a star, and nothing else has:
   `required` on the shared field or on `Label`, and `required` or
   `aria-required` on the control. Never a star in a text.

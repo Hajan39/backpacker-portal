@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { isFeatureEnabled } from "@/settings/features";
 import {
@@ -116,12 +117,13 @@ const ChecklistPage: React.FC = () => {
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="min-w-0">
-              <label
-                className="mb-1 block font-medium text-sm"
+              <Label
+                className="mb-2"
+                help="checklist.country"
                 htmlFor="checklist-country"
               >
                 {t("country")}
-              </label>
+              </Label>
               <NativeSelect
                 id="checklist-country"
                 onChange={(e) => {
@@ -142,12 +144,13 @@ const ChecklistPage: React.FC = () => {
               </NativeSelect>
             </div>
             <div className="min-w-0">
-              <label
-                className="mb-1 block font-medium text-sm"
+              <Label
+                className="mb-2"
+                help="checklist.date"
                 htmlFor="checklist-date"
               >
                 {t("date")}
-              </label>
+              </Label>
               <Input
                 className="h-11 bg-card"
                 id="checklist-date"

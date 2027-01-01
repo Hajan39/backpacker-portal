@@ -7,7 +7,7 @@
   "terms": {
     "title": "Before you pay",
     "start": "Promotion starts when Stripe confirms the payment and ends after {{count}} days. It does not renew.",
-    "place": "The advert is marked as promoted. Its place in the normal results stays the same. The box has room for three adverts, so with more of them they take turns.",
+    "place": "The advert is marked as promoted. Its place in the results stays the same. The box shows three at a time.",
     "end": "If you sell or withdraw the advert earlier, the promotion ends and the rest is not paid back.",
     "rules": "An advert that breaks the rules can be taken down even if it is promoted.",
     "refund": "If the promotion does not start, we return the whole amount.",
@@ -35,7 +35,7 @@
   "job": {
     "title": "Promote a job",
     "intro": "Your job will be shown for {{count}} days in a separate box above the job results.",
-    "place": "The job is marked as promoted. Its place in the normal results stays the same. The box has room for two jobs, so with more of them they take turns.",
+    "place": "The job is marked as promoted. Its place in the results stays the same. The box shows two at a time.",
     "end": "If the job expires or you delete it earlier, the promotion ends and the rest is not paid back.",
     "not_for_sale": "Only a job that visitors can see now can be promoted.",
     "already_promoted": "This job is already promoted."

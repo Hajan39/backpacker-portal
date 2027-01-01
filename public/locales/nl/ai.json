@@ -23,7 +23,7 @@
   "code": "Voer deze opdracht uit in een terminal, start Claude Code en stel je vraag.",
   "others": {
     "title": "Andere assistenten",
-    "intro": "Het adres werkt voor elke assistent die externe MCP-servers zonder inloggen ondersteunt. Deze hebben we niet zelf geprobeerd, dus volg hun eigen hulp:"
+    "intro": "Werkt met elke assistent die externe MCP-servers zonder inloggen ondersteunt. Deze hebben we niet geprobeerd:"
   },
   "claude": "Claude op het web en de desktop: Customize, Connectors, Add custom connector, plak het adres en kies “No sign-in”.",
   "gemini": "Gemini: volgens Google koppel je eigen apps in de webversie van Gemini en heb je voorlopig een persoonlijk account, een leeftijd vanaf 18, een locatie in de VS en ingeschakelde geschiedenis nodig. Er kunnen andere beperkingen gelden, bijvoorbeeld voor de taal.",
@@ -36,19 +36,19 @@
   },
   "schedule": {
     "title": "Een zoekopdracht herhalen",
-    "text": "Sommige assistenten kunnen taken volgens een schema uitvoeren. Vraag de jouwe om de zoekopdracht te herhalen, bijvoorbeeld elke maandag, en alleen nieuwe advertenties te tonen. Het schema en de meldingen komen van de assistent en hangen af van het abonnement, de instellingen en je regio. Backpacker Portal voert ze niet uit."
+    "text": "Als je assistent taken volgens een schema kan uitvoeren, vraag hem dan de zoekopdracht te herhalen en alleen nieuwe advertenties te tonen. Wij voeren dat niet uit."
   },
   "data": {
     "title": "Wat je terugkrijgt",
-    "text": "Dezelfde advertenties als op de website, hooguit een minuut oud. Elke advertentie heeft een vaste ID, een link en de publicatiedatum. Open altijd de link en controleer loon, visum en onderdak voor je beslist."
+    "text": "Dezelfde advertenties als op de website. Open de link en controleer loon, visum en onderdak voor je beslist."
   },
   "limits": {
     "title": "Eerlijk gebruik",
-    "text": "Eén adres kan ongeveer 20 zoekopdrachten per minuut doen en krijgt 20 resultaten per keer. Persoonlijke en geplande zoekopdrachten zijn welkom. De hele database kopiëren, spiegelen of doorverkopen niet."
+    "text": "Ongeveer 20 zoekopdrachten per minuut, 20 resultaten per keer. Kopieer niet de hele database."
   },
   "privacy": {
     "title": "Privacy",
-    "text": "We noteren alleen welk hulpmiddel is gebruikt, hoelang het duurde en of het lukte, niet wat je vroeg. Onze hosting ziet het adres van het verzoek, net als bij elke pagina. Wat de assistent bewaart, bepaalt de aanbieder."
+    "text": "We noteren welk hulpmiddel is gebruikt, hoelang het duurde en of het lukte, niet wat je vroeg."
   },
   "trouble": {
     "title": "Als het niet werkt",

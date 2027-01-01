@@ -1,0 +1,13 @@
+{
+  "title": "Klucze dostępu",
+  "text": "Loguj się odciskiem palca, twarzą, kodem PIN lub kluczem bezpieczeństwa. Hasło nadal działa.",
+  "add": "Dodaj klucz dostępu",
+  "added": "Dodano {{date}}",
+  "unnamed": "Klucz dostępu",
+  "remove": "Usuń",
+  "removeOne": "Usuń: {{name}}",
+  "removeText": "Nie zalogujesz się już tym kluczem. Usuń go też na swoim urządzeniu.",
+  "already": "To urządzenie ma już klucz do twojego konta.",
+  "failed": "Nie udało się. Spróbuj ponownie.",
+  "unsupported": "Ta przeglądarka nie obsługuje kluczy dostępu."
+}

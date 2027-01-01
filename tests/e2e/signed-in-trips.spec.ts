@@ -263,7 +263,7 @@ test("links let people read or join until they end", async ({ browser }) => {
   await guest.reload();
   await expect(guest.getByText("has ended or is not valid")).toBeVisible();
 
-  await page.getByLabel("What for").selectOption("invite");
+  await page.getByLabel("Join the plan").check();
   await page.getByRole("button", { name: "Create a link" }).click();
   await expect(link).toHaveValue(/\/trip\/join#/);
   const invite = await link.inputValue();

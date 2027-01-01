@@ -1,0 +1,272 @@
+{
+  "common": {
+    "country": "Il paese in cui si trova.",
+    "currency": "La valuta dell'importo."
+  },
+  "auth": {
+    "email": "L'email con cui accedi. Gli altri non la vedono.",
+    "password": "La password del tuo account. Se l'hai dimenticata, chiedi un codice.",
+    "newPassword": "Scegli una password che non usi altrove.",
+    "confirm": "Scrivi di nuovo la stessa password.",
+    "code": "Le cifre dell'email che ti abbiamo inviato.",
+    "secondStep": "Sei cifre dall'app di autenticazione sul telefono."
+  },
+  "contact": {
+    "name": "Come dobbiamo chiamarti.",
+    "email": "Risponderemo qui.",
+    "subject": "Qualche parola sull'argomento.",
+    "message": "Cosa ti serve. Se è un errore, di' su quale pagina."
+  },
+  "job": {
+    "title": "Chi cerchi, per esempio receptionist o raccoglitore di frutta.",
+    "company": "Chi assume. Il nome è visibile a tutti.",
+    "category": "Il settore in cui verrà trovato.",
+    "duration": "Per quanto tempo ti serve qualcuno.",
+    "employmentType": "Part-time vuol dire meno ore di una settimana piena.",
+    "location": "La città e il paese del lavoro.",
+    "salary": "Solo un numero, senza spazi né valuta.",
+    "frequency": "Per quanto lavoro si paga questa cifra.",
+    "accommodation": "Spunta se il lavoro include un posto dove vivere.",
+    "description": "Il lavoro, quando, cosa serve e come candidarsi.",
+    "tags": "Parole che la gente cerca. Conferma ognuna.",
+    "coverLetter": "Chi sei, cosa sai fare e quando puoi iniziare.",
+    "resume": "Un link al tuo CV. Deve aprirsi senza password."
+  },
+  "listing": {
+    "photos": "Fino a 10 foto. La prima compare nell'elenco.",
+    "category": "Dove va. Per un veicolo chiediamo anche marca, anno e chilometraggio.",
+    "title": "Cos'è, meglio con marca e misura.",
+    "condition": "Nuovo: mai usato. Buono: segni normali. Usurato: si vede subito.",
+    "description": "Misura, età, difetti e cosa è incluso.",
+    "make": "Il produttore, per esempio Toyota.",
+    "model": "Il modello e la versione, per esempio Hiace 2.5.",
+    "year": "L'anno di fabbricazione dai documenti.",
+    "mileage": "Cosa segna il contachilometri, in chilometri.",
+    "equipment": "Cosa resta nel veicolo, come letto o fornello. Conferma ogni voce.",
+    "inspectionUntil": "Il giorno in cui scade la revisione.",
+    "inspectionNotes": "Cosa ha trovato la revisione e cosa è stato riparato.",
+    "vin": "17 caratteri dai documenti.",
+    "location": "Dove si può vedere. Basta la città.",
+    "whatNext": "La vendita va sul mercato. Un oggetto salvato resta tuo e poi puoi prestarlo.",
+    "price": "Quanto chiedi.",
+    "business": "La legge chiede ai professionisti di dirlo. Se sei un privato, lascia vuoto."
+  },
+  "offer": {
+    "price": "Quanto pagheresti. Il venditore può accettare, rifiutare o proporre altro.",
+    "message": "Per esempio quando puoi ritirarlo.",
+    "counterPrice": "Il prezzo a cui lo venderesti.",
+    "counterNote": "Per esempio il motivo o quando potete vedervi."
+  },
+  "stay": {
+    "kind": "Gratis è solo un letto. Per aiuto vuol dire qualche ora di lavoro a settimana.",
+    "place": "In cosa o su cosa dorme l'ospite.",
+    "guests": "Quante persone possono dormirci insieme.",
+    "perks": "Cosa riceve l'ospite senza pagare in più.",
+    "title": "Cosa offri e dove, per esempio Camera in una fattoria al mare.",
+    "town": "Solo la città. Manda l'indirizzo in un messaggio.",
+    "description": "Com'è il posto, chi ci vive e cosa sapere.",
+    "photos": "La prima compare nell'elenco. Non fotografare il civico o il cartello della via.",
+    "tasks": "Cosa fa esattamente l'ospite, per esempio dare da mangiare agli animali.",
+    "hours": "30 ore al massimo. Se te ne servono di più, pubblica un lavoro.",
+    "days": "Quanti giorni a settimana aiuta l'ospite.",
+    "pay": "Paghetta oltre al letto. Lascia vuoto se non c'è.",
+    "from": "Il primo giorno libero. Lascia vuoto se è libero ora.",
+    "to": "L'ultimo giorno libero. Lascia vuoto se non importa.",
+    "minNights": "Il soggiorno più breve che accetti.",
+    "maxNights": "Il soggiorno più lungo che accetti."
+  },
+  "spot": {
+    "position": "Si compila toccando la mappa.",
+    "kind": "Scegli per cosa è più adatto il posto.",
+    "name": "Come lo riconosceranno, per esempio Prato sul fiume.",
+    "note": "Come arrivare, quanto spazio c'è e a cosa fare attenzione.",
+    "access": "Come sai che è permesso fermarsi lì.",
+    "price": "Se il posto è a pagamento."
+  },
+  "trip": {
+    "title": "Come chiami il viaggio.",
+    "start": "Il giorno della partenza. Lascia vuoto se non lo sai ancora.",
+    "end": "Il giorno del ritorno. Lascia vuoto se non lo sai ancora.",
+    "notes": "Cosa vuoi avere a portata di mano. Lo vede anche chi condivide il piano.",
+    "destinations": "Città o paesi dove vai. Conferma ognuno.",
+    "stop": "Cosa farai, quando e dove. Serve solo il nome.",
+    "visibility": "Chi vede il piano.",
+    "participants": "Chi viene con te. Cerca per nome su questo sito.",
+    "stopTitle": "Cosa farai, per esempio salire sul Triglav.",
+    "stopDate": "In quale giorno.",
+    "stopPlace": "La città o il luogo.",
+    "stopLink": "Per esempio una prenotazione o il sito del posto.",
+    "stopCost": "Quanto costerà più o meno.",
+    "stopNote": "Cosa non dimenticare, come l'orario o l'ingresso.",
+    "contactName": "Chi avvisare se succede qualcosa.",
+    "contactPhone": "Con il prefisso del paese, come +39.",
+    "contactNote": "Per esempio chi è e che lingua parla.",
+    "linkKind": "Per leggere basta il link. Per unirsi serve un account.",
+    "linkDays": "Quando il link smette di funzionare.",
+    "role": "Chi legge non cambia nulla. Chi modifica può cambiare le tappe.",
+    "total": "Quanto costa il viaggio per tutti insieme.",
+    "perPerson": "Quanto viene a testa.",
+    "split": "Come dividete le spese.",
+    "deposit": "Quanto paga ognuno in anticipo.",
+    "depositDue": "Il giorno in cui scade l'anticipo.",
+    "sharedCosts": "Per esempio auto, carburante e alloggi.",
+    "ownCosts": "Per esempio cibo, voli e assicurazione.",
+    "settling": "Chi manda i soldi, quando e come. Lo vede solo chi è nel piano.",
+    "budgetNote": "Cos'altro avete concordato.",
+    "inLinks": "Chi ha il link vede tutto tranne come fate i conti."
+  },
+  "ride": {
+    "from": "La città da cui parti.",
+    "to": "La città dove vai.",
+    "country": "Il paese da cui parte il passaggio.",
+    "date": "Quando parti, al massimo tra un anno.",
+    "time": "L'ora locale del luogo di partenza.",
+    "seats": "Quante persone puoi portare.",
+    "contribution": "Quanto dà ognuno per il carburante. Spese divise, non guadagno. Regolate tra voi.",
+    "note": "Per esempio quanti bagagli ci stanno. Non scrivere dove dormi esattamente.",
+    "askSeats": "Quanti posti ti servono.",
+    "askMessage": "Dove vuoi salire e quanti bagagli hai."
+  },
+  "nearby": {
+    "town": "La città dove sarai.",
+    "from": "Il giorno in cui arrivi.",
+    "to": "Il giorno in cui parti.",
+    "note": "Cosa ti piacerebbe fare. Niente indirizzo né nome dell'ostello."
+  },
+  "question": {
+    "title": "Chiedi in una frase.",
+    "country": "Il paese di cui si parla.",
+    "place": "Se il luogo conta.",
+    "body": "Cosa sai già e cosa hai provato.",
+    "context": "Per esempio tre mesi da maggio, in auto.",
+    "tags": "Al massimo cinque parole, separate da virgole.",
+    "answer": "Quello che sai per esperienza diretta.",
+    "comment": "Una breve aggiunta o correzione.",
+    "log": "Una tua storia che dice di più."
+  },
+  "experience": {
+    "section": "Dove va nella tua esperienza.",
+    "title": "Per esempio raccolta di kiwi o barista.",
+    "country": "Dove è stato.",
+    "year": "Solo l'anno, come 2025.",
+    "details": "Cosa hai fatto e cosa hai imparato."
+  },
+  "employer": {
+    "name": "Il nome con cui l'azienda offre lavoro.",
+    "town": "La città del lavoro.",
+    "kind": "Che tipo di attività è.",
+    "from": "Quando hai iniziato.",
+    "to": "Quando hai finito.",
+    "role": "Cosa facevi lì.",
+    "pay": "1 è pessimo, 5 è ottimo.",
+    "conditions": "Orari, trattamento e sicurezza. 1 è pessimo, 5 è ottimo.",
+    "accommodation": "1 è pessimo, 5 è ottimo.",
+    "return": "Se ti offrissero di nuovo il lavoro.",
+    "text": "Cosa andava bene, cosa no e cosa deve sapere il prossimo. Niente nomi di privati.",
+    "position": "Cosa fai nell'azienda.",
+    "registerUrl": "La pagina dell'azienda nel registro delle imprese.",
+    "website": "L'indirizzo completo, che inizia con https://.",
+    "note": "Per esempio un'email dal sito dell'azienda. Non inviare documenti né copie."
+  },
+  "rental": {
+    "price": "Quanto costa un giorno. 0 significa gratis.",
+    "deposit": "Quello che ricevi in mano e poi restituisci. Non incassiamo cauzioni.",
+    "min": "Il minimo di giorni per cui presti.",
+    "max": "Il massimo di giorni per cui presti.",
+    "from": "Da quando si presta. Lascia vuoto se si può già.",
+    "to": "Fino a quando si presta. Lascia vuoto se non importa.",
+    "conditions": "Cosa include e come trattarlo. Lo vedono tutti: niente indirizzo o telefono.",
+    "first": "Il giorno del ritiro.",
+    "last": "Il giorno della restituzione.",
+    "message": "A cosa ti serve. Non scrivere dove abiti esattamente.",
+    "handover": "Dove e quando vi vedete. Lo vede solo chi lo chiede, dopo il tuo sì."
+  },
+  "watch": {
+    "kind": "I campi sotto cambiano in base a questo.",
+    "name": "Come chiami l'avviso. Se lo lasci vuoto, gli diamo un nome.",
+    "search": "Parole che l'annuncio deve contenere.",
+    "category": "Solo questa categoria, o tutte.",
+    "price": "Il prezzo da e a. Ne basta uno.",
+    "currency": "Si trovano solo annunci con prezzo nella stessa valuta.",
+    "place": "La città dove cerchi.",
+    "country": "Il paese dove cerchi.",
+    "to": "La città che vuoi raggiungere.",
+    "dates": "I giorni in cui puoi partire."
+  },
+  "report": {
+    "reason": "Scegli la voce più adatta.",
+    "details": "Cos'è successo. Ci aiuta a decidere."
+  },
+  "feedback": {
+    "type": "Se qualcosa non va, manca qualcosa o hai una domanda.",
+    "category": "Di cosa si tratta.",
+    "priority": "Quanto ti dà fastidio. Critica vuol dire che il sito non si può usare.",
+    "title": "Di cosa si tratta, in una frase.",
+    "description": "Se è un errore, di' su quale pagina e dopo cosa è successo."
+  },
+  "story": {
+    "kind": "Una storia parla del tuo viaggio, un articolo dà consigli.",
+    "language": "La lingua in cui scrivi.",
+    "title": "Di cosa parla e dove si svolge.",
+    "text": "Cosa hai vissuto o scoperto. I pulsanti aggiungono titolo, elenco e link.",
+    "location": "La città o il paese di cui scrivi.",
+    "photos": "Solo foto che hai il permesso di pubblicare."
+  },
+  "profile": {
+    "displayName": "Il nome o soprannome che vedono gli altri.",
+    "firstName": "Compare se lasci vuoto il nome visualizzato.",
+    "lastName": "Non è obbligatorio.",
+    "bio": "Qualche frase su chi sei e come viaggi.",
+    "makeProfilePublic": "Senza questo nessun altro può aprire il tuo profilo.",
+    "location": "Dove sei ora. Basta la città.",
+    "nationality": "Da dove vieni.",
+    "dateOfBirth": "La vedi solo tu.",
+    "travelExperience": "Quanto hai viaggiato finora.",
+    "languages": "Lingue in cui te la cavi. Conferma ognuna.",
+    "interests": "Cosa ti piace fare. Conferma ogni voce.",
+    "website": "L'indirizzo completo, che inizia con https://.",
+    "link": "Il nome dell'account o l'indirizzo completo.",
+    "showLinks": "I link compaiono sotto ogni tuo articolo."
+  },
+  "contract": {
+    "name": "Il nome completo come sul documento d'identità.",
+    "address": "L'indirizzo di residenza.",
+    "contact": "Dove si può contattare questa persona.",
+    "make": "Il produttore dai documenti del veicolo.",
+    "model": "Il modello dai documenti del veicolo.",
+    "year": "L'anno di fabbricazione dai documenti del veicolo.",
+    "registration": "La targa che il veicolo ha ora.",
+    "vin": "17 caratteri dai documenti. Confrontali con il numero sul veicolo.",
+    "odometer": "Il numero alla consegna.",
+    "price": "L'importo concordato.",
+    "currency": "Per esempio NZD, AUD o EUR.",
+    "date": "Il giorno in cui il veicolo passa di mano.",
+    "time": "A che ora il veicolo passa di mano.",
+    "defects": "Tutto ciò che il venditore sa.",
+    "included": "Per esempio chiavi, ruote di scorta, attrezzatura per dormire."
+  },
+  "budget": {
+    "country": "Dove lavorerai. Valuta e paga cambiano di conseguenza.",
+    "region": "La paga varia tra le zone del paese.",
+    "weeks": "Per quante settimane guadagnerai.",
+    "hours": "Quante ore a settimana lavorerai.",
+    "wage": "La paga oraria al lordo delle tasse.",
+    "accommodation": "Quanto paghi per l'alloggio a settimana.",
+    "food": "Quanto paghi per il cibo a settimana.",
+    "transport": "Quanto paghi per spostarti a settimana.",
+    "other": "Telefono, svago e il resto, a settimana.",
+    "visa": "Quanto costa il visto, una volta per viaggio.",
+    "flight": "Il volo di andata e ritorno.",
+    "insurance": "L'assicurazione per tutto il periodo."
+  },
+  "checklist": {
+    "country": "Dove vai.",
+    "date": "Ci serve per calcolare cosa fare ed entro quando."
+  },
+  "boost": {
+    "code": "Se hai un codice, scrivilo e conferma. Altrimenti lascia vuoto."
+  },
+  "rating": {
+    "comment": "Cosa è andato bene e cosa no. Lo possono leggere tutti."
+  }
+}

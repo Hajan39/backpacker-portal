@@ -140,7 +140,10 @@ export function AdForm({ ad, onDone, onCancel }: AdFormProps) {
       }}
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Čí je to reklama (uvidí ji návštěvník)">
+        <Field
+          help="Jméno firmy. Návštěvník ho uvidí u reklamy."
+          label="Čí je to reklama"
+        >
           {(id) => (
             <Input
               id={id}
@@ -151,7 +154,10 @@ export function AdForm({ ad, onDone, onCancel }: AdFormProps) {
             />
           )}
         </Field>
-        <Field label="Co za ni máme">
+        <Field
+          help="Návštěvník podle toho uvidí, proč tu reklama je."
+          label="Co za ni máme"
+        >
           {(id) => (
             <NativeSelect
               id={id}
@@ -168,7 +174,7 @@ export function AdForm({ ad, onDone, onCancel }: AdFormProps) {
             </NativeSelect>
           )}
         </Field>
-        <Field label="Kde se ukáže">
+        <Field help="Část webu, kde se reklama objeví." label="Kde se ukáže">
           {(id) => (
             <NativeSelect
               id={id}
@@ -189,7 +195,7 @@ export function AdForm({ ad, onDone, onCancel }: AdFormProps) {
           )}
         </Field>
         {categories.length > 0 && (
-          <Field label="Jen v kategorii">
+          <Field help="Ukáže se jen u této kategorie." label="Jen v kategorii">
             {(id) => (
               <NativeSelect
                 id={id}
@@ -208,7 +214,7 @@ export function AdForm({ ad, onDone, onCancel }: AdFormProps) {
             )}
           </Field>
         )}
-        <Field label="Jen u země">
+        <Field help="Ukáže se jen u obsahu z této země." label="Jen u země">
           {(id) => (
             <NativeSelect
               id={id}
@@ -226,7 +232,7 @@ export function AdForm({ ad, onDone, onCancel }: AdFormProps) {
             </NativeSelect>
           )}
         </Field>
-        <Field label="První den">
+        <Field help="Od tohoto dne se ukazuje." label="První den">
           {(id) => (
             <Input
               id={id}
@@ -237,7 +243,7 @@ export function AdForm({ ad, onDone, onCancel }: AdFormProps) {
             />
           )}
         </Field>
-        <Field label="Poslední den (nemusí být)">
+        <Field help="Prázdné znamená bez konce." label="Poslední den">
           {(id) => (
             <Input
               id={id}
@@ -249,7 +255,11 @@ export function AdForm({ ad, onDone, onCancel }: AdFormProps) {
             />
           )}
         </Field>
-        <Field className="sm:col-span-2" label="Odkaz od partnera">
+        <Field
+          className="sm:col-span-2"
+          help="Celá adresa i s kódem partnera, začíná https://."
+          label="Odkaz od partnera"
+        >
           {(id) => (
             <Input
               id={id}

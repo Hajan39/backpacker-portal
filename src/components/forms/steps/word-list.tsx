@@ -8,6 +8,8 @@ import { withTyped } from "./form-step";
 
 type WordListProps = {
   label: string;
+  /** A key of `help.json`. */
+  help?: string;
   placeholder?: string;
   words: string[];
   onChange: (words: string[]) => void;
@@ -19,6 +21,7 @@ type WordListProps = {
 /** Short words, added one by one: tags, equipment, places. */
 export function WordList({
   label,
+  help,
   placeholder,
   words,
   onChange,
@@ -35,7 +38,9 @@ export function WordList({
   };
   return (
     <div className="space-y-2">
-      <Label htmlFor={id}>{label}</Label>
+      <Label help={help} htmlFor={id}>
+        {label}
+      </Label>
       <div className="flex gap-2">
         <Input
           id={id}

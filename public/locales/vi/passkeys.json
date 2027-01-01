@@ -1,0 +1,13 @@
+{
+  "title": "Khóa truy cập",
+  "text": "Đăng nhập bằng vân tay, khuôn mặt, mã PIN hoặc khóa bảo mật. Mật khẩu vẫn dùng được.",
+  "add": "Thêm khóa truy cập",
+  "added": "Đã thêm {{date}}",
+  "unnamed": "Khóa truy cập",
+  "remove": "Xóa",
+  "removeOne": "Xóa {{name}}",
+  "removeText": "Bạn sẽ không đăng nhập được bằng khóa này nữa. Hãy xóa cả trên thiết bị của bạn.",
+  "already": "Thiết bị này đã có khóa truy cập cho tài khoản của bạn.",
+  "failed": "Không được. Vui lòng thử lại.",
+  "unsupported": "Trình duyệt này không hỗ trợ khóa truy cập."
+}

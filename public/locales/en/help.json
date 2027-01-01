@@ -1,0 +1,272 @@
+{
+  "common": {
+    "country": "The country it is in.",
+    "currency": "The currency of the amount."
+  },
+  "auth": {
+    "email": "The email you sign in with. Others do not see it.",
+    "password": "The password of your account. If you forgot it, ask for a code.",
+    "newPassword": "Choose a password you use nowhere else.",
+    "confirm": "Type the same password again.",
+    "code": "The digits from the email we sent you.",
+    "secondStep": "Six digits from the authenticator app on your phone."
+  },
+  "contact": {
+    "name": "What we should call you.",
+    "email": "We will answer here.",
+    "subject": "A few words about it.",
+    "message": "What you need. For a mistake, say on which page it happened."
+  },
+  "job": {
+    "title": "Who you are looking for, such as a receptionist or a fruit picker.",
+    "company": "Who employs. Everybody sees the name.",
+    "category": "The field people will find it under.",
+    "duration": "How long you need somebody.",
+    "employmentType": "Part time means fewer hours than a full working week.",
+    "location": "The town and country where the work is.",
+    "salary": "Only a number, without spaces or a currency.",
+    "frequency": "How much work this pays for.",
+    "accommodation": "Tick this if a place to live comes with the work.",
+    "description": "What the work is, when, what is needed and how to apply.",
+    "tags": "Words people search for. Confirm each one.",
+    "coverLetter": "Who you are, what you can do and when you can start.",
+    "resume": "A link to your CV. It has to open without a password."
+  },
+  "listing": {
+    "photos": "Up to 10 photos. The first one is shown in the list.",
+    "category": "Where it belongs. For a vehicle we also ask for the make, year and mileage.",
+    "title": "What it is, best with the brand and size.",
+    "condition": "New was never used, good has the usual marks, worn shows at first sight.",
+    "description": "Size, age, faults and what is included.",
+    "make": "The manufacturer, such as Toyota.",
+    "model": "The model and version, such as Hiace 2.5.",
+    "year": "The year of manufacture from the papers.",
+    "mileage": "What the odometer shows, in kilometres.",
+    "equipment": "What stays with the vehicle, such as a bed or a stove. Confirm each one.",
+    "inspectionUntil": "The day the inspection runs out.",
+    "inspectionNotes": "What the inspection found and what has been fixed.",
+    "vin": "17 characters from the papers.",
+    "location": "Where it can be seen. The town is enough.",
+    "whatNext": "Selling puts it on the marketplace. A saved thing stays with you, and you can set up lending afterwards.",
+    "price": "What you want for it.",
+    "business": "The law asks a business to say so. Leave it empty if you are a private person."
+  },
+  "offer": {
+    "price": "What you would pay. The seller can accept, refuse or suggest another price.",
+    "message": "For example when you can pick it up.",
+    "counterPrice": "The price you would sell it for.",
+    "counterNote": "For example why, or when you can meet."
+  },
+  "stay": {
+    "kind": "Free is only a bed. For help means a few hours of work a week.",
+    "place": "What the guest sleeps in or on.",
+    "guests": "How many people can sleep there at once.",
+    "perks": "What the guest gets without paying extra.",
+    "title": "What you offer and where, such as Room on a farm by the sea.",
+    "town": "Only the town. Send the address in a message.",
+    "description": "What the place is like, who lives there and what to know.",
+    "photos": "The first one is shown in the list. Do not photograph the house number or a street sign.",
+    "tasks": "What exactly the guest does, such as feeding animals.",
+    "hours": "30 hours at most. If you need more, post a job.",
+    "days": "How many days a week the guest helps.",
+    "pay": "Pocket money besides the bed. Leave it empty if there is none.",
+    "from": "The first free day. Leave it empty if it is free now.",
+    "to": "The last free day. Leave it empty if it does not matter.",
+    "minNights": "The shortest stay you take.",
+    "maxNights": "The longest stay you take."
+  },
+  "spot": {
+    "position": "Filled in when you tap the map.",
+    "kind": "Choose what the place is best for.",
+    "name": "How people will recognise it, such as Meadow by the river.",
+    "note": "How to get there, how much room there is and what to watch out for.",
+    "access": "How you know that staying there is allowed.",
+    "price": "Whether the place costs money."
+  },
+  "trip": {
+    "title": "What you call the trip.",
+    "start": "The day you leave. Leave it empty if you do not know yet.",
+    "end": "The day you return. Leave it empty if you do not know yet.",
+    "notes": "What you want at hand. People you share the plan with see it too.",
+    "destinations": "Towns or countries you are going to. Confirm each one.",
+    "stop": "What you will do, when and where. Only the name is needed.",
+    "visibility": "Who sees the plan.",
+    "participants": "Who is coming with you. Search by their name on this site.",
+    "stopTitle": "What you will do, such as climbing Triglav.",
+    "stopDate": "On which day.",
+    "stopPlace": "The town or place where it is.",
+    "stopLink": "For example a booking or the website of the place.",
+    "stopCost": "Roughly what it will cost.",
+    "stopNote": "What not to forget, such as the time or the entry fee.",
+    "contactName": "Who to tell if something happens.",
+    "contactPhone": "With the country code, such as +420.",
+    "contactNote": "For example who it is and which language they speak.",
+    "linkKind": "Reading needs only the link. Joining needs an account.",
+    "linkDays": "When the link stops working.",
+    "role": "Readers change nothing. Editors can change the stops.",
+    "total": "What the trip costs for everybody together.",
+    "perPerson": "What it comes to for one person.",
+    "split": "How you share the costs.",
+    "deposit": "What each person pays in advance.",
+    "depositDue": "The day the deposit is due.",
+    "sharedCosts": "For example the car, fuel and places to stay.",
+    "ownCosts": "For example food, flights and insurance.",
+    "settling": "Who sends the money, when and how. Only people on the plan see it.",
+    "budgetNote": "What else you agreed on.",
+    "inLinks": "Whoever has the link sees everything except how you settle up."
+  },
+  "ride": {
+    "from": "The town you start from.",
+    "to": "The town you are going to.",
+    "country": "The country where the ride starts.",
+    "date": "When you leave, a year ahead at most.",
+    "time": "Local time where you leave.",
+    "seats": "How many people you can take.",
+    "contribution": "What each person gives for fuel. A share of the cost, not a profit. You settle it between you.",
+    "note": "For example how much luggage fits. Do not write where exactly you sleep.",
+    "askSeats": "How many seats you need.",
+    "askMessage": "Where you want to get in and how much luggage you have."
+  },
+  "nearby": {
+    "town": "The town where you will be.",
+    "from": "The day you arrive.",
+    "to": "The day you leave.",
+    "note": "What you would like to do. No address and no name of a hostel."
+  },
+  "question": {
+    "title": "Ask in one sentence.",
+    "country": "The country it is about.",
+    "place": "If the place matters.",
+    "body": "What you know already and what you have tried.",
+    "context": "For example three months from May, by car.",
+    "tags": "Five words at most, with commas between them.",
+    "answer": "What you know from your own experience.",
+    "comment": "A short addition or correction.",
+    "log": "A story of yours that says more."
+  },
+  "experience": {
+    "section": "Where it belongs in your experience.",
+    "title": "For example kiwi picking or barista.",
+    "country": "Where it was.",
+    "year": "Only the year, such as 2025.",
+    "details": "What you did and what you learned."
+  },
+  "employer": {
+    "name": "The name the company offers work under.",
+    "town": "The town where the work is.",
+    "kind": "What kind of business it is.",
+    "from": "When you started.",
+    "to": "When you finished.",
+    "role": "What you did there.",
+    "pay": "1 is very bad, 5 is very good.",
+    "conditions": "Hours, treatment and safety. 1 is very bad, 5 is very good.",
+    "accommodation": "1 is very bad, 5 is very good.",
+    "return": "If they offered you the work again.",
+    "text": "What was good, what was bad and what the next person should know. No names of private people.",
+    "position": "What you do in the company.",
+    "registerUrl": "The page of the company in the business register.",
+    "website": "The whole address, starting with https://.",
+    "note": "For example an email from the website of the company. Do not send documents or copies of them."
+  },
+  "rental": {
+    "price": "What one day costs. 0 means free.",
+    "deposit": "What you take in hand and give back later. We do not collect deposits.",
+    "min": "The fewest days you lend it for.",
+    "max": "The most days you lend it for.",
+    "from": "When lending starts. Leave it empty if it can be lent now.",
+    "to": "When lending ends. Leave it empty if it does not matter.",
+    "conditions": "What comes with it and how to treat it. Everybody sees it, so no address or phone number.",
+    "first": "The day you pick it up.",
+    "last": "The day you return it.",
+    "message": "What you need it for. Do not write where exactly you live.",
+    "handover": "Where and when you meet. Only the borrower sees it, after you approve."
+  },
+  "watch": {
+    "kind": "The fields below change with it.",
+    "name": "What you call the alert. We name it if you leave it empty.",
+    "search": "Words the advert should contain.",
+    "category": "Only this category, or all of them.",
+    "price": "The price from and to. One of them is enough.",
+    "currency": "Only adverts priced in the same currency are found.",
+    "place": "The town where you are looking.",
+    "country": "The country where you are looking.",
+    "to": "The town you want to get to.",
+    "dates": "The days when you can go."
+  },
+  "report": {
+    "reason": "Choose what fits best.",
+    "details": "What happened. It helps us to decide."
+  },
+  "feedback": {
+    "type": "Whether something is broken, something is missing or you have a question.",
+    "category": "What it is about.",
+    "priority": "How much it bothers you. Critical means that the site cannot be used.",
+    "title": "What it is about, in one sentence.",
+    "description": "For a mistake, say on which page and after what it happened."
+  },
+  "story": {
+    "kind": "A story is about your trip, an article gives advice.",
+    "language": "The language you write in.",
+    "title": "What it is about and where it takes place.",
+    "text": "What you lived through or found out. The buttons add a heading, a list and a link.",
+    "location": "The town or country you write about.",
+    "photos": "Only photos you are allowed to publish."
+  },
+  "profile": {
+    "displayName": "The name or nickname others see.",
+    "firstName": "Shown if you leave the display name empty.",
+    "lastName": "You do not have to fill it in.",
+    "bio": "A few sentences about who you are and how you travel.",
+    "makeProfilePublic": "Without this nobody else can open your profile.",
+    "location": "Where you are now. The town is enough.",
+    "nationality": "Where you come from.",
+    "dateOfBirth": "Only you can see it.",
+    "travelExperience": "How much you have travelled so far.",
+    "languages": "Languages you can get by in. Confirm each one.",
+    "interests": "What you like to do. Confirm each one.",
+    "website": "The whole address, starting with https://.",
+    "link": "The name of the account or the whole address.",
+    "showLinks": "The links appear under each of your articles."
+  },
+  "contract": {
+    "name": "The full name as in the identity document.",
+    "address": "The permanent address.",
+    "contact": "Where this person can be reached.",
+    "make": "The manufacturer from the vehicle papers.",
+    "model": "The model from the vehicle papers.",
+    "year": "The year of manufacture from the vehicle papers.",
+    "registration": "The plate the vehicle has now.",
+    "vin": "17 characters from the papers. Compare them with the number on the vehicle.",
+    "odometer": "The number at the handover.",
+    "price": "The amount you agreed on.",
+    "currency": "For example NZD, AUD or EUR.",
+    "date": "The day the vehicle changes hands.",
+    "time": "What time the vehicle changes hands.",
+    "defects": "Everything the seller knows about.",
+    "included": "For example keys, spare wheels, sleeping gear."
+  },
+  "budget": {
+    "country": "Where you will work. The currency and the wage change with it.",
+    "region": "The wage differs between parts of the country.",
+    "weeks": "How many weeks you will earn.",
+    "hours": "How many hours a week you will work.",
+    "wage": "The hourly wage before tax.",
+    "accommodation": "What you pay for housing a week.",
+    "food": "What you pay for food a week.",
+    "transport": "What you pay for getting around a week.",
+    "other": "Phone, fun and the rest, a week.",
+    "visa": "What the visa costs, once per trip.",
+    "flight": "The flight there and back.",
+    "insurance": "Insurance for the whole time."
+  },
+  "checklist": {
+    "country": "Where you are going.",
+    "date": "We use it to work out what to do by when."
+  },
+  "boost": {
+    "code": "If you have a code, type it and confirm. Otherwise leave it empty."
+  },
+  "rating": {
+    "comment": "What was good and what was not. Everybody can read it."
+  }
+}

@@ -1,7 +1,7 @@
 {
   "title": "Quem está por perto",
   "subtitle": "Diga onde vai estar e veja quem estará na mesma cidade na mesma altura.",
-  "signedOut": "Inicie sessão para indicar onde vai estar e ver quem mais estará lá. A sua estadia só é vista por membros cuja própria estadia coincide com a sua.",
+  "signedOut": "Inicie sessão para indicar onde vai estar e ver quem mais estará lá. Só os membros com as mesmas datas o podem ver.",
   "signIn": "Iniciar sessão",
   "add": "Adicionar estadia",
   "town": "Cidade",
@@ -9,8 +9,7 @@
   "chooseCountry": "Escolha um país",
   "from": "De",
   "to": "Até",
-  "note": "Nota (opcional)",
-  "privacyHint": "Indique apenas a cidade. Não escreva onde dorme exatamente: nem morada nem nome do hostel.",
+  "note": "Nota",
   "safety": "Encontrem-se primeiro num local público e diga a alguém onde vai e com quem.",
   "hidden": "O seu perfil está oculto da comunidade, por isso aqui não vê os outros nem eles o seu perfil.",
   "hiddenLink": "Alterar nas definições",

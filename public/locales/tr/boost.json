@@ -7,7 +7,7 @@
   "terms": {
     "title": "Ödemeden önce",
     "start": "Stripe ödemeyi onaylayınca başlar ve {{count}} gün sonra biter. Yenilenmez.",
-    "place": "İlan öne çıkan olarak işaretlenir. Normal sonuçlardaki yeri değişmez. Kutuya üç ilan sığar; daha fazlası varsa sırayla gösterilir.",
+    "place": "İlan öne çıkan olarak işaretlenir. Sonuçlardaki yeri değişmez. Kutu aynı anda üç ilan gösterir.",
     "end": "İlanı daha önce satar ya da geri çekersen gösterim biter ve kalan kısım iade edilmez.",
     "rules": "Kurallara uymayan bir ilan öne çıkarılmış olsa da kaldırılabilir.",
     "refund": "Gösterim başlamazsa tutarın tamamını iade ederiz.",
@@ -35,7 +35,7 @@
   "job": {
     "title": "İş ilanını öne çıkar",
     "intro": "İlanın {{count}} gün boyunca iş sonuçlarının üstünde ayrı bir kutuda gösterilir.",
-    "place": "İlan öne çıkan olarak işaretlenir. Normal sonuçlardaki yeri değişmez. Kutuya iki ilan sığar; daha fazlası varsa sırayla gösterilir.",
+    "place": "İlan öne çıkan olarak işaretlenir. Sonuçlardaki yeri değişmez. Kutu aynı anda iki ilan gösterir.",
     "end": "İlanın süresi dolarsa ya da onu daha önce silersen gösterim biter ve kalan kısım iade edilmez.",
     "not_for_sale": "Yalnızca şu anda sitede görünen bir iş ilanı öne çıkarılabilir.",
     "already_promoted": "Bu iş ilanı zaten öne çıkarılmış."

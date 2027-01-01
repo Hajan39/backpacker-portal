@@ -14,10 +14,10 @@ import { useTranslation } from "react-i18next";
 import { DataNote } from "@/components/common/data-note";
 import { ErrorMessage } from "@/components/common/error-message";
 import { Button } from "@/components/ui/button";
+import { Choice } from "@/components/ui/choice";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
-import { Segmented, SegmentedItem } from "@/components/ui/segmented";
 import { clearDraft, saveDraft, useDraft } from "@/hooks/use-draft";
 import { uploadPhotos } from "@/services/photos-service";
 import {
@@ -113,7 +113,7 @@ function VersionFields({
   return (
     <>
       <div className="space-y-1.5">
-        <Label htmlFor={`${id}-language`}>
+        <Label help="story.language" htmlFor={`${id}-language`}>
           {t("travelLogs.form.language")}
         </Label>
         <NativeSelect
@@ -129,7 +129,7 @@ function VersionFields({
         </NativeSelect>
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor={`${id}-title`} required>
+        <Label help="story.title" htmlFor={`${id}-title`} required>
           {t("travelLogs.form.title")}
         </Label>
         <Input
@@ -298,22 +298,17 @@ export function TravelLogForm({
 
   return (
     <form className="space-y-6" onSubmit={submit}>
-      <fieldset className="space-y-1.5">
-        <legend className="font-medium text-sm">
-          {t("travelLogs.form.kind")}
-        </legend>
-        <Segmented>
-          {KINDS.map((kind) => (
-            <SegmentedItem
-              aria-pressed={values.kind === kind}
-              key={kind}
-              onClick={() => change({ kind })}
-            >
-              {t(`travelLogs.kind.${kind}`)}
-            </SegmentedItem>
-          ))}
-        </Segmented>
-      </fieldset>
+      <Choice
+        help="story.kind"
+        label={t("travelLogs.form.kind")}
+        name="kind"
+        onChange={(kind) => change({ kind })}
+        options={KINDS.map((value) => ({
+          value,
+          label: t(`travelLogs.kind.${value}`),
+        }))}
+        value={values.kind}
+      />
 
       <VersionFields
         id="travel-log"
@@ -387,7 +382,7 @@ export function TravelLogForm({
       )}
 
       <div className="space-y-1.5">
-        <Label htmlFor="travel-log-location">
+        <Label help="story.location" htmlFor="travel-log-location">
           {t("travelLogs.form.location")}
         </Label>
         <Input
@@ -400,7 +395,9 @@ export function TravelLogForm({
       </div>
 
       <div className="space-y-1.5">
-        <p className="font-medium text-sm">{t("listings.form.photos")}</p>
+        <Label asChild help="story.photos">
+          <p>{t("listings.form.photos")}</p>
+        </Label>
         <Suspense fallback={null}>
           <ImageGalleryUpload
             files={files}

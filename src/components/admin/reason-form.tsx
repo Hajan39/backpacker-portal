@@ -1,9 +1,9 @@
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { RequiredMark } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { problemOf, REASONS } from "./admin-texts";
+import { Field } from "./field";
 
 type ReasonFormProps = {
   /** What happens, said before it does. */
@@ -28,7 +28,6 @@ export function ReasonForm({
   onSubmit,
   onCancel,
 }: ReasonFormProps) {
-  const id = useId();
   const [reason, setReason] = useState("");
   const enough = reason.trim().length >= 3;
   return (
@@ -41,33 +40,40 @@ export function ReasonForm({
         }
       }}
     >
-      <label className="block text-sm" htmlFor={`${id}-pick`}>
-        <span className="font-medium">Častý důvod</span>
-        <NativeSelect
-          id={`${id}-pick`}
-          onChange={(event) =>
-            event.target.value && setReason(event.target.value)
-          }
-          value={reasons.includes(reason) ? reason : ""}
-        >
-          <option value="">Jiný, napíšu ho</option>
-          {reasons.map((text) => (
-            <option key={text}>{text}</option>
-          ))}
-        </NativeSelect>
-      </label>
-      <label className="block text-sm" htmlFor={`${id}-text`}>
-        <span className="font-medium">Důvod (dotyčný člen ho uvidí)</span>
-        <RequiredMark />
-        <Textarea
-          className="mt-1"
-          id={`${id}-text`}
-          maxLength={500}
-          onChange={(event) => setReason(event.target.value)}
-          required
-          value={reason}
-        />
-      </label>
+      <Field
+        help="Doplní text do pole níž. Můžete ho upravit."
+        label="Častý důvod"
+      >
+        {(id) => (
+          <NativeSelect
+            id={id}
+            onChange={(event) =>
+              event.target.value && setReason(event.target.value)
+            }
+            value={reasons.includes(reason) ? reason : ""}
+          >
+            <option value="">Jiný, napíšu ho</option>
+            {reasons.map((text) => (
+              <option key={text}>{text}</option>
+            ))}
+          </NativeSelect>
+        )}
+      </Field>
+      <Field
+        help="Jedna nebo dvě věty, čemu má člen rozumět."
+        label="Důvod (dotyčný člen ho uvidí)"
+        required
+      >
+        {(id) => (
+          <Textarea
+            id={id}
+            maxLength={500}
+            onChange={(event) => setReason(event.target.value)}
+            required
+            value={reason}
+          />
+        )}
+      </Field>
       {children}
       {Boolean(error) && (
         <p className="text-danger text-sm" role="alert">

@@ -6,7 +6,7 @@
     "title": "Satıştan önce: kontrol edilecekler",
     "region": "Araç nerede kayıtlı?",
     "choose": "Bölge seçin",
-    "unchecked": "Bu bölgenin kurallarını resmi sayfalardan kontrol etmedik, bu yüzden burada adım, süre veya ücret belirtmiyoruz. Para veya anahtar el değiştirmeden önce bu soruların yanıtını yetkili kurumdan öğrenin.",
+    "unchecked": "Bu bölgenin kurallarını kontrol etmedik. Para veya anahtar el değiştirmeden önce yetkili kuruma sorun.",
     "sellerTitle": "Satıcı",
     "buyerTitle": "Alıcı",
     "seller": {
@@ -27,7 +27,7 @@
   },
   "form": {
     "title": "Yazdırılabilir satış sözleşmesi",
-    "privacy": "Buraya yazdıklarınız tarayıcınızda kalır. Bize gönderilmez ve sunucuda saklanmaz; sayfadan ayrıldığınızda veya sayfayı yenilediğinizde silinir.",
+    "privacy": "Bu, tarayıcınızda kalır. Bize hiçbir şey gelmez ve sayfadan ayrıldığınızda silinir.",
     "seller": "Satıcı",
     "buyer": "Alıcı",
     "vehicle": "Araç",
@@ -93,7 +93,7 @@
     "theftMismatch": "“{{document}}” belgesinde yanlış renk veya kilometre gibi hatalar arayın. Çalıntı araçlarda sık görülür.",
     "insuranceToRegister": "Aracı kaydettirmek için sigorta belgesi gerekir.",
     "lienAgent": "Almadan önce bir “{{agent}}” aracılığıyla rehin (borç) sorgulayın. Varsa sorumlu tutulabilirsiniz.",
-    "billOfSaleShould": "Satış belgesinde tarih, iki tarafın adı, adresi ve kimliği, VIN ve kilometresiyle araç, fiyat ve ödeme şekli ile durumla ilgili vaatler yer almalıdır.",
+    "billOfSaleShould": "Satış belgesinde tarih, iki taraf, VIN ve kilometresiyle araç, fiyat ve verilen vaatler yer almalıdır.",
     "reuseOwnPlate": "Tescili devretmeden önce mevcut plakanızı araçta en fazla {{days}} gün kullanabilirsiniz. Mülkiyet ve sigorta belgesini yanınızda bulundurun. Ticari araçlar için geçerli değildir.",
     "sellerLiable": "Araç alıcı adına tescil edilene kadar sahibi ve sorumlusu siz olmaya devam edersiniz.",
     "acceptOnline": "Satıcı devri çevrimiçi yaparsa {{hours}} iş saati içinde {{service}} üzerinden kabul edip aracı kaydettirin.",

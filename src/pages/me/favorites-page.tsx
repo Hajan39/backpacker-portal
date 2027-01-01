@@ -3,6 +3,7 @@ import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Notice } from "@/components/common/notice";
 import { PageLayout } from "@/components/common/page-layout";
 import { JobCard } from "@/components/jobs/job-card";
 import { ListingCard } from "@/components/listings/listing-card";
@@ -109,12 +110,9 @@ const FavoritesPage: React.FC = () => {
 
       {/* Error */}
       {!loading && error && (
-        <div
-          className="mb-4 rounded-lg border border-danger-line bg-danger-soft p-4 text-danger"
-          role="alert"
-        >
+        <Notice className="mb-4" role="alert" tone="danger">
           {error}
-        </div>
+        </Notice>
       )}
 
       {/* Content */}

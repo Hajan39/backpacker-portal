@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { ViewAsOthers } from "@/components/common/owner-bar";
 import { PageLayout } from "@/components/common/page-layout";
 import {
@@ -144,9 +145,7 @@ const EditListingPage: React.FC = () => {
       <PageLayout title={t("listings.edit.title", "Edit Listing")}>
         <Card>
           <CardContent>
-            <div className="rounded-lg bg-danger-soft p-4 text-danger">
-              {t("error.loadFailed")}
-            </div>
+            <Notice tone="danger">{t("error.loadFailed")}</Notice>
           </CardContent>
         </Card>
       </PageLayout>
@@ -223,12 +222,9 @@ const EditListingPage: React.FC = () => {
       </div>
 
       {error && (
-        <div
-          className="mb-4 rounded-lg bg-danger-soft p-4 text-danger"
-          role="alert"
-        >
+        <Notice className="mb-4" role="alert" tone="danger">
           {error}
-        </div>
+        </Notice>
       )}
 
       <div className="space-y-8">

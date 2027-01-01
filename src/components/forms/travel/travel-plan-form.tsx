@@ -1,5 +1,5 @@
 import { useStore } from "@tanstack/react-form";
-import { Calendar, Eye, EyeOff, MapPin, Plus, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useAppForm } from "@/components/forms/form-context";
@@ -10,6 +10,7 @@ import { useFormSteps } from "@/components/forms/steps/use-form-steps";
 import { WordList } from "@/components/forms/steps/word-list";
 import { PlanParticipants } from "@/components/travel/plan-participants";
 import { Button } from "@/components/ui/button";
+import { FieldHelp } from "@/components/ui/field-help";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useDraft, useKeepDraft } from "@/hooks/use-draft";
@@ -160,6 +161,7 @@ export function TravelPlanForm({
           {(field) => (
             <field.TextField
               error={steps.problem("title")}
+              help="trip.title"
               label={t("travel.create.tripTitle", "Trip Title")}
               name="title"
               placeholder={t(
@@ -175,6 +177,7 @@ export function TravelPlanForm({
           <form.AppField name="start_date">
             {(field) => (
               <field.TextField
+                help="trip.start"
                 id="plan-start"
                 label={t("travel.create.startDate", "Start Date")}
                 name="start_date"
@@ -186,6 +189,7 @@ export function TravelPlanForm({
             {(field) => (
               <field.TextField
                 error={steps.problem("end_date")}
+                help="trip.end"
                 id="plan-end"
                 label={t("travel.create.endDate", "End Date")}
                 min={values.start_date || undefined}
@@ -196,18 +200,16 @@ export function TravelPlanForm({
           </form.AppField>
         </div>
         {values.start_date && values.end_date && (
-          <div className="flex items-center gap-2 text-primary text-sm">
-            <Calendar className="h-4 w-4" />
-            <span>
-              {t("travel.create.duration", "Duration")}:{" "}
-              {days ? t("travel.dayCount", { count: days }) : ""}
-            </span>
-          </div>
+          <p className="text-muted-foreground text-sm">
+            {t("travel.create.duration", "Duration")}:{" "}
+            {days ? t("travel.dayCount", { count: days }) : ""}
+          </p>
         )}
 
         <form.AppField name="notes">
           {(field) => (
             <field.Textarea
+              help="trip.notes"
               label={t("travel.create.notesLabel", "Additional Notes")}
               name="notes"
               placeholder={t(
@@ -223,6 +225,7 @@ export function TravelPlanForm({
     route: (
       <>
         <WordList
+          help="trip.destinations"
           label={t("travel.create.destinations", "Destinations")}
           onChange={(words) => form.setFieldValue("destinations", words)}
           onTyped={(typed) => form.setFieldValue("typedDestination", typed)}
@@ -236,7 +239,12 @@ export function TravelPlanForm({
         {!editing && (
           <>
             <div className="space-y-2">
-              <h3 className="font-medium text-sm">{t("trips:add")}</h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-medium text-sm" id="plan-stop">
+                  {t("trips:add")}
+                </h3>
+                <FieldHelp labelId="plan-stop" topic="trip.stop" />
+              </div>
               <div className="grid grid-cols-1 gap-2 md:grid-cols-4">
                 <Input
                   aria-label={t("travel.itinerary.date", "Date")}
@@ -304,18 +312,8 @@ export function TravelPlanForm({
                     <div className="flex-1">
                       <div className="font-medium">{item.title}</div>
                       <div className="flex items-center gap-2 text-muted-foreground text-sm">
-                        {item.date && (
-                          <>
-                            <Calendar className="h-3 w-3" />
-                            <span>{item.date}</span>
-                          </>
-                        )}
-                        {item.location && (
-                          <>
-                            <MapPin className="h-3 w-3" />
-                            <span>{item.location}</span>
-                          </>
-                        )}
+                        {item.date && <span>{item.date}</span>}
+                        {item.location && <span>{item.location}</span>}
                       </div>
                       {item.note && (
                         <p className="mt-1 text-muted-foreground text-sm">
@@ -351,73 +349,45 @@ export function TravelPlanForm({
       <>
         <form.AppField name="visibility">
           {(field) => (
-            <div className="space-y-3">
-              <label
-                className="flex cursor-pointer items-center gap-3 rounded-lg border p-3 hover:bg-muted/50"
-                htmlFor="visibility-private"
-              >
-                <input
-                  checked={field.state.value === "PRIVATE"}
-                  className="h-4 w-4 text-primary focus:ring-primary"
-                  id="visibility-private"
-                  name="visibility"
-                  onChange={(e) =>
-                    field.handleChange(e.target.value as "PRIVATE" | "PUBLIC")
-                  }
-                  type="radio"
-                  value="PRIVATE"
-                />
-                <EyeOff className="h-4 w-4 text-muted-foreground" />
-                <div className="flex-1">
-                  <div className="font-medium">
-                    {t("travel.visibility.private", "Private")}
-                  </div>
-                  <div className="text-muted-foreground text-sm">
-                    {t(
+            <div className="space-y-2">
+              <field.Choice
+                help="trip.visibility"
+                label={t("travel.basics.visibility", "Visibility")}
+                name="visibility"
+                options={[
+                  {
+                    value: "PRIVATE",
+                    label: t("travel.visibility.private", "Private"),
+                  },
+                  {
+                    value: "PUBLIC",
+                    label: t("travel.visibility.public", "Public"),
+                  },
+                ]}
+              />
+              <p className="text-muted-foreground text-sm">
+                {field.state.value === "PUBLIC"
+                  ? t(
+                      "travel.visibility.publicDesc",
+                      "Anyone can discover and view this plan"
+                    )
+                  : t(
                       "travel.visibility.privateDesc",
                       "Only you and invited participants can see this plan"
                     )}
-                  </div>
-                </div>
-              </label>
-
-              <label
-                className="flex cursor-pointer items-center gap-3 rounded-lg border p-3 hover:bg-muted/50"
-                htmlFor="visibility-public"
-              >
-                <input
-                  checked={field.state.value === "PUBLIC"}
-                  className="h-4 w-4 text-primary focus:ring-primary"
-                  id="visibility-public"
-                  name="visibility"
-                  onChange={(e) =>
-                    field.handleChange(e.target.value as "PRIVATE" | "PUBLIC")
-                  }
-                  type="radio"
-                  value="PUBLIC"
-                />
-                <Eye className="h-4 w-4 text-muted-foreground" />
-                <div className="flex-1">
-                  <div className="font-medium">
-                    {t("travel.visibility.public", "Public")}
-                  </div>
-                  <div className="text-muted-foreground text-sm">
-                    {t(
-                      "travel.visibility.publicDesc",
-                      "Anyone can discover and view this plan"
-                    )}
-                  </div>
-                </div>
-              </label>
+              </p>
             </div>
           )}
         </form.AppField>
 
         {!editing && (
           <div className="space-y-2">
-            <h3 className="font-medium text-sm">
-              {t("travel.create.participants", "Participants")}
-            </h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-medium text-sm" id="plan-people">
+                {t("travel.create.participants", "Participants")}
+              </h3>
+              <FieldHelp labelId="plan-people" topic="trip.participants" />
+            </div>
             <form.AppField name="participant_ids">
               {(field) => (
                 <PlanParticipants

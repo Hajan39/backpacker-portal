@@ -3,6 +3,7 @@ import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Notice } from "@/components/common/notice";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
 import { themeOf } from "@/services/ads/ads-service";
@@ -82,12 +83,12 @@ const GuidePage: React.FC = () => {
           </Link>{" "}
           · {text(LABELS.updated, { date })}
         </p>
-        <div className="space-y-4 rounded-xl border border-primary-line bg-primary-soft p-5">
+        <Notice className="space-y-4">
           {guide.answer.map((b, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: the text is fixed.
             <GuideBlock block={b} key={i} {...block} />
           ))}
-        </div>
+        </Notice>
         <nav
           aria-label={text(LABELS.onThisPage)}
           className="rounded-xl border border-border bg-card p-5"

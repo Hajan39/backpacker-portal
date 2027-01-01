@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Calendar, MapPin } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Notice } from "@/components/common/notice";
 import { PageLayout } from "@/components/common/page-layout";
 import { ShareButton } from "@/components/common/share-button";
 import { TravelLogDetailSEO } from "@/components/seo/seo-wrapper";
@@ -59,9 +60,9 @@ const TravelLogDetailPage: React.FC = () => {
   if (error || !log) {
     return (
       <PageLayout title={t("travelLogs.detail.title", "Travel Story")}>
-        <div className="rounded-lg bg-danger-soft p-4 text-danger">
+        <Notice tone="danger">
           {error || t("travelLogs.errors.notFound", "Travel log not found")}
-        </div>
+        </Notice>
       </PageLayout>
     );
   }

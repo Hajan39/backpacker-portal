@@ -1,0 +1,13 @@
+{
+  "title": "Chaves de acesso",
+  "text": "Entre com a impressão digital, o rosto, um PIN ou uma chave de segurança. Sua senha continua funcionando.",
+  "add": "Adicionar chave de acesso",
+  "added": "Adicionada em {{date}}",
+  "unnamed": "Chave de acesso",
+  "remove": "Remover",
+  "removeOne": "Remover {{name}}",
+  "removeText": "Você não poderá mais entrar com ela. Apague-a também no seu aparelho.",
+  "already": "Este aparelho já tem uma chave de acesso para sua conta.",
+  "failed": "Não deu certo. Tente de novo.",
+  "unsupported": "Este navegador não aceita chaves de acesso."
+}

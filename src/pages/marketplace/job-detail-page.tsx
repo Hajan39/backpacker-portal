@@ -8,7 +8,6 @@ import {
   LogIn,
   MapPin,
   MessageCircle,
-  ShieldAlert,
 } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -16,6 +15,7 @@ import { AdSlot } from "@/components/ads/ad-slot";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Notice } from "@/components/common/notice";
 import { OthersOnly, OwnerBar } from "@/components/common/owner-bar";
 import { ShareButton } from "@/components/common/share-button";
 import { CheckedJobMark } from "@/components/employers/checked-mark";
@@ -587,16 +587,15 @@ const JobDetailPage: React.FC = () => {
               />
             </section>
 
-            <section className="rounded-xl border border-warning-line bg-warning-soft p-4">
-              <p className="flex gap-3 text-sm text-warning">
-                <ShieldAlert aria-hidden="true" className="size-5 shrink-0" />
+            <Notice tone="warning">
+              <p>
                 {t(
                   "jobs.detail.safety",
                   "Never pay to get a job, and don't send money or copies of your ID before you know who the employer is."
                 )}
               </p>
               <ReportButton id={job.id} type="job" />
-            </section>
+            </Notice>
 
             {job.latitude != null && job.longitude != null && (
               <section className={cardClass}>

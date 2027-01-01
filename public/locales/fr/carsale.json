@@ -6,7 +6,7 @@
     "title": "Avant la vente : à vérifier",
     "region": "Où le véhicule est-il immatriculé ?",
     "choose": "Choisissez une région",
-    "unchecked": "Nous n'avons pas vérifié les règles de cette région sur les pages officielles : nous n'indiquons donc ni démarches, ni délais, ni frais. Renseignez-vous sur ces questions auprès de l'administration avant d'échanger l'argent ou les clés.",
+    "unchecked": "Nous n'avons pas vérifié les règles de cette région. Renseignez-vous auprès de l'administration avant d'échanger l'argent ou les clés.",
     "sellerTitle": "Partie vendeuse",
     "buyerTitle": "Partie acheteuse",
     "seller": {
@@ -27,7 +27,7 @@
   },
   "form": {
     "title": "Contrat de vente à imprimer",
-    "privacy": "Ce que vous saisissez ici reste dans votre navigateur. Rien ne nous est envoyé ni n'est enregistré sur un serveur, et tout disparaît si vous quittez ou rechargez la page.",
+    "privacy": "Cela reste dans votre navigateur. Nous ne recevons rien, et tout disparaît quand vous quittez la page.",
     "seller": "Partie vendeuse",
     "buyer": "Partie acheteuse",
     "vehicle": "Véhicule",
@@ -93,7 +93,7 @@
     "theftMismatch": "Cherchez des erreurs dans le document « {{document}} », comme une couleur ou un kilométrage faux. Les véhicules volés en présentent souvent.",
     "insuranceToRegister": "Une preuve d'assurance est nécessaire pour immatriculer le véhicule.",
     "lienAgent": "Avant d'acheter, faites vérifier par un « {{agent}} » l'existence d'un privilège (dette). S'il y en a un, vous pourriez en répondre.",
-    "billOfSaleShould": "L'acte de vente devrait indiquer la date, les noms, adresses et pièces d'identité des deux parties, le véhicule avec son VIN et son kilométrage, le prix et le mode de paiement, ainsi que toute promesse sur son état.",
+    "billOfSaleShould": "L'acte de vente devrait indiquer la date, les deux parties, le véhicule avec son VIN et son kilométrage, le prix et toute promesse.",
     "reuseOwnPlate": "Vous pouvez utiliser votre plaque actuelle sur le véhicule pendant {{days}} jours au plus avant le transfert de l'immatriculation. Ayez sur vous la preuve de propriété et l'assurance. Cela ne s'applique pas aux véhicules commerciaux.",
     "sellerLiable": "Vous restez propriétaire et responsable du véhicule tant qu'il n'est pas immatriculé au nom de la partie acheteuse.",
     "acceptOnline": "Si la partie vendeuse fait le transfert en ligne, acceptez-le et immatriculez le véhicule dans {{service}} sous {{hours}} heures ouvrables.",

@@ -109,7 +109,7 @@ test("somebody can follow the guide and copy the address", async ({
     "https://www.backpackerportal.com/mcp"
   );
   await expect(page.getByText("Tested by us on")).toBeVisible();
-  await expect(page.getByText("have not tried these ourselves")).toBeVisible();
+  await expect(page.getByText("have not tried these")).toBeVisible();
   expect(await problems(page)).toEqual([]);
 });
 

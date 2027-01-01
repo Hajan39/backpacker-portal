@@ -49,21 +49,18 @@ function AskForm({ question }: { question?: Question }) {
   const text = (
     name: "title" | "place" | "context" | "tags",
     maxLength: number,
-    more: { hint?: string; required?: boolean; minLength?: number } = {}
-  ) => {
-    const { hint, ...rules } = more;
-    return (
-      <Field hint={hint} label={t(`form.${name}`)}>
-        <input
-          className={fieldClass}
-          maxLength={maxLength}
-          onChange={(event) => set({ [name]: event.target.value })}
-          value={draft[name]}
-          {...rules}
-        />
-      </Field>
-    );
-  };
+    rules: { required?: boolean; minLength?: number } = {}
+  ) => (
+    <Field help={`question.${name}`} label={t(`form.${name}`)}>
+      <input
+        className={fieldClass}
+        maxLength={maxLength}
+        onChange={(event) => set({ [name]: event.target.value })}
+        value={draft[name]}
+        {...rules}
+      />
+    </Field>
+  );
   return (
     <Card className="p-5">
       <form
@@ -76,7 +73,7 @@ function AskForm({ question }: { question?: Question }) {
         <SafetyNote>{t("public")}</SafetyNote>
         {text("title", 150, { required: true, minLength: 10 })}
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={t("country")}>
+          <Field help="question.country" label={t("country")}>
             <NativeSelect
               onChange={(event) => set({ country: event.target.value })}
               required
@@ -95,7 +92,7 @@ function AskForm({ question }: { question?: Question }) {
           </Field>
           {text("place", 80)}
         </div>
-        <Field label={t("form.body")}>
+        <Field help="question.body" label={t("form.body")}>
           <textarea
             className={fieldClass}
             maxLength={5000}
@@ -104,8 +101,8 @@ function AskForm({ question }: { question?: Question }) {
             value={draft.body}
           />
         </Field>
-        {text("context", 200, { hint: t("form.contextHint") })}
-        {text("tags", 160, { hint: t("form.tagsHint") })}
+        {text("context", 200)}
+        {text("tags", 160)}
         {save.isError && (
           <p className="text-danger text-sm" role="alert">
             {t(`problems.${postProblem(save.error)}`)}

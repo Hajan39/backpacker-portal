@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, useId, useState } from "react";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
+import { Notice } from "@/components/common/notice";
 import { PageLayout } from "@/components/common/page-layout";
 import { SEOHead } from "@/components/seo/seo-head";
 import { Button } from "@/components/ui/button";
@@ -130,7 +131,7 @@ export function SecondStepReminder() {
     return null;
   }
   return (
-    <p className="mb-8 rounded-xl bg-warning-soft p-4 text-foreground">
+    <Notice className="mb-8" tone="warning">
       Správu teď chrání jen vaše heslo.{" "}
       <Link
         className="font-medium text-primary underline underline-offset-2"
@@ -138,6 +139,6 @@ export function SecondStepReminder() {
       >
         Zapnout druhé ověření
       </Link>
-    </p>
+    </Notice>
   );
 }

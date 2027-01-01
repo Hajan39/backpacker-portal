@@ -91,7 +91,7 @@
     "requestNewLink": "Yeni bağlantı iste",
     "resetPasswordTitle": "Şifre sıfırlama",
     "togglePasswordVisibility": "Şifreyi göster",
-    "verificationHint": "Sana bağlantı içeren bir e-posta gönderdik. Bir şey gelmezse spam klasörüne bak. Zaten hesabın varsa giriş yap veya yeni bir şifre belirle.",
+    "verificationHint": "Sana bağlantı içeren bir e-posta gönderdik. Gelmezse spam klasörüne bak veya zaten hesabın varsa giriş yap.",
     "accountNote": "Hesap açarak koşulları kabul edersin. Verilerini hesabı yürütmek için kullanırız.",
     "code": {
       "start": "E-postadaki kodla giriş yap",
@@ -101,6 +101,11 @@
       "sent": "{{email}} için bir hesap varsa oraya bir kod gönderdik. Bir şey gelmezse spam klasörüne bak.",
       "label": "E-postadaki kod",
       "again": "Yeni kod gönder"
+    },
+    "passkey": {
+      "signIn": "Geçiş anahtarıyla giriş yap",
+      "none": "Geçiş anahtarı kullanılmadı. Tekrar dene veya başka bir yolla giriş yap.",
+      "failed": "Geçiş anahtarıyla giriş yapılamadı. Başka bir yolla giriş yap."
     }
   },
   "brand": {
@@ -139,7 +144,6 @@
       "title": "Bildirimler"
     },
     "offline": "İnternet bağlantısı yok",
-    "optional": "isteğe bağlı",
     "otherParty": "Karşı taraf",
     "rejecting": "Reddediliyor...",
     "results": "{{count}} öğe gösteriliyor",
@@ -167,7 +171,8 @@
       "search": "Para birimi ara...",
       "notFound": "Para birimi bulunamadı",
       "select": "Para birimi seç"
-    }
+    },
+    "fieldHelp": "Yardım"
   },
   "community": {
     "endOfList": "Topluluktaki tüm gezginleri gördün",
@@ -198,18 +203,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "Ortaklık programları ve iş birliği",
         "title": "İş Birliği"
       },
       "feedback": {
-        "description": "Görüşlerin ve iyileştirme önerilerin",
         "title": "Geri Bildirim ve Öneriler"
       },
       "support": {
-        "description": "Platformun kullanımıyla ilgili yardım",
         "title": "Kullanıcı Desteği"
-      },
-      "title": "Departmanlar"
+      }
     },
     "form": {
       "email": "E-posta",
@@ -236,12 +237,7 @@
         "title": "Adres"
       },
       "email": {
-        "description": "Bize istediğin zaman yaz",
         "title": "E-posta"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "Çalışma Saatleri"
       },
       "phone": {
         "description": "Pzt-Cum 9:00-17:00",
@@ -251,7 +247,7 @@
     },
     "advertising": {
       "title": "Reklam",
-      "text": "Gezginlerin işine yarayan bir siten ya da işletmen mi var? Buraya sayfanın bağlantısını koyabiliriz. Neyi tanıtmak istediğini yaz, yeri, süreyi ve fiyatı birlikte belirleyelim.",
+      "text": "Buraya sayfanın bağlantısını koyabiliriz. Neyi tanıtmak istediğini yaz, fiyatı birlikte belirleyelim.",
       "button": "Reklam için yaz"
     }
   },
@@ -312,8 +308,6 @@
         },
         "title": "Zorunlu çerezler"
       },
-      "examples": "Örnekler:",
-      "required": "Gerekli",
       "title": "Kullandığımız çerez türleri"
     },
     "details": {
@@ -384,7 +378,7 @@
       },
       "contribute": {
         "question": "Nasıl katkıda bulunabilirim?",
-        "answer": "Bir hikâye ya da makale yaz, bir soruyu yanıtla veya bir rehberin altına ipucu ekle. Gönderileri yayımlamadan önce onaylıyoruz."
+        "answer": "Bir hikâye yaz, bir soruyu yanıtla veya bir rehberin altına ipucu ekle. Gönderileri yayımlamadan önce okuruz."
       },
       "agent": {
         "question": "Yapay zekâ asistanımı bağlayabilir miyim?",
@@ -395,11 +389,11 @@
         "answer": "\"Ayarlar\" sayfasını aç ve en altta \"Hesabı sil\" seçeneğini seç."
       },
       "apply": {
-        "answer": "İlanı aç ve başvuru düğmesini kullan. İçe aktarılan ilanlar asıl sitede devam eder. Bir üyenin ilanına burada, ücretsiz hesapla başvurursun.",
+        "answer": "İlanı aç ve Başvur’u seç. İçe aktarılan ilanlar asıl sitede devam eder, diğerleri için ücretsiz hesap gerekir.",
         "question": "Bir işe nasıl başvurulur?"
       },
       "deal": {
-        "answer": "Evet, üyeler burada araç alıp satıyor. Anlaşma ve ödeme seninle diğer kişi arasındadır, bu yüzden önce aracı ve belgelerini kontrol et.",
+        "answer": "Evet. Anlaşma ve ödeme seninle diğer kişi arasındadır, bu yüzden önce aracı ve belgelerini kontrol et.",
         "question": "Platformdan araç satın alabilir miyim?"
       },
       "password": {
@@ -408,7 +402,7 @@
       },
       "phone": {
         "question": "Mobil uygulama olacak mı?",
-        "answer": "Uygulama mağazalarında bir uygulamamız yok. Siteyi tarayıcından ana ekranına ekleyebilirsin, uygulama gibi açılır."
+        "answer": "Uygulama mağazalarında yok. Siteyi tarayıcıdan ana ekranına ekle, uygulama gibi açılır."
       },
       "languages": {
         "question": "Hangi dilleri destekliyorsunuz?",
@@ -421,14 +415,14 @@
     "authRequired": "Geri bildirim göndermek için giriş yap",
     "categories": {
       "accessibility": "Erişilebilirlik",
-      "documentation": "Dokümantasyon",
-      "functionality": "İşlevsellik",
-      "internationalization": "Uluslararasılaştırma",
-      "mobile": "Mobil",
+      "documentation": "Rehberler",
+      "functionality": "Sitenin yaptıkları",
+      "internationalization": "Çeviriler",
+      "mobile": "Telefonda",
       "other": "Diğer",
-      "performance": "Performans",
+      "performance": "Hız",
       "security": "Güvenlik",
-      "ui-ux": "UI/UX"
+      "ui-ux": "Görünüm ve kullanım"
     },
     "category": "Kategori",
     "description": "Açıklama",
@@ -468,8 +462,6 @@
     "submitTitle": "Geri bildirim gönder",
     "successTitle": "Geri bildirim gönderildi!",
     "tags": "Etiketler",
-    "tagsHelp": "Geri bildirimin daha iyi sınıflandırılması için ilgili etiketler ekle",
-    "tagsPlaceholder": "Etiket ekle...",
     "title": "Başlık",
     "titlePlaceholder": "Geri bildiriminin kısa özeti",
     "type": "Geri bildirim türü",
@@ -613,8 +605,7 @@
         "failed": "İşe başvurulamadı",
         "loginRequired": "İşe başvurmak için giriş yapmalısın"
       },
-      "resumeUrl": "Özgeçmiş bağlantısı (isteğe bağlı)",
-      "resumeUrlHint": "Çevrimiçi özgeçmişine veya portfolyona bağlantı ver (Google Drive, Dropbox, kişisel web sitesi vb.)",
+      "resumeUrl": "Özgeçmiş bağlantısı",
       "submit": "Başvuruyu gönder",
       "title": "İşe başvur",
       "submitting": "Gönderiliyor...",
@@ -641,25 +632,19 @@
         "descriptionTags": "Açıklama ve etiketler",
         "duration": "Süre",
         "employmentType": "Çalışma şekli",
-        "frequency": "Ödeme sıklığı",
+        "frequency": "Ödeme",
         "location": "Konum",
         "locationSalary": "Konum ve ücret",
-        "googleHint": "Bunu doldurursanız Google iş aramasında gösterebilir.",
         "salaryAmount": "Ücret tutarı",
         "tags": "Etiketler",
-        "tagsHelp": "Başkalarının ilanını bulabilmesi için ilgili etiketler ekle",
         "title": "Pozisyon adı",
         "accommodation": "Konaklama dahil",
         "descriptionCounter": "{{used}} / {{max}} karakter"
       },
       "new": "İlan oluştur",
       "placeholders": {
-        "category": "Kategori seç",
         "company": "örn. Hotel Prague",
         "description": "Ayrıntılı iş tanımı, aranan nitelikler ve yan haklar...",
-        "duration": "Süre seç",
-        "employmentType": "Çalışma şekli seç",
-        "frequency": "Ödeme sıklığı seç",
         "location": "örn. Prag, Çek Cumhuriyeti",
         "salary": "örn. 1200",
         "tags": "Etiketi yazıp Enter ile onayla",
@@ -708,11 +693,11 @@
       "duration": "Süre"
     },
     "frequency": {
-      "daily": "Günlük",
-      "monthly": "Aylık",
-      "weekly": "Haftalık",
-      "yearly": "Yıllık",
-      "hourly": "Saatlik"
+      "daily": "günlük",
+      "monthly": "aylık",
+      "weekly": "haftalık",
+      "yearly": "yıllık",
+      "hourly": "saatlik"
     },
     "map": {
       "geoDenied": "Konumun alınamadı. Tarayıcı izinlerini kontrol et.",
@@ -941,7 +926,7 @@
     "offerSuccessDescription": "Satıcıya teklifin bildirilecek.",
     "offerError": "Teklif oluşturulamadı",
     "submitOffer": "Teklifi gönder",
-    "messagePlaceholder": "Satıcıya bir mesaj ekle (isteğe bağlı)",
+    "messagePlaceholder": "Satıcıya bir mesaj ekle",
     "filters": {
       "category": "Kategori",
       "condition": "Durum",
@@ -963,7 +948,7 @@
       "equipmentPlaceholder": "örn. GPS, tavan bagajı vb. (eklemek için Enter'a bas)",
       "inspectionNotes": "Muayene notları",
       "inspectionValidUntil": "Muayene geçerlilik tarihi",
-      "listForSale": "Bu ürünü pazar yerinde satışa çıkar",
+      "listForSale": "Pazar yerinde sat",
       "locationN": "Konum {{n}}",
       "locations": "Konumlar",
       "make": "Marka",
@@ -973,7 +958,6 @@
       "model": "Model",
       "modelPlaceholder": "örn. Camry",
       "photos": "Fotoğraflar",
-      "photosHint": "En fazla 10 fotoğraf yükleyebilirsin. Dosyalar formu gönderdiğinde yüklenir.",
       "price": "Fiyat",
       "primaryLocation": "Ana konum",
       "searchLocation": "Ülke veya şehir ara...",
@@ -987,12 +971,10 @@
       "priceRequired": "Ürünü satışa çıkarmak için 0'dan büyük bir fiyat gir.",
       "saveError": "İlan kaydedilemedi.",
       "loadingGallery": "Galeri yükleniyor…",
-      "onlySave": "Sadece kaydet. Ödünç vermeyi sonra ayarlayabilirsin.",
       "whatNext": "Bununla ne yapmak istiyorsun?",
-      "moreVehicle": "Araç hakkında daha fazla bilgi (isteğe bağlı)",
+      "moreVehicle": "Araç hakkında daha fazla bilgi",
       "onlySaveVehicle": "Sadece kaydet",
       "business": "İşletme olarak satıyor veya ödünç veriyorum",
-      "businessHint": "Yasa, işletmelerin bunu belirtmesini ister. Bireysel satıcıysan boş bırak.",
       "photosAndCategory": "Fotoğraflar ve kategori",
       "priceAndPlace": "Fiyat ve yer",
       "equipmentAndDescription": "Donanım ve açıklama",
@@ -1067,7 +1049,7 @@
       "suggest": "Başka bir fiyat öner",
       "description": "Alıcı fiyatını kabul edebilir veya teklifini değiştirebilir.",
       "price": "Fiyatın",
-      "note": "Not (isteğe bağlı)",
+      "note": "Not",
       "send": "Gönder",
       "waiting": "Önerin: {{price}}. Alıcı bekleniyor.",
       "fromSeller": "Satıcının önerisi: {{price}}",
@@ -1079,10 +1061,10 @@
     },
     "conditions": {
       "new": "Yeni",
-      "excellent": "Mükemmel",
+      "excellent": "Yeni gibi",
       "good": "İyi",
-      "fair": "Orta",
-      "poor": "Kötü"
+      "fair": "Yıpranmış",
+      "poor": "Çok yıpranmış"
     },
     "status": {
       "deleted": "Silindi"
@@ -1196,9 +1178,9 @@
     "displayName": "Görünen ad",
     "displayNamePlaceholder": "Başkaları seni nasıl görecek",
     "editProfile": "Profili düzenle",
-    "experienceBeginner": "Yeni başlayan",
-    "experienceExpert": "Uzman",
-    "experienceIntermediate": "Orta düzey",
+    "experienceBeginner": "Yeni başlıyorum",
+    "experienceExpert": "Çok geziyorum",
+    "experienceIntermediate": "Birkaç gezi",
     "firstName": "Ad",
     "imageUploadFailed": "Görsel yüklenemedi",
     "imageUploadSuccess": "Görsel yüklendi",
@@ -1309,7 +1291,7 @@
     },
     "itinerary": {
       "location": "Konum",
-      "note": "Not (isteğe bağlı)",
+      "note": "Not",
       "title": "Etkinlik",
       "titlePlaceholder": "Etkinlik başlığı",
       "date": "Tarih"
@@ -1409,7 +1391,7 @@
       "titlePlaceholder": "örn. İzlanda maceram",
       "kind": "Ne yazıyorsun?",
       "language": "Dil",
-      "addLanguage": "Başka bir dil ekle (isteğe bağlı)",
+      "addLanguage": "Başka bir dil ekle",
       "removeLanguage": "Bu sürümü kaldır",
       "approval": "Onaydan sonra yayımlanır.",
       "editWarning": "Değiştirilen metin yeniden onaylanmalı.",
@@ -1492,7 +1474,6 @@
     },
     "errorIcon": "Hata simgesi",
     "successIcon": "Başarı simgesi",
-    "warningIcon": "Uyarı simgesi",
     "brandLogo": "BackpackerPortal logosu",
     "languageSelector": "Dil seçici",
     "userMenu": "Kullanıcı menüsü",
@@ -1689,7 +1670,7 @@
     "rate": "{{name}} ile nasıl geçti?",
     "rateHint": "Puanın herkese açıktır ve başkalarının karar vermesine yardımcı olur.",
     "stars": "5 üzerinden {{rating}} yıldız",
-    "comment": "Yorum (isteğe bağlı)",
+    "comment": "Yorum",
     "send": "Puanı gönder",
     "title": "Diğer üyelerin puanları",
     "average": "{{rating}} ★, {{total}} puan"
@@ -1704,7 +1685,7 @@
     "block": "Engelle",
     "unblock": "Engeli kaldır",
     "title": "{{name}} engellensin mi?",
-    "confirm": "Birbirinize yazamaz, teklif veremez ve birbirinizin iş ilanlarına başvuramazsınız. Karşı tarafa haber verilmez.",
+    "confirm": "Birbirinize yazamaz veya teklif veremezsiniz. Karşı tarafa haber verilmez.",
     "blocked": "Bu üyeyi engellediniz. Yeniden yazmak için engeli kaldırın.",
     "list": "Engellenen üyeler"
   },
@@ -1746,7 +1727,7 @@
     "forever": "Hesabın engellendi.",
     "until": "Hesabın {{date}} tarihine kadar engellendi.",
     "reason": "Neden: {{reason}}",
-    "what": "Siteyi okuyabilirsin ama yazamaz veya yayımlayamazsın. Ayarlardan verilerini indirebilir veya hesabını silebilirsin.",
+    "what": "Okuyabilirsin ama yazamazsın. Ayarlardan verilerini indirebilir veya hesabını silebilirsin.",
     "contact": "Bize yaz",
     "hidden": "Yöneticiler bunu gizledi, bu yüzden yayımlanamaz. Bize yaz."
   },

@@ -91,7 +91,7 @@
     "requestNewLink": "新しいリンクをリクエスト",
     "resetPasswordTitle": "パスワードの再設定",
     "togglePasswordVisibility": "パスワードを表示",
-    "verificationHint": "リンクを記載したメールをお送りしました。届かない場合は迷惑メールフォルダをご確認ください。すでにアカウントをお持ちの場合は、ログインするか新しいパスワードを設定してください。",
+    "verificationHint": "リンクを記載したメールをお送りしました。届かない場合は迷惑メールフォルダをご確認いただくか、アカウントをお持ちならログインしてください。",
     "accountNote": "アカウントを作成すると規約に同意したことになります。データはアカウントの運営に使います。",
     "code": {
       "start": "メールのコードでログイン",
@@ -101,6 +101,11 @@
       "sent": "{{email}} のアカウントがある場合、コードを送信しました。届かないときは迷惑メールフォルダを確認してください。",
       "label": "メールに記載のコード",
       "again": "新しいコードを送信"
+    },
+    "passkey": {
+      "signIn": "パスキーでログイン",
+      "none": "パスキーは使われませんでした。もう一度試すか、別の方法でログインしてください。",
+      "failed": "パスキーでログインできませんでした。別の方法でログインしてください。"
     }
   },
   "brand": {
@@ -139,7 +144,6 @@
       "title": "通知"
     },
     "offline": "インターネット接続がありません",
-    "optional": "任意",
     "otherParty": "相手方",
     "rejecting": "拒否しています...",
     "results": "{{count}}件を表示中",
@@ -167,7 +171,8 @@
       "search": "通貨を検索...",
       "notFound": "通貨が見つかりません",
       "select": "通貨を選択"
-    }
+    },
+    "fieldHelp": "ヘルプ"
   },
   "community": {
     "endOfList": "コミュニティの旅行者をすべて表示しました",
@@ -198,18 +203,14 @@
   "contact": {
     "departments": {
       "business": {
-        "description": "パートナープログラムと協業",
         "title": "ビジネス提携"
       },
       "feedback": {
-        "description": "改善に向けたご意見・ご提案",
         "title": "ご意見・ご提案"
       },
       "support": {
-        "description": "プラットフォームの使い方のサポート",
         "title": "ユーザーサポート"
-      },
-      "title": "担当窓口"
+      }
     },
     "form": {
       "email": "メール",
@@ -236,12 +237,7 @@
         "title": "所在地"
       },
       "email": {
-        "description": "いつでもご連絡ください",
         "title": "メール"
-      },
-      "hours": {
-        "description": "CET/CEST",
-        "title": "営業時間"
       },
       "phone": {
         "description": "月〜金 9:00〜17:00",
@@ -251,7 +247,7 @@
     },
     "advertising": {
       "title": "広告掲載",
-      "text": "旅行者に役立つサイトや事業をお持ちですか。このサイトにあなたのページへのリンクを掲載できます。宣伝したい内容をお知らせください。掲載場所、期間、料金をご相談します。",
+      "text": "このサイトにあなたのページへのリンクを掲載できます。宣伝したい内容をお知らせください。料金をご相談します。",
       "button": "広告について問い合わせる"
     }
   },
@@ -312,8 +308,6 @@
         },
         "title": "必須Cookie"
       },
-      "examples": "例：",
-      "required": "必須",
       "title": "使用しているCookieの種類"
     },
     "details": {
@@ -384,7 +378,7 @@
       },
       "contribute": {
         "question": "どうすれば投稿できますか？",
-        "answer": "旅の話や記事を書く、質問に答える、ガイドにヒントを追加することができます。投稿は承認後に公開します。"
+        "answer": "旅の話を書く、質問に答える、ガイドにヒントを追加することができます。投稿は公開前に読みます。"
       },
       "agent": {
         "question": "AIアシスタントを接続できますか？",
@@ -395,11 +389,11 @@
         "answer": "「設定」を開き、一番下の「アカウントを削除」を選んでください。"
       },
       "apply": {
-        "answer": "求人を開いて応募ボタンを選んでください。外部から取り込んだ求人は元のサイトで続けます。メンバーが投稿した求人には、無料アカウントでここから応募できます。",
+        "answer": "求人を開いて「応募する」を選んでください。外部から取り込んだ求人は元のサイトで続け、その他は無料アカウントが必要です。",
         "question": "求人に応募するには？"
       },
       "deal": {
-        "answer": "はい、メンバー同士で車両を売買できます。取り決めと支払いは当事者間で行うため、先に車両と書類を確認してください。",
+        "answer": "はい。取り決めと支払いは当事者間で行うため、先に車両と書類を確認してください。",
         "question": "このサイトで車両を購入できますか？"
       },
       "password": {
@@ -408,7 +402,7 @@
       },
       "phone": {
         "question": "モバイルアプリは出ますか？",
-        "answer": "アプリストアにアプリはありません。ブラウザからこのサイトをホーム画面に追加すると、アプリのように開けます。"
+        "answer": "アプリストアにはありません。ブラウザからホーム画面に追加すると、アプリのように開けます。"
       },
       "languages": {
         "question": "どの言語に対応していますか？",
@@ -421,14 +415,14 @@
     "authRequired": "フィードバックを送るにはログインしてください",
     "categories": {
       "accessibility": "アクセシビリティ",
-      "documentation": "ドキュメント",
-      "functionality": "機能",
-      "internationalization": "国際化",
-      "mobile": "モバイル",
+      "documentation": "ガイド",
+      "functionality": "サイトの機能",
+      "internationalization": "翻訳",
+      "mobile": "スマホ表示",
       "other": "その他",
-      "performance": "パフォーマンス",
+      "performance": "速度",
       "security": "セキュリティ",
-      "ui-ux": "UI/UX"
+      "ui-ux": "見た目と操作"
     },
     "category": "カテゴリー",
     "description": "説明",
@@ -468,8 +462,6 @@
     "submitTitle": "フィードバックを送信",
     "successTitle": "フィードバックを送信しました！",
     "tags": "タグ",
-    "tagsHelp": "分類しやすいように、関連するタグを追加してください",
-    "tagsPlaceholder": "タグを追加...",
     "title": "タイトル",
     "titlePlaceholder": "フィードバックの概要",
     "type": "フィードバックの種類",
@@ -613,8 +605,7 @@
         "failed": "求人に応募できませんでした",
         "loginRequired": "求人に応募するにはログインが必要です"
       },
-      "resumeUrl": "履歴書のURL（任意）",
-      "resumeUrlHint": "オンラインの履歴書やポートフォリオへのリンクを入力してください（Google Drive、Dropbox、個人サイトなど）",
+      "resumeUrl": "履歴書のURL",
       "submit": "応募する",
       "title": "求人に応募",
       "submitting": "送信中...",
@@ -644,22 +635,16 @@
         "frequency": "支払い単位",
         "location": "勤務地",
         "locationSalary": "勤務地と給与",
-        "googleHint": "入力すると、Google の求人検索に表示されることがあります。",
         "salaryAmount": "給与額",
         "tags": "タグ",
-        "tagsHelp": "求人が見つかりやすくなるように、関連するタグを追加してください",
         "title": "職種名",
         "accommodation": "宿泊施設あり",
         "descriptionCounter": "{{used}} / {{max}}文字"
       },
       "new": "求人を作成",
       "placeholders": {
-        "category": "カテゴリーを選択",
         "company": "例：Hotel Prague",
         "description": "仕事内容の詳細、応募条件、待遇...",
-        "duration": "期間を選択",
-        "employmentType": "雇用形態を選択",
-        "frequency": "支払い単位を選択",
         "location": "例：チェコ共和国プラハ",
         "salary": "例：1200",
         "tags": "タグを入力してEnterで確定",
@@ -941,7 +926,7 @@
     "offerSuccessDescription": "出品者にオファーが通知されます。",
     "offerError": "オファーを作成できませんでした",
     "submitOffer": "オファーを送信",
-    "messagePlaceholder": "出品者へのメッセージ（任意）",
+    "messagePlaceholder": "出品者へのメッセージ",
     "filters": {
       "category": "カテゴリー",
       "condition": "状態",
@@ -963,7 +948,7 @@
       "equipmentPlaceholder": "例：GPS、ルーフラックなど（Enterで追加）",
       "inspectionNotes": "車検メモ",
       "inspectionValidUntil": "車検の有効期限",
-      "listForSale": "この品物をマーケットで販売する",
+      "listForSale": "マーケットで販売する",
       "locationN": "場所 {{n}}",
       "locations": "場所",
       "make": "メーカー",
@@ -973,7 +958,6 @@
       "model": "モデル",
       "modelPlaceholder": "例：Camry",
       "photos": "写真",
-      "photosHint": "写真は10枚までアップロードできます。ファイルはフォームの送信時にアップロードされます。",
       "price": "価格",
       "primaryLocation": "主な場所",
       "searchLocation": "国や都市を検索...",
@@ -987,12 +971,10 @@
       "priceRequired": "販売するには、0より大きい価格を入力してください。",
       "saveError": "出品を保存できませんでした。",
       "loadingGallery": "ギャラリーを読み込み中…",
-      "onlySave": "保存だけする。貸し出しは後で設定できます。",
       "whatNext": "どうしますか？",
-      "moreVehicle": "車両の詳細（任意）",
+      "moreVehicle": "車両の詳細",
       "onlySaveVehicle": "保存だけする",
       "business": "事業者として販売または貸し出します",
-      "businessHint": "事業者は法律により表示が必要です。個人の場合は空欄のままにしてください。",
       "photosAndCategory": "写真とカテゴリー",
       "priceAndPlace": "価格と場所",
       "equipmentAndDescription": "装備と説明",
@@ -1067,7 +1049,7 @@
       "suggest": "別の価格を提案",
       "description": "購入希望者は、あなたの価格を承諾するか、オファーを変更できます。",
       "price": "あなたの価格",
-      "note": "メモ（任意）",
+      "note": "メモ",
       "send": "送信",
       "waiting": "{{price}}を提案しました。購入希望者の返事を待っています。",
       "fromSeller": "出品者の提案：{{price}}",
@@ -1079,10 +1061,10 @@
     },
     "conditions": {
       "new": "新品",
-      "excellent": "非常に良い",
+      "excellent": "新品同様",
       "good": "良い",
       "fair": "可",
-      "poor": "悪い"
+      "poor": "傷みが多い"
     },
     "status": {
       "deleted": "削除済み"
@@ -1196,9 +1178,9 @@
     "displayName": "表示名",
     "displayNamePlaceholder": "他の人に表示される名前",
     "editProfile": "プロフィール編集",
-    "experienceBeginner": "初心者",
-    "experienceExpert": "上級者",
-    "experienceIntermediate": "中級者",
+    "experienceBeginner": "始めたばかり",
+    "experienceExpert": "よく旅する",
+    "experienceIntermediate": "数回旅した",
     "firstName": "名",
     "imageUploadFailed": "画像をアップロードできませんでした",
     "imageUploadSuccess": "画像をアップロードしました",
@@ -1309,7 +1291,7 @@
     },
     "itinerary": {
       "location": "場所",
-      "note": "メモ（任意）",
+      "note": "メモ",
       "title": "アクティビティ",
       "titlePlaceholder": "アクティビティ名",
       "date": "日付"
@@ -1408,7 +1390,7 @@
       "titlePlaceholder": "例：アイスランドでの冒険",
       "kind": "何を書きますか？",
       "language": "言語",
-      "addLanguage": "別の言語を追加（任意）",
+      "addLanguage": "別の言語を追加",
       "removeLanguage": "この版を削除",
       "approval": "承認後に公開します。",
       "editWarning": "変更した文章は再度承認が必要です。",
@@ -1491,7 +1473,6 @@
     },
     "errorIcon": "エラーアイコン",
     "successIcon": "成功アイコン",
-    "warningIcon": "警告アイコン",
     "brandLogo": "BackpackerPortalのロゴ",
     "languageSelector": "言語の選択",
     "userMenu": "ユーザーメニュー",
@@ -1688,7 +1669,7 @@
     "rate": "{{name}}さんとの取引はいかがでしたか？",
     "rateHint": "評価は公開され、ほかの人の参考になります。",
     "stars": "5つ星中{{rating}}",
-    "comment": "コメント（任意）",
+    "comment": "コメント",
     "send": "評価を送信",
     "title": "ほかのメンバーからの評価",
     "average": "{{rating}} ★（{{total}}件の評価）"
@@ -1703,7 +1684,7 @@
     "block": "ブロック",
     "unblock": "ブロックを解除",
     "title": "{{name}}さんをブロックしますか？",
-    "confirm": "お互いにメッセージ、価格の提案、求人への応募ができなくなります。相手には通知されません。",
+    "confirm": "お互いにメッセージや価格の提案ができなくなります。相手には通知されません。",
     "blocked": "このメンバーをブロックしています。メッセージを送るには解除してください。",
     "list": "ブロックしたメンバー"
   },
@@ -1745,7 +1726,7 @@
     "forever": "アカウントが停止されています。",
     "until": "アカウントは{{date}}まで停止されています。",
     "reason": "理由：{{reason}}",
-    "what": "サイトの閲覧はできますが、投稿や公開はできません。設定からデータのダウンロードやアカウントの削除ができます。",
+    "what": "閲覧はできますが、投稿はできません。設定からデータのダウンロードやアカウントの削除ができます。",
     "contact": "お問い合わせ",
     "hidden": "管理者によって非表示にされたため、公開できません。お問い合わせください。"
   },

@@ -13,8 +13,8 @@ Sentry je už nakonfigurovaný v `src/settings/sentry.ts` a aktivuje se automati
 
 ### Funkce:
 - ✅ Error tracking s kontextem
-- ✅ Performance monitoring (10% vzorkování)
-- ✅ User tracking a breadcrumbs
+- ✅ Číslo účtu a poslední kroky před chybou (bez výpisů konzole)
+- Návštěvy ani výkon se neměří: zásady ochrany údajů uvádějí jen hledání chyb
 - ✅ Error filtering (rozšíření prohlížeče, síťové chyby v offline režimu)
 
 ## 📊 Uptime Monitoring
@@ -44,9 +44,7 @@ Sentry je už nakonfigurovaný v `src/settings/sentry.ts` a aktivuje se automati
 ## 🔍 Performance Monitoring
 
 ### Core Web Vitals
-- Implementováno přes Sentry performance monitoring
-- Metriky: LCP, FID, CLS
-- Dashboard: Sentry > Performance
+- Souhrn z prohlížečů lidí ukazuje Search Console a `/admin/seo`. Sentry výkon neměří
 
 ### Custom Metrics
 ```typescript
@@ -132,7 +130,6 @@ VITE_GA_TRACKING_ID=G-XXXXXXXXXX
 
 ### Po nasazení:
 - [ ] První error v Sentry zachycen
-- [ ] Performance data se sbírají
 - [ ] Uptime monitoring aktivní
 - [ ] Alert notifications testovány
 
