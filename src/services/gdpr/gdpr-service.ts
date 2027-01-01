@@ -1,8 +1,7 @@
 /**
- * GDPR Service
- *
- * Handles GDPR-compliant cookie consent and privacy settings.
- * Stores consent in database for authenticated users, localStorage for guests.
+ * The answer about cookies. A yes counts only in the browser where it was given:
+ * somebody else may use the next one, and nobody was asked there. A no is also
+ * kept with the account, so that a member is not asked in every browser.
  */
 
 import { supabase } from "@/settings/supabase";
@@ -23,32 +22,20 @@ const isOld = (date: string | null | undefined) =>
 /** Event of the window that opens the cookie banner with the present choice. */
 export const OPEN_COOKIE_SETTINGS = "open-cookie-settings";
 
-function getLocalConsent(): CookieConsents | null {
+type LocalConsent = { consents: CookieConsents; timestamp: string };
+
+function getLocalConsent(): LocalConsent | null {
   try {
     const stored = localStorage.getItem(LOCALSTORAGE_KEY);
     if (!stored) {
       return null;
     }
-    const data = JSON.parse(stored) as {
-      consents: CookieConsents;
-      timestamp?: string;
-    };
-    return isOld(data.timestamp) ? null : (data.consents ?? null);
+    const data = JSON.parse(stored) as Partial<LocalConsent>;
+    return data.consents && data.timestamp && !isOld(data.timestamp)
+      ? { consents: data.consents, timestamp: data.timestamp }
+      : null;
   } catch {
     return null;
-  }
-}
-
-/** Refused in this browser after `date`. */
-function refusedSince(date: string | null): boolean {
-  try {
-    const stored = JSON.parse(localStorage.getItem(LOCALSTORAGE_KEY) ?? "null");
-    return (
-      stored?.consents?.analytics === false &&
-      Date.parse(stored.timestamp) > Date.parse(date ?? "1970-01-01")
-    );
-  } catch {
-    return false;
   }
 }
 
@@ -69,13 +56,15 @@ async function getSessionUserId(): Promise<string | null> {
   return session?.user?.id ?? null;
 }
 
-function mapSettingsToConsents(
-  settings: Tables<"privacy_settings">
-): CookieConsents {
-  return {
-    essential: settings.allow_cookies,
-    analytics: settings.allow_analytics,
-  };
+/** When the member refused statistics, here or in another browser. */
+async function accountRefusal(): Promise<string | null> {
+  const userId = await getSessionUserId();
+  const settings = userId && (await gdprService.getPrivacySettings(userId));
+  if (!settings || settings.allow_analytics) {
+    return null;
+  }
+  const date = settings.last_updated ?? settings.updated_at;
+  return isOld(date) ? null : date;
 }
 
 function mapConsentsToSettings(
@@ -94,91 +83,41 @@ function mapConsentsToSettings(
 }
 
 export const gdprService = {
-  /**
-   * Save cookie consents.
-   * Authenticated → database, guest → localStorage.
-   */
   async saveConsent(consents: CookieConsents): Promise<void> {
+    saveLocalConsent(consents);
     try {
       const userId = await getSessionUserId();
-
       if (userId) {
         await gdprService.savePrivacySettings(
           mapConsentsToSettings(userId, consents)
         );
-        // Keep localStorage in sync so banner doesn't flash on next load
-        saveLocalConsent(consents);
-      } else {
-        saveLocalConsent(consents);
       }
     } catch (error) {
+      // The answer holds in this browser all the same.
       console.error("Failed to save consent:", error);
-      // Fallback to localStorage so the user's choice is not lost
-      saveLocalConsent(consents);
     }
   },
 
-  /**
-   * Get cookie consents.
-   * Priority: database (if authenticated) → localStorage → null.
-   */
+  /** Null: nobody has answered here yet. The newer answer wins. */
   async getConsent(): Promise<CookieConsents | null> {
+    const before = getLocalConsent();
+    if (before && !before.consents.analytics) {
+      return before.consents;
+    }
     try {
-      const userId = await getSessionUserId();
-
-      if (userId) {
-        const settings = await gdprService.getPrivacySettings(userId);
-        if (settings) {
-          const date = settings.last_updated ?? settings.updated_at;
-          if (isOld(date)) {
-            return null;
-          }
-          const consents = mapSettingsToConsents(settings);
-          // A refusal that did not reach the database counts all the same.
-          return refusedSince(date)
-            ? { ...consents, analytics: false }
-            : consents;
-        }
+      const refused = await accountRefusal();
+      // Read again: the visitor may have answered in the meantime.
+      const local = getLocalConsent();
+      if (
+        refused &&
+        !(local && Date.parse(local.timestamp) > Date.parse(refused))
+      ) {
+        return { essential: true, analytics: false };
       }
-
-      // Fall back to localStorage (guests, or authenticated without DB record yet)
-      return getLocalConsent();
     } catch (error) {
       console.error("Failed to get consent:", error);
-      // Last resort: try localStorage synchronously
-      return getLocalConsent();
     }
-  },
-
-  /**
-   * Migrate localStorage consents to database when user logs in.
-   * Only migrates if DB has no existing settings (preserves manual DB edits).
-   * Clears localStorage after successful migration.
-   */
-  async migrateLocalStorageToDatabase(userId: string): Promise<void> {
-    try {
-      const localConsents = getLocalConsent();
-      if (!localConsents) {
-        return;
-      }
-
-      // Don't overwrite existing DB settings
-      const existing = await gdprService.getPrivacySettings(userId);
-      if (existing) {
-        // DB already has settings — just clean up localStorage
-        localStorage.removeItem(LOCALSTORAGE_KEY);
-        return;
-      }
-
-      await gdprService.savePrivacySettings(
-        mapConsentsToSettings(userId, localConsents)
-      );
-
-      // Clean up localStorage after successful migration
-      localStorage.removeItem(LOCALSTORAGE_KEY);
-    } catch (error) {
-      console.error("Failed to migrate consents:", error);
-    }
+    return getLocalConsent()?.consents ?? null;
   },
 
   /**
@@ -235,10 +174,10 @@ export const gdprService = {
     return consents[consentType];
   },
 
-  /**
-   * Clear local consents (for logout or reset).
-   */
-  clearLocalConsent(): void {
-    localStorage.removeItem(LOCALSTORAGE_KEY);
+  /** After signing out: the next person at this browser is asked. A no stays. */
+  forgetPermission(): void {
+    if (getLocalConsent()?.consents.analytics) {
+      localStorage.removeItem(LOCALSTORAGE_KEY);
+    }
   },
 };

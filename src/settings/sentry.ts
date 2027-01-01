@@ -4,31 +4,14 @@
 type SentryModule = typeof import("@sentry/react");
 type Level = "fatal" | "error" | "warning" | "log" | "info" | "debug";
 
-// Regex patterns for ignoreErrors (top-level for performance)
-const POSITION_REGEX = /([?&]at=)[^&]*/;
-/** Also without the part of the map on screen: it may be where somebody stands. */
-const withoutHash = (address: string) =>
-  address.split("#")[0].replace(POSITION_REGEX, "$1");
-const ADDRESS_REGEX = /^(?:https?:\/\/|\/)/;
-const FRAGMENT_REGEX = /fragment$/;
+const QUERY_REGEX = /[?#]/;
+/** An address without what was searched for, the map on screen and secrets. */
+export const plainAddress = (address: string) => address.split(QUERY_REGEX)[0];
 
-/** What follows # may be a secret, wherever in the measured data it stands. */
-export function hideSecrets<T>(data: T): T {
-  if (typeof data === "string") {
-    return (ADDRESS_REGEX.test(data) ? withoutHash(data) : data) as T;
-  }
-  if (Array.isArray(data)) {
-    return data.map(hideSecrets) as T;
-  }
-  if (data && typeof data === "object") {
-    return Object.fromEntries(
-      Object.entries(data)
-        .filter(([key]) => !FRAGMENT_REGEX.test(key))
-        .map(([key, value]) => [key, hideSecrets(value)])
-    ) as T;
-  }
-  return data;
-}
+/** They report visits and every line of the console, not errors. */
+const NOT_ERRORS = ["BrowserSession", "Console"];
+
+// Regex patterns for ignoreErrors (top-level for performance)
 const EXTENSION_CONTEXT_REGEX = /Extension context invalidated/;
 const REACT_DEVTOOLS_REGEX = /__REACT_DEVTOOLS_GLOBAL_HOOK__/;
 const SERVICE_WORKER_REGEX = /ServiceWorker/;
@@ -62,10 +45,9 @@ async function loadSentry(): Promise<void> {
   const s = await import("@sentry/react");
   s.init({
     dsn: import.meta.env.VITE_SENTRY_DSN,
-    integrations: [s.browserTracingIntegration()],
-
-    // Performance monitoring
-    tracesSampleRate: 0.1, // 10% of transactions
+    // Errors only, as the privacy policy says: no visits and no performance.
+    integrations: (defaults) =>
+      defaults.filter(({ name }) => !NOT_ERRORS.includes(name)),
 
     // Environment
     environment: import.meta.env.VITE_APP_ENV || "development",
@@ -85,7 +67,6 @@ async function loadSentry(): Promise<void> {
       httpBodies: [],
       urlQueryParams: false,
     },
-    beforeSendSpan: hideSecrets,
 
     // Before send hook for error filtering
     beforeSend(event) {
@@ -99,16 +80,15 @@ async function loadSentry(): Promise<void> {
         return null;
       }
 
-      // What follows # may be a secret, as in a link to a shared trip.
       if (event.request?.url) {
-        event.request.url = withoutHash(event.request.url);
+        event.request.url = plainAddress(event.request.url);
       }
       return event;
     },
     beforeBreadcrumb(breadcrumb) {
       for (const key of ["from", "to", "url"]) {
         if (typeof breadcrumb.data?.[key] === "string") {
-          breadcrumb.data[key] = withoutHash(breadcrumb.data[key]);
+          breadcrumb.data[key] = plainAddress(breadcrumb.data[key]);
         }
       }
       return breadcrumb;
@@ -143,7 +123,7 @@ function onEarlyRejection(event: PromiseRejectionEvent): void {
   run((s) => s.captureException(event.reason));
 }
 
-// Sentry configuration for error tracking and performance monitoring
+// Sentry configuration for error tracking
 export function initSentry(): void {
   if (!enabled) {
     return;

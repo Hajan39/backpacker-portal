@@ -38,6 +38,10 @@ const consentState = (analytics: boolean) => ({
   ad_personalization: "denied",
 });
 
+/** Whose profile it was is nobody's business: /community/<id>, /users/<id>. */
+const PROFILE_RE = /\/(community|users)\/[^/]+/;
+const withoutMember = (path: string) => path.replace(PROFILE_RE, "/$1/member");
+
 /**
  * The address without what the reader typed or a link carried: searches, answers
  * in the tools, tokens. Only the marks of our campaigns stay.
@@ -48,7 +52,7 @@ function publicAddress(): string {
     name.startsWith("utm_")
   );
   const query = new URLSearchParams(campaign).toString();
-  return origin + pathname + (query && `?${query}`);
+  return origin + withoutMember(pathname) + (query && `?${query}`);
 }
 
 /** Google's cookies go when the visitor takes the consent back. */
@@ -110,6 +114,10 @@ class AnalyticsService {
     if (!(this.initialized && this.config)) {
       return;
     }
+    // Google's own switch: its script then sends nothing, not even a ping.
+    Object.assign(window, {
+      [`ga-disable-${this.config.measurement_id}`]: !hasConsent,
+    });
     if (this.started) {
       gtag("consent", "update", consentState(hasConsent));
     } else if (hasConsent) {
@@ -125,10 +133,12 @@ class AnalyticsService {
   /**
    * Track page view
    */
-  trackPageView(path: string, title?: string): void {
+  trackPageView(path: string): void {
+    const page = withoutMember(path);
     const view = {
-      page_path: path,
-      page_title: title || document.title,
+      page_path: page,
+      // Titles can hold the name of a member.
+      page_title: page,
       page_location: publicAddress(),
     };
     if (!this.shouldTrack()) {
@@ -139,8 +149,11 @@ class AnalyticsService {
   }
 
   private sendView(view: GAEventParams): void {
-    // Without this every later event would carry the whole address.
-    gtag("set", { page_location: view.page_location });
+    // Without this every later event would carry the real address and title.
+    gtag("set", {
+      page_location: view.page_location,
+      page_title: view.page_title,
+    });
     gtag("event", "page_view", view);
   }
 

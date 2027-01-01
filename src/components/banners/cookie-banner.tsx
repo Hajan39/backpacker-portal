@@ -14,13 +14,16 @@ import { CookiePreferences } from "./cookie-preferences";
 
 const CookieBanner: React.FC = () => {
   const { t } = useTranslation();
-  const { currentUser: _currentUser } = useAuth();
+  const { currentUser } = useAuth();
+  const member = currentUser?.id;
   const [isVisible, setIsVisible] = useState(false);
   const [loading, setLoading] = useState(true);
   const [showPreferences, setShowPreferences] = useState(false);
   const [analytics, setAnalytics] = useState(false);
 
-  // Re-check consent whenever auth state changes
+  // Whoever signs in may have refused before, and after signing out the next
+  // person has to be asked.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the answer depends on who is signed in
   useEffect(() => {
     const checkConsent = async (): Promise<void> => {
       try {
@@ -41,7 +44,7 @@ const CookieBanner: React.FC = () => {
     };
 
     checkConsent();
-  }, []);
+  }, [member]);
 
   // Taking consent back has to be as easy as giving it, also for guests.
   useEffect(() => {
@@ -54,53 +57,16 @@ const CookieBanner: React.FC = () => {
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, open);
   }, []);
 
-  const handleAcceptAll = useCallback(async (): Promise<void> => {
-    try {
-      // Accept all cookie types
-      await gdprService.saveConsent({
-        essential: true,
-        analytics: true,
-      });
-
-      // Update analytics consent
-      analyticsService.updateConsent(true);
-
-      setIsVisible(false);
-    } catch (error) {
+  // The answer holds in this browser at once. The account may take a while, and
+  // the banner does not wait for it.
+  const answer = useCallback((consents: CookieConsents) => {
+    gdprService.saveConsent(consents).catch((error: unknown) => {
       console.error("Failed to save cookie consent:", error);
-    }
+    });
+    analyticsService.updateConsent(consents.analytics);
+    setShowPreferences(false);
+    setIsVisible(false);
   }, []);
-
-  const handleAcceptEssential = useCallback(async (): Promise<void> => {
-    try {
-      // Accept only essential cookies
-      await gdprService.saveConsent({
-        essential: true,
-        analytics: false,
-      });
-
-      // Update analytics consent (disabled)
-      analyticsService.updateConsent(false);
-
-      setIsVisible(false);
-    } catch (error) {
-      console.error("Failed to save cookie consent:", error);
-    }
-  }, []);
-
-  const handleSavePreferences = useCallback(
-    async (consents: CookieConsents): Promise<void> => {
-      try {
-        await gdprService.saveConsent(consents);
-        analyticsService.updateConsent(consents.analytics);
-        setShowPreferences(false);
-        setIsVisible(false);
-      } catch (error) {
-        console.error("Failed to save cookie consent:", error);
-      }
-    },
-    []
-  );
 
   const handleDismiss = useCallback(() => {
     setIsVisible(false);
@@ -145,15 +111,12 @@ const CookieBanner: React.FC = () => {
         </button>
       </p>
       {showPreferences && (
-        <CookiePreferences
-          analytics={analytics}
-          onSave={handleSavePreferences}
-        />
+        <CookiePreferences analytics={analytics} onSave={answer} />
       )}
       <div className="grid grid-cols-2 gap-2">
         <Button
           className="h-10 rounded-xl"
-          onClick={handleAcceptAll}
+          onClick={() => answer({ essential: true, analytics: true })}
           size="sm"
           variant="outline"
         >
@@ -161,7 +124,7 @@ const CookieBanner: React.FC = () => {
         </Button>
         <Button
           className="h-10 rounded-xl"
-          onClick={handleAcceptEssential}
+          onClick={() => answer({ essential: true, analytics: false })}
           size="sm"
           variant="outline"
         >
