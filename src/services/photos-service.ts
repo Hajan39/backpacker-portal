@@ -1,3 +1,4 @@
+import { SentryUtils } from "@/settings/sentry";
 import { supabase } from "@/settings/supabase";
 
 /** Naming the types makes an iPhone hand over a JPEG instead of a HEIC. */
@@ -63,4 +64,30 @@ export const uploadStayPhoto = (file: File): Promise<string> =>
 /** All or nothing, so that no photo goes missing without a word. */
 export function uploadPhotos(files: File[], userId: string): Promise<string[]> {
   return Promise.all(files.map((file) => uploadPhoto(file, userId)));
+}
+
+const OWN_PHOTO = /\/object\/public\/(profiles|listings)\/([^?#]+)/;
+
+/**
+ * Deletes the files of photos that are no longer shown: everybody who knows the
+ * address could open them. The storage deletes only what the member uploaded.
+ * What was asked for is done already, so a failure is only reported.
+ */
+export async function forgetPhotos(
+  before: readonly string[],
+  after: readonly string[] = []
+): Promise<void> {
+  const gone = new Map<string, string[]>();
+  for (const address of before) {
+    const [, bucket, path] = address.match(OWN_PHOTO) ?? [];
+    if (bucket && !after.includes(address)) {
+      gone.set(bucket, [...(gone.get(bucket) ?? []), decodeURIComponent(path)]);
+    }
+  }
+  for (const [bucket, paths] of gone) {
+    const { error } = await supabase.storage.from(bucket).remove(paths);
+    if (error) {
+      SentryUtils.captureException(error);
+    }
+  }
 }

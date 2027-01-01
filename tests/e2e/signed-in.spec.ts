@@ -799,8 +799,14 @@ test("does not let anybody bend a deal", async ({ browser }) => {
   const revived = await seller.db
     .from("applications")
     .update({ status: "ACCEPTED" })
-    .eq("id", application.id);
-  expect(revived.error?.message).toContain("was withdrawn");
+    .eq("id", application.id)
+    .select("id");
+  // The employer does not even find it any more.
+  expect(revived.data).toEqual([]);
+  const mine = await must(
+    buyer.db.from("applications").select("status").eq("id", application.id)
+  );
+  expect(mine).toEqual([{ status: "WITHDRAWN" }]);
   expectClean(...pages);
 });
 

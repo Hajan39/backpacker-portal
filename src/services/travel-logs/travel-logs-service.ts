@@ -1,3 +1,4 @@
+import { forgetPhotos } from "@/services/photos-service";
 import { supabase } from "@/settings/supabase";
 import type {
   CreateTravelLogData,
@@ -160,9 +161,15 @@ export async function updateTravelLog(
 // =====================================================
 
 export async function deleteTravelLog(logId: string): Promise<void> {
-  const { error } = await supabase.from("travel_logs").delete().eq("id", logId);
+  const { data, error } = await supabase
+    .from("travel_logs")
+    .delete()
+    .eq("id", logId)
+    .select("photos")
+    .maybeSingle();
 
   if (error) {
     throw new Error(`Failed to delete travel log: ${error.message}`);
   }
+  await forgetPhotos(data?.photos ?? []);
 }

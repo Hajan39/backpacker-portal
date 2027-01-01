@@ -1,5 +1,6 @@
 import { trackStep } from "@/services/analytics/steps";
 import { deliverNotifications } from "@/services/notifications/notifications-service";
+import { forgetPhotos } from "@/services/photos-service";
 import { isFeatureEnabled } from "@/settings/features";
 import { supabase } from "@/settings/supabase";
 import type { TablesUpdate } from "@/types/database.types";
@@ -743,14 +744,17 @@ export async function unpublishListing(listingId: string): Promise<void> {
 // =====================================================
 
 export async function deleteListing(listingId: string): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("listings")
     .update({ status: "deleted" })
-    .eq("id", listingId);
+    .eq("id", listingId)
+    .select("photos")
+    .maybeSingle();
 
   if (error) {
     throw new Error(`Failed to delete listing: ${error.message}`);
   }
+  await forgetPhotos(data?.photos ?? []);
 }
 
 // =====================================================
