@@ -183,6 +183,16 @@ gets around this.
 **A new table** needs the trigger `refuse_blocked_account`, or a reason not to
 have it. A test lists the tables without it.
 
+## What goes by itself
+
+The daily job (`cleanup-jobs.yml`) deletes messages from the contact page after three
+years, reports a year after the decision, deleted adverts after thirty days unless they
+were sold, lent or reported, and everything but the address of whoever unsubscribed.
+
+It also counts photos that belong to no account and fails when there are any. The browser
+deletes the files before the account, so this means it did not manage to. Delete the
+folder in Supabase, Storage, buckets `profiles`, `listings` and `stays`.
+
 ## Rights
 
 Only another administrator gives or takes them, and the last administrator cannot delete the account, so one always remains.

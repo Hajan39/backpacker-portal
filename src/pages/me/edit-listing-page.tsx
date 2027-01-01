@@ -27,6 +27,7 @@ import {
   unpublishListing,
   updateListing,
 } from "@/services/listings/listings-service";
+import { forgetPhotos } from "@/services/photos-service";
 import { isFeatureEnabled } from "@/settings/features";
 import { refresh } from "@/settings/refresh";
 import type { CreateListingData } from "@/types/listings";
@@ -83,6 +84,9 @@ const EditListingPage: React.FC = () => {
     };
 
     await updateListing(id, updateData);
+    if (data.photos) {
+      await forgetPhotos(listing.photos ?? [], data.photos);
+    }
     refresh(queryClient, "listings");
 
     // Handle sale status change
