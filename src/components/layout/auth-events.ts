@@ -4,7 +4,7 @@ export const OPEN_AUTH_EVENT = "auth:open";
 /** Survives the OAuth round trip; holds only an in-app path. */
 export const AUTH_NEXT_STORAGE_KEY = "auth-next-path";
 
-export type AuthMode = "login" | "register" | "forgot-password";
+export type AuthMode = "login" | "register" | "forgot-password" | "code";
 
 export type OpenAuthDetail = {
   mode?: AuthMode;

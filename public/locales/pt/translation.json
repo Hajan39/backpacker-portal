@@ -46,7 +46,8 @@
       "captchaFailed": "Não foi possível confirmar que não é um robô. Tente novamente ou desative o bloqueador de anúncios.",
       "samePassword": "A nova senha precisa ser diferente da atual.",
       "passwordNotChanged": "Não foi possível mudar a senha. Tente novamente.",
-      "wrongCode": "O código não está certo. Digite o que o aplicativo mostra agora."
+      "wrongCode": "O código não está certo. Digite o que o aplicativo mostra agora.",
+      "codeExpired": "O código não está certo ou não vale mais."
     },
     "forgotPassword": "Esqueceu a senha?",
     "forgotPasswordDescription": "Digite seu e-mail e enviaremos um link para redefinir sua senha.",
@@ -91,7 +92,16 @@
     "resetPasswordTitle": "Redefinir senha",
     "togglePasswordVisibility": "Mostrar senha",
     "verificationHint": "Enviamos um e-mail com um link para você. Se nada chegar, veja a pasta de spam. Se você já tem uma conta, entre ou escolha uma nova senha.",
-    "accountNote": "Ao criar uma conta, você aceita os termos. Usamos seus dados para manter a conta."
+    "accountNote": "Ao criar uma conta, você aceita os termos. Usamos seus dados para manter a conta.",
+    "code": {
+      "start": "Entrar com um código por e-mail",
+      "title": "Entrar com um código",
+      "hint": "Enviamos um código para o seu e-mail. Não precisa de senha.",
+      "send": "Enviar o código",
+      "sent": "Se existir uma conta com {{email}}, enviamos um código para ela. Se nada chegar, olhe na pasta de spam.",
+      "label": "Código do e-mail",
+      "again": "Enviar um novo código"
+    }
   },
   "brand": {
     "name": "Backpacker Portal"

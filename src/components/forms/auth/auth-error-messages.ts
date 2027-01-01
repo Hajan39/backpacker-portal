@@ -47,6 +47,12 @@ const KNOWN_ERRORS = [
     fallback: "The code is not right. Enter the one the app shows now.",
   },
   {
+    codes: ["otp_expired"],
+    pattern: /token has expired/i,
+    key: "auth.errors.codeExpired",
+    fallback: "The code is not right or no longer works.",
+  },
+  {
     codes: ["weak_password"],
     pattern: /password should|weak password/i,
     key: "auth.errors.weakPassword",
