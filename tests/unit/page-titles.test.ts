@@ -7,7 +7,7 @@ const SHELL = `<head><title>
   Home</title><meta
   property="og:title"
   content="Home"
-><meta name="description" content="Home"></head><body></body>`;
+><meta name="description" content="Home"></head><body><div id="root"></div></body>`;
 const rewrites: { source: string; destination: string }[] = JSON.parse(
   readFileSync("vercel.json", "utf8")
 ).rewrites;
@@ -58,4 +58,16 @@ it("covers every page of the static sitemap", () => {
   expect(Object.keys(publicPages(SHELL)).sort()).toEqual(
     [...listed, ...left].sort()
   );
+});
+
+// Search engines, assistants and people without JavaScript read only this.
+it.each([
+  ["/legal/terms-of-service", "These Terms are governed by Czech law"],
+  ["/legal/privacy-policy", "company ID 06328229"],
+  ["/legal/cookies", "backpacker-portal-auth"],
+])("writes the whole text of %s into its HTML", (path, sentence) => {
+  const html = publicPages(SHELL)[path];
+  expect(html).toContain(sentence);
+  expect(html).not.toContain("{{");
+  expect(html.length).toBeGreaterThan(4000);
 });

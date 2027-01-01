@@ -308,8 +308,6 @@
         },
         "title": "必須Cookie"
       },
-      "examples": "例：",
-      "required": "必須",
       "title": "使用しているCookieの種類"
     },
     "details": {

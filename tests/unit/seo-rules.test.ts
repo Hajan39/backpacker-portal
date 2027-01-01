@@ -5,6 +5,7 @@ import landing from "../../api/jobs-landing";
 import sitemap from "../../api/sitemap";
 import { publicPages } from "../../scripts/build/boot-screen";
 import { headersFor } from "../../server/rules";
+import { LEGAL_UPDATED } from "../../src/settings/legal-texts";
 
 const { rewrites } = JSON.parse(readFileSync("vercel.json", "utf8")) as {
   rewrites: { source: string; destination: string }[];
@@ -161,13 +162,12 @@ describe("a page of jobs", () => {
   });
 
   it.each([
-    "privacy-policy",
-    "terms-of-service",
-    "cookies",
-  ])("the sitemap knows when %s changed", async (name) => {
+    ["privacy-policy", LEGAL_UPDATED.privacy],
+    ["terms-of-service", LEGAL_UPDATED.terms],
+    ["cookies", LEGAL_UPDATED.cookies],
+  ])("the sitemap knows when %s changed", async (name, changed) => {
     answer(0);
     const xml = await (await sitemap(new Request("https://site.test/api/sitemap?part=static"))).text();
-    const changed = readFileSync(`src/pages/legal/${name}-page.tsx`, "utf8").match(/last_?updated = "([\d-]+)"/i)?.[1];
     expect(xml).toContain(`/legal/${name}</loc><lastmod>${changed}</lastmod>`);
   });
 });
