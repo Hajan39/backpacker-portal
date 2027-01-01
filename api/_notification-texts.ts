@@ -58,6 +58,7 @@ export const notificationKinds: string[] = [
   "report_resolved",
   "report_dismissed",
   "post_waiting",
+  "seo_report",
   "content_approved",
   "content_returned",
 ];
@@ -126,6 +127,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "Podívali jsme se na to, co jste nahlásili, a pravidla to neporušuje. Nesouhlasíte? Napište nám.",
     post_waiting: "Příspěvek čeká na schválení",
+    seo_report: "Vyhledávače za tento týden, k řešení: {{total}}",
     content_approved: "Příspěvek {{title}} jsme schválili a je na webu",
     content_returned:
       "Příspěvek {{title}} jsme zatím nezveřejnili. Důvod: {{reason}}",
@@ -259,6 +261,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "Wir haben deine Meldung geprüft. Der Inhalt verstößt nicht gegen die Regeln. Siehst du das anders? Schreib uns.",
     post_waiting: "Ein Beitrag wartet auf Freigabe",
+    seo_report: "Suchmaschinen diese Woche, zu erledigen: {{total}}",
     content_approved: "„{{title}}“ wurde freigegeben und ist auf der Website",
     content_returned:
       "Wir haben „{{title}}“ noch nicht veröffentlicht. Grund: {{reason}}",
@@ -386,6 +389,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "We looked at what you reported and it does not break the rules. Do you disagree? Write to us.",
     post_waiting: "A post is waiting for approval",
+    seo_report: "Search engines this week, to deal with: {{total}}",
     content_approved: "{{title}} was approved and is on the site",
     content_returned: "We did not publish {{title}} yet. Reason: {{reason}}",
     open: "Open",
@@ -513,6 +517,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "Hemos revisado lo que denunciaste y no incumple las normas. ¿No estás de acuerdo? Escríbenos.",
     post_waiting: "Una publicación espera aprobación",
+    seo_report: "Buscadores esta semana, por resolver: {{total}}",
     content_approved: "{{title}} se ha aprobado y está en el sitio",
     content_returned:
       "Todavía no hemos publicado {{title}}. Motivo: {{reason}}",
@@ -645,6 +650,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "Nous avons examiné ton signalement : le contenu respecte les règles. Tu n'es pas d'accord ? Écris-nous.",
     post_waiting: "Une publication attend une approbation",
+    seo_report: "Moteurs de recherche cette semaine, à traiter : {{total}}",
     content_approved: "{{title}} a été approuvé et est sur le site",
     content_returned:
       "Nous n’avons pas encore publié {{title}}. Raison : {{reason}}",
@@ -781,6 +787,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "Abbiamo controllato ciò che hai segnalato e non viola le regole. Non sei d'accordo? Scrivici.",
     post_waiting: "Un post è in attesa di approvazione",
+    seo_report: "Motori di ricerca questa settimana, da risolvere: {{total}}",
     content_approved: "{{title}} è stato approvato ed è sul sito",
     content_returned:
       "Non abbiamo ancora pubblicato {{title}}. Motivo: {{reason}}",
@@ -910,6 +917,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "報告いただいた内容を確認しましたが、ルール違反ではありませんでした。ご意見があればお知らせください。",
     post_waiting: "承認待ちの投稿があります",
+    seo_report: "今週の検索エンジン、要対応: {{total}}",
     content_approved: "「{{title}}」が承認され、サイトに掲載されました",
     content_returned: "「{{title}}」はまだ公開していません。理由：{{reason}}",
     open: "開く",
@@ -1036,6 +1044,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "신고하신 내용을 살펴봤지만 규칙을 어기지 않았어요. 동의하지 않으면 우리에게 알려 주세요.",
     post_waiting: "승인을 기다리는 글이 있습니다",
+    seo_report: "이번 주 검색 엔진, 처리할 항목: {{total}}",
     content_approved: "{{title}} 글이 승인되어 사이트에 게시되었습니다",
     content_returned:
       "{{title}} 글을 아직 게시하지 않았습니다. 이유: {{reason}}",
@@ -1165,6 +1174,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "We hebben je melding bekeken en het is niet in strijd met de regels. Ben je het er niet mee eens? Schrijf ons.",
     post_waiting: "Een bericht wacht op goedkeuring",
+    seo_report: "Zoekmachines deze week, op te lossen: {{total}}",
     content_approved: "{{title}} is goedgekeurd en staat op de site",
     content_returned:
       "We hebben {{title}} nog niet geplaatst. Reden: {{reason}}",
@@ -1298,6 +1308,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "Sprawdziliśmy Twoje zgłoszenie i treść nie łamie zasad. Nie zgadzasz się? Napisz do nas.",
     post_waiting: "Wpis czeka na zatwierdzenie",
+    seo_report: "Wyszukiwarki w tym tygodniu, do załatwienia: {{total}}",
     content_approved: "{{title}}: zatwierdzone i widoczne na stronie",
     content_returned:
       "{{title}}: jeszcze nie opublikowaliśmy. Powód: {{reason}}",
@@ -1425,6 +1436,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "Analisamos o que você denunciou e não viola as regras. Não concorda? Escreva para nós.",
     post_waiting: "Uma publicação espera aprovação",
+    seo_report: "Motores de busca esta semana, a resolver: {{total}}",
     content_approved: "{{title}} foi aprovado e está no site",
     content_returned: "Ainda não publicámos {{title}}. Motivo: {{reason}}",
     open: "Abrir",
@@ -1553,6 +1565,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "Мы проверили вашу жалобу: правила не нарушены. Не согласны? Напишите нам.",
     post_waiting: "Публикация ждёт одобрения",
+    seo_report: "Поисковые системы за неделю, требует внимания: {{total}}",
     content_approved: "«{{title}}» одобрено и опубликовано на сайте",
     content_returned:
       "Мы пока не опубликовали «{{title}}». Причина: {{reason}}",
@@ -1676,6 +1689,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "เราตรวจสอบเรื่องที่คุณรายงานแล้วและไม่ผิดกฎ หากไม่เห็นด้วย เขียนถึงเราได้",
     post_waiting: "มีโพสต์รอการอนุมัติ",
+    seo_report: "เครื่องมือค้นหาสัปดาห์นี้ รายการที่ต้องจัดการ: {{total}}",
     content_approved: "{{title}} ได้รับการอนุมัติและอยู่บนเว็บไซต์แล้ว",
     content_returned: "เรายังไม่ได้เผยแพร่ {{title}} เหตุผล: {{reason}}",
     open: "เปิด",
@@ -1798,6 +1812,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "Bildirdiğin içeriği inceledik, kurallara aykırı değil. Katılmıyor musun? Bize yaz.",
     post_waiting: "Bir gönderi onay bekliyor",
+    seo_report: "Bu hafta arama motorları, yapılacaklar: {{total}}",
     content_approved: "{{title}} onaylandı ve sitede",
     content_returned: "{{title}} henüz yayımlanmadı. Neden: {{reason}}",
     open: "Aç",
@@ -1925,6 +1940,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "Chúng tôi đã xem nội dung bạn báo cáo và nó không vi phạm quy tắc. Bạn không đồng ý? Hãy viết cho chúng tôi.",
     post_waiting: "Có bài đang chờ duyệt",
+    seo_report: "Công cụ tìm kiếm tuần này, cần xử lý: {{total}}",
     content_approved: "{{title}} đã được duyệt và có trên trang",
     content_returned: "Chúng tôi chưa đăng {{title}}. Lý do: {{reason}}",
     open: "Mở",
@@ -2047,6 +2063,7 @@ export const notificationTexts: Record<string, Texts> = {
     report_dismissed:
       "我们查看了你举报的内容，它没有违反规则。如果你不同意，请写信给我们。",
     post_waiting: "有内容等待审核",
+    seo_report: "本周搜索引擎，待处理：{{total}}",
     content_approved: "“{{title}}”已通过审核并发布在网站上",
     content_returned: "我们暂未发布“{{title}}”。原因：{{reason}}",
     open: "打开",

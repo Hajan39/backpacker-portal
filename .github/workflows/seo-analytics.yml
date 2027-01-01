@@ -1,0 +1,41 @@
+name: SEO analytics
+
+# Brings from Google Analytics what people from search engines do on our site, for
+# /admin/seo (docs/seo.md). Nothing on the web can start it. Google lends the rights
+# to read only to this file on main, so there is no key to steal. The log of this
+# repository is public: the script prints no visits.
+on:
+  schedule:
+    - cron: "50 15 * * 0" # Sundays, after Search Console
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-analytics
+  cancel-in-progress: false
+
+jobs:
+  analytics:
+    name: Read Google Analytics
+    # Waits until the owner has set up the access.
+    if: vars.GOOGLE_ANALYTICS_PROVIDER != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # To prove to Google who is asking.
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # Runs without packages, so nothing foreign sees the key or the token.
+      - name: Read Google Analytics
+        run: node scripts/seo/analytics.ts
+        env:
+          SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GOOGLE_ANALYTICS_PROVIDER: ${{ vars.GOOGLE_ANALYTICS_PROVIDER }}
+          GOOGLE_ANALYTICS_ACCOUNT: ${{ vars.GOOGLE_ANALYTICS_ACCOUNT }}

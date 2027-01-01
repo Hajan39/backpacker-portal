@@ -14,6 +14,7 @@ import {
   sendAppPush,
 } from "./_push-app.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
+import { type SeoReport, seoReportBody } from "./_seo-report.js";
 
 export const config = {
   runtime: "edge",
@@ -47,7 +48,7 @@ export type Notification = {
     total?: number;
     reason?: string;
     days?: number;
-  };
+  } & SeoReport;
   link: string;
   /** Null when the member switched e-mails off. */
   email: string | null;
@@ -131,14 +132,21 @@ export function notificationText(
   return fill(texts[kind], values).replace(LINE_BREAKS, " ");
 }
 
+function mailBody(texts: Texts, item: Notification): string {
+  if (item.kind === "seo_report") {
+    return seoReportBody(item.params);
+  }
+  return item.preview
+    ? matchBody(item.preview, texts, item.language, item.link)
+    : "";
+}
+
 function mailHtml(texts: Texts, text: string, item: Notification): string {
   const stop = mailLink(escapeHtml(texts.stop), unsubscribeUrl(item));
   return mailDocument({
     language: escapeHtml(item.language),
     title: escapeHtml(text),
-    body: item.preview
-      ? matchBody(item.preview, texts, item.language, item.link)
-      : "",
+    body: mailBody(texts, item),
     action: {
       label: escapeHtml(texts.open),
       url: escapeHtml(SITE + item.link),

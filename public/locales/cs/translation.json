@@ -2096,6 +2096,7 @@
     "report_resolved": "Vyřešili jsme, co jste nahlásili. Děkujeme.",
     "report_dismissed": "Podívali jsme se na to, co jste nahlásili, a pravidla to neporušuje. Nesouhlasíte? Napište nám.",
     "post_waiting": "Příspěvek čeká na schválení",
+    "seo_report": "Vyhledávače za tento týden, k řešení: {{total}}",
     "content_approved": "Příspěvek {{title}} jsme schválili a je na webu",
     "content_returned": "Příspěvek {{title}} jsme zatím nezveřejnili. Důvod: {{reason}}"
   },

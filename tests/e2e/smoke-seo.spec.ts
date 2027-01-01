@@ -45,6 +45,10 @@ async function open(
     changes?: object[];
     runs?: object[];
     summary?: object;
+    groups?: object[];
+    effects?: object[];
+    visits?: object[];
+    speed?: object[];
     fails?: boolean;
   }
 ) {
@@ -84,11 +88,26 @@ async function open(
       seo_findings: state.findings ?? [],
       seo_changes: state.changes ?? [],
       seo_runs: runs,
+      seo_pages: [
+        { path: "/guides", title: "Guides for backpackers", description: "D" },
+      ],
     }[pathname.split("/").at(-1) ?? ""];
     return route.fulfill({ headers: CORS, json });
   });
   await page.route("**/rpc/seo_search_summary", (route) =>
     route.fulfill({ headers: CORS, json: state.summary })
+  );
+  await page.route("**/rpc/seo_job_groups", (route) =>
+    route.fulfill({ headers: CORS, json: state.groups ?? [] })
+  );
+  await page.route("**/rest/v1/seo_speed*", (route) =>
+    route.fulfill({ headers: CORS, json: state.speed ?? [] })
+  );
+  await page.route("**/rpc/seo_visit_numbers*", (route) =>
+    route.fulfill({ headers: CORS, json: state.visits ?? [] })
+  );
+  await page.route("**/rpc/seo_change_effects", (route) =>
+    route.fulfill({ headers: CORS, json: state.effects ?? [] })
   );
   await page.goto("/admin/seo");
   await expect(
@@ -273,6 +292,47 @@ const SUMMARY = {
   queries: [{ query: "fruit picking new zealand", ...shown(8, 90, 5) }],
 };
 
+const group = (
+  kind: string,
+  name: string,
+  pages: number,
+  checked: number,
+  indexed: number
+) => ({
+  kind,
+  name,
+  pages,
+  checked,
+  indexed,
+  shown: 40,
+  clicked: 3,
+  impressions: 900,
+  clicks: 5,
+});
+const GROUPS = [
+  group("age", "month", 1706, 900, 90),
+  group("marks", "no", 1706, 900, 90),
+  group("source", "adzuna", 1690, 890, 80),
+  group("source", "member", 16, 10, 10),
+  group("words", "few", 1706, 900, 90),
+];
+const effect = (own: object) => ({
+  seen_on: "2026-11-20",
+  field: "title",
+  pages: 113,
+  state: "up",
+  known_on: "2026-12-20",
+  clicks_before: 40,
+  clicks_after: 90,
+  impressions_before: 2000,
+  impressions_after: 2250,
+  rest_before: 100,
+  rest_after: 105,
+  sign_ups_before: null,
+  sign_ups_after: null,
+  ...own,
+});
+
 for (const width of [320, 1280]) {
   test(`says how Google shows us at ${width} pixels`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
@@ -283,15 +343,54 @@ for (const width of [320, 1280]) {
         run(),
       ],
       summary: SUMMARY,
+      groups: GROUPS,
+      findings: [
+        ...FINDINGS,
+        finding({
+          id: 9,
+          source: "search",
+          rule: "passed_by",
+          area: "search",
+          effect: "loses",
+          priority: 2,
+          section: "static",
+          pages: 1,
+          total: 214,
+          examples: ["/guides"],
+        }),
+      ],
+      changes: CHANGES,
+      effects: [
+        effect({}),
+        effect({
+          seen_on: "2026-12-28",
+          state: "waiting",
+          known_on: "2027-01-27",
+        }),
+      ],
     });
     await expect(
       page.getByText("Účet úlohy se nesmí ptát na stav stránek.")
     ).toBeVisible();
     await page.getByRole("button", { name: "Vyhledávání" }).click();
+    const list = page.getByRole("list", { name: "Co udělat", exact: true });
+    await expect(list.getByRole("heading")).toHaveText([
+      "Lidé stránky vidí, ale neotevřou",
+    ]);
+    await expect(
+      page.getByText(/Ověřeno 900 z 1.706 nabídek\. To na rozhodnutí/)
+    ).toBeVisible();
+    await expect(
+      page.getByRole("table", { name: "Podle zdroje" }).getByText("10 (100 %)")
+    ).toBeVisible();
+    const effects = page.getByRole("table", { name: "Co změny přinesly" });
+    await expect(effects.getByText("2 % → 4 %")).toBeVisible();
+    await expect(effects.getByText("Pomohla")).toBeVisible();
+    await expect(effects.getByText("Bude známý 27. 1. 2027")).toBeVisible();
     await expect(page.getByText("předtím –").first()).toBeVisible();
     await expect(page.getByText("18,4")).toBeVisible();
     await expect(
-      page.getByRole("cell", { name: "Nabídky práce" })
+      page.getByRole("cell", { name: "Nabídky práce" }).first()
     ).toBeVisible();
     await expect(
       page.getByText(/Google ji přečetl, ale nezařadil: 900/)
@@ -304,3 +403,141 @@ for (const width of [320, 1280]) {
     await shot(page, `seo-search-${width}`);
   });
 }
+
+for (const width of [320, 1280]) {
+  test(`says what visits bring at ${width} pixels`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, {
+      runs: [
+        run({
+          id: 7,
+          source: "analytics",
+          totals: {
+            from: "2026-12-01",
+            to: "2026-12-28",
+            now: { visits: 1200, sign_ups: 9, answers: 21 },
+            before: { visits: 0, sign_ups: 0, answers: 0 },
+          },
+        }),
+        run(),
+      ],
+      findings: [
+        finding({
+          rule: "sign_ups_fell",
+          source: "analytics",
+          area: "conversion",
+          effect: "loses",
+          priority: 1,
+          section: "site",
+          examples: ["/guides"],
+        }),
+      ],
+      visits: [
+        {
+          path: LONG_JOB,
+          section: "jobs",
+          visits: 1100,
+          sign_ups: 1,
+          answers: 21,
+        },
+      ],
+      changes: CHANGES,
+      effects: [effect({ sign_ups_before: 3, sign_ups_after: 8 })],
+    });
+    await page.getByRole("button", { name: "Registrace" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Ubylo registrací z vyhledávání" })
+    ).toBeVisible();
+    await expect(page.getByText("2,5 %")).toBeVisible();
+    await expect(
+      page.getByText(/Jen lidé, kteří povolili analytické cookies/)
+    ).toBeVisible();
+    const landings = page.getByRole("table", { name: "Kde návštěvy začínají" });
+    await expect(landings.getByRole("link", { name: LONG_JOB })).toBeVisible();
+    await expect(
+      page.getByRole("table", { name: "Co změny přinesly" }).getByText("3 → 8")
+    ).toBeVisible();
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width);
+    expect(await problems(page)).toEqual([]);
+    await shot(page, `seo-visits-${width}`);
+  });
+}
+
+for (const width of [320, 1280]) {
+  test(`says how fast pages open at ${width} pixels`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    const none = {
+      real_shown_ms: null,
+      real_answer_ms: null,
+      real_shift: null,
+    };
+    const tested = {
+      measured_at: "2026-12-27T16:50:00Z",
+      section: "static",
+      test_score: 64,
+      test_blocked_ms: 120,
+      test_shift: 0.01,
+      ...none,
+    };
+    await open(page, {
+      runs: [
+        run({
+          id: 8,
+          source: "speed",
+          totals: { pages: 2, site: { ...none, real_shown_ms: 2310 } },
+        }),
+        run(),
+      ],
+      findings: [
+        finding({
+          rule: "slow_in_test",
+          source: "speed",
+          effect: "unsure",
+          priority: 3,
+          section: "static",
+          examples: ["/"],
+        }),
+      ],
+      speed: [
+        { path: LONG_JOB, test_shown_ms: 5340, ...tested },
+        {
+          path: "/",
+          test_shown_ms: 2100,
+          ...tested,
+          real_shown_ms: 1900,
+          real_shift: 0.02,
+        },
+      ],
+    });
+    await page.getByRole("button", { name: "Technika" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Stránky jsou pomalé v testu Googlu" })
+    ).toBeVisible();
+    await expect(
+      page.getByText(/celého webu se ukáže: obsah do 2,3 s\. Dobré/)
+    ).toBeVisible();
+    const table = page.getByRole("table", { name: "Rychlost stránek" });
+    await expect(table.getByText("5,3 s")).toBeVisible();
+    await expect(table.getByText("málo dat")).toBeVisible();
+    await expect(table.getByText("obsah do 1,9 s, posun 0,02")).toBeVisible();
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width);
+    expect(await problems(page)).toEqual([]);
+    await shot(page, `seo-speed-${width}`);
+  });
+}
+
+test("copies what an assistant needs", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page, {
+    findings: [
+      finding({ rule: "title_same", section: "static", examples: ["/guides"] }),
+    ],
+  });
+  await page
+    .getByRole("button", { name: "Zkopírovat podklady pro AI" })
+    .click();
+  await expect(page.getByRole("button", { name: "Zkopírováno" })).toBeVisible();
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text).toContain("Více stránek má stejný titulek");
+  expect(text).toContain("Titulek: Guides for backpackers");
+});

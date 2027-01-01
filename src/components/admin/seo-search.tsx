@@ -1,32 +1,29 @@
 import { useQuery } from "@tanstack/react-query";
-import { Unplug } from "lucide-react";
 import { ListState } from "@/components/admin/admin-page";
 import {
   AdminCell,
   AdminRow,
   AdminTable,
 } from "@/components/admin/admin-table";
-import { czechDate } from "@/components/admin/admin-texts";
+import { number, percent, SeoTotalCards } from "@/components/admin/seo-numbers";
 import {
   INDEX_STATES,
-  NOT_CONNECTED,
+  JOB_GROUPS,
+  JOB_KINDS,
   PARTS,
   SECTIONS,
 } from "@/components/admin/seo-texts";
-import { EmptyState } from "@/components/common/empty-state";
-import { Card } from "@/components/ui/card";
 import {
+  getSeoJobGroups,
   getSeoSummary,
   type SeoNumbers,
   type SeoState,
   type SeoTotals,
 } from "@/services/admin/seo-service";
 
-const number = (value: number, digits = 0) =>
-  value.toLocaleString("cs", { maximumFractionDigits: digits });
 /** How many of those who saw us in the results came. */
 const rate = ({ clicks, impressions }: SeoNumbers) =>
-  impressions > 0 ? `${number((100 * clicks) / impressions, 1)} %` : "–";
+  percent(clicks, impressions);
 const position = ({ position: value, impressions }: SeoNumbers) =>
   impressions > 0 ? number(value, 1) : "–";
 
@@ -36,28 +33,6 @@ const MEASURES: [string, (numbers: SeoNumbers) => string][] = [
   ["Míra prokliku", rate],
   ["Průměrná pozice", position],
 ];
-
-function Totals({ totals }: { totals: SeoTotals }) {
-  return (
-    <div className="space-y-2">
-      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {MEASURES.map(([name, show]) => (
-          <Card className="gap-1 p-4 sm:p-4" key={name}>
-            <dt className="text-muted-foreground text-sm">{name}</dt>
-            <dd className="font-semibold text-xl">{show(totals.now)}</dd>
-            <dd className="text-muted-foreground text-sm">
-              předtím {show(totals.before)}
-            </dd>
-          </Card>
-        ))}
-      </dl>
-      <p className="text-muted-foreground text-sm">
-        {czechDate(totals.from)} až {czechDate(totals.to)}, srovnání s 28 dny
-        předtím. Google dokončuje čísla se zpožděním tří dnů.
-      </p>
-    </div>
-  );
-}
 
 type Shown = SeoNumbers & { name: string; path?: string };
 
@@ -109,6 +84,72 @@ function ShownTable({
 
 const byPath = (rows: (SeoNumbers & { path: string })[]): Shown[] =>
   rows.map((row) => ({ ...row, name: row.path }));
+
+/** From this share on the groups say something about all the adverts. */
+const ENOUGH_CHECKED = 0.8;
+
+function JobGroups() {
+  const query = useQuery({
+    queryKey: ["admin", "seo", "jobs"],
+    queryFn: getSeoJobGroups,
+  });
+  const groups = query.data ?? [];
+  const ofKind = (kind: string) => groups.filter((row) => row.kind === kind);
+  const all = ofKind("source");
+  const sum = (key: "pages" | "checked") =>
+    all.reduce((total, row) => total + row[key], 0);
+  return (
+    <section className="space-y-3">
+      <h3 className="font-semibold text-lg">
+        Které nabídky mají v Googlu smysl
+      </h3>
+      <ListState empty={query.isSuccess && groups.length === 0} query={query} />
+      {groups.length > 0 && (
+        <>
+          <p className="text-sm">
+            Ověřeno {number(sum("checked"))} z {number(sum("pages"))} nabídek.{" "}
+            {sum("checked") < ENOUGH_CHECKED * sum("pages") &&
+              "To na rozhodnutí o mapě webu ještě nestačí. "}
+            Procenta jsou z ověřených, kliknutí za 28 dní.
+          </p>
+          {Object.entries(JOB_KINDS).map(([kind, title]) => (
+            <AdminTable
+              head={[
+                title,
+                "Nabídek",
+                "V Googlu",
+                "Zobrazeno",
+                "S kliknutím",
+                "Kliknutí",
+              ]}
+              key={kind}
+              label={title}
+            >
+              {ofKind(kind).map((row) => (
+                <AdminRow key={row.name}>
+                  <AdminCell label={title}>
+                    {JOB_GROUPS[row.name] ?? row.name}
+                  </AdminCell>
+                  <AdminCell label="Nabídek">{number(row.pages)}</AdminCell>
+                  <AdminCell label="V Googlu">
+                    {number(row.indexed)}
+                    {row.checked > 0 &&
+                      ` (${number((100 * row.indexed) / row.checked)} %)`}
+                  </AdminCell>
+                  <AdminCell label="Zobrazeno">{number(row.shown)}</AdminCell>
+                  <AdminCell label="S kliknutím">
+                    {number(row.clicked)}
+                  </AdminCell>
+                  <AdminCell label="Kliknutí">{number(row.clicks)}</AdminCell>
+                </AdminRow>
+              ))}
+            </AdminTable>
+          ))}
+        </>
+      )}
+    </section>
+  );
+}
 
 function Summary() {
   const query = useQuery({
@@ -165,10 +206,11 @@ function Summary() {
               </ul>
             </section>
           )}
+          <JobGroups />
           <ShownTable
             first="Stránka"
             rows={byPath(summary.passed)}
-            title="Lidé je vidí, ale neotevřou"
+            title="Lidé stránky vidí, ale neotevřou"
           />
           <ShownTable
             first="Stránka"
@@ -186,17 +228,18 @@ function Summary() {
   );
 }
 
-/** What Google knows about our pages, or that nothing has come from it yet. */
+/** What Google knows about our pages. Nothing until the first run that went well. */
 export function SeoSearch({ runs }: { runs: SeoState["runs"] }) {
   if (!(runs.search.good || runs.index.good)) {
-    return <EmptyState icon={Unplug} title={NOT_CONNECTED.search} />;
+    return null;
   }
   // Saved by scripts/seo/search-console.ts; the database says only that it is JSON.
   const totals = runs.search.good?.totals as SeoTotals | undefined;
   return (
-    <div className="space-y-6">
-      {totals && <Totals totals={totals} />}
+    <section className="space-y-6">
+      <h2 className="font-semibold text-xl">Jak nás Google ukazuje</h2>
+      {totals && <SeoTotalCards measures={MEASURES} totals={totals} />}
       <Summary />
-    </div>
+    </section>
   );
 }

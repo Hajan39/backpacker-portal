@@ -23,6 +23,7 @@ const answers: Record<string, unknown> = {
       messages: 12,
       feedback: 0,
       payments: 0,
+      seo: 4,
     },
     members: { total: 1204, week: 8, active: 310, blocked: 3, admins: 2 },
     newsletter: 41,
@@ -539,6 +540,7 @@ test("the overview starts with what waits and leads there", async ({ page }) => 
     "Nahlášení k vyřízení2",
     "Nové zprávy z webu12",
     "Recenze firem ke schválení1",
+    "Naléhavé ve vyhledávačích4",
   ]);
   await expect(page.getByTestId("waiting-feedback")).toHaveText("0");
   await main.getByRole("link", { name: "3", exact: true }).click();
@@ -564,7 +566,7 @@ test("the pages are in sectors, with what waits next to them", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(work).toBeHidden();
   await nav.getByText("Administrace").click();
-  await expect(nav.getByText("15", { exact: true })).toBeVisible();
+  await expect(nav.getByText("19", { exact: true })).toBeVisible();
   await work.getByRole("link", { name: "Zprávy z webu 12" }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: "Zprávy z webu" })

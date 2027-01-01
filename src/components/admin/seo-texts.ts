@@ -78,8 +78,8 @@ export const RULES: Record<string, Advice> = {
   },
   title_long: {
     title: "Dlouhý titulek",
-    why: "Google dlouhé titulky zkracuje. Jestli to ubírá kliknutí, ukáže až Search Console.",
-    todo: "Zatím neměňte. Vraťte se k tomu, až budou čísla o kliknutích.",
+    why: "Google dlouhé titulky zkracuje. Samo o sobě to kliknutí ubírat nemusí.",
+    todo: "Měňte jen stránky, které jsou i v nálezu Lidé stránky vidí, ale neotevřou.",
   },
   description_same: {
     title: "Více stránek má stejný popis",
@@ -94,12 +94,57 @@ export const RULES: Record<string, Advice> = {
   few_words: {
     title: "Málo textu",
     why: "Stránka má méně než 100 slov. Google takové stránky někdy nezařadí.",
-    todo: "Počkejte na data ze Search Console. Teprve pak rozhodněte, co s nimi.",
+    todo: "Podívejte se ve Vyhledávání do skupin podle délky, jestli krátké stránky Google opravdu vynechává.",
   },
   job_without_markup: {
     title: "Nabídka bez značek pro Google vyhledávání práce",
     why: "Zdroj posílá jen začátek textu a neúplnou nabídku záměrně neoznačujeme.",
-    todo: "Není co opravovat. Search Console ukáže, jestli tyto stránky někoho přivádějí.",
+    todo: "Není co opravovat. Jestli tyto stránky někoho přivádějí, ukazuje Vyhledávání.",
+  },
+  not_in_google: {
+    title: "Google stránky nemá",
+    why: "Přečetl je a nezařadil, nebo je ještě nečetl. Ve výsledcích se neukážou.",
+    todo: "Důvody jsou ve Vyhledávání. U vlastních stránek přidejte odkazy a obsah, u nabídek porovnejte skupiny a teprve pak rozhodněte o mapě webu.",
+  },
+  passed_by: {
+    title: "Lidé stránky vidí, ale neotevřou",
+    why: "Kliknutí je výrazně méně než u našich ostatních stránek na podobné pozici.",
+    todo: "Přepište titulek a popis, aby odpovídal tomu, co lidé hledají. U nabídek práce upravte šablonu, ne jednotlivé texty.",
+  },
+  near_top: {
+    title: "Stránky kousek od prvních míst",
+    why: "Jsou na 4. až 20. místě a lidé je hledají. Posun nahoru tu přinese nejvíc.",
+    todo: "Začněte první v seznamu: doplňte, co na ní chybí, a odkažte na ni z příbuzných stránek.",
+  },
+  fell: {
+    title: "Stránky ztratily návštěvy",
+    why: "Proti předchozím 28 dnům je pokles větší, než jaký dělá náhoda.",
+    todo: "Podívejte se na změny na stránkách a na pozici. Může to být i sezona.",
+  },
+  site_fell: {
+    title: "Návštěvy z Googlu klesly na celém webu",
+    why: "Proti předchozím 28 dnům ubyla aspoň pětina kliknutí.",
+    todo: "Zkontrolujte nálezy P0 a P1 a nedávné změny. Pokud nic nenajdete, porovnejte se stejným obdobím loni.",
+  },
+  leaves: {
+    title: "Lidé přijdou a nic dalšího neudělají",
+    why: "Registrací a odpovědí je výrazně méně než u našich ostatních stránek stejného druhu.",
+    todo: "Otevřete stránku a zkontrolujte, jestli je na ní vidět, co může člověk udělat dál.",
+  },
+  sign_ups_fell: {
+    title: "Ubylo registrací z vyhledávání",
+    why: "Proti předchozím 28 dnům je pokles větší, než jaký dělá náhoda.",
+    todo: "Zkuste se sami zaregistrovat. Pak porovnejte, jestli neklesly i návštěvy.",
+  },
+  slow: {
+    title: "Stránky se návštěvníkům otevírají pomalu",
+    why: "Nejméně čtvrtina skutečných návštěv čeká déle, než Google považuje za dobré.",
+    todo: "Začněte první v seznamu. Nejčastěji pomůže menší první obrázek a méně kódu při otevření.",
+  },
+  slow_in_test: {
+    title: "Stránky jsou pomalé v testu Googlu",
+    why: "Test napodobuje slabší telefon. O skutečných návštěvnících nic neříká, těch má Google zatím málo.",
+    todo: "Otevřete stránku v PageSpeed Insights a podívejte se, co ji zdržuje. Spěchat není kam.",
   },
 };
 export const ruleTexts = (rule: string): Advice =>
@@ -128,6 +173,27 @@ const GOOGLE_PROBLEMS: [RegExp, string][] = [
   ],
   [/^index_(401|403)$/, "Účet úlohy se nesmí ptát na stav stránek."],
   [/_429$/, "Google na dnešek vyčerpal náš limit. Příště to zkusí znovu."],
+  [
+    /^analytics_(401|403|property_missing)$/,
+    "Účet úlohy nemá přístup k našim datům v Google Analytics.",
+  ],
+  [
+    /^analytics_property_unclear$/,
+    "Účet úlohy vidí víc služeb Google Analytics. Má vidět jen naši.",
+  ],
+  [
+    /^analytics_empty$/,
+    "Google Analytics nemá žádné návštěvy. Měření na webu nejspíš nefunguje.",
+  ],
+  [
+    /^speed_403$/,
+    "V projektu Google není zapnutá služba PageSpeed Insights. Spusťte znovu nastavení podle docs/seo.md.",
+  ],
+  [/^speed_empty$/, "Google nedokázal otestovat většinu stránek."],
+  [
+    /^speed_no_pages$/,
+    "Není co měřit, nejdřív musí proběhnout kontrola vlastních stránek.",
+  ],
   [/^search_empty$/, "Search Console nevrátila žádná data."],
   [/_(timeout|5\d\d)$/, "Google neodpovídal."],
 ];
@@ -144,6 +210,37 @@ export const FIELDS: Record<string, string> = {
   canonical: "Hlavní adresa",
   indexable: "Povolení pro vyhledávače",
   status: "Odpověď serveru",
+};
+
+/** Groups of adverts from the function seo_job_groups. */
+export const JOB_KINDS: Record<string, string> = {
+  source: "Podle zdroje",
+  age: "Podle stáří",
+  words: "Podle délky textu",
+  marks: "Podle značek pro Google vyhledávání práce",
+};
+export const JOB_GROUPS: Record<string, string> = {
+  member: "Od členů",
+  adzuna: "Adzuna",
+  remoteok: "Remote OK",
+  month: "Do 30 dnů",
+  quarter: "30 až 90 dnů",
+  older: "Starší než 90 dnů",
+  few: "Méně než 100 slov",
+  some: "100 až 299 slov",
+  many: "300 slov a více",
+  yes: "Má značky",
+  no: "Nemá značky",
+  unknown: "Mezitím skončily",
+};
+
+/** What a change brought, from the function seo_change_effects. */
+export const CHANGE_STATES: Record<string, string> = {
+  up: "Pomohla",
+  down: "Uškodila",
+  same: "Beze změny",
+  little: "Málo dat",
+  no_before: "Chybí data z doby před změnou",
 };
 
 /** Google answers in English. What is not here is shown as it came. */

@@ -175,6 +175,9 @@ previous app version.
 | daily 04:00 | Delete expired and stale imported jobs, remind about rentals and expire unanswered requests | `cleanup-jobs.yml` |
 | Sundays 12:20 | Look for what hurts our pages in search engines, see [docs/seo.md](docs/seo.md) | `seo-check.yml` |
 | Sundays 14:40 | Read visits and the state of our pages from Search Console, once it is set up | `seo-search.yml` |
+| Sundays 15:50 | Read what visitors from search engines do, from Google Analytics, once it is set up | `seo-analytics.yml` |
+| Sundays 16:50 | Measure how fast a few of our pages open, once it is set up | `seo-speed.yml` |
+| Sundays 18:20 | Tell administrators what search engines need; the e-mail goes out with the next notifications | `seo-report.yml` |
 | Sunday 02:17 | Schema backup | `db-backup.yml` |
 | Daily 01:41 | Encrypted backup of data and files, when set up | `data-backup.yml` |
 | Monthly, 1st 04:23 | Restore drill with made-up data | `backup-drill.yml` |

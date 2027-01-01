@@ -165,6 +165,24 @@ describe("api/notify", () => {
     expect(mail.subject).toBe("New jobs for “Farm work”: 3");
   });
 
+  it("tells administrators what the week brought, without what is not known", async () => {
+    const report = {
+      ...item,
+      kind: "seo_report",
+      language: "cs",
+      link: "/admin/seo",
+      params: { total: 3, urgent: 1, fresh: 2, clicks: 12, clicks_before: 7 },
+    };
+    serve([report]);
+    await cron();
+    const [mail] = JSON.parse(calls("api.resend.com")[0][1].body);
+    expect(mail.subject).toBe("Vyhledávače za tento týden, k řešení: 3");
+    expect(mail.html).toContain("Naléhavé: 1");
+    expect(mail.html).toContain("Kliknutí z Googlu za 28 dní: 12, předtím 7");
+    expect(mail.html).not.toContain("Registrace");
+    expect(mail.html).toContain("/admin/seo");
+  });
+
   it("says how many free days an invitation brought", async () => {
     const reward = { ...item, kind: "invite_reward", language: "en" };
     serve([{ ...reward, params: { days: 7 }, link: "/me/invite" }]);

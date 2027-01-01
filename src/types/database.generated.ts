@@ -3490,6 +3490,71 @@ export type Database = {
         };
         Relationships: [];
       };
+      seo_speed: {
+        Row: {
+          measured_at: string;
+          path: string;
+          real_answer_ms: number | null;
+          real_shift: number | null;
+          real_shown_ms: number | null;
+          section: string;
+          test_blocked_ms: number;
+          test_score: number;
+          test_shift: number;
+          test_shown_ms: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          measured_at: string;
+          path: string;
+          real_answer_ms?: number | null;
+          real_shift?: number | null;
+          real_shown_ms?: number | null;
+          section: string;
+          test_blocked_ms: number;
+          test_score: number;
+          test_shift: number;
+          test_shown_ms: number;
+        };
+        Update: {
+          measured_at?: string;
+          path?: string;
+          real_answer_ms?: number | null;
+          real_shift?: number | null;
+          real_shown_ms?: number | null;
+          section?: string;
+          test_blocked_ms?: number;
+          test_score?: number;
+          test_shift?: number;
+          test_shown_ms?: number;
+        };
+        Relationships: [];
+      };
+      seo_visit_days: {
+        Row: {
+          answers: number;
+          day: string;
+          path: string;
+          sign_ups: number;
+          visits: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          answers: number;
+          day: string;
+          path: string;
+          sign_ups: number;
+          visits: number;
+        };
+        Update: {
+          answers?: number;
+          day?: string;
+          path?: string;
+          sign_ups?: number;
+          visits?: number;
+        };
+        Relationships: [];
+      };
       stay_offers: {
         Row: {
           available_from: string | null;
@@ -4952,6 +5017,10 @@ export type Database = {
       };
       employer_name_key: { Args: { value: string }; Returns: string };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
+      find_seo_chances: {
+        Args: { p_source: string; p_started: string };
+        Returns: undefined;
+      };
       get_applicant_contacts: {
         Args: { p_job_id: string };
         Returns: {
@@ -5529,6 +5598,20 @@ export type Database = {
         };
         Returns: undefined;
       };
+      save_seo_speed: {
+        Args: { p_pages: Json; p_started: string; p_totals: Json };
+        Returns: undefined;
+      };
+      save_seo_visits: {
+        Args: {
+          p_days: Json;
+          p_from: string;
+          p_started: string;
+          p_to: string;
+          p_totals: Json;
+        };
+        Returns: undefined;
+      };
       search_users: {
         Args: { result_limit?: number; search_term: string };
         Returns: {
@@ -5559,8 +5642,73 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      seo_change_effects: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          clicks_after: number;
+          clicks_before: number;
+          field: string;
+          impressions_after: number;
+          impressions_before: number;
+          known_on: string;
+          pages: number;
+          rest_after: number;
+          rest_before: number;
+          seen_on: string;
+          sign_ups_after: number;
+          sign_ups_before: number;
+          state: string;
+        }[];
+      };
+      seo_job_groups: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          checked: number;
+          clicked: number;
+          clicks: number;
+          impressions: number;
+          indexed: number;
+          kind: string;
+          name: string;
+          pages: number;
+          shown: number;
+        }[];
+      };
+      seo_page_numbers: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          clicks: number;
+          clicks_before: number;
+          expected: number;
+          fell: boolean;
+          impressions: number;
+          passed: boolean;
+          path: string;
+          position: number;
+          section: string;
+        }[];
+      };
       seo_paths_to_inspect: { Args: { p_most: number }; Returns: string[] };
+      seo_paths_to_measure: {
+        Args: Record<PropertyKey, never>;
+        Returns: string[];
+      };
       seo_search_summary: { Args: Record<PropertyKey, never>; Returns: Json };
+      seo_visit_numbers: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          answers: number;
+          expected: number;
+          passed: boolean;
+          path: string;
+          section: string;
+          sign_ups: number;
+          sign_ups_before: number;
+          steps: number;
+          visits: number;
+          visits_before: number;
+        }[];
+      };
       set_plan_member: {
         Args: { p_plan: string; p_role: string; p_user: string };
         Returns: undefined;
@@ -5632,6 +5780,10 @@ export type Database = {
         }[];
       };
       stop_notification_emails: { Args: { p_token: string }; Returns: boolean };
+      store_seo_findings: {
+        Args: { p_findings: Json; p_source: string; p_started: string };
+        Returns: undefined;
+      };
       story_ratings: {
         Args: { p_logs: string[] };
         Returns: {
@@ -5643,6 +5795,10 @@ export type Database = {
       subscribe_newsletter: {
         Args: { p_email: string; p_filters?: Json; p_source?: string };
         Returns: string;
+      };
+      tell_admins_about_seo: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
       };
       town_key: { Args: { p_town: string }; Returns: string };
       use_promotion_credit: {

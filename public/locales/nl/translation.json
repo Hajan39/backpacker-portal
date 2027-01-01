@@ -1681,6 +1681,7 @@
     "report_resolved": "We hebben je melding afgehandeld. Bedankt.",
     "report_dismissed": "We hebben je melding bekeken en het is niet in strijd met de regels. Ben je het er niet mee eens? Schrijf ons.",
     "post_waiting": "Een bericht wacht op goedkeuring",
+    "seo_report": "Zoekmachines deze week, op te lossen: {{total}}",
     "content_approved": "{{title}} is goedgekeurd en staat op de site",
     "content_returned": "We hebben {{title}} nog niet geplaatst. Reden: {{reason}}"
   },
