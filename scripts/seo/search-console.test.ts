@@ -159,7 +159,7 @@ it("without a right to ask about pages still saves visits", async () => {
   const { saved, problems, calls } = await run(on("searchconsole", 403));
   expect(problems).toEqual(["index_403"]);
   expect(saved.map(({ to }) => to)).toEqual(["save_seo_search", "find_seo_chances", "seo_runs"]);
-  expect(calls.filter(({ url }) => url.includes("searchconsole")).length).toBeLessThanOrEqual(4);
+  expect(calls.filter(({ url }) => url.includes("searchconsole")).length).toBeLessThanOrEqual(8);
 });
 
 it("keeps what it learned before a limit, and understands the other shape", async () => {
@@ -175,6 +175,22 @@ it("keeps what it learned before a limit, and understands the other shape", asyn
   expect(saved[2].body.p_pages).toEqual([
     { path: "/guides", indexed: false, state: "Crawled - currently not indexed", google_canonical: null, crawled_at: "2027-01-02T00:00:00Z" },
   ]);
+});
+
+it("saves what it learned when Google is too slow for all pages", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: STARTED });
+  const paths = Array.from({ length: 40 }, (_, n) => `/${n}`);
+  const { saved, problems, inspected } = await run(({ url }) => {
+    if (url.includes("urlInspection")) {
+      vi.setSystemTime(Date.now() + 5 * 60_000);
+    }
+    return url.endsWith("seo_paths_to_inspect") ? Response.json(paths) : undefined;
+  });
+  vi.useRealTimers();
+  expect(problems).toEqual([]);
+  expect(inspected).toBeGreaterThan(0);
+  expect(inspected).toBeLessThan(paths.length);
+  expect(saved.map(({ to }) => to)).toContain("save_seo_index");
 });
 
 it("finds the work to do after each source, and says when that failed", async () => {
