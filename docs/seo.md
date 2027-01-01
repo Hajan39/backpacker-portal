@@ -43,50 +43,62 @@ leaves out rare searches by itself.
 
 No key is stored anywhere. GitHub vouches for the workflow, and Google lends it the
 rights of one service account for an hour. Google believes only `seo-search.yml` on
-`main` of this repository. The account has no role in Google Cloud, only a place as a
-reader in Search Console. Another service gets its own pool, account and workflow.
+`main` of this repository. The account has no role in Google Cloud, only its place in
+Search Console. Another service gets its own pool, account and workflow.
 
 Set it up once, as an owner of the property in Search Console:
 
-1. Open <https://shell.cloud.google.com> and paste:
+1. Open <https://shell.cloud.google.com> and paste. It may run again and goes on where
+   it stopped:
 
 ```bash
-PROJECT="bpp-seo-$RANDOM$RANDOM"
+(
+set -e
+export CLOUDSDK_CORE_DISABLE_PROMPTS=1
+REPO=950071826
 WORKFLOW="Hajan39/backpacker-portal/.github/workflows/seo-search.yml@refs/heads/main"
-gcloud projects create "$PROJECT" --name="Backpacker SEO" &&
-gcloud config set project "$PROJECT" &&
-gcloud services enable iam.googleapis.com iamcredentials.googleapis.com \
-  sts.googleapis.com searchconsole.googleapis.com &&
-gcloud iam service-accounts create search-console --display-name="Search Console, read only" &&
-gcloud iam workload-identity-pools create search-console --location=global &&
-gcloud iam workload-identity-pools providers create-oidc github \
-  --location=global --workload-identity-pool=search-console \
-  --issuer-uri="https://token.actions.githubusercontent.com" \
-  --attribute-mapping="google.subject=assertion.sub,attribute.repository_id=assertion.repository_id,attribute.workflow_ref=assertion.workflow_ref" \
-  --attribute-condition="assertion.repository_id == '950071826' && assertion.workflow_ref == '$WORKFLOW'" &&
-POOL="projects/$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')/locations/global/workloadIdentityPools/search-console" &&
-ACCOUNT="search-console@$PROJECT.iam.gserviceaccount.com" &&
-gcloud iam service-accounts add-iam-policy-binding "$ACCOUNT" \
-  --role=roles/iam.workloadIdentityUser \
-  --member="principalSet://iam.googleapis.com/$POOL/attribute.repository_id/950071826" &&
-printf '\nGOOGLE_SEARCH_PROVIDER = %s\nGOOGLE_SEARCH_ACCOUNT  = %s\n' "$POOL/providers/github" "$ACCOUNT"
+P=$(gcloud projects list --filter="projectId:bpp-seo-*" --sort-by=createTime --limit=1 --format="value(projectId)")
+if [ -z "$P" ]; then
+  P="bpp-seo-$RANDOM$RANDOM"
+  gcloud projects create "$P" --name="Backpacker SEO"
+fi
+export CLOUDSDK_CORE_PROJECT="$P"
+ACCOUNT="search-console@$P.iam.gserviceaccount.com"
+IN="--location=global --workload-identity-pool=search-console"
+gcloud services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com searchconsole.googleapis.com
+gcloud iam service-accounts describe "$ACCOUNT" >/dev/null 2>&1 ||
+  gcloud iam service-accounts create search-console --display-name="Search Console, read only"
+gcloud iam workload-identity-pools describe search-console --location=global >/dev/null 2>&1 ||
+  gcloud iam workload-identity-pools create search-console --location=global
+gcloud iam workload-identity-pools providers describe github $IN >/dev/null 2>&1 ||
+  gcloud iam workload-identity-pools providers create-oidc github $IN \
+    --issuer-uri="https://token.actions.githubusercontent.com" \
+    --attribute-mapping="google.subject=assertion.sub,attribute.repository_id=assertion.repository_id,attribute.workflow_ref=assertion.workflow_ref" \
+    --attribute-condition="assertion.repository_id == '$REPO' && assertion.workflow_ref == '$WORKFLOW'"
+POOL="projects/$(gcloud projects describe "$P" --format="value(projectNumber)")/locations/global/workloadIdentityPools/search-console"
+gcloud iam service-accounts add-iam-policy-binding "$ACCOUNT" --role=roles/iam.workloadIdentityUser \
+  --member="principalSet://iam.googleapis.com/$POOL/attribute.repository_id/$REPO" >/dev/null
+printf '\nHOTOVO\nGOOGLE_SEARCH_PROVIDER = %s\nGOOGLE_SEARCH_ACCOUNT  = %s\n' "$POOL/providers/github" "$ACCOUNT"
+)
 ```
 
 2. In GitHub, Settings → Secrets and variables → Actions → **Variables**, add both
    values it prints. They are names, not secrets.
-3. In Search Console, Settings → Users and permissions → Add user: the address of the
-   account, permission **Restricted**. If the run then says `index_403`, change it to
-   Full; the scope of the token still allows reading only.
+3. Google has refused new service accounts under "Add user" since April 2026 ("email
+   not found"), so the account proves itself. Run `scripts/seo/verify-site.sh` in Cloud
+   Shell and add the TXT record it prints to the DNS of the domain. The record has to
+   stay, also when the DNS moves. This makes the account an owner in Search Console, but
+   the workflow asks Google for reading only.
 4. Run Actions → SEO search. New rights may take some minutes.
 
-To end the access, remove the user in Search Console or delete the project.
+To end the access, delete the project and the TXT record.
 
 | Code of a problem | Look at |
 | --- | --- |
 | `google_identity_…` | The condition of the provider, `GOOGLE_SEARCH_PROVIDER` |
 | `google_account_…` | `GOOGLE_SEARCH_ACCOUNT` and the role on the account |
-| `search_403`, `search_site_missing` | The user in Search Console, the enabled API |
-| `index_403` | The permission of the user |
+| `search_403`, `search_site_missing` | The TXT record in DNS, the enabled API |
+| `index_403` | The permission of the account in Search Console |
 | `…_429` | Nothing, the next run goes on |
 
 ## Areas and priorities
