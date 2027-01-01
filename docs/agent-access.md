@@ -33,7 +33,7 @@ security applies as it does to the website. The service key is not used.
 | Whole server | on | `MCP_DISABLED=1` answers 503 |
 
 Over a limit the answer is HTTP 429 with `Retry-After` and
-`error.data.reason = "rate_limited"`. Variables are set in Vercel and need a
+`error.data.reason = "rate_limited"`. Variables are set in hPanel and need a
 redeploy. The same question within a minute is answered from memory.
 
 Assistants that run in somebody's cloud share addresses between their users,
@@ -41,13 +41,13 @@ which is why searches are allowed more often than one person would need.
 
 **Known limit:** counters live in the memory of one server instance. A flood
 spread over many instances or addresses is only slowed down. Stopping it needs
-a rule in Vercel Firewall, or `MCP_DISABLED=1` for the time being.
+a rule at the host, or `MCP_DISABLED=1` for the time being.
 
 ## What is written down
 
-One line per tool call in the Vercel log: tool, status (`ok`, `refused`,
+One line per tool call in the log of the server: tool, status (`ok`, `refused`,
 `limited`, `failed`), milliseconds and size. No address, no question, nothing
-that was returned. The log is kept as long as the Vercel plan keeps it. Many
+that was returned. The log is kept as long as Hostinger keeps it. Many
 `limited` lines mean abuse or a limit that is too low.
 
 ## Fair use

@@ -58,7 +58,7 @@ it("keeps a question without an answer out of the index", () => {
 
 it("keeps the form away from the renderer", () => {
   const sources = (
-    JSON.parse(readFileSync("vercel.json", "utf8")) as {
+    JSON.parse(readFileSync("routes.json", "utf8")) as {
       rewrites: { source: string }[];
     }
   ).rewrites.map(({ source }) => source);

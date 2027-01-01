@@ -1,5 +1,5 @@
 /**
- * All outgoing e-mail of the edge functions, through Resend.
+ * All outgoing e-mail of the functions, through Resend.
  * (Sign-in e-mails are sent by Supabase, with its own SMTP settings.)
  */
 const RESEND_API = "https://api.resend.com";
@@ -131,7 +131,7 @@ async function sendBatch(mails: Mail[]): Promise<boolean[]> {
   }
 }
 
-/** Only until RESEND_API_KEY is set in Vercel; then delete it. */
+/** Only until RESEND_API_KEY is set on the host; then delete it. */
 async function sendWithBrevo(mail: Mail): Promise<boolean> {
   const response = await fetch(BREVO_URL, {
     method: "POST",

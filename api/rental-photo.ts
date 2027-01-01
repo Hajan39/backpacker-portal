@@ -9,10 +9,10 @@ import { tokenOf, UUID_RE } from "./_member.js";
  * what is stored is a JPEG made by this function, without the place, the camera
  * or anything else that was hidden in the original.
  *
- * Runs on Node, unlike its neighbours: the image library is native.
+ * The image library is native, so this needs Node.
  */
 
-// Vercel refuses bodies over 4.5 MB; the site sends a few hundred kB.
+// The server refuses bodies over 4.5 MB; the site sends a few hundred kB.
 const MAX_BYTES = 4_000_000;
 const MAX_PIXELS = 50_000_000;
 const MAX_SIDE = 2000;

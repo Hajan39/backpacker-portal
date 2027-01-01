@@ -1,10 +1,10 @@
 /**
- * Edge function that serves detail pages (jobs/listings/travel) with
+ * Serves detail pages (jobs/listings/travel) with
  * entity-specific meta tags injected into the SPA shell, so crawlers and
  * social-share bots get correct titles/descriptions/previews. Humans still
  * receive the same shell and the app hydrates normally.
  *
- * Wired via vercel.json rewrites: /marketplace/jobs/:id → /api/render?type=job&id=:id
+ * Wired via routes.json rewrites: /marketplace/jobs/:id → /api/render?type=job&id=:id
  *
  * The lists of jobs and of things for sale (?list=jobs) come from here too, with
  * the newest adverts as text and links for those who do not run JavaScript.
@@ -23,10 +23,6 @@ import {
   injectMeta,
   TYPE_CONFIG,
 } from "./_seo.js";
-
-export const config = {
-  runtime: "edge",
-};
 
 const CACHE_HEADER = "public, s-maxage=3600, stale-while-revalidate=86400";
 // Members can make these private or delete them at any moment, and a review

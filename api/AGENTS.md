@@ -1,14 +1,12 @@
-# api: functions on Vercel
+# api: functions of the server
 
-- **There are 12 functions and the plan allows no more.** Files starting with `_`
-  are shared code and do not count. New behaviour goes into an existing function;
-  `/api/boost` is a rewrite to `api/newsletter.ts` with the code in
-  `api/_boost.ts`.
-- All run on the edge runtime except `api/rental-photo.ts`, which needs Node. Use
-  `fetch` and web APIs.
+- A file is a function with its own address, listed in `server/site.ts`. Files
+  starting with `_` are shared code. Several addresses lead to one function through a
+  rewrite: `/api/boost` is `api/newsletter.ts` with the code in `api/_boost.ts`.
+- A function takes a `Request` and returns a `Response`. Use `fetch` and web APIs.
 - Imports are relative and end in `.js`, also for TypeScript files. Do not import
   from `src/`, except types.
-- A public address is a rewrite in `vercel.json`.
+- A public address is a rewrite in `routes.json`.
 - The service role key passes row level security. Find out who is asking with
   `memberOf` from `api/_member.ts` and check ownership before every read or write.
   No other file reads the token of a caller. `signedIn` lets a blocked account

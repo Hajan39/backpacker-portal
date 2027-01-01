@@ -8,7 +8,7 @@ export const SITE_NAME = "Backpacker Portal";
 
 // Without the street and the phone: by decision of the owner they are only on
 // /info/contact#operator. Same facts as src/settings/contact-config.ts; tests/unit/agents.test.ts
-// compares them (edge functions cannot import from src).
+// compares them (functions do not import from src).
 export const OPERATOR = {
   name: "BackpackerPortal",
   legalName: "Jan Hanč",

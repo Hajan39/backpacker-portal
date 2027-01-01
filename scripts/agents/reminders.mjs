@@ -13,7 +13,7 @@ const RULES = [
   {
     topic: "route",
     file: /(^|\/)src\/routes\//,
-    text: "Route: a new address needs a rewrite in vercel.json. Check: npx vitest run tests/unit/agents.test.ts",
+    text: "Route: a new address needs a rewrite in routes.json. Check: npx vitest run tests/unit/agents.test.ts",
   },
   {
     topic: "api",

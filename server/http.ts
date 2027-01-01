@@ -9,7 +9,7 @@ import { brotliCompress, constants, gzip } from "node:zlib";
 const brotli = promisify(brotliCompress);
 const zip = promisify(gzip);
 
-/** The same limit as on Vercel. */
+/** More than any form of the site sends. */
 const MAX_BODY = 4.5 * 1024 * 1024;
 const MIN_COMPRESSED = 1024;
 const TIMEOUT_MS = 60_000;

@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { globSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import vercel from "../../vercel.json";
+import rules from "../../routes.json";
 import { filesIn } from "../../server/files.ts";
 import { callerOf, originOf, serve } from "../../server/http.ts";
 import { pageCache } from "../../server/page-cache.ts";
@@ -20,7 +20,7 @@ const rewritten = (path: string) => {
   return url && url.pathname + url.search;
 };
 
-describe("rules of vercel.json", () => {
+describe("rules of routes.json", () => {
   it("fill in values and keep what the visitor asked for", () => {
     expect(rewritten("/marketplace/jobs/7")).toBe("/api/render?type=job&id=7");
     expect(rewritten("/cs/guides/van")).toBe("/api/guides?lang=cs&slug=van");
@@ -63,7 +63,7 @@ describe("rules of vercel.json", () => {
 
   it("set every header, a later rule over an earlier one", () => {
     const every = Object.fromEntries(
-      vercel.headers[0].headers.map(({ key, value }) => [key.toLowerCase(), value])
+      rules.headers[0].headers.map(({ key, value }) => [key.toLowerCase(), value])
     );
     expect(Object.fromEntries(headersFor("/faq"))).toEqual(every);
     expect(headersFor("/assets/x.js").get("cache-control")).toContain("immutable");
@@ -87,14 +87,14 @@ describe("rules of vercel.json", () => {
   });
 });
 
-it("every function of Vercel is there, and every rewrite leads somewhere", () => {
+it("every function in api/ is there, and every rewrite leads somewhere", () => {
   const files = globSync("api/*.ts")
     .map((file) => file.replaceAll("\\", "/").replace(/^api\/|\.ts$/g, ""))
     .filter((name) => !name.startsWith("_"));
   expect(Object.keys(functions).sort()).toEqual(
     files.map((name) => `/api/${name}`).sort()
   );
-  const lost = vercel.rewrites
+  const lost = rules.rewrites
     .map(({ destination }) => destination.split("?")[0])
     .filter((path) => !(path.endsWith(".html") || functions[path]));
   expect(lost).toEqual([]);

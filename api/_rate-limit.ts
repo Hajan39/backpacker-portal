@@ -1,4 +1,4 @@
-// Simple in-memory sliding window rate limiter for Edge Functions
+// Simple in-memory sliding window rate limiter for the functions
 // Note: state resets on cold starts / across instances — good enough for burst protection
 
 type RateLimitEntry = { count: number; resetAt: number };

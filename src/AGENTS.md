@@ -6,7 +6,7 @@
   `components/<feature>/`, calls to the backend in `services/<feature>/`.
 - A route that needs a member has `beforeLoad: requireAuth`. A feature that can be
   switched off has `requireFeature`, see `src/settings/features.ts`.
-- A new route also needs a rewrite in `vercel.json`, or a direct visit gets 404.
+- A new route also needs a rewrite in `routes.json`, or a direct visit gets 404.
   `tests/unit/agents.test.ts` checks it. The router writes `src/routeTree.gen.ts`
   during `npm run dev` or `npm run build`; commit the result.
 

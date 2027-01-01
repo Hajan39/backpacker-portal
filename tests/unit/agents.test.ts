@@ -8,16 +8,16 @@ import {
   siteJsonLd,
 } from "../../api/_site.ts";
 import mcp from "../../api/mcp.ts";
-import middleware from "../../middleware.ts";
+import { homeAsMarkdown } from "../../server/home-markdown.ts";
 import { CONTACT_CONFIG } from "../../src/settings/contact-config.ts";
 
-const vercel = JSON.parse(readFileSync("vercel.json", "utf8")) as {
+const rules = JSON.parse(readFileSync("routes.json", "utf8")) as {
   rewrites: { source: string; destination: string }[];
 };
 
-/** The first rewrite that matches, as Vercel picks it. */
+/** The first rewrite that matches, as the server picks it. */
 function destination(path: string): string | undefined {
-  return vercel.rewrites.find(({ source }) => {
+  return rules.rewrites.find(({ source }) => {
     const pattern = source
       .replaceAll(".", "\\.")
       .replace(/:\w+(\([^)]*\))?/g, (_, group) => group ?? "[^/]+");
@@ -112,7 +112,7 @@ describe("home page", () => {
 
   it("is Markdown only for those who ask for it", async () => {
     const get = (accept: string, path = "/") =>
-      middleware(
+      homeAsMarkdown(
         new Request(`https://site.test${path}`, { headers: { accept } })
       );
     expect(get("text/html,application/xhtml+xml,*/*;q=0.8")).toBeUndefined();

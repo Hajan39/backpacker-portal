@@ -36,12 +36,12 @@ const named = async () =>
     ([, name]) => name
   );
 
-it("names every part that holds something, and Vercel serves each", async () => {
+it("names every part that holds something, and the site serves each", async () => {
   const names = await named();
   expect(names).toContain("members");
   expect(names).toContain("listings");
   expect(names).toContain("spots");
-  const { rewrites } = JSON.parse(readFileSync("vercel.json", "utf8")) as {
+  const { rewrites } = JSON.parse(readFileSync("routes.json", "utf8")) as {
     rewrites: { source: string }[];
   };
   const served = rewrites

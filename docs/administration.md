@@ -128,9 +128,9 @@ Supabase sends the e-mails for a registration, a new password, a new address and
 code to sign in from `supabase/templates`, whatever is in `/admin/emails`. With its Send Email hook
 on, it asks `/api/send-email?do=sign-in` to send them (`api/_sign-in-mail.ts`), and
 the changed words apply. The steps are in `/admin/setup`: first the secret
-`SEND_EMAIL_HOOK_SECRET` in Vercel and a new deployment, then the switch. Bot
-Protection in the Vercel Firewall may turn Supabase away, so it needs a rule that
-lets POST to `/api/send-email` pass; the signature is what protects it. When it
+`SEND_EMAIL_HOOK_SECRET` in hPanel and a new deployment, then the switch. A protection
+against bots in front of the site has to let POST to `/api/send-email` pass; the
+signature is what protects it. When it
 does not work, switch the hook off and Supabase sends them itself again.
 
 ## Hiding

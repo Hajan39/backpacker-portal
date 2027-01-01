@@ -9,7 +9,7 @@ const SHELL = `<head><title>
   content="Home"
 ><meta name="description" content="Home"></head><body></body>`;
 const rewrites: { source: string; destination: string }[] = JSON.parse(
-  readFileSync("vercel.json", "utf8")
+  readFileSync("routes.json", "utf8")
 ).rewrites;
 
 it("gives every public page its own title, preview and address", () => {
@@ -27,7 +27,7 @@ it("gives every public page its own title, preview and address", () => {
   expect(new Set(titles).size).toBe(pages.length);
 });
 
-it("sends exactly these files from vercel.json", () => {
+it("sends exactly these files from routes.json", () => {
   const sent = rewrites
     .filter(({ destination }) => destination.startsWith("/pages/"))
     .map(({ source, destination }) => [source, destination]);

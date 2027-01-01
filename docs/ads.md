@@ -21,8 +21,7 @@ and our own things, such as the book.
 
 ## Before the first one (kroky pro provozovatele)
 
-1. **Hosting.** Bezplatný tarif Vercelu nedovoluje výdělečný provoz. Reklamu
-   zveřejněte až po přechodu na Hostinger.
+1. **Hosting.** Ověřte v podmínkách svého tarifu u Hostingeru, že dovoluje reklamu.
 2. **Daně a podmínky.** Příjmy a případné DPH z provizí ze zahraničí proberte s
    účetní. Reklamní místo prodávejte na objednávku a fakturu.
 3. **Partnerský program.** Zaregistrujte se u něj sami a přečtěte pravidla: některé

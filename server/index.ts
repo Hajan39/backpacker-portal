@@ -1,6 +1,6 @@
 /**
- * The whole site as one Node server, for a host other than Vercel.
- * See docs/hosting.md. Vercel does not use this folder.
+ * The whole site as one Node server.
+ * See docs/hosting.md.
  */
 import { resolve } from "node:path";
 import { SITE } from "../api/_site.js";

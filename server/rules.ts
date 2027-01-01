@@ -1,9 +1,9 @@
-import vercel from "../vercel.json";
+import rules from "../routes.json";
 
 /**
- * vercel.json stays the one place for addresses and headers, wherever the site
- * runs. This reads the part of its format that the file uses. Anything else
- * stops the start, so that a new kind of rule is not skipped in silence.
+ * routes.json is the one place for addresses and headers. It has the format of
+ * vercel.json, where the site ran before. Anything this does not know stops the
+ * start, so that a new kind of rule is not skipped in silence.
  */
 type Rule = { source: string; missing?: { type: string; key: string }[] };
 type Header = { key: string; value: string };
@@ -23,7 +23,7 @@ const TRAILING_SLASHES = /\/+$/;
 export function compile<T extends Rule>(rule: T): Compiled<T> {
   const unknown = Object.keys(rule).find((key) => !KNOWN.has(key));
   if (unknown || rule.missing?.some(({ type }) => type !== "query")) {
-    throw new Error(`Unknown rule in vercel.json: ${JSON.stringify(rule)}`);
+    throw new Error(`Unknown rule in routes.json: ${JSON.stringify(rule)}`);
   }
   const names: string[] = [];
   const pattern = rule.source
@@ -36,11 +36,11 @@ export function compile<T extends Rule>(rule: T): Compiled<T> {
   return { ...rule, names, pattern: new RegExp(`^${pattern}$`) };
 }
 
-const headers = vercel.headers.map((rule) => compile(rule));
-const redirects = vercel.redirects.map((rule) => compile(rule));
-const rewrites = vercel.rewrites.map((rule) => compile(rule));
+const headers = rules.headers.map((rule) => compile(rule));
+const redirects = rules.redirects.map((rule) => compile(rule));
+const rewrites = rules.rewrites.map((rule) => compile(rule));
 
-/** The headers of vercel.json for an address. A later rule wins. */
+/** The headers of routes.json for an address. A later rule wins. */
 export function headersFor(path: string): Headers {
   const result = new Headers();
   for (const rule of headers) {

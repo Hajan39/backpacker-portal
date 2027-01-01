@@ -10,12 +10,6 @@ const REACT_VENDOR = /node_modules\/(react|react-dom|scheduler)\//;
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  define: {
-    // Vercel exposes the commit under an unprefixed name; used as Sentry release.
-    "import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA": JSON.stringify(
-      process.env.VERCEL_GIT_COMMIT_SHA ?? ""
-    ),
-  },
   test: {
     globals: true,
     environment: "jsdom",

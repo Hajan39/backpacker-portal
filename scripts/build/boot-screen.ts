@@ -6,7 +6,7 @@
  * the header is painted.
  *
  * Also writes the two other shells: app.html for every other page and
- * 404.html, which Vercel sends with status 404 for unknown addresses. Neither
+ * 404.html, which the server sends with status 404 for unknown addresses. Neither
  * carries what is true only of the home page. Public pages get a copy of
  * app.html with their own title in pages/.
  */
@@ -112,7 +112,7 @@ const PAGES_WITH_TEXTS: Record<string, string> = {
   "/tools/checklist": "checklist",
 };
 
-/** The file vercel.json sends for the address of a public page. */
+/** The file routes.json sends for the address of a public page. */
 export const pageFile = (path: string): string =>
   `/pages${path.replaceAll("/", "-").replace("-", "/")}.html`;
 
@@ -144,9 +144,9 @@ export function publicPages(app: string): Record<string, string> {
   );
 }
 
-/** The part of the policy in vercel.json about scripts. */
+/** The part of the policy in routes.json about scripts. */
 export function scriptPolicy(): string {
-  const { headers } = JSON.parse(readFileSync("vercel.json", "utf8")) as {
+  const { headers } = JSON.parse(readFileSync("routes.json", "utf8")) as {
     headers: { headers: { key: string; value: string }[] }[];
   };
   const policy = headers
@@ -157,7 +157,7 @@ export function scriptPolicy(): string {
     .map((part) => part.trim())
     .find((part) => part.startsWith("script-src "));
   if (!scripts) {
-    throw new Error("boot-screen: vercel.json has no script-src");
+    throw new Error("boot-screen: routes.json has no script-src");
   }
   return scripts;
 }
@@ -174,7 +174,7 @@ export function bootScreen(): Plugin {
         writeFileSync(join(dir, pageFile(path)), html);
       }
     },
-    // `vite preview` sends every page the shell it gets on Vercel.
+    // `vite preview` sends every page the shell it gets from the server.
     configurePreviewServer(server) {
       const policy = scriptPolicy();
       server.middlewares.use((req, res, next) => {

@@ -32,10 +32,6 @@ import { featureOn } from "./_seo.js";
 import { SITE_NAME } from "./_site.js";
 import { renderGuideMarkdown } from "./guides.js";
 
-export const config = {
-  runtime: "edge",
-};
-
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MAX_BODY_BYTES = 32_768;
 const DEFAULT_RESULTS = 10;

@@ -1,5 +1,5 @@
 // Writes api/_notification-texts.ts: the few translations e-mails and push need,
-// taken from the website's own files, which are too big for an edge function.
+// taken from the website's own files, which are too big for a function.
 // Run it after changing "activity", the names of jobs, the conditions of listings
 // or auth-mail.json in public/locales;
 // a unit test checks it.

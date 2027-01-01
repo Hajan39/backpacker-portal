@@ -14,10 +14,6 @@ import { mailDocument, mailLink, mailParagraph } from "./_mail-design.js";
 import { fill, mailTexts, type TextsIn } from "./_mail-texts.js";
 import { notificationTexts, type Texts } from "./_notification-texts.js";
 
-export const config = {
-  runtime: "edge",
-};
-
 const SITE = "https://www.backpackerportal.com";
 const MAX_JOBS = 10;
 const PAGE_SIZE = 100;

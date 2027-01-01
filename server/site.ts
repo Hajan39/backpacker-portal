@@ -12,8 +12,8 @@ import sendEmail from "../api/send-email.js";
 import sendJobAlerts from "../api/send-job-alerts.js";
 import sitemap from "../api/sitemap.js";
 import unsubscribe from "../api/unsubscribe.js";
-import middleware, { config } from "../middleware.js";
 import type { Files } from "./files.js";
+import { homeAsMarkdown } from "./home-markdown.js";
 import { pageCache } from "./page-cache.js";
 import { decode, headersFor, redirectFor, rewriteFor } from "./rules.js";
 
@@ -23,7 +23,7 @@ type Handler = (req: Request, context: Context) => Response | Promise<Response>;
 const text = (body: string, status: number, headers?: HeadersInit) =>
   new Response(body, { status, headers });
 
-/** A function on Node exports one handler for each method it knows. */
+/** Such a function exports one handler for each method it knows. */
 const byMethod =
   (handlers: object): Handler =>
   (req, given) => {
@@ -35,7 +35,7 @@ const byMethod =
       : text("Method not allowed", 405, { "Cache-Control": "no-store" });
   };
 
-/** The functions of Vercel by their address. */
+/** The functions in api/ by their address. */
 export const functions: Record<string, Handler> = {
   "/api/guides": guides,
   "/api/health": health,
@@ -59,7 +59,7 @@ const context: Context = {
 
 const isRead = ({ method }: Request) => method === "GET" || method === "HEAD";
 
-/** Answers as Vercel does: moved addresses, files, then rewrites. */
+/** Answers in this order: moved addresses, files, then rewrites. */
 export function site(files: Files, apply: Record<string, Handler> = functions) {
   const cached = pageCache();
 
@@ -74,11 +74,9 @@ export function site(files: Files, apply: Record<string, Handler> = functions) {
   }
 
   async function find(req: Request, url: URL): Promise<Response> {
-    if (isRead(req) && config.matcher.includes(url.pathname)) {
-      const early = middleware(req);
-      if (early) {
-        return early;
-      }
+    const markdown = isRead(req) && homeAsMarkdown(req);
+    if (markdown) {
+      return markdown;
     }
     const direct = apply[url.pathname];
     if (direct) {
