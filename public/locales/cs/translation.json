@@ -53,7 +53,7 @@
     "login": "Přihlášení",
     "newPassword": "Nové heslo",
     "noAccount": "Nemáte účet?",
-    "orContinueWith": "Nebo pokračujte pomocí",
+    "orWithEmail": "nebo e-mailem",
     "password": "Heslo",
     "passwordPlaceholder": "Zadejte své heslo",
     "passwordResetError": "Nepodařilo se odeslat e-mail pro obnovení hesla. Zkuste to prosím znovu.",

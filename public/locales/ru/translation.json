@@ -53,7 +53,7 @@
     "login": "Войти",
     "newPassword": "Новый пароль",
     "noAccount": "Нет аккаунта?",
-    "orContinueWith": "Или продолжить через",
+    "orWithEmail": "или по эл. почте",
     "password": "Пароль",
     "passwordPlaceholder": "Введи пароль",
     "passwordResetError": "Не удалось отправить письмо для сброса пароля. Попробуй ещё раз.",

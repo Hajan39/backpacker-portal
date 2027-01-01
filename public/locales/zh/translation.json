@@ -53,7 +53,7 @@
     "login": "登录",
     "newPassword": "新密码",
     "noAccount": "还没有账号？",
-    "orContinueWith": "或使用以下方式继续",
+    "orWithEmail": "或使用电子邮箱",
     "password": "密码",
     "passwordPlaceholder": "输入你的密码",
     "passwordResetError": "密码重置邮件发送失败，请重试。",

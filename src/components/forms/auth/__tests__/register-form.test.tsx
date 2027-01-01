@@ -21,7 +21,7 @@ vi.mock('react-i18next', () => ({
         'auth.emailPlaceholder': 'Enter your email',
         'auth.passwordPlaceholder': 'Enter your password',
         'auth.confirmPasswordPlaceholder': 'Confirm your password',
-        'auth.orContinueWith': 'Or continue with',
+        'auth.orWithEmail': 'or with e-mail',
         'auth.signInWithGoogle': 'Sign in with Google',
         'auth.alreadyHaveAccount': 'Already have an account?',
         'auth.signIn': 'Sign in',

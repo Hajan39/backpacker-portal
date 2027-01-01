@@ -53,7 +53,7 @@
     "login": "Zaloguj się",
     "newPassword": "Nowe hasło",
     "noAccount": "Nie masz konta?",
-    "orContinueWith": "Lub kontynuuj przez",
+    "orWithEmail": "lub e-mailem",
     "password": "Hasło",
     "passwordPlaceholder": "Wpisz swoje hasło",
     "passwordResetError": "Nie udało się wysłać e-maila do resetu hasła. Spróbuj ponownie.",

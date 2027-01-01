@@ -53,7 +53,7 @@
     "login": "เข้าสู่ระบบ",
     "newPassword": "รหัสผ่านใหม่",
     "noAccount": "ยังไม่มีบัญชี?",
-    "orContinueWith": "หรือดำเนินการต่อด้วย",
+    "orWithEmail": "หรือใช้อีเมล",
     "password": "รหัสผ่าน",
     "passwordPlaceholder": "กรอกรหัสผ่าน",
     "passwordResetError": "ส่งอีเมลรีเซ็ตรหัสผ่านไม่สำเร็จ โปรดลองอีกครั้ง",
