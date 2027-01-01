@@ -101,6 +101,11 @@
       "sent": "Nếu có tài khoản cho {{email}}, chúng tôi đã gửi mã đến đó. Nếu không thấy gì, hãy xem trong thư mục spam.",
       "label": "Mã trong e-mail",
       "again": "Gửi mã mới"
+    },
+    "passkey": {
+      "signIn": "Đăng nhập bằng khóa truy cập",
+      "none": "Chưa dùng khóa truy cập nào. Hãy thử lại hoặc đăng nhập bằng cách khác.",
+      "failed": "Không đăng nhập được bằng khóa truy cập. Hãy dùng cách khác."
     }
   },
   "brand": {

@@ -101,6 +101,11 @@
       "sent": "If there is an account for {{email}}, we have sent it a code. If nothing arrives, look in your spam folder.",
       "label": "Code from the e-mail",
       "again": "Send a new code"
+    },
+    "passkey": {
+      "signIn": "Sign in with a passkey",
+      "none": "No passkey was used. Try again, or sign in another way.",
+      "failed": "Signing in with the passkey did not work. Use another way."
     }
   },
   "brand": {
@@ -1192,7 +1197,8 @@
           "email": "Email address",
           "location": "Location",
           "name": "Name",
-          "phone": "Phone number"
+          "phone": "Phone number",
+          "passkey": "If you add a passkey: its public part, its name and when it was added and last used. Your fingerprint or face stays on your device"
         },
         "purpose": "To create and manage your account, communicate with you, and provide our services",
         "title": "Personal Information"

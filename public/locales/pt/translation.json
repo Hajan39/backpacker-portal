@@ -101,6 +101,11 @@
       "sent": "Se existir uma conta com {{email}}, enviamos um código para ela. Se nada chegar, olhe na pasta de spam.",
       "label": "Código do e-mail",
       "again": "Enviar um novo código"
+    },
+    "passkey": {
+      "signIn": "Entrar com uma chave de acesso",
+      "none": "Nenhuma chave de acesso foi usada. Tente de novo ou entre de outra forma.",
+      "failed": "Não foi possível entrar com a chave de acesso. Entre de outra forma."
     }
   },
   "brand": {

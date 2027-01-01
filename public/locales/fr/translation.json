@@ -101,6 +101,11 @@
       "sent": "S’il existe un compte pour {{email}}, nous y avons envoyé un code. Si rien n’arrive, regarde dans tes spams.",
       "label": "Code reçu par e-mail",
       "again": "Envoyer un nouveau code"
+    },
+    "passkey": {
+      "signIn": "Se connecter avec une clé d'accès",
+      "none": "Aucune clé d'accès n'a été utilisée. Réessaie ou connecte-toi autrement.",
+      "failed": "La connexion avec la clé d'accès n'a pas marché. Connecte-toi autrement."
     }
   },
   "brand": {
