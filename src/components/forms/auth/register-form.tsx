@@ -1,6 +1,5 @@
 import { useAuth } from "@contexts/auth/auth-context";
 import { useState } from "react";
-import { Chrome } from "@/components/common/brand-icons";
 import { DataNote } from "@/components/common/data-note";
 import { useAppForm } from "@/components/forms/form-context";
 import { InviteWelcome } from "@/components/invite/invite-welcome";
@@ -8,6 +7,7 @@ import { useTranslation } from "@/utils/i18n-helpers";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthDescription, AuthTitle } from "./auth-heading";
 import { CaptchaSlot } from "./captcha-slot";
+import { GoogleOption } from "./google-option";
 import { MIN_PASSWORD_LENGTH, meetsPasswordRules } from "./password-rules";
 
 type RegisterFormProps = {
@@ -166,6 +166,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         </div>
       )}
 
+      <GoogleOption disabled={loading} onClick={handleGoogleSignIn} />
+
       <form
         className="space-y-4"
         data-testid="register-form"
@@ -230,22 +232,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           {t("auth.signUp")}
         </form.SubmitButton>
       </form>
-
-      <div className="relative">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-input border-t" />
-        </div>
-        <div className="relative flex justify-center text-sm">
-          <span className="bg-card px-2 text-muted-foreground">
-            {t("auth.orContinueWith")}
-          </span>
-        </div>
-      </div>
-
-      <form.CancelButton className="w-full" onClick={handleGoogleSignIn}>
-        <Chrome className="mr-2 h-5 w-5" />
-        {t("auth.signInWithGoogle")}
-      </form.CancelButton>
 
       <DataNote className="text-center" withTerms>
         {t("auth.accountNote")}

@@ -53,7 +53,7 @@
     "login": "Entrar",
     "newPassword": "Nova senha",
     "noAccount": "Não tem uma conta?",
-    "orContinueWith": "Ou continue com",
+    "orWithEmail": "ou com e-mail",
     "password": "Senha",
     "passwordPlaceholder": "Digite sua senha",
     "passwordResetError": "Não foi possível enviar o e-mail de redefinição de senha. Tente novamente.",

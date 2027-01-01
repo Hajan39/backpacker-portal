@@ -53,7 +53,7 @@
     "login": "Inloggen",
     "newPassword": "Nieuw wachtwoord",
     "noAccount": "Nog geen account?",
-    "orContinueWith": "Of ga verder met",
+    "orWithEmail": "of met e-mail",
     "password": "Wachtwoord",
     "passwordPlaceholder": "Vul je wachtwoord in",
     "passwordResetError": "De resetmail kon niet worden verstuurd. Probeer het opnieuw.",

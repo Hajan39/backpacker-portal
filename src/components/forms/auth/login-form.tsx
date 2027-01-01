@@ -2,12 +2,12 @@ import { useAuth } from "@contexts/auth/auth-context";
 import { useAuthThrottling } from "@hooks/use-auth-throttling";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Chrome } from "@/components/common/brand-icons";
 import { DataNote } from "@/components/common/data-note";
 import { useAppForm } from "@/components/forms/form-context";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthTitle } from "./auth-heading";
 import { CaptchaSlot } from "./captcha-slot";
+import { GoogleOption } from "./google-option";
 
 type LoginFormProps = {
   onToggleMode: () => void;
@@ -155,6 +155,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
         </div>
       )}
 
+      <GoogleOption disabled={loading} onClick={handleGoogleSignIn} />
+
       <form
         className="space-y-4"
         data-testid="login-form"
@@ -211,26 +213,6 @@ const LoginForm: React.FC<LoginFormProps> = ({
           </form.Button>
         </div>
       </form>
-
-      <div className="relative">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-input border-t" />
-        </div>
-        <div className="relative flex justify-center text-sm">
-          <span className="bg-card px-2 text-primary">
-            {t("auth.orContinueWith")}
-          </span>
-        </div>
-      </div>
-
-      <form.CancelButton
-        className="w-full"
-        data-testid="google-signin"
-        onClick={handleGoogleSignIn}
-      >
-        <Chrome className="mr-2 h-5 w-5" />
-        {t("auth.signInWithGoogle")}
-      </form.CancelButton>
 
       {/* The first sign-in with Google creates the account. */}
       <DataNote className="text-center" withTerms>

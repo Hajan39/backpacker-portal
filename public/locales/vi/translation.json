@@ -53,7 +53,7 @@
     "login": "Đăng nhập",
     "newPassword": "Mật khẩu mới",
     "noAccount": "Chưa có tài khoản?",
-    "orContinueWith": "Hoặc tiếp tục với",
+    "orWithEmail": "hoặc bằng email",
     "password": "Mật khẩu",
     "passwordPlaceholder": "Nhập mật khẩu",
     "passwordResetError": "Không gửi được email đặt lại mật khẩu. Vui lòng thử lại.",

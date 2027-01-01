@@ -1,8 +1,7 @@
 import { SendHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-
-const hasKeyboard = () => window.matchMedia("(pointer: fine)").matches;
+import { hasKeyboard } from "@/utils/has-keyboard";
 
 /** Grows with the text. Enter sends where there is a real keyboard. */
 export function MessageComposer({
