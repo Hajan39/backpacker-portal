@@ -27,7 +27,12 @@ const MOST_ROWS = 25_000;
 const MOST_QUERIES = 500;
 /** Google allows 2000 a day for a site; the rest stays for people. */
 const MOST_INSPECTED = 1800;
-const AT_ONCE = 4;
+const AT_ONCE = 8;
+/**
+ * One answer can take Google many seconds. What is known by then is saved, before the
+ * workflow is stopped (45 minutes) and the token ends (an hour).
+ */
+const ASKING_MS = 30 * 60_000;
 const REFUSED = /_(401|403|429)$/;
 
 type Row = {
@@ -214,9 +219,10 @@ async function saveIndex(
   const pages: Awaited<ReturnType<typeof inspect>>[] = [];
   let problem = "index_empty";
   let refused = false;
+  const end = Date.now() + ASKING_MS;
   const work = async () => {
     for (const path of queue) {
-      if (refused) {
+      if (refused || Date.now() > end) {
         return;
       }
       try {
@@ -228,7 +234,7 @@ async function saveIndex(
     }
   };
   await Promise.all(Array.from({ length: AT_ONCE }, work));
-  // What we learned before a limit is true all the same. The rest waits a week.
+  // What we learned before a limit is true all the same. The rest comes first next time.
   if (pages.length === 0) {
     throw new SeoProblem(problem);
   }

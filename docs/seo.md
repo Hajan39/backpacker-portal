@@ -33,7 +33,7 @@ has two sources, and when one fails the other is still stored:
 | Source | What it brings | Limits |
 | --- | --- | --- |
 | `search` | Clicks, views and position by page and day for nine weeks, the 500 main searches of four weeks | Google returns the main rows, not all, and finishes a day after about three |
-| `index` | Whether Google has a page and why not | 2000 addresses a day; we ask about 1800, first those never asked, then the oldest |
+| `index` | Whether Google has a page and why not | 2000 addresses a day; we ask about 1800 and for half an hour at most, first those never asked, then the oldest |
 
 Tables: `seo_search_days` (sixteen months), `seo_search_queries` (replaced each run),
 `seo_index`. `seo_search_summary()` adds up the last four weeks for the page. Google
