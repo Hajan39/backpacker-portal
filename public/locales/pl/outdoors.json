@@ -9,14 +9,18 @@
   "near": "Wokół mnie",
   "water": "Woda i prysznice",
   "kinds": {
-    "tent": "Namiot",
-    "vehicle": "Auto lub kamper",
+    "tent": "Miejsce na namiot",
+    "vehicle": "Miejsce na auto lub kampera",
     "shelter": "Wiata",
     "hut": "Schronisko",
     "hostel": "Hostel",
     "water": "Woda pitna",
     "shower": "Prysznic",
     "toilets": "Toalety"
+  },
+  "filters": {
+    "tent": "Namiot",
+    "vehicle": "Auto lub kamper"
   },
   "facts": {
     "free": "Za darmo",
@@ -49,7 +53,7 @@
     "add": "Dodaj miejsce",
     "edit": "Zmień miejsce",
     "intro": "Dodawaj tylko miejsca, w których może się zatrzymać obca osoba. Nigdy cudzy ogród, podwórko ani dom bez zgody właściciela.",
-    "kind": "Co tam jest",
+    "kind": "Jakie to miejsce",
     "name": "Nazwa",
     "note": "Co warto wiedzieć",
     "noteHint": "Jak dojechać lub dojść, ile jest miejsca, na co uważać.",

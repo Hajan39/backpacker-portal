@@ -9,14 +9,18 @@
   "near": "Çevremde",
   "water": "Su ve duş",
   "kinds": {
-    "tent": "Çadır",
-    "vehicle": "Araba veya karavan",
+    "tent": "Çadır yeri",
+    "vehicle": "Araba veya karavan yeri",
     "shelter": "Barınak",
     "hut": "Dağ evi",
     "hostel": "Hostel",
     "water": "İçme suyu",
     "shower": "Duş",
     "toilets": "Tuvalet"
+  },
+  "filters": {
+    "tent": "Çadır",
+    "vehicle": "Araba veya karavan"
   },
   "facts": {
     "free": "Ücretsiz",
@@ -49,7 +53,7 @@
     "add": "Yer ekle",
     "edit": "Yeri değiştir",
     "intro": "Yalnızca bir yabancının da durabileceği yerleri ekle. Sahibinin izni olmadan kimsenin bahçesini, avlusunu veya evini ekleme.",
-    "kind": "Orada ne var",
+    "kind": "Nasıl bir yer",
     "name": "Ad",
     "note": "Bilinmesi gerekenler",
     "noteHint": "Nasıl gidilir, ne kadar yer var, nelere dikkat etmeli.",

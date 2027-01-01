@@ -115,7 +115,12 @@ function KindFilter({
     ...SLEEP_KINDS.map((kind) => ({
       id: kind,
       Icon: KIND_ICONS[kind],
-      label: t(`kinds.${kind}`),
+      // Short, three stand side by side on a phone.
+      label: t(
+        kind === "tent" || kind === "vehicle"
+          ? `filters.${kind}`
+          : `kinds.${kind}`
+      ),
       on: kinds.includes(kind),
       change: () =>
         onKinds(

@@ -9,14 +9,18 @@
   "near": "Cerca de mí",
   "water": "Agua y duchas",
   "kinds": {
-    "tent": "Tienda",
-    "vehicle": "Coche o furgoneta",
+    "tent": "Sitio para una tienda",
+    "vehicle": "Sitio para coche o furgoneta",
     "shelter": "Refugio abierto",
     "hut": "Cabaña",
     "hostel": "Hostal",
     "water": "Agua potable",
     "shower": "Ducha",
     "toilets": "Aseos"
+  },
+  "filters": {
+    "tent": "Tienda",
+    "vehicle": "Coche o furgoneta"
   },
   "facts": {
     "free": "Gratis",
@@ -49,7 +53,7 @@
     "add": "Añadir un sitio",
     "edit": "Cambiar el sitio",
     "intro": "Añade solo sitios donde pueda parar cualquier persona. Nunca el jardín, el patio o la casa de alguien sin su permiso.",
-    "kind": "Qué hay",
+    "kind": "Qué tipo de lugar es",
     "name": "Nombre",
     "note": "Qué conviene saber",
     "noteHint": "Cómo llegar, cuánto espacio hay, con qué tener cuidado.",

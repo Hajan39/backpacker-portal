@@ -9,14 +9,18 @@
   "near": "Om me heen",
   "water": "Water en douches",
   "kinds": {
-    "tent": "Tent",
-    "vehicle": "Auto of busje",
+    "tent": "Plek voor een tent",
+    "vehicle": "Plek voor een auto of busje",
     "shelter": "Schuilplek",
     "hut": "Hut",
     "hostel": "Hostel",
     "water": "Drinkwater",
     "shower": "Douche",
     "toilets": "Toiletten"
+  },
+  "filters": {
+    "tent": "Tent",
+    "vehicle": "Auto of busje"
   },
   "facts": {
     "free": "Gratis",
@@ -49,7 +53,7 @@
     "add": "Plek toevoegen",
     "edit": "Plek wijzigen",
     "intro": "Voeg alleen plekken toe waar ook een vreemde mag stoppen. Nooit iemands tuin, erf of huis zonder toestemming.",
-    "kind": "Wat er is",
+    "kind": "Wat voor plek is het",
     "name": "Naam",
     "note": "Goed om te weten",
     "noteHint": "Hoe je er komt, hoeveel ruimte er is, waar je op moet letten.",

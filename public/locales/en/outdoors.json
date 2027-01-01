@@ -9,14 +9,18 @@
   "near": "Around me",
   "water": "Water and showers",
   "kinds": {
-    "tent": "Tent",
-    "vehicle": "Car or van",
+    "tent": "Place for a tent",
+    "vehicle": "Place for a car or van",
     "shelter": "Shelter",
     "hut": "Hut",
     "hostel": "Hostel",
     "water": "Drinking water",
     "shower": "Shower",
     "toilets": "Toilets"
+  },
+  "filters": {
+    "tent": "Tent",
+    "vehicle": "Car or van"
   },
   "facts": {
     "free": "Free",
@@ -49,7 +53,7 @@
     "add": "Add a place",
     "edit": "Change the place",
     "intro": "Add only places where a stranger may stop. Never somebody's garden, yard or home without their consent.",
-    "kind": "What is there",
+    "kind": "What kind of place is it",
     "name": "Name",
     "note": "What to know",
     "noteHint": "How to get there, how much room there is, what to watch out for.",

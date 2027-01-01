@@ -9,14 +9,18 @@
   "near": "Intorno a me",
   "water": "Acqua e docce",
   "kinds": {
-    "tent": "Tenda",
-    "vehicle": "Auto o van",
+    "tent": "Posto per una tenda",
+    "vehicle": "Posto per auto o van",
     "shelter": "Riparo",
     "hut": "Rifugio",
     "hostel": "Ostello",
     "water": "Acqua potabile",
     "shower": "Doccia",
     "toilets": "Bagni"
+  },
+  "filters": {
+    "tent": "Tenda",
+    "vehicle": "Auto o van"
   },
   "facts": {
     "free": "Gratis",
@@ -49,7 +53,7 @@
     "add": "Aggiungi un posto",
     "edit": "Modifica il posto",
     "intro": "Aggiungi solo posti dove può fermarsi anche un estraneo. Mai il giardino, il cortile o la casa di qualcuno senza il suo consenso.",
-    "kind": "Cosa c'è",
+    "kind": "Che tipo di posto è",
     "name": "Nome",
     "note": "Cosa sapere",
     "noteHint": "Come arrivarci, quanto spazio c'è, a cosa fare attenzione.",
