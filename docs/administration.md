@@ -26,6 +26,7 @@ A page has a heading with its main action, then search and filters, then the lis
 | `/admin/imports` | Jobs from other sites |
 | `/admin/faq` | Questions added to `/faq` |
 | `/admin/emails` | The words of the e-mails, a preview and a trial |
+| `/admin/seo` | What keeps our pages out of search engines or weakens them, see `seo.md` |
 | `/admin/log` | Every step of every administrator |
 | `/admin/security` | The second step of signing in |
 | `/admin/setup` | What is left to set up |

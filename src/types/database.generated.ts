@@ -3264,6 +3264,154 @@ export type Database = {
           },
         ];
       };
+      seo_changes: {
+        Row: {
+          after: string;
+          before: string;
+          field: string;
+          id: number;
+          path: string;
+          seen_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          after: string;
+          before: string;
+          field: string;
+          id?: never;
+          path: string;
+          seen_at: string;
+        };
+        Update: {
+          after?: string;
+          before?: string;
+          field?: string;
+          id?: never;
+          path?: string;
+          seen_at?: string;
+        };
+        Relationships: [];
+      };
+      seo_findings: {
+        Row: {
+          area: string;
+          effect: string;
+          examples: string[];
+          first_seen: string;
+          id: number;
+          ignored_at: string | null;
+          last_seen: string;
+          pages: number;
+          priority: number;
+          resolved_at: string | null;
+          rule: string;
+          section: string;
+          source: string;
+          total: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          area: string;
+          effect: string;
+          examples: string[];
+          first_seen: string;
+          id?: never;
+          ignored_at?: string | null;
+          last_seen: string;
+          pages: number;
+          priority: number;
+          resolved_at?: string | null;
+          rule: string;
+          section: string;
+          source: string;
+          total: number;
+        };
+        Update: {
+          area?: string;
+          effect?: string;
+          examples?: string[];
+          first_seen?: string;
+          id?: never;
+          ignored_at?: string | null;
+          last_seen?: string;
+          pages?: number;
+          priority?: number;
+          resolved_at?: string | null;
+          rule?: string;
+          section?: string;
+          source?: string;
+          total?: number;
+        };
+        Relationships: [];
+      };
+      seo_pages: {
+        Row: {
+          canonical: string;
+          checked_at: string;
+          description: string;
+          indexable: boolean;
+          path: string;
+          section: string;
+          status: number;
+          structured_data: string[];
+          title: string;
+          words: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          canonical: string;
+          checked_at: string;
+          description: string;
+          indexable: boolean;
+          path: string;
+          section: string;
+          status: number;
+          structured_data: string[];
+          title: string;
+          words: number;
+        };
+        Update: {
+          canonical?: string;
+          checked_at?: string;
+          description?: string;
+          indexable?: boolean;
+          path?: string;
+          section?: string;
+          status?: number;
+          structured_data?: string[];
+          title?: string;
+          words?: number;
+        };
+        Relationships: [];
+      };
+      seo_runs: {
+        Row: {
+          finished_at: string;
+          id: number;
+          problem: string | null;
+          source: string;
+          started_at: string;
+          totals: NonNullable<Json>;
+        };
+        ComputedFields: never;
+        Insert: {
+          finished_at?: string;
+          id?: never;
+          problem?: string | null;
+          source: string;
+          started_at: string;
+          totals?: NonNullable<Json>;
+        };
+        Update: {
+          finished_at?: string;
+          id?: never;
+          problem?: string | null;
+          source?: string;
+          started_at?: string;
+          totals?: NonNullable<Json>;
+        };
+        Relationships: [];
+      };
       stay_offers: {
         Row: {
           available_from: string | null;
@@ -4330,6 +4478,10 @@ export type Database = {
           total: number;
         }[];
       };
+      admin_ignore_seo_finding: {
+        Args: { p_id: number; p_ignored: boolean };
+        Returns: undefined;
+      };
       admin_job_promotions: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -5267,6 +5419,15 @@ export type Database = {
           p_body: string;
           p_id: string;
           p_question: string;
+        };
+        Returns: undefined;
+      };
+      save_seo_pages: {
+        Args: {
+          p_findings: Json;
+          p_pages: Json;
+          p_started: string;
+          p_totals: Json;
         };
         Returns: undefined;
       };
