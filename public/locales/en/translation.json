@@ -2015,7 +2015,11 @@
       "digest_intro": "Seasonal and working holiday jobs for travellers.",
       "digest_search": "Your search: {{title}}",
       "digest_all": "See all jobs",
-      "digest_reason": "You get this because you signed up for job alerts on Backpacker Portal."
+      "digest_reason": "You get this because you signed up for job alerts on Backpacker Portal.",
+      "order_title": "Your order: {{title}}",
+      "order_text": "On Backpacker Portal you ordered promotion of “{{title}}” for {{days}} days at {{price}}. The order number is {{order}}, the date {{date}}. The promotion is running and does not renew by itself.",
+      "order_asked": "Before paying you asked us to start right away and confirmed that you cannot withdraw once the promotion is over.",
+      "order_withdraw": "As a consumer you can withdraw within 14 days of ordering without giving a reason, just write to {{email}}. We return the money except the part for the days that have already run. Once the whole promotion is over, the right to withdraw ends."
     },
     "push": {
       "body": "There is something new for you",

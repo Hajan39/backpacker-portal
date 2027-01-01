@@ -1858,7 +1858,11 @@
       "digest_intro": "Trabajos de temporada y working holiday para viajeros.",
       "digest_search": "Tu búsqueda: {{title}}",
       "digest_all": "Ver todas las ofertas",
-      "digest_reason": "Recibes este correo porque te suscribiste a las ofertas de trabajo de Backpacker Portal."
+      "digest_reason": "Recibes este correo porque te suscribiste a las ofertas de trabajo de Backpacker Portal.",
+      "order_title": "Tu pedido: {{title}}",
+      "order_text": "En Backpacker Portal has pedido destacar «{{title}}» durante {{days}} días por {{price}}. El número de pedido es {{order}} y la fecha, {{date}}. El destacado ya está en marcha y no se renueva solo.",
+      "order_asked": "Antes de pagar nos pediste empezar de inmediato y confirmaste que, cuando termine el destacado, ya no podrás desistir.",
+      "order_withdraw": "Como consumidor puedes desistir en los 14 días siguientes al pedido sin dar motivos, basta con escribir a {{email}}. Te devolvemos el dinero salvo la parte de los días que ya han pasado. Cuando el destacado termina por completo, el derecho a desistir se acaba."
     },
     "push": {
       "body": "Hay algo nuevo para ti",

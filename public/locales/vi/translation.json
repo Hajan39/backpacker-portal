@@ -1609,7 +1609,11 @@
       "digest_intro": "Việc làm thời vụ và working holiday cho người đi du lịch.",
       "digest_search": "Tìm kiếm của bạn: {{title}}",
       "digest_all": "Xem tất cả việc làm",
-      "digest_reason": "Bạn nhận được email này vì bạn đã đăng ký nhận tin việc làm trên Backpacker Portal."
+      "digest_reason": "Bạn nhận được email này vì bạn đã đăng ký nhận tin việc làm trên Backpacker Portal.",
+      "order_title": "Đơn hàng của bạn: {{title}}",
+      "order_text": "Trên Backpacker Portal bạn đã đặt quảng bá “{{title}}” trong {{days}} ngày với giá {{price}}. Mã đơn hàng là {{order}}, ngày {{date}}. Việc quảng bá đang chạy và không tự gia hạn.",
+      "order_asked": "Trước khi thanh toán, bạn đã yêu cầu bắt đầu ngay và xác nhận rằng khi việc quảng bá kết thúc thì không hủy được nữa.",
+      "order_withdraw": "Là người tiêu dùng, bạn có thể hủy trong vòng 14 ngày kể từ khi đặt mà không cần nêu lý do, chỉ cần viết tới {{email}}. Chúng tôi hoàn tiền, trừ phần của những ngày đã chạy. Khi việc quảng bá kết thúc hoàn toàn, quyền hủy cũng hết."
     },
     "push": {
       "body": "Có điều mới dành cho bạn",

@@ -1610,7 +1610,11 @@
       "digest_intro": "Saisonjobs und Working-Holiday-Jobs für Reisende.",
       "digest_search": "Deine Suche: {{title}}",
       "digest_all": "Alle Jobs ansehen",
-      "digest_reason": "Du bekommst diese E-Mail, weil du auf Backpacker Portal Job-Benachrichtigungen abonniert hast."
+      "digest_reason": "Du bekommst diese E-Mail, weil du auf Backpacker Portal Job-Benachrichtigungen abonniert hast.",
+      "order_title": "Deine Bestellung: {{title}}",
+      "order_text": "Du hast auf Backpacker Portal die Hervorhebung von „{{title}}“ für {{days}} Tage zum Preis von {{price}} bestellt. Die Bestellnummer ist {{order}}, das Datum {{date}}. Die Hervorhebung läuft und verlängert sich nicht von selbst.",
+      "order_asked": "Vor der Zahlung hast du uns gebeten, sofort zu beginnen, und bestätigt, dass du nach dem Ende der Hervorhebung nicht mehr widerrufen kannst.",
+      "order_withdraw": "Als Verbraucher kannst du innerhalb von 14 Tagen nach der Bestellung ohne Angabe von Gründen widerrufen, schreib einfach an {{email}}. Wir erstatten das Geld bis auf den Teil für die Tage, die schon gelaufen sind. Ist die Hervorhebung ganz vorbei, erlischt das Widerrufsrecht."
     },
     "push": {
       "body": "Es gibt etwas Neues für dich",

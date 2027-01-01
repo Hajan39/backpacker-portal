@@ -1612,7 +1612,11 @@
       "digest_intro": "Emplois saisonniers et working holiday pour voyageurs.",
       "digest_search": "Ta recherche : {{title}}",
       "digest_all": "Voir toutes les offres",
-      "digest_reason": "Tu reçois cet e-mail parce que tu t'es abonné aux offres d'emploi sur Backpacker Portal."
+      "digest_reason": "Tu reçois cet e-mail parce que tu t'es abonné aux offres d'emploi sur Backpacker Portal.",
+      "order_title": "Ta commande : {{title}}",
+      "order_text": "Sur Backpacker Portal, tu as commandé la mise en avant de « {{title}} » pendant {{days}} jours pour {{price}}. Le numéro de commande est {{order}}, la date {{date}}. La mise en avant est en cours et ne se renouvelle pas toute seule.",
+      "order_asked": "Avant de payer, tu nous as demandé de commencer tout de suite et tu as confirmé que tu ne pourras plus te rétracter une fois la mise en avant terminée.",
+      "order_withdraw": "En tant que consommateur, tu peux te rétracter dans les 14 jours suivant la commande sans donner de raison, il suffit d'écrire à {{email}}. Nous rendons l'argent sauf la part des jours déjà écoulés. Une fois la mise en avant entièrement terminée, le droit de rétractation prend fin."
     },
     "push": {
       "body": "Il y a du nouveau pour toi",

@@ -7,6 +7,9 @@ import {
   saleNow,
   stripeSettings,
 } from "./_boost-settings.js";
+import { mailService, sendMail } from "./_mail.js";
+import { type Bought, orderLetter } from "./_mail-letters.js";
+import { mailTexts } from "./_mail-texts.js";
 import { database, memberOf, rows, UUID_RE } from "./_member.js";
 import { checkRateLimit } from "./_rate-limit.js";
 import { SITE } from "./_site.js";
@@ -180,7 +183,72 @@ async function settle(
   if (!res.ok) {
     throw new Error(`Boost: settling returned ${res.status}`);
   }
-  return (await res.json()) as string;
+  const now = (await res.json()) as string;
+  if (now === "paid") {
+    await confirmOrder(order.id);
+  }
+  return now;
+}
+
+const DAY_MS = 86_400_000;
+
+const markConfirmed = (order: string, only: string, at: string | null) =>
+  database(`/rest/v1/boost_orders?id=eq.${order}${only}&select=*`, {
+    method: "PATCH",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ confirmation_sent_at: at }),
+  });
+
+/**
+ * Sends the buyer the confirmation of the order, once. Never throws: the promotion
+ * runs whether or not the e-mail leaves. After a failure the next message from
+ * Stripe or the next look at the order tries again.
+ */
+async function confirmOrder(id: string): Promise<void> {
+  if (!mailService()) {
+    return;
+  }
+  try {
+    const since = new Date(Date.now() - DAY_MS).toISOString();
+    // Only one of two that come at once gets the row.
+    const claimed = await markConfirmed(
+      id,
+      `&payment=eq.paid&problem=is.null&amount=gt.0&live=is.true&paid_at=gt.${since}&confirmation_sent_at=is.null`,
+      new Date().toISOString()
+    );
+    if (!claimed.ok) {
+      throw new Error(`claiming returned ${claimed.status}`);
+    }
+    const [order] = (await claimed.json()) as (Bought & {
+      owner_id: string | null;
+    })[];
+    if (!order) {
+      return;
+    }
+    let sent = false;
+    try {
+      const owner = order.owner_id ?? "";
+      const [[buyer], [contact], textsIn] = await Promise.all([
+        rows<{ email: string }>(`users?id=eq.${owner}&select=email`),
+        rows<{ language: string | null }>(
+          `member_contact?user_id=eq.${owner}&select=language`
+        ),
+        mailTexts(),
+      ]);
+      const language = contact?.language ?? "en";
+      sent =
+        Boolean(buyer?.email) &&
+        (await sendMail(
+          orderLetter(buyer.email, language, textsIn(language), order)
+        ));
+    } finally {
+      if (!sent) {
+        await markConfirmed(id, "", null);
+      }
+    }
+  } catch (error) {
+    console.error("Boost: confirming an order failed", error);
+  }
 }
 
 /** The order a message is about; other payments of the account are not ours. */

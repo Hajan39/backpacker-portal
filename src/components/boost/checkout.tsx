@@ -19,9 +19,12 @@ import {
   quoteBoost,
   startBoost,
 } from "@/services/boost/boost-service";
+import { getContactEmail } from "@/settings/contact-config";
 
 const LINK = "font-medium text-primary underline underline-offset-2";
-const TERMS = ["start", "place", "end", "rules", "refund", "stripe"];
+const TERMS = ["start", "place", "end", "rules", "refund"];
+/** What holds only when money changes hands. */
+const PAID_TERMS = ["withdraw", "stripe"];
 /** Words that differ between an advert for goods and a job. */
 const OF_JOB = [
   "title",
@@ -217,17 +220,25 @@ export function Checkout({
               )}
               <h3 className="font-semibold text-lg">{t("terms.title")}</h3>
               <ul className="list-disc space-y-2 pl-5">
-                {TERMS.map((key) => (
-                  <li key={key}>
-                    {t(`terms.${key}`, { count: offer.days })}{" "}
-                    {key === "refund" && (
-                      <Link className={LINK} to="/info/contact">
-                        {t("contact")}
-                      </Link>
-                    )}
-                  </li>
-                ))}
+                {[...TERMS, ...(offer.amount > 0 ? PAID_TERMS : [])].map(
+                  (key) => (
+                    <li key={key}>
+                      {t(`terms.${key}`, {
+                        count: offer.days,
+                        email: getContactEmail("support"),
+                      })}{" "}
+                      {key === "refund" && (
+                        <Link className={LINK} to="/info/contact">
+                          {t("contact")}
+                        </Link>
+                      )}
+                    </li>
+                  )
+                )}
               </ul>
+              <Link className={LINK} to="/legal/terms-of-service">
+                {read("translation:footer.legal.terms")}
+              </Link>
               {offer.test && <Notice>{t("test")}</Notice>}
               <label className="flex min-h-11 items-start gap-3">
                 <input
@@ -236,7 +247,7 @@ export function Checkout({
                   onChange={(event) => setAgreed(event.target.checked)}
                   type="checkbox"
                 />
-                <span>{t("agree")}</span>
+                <span>{t(offer.amount > 0 ? "agreePaid" : "agree")}</span>
               </label>
               {refusal && (
                 <p className="text-danger" role="alert">

@@ -1609,7 +1609,11 @@
       "digest_intro": "여행자를 위한 시즌 일자리와 워킹홀리데이 일자리예요.",
       "digest_search": "내 검색: {{title}}",
       "digest_all": "모든 일자리 보기",
-      "digest_reason": "Backpacker Portal에서 일자리 알림을 신청하셔서 보내드리는 메일이에요."
+      "digest_reason": "Backpacker Portal에서 일자리 알림을 신청하셔서 보내드리는 메일이에요.",
+      "order_title": "주문 확인: {{title}}",
+      "order_text": "Backpacker Portal에서 “{{title}}” 홍보를 {{days}}일 동안 {{price}}에 주문했어요. 주문 번호는 {{order}}, 날짜는 {{date}}예요. 홍보는 이미 시작됐고 자동으로 연장되지 않아요.",
+      "order_asked": "결제 전에 바로 시작해 달라고 요청했고, 홍보가 끝나면 철회할 수 없다는 것을 확인했어요.",
+      "order_withdraw": "소비자는 주문 후 14일 이내에 이유를 밝히지 않고 철회할 수 있어요. {{email}}로 알려 주세요. 이미 지난 날짜만큼을 빼고 돌려드려요. 홍보 기간이 모두 끝나면 철회할 권리도 없어져요."
     },
     "push": {
       "body": "새 소식이 있어요",

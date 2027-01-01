@@ -1609,7 +1609,11 @@
       "digest_intro": "旅行者向けの季節の仕事とワーキングホリデーの仕事です。",
       "digest_search": "検索条件：{{title}}",
       "digest_all": "すべての求人を見る",
-      "digest_reason": "このメールは、Backpacker Portalで求人のお知らせに登録された方にお送りしています。"
+      "digest_reason": "このメールは、Backpacker Portalで求人のお知らせに登録された方にお送りしています。",
+      "order_title": "ご注文の確認：{{title}}",
+      "order_text": "Backpacker Portalで「{{title}}」の優先表示を{{days}}日間、{{price}}で注文しました。注文番号は{{order}}、注文日は{{date}}です。表示はすでに始まっていて、自動更新はありません。",
+      "order_asked": "お支払いの前に、すぐに始めることを希望し、表示が終わった後は撤回できないことを確認しました。",
+      "order_withdraw": "消費者の方は、注文から14日以内なら理由を示さずに撤回できます。{{email}} にご連絡ください。すでに経過した日数分を除いて返金します。表示期間がすべて終わると、撤回する権利はなくなります。"
     },
     "push": {
       "body": "新しいお知らせがあります",

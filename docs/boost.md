@@ -73,10 +73,10 @@ To be decided by the operator, with an accountant and a lawyer. The code does
 not replace any of it.
 
 - Price, and whether the operator is a VAT payer.
-- Conditions: the page before payment says that an advert sold earlier gets no
-  money back and that promotion starts right after payment. Check both against
-  the right of consumers to withdraw from a contract, and add paid promotion to
-  the terms of service and Stripe to the privacy policy.
+- Conditions: the page before payment tells a consumer about the right to withdraw
+  within 14 days and links the terms. Whoever pays confirms that promotion starts at
+  once and that the right ends with it. Have a lawyer check it, and the duty to offer
+  a button for withdrawing.
 - Invoices or receipts. Stripe can send receipts by e-mail, which is a setting
   in Stripe. The site issues no invoices.
 - Who returns money and how fast. Stripe is where it is done.
@@ -120,6 +120,15 @@ The table is `job_promotions`. `admin_promote_job` writes the rows without an or
 - The page the seller comes back to also asks our server, and that asks Stripe.
   So the promotion starts even without a message. Refunds and disputes still
   depend on the messages.
+- An order is opened only after the box under the conditions is ticked, so
+  `created_at` is also the time of that consent.
+- Once a real payment is there, the buyer gets a confirmation by e-mail with the
+  price, the dates, the consent and the right to withdraw (`confirmOrder`).
+  `confirmation_sent_at` makes sure it goes once. What was free gets none. The words
+  are in `/admin/emails`.
+- When somebody withdraws, return the part for the days that are left, in Stripe. A
+  partial refund does not end the promotion and `/admin/boosts` has no button for it
+  yet, so the promotion runs to its end.
 - "Compare with Stripe" on the same page repairs an order whose message never
   came.
 

@@ -1610,7 +1610,11 @@
       "digest_intro": "Seizoenswerk en working holiday-banen voor reizigers.",
       "digest_search": "Je zoekopdracht: {{title}}",
       "digest_all": "Alle vacatures bekijken",
-      "digest_reason": "Je krijgt deze e-mail omdat je je op Backpacker Portal hebt aangemeld voor vacatures."
+      "digest_reason": "Je krijgt deze e-mail omdat je je op Backpacker Portal hebt aangemeld voor vacatures.",
+      "order_title": "Je bestelling: {{title}}",
+      "order_text": "Je hebt op Backpacker Portal besteld om “{{title}}” {{days}} dagen uit te lichten voor {{price}}. Het bestelnummer is {{order}}, de datum {{date}}. Het uitlichten loopt en wordt niet vanzelf verlengd.",
+      "order_asked": "Voor het betalen heb je ons gevraagd meteen te beginnen en bevestigd dat je na afloop niet meer kunt herroepen.",
+      "order_withdraw": "Als consument kun je binnen 14 dagen na de bestelling zonder opgaaf van reden herroepen, schrijf gewoon naar {{email}}. We betalen het geld terug, behalve het deel voor de dagen die al voorbij zijn. Is het uitlichten helemaal afgelopen, dan vervalt het recht om te herroepen."
     },
     "push": {
       "body": "Er is iets nieuws voor je",

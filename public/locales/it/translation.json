@@ -1612,7 +1612,11 @@
       "digest_intro": "Lavori stagionali e working holiday per chi viaggia.",
       "digest_search": "La tua ricerca: {{title}}",
       "digest_all": "Vedi tutte le offerte",
-      "digest_reason": "Ricevi questa e-mail perché hai chiesto gli avvisi di lavoro su Backpacker Portal."
+      "digest_reason": "Ricevi questa e-mail perché hai chiesto gli avvisi di lavoro su Backpacker Portal.",
+      "order_title": "Il tuo ordine: {{title}}",
+      "order_text": "Su Backpacker Portal hai ordinato l'evidenza di “{{title}}” per {{days}} giorni a {{price}}. Il numero d'ordine è {{order}}, la data {{date}}. L'evidenza è attiva e non si rinnova da sola.",
+      "order_asked": "Prima di pagare ci hai chiesto di iniziare subito e hai confermato che, una volta finita l'evidenza, non potrai più recedere.",
+      "order_withdraw": "Come consumatore puoi recedere entro 14 giorni dall'ordine senza dare motivazioni, basta scrivere a {{email}}. Restituiamo il denaro tranne la parte dei giorni già trascorsi. Quando l'evidenza è finita del tutto, il diritto di recesso cessa."
     },
     "push": {
       "body": "C'è qualcosa di nuovo per te",

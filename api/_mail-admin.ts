@@ -7,6 +7,7 @@ import type { JobRow } from "./_jobs.js";
 import { type Mail, mailService, sendMail } from "./_mail.js";
 import {
   newsletterMail,
+  orderLetter,
   type SignInKind,
   signInLetter,
 } from "./_mail-letters.js";
@@ -112,6 +113,11 @@ const MAILS: { id: string; group: MailGroup; names: string[] }[] = [
       "stop",
     ],
   },
+  {
+    id: "order",
+    group: "notice",
+    names: ["order_title", "order_text", "order_asked", "order_withdraw"],
+  },
   ...notificationKinds.map((kind) => ({
     id: kind,
     group: "notice" as const,
@@ -160,6 +166,16 @@ function compose(id: string, to: string, language: string, texts: Texts): Mail {
   }
   if (id === "newsletter") {
     return newsletterMail(to, language, texts, SITE);
+  }
+  if (id === "order") {
+    return orderLetter(to, language, texts, {
+      id: NOBODY,
+      title: "Toyota HiAce 2004",
+      days: 7,
+      amount: 9900,
+      currency: "CZK",
+      created_at: "2027-01-01T12:00:00Z",
+    });
   }
   if (id === "digest") {
     const reader = {

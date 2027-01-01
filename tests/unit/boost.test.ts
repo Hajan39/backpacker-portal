@@ -42,6 +42,8 @@ let tries: number;
 let refusal: { status: number; message: string } | null;
 let session: Record<string, unknown>;
 let disputes: { status: string }[];
+let unconfirmed: boolean;
+let mailWorks: boolean;
 
 const reply = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -54,7 +56,7 @@ function answer(url: string, method: string): Response {
     return reply({ id: MEMBER });
   }
   if (url.includes("/rest/v1/users")) {
-    return reply([{ role }]);
+    return reply([{ role, email: "buyer@example.test" }]);
   }
   if (url.includes("/rest/v1/account_blocks")) {
     return reply(blocks);
@@ -82,8 +84,22 @@ function answer(url: string, method: string): Response {
   if (url.includes("/rpc/settle_boost_order")) {
     return reply("paid");
   }
+  if (url.includes("confirmation_sent_at=is.null")) {
+    const first = unconfirmed;
+    unconfirmed = false;
+    return reply(first ? [ORDER] : []);
+  }
   if (url.includes("/rest/v1/boost_orders")) {
     return reply(method === "GET" ? [ORDER] : null);
+  }
+  if (url.includes("/rest/v1/member_contact")) {
+    return reply([{ language: "cs" }]);
+  }
+  if (url.includes("/rest/v1/mail_texts")) {
+    return reply([]);
+  }
+  if (url.includes("api.resend.com")) {
+    return mailWorks ? reply({ data: [{}] }) : reply({ name: "down" }, 500);
   }
   if (url.includes("/v1/disputes")) {
     return reply({ object: "list", data: disputes });
@@ -104,6 +120,8 @@ beforeEach(() => {
   prices = [LISTING_PRICE];
   quoted = [QUOTE];
   disputes = [];
+  unconfirmed = true;
+  mailWorks = true;
   Object.assign(ORDER, { owner_id: MEMBER, payment: "pending", amount: 9900 });
   session = {
     id: "cs_1",
@@ -487,4 +505,50 @@ it("lets a moderator compare the order of somebody else", async () => {
   expect(await (await ask({ order: ORDER.id })).json()).toEqual({
     payment: "paid",
   });
+});
+
+const mails = () =>
+  calls
+    .filter(({ url }) => url.includes("api.resend.com"))
+    .map(({ body }) => JSON.parse(body)[0]);
+
+it("confirms a paid order by e-mail, once, in the language of the buyer", async () => {
+  vi.stubEnv("RESEND_API_KEY", "re_x");
+  await ask({ order: ORDER.id });
+  await ask({ order: ORDER.id });
+  const [mail, ...more] = mails();
+  expect(more).toEqual([]);
+  expect(mail.to).toEqual(["buyer@example.test"]);
+  expect(mail.subject).toBe("Potvrzení objednávky: Tent");
+  for (const part of [
+    "99,00",
+    ORDER.id,
+    "25. prosince 2026",
+    "do 14 dnů od objednání odstoupit",
+    "support@backpackerportal.com",
+    "požádali, aby zvýraznění začalo hned",
+    "06328229",
+    "/legal/terms-of-service",
+  ]) {
+    expect(mail.html).toContain(part);
+  }
+  expect(mail.html).not.toContain("{{");
+});
+
+it("asks the database for paid, running, real orders only", async () => {
+  vi.stubEnv("RESEND_API_KEY", "re_x");
+  await ask({ order: ORDER.id });
+  const claim = calls.find(({ url }) => url.includes("confirmation_sent_at=is.null"));
+  for (const part of ["payment=eq.paid", "problem=is.null", "amount=gt.0", "live=is.true"]) {
+    expect(claim?.url).toContain(part);
+  }
+});
+
+it("keeps the promotion and tries again when the e-mail did not leave", async () => {
+  vi.stubEnv("RESEND_API_KEY", "re_x");
+  mailWorks = false;
+  const answered = await ask({ order: ORDER.id });
+  expect(await answered.json()).toEqual({ payment: "paid" });
+  const given = calls.filter(({ body }) => body.includes("confirmation_sent_at"));
+  expect(JSON.parse(given.at(-1)?.body ?? "{}")).toEqual({ confirmation_sent_at: null });
 });

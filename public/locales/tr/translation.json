@@ -1610,7 +1610,11 @@
       "digest_intro": "Gezginler için sezonluk işler ve working holiday işleri.",
       "digest_search": "Araman: {{title}}",
       "digest_all": "Tüm ilanları gör",
-      "digest_reason": "Bu e-postayı, Backpacker Portal'da iş ilanı bildirimlerine abone olduğun için alıyorsun."
+      "digest_reason": "Bu e-postayı, Backpacker Portal'da iş ilanı bildirimlerine abone olduğun için alıyorsun.",
+      "order_title": "Siparişin: {{title}}",
+      "order_text": "Backpacker Portal'da “{{title}}” için {{days}} günlük öne çıkarma sipariş ettin, fiyatı {{price}}. Sipariş numarası {{order}}, tarih {{date}}. Gösterim başladı ve kendiliğinden yenilenmez.",
+      "order_asked": "Ödemeden önce hemen başlamamızı istedin ve gösterim bittikten sonra cayamayacağını onayladın.",
+      "order_withdraw": "Tüketici olarak siparişten sonraki 14 gün içinde neden göstermeden cayabilirsin, {{email}} adresine yazman yeterli. Geçen günlerin payı dışında parayı iade ederiz. Gösterim tamamen bitince cayma hakkı sona erer."
     },
     "push": {
       "body": "Senin için yeni bir şey var",
