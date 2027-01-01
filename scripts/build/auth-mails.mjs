@@ -9,14 +9,20 @@
  * email templates" puts the files into Supabase.
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { mailDocument, mailParagraph } from "../../api/_mail-design.ts";
+import {
+  mailCode,
+  mailDocument,
+  mailParagraph,
+} from "../../api/_mail-design.ts";
 
 const LOCALES = "public/locales";
 const FOLDER = "supabase/templates";
 
 // The token works in any browser. {{ .ConfirmationURL }} works only in the one
 // that asked, and people often open mail elsewhere.
+// Without a link: a code is asked for where somebody is signing in.
 const LINKS = {
+  magic_link: null,
   confirmation: "/auth/callback?token_hash={{ .TokenHash }}&amp;type=email",
   recovery:
     "/auth/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery",
@@ -64,11 +70,13 @@ export function authMails(texts = readTexts()) {
     const html = mailDocument({
       language: choose(texts, (_own, language) => language),
       title,
-      body: mailParagraph(text),
-      action: {
-        label: choose(texts, (own) => own[mail].action),
-        url: `https://www.backpackerportal.com${link}`,
-      },
+      body: mailParagraph(text) + (link ? "" : mailCode("{{ .Token }}")),
+      ...(link && {
+        action: {
+          label: choose(texts, (own) => own[mail].action),
+          url: `https://www.backpackerportal.com${link}`,
+        },
+      }),
     });
     files[`${mail}.html`] = `${LANGUAGE}${html}\n`;
     subjects[mail] = `${LANGUAGE}${title}`;

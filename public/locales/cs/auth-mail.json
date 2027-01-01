@@ -14,5 +14,9 @@
     "text": "E-mail vašeho účtu se má změnit z {{from}} na {{to}}.",
     "action": "Potvrdit změnu"
   },
+  "magic_link": {
+    "title": "Váš přihlašovací kód",
+    "text": "Opište tento kód do přihlášení na Backpacker Portal. Platí jen krátce a jen jednou. Nikomu ho neříkejte, ani nám."
+  },
   "ignore": "Pokud jste o to nežádali, nic nedělejte."
 }

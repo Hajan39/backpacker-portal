@@ -1,0 +1,33 @@
+name: SEO check
+
+# Opens the pages of our sitemap and stores what would hurt them in search
+# engines, for /admin/seo (docs/seo.md). Nothing on the web can start it. The log
+# of this repository is public, so the script prints numbers only.
+on:
+  schedule:
+    - cron: "20 12 * * 0" # Sundays, hours after the clean-up of old jobs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-check
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    name: Check our own pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # Runs without packages, so nothing foreign sees the key.
+      - name: Check the pages
+        run: node scripts/seo/check-pages.ts
+        env:
+          SUPABASE_URL: "https://ywxpegrotohnswhlhjyg.supabase.co"
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

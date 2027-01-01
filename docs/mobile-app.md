@@ -210,7 +210,7 @@ webu v hPanelu.
 ### B. Nasazení na web
 
 5. Rozhodněte o sloučení PR. Sloučením se spustí migrace
-   `20270101081000_push_in_the_apps.sql` na produkci a nasadí se web.
+   `20270101105537_push_in_the_apps.sql` na produkci a nasadí se web.
 6. V Supabase otevřete Authentication, URL Configuration a do Redirect URLs přidejte
    `com.backpackerportal.app://auth/callback`. Bez toho se v aplikaci nepřihlásíte
    přes Google.

@@ -173,6 +173,8 @@ previous app version.
 | --- | --- | --- |
 | daily 03:00 | Import jobs | `scrape-jobs.yml` |
 | daily 04:00 | Delete expired and stale imported jobs, remind about rentals and expire unanswered requests | `cleanup-jobs.yml` |
+| Sundays 12:20 | Look for what hurts our pages in search engines, see [docs/seo.md](docs/seo.md) | `seo-check.yml` |
+| Sundays 14:40 | Read visits and the state of our pages from Search Console, once it is set up | `seo-search.yml` |
 | Sunday 02:17 | Schema backup | `db-backup.yml` |
 | Daily 01:41 | Encrypted backup of data and files, when set up | `data-backup.yml` |
 | Monthly, 1st 04:23 | Restore drill with made-up data | `backup-drill.yml` |

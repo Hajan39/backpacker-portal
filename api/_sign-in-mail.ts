@@ -5,11 +5,12 @@ import { notificationTexts } from "./_notification-texts.js";
 
 /**
  * The "Send Email" hook of Supabase Auth: with it switched on, Supabase asks us
- * to send the e-mails for registration, a forgotten password and a new address.
+ * to send the e-mails for registration, a forgotten password, a new address and a
+ * code to sign in.
  * Without it Supabase sends them itself from supabase/templates.
  *
- * Only Supabase knows the secret, so the signature is the whole protection. The
- * link in the e-mail signs somebody in: never log the request.
+ * Only Supabase knows the secret, so the signature is the whole protection. What
+ * is in the e-mail signs somebody in: never log the request.
  */
 
 const SITE = "https://www.backpackerportal.com";
@@ -24,6 +25,7 @@ type AuthRequest = {
   };
   email_data: {
     email_action_type: string;
+    token?: string;
     token_hash: string;
     token_hash_new?: string;
   };
@@ -33,8 +35,9 @@ const KINDS: Record<string, SignInKind> = {
   signup: "confirmation",
   recovery: "recovery",
   email_change: "email_change",
+  magiclink: "magic_link",
 };
-const LINKS: Record<SignInKind, string> = {
+const LINKS: Record<Exclude<SignInKind, "magic_link">, string> = {
   confirmation: "/auth/callback?type=email&token_hash=",
   recovery: "/auth/reset-password?type=recovery&token_hash=",
   email_change: "/auth/callback?type=email_change&token_hash=",
@@ -113,7 +116,9 @@ async function letters({
             to,
             language,
             texts,
-            SITE + LINKS[kind] + encodeURIComponent(token),
+            kind === "magic_link"
+              ? { code: token }
+              : { url: SITE + LINKS[kind] + encodeURIComponent(token) },
             change
           ),
         ]
@@ -124,7 +129,7 @@ async function letters({
         ...letter(user.new_email, data.token_hash),
         ...letter(user.email, data.token_hash_new),
       ]
-    : letter(user.email, data.token_hash);
+    : letter(user.email, kind === "magic_link" ? data.token : data.token_hash);
 }
 
 export async function signInMail(req: Request): Promise<Response> {

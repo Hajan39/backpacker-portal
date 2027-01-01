@@ -26,6 +26,7 @@ A page has a heading with its main action, then search and filters, then the lis
 | `/admin/imports` | Jobs from other sites |
 | `/admin/faq` | Questions added to `/faq` |
 | `/admin/emails` | The words of the e-mails, a preview and a trial |
+| `/admin/seo` | What keeps our pages out of search engines or weakens them, see `seo.md` |
 | `/admin/log` | Every step of every administrator |
 | `/admin/security` | The second step of signing in |
 | `/admin/setup` | What is left to set up |
@@ -123,8 +124,8 @@ changed one has to have `{{reason}}` as well.
 
 ### Sign-in e-mails
 
-Supabase sends the e-mails for a registration, a new password and a new address
-from `supabase/templates`, whatever is in `/admin/emails`. With its Send Email hook
+Supabase sends the e-mails for a registration, a new password, a new address and a
+code to sign in from `supabase/templates`, whatever is in `/admin/emails`. With its Send Email hook
 on, it asks `/api/send-email?do=sign-in` to send them (`api/_sign-in-mail.ts`), and
 the changed words apply. The steps are in `/admin/setup`: first the secret
 `SEND_EMAIL_HOOK_SECRET` in Vercel and a new deployment, then the switch. Bot

@@ -1,3 +1,4 @@
+import { CodeForm } from "@forms/auth/code-form";
 import ForgotPasswordForm from "@forms/auth/forgot-password-form";
 import LoginForm from "@forms/auth/login-form";
 import RegisterForm from "@forms/auth/register-form";
@@ -62,6 +63,7 @@ export function AuthDialog({
           )}
           {mode === "login" && (
             <LoginForm
+              onCode={() => onModeChange("code")}
               onForgotPassword={() => onModeChange("forgot-password")}
               onSuccess={onSuccess}
               onToggleMode={() => onModeChange("register")}
@@ -71,6 +73,12 @@ export function AuthDialog({
             <RegisterForm
               onSuccess={onSuccess}
               onToggleMode={() => onModeChange("login")}
+            />
+          )}
+          {mode === "code" && (
+            <CodeForm
+              onBackToLogin={() => onModeChange("login")}
+              onSuccess={onSuccess}
             />
           )}
           {mode === "forgot-password" && (

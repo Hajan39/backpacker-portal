@@ -46,7 +46,8 @@
       "captchaFailed": "Robot olmadığınızı doğrulayamadık. Tekrar deneyin veya reklam engelleyicinizi kapatın.",
       "samePassword": "Yeni şifre mevcut şifreden farklı olmalı.",
       "passwordNotChanged": "Şifre değiştirilemedi. Lütfen tekrar dene.",
-      "wrongCode": "Kod doğru değil. Uygulamanın şu an gösterdiği kodu gir."
+      "wrongCode": "Kod doğru değil. Uygulamanın şu an gösterdiği kodu gir.",
+      "codeExpired": "Kod yanlış ya da artık geçerli değil."
     },
     "forgotPassword": "Şifreni mi unuttun?",
     "forgotPasswordDescription": "E-posta adresini gir, şifreni sıfırlaman için sana bir bağlantı gönderelim.",
@@ -91,7 +92,16 @@
     "resetPasswordTitle": "Şifre sıfırlama",
     "togglePasswordVisibility": "Şifreyi göster",
     "verificationHint": "Sana bağlantı içeren bir e-posta gönderdik. Bir şey gelmezse spam klasörüne bak. Zaten hesabın varsa giriş yap veya yeni bir şifre belirle.",
-    "accountNote": "Hesap açarak koşulları kabul edersin. Verilerini hesabı yürütmek için kullanırız."
+    "accountNote": "Hesap açarak koşulları kabul edersin. Verilerini hesabı yürütmek için kullanırız.",
+    "code": {
+      "start": "E-postadaki kodla giriş yap",
+      "title": "Kodla giriş",
+      "hint": "E-postana bir kod göndeririz. Şifreye gerek yok.",
+      "send": "Kodu gönder",
+      "sent": "{{email}} için bir hesap varsa oraya bir kod gönderdik. Bir şey gelmezse spam klasörüne bak.",
+      "label": "E-postadaki kod",
+      "again": "Yeni kod gönder"
+    }
   },
   "brand": {
     "name": "Backpacker Portal"

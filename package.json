@@ -123,7 +123,7 @@
   },
   "overrides": {
     "ultracite": {
-      "glob": "^15.0.10",
+      "glob": "^15.0.21",
       "minimatch": "^11.0.25"
     }
   }

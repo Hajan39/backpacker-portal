@@ -14,5 +14,9 @@
     "text": "Het e-mailadres van je account verandert van {{from}} in {{to}}.",
     "action": "Wijziging bevestigen"
   },
+  "magic_link": {
+    "title": "Je inlogcode",
+    "text": "Vul deze code in bij het inloggen op Backpacker Portal. Hij werkt één keer en maar kort. Geef hem aan niemand, ook niet aan ons."
+  },
   "ignore": "Heb je dit niet aangevraagd? Dan hoef je niets te doen."
 }

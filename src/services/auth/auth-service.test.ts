@@ -3,6 +3,8 @@ import { beforeEach, expect, it, vi } from "vitest";
 const auth = vi.hoisted(() => ({
   signInWithPassword: vi.fn(),
   signUp: vi.fn(),
+  signInWithOtp: vi.fn(),
+  verifyOtp: vi.fn(),
   resetPasswordForEmail: vi.fn(),
   resend: vi.fn(),
   updateUser: vi.fn(),
@@ -26,11 +28,13 @@ it("sends the captcha token with everything Supabase protects", async () => {
   await authService.signUp("a@example.test", "secret-1");
   await authService.sendPasswordResetEmail("a@example.test");
   await authService.resendEmailVerification("a@example.test");
+  await authService.sendSignInCode("a@example.test");
 
   const token = expect.objectContaining({ captchaToken: "tok" });
   const withToken = expect.objectContaining({ options: token });
   expect(auth.signInWithPassword).toHaveBeenCalledWith(withToken);
   expect(auth.signUp).toHaveBeenCalledWith(withToken);
+  expect(auth.signInWithOtp).toHaveBeenCalledWith(withToken);
   expect(auth.resend).toHaveBeenCalledWith(withToken);
   expect(auth.resetPasswordForEmail).toHaveBeenCalledWith(
     "a@example.test",
@@ -81,4 +85,20 @@ it("leaves Google to the phone in the app, also with our own way set up", async 
   // Our own way would have left a nonce behind.
   expect(sessionStorage.getItem("google-sign-in-nonce")).toBeNull();
   vi.unstubAllEnvs();
+});
+
+it("sends a code without making an account or saying there is none", async () => {
+  await authService.sendSignInCode("a@example.test");
+  expect(auth.signInWithOtp).toHaveBeenLastCalledWith({
+    email: "a@example.test",
+    options: { captchaToken: "tok", shouldCreateUser: false },
+  });
+  const answer = (code: string) => {
+    auth.signInWithOtp.mockResolvedValue({ data: {}, error: { code } });
+    return authService.sendSignInCode("a@example.test");
+  };
+  expect(await answer("otp_disabled")).toEqual({ error: null });
+  expect(await answer("over_email_send_rate_limit")).toEqual({
+    error: { code: "over_email_send_rate_limit" },
+  });
 });

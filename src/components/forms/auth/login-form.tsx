@@ -15,12 +15,14 @@ type LoginFormProps = {
   onToggleMode: () => void;
   onSuccess?: () => void;
   onForgotPassword?: () => void;
+  onCode?: () => void;
 };
 
 const LoginForm: React.FC<LoginFormProps> = ({
   onToggleMode,
   onSuccess,
   onForgotPassword,
+  onCode,
 }) => {
   const { t } = useTranslation();
   const { signIn, signInWithGoogle } = useAuth();
@@ -205,6 +207,10 @@ const LoginForm: React.FC<LoginFormProps> = ({
         >
           {t("auth.signIn")}
         </form.SubmitButton>
+
+        <form.CancelButton className="w-full" onClick={onCode}>
+          {t("auth.code.start")}
+        </form.CancelButton>
 
         {/* Forgot Password Link */}
         <div className="text-center">
