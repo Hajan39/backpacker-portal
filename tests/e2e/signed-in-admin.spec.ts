@@ -790,7 +790,7 @@ test("an article is read, sent back, approved and rated", async ({ browser }) =>
   const page = await signIn(browser, author);
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/travel-logs/create");
-  await page.getByRole("button", { name: "Article", exact: true }).click();
+  await page.getByLabel("Article", { exact: true }).check();
   await page.locator("#travel-log-title").fill(title);
   await page.locator("#travel-log-content").fill(`## Money\n- Paid by the bin, says ${author.id}`);
   await page
