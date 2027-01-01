@@ -634,6 +634,7 @@
         "frequency": "Zahlungsintervall",
         "location": "Standort",
         "locationSalary": "Standort & Gehalt",
+        "googleHint": "Wenn Sie das ausfüllen, kann Google es in der Jobsuche anzeigen.",
         "salaryAmount": "Gehaltshöhe",
         "tags": "Tags",
         "tagsHelp": "Füge passende Tags hinzu, damit andere dein Stellenangebot finden",

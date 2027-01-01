@@ -634,6 +634,7 @@
         "frequency": "Frequenza",
         "location": "Luogo",
         "locationSalary": "Luogo e retribuzione",
+        "googleHint": "Se lo compili, Google può mostrarlo nella ricerca di lavoro.",
         "salaryAmount": "Importo della retribuzione",
         "tags": "Tag",
         "tagsHelp": "Aggiungi tag pertinenti per aiutare gli altri a trovare la tua offerta",

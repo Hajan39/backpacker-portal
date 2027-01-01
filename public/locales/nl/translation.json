@@ -634,6 +634,7 @@
         "frequency": "Frequentie",
         "location": "Locatie",
         "locationSalary": "Locatie & salaris",
+        "googleHint": "Als je dit invult, kan Google het tonen bij het zoeken naar vacatures.",
         "salaryAmount": "Salarisbedrag",
         "tags": "Tags",
         "tagsHelp": "Voeg passende tags toe zodat anderen je vacature vinden",
