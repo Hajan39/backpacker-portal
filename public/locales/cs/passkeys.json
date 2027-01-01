@@ -1,0 +1,13 @@
+{
+  "title": "Přístupové klíče",
+  "text": "Přihlaste se otiskem prstu, obličejem, PINem nebo bezpečnostním klíčem. Heslo funguje dál.",
+  "add": "Přidat přístupový klíč",
+  "added": "Přidán {{date}}",
+  "unnamed": "Přístupový klíč",
+  "remove": "Odebrat",
+  "removeOne": "Odebrat {{name}}",
+  "removeText": "Už se jím nepřihlásíte. Smažte ho i ve svém zařízení.",
+  "already": "Toto zařízení už klíč k vašemu účtu má.",
+  "failed": "Nepovedlo se to. Zkuste to prosím znovu.",
+  "unsupported": "Tento prohlížeč přístupové klíče neumí."
+}

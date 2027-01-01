@@ -101,6 +101,11 @@
       "sent": "Pokud k adrese {{email}} existuje účet, poslali jsme na ni kód. Když nic nepřijde, podívejte se do spamu.",
       "label": "Kód z e-mailu",
       "again": "Poslat nový kód"
+    },
+    "passkey": {
+      "signIn": "Přihlásit se přístupovým klíčem",
+      "none": "Žádný klíč se nepoužil. Zkuste to znovu, nebo se přihlaste jinak.",
+      "failed": "Přihlášení klíčem se nepovedlo. Přihlaste se jinak."
     }
   },
   "brand": {
@@ -1197,7 +1202,8 @@
           "email": "E-mailová adresa",
           "location": "Místo",
           "name": "Jméno",
-          "phone": "Telefonní číslo"
+          "phone": "Telefonní číslo",
+          "passkey": "Když přidáte přístupový klíč: jeho veřejná část, název a kdy byl přidán a naposledy použit. Otisk prstu ani obličej vaše zařízení neopustí"
         },
         "purpose": "Pro vytvoření a správu vašeho účtu, komunikaci s vámi a poskytování našich služeb",
         "title": "Osobní informace"

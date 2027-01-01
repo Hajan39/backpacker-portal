@@ -101,6 +101,11 @@
       "sent": "Si hay una cuenta con {{email}}, le hemos enviado un código. Si no llega nada, mira en la carpeta de spam.",
       "label": "Código del correo",
       "again": "Enviar un código nuevo"
+    },
+    "passkey": {
+      "signIn": "Entrar con una llave de acceso",
+      "none": "No se usó ninguna llave de acceso. Inténtalo de nuevo o entra de otra forma.",
+      "failed": "No se pudo entrar con la llave de acceso. Entra de otra forma."
     }
   },
   "brand": {
@@ -1196,7 +1201,8 @@
           "email": "Dirección de correo electrónico",
           "location": "Ubicación",
           "name": "Nombre",
-          "phone": "Número de teléfono"
+          "phone": "Número de teléfono",
+          "passkey": "Si añades una llave de acceso: su parte pública, su nombre y cuándo se añadió y se usó por última vez. Tu huella o tu cara no salen de tu dispositivo"
         },
         "purpose": "Para crear y gestionar tu cuenta, comunicarnos contigo y proporcionar nuestros servicios",
         "title": "Información personal"

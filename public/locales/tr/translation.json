@@ -101,6 +101,11 @@
       "sent": "{{email}} için bir hesap varsa oraya bir kod gönderdik. Bir şey gelmezse spam klasörüne bak.",
       "label": "E-postadaki kod",
       "again": "Yeni kod gönder"
+    },
+    "passkey": {
+      "signIn": "Geçiş anahtarıyla giriş yap",
+      "none": "Geçiş anahtarı kullanılmadı. Tekrar dene veya başka bir yolla giriş yap.",
+      "failed": "Geçiş anahtarıyla giriş yapılamadı. Başka bir yolla giriş yap."
     }
   },
   "brand": {

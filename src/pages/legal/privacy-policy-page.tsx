@@ -77,6 +77,7 @@ const PrivacyPolicyPage: React.FC = () => {
         t("privacy.data.personal.examples.email"),
         t("privacy.data.personal.examples.phone"),
         t("privacy.data.personal.examples.location"),
+        t("privacy.data.personal.examples.passkey"),
       ],
       purpose: t("privacy.data.personal.purpose"),
     },

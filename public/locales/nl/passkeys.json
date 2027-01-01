@@ -1,0 +1,13 @@
+{
+  "title": "Passkeys",
+  "text": "Log in met je vingerafdruk, gezicht, pincode of beveiligingssleutel. Je wachtwoord blijft werken.",
+  "add": "Passkey toevoegen",
+  "added": "Toegevoegd op {{date}}",
+  "unnamed": "Passkey",
+  "remove": "Verwijderen",
+  "removeOne": "{{name}} verwijderen",
+  "removeText": "Je kunt er niet meer mee inloggen. Verwijder hem ook op je apparaat.",
+  "already": "Dit apparaat heeft al een passkey voor je account.",
+  "failed": "Dat is niet gelukt. Probeer het opnieuw.",
+  "unsupported": "Deze browser ondersteunt geen passkeys."
+}

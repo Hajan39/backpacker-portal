@@ -101,6 +101,11 @@
       "sent": "Wenn es zu {{email}} ein Konto gibt, haben wir einen Code dorthin geschickt. Kommt nichts an, sieh im Spam-Ordner nach.",
       "label": "Code aus der E-Mail",
       "again": "Neuen Code senden"
+    },
+    "passkey": {
+      "signIn": "Mit Passkey anmelden",
+      "none": "Es wurde kein Passkey verwendet. Versuch es noch einmal oder melde dich anders an.",
+      "failed": "Die Anmeldung mit dem Passkey hat nicht geklappt. Melde dich anders an."
     }
   },
   "brand": {

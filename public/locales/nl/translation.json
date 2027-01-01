@@ -101,6 +101,11 @@
       "sent": "Als er een account is voor {{email}}, hebben we er een code naartoe gestuurd. Komt er niets aan, kijk dan in je spammap.",
       "label": "Code uit de e-mail",
       "again": "Nieuwe code sturen"
+    },
+    "passkey": {
+      "signIn": "Inloggen met een passkey",
+      "none": "Er is geen passkey gebruikt. Probeer het opnieuw of log anders in.",
+      "failed": "Inloggen met de passkey is niet gelukt. Log anders in."
     }
   },
   "brand": {

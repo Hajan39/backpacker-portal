@@ -1,0 +1,13 @@
+{
+  "title": "Passkey",
+  "text": "Accedi con l'impronta, il volto, un PIN o una chiave di sicurezza. La password continua a funzionare.",
+  "add": "Aggiungi una passkey",
+  "added": "Aggiunta il {{date}}",
+  "unnamed": "Passkey",
+  "remove": "Rimuovi",
+  "removeOne": "Rimuovi {{name}}",
+  "removeText": "Non potrai più usarla per accedere. Eliminala anche dal tuo dispositivo.",
+  "already": "Questo dispositivo ha già una passkey per il tuo account.",
+  "failed": "Non ha funzionato. Riprova.",
+  "unsupported": "Questo browser non supporta le passkey."
+}
