@@ -6,7 +6,7 @@ import { getCaptchaToken } from "./captcha";
  * Passkeys, next to the password, Google and the code. Supabase calls them
  * experimental. Supabase has to have them switched on first, see docs/passkeys.md.
  */
-export const passkeysOn = import.meta.env.VITE_PASSKEYS === "1";
+export const passkeysOn = import.meta.env.VITE_PASSKEYS !== "0";
 
 /** Offered only where the browser can do it. */
 export const canUsePasskeys = () =>

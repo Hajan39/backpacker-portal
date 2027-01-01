@@ -12,9 +12,9 @@ where the browser can use them.
 
 1. Supabase, Authentication, Passkeys: on, with the relying party ID
    `backpackerportal.com` and the origin `https://www.backpackerportal.com`.
-2. Build the site with `VITE_PASSKEYS=1`.
+2. Build the site. Without the first step the button only ends with an error.
 
-To go back, build without the variable. Members then sign in as before, and their
+To go back, set `VITE_PASSKEYS=0` and build again. Members then sign in as before, and their
 passkeys wait in Supabase.
 
 **Never change the relying party ID.** Every saved passkey belongs to it and
