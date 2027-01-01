@@ -33,7 +33,7 @@ export default defineConfig({
     port: PORT,
     reuseExistingServer: false,
     timeout: 180_000,
-    env: { VITE_SENTRY_DSN: "", VITE_PASSKEYS: "1" },
+    env: { VITE_SENTRY_DSN: "" },
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });

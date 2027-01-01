@@ -52,7 +52,7 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
 | `VITE_GOOGLE_CLIENT_ID` | Google shows our address when signing in, not the one of Supabase; the old way when unset. |
-| `VITE_PASSKEYS` | `1` offers signing in with a passkey; off when unset. See [docs/passkeys.md](docs/passkeys.md). |
+| `VITE_PASSKEYS` | `0` switches off signing in with a passkey; on when unset. See [docs/passkeys.md](docs/passkeys.md). |
 | `VITE_JOB_PROMOTION_OFFER` | `1` offers those who posted a job to write about paid promotion, until the administration puts it on sale; see `docs/boost.md`. |
 | `VITE_DISABLED_FEATURES` | Features to switch off, such as `rides,employers`; see `src/settings/features.ts`. |
 

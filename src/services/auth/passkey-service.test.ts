@@ -16,15 +16,16 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("offers passkeys only when switched on and known to the browser", async () => {
+it("offers passkeys where the browser knows them, unless switched off", async () => {
   vi.stubGlobal("PublicKeyCredential", class {});
-  expect((await load()).canUsePasskeys()).toBe(false);
-
-  vi.stubEnv("VITE_PASSKEYS", "1");
-  vi.resetModules();
-  expect((await load()).canUsePasskeys()).toBe(true);
-
+  const { canUsePasskeys } = await load();
+  expect(canUsePasskeys()).toBe(true);
   vi.unstubAllGlobals();
+  expect(canUsePasskeys()).toBe(false);
+
+  vi.stubGlobal("PublicKeyCredential", class {});
+  vi.stubEnv("VITE_PASSKEYS", "0");
+  vi.resetModules();
   expect((await load()).canUsePasskeys()).toBe(false);
 });
 
