@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { expectClean, newMember, service, signIn } from "./signed-in-helpers";
+import { anonymous, expectClean, newMember, service, signIn } from "./signed-in-helpers";
 
 /** The mailbox of the throwaway Supabase: scripts/e2e/start-supabase.sh. */
 const MAILBOX = "http://127.0.0.1:54324/api/v1";
@@ -107,4 +107,26 @@ test("a change of the address names both of them", async () => {
       .replace("{{from}}", member.email)
       .replace("{{to}}", next)
   );
+});
+
+test("a code from the e-mail signs in once, and only where there is an account", async () => {
+  const member = await newMember("Coder");
+  await member.db.auth.updateUser({ data: { language: "cs" } });
+  const guest = anonymous();
+  const ask = (email: string) =>
+    guest.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+  expect((await ask(member.email)).error).toBeNull();
+  const mail = await mailTo(member.email);
+  expect(mail.Subject).toBe(texts("cs").magic_link.title);
+  expect(mail.HTML).not.toContain("token_hash");
+  const token = />(\d{6})<\/p>/.exec(mail.HTML)?.[1] ?? "";
+  const enter = (code: string) =>
+    anonymous().auth.verifyOtp({ email: member.email, token: code, type: "email" });
+  const wrong = String((Number(token) + 1) % 1_000_000).padStart(6, "0");
+  expect((await enter(wrong)).error?.code).toBe("otp_expired");
+  expect((await enter(token)).data.user?.id).toBe(member.id);
+  expect((await enter(token)).error?.code).toBe("otp_expired");
+
+  const stranger = `nobody-${randomUUID()}@example.test`;
+  expect((await ask(stranger)).error?.code).toBe("otp_disabled");
 });

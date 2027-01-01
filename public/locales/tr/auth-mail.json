@@ -14,5 +14,9 @@
     "text": "Hesabının e-posta adresi değişecek: {{from}} → {{to}}.",
     "action": "Değişikliği onayla"
   },
+  "magic_link": {
+    "title": "Giriş kodun",
+    "text": "Backpacker Portal’a girerken bu kodu yaz. Kod kısa bir süre ve yalnızca bir kez geçerlidir. Kimseyle paylaşma, bizimle bile."
+  },
   "ignore": "Bunu sen istemediysen hiçbir şey yapma."
 }

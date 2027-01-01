@@ -77,7 +77,13 @@ const EXAMPLE_PREVIEWS: Record<string, MatchPreview> = {
     ],
   },
 };
-const SIGN_IN: SignInKind[] = ["confirmation", "recovery", "email_change"];
+const SIGN_IN: SignInKind[] = [
+  "confirmation",
+  "recovery",
+  "email_change",
+  "magic_link",
+];
+const EXAMPLE_CODE = "123456";
 const MAILS: { id: string; group: MailGroup; names: string[] }[] = [
   ...SIGN_IN.map((kind) => ({
     id: kind,
@@ -86,7 +92,7 @@ const MAILS: { id: string; group: MailGroup; names: string[] }[] = [
       `auth_${kind}_title`,
       `auth_${kind}_text`,
       "auth_ignore",
-      `auth_${kind}_action`,
+      ...(kind === "magic_link" ? [] : [`auth_${kind}_action`]),
     ],
   })),
   {
@@ -143,10 +149,14 @@ const EXAMPLE_JOB: JobRow = {
 function compose(id: string, to: string, language: string, texts: Texts): Mail {
   const kind = SIGN_IN.find((known) => known === id);
   if (kind) {
-    return signInLetter(kind, to, language, texts, SITE, {
-      from: "old@example.com",
-      to: "new@example.com",
-    });
+    return signInLetter(
+      kind,
+      to,
+      language,
+      texts,
+      kind === "magic_link" ? { code: EXAMPLE_CODE } : { url: SITE },
+      { from: "old@example.com", to: "new@example.com" }
+    );
   }
   if (id === "newsletter") {
     return newsletterMail(to, language, texts, SITE);

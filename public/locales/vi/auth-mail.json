@@ -14,5 +14,9 @@
     "text": "Email của tài khoản sẽ đổi từ {{from}} sang {{to}}.",
     "action": "Xác nhận thay đổi"
   },
+  "magic_link": {
+    "title": "Mã đăng nhập của bạn",
+    "text": "Nhập mã này khi đăng nhập Backpacker Portal. Mã chỉ dùng được một lần và trong thời gian ngắn. Đừng đưa mã cho ai, kể cả chúng tôi."
+  },
   "ignore": "Nếu bạn không yêu cầu, bạn không cần làm gì."
 }

@@ -14,5 +14,9 @@
     "text": "Adres e-mail Twojego konta ma się zmienić z {{from}} na {{to}}.",
     "action": "Potwierdź zmianę"
   },
+  "magic_link": {
+    "title": "Twój kod logowania",
+    "text": "Wpisz ten kod podczas logowania do Backpacker Portal. Działa tylko raz i przez krótki czas. Nie podawaj go nikomu, nawet nam."
+  },
   "ignore": "Jeśli to nie Twoja prośba, nic nie rób."
 }

@@ -184,6 +184,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "E-mail vašeho účtu se má změnit z {{from}} na {{to}}.",
     auth_email_change_action: "Potvrdit změnu",
+    auth_magic_link_title: "Váš přihlašovací kód",
+    auth_magic_link_text:
+      "Opište tento kód do přihlášení na Backpacker Portal. Platí jen krátce a jen jednou. Nikomu ho neříkejte, ani nám.",
   },
   de: {
     offer_new: "Neues Angebot für „{{title}}“: {{price}}",
@@ -315,6 +318,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "Die E-Mail-Adresse deines Kontos soll von {{from}} zu {{to}} geändert werden.",
     auth_email_change_action: "Änderung bestätigen",
+    auth_magic_link_title: "Dein Anmeldecode",
+    auth_magic_link_text:
+      "Gib diesen Code bei der Anmeldung auf Backpacker Portal ein. Er gilt nur kurz und nur einmal. Gib ihn niemandem weiter, auch uns nicht.",
   },
   en: {
     offer_new: "New offer for {{title}}: {{price}}",
@@ -437,6 +443,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "The e-mail of your account is to change from {{from}} to {{to}}.",
     auth_email_change_action: "Confirm change",
+    auth_magic_link_title: "Your sign-in code",
+    auth_magic_link_text:
+      "Enter this code where you are signing in to Backpacker Portal. It works once and only for a short time. Do not give it to anybody, not even to us.",
   },
   es: {
     offer_new: "Nueva oferta por «{{title}}»: {{price}}",
@@ -563,6 +572,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "El correo de tu cuenta va a cambiar de {{from}} a {{to}}.",
     auth_email_change_action: "Confirmar cambio",
+    auth_magic_link_title: "Tu código para iniciar sesión",
+    auth_magic_link_text:
+      "Escribe este código al iniciar sesión en Backpacker Portal. Sirve una sola vez y por poco tiempo. No se lo des a nadie, tampoco a nosotros.",
   },
   fr: {
     offer_new: "Nouvelle offre pour « {{title}} » : {{price}}",
@@ -693,6 +705,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "L’adresse e-mail de ton compte va passer de {{from}} à {{to}}.",
     auth_email_change_action: "Confirmer le changement",
+    auth_magic_link_title: "Ton code de connexion",
+    auth_magic_link_text:
+      "Saisis ce code pour te connecter à Backpacker Portal. Il ne fonctionne qu’une fois et pendant peu de temps. Ne le donne à personne, même pas à nous.",
   },
   it: {
     offer_new: "Nuova offerta per «{{title}}»: {{price}}",
@@ -824,6 +839,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "L’e-mail del tuo account sta per cambiare da {{from}} a {{to}}.",
     auth_email_change_action: "Conferma modifica",
+    auth_magic_link_title: "Il tuo codice di accesso",
+    auth_magic_link_text:
+      "Inserisci questo codice per accedere a Backpacker Portal. Funziona una sola volta e per poco tempo. Non darlo a nessuno, nemmeno a noi.",
   },
   ja: {
     offer_new: "「{{title}}」に新しいオファーがあります：{{price}}",
@@ -950,6 +968,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "アカウントのメールアドレスを{{from}}から{{to}}に変更します。",
     auth_email_change_action: "変更を確認",
+    auth_magic_link_title: "ログインコード",
+    auth_magic_link_text:
+      "Backpacker Portalのログイン画面にこのコードを入力してください。有効なのは短い時間、1回だけです。私たちを含め、誰にも教えないでください。",
   },
   ko: {
     offer_new: "‘{{title}}’에 새 제안이 왔어요: {{price}}",
@@ -1072,6 +1093,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_title: "새 이메일 주소를 인증해 주세요",
     auth_email_change_text: "계정 이메일 변경 요청: {{from}} → {{to}}",
     auth_email_change_action: "변경 확인",
+    auth_magic_link_title: "로그인 코드",
+    auth_magic_link_text:
+      "Backpacker Portal 로그인 화면에 이 코드를 입력하세요. 짧은 시간 동안 한 번만 쓸 수 있습니다. 저희를 포함해 누구에게도 알려 주지 마세요.",
   },
   nl: {
     offer_new: "Nieuw bod op ‘{{title}}’: {{price}}",
@@ -1200,6 +1224,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "Het e-mailadres van je account verandert van {{from}} in {{to}}.",
     auth_email_change_action: "Wijziging bevestigen",
+    auth_magic_link_title: "Je inlogcode",
+    auth_magic_link_text:
+      "Vul deze code in bij het inloggen op Backpacker Portal. Hij werkt één keer en maar kort. Geef hem aan niemand, ook niet aan ons.",
   },
   pl: {
     offer_new: "Nowa oferta na „{{title}}”: {{price}}",
@@ -1329,6 +1356,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "Adres e-mail Twojego konta ma się zmienić z {{from}} na {{to}}.",
     auth_email_change_action: "Potwierdź zmianę",
+    auth_magic_link_title: "Twój kod logowania",
+    auth_magic_link_text:
+      "Wpisz ten kod podczas logowania do Backpacker Portal. Działa tylko raz i przez krótki czas. Nie podawaj go nikomu, nawet nam.",
   },
   pt: {
     offer_new: "Nova oferta por “{{title}}”: {{price}}",
@@ -1453,6 +1483,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "O e-mail da sua conta vai mudar de {{from}} para {{to}}.",
     auth_email_change_action: "Confirmar alteração",
+    auth_magic_link_title: "Seu código de acesso",
+    auth_magic_link_text:
+      "Digite este código ao entrar no Backpacker Portal. Ele funciona uma única vez e por pouco tempo. Não o passe a ninguém, nem a nós.",
   },
   ru: {
     offer_new: "Новое предложение по объявлению «{{title}}»: {{price}}",
@@ -1579,6 +1612,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "Адрес эл. почты твоего аккаунта изменится с {{from}} на {{to}}.",
     auth_email_change_action: "Подтвердить изменение",
+    auth_magic_link_title: "Твой код для входа",
+    auth_magic_link_text:
+      "Введи этот код при входе на Backpacker Portal. Он действует недолго и только один раз. Не сообщай его никому, даже нам.",
   },
   th: {
     offer_new: 'มีข้อเสนอใหม่สำหรับ "{{title}}": {{price}}',
@@ -1693,6 +1729,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_title: "ยืนยันอีเมลใหม่ของคุณ",
     auth_email_change_text: "อีเมลของบัญชีคุณกำลังจะเปลี่ยนจาก {{from}} เป็น {{to}}",
     auth_email_change_action: "ยืนยันการเปลี่ยนแปลง",
+    auth_magic_link_title: "รหัสเข้าสู่ระบบของคุณ",
+    auth_magic_link_text:
+      "กรอกรหัสนี้ในหน้าเข้าสู่ระบบของ Backpacker Portal ใช้ได้ครั้งเดียวและในเวลาสั้น ๆ เท่านั้น อย่าบอกรหัสนี้กับใคร รวมถึงเราด้วย",
   },
   tr: {
     offer_new: "“{{title}}” için yeni teklif: {{price}}",
@@ -1816,6 +1855,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "Hesabının e-posta adresi değişecek: {{from}} → {{to}}.",
     auth_email_change_action: "Değişikliği onayla",
+    auth_magic_link_title: "Giriş kodun",
+    auth_magic_link_text:
+      "Backpacker Portal’a girerken bu kodu yaz. Kod kısa bir süre ve yalnızca bir kez geçerlidir. Kimseyle paylaşma, bizimle bile.",
   },
   vi: {
     offer_new: "Có người trả giá mới cho “{{title}}”: {{price}}",
@@ -1940,6 +1982,9 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_text:
       "Email của tài khoản sẽ đổi từ {{from}} sang {{to}}.",
     auth_email_change_action: "Xác nhận thay đổi",
+    auth_magic_link_title: "Mã đăng nhập của bạn",
+    auth_magic_link_text:
+      "Nhập mã này khi đăng nhập Backpacker Portal. Mã chỉ dùng được một lần và trong thời gian ngắn. Đừng đưa mã cho ai, kể cả chúng tôi.",
   },
   zh: {
     offer_new: "“{{title}}”有新出价：{{price}}",
@@ -2057,5 +2102,8 @@ export const notificationTexts: Record<string, Texts> = {
     auth_email_change_title: "验证你的新邮箱",
     auth_email_change_text: "你的账号邮箱将从 {{from}} 改为 {{to}}。",
     auth_email_change_action: "确认更改",
+    auth_magic_link_title: "你的登录验证码",
+    auth_magic_link_text:
+      "在 Backpacker Portal 登录时输入此验证码。验证码只能使用一次，且很快失效。不要告诉任何人，包括我们。",
   },
 };

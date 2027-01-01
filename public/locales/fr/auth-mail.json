@@ -14,5 +14,9 @@
     "text": "L’adresse e-mail de ton compte va passer de {{from}} à {{to}}.",
     "action": "Confirmer le changement"
   },
+  "magic_link": {
+    "title": "Ton code de connexion",
+    "text": "Saisis ce code pour te connecter à Backpacker Portal. Il ne fonctionne qu’une fois et pendant peu de temps. Ne le donne à personne, même pas à nous."
+  },
   "ignore": "Si tu n’as rien demandé, ne fais rien."
 }

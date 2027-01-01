@@ -14,5 +14,9 @@
     "text": "Die E-Mail-Adresse deines Kontos soll von {{from}} zu {{to}} geändert werden.",
     "action": "Änderung bestätigen"
   },
+  "magic_link": {
+    "title": "Dein Anmeldecode",
+    "text": "Gib diesen Code bei der Anmeldung auf Backpacker Portal ein. Er gilt nur kurz und nur einmal. Gib ihn niemandem weiter, auch uns nicht."
+  },
   "ignore": "Wenn du das nicht angefordert hast, musst du nichts tun."
 }

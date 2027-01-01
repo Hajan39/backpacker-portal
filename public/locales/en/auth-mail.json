@@ -14,5 +14,9 @@
     "text": "The e-mail of your account is to change from {{from}} to {{to}}.",
     "action": "Confirm change"
   },
+  "magic_link": {
+    "title": "Your sign-in code",
+    "text": "Enter this code where you are signing in to Backpacker Portal. It works once and only for a short time. Do not give it to anybody, not even to us."
+  },
   "ignore": "If you did not ask for this, do nothing."
 }
