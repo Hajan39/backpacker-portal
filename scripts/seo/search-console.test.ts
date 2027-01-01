@@ -74,7 +74,7 @@ it("gets in without a stored key and only to read", async () => {
   });
   // Google never gets the key of the database, and the database no token of Google.
   for (const { url, token } of calls.slice(3)) {
-    expect(token).toBe(url.startsWith("https://db.test") ? "Bearer service-key" : "Bearer google-token");
+    expect(token).toBe(new URL(url).host === "db.test" ? "Bearer service-key" : "Bearer google-token");
   }
 });
 
