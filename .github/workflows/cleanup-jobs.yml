@@ -55,6 +55,30 @@ jobs:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           PGSSLMODE: require
 
+      # The browser of a member deletes the files before the account. What it left
+      # would stay public, so this fails until somebody deletes it in the storage.
+      - name: Look for photos of deleted accounts
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          DB_URL=$(printf '%s' "$DB_URL" | tr -d '\r\n')
+          LEFT=$(psql "$DB_URL" -v ON_ERROR_STOP=1 -tAc "
+            SELECT count(*) FROM storage.objects o
+            WHERE (o.bucket_id IN ('profiles', 'listings')
+                AND NOT EXISTS (SELECT 1 FROM public.users u
+                                WHERE u.id::text = split_part(o.name, '/', 1)))
+              OR (o.bucket_id = 'stays'
+                AND NOT EXISTS (SELECT 1 FROM public.users u
+                                WHERE u.id::text = o.owner_id));")
+          echo "Photos of accounts that are gone: $LEFT"
+          if [ "$LEFT" -gt 0 ]; then
+            echo "::error::$LEFT photos belong to no account. See docs/administration.md."
+            exit 1
+          fi
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PGSSLMODE: require
+
       - name: Count invited friends
         if: ${{ !cancelled() && !inputs.dry_run }}
         run: |

@@ -11,7 +11,11 @@ import { Fold } from "@/components/forms/fold";
 import { useAppForm } from "@/components/forms/form-context";
 import { Input } from "@/components/ui/input";
 import { MemberAvatar } from "@/components/user/member-avatar";
-import { PHOTO_TYPES, uploadPhoto } from "@/services/photos-service";
+import {
+  forgetPhotos,
+  PHOTO_TYPES,
+  uploadPhoto,
+} from "@/services/photos-service";
 import type { UserProfile } from "@/types/user";
 import { sanitizeTags, sanitizeText } from "@/utils/sanitization";
 import { cleanLinks, type LinkService } from "@/utils/social-link";
@@ -158,6 +162,7 @@ const LoadedProfileForm: React.FC<
 
       // The photo is saved at once, without waiting for the rest of the form.
       await updateProfile({ profile_picture: publicUrl });
+      await forgetPhotos([profile.profile_picture ?? ""]);
       await refreshProfile();
       setProfileImageUrl(publicUrl);
       showToast({

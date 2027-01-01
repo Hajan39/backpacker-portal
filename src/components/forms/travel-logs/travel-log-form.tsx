@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { clearDraft, saveDraft, useDraft } from "@/hooks/use-draft";
-import { uploadPhotos } from "@/services/photos-service";
+import { forgetPhotos, uploadPhotos } from "@/services/photos-service";
 import {
   createTravelLog,
   updateTravelLog,
@@ -245,9 +245,12 @@ export function TravelLogForm({
         photos: [...values.photos, ...(await uploadPhotos(files, userId))],
         visibility: publish ? "WAITING" : "PRIVATE",
       };
-      return log
-        ? updateTravelLog(log.id, data)
-        : createTravelLog({ ...data, user_id: userId });
+      if (!log) {
+        return createTravelLog({ ...data, user_id: userId });
+      }
+      const saved = await updateTravelLog(log.id, data);
+      await forgetPhotos(log.photos ?? [], data.photos);
+      return saved;
     },
     onSuccess: (saved) => {
       clearDraft(name, userId);
