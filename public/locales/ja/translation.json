@@ -1696,7 +1696,8 @@
   "maps": {
     "selectLocations": "場所を選択すると地図に表示されます",
     "unknownCity": "不明な都市",
-    "unknownCountry": "不明な国"
+    "zoomIn": "拡大",
+    "zoomOut": "縮小"
   },
   "blocking": {
     "block": "ブロック",

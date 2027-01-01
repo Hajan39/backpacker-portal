@@ -1,6 +1,7 @@
 import L from "leaflet";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { streetMap, useButtonNames } from "@/components/maps/street-map";
 import {
   type Box,
   type Point,
@@ -10,7 +11,6 @@ import {
 import type { MapPlace } from "@/services/outdoors/spots-service";
 import type { OutdoorKind } from "@/types/outdoors";
 import { KIND_ICONS } from "./kinds";
-import { streetMap } from "./leaflet-map";
 
 const PIN = 32;
 const PIN_CLASS =
@@ -79,6 +79,7 @@ export function OutdoorMap({
       pins.current = null;
     };
   }, []);
+  useButtonNames(map);
 
   useEffect(() => {
     map.current?.setView([target.lat, target.lng], target.zoom);

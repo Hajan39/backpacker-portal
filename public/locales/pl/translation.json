@@ -1703,7 +1703,8 @@
   "maps": {
     "selectLocations": "Wybierz lokalizacje, aby zobaczyć je na mapie",
     "unknownCity": "Nieznane miasto",
-    "unknownCountry": "Nieznany kraj"
+    "zoomIn": "Przybliż",
+    "zoomOut": "Oddal"
   },
   "blocking": {
     "block": "Zablokuj",

@@ -2112,7 +2112,8 @@
   "maps": {
     "selectLocations": "Vyberte místa a uvidíte je na mapě",
     "unknownCity": "Neznámé město",
-    "unknownCountry": "Neznámá země"
+    "zoomIn": "Přiblížit",
+    "zoomOut": "Oddálit"
   },
   "blocking": {
     "block": "Zablokovat",

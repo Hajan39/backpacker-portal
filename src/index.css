@@ -79,10 +79,32 @@ body {
   background: var(--background);
 }
 
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
+/*
+ * The styles of Leaflet come later, with the first map. The container in front
+ * makes these win all the same.
+ */
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
   background: var(--card);
   color: var(--foreground);
+}
+
+.leaflet-container .leaflet-popup-content {
+  margin: 0.875rem 2.75rem 0.875rem 1rem;
+}
+
+.leaflet-container .leaflet-popup a.leaflet-popup-close-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--muted-foreground);
+  font-size: 1.25rem;
+  line-height: 2.75rem;
+}
+
+.leaflet-container.leaflet-touch .leaflet-bar a {
+  width: 2.75rem;
+  height: 2.75rem;
+  line-height: 2.75rem;
 }
 
 /* Street maps exist only in light colours. */

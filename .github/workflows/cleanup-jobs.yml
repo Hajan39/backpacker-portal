@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Dry run — only show what would be deleted"
+        description: "Dry run — only count what would be deleted"
         type: boolean
         required: false
         default: false
@@ -81,10 +81,13 @@ jobs:
             OR (source IS NULL AND valid_until < current_date - 180)
           )"
 
-          echo "=== Jobs to be deleted ==="
+          # Counts only: anybody can read these logs, and some adverts are of members.
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c "
-            SELECT id, title, company, location, created_at, valid_until
-            FROM public.jobs WHERE $CONDITION ORDER BY created_at;
+            SELECT CASE WHEN source IS NULL THEN 'members' ELSE source END AS source,
+              CASE WHEN valid_until IS NULL THEN 'no end, over 30 days old'
+                ELSE 'ended' END AS reason,
+              count(*) AS jobs
+            FROM public.jobs WHERE $CONDITION GROUP BY 1, 2 ORDER BY 1, 2;
           "
 
           COUNTS=$(psql "$DB_URL" -v ON_ERROR_STOP=1 -tAF ' ' -c "

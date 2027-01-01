@@ -1696,7 +1696,8 @@
   "maps": {
     "selectLocations": "เลือกสถานที่เพื่อดูบนแผนที่",
     "unknownCity": "ไม่ทราบเมือง",
-    "unknownCountry": "ไม่ทราบประเทศ"
+    "zoomIn": "ซูมเข้า",
+    "zoomOut": "ซูมออก"
   },
   "blocking": {
     "block": "บล็อก",

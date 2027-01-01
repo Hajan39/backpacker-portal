@@ -1,9 +1,9 @@
 import L from "leaflet";
 import { MapPin } from "lucide-react";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
+import { MapContainer, Marker, Popup } from "react-leaflet";
+import { MapSetup } from "./map-setup";
+import { motionOptions } from "./street-map";
 
 // Custom styles for numbered markers
 const customMarkerStyles = `
@@ -20,24 +20,6 @@ if (typeof document !== "undefined") {
   document.head.appendChild(style);
 }
 
-// Fix for default marker icons in React/Webpack
-import icon from "leaflet/dist/images/marker-icon.png";
-import iconRetina from "leaflet/dist/images/marker-icon-2x.png";
-import iconShadow from "leaflet/dist/images/marker-shadow.png";
-
-const DefaultIcon = L.icon({
-  iconUrl: icon,
-  shadowUrl: iconShadow,
-  iconRetinaUrl: iconRetina,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  tooltipAnchor: [16, -28],
-  shadowSize: [41, 41],
-});
-
-L.Marker.prototype.options.icon = DefaultIcon;
-
 type Location = {
   cityName: string;
   countryName: string;
@@ -51,42 +33,6 @@ type LocationsMapProps = {
   height?: string;
   className?: string;
 };
-
-// Component to fit map bounds to markers
-function MapBounds({ locations }: { locations: Location[] }) {
-  const map = useMap();
-  const validLocations = locations.filter(
-    (loc) => loc.latitude !== null && loc.longitude !== null
-  );
-
-  useEffect(() => {
-    if (validLocations.length === 0) {
-      return;
-    }
-
-    if (validLocations.length === 1) {
-      const loc = validLocations[0];
-      if (loc.latitude != null && loc.longitude != null) {
-        map.setView([loc.latitude, loc.longitude], 10);
-      }
-    } else {
-      const bounds = L.latLngBounds(
-        validLocations
-          .filter((loc) => loc.latitude != null && loc.longitude != null)
-          .map(
-            (loc) =>
-              [loc.latitude as number, loc.longitude as number] as [
-                number,
-                number,
-              ]
-          )
-      );
-      map.fitBounds(bounds, { padding: [20, 20] });
-    }
-  }, [map, validLocations]);
-
-  return null;
-}
 
 export function LocationsMap({
   locations,
@@ -137,15 +83,20 @@ export function LocationsMap({
     >
       <MapContainer
         center={center}
+        // One finger scrolls the page past this small map, two move the map.
+        dragging={!window.matchMedia("(pointer: coarse)").matches}
         scrollWheelZoom={true}
         style={{ height: "100%", width: "100%" }}
         zoom={defaultZoom}
+        {...motionOptions()}
       >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        <MapSetup
+          points={validLocations.flatMap(({ latitude, longitude }) =>
+            latitude !== null && longitude !== null
+              ? [[latitude, longitude] as [number, number]]
+              : []
+          )}
         />
-        <MapBounds locations={validLocations} />
         {validLocations.map((location, index) => {
           if (location.latitude === null || location.longitude === null) {
             return null;
@@ -168,7 +119,7 @@ export function LocationsMap({
                 border: 3px solid white;
                 box-shadow: 0 2px 4px rgba(0,0,0,0.3);
               ">
-                <div style="
+                <div aria-hidden="true" style="
                   transform: rotate(45deg);
                   color: white;
                   font-weight: bold;
@@ -191,9 +142,10 @@ export function LocationsMap({
               // biome-ignore lint/suspicious/noArrayIndexKey: two places may share coordinates
               key={`${location.latitude}-${location.longitude}-${index}`}
               position={[location.latitude, location.longitude]}
+              title={location.cityName || t("maps.unknownCity", "Unknown City")}
             >
               <Popup>
-                <div className="p-2">
+                <div>
                   <div className="font-semibold text-sm">
                     {location.isPrimary && (
                       <MapPin
@@ -203,10 +155,11 @@ export function LocationsMap({
                     )}
                     {location.cityName || t("maps.unknownCity", "Unknown City")}
                   </div>
-                  <div className="text-muted-foreground text-xs">
-                    {location.countryName ||
-                      t("maps.unknownCountry", "Unknown Country")}
-                  </div>
+                  {location.countryName && (
+                    <div className="text-muted-foreground text-xs">
+                      {location.countryName}
+                    </div>
+                  )}
                   {location.isPrimary && (
                     <div className="mt-1 text-primary text-xs">
                       {t("listings.form.primaryLocation", "Primary Location")}
