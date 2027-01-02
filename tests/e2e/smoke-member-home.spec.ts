@@ -301,3 +301,26 @@ test("places of others that do not load leave the overview as it is", async ({
   await expect(page.getByTestId("mine-stays")).toBeVisible();
   await expect(page.getByTestId("new-stays")).toHaveCount(0);
 });
+
+test("a deleted advert is not among my things", async ({ page }) => {
+  await page.route(
+    (url) =>
+      url.pathname === "/rest/v1/listings" && url.searchParams.has("owner_id"),
+    (route) => {
+      const { searchParams } = new URL(route.request().url());
+      const all = [
+        { id: id(1), title: "Old rope", status: "deleted" },
+        { id: id(2), title: "Good tent", status: "owned" },
+      ];
+      return route.fulfill({
+        headers: CORS,
+        json: all.filter(
+          ({ status }) => searchParams.get("status") !== `neq.${status}`
+        ),
+      });
+    }
+  );
+  await page.goto("/");
+  await expect(page.getByText("Good tent")).toBeVisible();
+  await expect(page.getByText("Old rope")).toHaveCount(0);
+});

@@ -323,7 +323,9 @@ export async function getListingWithDetails(
     .single();
 
   if (listingError) {
-    throw new Error(`Failed to fetch listing: ${listingError.message}`);
+    throw new Error(`Failed to fetch listing: ${listingError.message}`, {
+      cause: listingError,
+    });
   }
 
   return withOwnVin(toListingWithDetails(listing));

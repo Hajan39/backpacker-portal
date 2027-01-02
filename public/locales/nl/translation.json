@@ -172,7 +172,8 @@
       "notFound": "Geen valuta gevonden",
       "select": "Kies valuta"
     },
-    "fieldHelp": "Hulp"
+    "fieldHelp": "Hulp",
+    "member": "Een lid"
   },
   "community": {
     "endOfList": "Je hebt alle reizigers in de community gezien",
@@ -994,7 +995,6 @@
     "offers": {
       "accept": "Bod accepteren",
       "askingPrice": "Vraagprijs",
-      "buyerOffer": "Bod van koper",
       "confirmAccept": "Bod accepteren",
       "confirmAcceptDesc": "Dit bod accepteren? Hiermee start de overdracht.",
       "confirmReject": "Bod afwijzen",
@@ -1116,7 +1116,6 @@
   },
   "messages": {
     "badge": "Jouw inbox",
-    "conversation": "Gesprek",
     "filters": {
       "all": "Alle",
       "direct": "Direct",
@@ -1140,6 +1139,7 @@
     },
     "startFailed": "Gesprek starten mislukt",
     "sendFailed": "Bericht verzenden mislukt",
+    "notAllowed": "Je kunt dit lid niet schrijven.",
     "you": "Jij",
     "writeFirst": "Schrijf het eerste bericht.",
     "unread": "ongelezen"
@@ -1668,6 +1668,7 @@
   },
   "reviews": {
     "rate": "Hoe ging het met {{name}}?",
+    "rateNameless": "Hoe ging het?",
     "rateHint": "Je beoordeling is openbaar en helpt anderen kiezen.",
     "stars": "{{rating}} van 5 sterren",
     "comment": "Opmerking",

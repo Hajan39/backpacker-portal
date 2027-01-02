@@ -71,6 +71,7 @@ const listings = (me: string) =>
       .from("listings")
       .select("id, title, status")
       .eq("owner_id", me)
+      .neq("status", "deleted")
       .order("created_at", { ascending: false })
       .limit(MAX_ROWS)
   );

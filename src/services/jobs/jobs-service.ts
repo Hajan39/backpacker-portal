@@ -677,7 +677,8 @@ export const JobsService = {
             id,
             title,
             company,
-            location
+            location,
+            closed_at
           )
         `
         )

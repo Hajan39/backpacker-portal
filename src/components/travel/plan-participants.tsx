@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { UserService } from "@/services/user/user-service";
-import type { UserProfile } from "@/types/user";
+import { shownName } from "@/utils/user-utils";
 
 const MIN_SEARCH = 2;
 const SEARCH_DELAY_MS = 300;
@@ -19,9 +19,6 @@ type PlanParticipantsProps = {
   onChange?: (ids: string[]) => void | Promise<void>;
   actions?: (id: string) => ReactNode;
 };
-
-const nameOf = (profile?: UserProfile | null): string =>
-  profile?.display_name || profile?.name || "…";
 
 /**
  * Who is on a travel plan. People are found by their name among the visible
@@ -102,7 +99,7 @@ export function PlanParticipants({
                     type="button"
                   >
                     <UserPlus aria-hidden className="h-4 w-4 text-primary" />
-                    {nameOf(profile)}
+                    {shownName(t, profile)}
                   </button>
                 </li>
               ))}
@@ -118,7 +115,11 @@ export function PlanParticipants({
       )}
       <ul className="space-y-2">
         {ids.map((id, index) => {
-          const name = nameOf(profiles[index]?.data);
+          const name = shownName(
+            t,
+            profiles[index]?.data,
+            profiles[index]?.isPending
+          );
           return (
             <li
               className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-muted px-3 py-2 text-sm"

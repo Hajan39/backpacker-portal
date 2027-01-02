@@ -172,7 +172,8 @@
       "notFound": "통화를 찾을 수 없습니다",
       "select": "통화 선택"
     },
-    "fieldHelp": "도움말"
+    "fieldHelp": "도움말",
+    "member": "회원"
   },
   "community": {
     "endOfList": "커뮤니티의 모든 여행자를 확인했어요",
@@ -994,7 +995,6 @@
     "offers": {
       "accept": "제안 수락",
       "askingPrice": "희망 가격",
-      "buyerOffer": "구매자의 제안",
       "confirmAccept": "제안 수락",
       "confirmAcceptDesc": "이 제안을 수락할까요? 양도 절차가 시작돼요.",
       "confirmReject": "제안 거절",
@@ -1116,7 +1116,6 @@
   },
   "messages": {
     "badge": "내 받은편지함",
-    "conversation": "대화",
     "filters": {
       "all": "전체",
       "direct": "1:1",
@@ -1140,6 +1139,7 @@
     },
     "startFailed": "대화를 시작하지 못했습니다",
     "sendFailed": "메시지를 보내지 못했습니다",
+    "notAllowed": "이 회원에게는 메시지를 보낼 수 없어요.",
     "you": "나",
     "writeFirst": "첫 메시지를 보내 보세요.",
     "unread": "읽지 않음"
@@ -1667,6 +1667,7 @@
   },
   "reviews": {
     "rate": "{{name}} 님과의 거래는 어땠나요?",
+    "rateNameless": "거래는 어땠나요?",
     "rateHint": "평가는 공개되며 다른 사람의 결정에 도움이 돼요.",
     "stars": "별 5개 중 {{rating}}개",
     "comment": "의견",

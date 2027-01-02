@@ -172,7 +172,8 @@
       "notFound": "No currencies found",
       "select": "Select currency"
     },
-    "fieldHelp": "Help"
+    "fieldHelp": "Help",
+    "member": "A member"
   },
   "community": {
     "endOfList": "You've seen all travelers in the community",
@@ -994,7 +995,6 @@
     "offers": {
       "accept": "Accept Offer",
       "askingPrice": "Asking Price",
-      "buyerOffer": "Buyer's Offer",
       "confirmAccept": "Accept Offer",
       "confirmAcceptDesc": "Accept this offer? This will start the transfer process.",
       "confirmReject": "Reject Offer",
@@ -1116,7 +1116,6 @@
   },
   "messages": {
     "badge": "Your Inbox",
-    "conversation": "Conversation",
     "filters": {
       "all": "All",
       "direct": "Direct",
@@ -1140,6 +1139,7 @@
     },
     "startFailed": "Failed to start conversation",
     "sendFailed": "Failed to send message",
+    "notAllowed": "You cannot write to this member.",
     "you": "You",
     "writeFirst": "Write the first message.",
     "unread": "unread"
@@ -2073,6 +2073,7 @@
   },
   "reviews": {
     "rate": "How did it go with {{name}}?",
+    "rateNameless": "How did it go?",
     "rateHint": "Your rating is public and helps others decide.",
     "stars": "{{rating}} out of 5 stars",
     "comment": "Comment",

@@ -47,7 +47,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
             )}
             <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-2">
               {title && (
-                <h1 className="max-w-full flex-1 break-words font-semibold text-2xl text-foreground sm:text-3xl">
+                <h1 className="wrap-anywhere max-w-full flex-1 font-semibold text-2xl text-foreground sm:text-3xl">
                   {title}
                 </h1>
               )}
@@ -73,7 +73,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
         {(title || description) && (
           <div className="mb-4 sm:mb-6">
             {title && (
-              <h1 className="font-semibold text-2xl text-foreground sm:text-3xl">
+              <h1 className="wrap-anywhere font-semibold text-2xl text-foreground sm:text-3xl">
                 {title}
               </h1>
             )}

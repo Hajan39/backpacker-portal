@@ -25,8 +25,8 @@ export const EMPTY_JOB: JobValues = {
   company: "",
   location: "",
   salary_amount: null,
-  salary_currency: "CZK",
-  salary_frequency: "monthly",
+  salary_currency: null,
+  salary_frequency: null,
   description: "",
   category: "",
   duration: "",
@@ -85,6 +85,13 @@ export function jobProblems(
   const salary = Number(value.salary_amount);
   if (!(Number.isInteger(salary) && salary >= 0)) {
     problems.salary_amount = t("steps.wholeNumber");
+  }
+  if (salary > 0) {
+    for (const field of ["salary_currency", "salary_frequency"] as const) {
+      if (!value[field]) {
+        problems[field] = t("steps.required");
+      }
+    }
   }
   return problems;
 }

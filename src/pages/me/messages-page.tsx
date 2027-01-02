@@ -17,6 +17,8 @@ import { useTopOffset } from "@/hooks/use-top-offset";
 import { cn } from "@/lib/utils";
 import { MessagesService } from "@/services/messages/messages-service";
 import { canAccessMessenger } from "@/utils/auth-utils";
+import { isRefused } from "@/utils/supabase-helpers";
+import { shownName } from "@/utils/user-utils";
 
 const MessagesPage: React.FC = () => {
   const { t } = useTranslation();
@@ -106,10 +108,7 @@ const MessagesPage: React.FC = () => {
     return found;
   }, [currentUser, currentConv]);
 
-  const otherParticipantName = useMemo(() => {
-    const p = participants[otherParticipantId];
-    return p?.display_name || p?.name || t("messages.conversation");
-  }, [participants, otherParticipantId, t]);
+  const otherParticipantName = shownName(t, participants[otherParticipantId]);
 
   // Handle conversation selection with URL update
   const handleConversationSelect = (conversationId: string) => {
@@ -148,6 +147,11 @@ const MessagesPage: React.FC = () => {
     } catch (err) {
       console.error(err);
       write((typed) => typed || draft);
+      // One of the two blocked the other. Trying again would not help.
+      if (err instanceof Error && isRefused(err.cause)) {
+        toast.error(t("messages.notAllowed"));
+        return;
+      }
       toast.error(t("messages.sendFailed", "Failed to send message"), {
         description: t("common.tryAgain"),
       });

@@ -172,7 +172,8 @@
       "notFound": "未找到货币",
       "select": "选择货币"
     },
-    "fieldHelp": "帮助"
+    "fieldHelp": "帮助",
+    "member": "一位成员"
   },
   "community": {
     "endOfList": "社区里的旅行者你都看完了",
@@ -994,7 +995,6 @@
     "offers": {
       "accept": "接受出价",
       "askingPrice": "要价",
-      "buyerOffer": "买家出价",
       "confirmAccept": "接受出价",
       "confirmAcceptDesc": "要接受这个出价吗？接受后将开始过户流程。",
       "confirmReject": "拒绝出价",
@@ -1116,7 +1116,6 @@
   },
   "messages": {
     "badge": "你的收件箱",
-    "conversation": "对话",
     "filters": {
       "all": "全部",
       "direct": "私信",
@@ -1140,6 +1139,7 @@
     },
     "startFailed": "无法开始会话",
     "sendFailed": "消息发送失败",
+    "notAllowed": "你无法给这位成员发消息。",
     "you": "您",
     "writeFirst": "发送第一条消息吧。",
     "unread": "未读"
@@ -1667,6 +1667,7 @@
   },
   "reviews": {
     "rate": "与 {{name}} 的交易怎么样？",
+    "rateNameless": "交易怎么样？",
     "rateHint": "你的评价是公开的，可帮助他人做决定。",
     "stars": "{{rating}} 星（满分 5 星）",
     "comment": "评论",

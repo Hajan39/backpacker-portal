@@ -54,6 +54,14 @@ it("lifts the block the member made, not the one made against them", async () =>
   ]);
 });
 
+it("tells a refused message from one that did not arrive", async () => {
+  const refused = { code: "42501", message: "You cannot contact this member" };
+  answer({ data: null, error: refused });
+  await expect(
+    MessagesService.sendMessage("c", { text: "Hi" } as never, me)
+  ).rejects.toMatchObject({ cause: refused });
+});
+
 it("deletes the files before the account", async () => {
   const order: string[] = [];
   rentalPhotos.mockImplementation(async () => order.push("rental photos"));

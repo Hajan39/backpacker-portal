@@ -65,6 +65,41 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+const BUYER = "00000000-0000-4000-8000-000000000032";
+
+test("the seller sees who made the offer and can write to them", async ({
+  page,
+}) => {
+  await page.route("**/rpc/get_user_profile*", (route) =>
+    route.fulfill({
+      json:
+        route.request().postDataJSON()?.p_user_id === BUYER
+          ? [{ id: BUYER, name: "Petra", display_name: "Petra K." }]
+          : [],
+    })
+  );
+  await page.goto(`/me/listings/${LISTING}`);
+  await expect(page.getByRole("link", { name: "Petra K." })).toHaveAttribute(
+    "href",
+    `/users/${BUYER}`
+  );
+  await expect(page.getByRole("button", { name: "Send Message" })).toBeVisible();
+});
+
+test("a listing sold to somebody else says so at once", async ({ page }) => {
+  let asked = 0;
+  await page.route("**/rest/v1/listings?*", (route) => {
+    asked += 1;
+    return route.fulfill({
+      status: 406,
+      json: { code: "PGRST116", message: "no rows" },
+    });
+  });
+  await page.goto(`/me/listings/${LISTING}`);
+  await expect(page.getByText("Listing not found")).toBeVisible();
+  expect(asked).toBe(1);
+});
+
 for (const theme of ["light", "dark"]) {
   test(`editing an advert fits a phone in Czech: ${theme}`, async ({
     page,

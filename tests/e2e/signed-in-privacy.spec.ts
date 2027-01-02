@@ -88,9 +88,10 @@ test("a new profile is hidden until its owner shows it", async ({ browser }) => 
   await expect(question).toBeVisible();
   expect(await seenByGuest()).toEqual([]);
 
+  await question.getByLabel("Display name").fill("Fresh Fruit");
   await question.getByRole("button", { name: "Show my profile" }).click();
   await expect(question).toHaveCount(0);
-  expect(await seenByGuest()).toHaveLength(1);
+  expect(await seenByGuest()).toMatchObject([{ display_name: "Fresh Fruit" }]);
   // Answered once, not asked again.
   await page.reload();
   await expect(page.getByTestId("member-board")).toBeVisible();

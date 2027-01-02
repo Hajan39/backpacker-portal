@@ -24,6 +24,9 @@ import { LocationSelect } from "./location-select";
 import { MemberLinksFields } from "./member-links-fields";
 import { TagsField, withTag } from "./tags-field";
 
+/** The database keeps no more. */
+const BIO_MAX_LENGTH = 500;
+
 type ProfileFormProps = {
   onSuccess?: () => void;
   onCancel?: () => void;
@@ -105,12 +108,16 @@ const LoadedProfileForm: React.FC<
           display_name: sanitizeText(value.displayName, { maxLength: 100 }),
           first_name: sanitizeText(value.first_name, { maxLength: 50 }),
           last_name: sanitizeText(value.last_name, { maxLength: 50 }),
-          bio: sanitizeText(value.bio, { maxLength: 500 }),
+          bio: sanitizeText(value.bio, { maxLength: BIO_MAX_LENGTH }),
           location: sanitizeText(value.location, { maxLength: 100 }),
           nationality: sanitizeText(value.nationality, { maxLength: 50 }),
           date_of_birth: value.dateOfBirth || null,
           travel_experience: value.travelExperience,
-          is_visible_in_community: value.isPublic,
+          // Somebody who was not asked yet has not said no.
+          ...((profile.is_visible_in_community !== null ||
+            form.getFieldMeta("isPublic")?.isDirty) && {
+            is_visible_in_community: value.isPublic,
+          }),
           profile_picture: profileImageUrl || null,
           profile_data: {
             languages: sanitizeTags(languages),
@@ -258,7 +265,12 @@ const LoadedProfileForm: React.FC<
           {(field) => (
             <field.Textarea
               help="profile.bio"
+              helperText={t("jobs.create.fields.descriptionCounter", {
+                used: field.state.value.length,
+                max: BIO_MAX_LENGTH,
+              })}
               label={t("profile.bio")}
+              maxLength={BIO_MAX_LENGTH}
               name="bio"
               rows={4}
             />

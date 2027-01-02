@@ -172,7 +172,8 @@
       "notFound": "Para birimi bulunamadı",
       "select": "Para birimi seç"
     },
-    "fieldHelp": "Yardım"
+    "fieldHelp": "Yardım",
+    "member": "Bir üye"
   },
   "community": {
     "endOfList": "Topluluktaki tüm gezginleri gördün",
@@ -994,7 +995,6 @@
     "offers": {
       "accept": "Teklifi kabul et",
       "askingPrice": "İstenen fiyat",
-      "buyerOffer": "Alıcının teklifi",
       "confirmAccept": "Teklifi kabul et",
       "confirmAcceptDesc": "Bu teklif kabul edilsin mi? Devir süreci başlayacak.",
       "confirmReject": "Teklifi reddet",
@@ -1116,7 +1116,6 @@
   },
   "messages": {
     "badge": "Gelen kutun",
-    "conversation": "Sohbet",
     "filters": {
       "all": "Tümü",
       "direct": "Doğrudan",
@@ -1140,6 +1139,7 @@
     },
     "startFailed": "Sohbet başlatılamadı",
     "sendFailed": "Mesaj gönderilemedi",
+    "notAllowed": "Bu üyeye yazamazsın.",
     "you": "Sen",
     "writeFirst": "İlk mesajı yaz.",
     "unread": "okunmadı"
@@ -1668,6 +1668,7 @@
   },
   "reviews": {
     "rate": "{{name}} ile nasıl geçti?",
+    "rateNameless": "Nasıl geçti?",
     "rateHint": "Puanın herkese açıktır ve başkalarının karar vermesine yardımcı olur.",
     "stars": "5 üzerinden {{rating}} yıldız",
     "comment": "Yorum",
