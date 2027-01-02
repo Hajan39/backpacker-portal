@@ -126,6 +126,7 @@ const NEVER = [
     "physician",
     "surgeon",
     "nurse practitioner",
+    "registered nurse",
     "np",
     "critical care",
     "rn",
@@ -228,7 +229,7 @@ const DENY = matchers([
   "lecturer",
   "superintendent",
   "nurse practitioner",
-  "registered nurse",
+  "industry placement",
   "head of",
   "vice president",
   "senior",
@@ -251,6 +252,15 @@ function titleScore(title: string): number {
     return 3;
   }
   return hasAny(title, WEAK) ? 2 : 0;
+}
+
+// Not the island of that name, which has a resort.
+const CHRISTMAS = /\b(?:christmas|xmas)\b(?! island)/i;
+const SEPTEMBER = 8;
+
+/** Work for Christmas is looked for in autumn; in January it is over. */
+export function isOutOfSeason(title: string, today: Date): boolean {
+  return CHRISTMAS.test(title) && today.getUTCMonth() < SEPTEMBER;
 }
 
 export function isTravelJob(input: TravelJobInput): boolean {

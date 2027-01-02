@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectCategory, isTravelJob } from "./relevance.ts";
+import { detectCategory, isOutOfSeason, isTravelJob } from "./relevance.ts";
 
 type Case = [string, boolean, Partial<Parameters<typeof isTravelJob>[0]>?];
 
@@ -30,6 +30,10 @@ const cases: Case[] = [
   ["Deckhand", true],
   ["Housekeeper at alpine lodge", true],
   ["Hostel Manager", true],
+  // An aged-care home that is called a hostel, and a year of an engineering degree.
+  ["Registered Nurse - Oolong Hostel", false],
+  ["Industry Placement - Structures", false, { description: "Our summer camp" }],
+  ["Industry Placement, Ski Resort", true],
   ["Seasonal Lift Technician", true],
   ["Farm Manager", true, { description: "Working holiday visas welcome" }],
   ["Sales Assistant", false, { description: "Seasonal position over summer" }],
@@ -69,6 +73,19 @@ const cases: Case[] = [
 describe("isTravelJob", () => {
   it.each(cases)("%s → %s", (title, expected, extra) => {
     expect(isTravelJob({ title, ...extra })).toBe(expected);
+  });
+});
+
+describe("isOutOfSeason", () => {
+  it.each([
+    ["Christmas Set Photographer - Stroud Mall", "2027-01-01", true],
+    ["Xmas Casual", "2026-08-31", true],
+    ["Christmas Set Photographer - Stroud Mall", "2026-09-01", false],
+    ["Christmas Casual", "2026-12-31", false],
+    ["Chef, Christmas Island", "2027-01-01", false],
+    ["Fruit Picker", "2027-01-01", false],
+  ])("%s on %s → %s", (title, day, expected) => {
+    expect(isOutOfSeason(title, new Date(day))).toBe(expected);
   });
 });
 
