@@ -20,6 +20,25 @@ import { decode, headersFor, redirectFor, rewriteFor } from "./rules.js";
 type Context = { waitUntil: (work: Promise<unknown>) => void };
 type Handler = (req: Request, context: Context) => Response | Promise<Response>;
 
+/** What advertisers and our own links add to follow a visit. No page reads it. */
+const FOLLOWS_A_VISIT =
+  /^(utm_.*|fbclid|gclid|gclsrc|dclid|gbraid|wbraid|srsltid|msclkid|ttclid|twclid|yclid|li_fat_id|igshid|igsh|mc_cid|mc_eid|_gl|_ga)$/i;
+
+/**
+ * Otherwise every visit from a shared link would make its own page. The page is
+ * also made from this address, so nothing of one visitor gets into it. Scripts in
+ * the browser still see the address the visitor opened.
+ */
+function withoutTracking(target: URL): URL {
+  const clean = new URL(target);
+  for (const name of [...target.searchParams.keys()]) {
+    if (FOLLOWS_A_VISIT.test(name)) {
+      clean.searchParams.delete(name);
+    }
+  }
+  return clean;
+}
+
 const text = (body: string, status: number, headers?: HeadersInit) =>
   new Response(body, { status, headers });
 
@@ -64,13 +83,15 @@ export function site(files: Files, apply: Record<string, Handler> = functions) {
   const cached = pageCache();
 
   function call(handler: Handler, target: URL, req: Request) {
-    const run = async () => handler(new Request(target, req), context);
+    const run = async (address: URL) =>
+      handler(new Request(address, req), context);
     // Signed-in requests are never shared.
     if (req.method !== "GET" || req.headers.has("authorization")) {
-      return run();
+      return run(target);
     }
+    const page = withoutTracking(target);
     // The one header an answer depends on.
-    return cached(`${prefersMarkdown(req)} ${target.href}`, run);
+    return cached(`${prefersMarkdown(req)} ${page.href}`, () => run(page));
   }
 
   async function find(req: Request, url: URL): Promise<Response> {
