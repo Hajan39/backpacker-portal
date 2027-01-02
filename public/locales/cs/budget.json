@@ -1,7 +1,7 @@
 {
   "title": "Kalkulačka rozpočtu",
   "subtitle": "Kolik si můžete při práci v zahraničí vydělat, utratit a ušetřit.",
-  "disclaimer": "Jde o odhad, ne o daňové ani finanční poradenství. Pravidla pro mzdy, daně a víza se mění: ověřte si je na oficiálních stránkách.",
+  "disclaimer": "Jde o odhad, ne o daňové ani finanční poradenství. Pravidla pro mzdy, daně a víza se mění: ověřte si je na oficiálních stránkách. Některé vízové poplatky a částky platí jen pro české občany: ověřte si stránku pro svůj pas.",
   "source": "Zdroj:",
   "checked": "Ověřeno {{date}}.",
   "invalid": "Zadejte číslo od 0 do {{max}}.",

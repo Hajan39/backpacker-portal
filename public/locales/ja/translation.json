@@ -172,7 +172,8 @@
       "notFound": "通貨が見つかりません",
       "select": "通貨を選択"
     },
-    "fieldHelp": "ヘルプ"
+    "fieldHelp": "ヘルプ",
+    "member": "メンバー"
   },
   "community": {
     "endOfList": "コミュニティの旅行者をすべて表示しました",
@@ -506,8 +507,7 @@
     },
     "social": {
       "instagram": "InstagramのBackpackerPortal",
-      "facebook": "FacebookのBackpackerPortal",
-      "linkedin": "LinkedInのBackpackerPortal"
+      "facebook": "FacebookのBackpackerPortal"
     },
     "popular": "人気の求人検索"
   },
@@ -994,7 +994,6 @@
     "offers": {
       "accept": "オファーを承諾",
       "askingPrice": "希望価格",
-      "buyerOffer": "購入希望者のオファー",
       "confirmAccept": "オファーを承諾",
       "confirmAcceptDesc": "このオファーを承諾しますか？譲渡手続きが始まります。",
       "confirmReject": "オファーを拒否",
@@ -1116,7 +1115,6 @@
   },
   "messages": {
     "badge": "受信トレイ",
-    "conversation": "会話",
     "filters": {
       "all": "すべて",
       "direct": "ダイレクト",
@@ -1140,6 +1138,7 @@
     },
     "startFailed": "会話を開始できませんでした",
     "sendFailed": "メッセージを送信できませんでした",
+    "notAllowed": "このメンバーにはメッセージを送れません。",
     "you": "自分",
     "writeFirst": "最初のメッセージを書きましょう。",
     "unread": "未読"
@@ -1667,6 +1666,7 @@
   },
   "reviews": {
     "rate": "{{name}}さんとの取引はいかがでしたか？",
+    "rateNameless": "取引はいかがでしたか？",
     "rateHint": "評価は公開され、ほかの人の参考になります。",
     "stars": "5つ星中{{rating}}",
     "comment": "コメント",

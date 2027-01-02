@@ -1,7 +1,7 @@
 {
   "title": "Calculateur de budget",
   "subtitle": "Ce que vous pourriez gagner, dépenser et garder en travaillant à l’étranger.",
-  "disclaimer": "Il s’agit d’une estimation, pas d’un conseil fiscal ou financier. Les règles de salaire, d’impôt et de visa changent : consultez les pages officielles.",
+  "disclaimer": "Il s’agit d’une estimation, pas d’un conseil fiscal ou financier. Les règles de salaire, d’impôt et de visa changent : consultez les pages officielles. Certains frais de visa et montants ne concernent que les citoyens tchèques : vérifiez la page correspondant à votre passeport.",
   "source": "Source :",
   "checked": "Vérifié le {{date}}.",
   "invalid": "Saisissez un nombre de 0 à {{max}}.",

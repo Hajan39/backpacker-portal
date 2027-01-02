@@ -98,6 +98,11 @@ describe('LoginForm', () => {
 
     const googleButton = screen.getByRole('button', { name: 'Sign in with Google' });
     expect(googleButton).toBeInTheDocument();
+    // The sign of Google in its own colours, not the one of the browser Chrome.
+    const colours = [...googleButton.querySelectorAll('path')].map((path) =>
+      path.getAttribute('fill')
+    );
+    expect(colours).toEqual(['#4285F4', '#34A853', '#FBBC05', '#EA4335']);
   });
 
   it('renders forgot password link', () => {

@@ -77,6 +77,11 @@ export function ApplicationCard({
               <p className="text-muted-foreground text-sm">
                 {application.job.company} • {application.job.location}
               </p>
+              {application.job.closed_at && (
+                <p className="text-foreground text-sm">
+                  {t("jobs.detail.expired", "This job is no longer open.")}
+                </p>
+              )}
             </div>
           )}
 

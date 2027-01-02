@@ -1,7 +1,7 @@
 {
   "title": "Budgetcalculator",
   "subtitle": "Wat je kunt verdienen, uitgeven en overhouden als je in het buitenland werkt.",
-  "disclaimer": "Een schatting, geen belasting- of financieel advies. Regels voor loon, belasting en visa veranderen: kijk op de officiële pagina’s.",
+  "disclaimer": "Een schatting, geen belasting- of financieel advies. Regels voor loon, belasting en visa veranderen: kijk op de officiële pagina’s. Sommige visumkosten en bedragen gelden alleen voor Tsjechische burgers: kijk op de pagina voor jouw paspoort.",
   "source": "Bron:",
   "checked": "Gecontroleerd op {{date}}.",
   "invalid": "Vul een getal van 0 tot {{max}} in.",

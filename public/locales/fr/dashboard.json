@@ -22,5 +22,12 @@
     "ending": "Ton offre d'emploi expire bientôt",
     "stayEnding": "Ton offre d'hébergement expire bientôt",
     "rate": "Note comment cela s'est passé"
+  },
+  "profile": {
+    "question": "Veux-tu que d'autres backpackers te trouvent ?",
+    "explain": "Tout le monde, même sans se connecter, verra alors ton nom, ta photo, ta nationalité, ton lieu et ce que tu écris sur toi. Tant que tu n'as pas décidé, aucun inconnu ne peut ouvrir ton profil. Seules les personnes avec qui tu es en contact pour une affaire voient ton nom et ta photo. Tu peux changer cela dans les paramètres.",
+    "rides": "Si tu proposes un trajet, les membres connectés y voient ton nom et ta photo, même si ton profil est masqué.",
+    "show": "Montrer mon profil",
+    "hide": "Le garder caché"
   }
 }

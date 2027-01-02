@@ -1,11 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@ui/button";
 import { ArrowLeft, Home } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useMainAreas } from "@/components/layout/main-areas";
 import { SEOWrapper } from "@/components/seo/seo-wrapper";
 
-const NotFoundPage: React.FC = () => {
+type NotFoundProps = {
+  /** What is not there, when it is known. */
+  title?: string;
+  /** Instead of the ways to the home page and back. */
+  actions?: ReactNode;
+};
+
+export function NotFound({ title, actions }: NotFoundProps) {
   const { t } = useTranslation();
   const areas = useMainAreas();
 
@@ -13,7 +21,7 @@ const NotFoundPage: React.FC = () => {
     <SEOWrapper
       description={t("error.404Message")}
       noIndex={true}
-      title={t("error.pageNotFound")}
+      title={title ?? t("error.pageNotFound")}
     >
       <div className="bg-page-wash px-4 py-10 sm:py-16">
         <div className="mx-auto max-w-3xl">
@@ -25,26 +33,30 @@ const NotFoundPage: React.FC = () => {
               404
             </p>
             <h1 className="mt-4 text-balance font-semibold text-2xl text-foreground sm:text-3xl">
-              {t("error.404Title")}
+              {title ?? t("error.404Title")}
             </h1>
             <p className="mt-2 text-muted-foreground">
               {t("error.404Message")}
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link to="/">
-                  <Home aria-hidden="true" className="mr-2 size-4" />
-                  {t("error.goHome")}
-                </Link>
-              </Button>
-              <Button
-                onClick={() => window.history.back()}
-                size="lg"
-                variant="outline"
-              >
-                <ArrowLeft aria-hidden="true" className="mr-2 size-4" />
-                {t("error.goBack")}
-              </Button>
+              {actions ?? (
+                <>
+                  <Button asChild size="lg">
+                    <Link to="/">
+                      <Home aria-hidden="true" className="mr-2 size-4" />
+                      {t("error.goHome")}
+                    </Link>
+                  </Button>
+                  <Button
+                    onClick={() => window.history.back()}
+                    size="lg"
+                    variant="outline"
+                  >
+                    <ArrowLeft aria-hidden="true" className="mr-2 size-4" />
+                    {t("error.goBack")}
+                  </Button>
+                </>
+              )}
             </div>
           </div>
 
@@ -84,6 +96,8 @@ const NotFoundPage: React.FC = () => {
       </div>
     </SEOWrapper>
   );
-};
+}
+
+const NotFoundPage: React.FC = () => <NotFound />;
 
 export default NotFoundPage;

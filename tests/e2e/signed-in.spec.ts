@@ -239,6 +239,13 @@ test("sells an item: offer, acceptance, both confirmations, new owner", async ({
     signIn(browser, seller),
     signIn(browser, buyer),
   ]);
+  await must(
+    buyer.db
+      .from("users")
+      .update({ is_visible_in_community: false })
+      .eq("id", buyer.id)
+      .select("id")
+  );
   const listing = await newListing(seller, {
     title: "Two-person tent",
     category: "camping",
@@ -257,6 +264,11 @@ test("sells an item: offer, acceptance, both confirmations, new owner", async ({
   await expect(
     sellerPage.getByRole("button", { name: "Notifications", exact: true })
   ).toBeVisible();
+  // Known by name, although the profile is hidden from everybody else.
+  await expect(sellerPage.getByRole("link", { name: "Buyer" })).toHaveAttribute(
+    "href",
+    `/users/${buyer.id}`
+  );
 
   // No reload on either side: the pages follow what the other one does.
   await pressAndConfirm(sellerPage, "Accept Offer");
@@ -799,8 +811,14 @@ test("does not let anybody bend a deal", async ({ browser }) => {
   const revived = await seller.db
     .from("applications")
     .update({ status: "ACCEPTED" })
-    .eq("id", application.id);
-  expect(revived.error?.message).toContain("was withdrawn");
+    .eq("id", application.id)
+    .select("id");
+  // The employer does not even find it any more.
+  expect(revived.data).toEqual([]);
+  const mine = await must(
+    buyer.db.from("applications").select("status").eq("id", application.id)
+  );
+  expect(mine).toEqual([{ status: "WITHDRAWN" }]);
   expectClean(...pages);
 });
 

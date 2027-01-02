@@ -10,6 +10,7 @@ import { StepForm } from "@/components/forms/steps/step-form";
 import { StepSummary } from "@/components/forms/steps/step-summary";
 import { useFormSteps } from "@/components/forms/steps/use-form-steps";
 import { Legend } from "@/components/ui/label";
+import { useSendOnce } from "@/hooks/use-send-once";
 import {
   checkStay,
   EMPTY_STAY,
@@ -96,12 +97,13 @@ export function StayForm({ stay, userId }: { stay?: Stay; userId: string }) {
       await navigate({ to: "/stays/$stayId", params: { stayId } });
     },
   });
+  const send = useSendOnce(save.mutateAsync);
   const form = useAppForm({
     defaultValues: stay ? toStayValues(stay) : EMPTY_STAY,
-    onSubmit: ({ value }) => {
+    onSubmit: async ({ value }) => {
       const checked = checkStay(value);
       if ("row" in checked) {
-        save.mutate({ row: checked.row, photos: value.photos });
+        await send({ row: checked.row, photos: value.photos });
       }
     },
   });

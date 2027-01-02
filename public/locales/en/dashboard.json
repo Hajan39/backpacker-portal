@@ -22,5 +22,12 @@
     "ending": "Your job offer ends soon",
     "stayEnding": "Your offer of a place ends soon",
     "rate": "Rate how it went"
+  },
+  "profile": {
+    "question": "Should other backpackers find you?",
+    "explain": "Anybody, also without signing in, will then see your name, photo, nationality, place and what you write about yourself. Until you decide, no stranger can open your profile. Only people you deal with see your name and photo. You can change this in the settings.",
+    "rides": "If you offer a ride, signed-in members see your name and photo there, even when your profile is hidden.",
+    "show": "Show my profile",
+    "hide": "Keep it hidden"
   }
 }

@@ -3,7 +3,7 @@ import { Link, type LinkProps, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Heart, MessageSquare, Users } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { Facebook, Instagram, Linkedin } from "@/components/common/brand-icons";
+import { Facebook, Instagram } from "@/components/common/brand-icons";
 import { NewsletterSignup } from "@/components/common/newsletter-signup";
 import { perkLabel } from "@/components/jobs/labels";
 import { isMemberPage } from "@/hooks/use-leave-member-page";
@@ -92,6 +92,18 @@ const Footer: React.FC = () => {
     { to: "/legal/privacy-policy", label: t("footer.legal.privacy") },
     { to: "/legal/cookies", label: t("footer.legal.cookies") },
   ] as const;
+  const social = [
+    {
+      href: CONTACT_CONFIG.social.instagram,
+      label: t("footer.social.instagram"),
+      Icon: Instagram,
+    },
+    {
+      href: CONTACT_CONFIG.social.facebook,
+      label: t("footer.social.facebook"),
+      Icon: Facebook,
+    },
+  ].flatMap(({ href, ...rest }) => (href ? [{ href, ...rest }] : []));
 
   return (
     <footer className="bg-night pb-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] text-white lg:pb-0">
@@ -102,44 +114,22 @@ const Footer: React.FC = () => {
             <h3 className="font-semibold text-sm text-white">
               {t("footer.company.title")}
             </h3>
-            <div className="flex space-x-4">
-              <a
-                aria-label={t(
-                  "footer.social.instagram",
-                  "BackpackerPortal on Instagram"
-                )}
-                className="text-night-muted transition-colors hover:text-white"
-                href="https://instagram.com/backpackerportal"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a
-                aria-label={t(
-                  "footer.social.facebook",
-                  "BackpackerPortal on Facebook"
-                )}
-                className="text-night-muted transition-colors hover:text-white"
-                href="https://facebook.com/backpackerportal"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                aria-label={t(
-                  "footer.social.linkedin",
-                  "BackpackerPortal on LinkedIn"
-                )}
-                className="text-night-muted transition-colors hover:text-white"
-                href="https://linkedin.com/company/backpackerportal"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-            </div>
+            {social.length > 0 && (
+              <div className="flex space-x-4">
+                {social.map(({ href, label, Icon }) => (
+                  <a
+                    aria-label={label}
+                    className="text-night-muted transition-colors hover:text-white"
+                    href={href}
+                    key={href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Quick Links */}

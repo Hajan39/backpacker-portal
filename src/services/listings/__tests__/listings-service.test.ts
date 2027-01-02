@@ -62,6 +62,8 @@ mockFrom = vi.fn(() => ({
   upsert: mockUpsert,
 }));
 
+const forgetPhotos = vi.hoisted(() => vi.fn());
+vi.mock("@/services/photos-service", () => ({ forgetPhotos }));
 vi.mock("@/settings/supabase", () => ({
   supabase: {
     from: (...args: unknown[]) => mockFrom(...(args as [])),
@@ -267,26 +269,33 @@ describe("createListing", () => {
 describe("deleteListing", () => {
   it("soft-deletes a listing by setting status to deleted", async () => {
     mockUpdate.mockReturnValueOnce({
-      eq: vi.fn().mockResolvedValue({ data: null, error: null }),
-    });
+      eq: vi.fn(() => ({
+        select: vi.fn(() => ({
+          maybeSingle: vi.fn().mockResolvedValue({ data: { photos: ["https://x.supabase.co/a.jpg"] }, error: null }),
+        })),
+      })),
+    } as never);
 
     await expect(deleteListing("listing-1")).resolves.toBeUndefined();
 
     expect(mockFrom).toHaveBeenCalledWith("listings");
     expect(mockUpdate).toHaveBeenCalledWith({ status: "deleted" });
+    expect(forgetPhotos).toHaveBeenCalledWith(["https://x.supabase.co/a.jpg"]);
   });
 
   it("throws on supabase error", async () => {
     mockUpdate.mockReturnValueOnce({
-      eq: vi.fn().mockResolvedValue({
-        data: null,
-        error: { message: "Delete failed" },
-      }),
-    });
+      eq: vi.fn(() => ({
+        select: vi.fn(() => ({
+          maybeSingle: vi.fn().mockResolvedValue({ data: null, error: { message: "Delete failed" } }),
+        })),
+      })),
+    } as never);
 
     await expect(deleteListing("listing-1")).rejects.toThrow(
       "Failed to delete listing: Delete failed"
     );
+    expect(forgetPhotos).not.toHaveBeenCalled();
   });
 });
 

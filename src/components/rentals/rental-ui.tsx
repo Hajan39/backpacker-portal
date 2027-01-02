@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Field, fieldClass } from "@/components/meet/meet-ui";
@@ -15,7 +15,6 @@ import {
   type RentalOffer,
   type RentalTerms,
 } from "@/services/rentals/rentals-service";
-import { UserService } from "@/services/user/user-service";
 import { formatPrice } from "@/utils/currency";
 import { dbErrorKey } from "@/utils/db-error";
 import { formatDay } from "@/utils/local-date";
@@ -56,14 +55,6 @@ export function ErrorText({ children }: { children?: string }) {
       {children}
     </p>
   ) : null;
-}
-
-export function usePerson(id: string | null) {
-  return useQuery({
-    queryKey: ["participant", id],
-    queryFn: () => UserService.getProfile(id as string),
-    enabled: id !== null,
-  }).data;
 }
 
 export const isOverdue = (

@@ -66,6 +66,7 @@ WCAG 2.2 AA asks for 4.5 for text and 3 for edges of controls and focus.
   with tight letters. A second colour in a heading is `text-primary`.
 - The home page opens with a photo by the owner. `home-hero.tsx` and
   `scripts/build/boot-screen.ts` draw the same thing and change together.
+  `index.html` asks for the photo first; the other pages do not load it.
 
 ## Fixed colours
 
@@ -73,7 +74,8 @@ These do not follow the mode, on purpose:
 
 - `night*`: the footer and heroes with a photo are dark in both modes.
 - White text and black veils over photos.
-- Map tiles, flags, company logos and photos of members.
+- Map tiles, flags, company logos, such as the "G" of Google, and photos of
+  members.
 - Print is always light.
 - E-mails: mail clients do not share the mode; colours come from the light set.
 

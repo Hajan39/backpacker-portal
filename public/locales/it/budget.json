@@ -1,7 +1,7 @@
 {
   "title": "Calcolatore del budget",
   "subtitle": "Quanto potresti guadagnare, spendere e mettere da parte lavorando all’estero.",
-  "disclaimer": "È una stima, non una consulenza fiscale o finanziaria. Le regole su paghe, tasse e visti cambiano: controlla le pagine ufficiali.",
+  "disclaimer": "È una stima, non una consulenza fiscale o finanziaria. Le regole su paghe, tasse e visti cambiano: controlla le pagine ufficiali. Alcuni costi del visto e importi valgono solo per i cittadini cechi: controlla la pagina per il tuo passaporto.",
   "source": "Fonte:",
   "checked": "Verificato il {{date}}.",
   "invalid": "Inserisci un numero da 0 a {{max}}.",

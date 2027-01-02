@@ -22,5 +22,12 @@
     "ending": "Dein Jobangebot läuft bald ab",
     "stayEnding": "Dein Unterkunftsangebot läuft bald ab",
     "rate": "Bewerte, wie es lief"
+  },
+  "profile": {
+    "question": "Sollen andere Backpacker dich finden?",
+    "explain": "Dann sehen alle, auch ohne Anmeldung, deinen Namen, dein Foto, deine Nationalität, deinen Ort und was du über dich schreibst. Bis du dich entscheidest, kann niemand Fremdes dein Profil öffnen. Namen und Foto sieht nur, wer mit dir etwas abmacht. Ändern kannst du das in den Einstellungen.",
+    "rides": "Wenn du eine Fahrt anbietest, sehen angemeldete Mitglieder dort deinen Namen und dein Foto, auch wenn dein Profil verborgen ist.",
+    "show": "Mein Profil zeigen",
+    "hide": "Verborgen lassen"
   }
 }

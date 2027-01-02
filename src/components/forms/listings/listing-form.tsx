@@ -25,7 +25,7 @@ import { useDraft, useKeepDraft } from "@/hooks/use-draft";
 import { uploadPhotos } from "@/services/photos-service";
 import type { CreateListingData, ListingWithDetails } from "@/types/listings";
 import { LISTING_CATEGORIES, LISTING_CONDITION } from "@/types/listings";
-import { type CurrencyCode, formatPrice } from "@/utils/currency";
+import { CURRENCY_OF, type CurrencyCode, formatPrice } from "@/utils/currency";
 import { countryName } from "@/utils/job-format";
 import {
   getListingCategoryLabel,
@@ -43,34 +43,6 @@ import {
   PhotosNotUploaded,
   refusedListingField,
 } from "./listing-steps";
-
-/** Where most travellers sell. Elsewhere the currency stays as it is. */
-const CURRENCY_OF: Record<string, string> = {
-  AU: "AUD",
-  CA: "CAD",
-  CZ: "CZK",
-  GB: "GBP",
-  JP: "JPY",
-  NZ: "NZD",
-  PL: "PLN",
-  US: "USD",
-  ...Object.fromEntries(
-    [
-      "AT",
-      "BE",
-      "DE",
-      "ES",
-      "FI",
-      "FR",
-      "GR",
-      "IE",
-      "IT",
-      "NL",
-      "PT",
-      "SK",
-    ].map((country) => [country, "EUR"])
-  ),
-};
 
 const ImageGalleryUpload = lazy(() =>
   import("@/components/forms/image-gallery-upload").then((m) => ({

@@ -1,3 +1,5 @@
+import { CURRENCY_OF, type CurrencyCode } from "./currency";
+
 const DAY_MS = 86_400_000;
 const DAYS_PER_WEEK = 7;
 const DAYS_PER_MONTH = 30;
@@ -54,6 +56,29 @@ function namesOf(country: string): string[] {
     LANGUAGES.map((language) => countryName(country, language).toLowerCase());
   allNames.set(country, names);
   return names;
+}
+
+const SHORT_COUNTRY: Record<string, string> = {
+  nz: "NZ",
+  uk: "GB",
+  england: "GB",
+  scotland: "GB",
+  wales: "GB",
+  "northern ireland": "GB",
+  us: "US",
+  usa: "US",
+};
+
+/**
+ * The currency of the country a place ends with, such as "Hastings, New Zealand".
+ * Null when no country we know stands there.
+ */
+export function currencyOfPlace(place: string): CurrencyCode | null {
+  const last = place.split(",").at(-1)?.trim().toLowerCase() ?? "";
+  const country =
+    SHORT_COUNTRY[last] ??
+    Object.keys(CURRENCY_OF).find((code) => namesOf(code).includes(last));
+  return country ? CURRENCY_OF[country] : null;
 }
 
 /** Where the work is, with the country unless the place already names it. */

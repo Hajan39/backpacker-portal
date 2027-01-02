@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  currencyOfPlace,
   jobPlace,
   isTruncated,
   relativeDate,
@@ -43,4 +44,25 @@ describe("job formatting", () => {
     expect(place("Remote", null)).toBe("Remote");
     expect(place(null, null)).toBe("");
   });
+});
+
+describe("the currency a job is paid in", () => {
+  it.each([
+    ["Hastings, New Zealand", "NZD"],
+    ["Hastings, Nový Zéland", "NZD"],
+    ["Hastings, NZ", "NZD"],
+    ["Sydney, New South Wales, Australia", "AUD"],
+    ["Belfast, Northern Ireland", "GBP"],
+    ["Galway, Ireland", "EUR"],
+    ["Praha, Česko", "CZK"],
+  ])("follows the country of %s", (place, currency) => {
+    expect(currencyOfPlace(place)).toBe(currency);
+  });
+
+  it.each(["Nelson", "Sydney, New South Wales", "", "Lima, Peru"])(
+    "is not guessed from %s",
+    (place) => {
+      expect(currencyOfPlace(place)).toBeNull();
+    }
+  );
 });

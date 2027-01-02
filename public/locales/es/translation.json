@@ -172,7 +172,8 @@
       "notFound": "No se encontraron monedas",
       "select": "Selecciona una moneda"
     },
-    "fieldHelp": "Ayuda"
+    "fieldHelp": "Ayuda",
+    "member": "Un miembro"
   },
   "community": {
     "endOfList": "Ya has visto a todos los viajeros de la comunidad",
@@ -506,8 +507,7 @@
     },
     "social": {
       "instagram": "BackpackerPortal en Instagram",
-      "facebook": "BackpackerPortal en Facebook",
-      "linkedin": "BackpackerPortal en LinkedIn"
+      "facebook": "BackpackerPortal en Facebook"
     },
     "popular": "Búsquedas de trabajo populares"
   },
@@ -996,7 +996,6 @@
     "offers": {
       "accept": "Aceptar oferta",
       "askingPrice": "Precio solicitado",
-      "buyerOffer": "Oferta del comprador",
       "confirmAccept": "Aceptar oferta",
       "confirmAcceptDesc": "¿Aceptar esta oferta? Se iniciará el proceso de transferencia.",
       "confirmReject": "Rechazar oferta",
@@ -1118,7 +1117,6 @@
   },
   "messages": {
     "badge": "Tu bandeja de entrada",
-    "conversation": "Conversación",
     "filters": {
       "all": "Todos",
       "direct": "Directos",
@@ -1142,6 +1140,7 @@
     },
     "startFailed": "No se pudo iniciar la conversación",
     "sendFailed": "No se pudo enviar el mensaje",
+    "notAllowed": "No puedes escribir a este miembro.",
     "you": "Tú",
     "writeFirst": "Escribe el primer mensaje.",
     "unread": "sin leer"
@@ -1922,6 +1921,7 @@
   },
   "reviews": {
     "rate": "¿Qué tal con {{name}}?",
+    "rateNameless": "¿Qué tal fue?",
     "rateHint": "Tu valoración es pública y ayuda a otros a decidir.",
     "stars": "{{rating}} de 5 estrellas",
     "comment": "Comentario",

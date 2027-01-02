@@ -10,8 +10,8 @@ insert into auth.users (id, email, email_confirmed_at, created_at) values
   ('00000000-0000-4000-8000-000000000003', 'admin@example.test', now(), now() - interval '1 year'),
   ('00000000-0000-4000-8000-000000000004', 'new@example.test', now(), now()),
   ('00000000-0000-4000-8000-000000000005', 'unconfirmed@example.test', null, now() - interval '1 year');
-insert into public.users (id, email, name)
-select a.id, a.email, split_part(a.email, '@', 1) from auth.users a
+insert into public.users (id, email, name, is_visible_in_community)
+select a.id, a.email, split_part(a.email, '@', 1), true from auth.users a
 where a.email like '%@example.test' on conflict (id) do nothing;
 update public.users set role = 'ADMIN' where id = '00000000-0000-4000-8000-000000000003';
 

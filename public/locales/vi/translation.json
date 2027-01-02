@@ -172,7 +172,8 @@
       "notFound": "Không tìm thấy tiền tệ",
       "select": "Chọn tiền tệ"
     },
-    "fieldHelp": "Trợ giúp"
+    "fieldHelp": "Trợ giúp",
+    "member": "Một thành viên"
   },
   "community": {
     "endOfList": "Bạn đã xem hết lữ khách trong cộng đồng",
@@ -506,8 +507,7 @@
     },
     "social": {
       "instagram": "BackpackerPortal trên Instagram",
-      "facebook": "BackpackerPortal trên Facebook",
-      "linkedin": "BackpackerPortal trên LinkedIn"
+      "facebook": "BackpackerPortal trên Facebook"
     },
     "popular": "Tìm việc phổ biến"
   },
@@ -994,7 +994,6 @@
     "offers": {
       "accept": "Chấp nhận giá",
       "askingPrice": "Giá rao",
-      "buyerOffer": "Giá người mua trả",
       "confirmAccept": "Chấp nhận giá",
       "confirmAcceptDesc": "Chấp nhận giá này? Quá trình chuyển giao sẽ bắt đầu.",
       "confirmReject": "Từ chối giá",
@@ -1116,7 +1115,6 @@
   },
   "messages": {
     "badge": "Hộp thư của bạn",
-    "conversation": "Cuộc trò chuyện",
     "filters": {
       "all": "Tất cả",
       "direct": "Trực tiếp",
@@ -1140,6 +1138,7 @@
     },
     "startFailed": "Không thể bắt đầu cuộc trò chuyện",
     "sendFailed": "Không gửi được tin nhắn",
+    "notAllowed": "Bạn không thể nhắn tin cho thành viên này.",
     "you": "Bạn",
     "writeFirst": "Hãy viết tin nhắn đầu tiên.",
     "unread": "chưa đọc"
@@ -1667,6 +1666,7 @@
   },
   "reviews": {
     "rate": "Giao dịch với {{name}} thế nào?",
+    "rateNameless": "Giao dịch thế nào?",
     "rateHint": "Đánh giá của bạn được công khai và giúp người khác quyết định.",
     "stars": "{{rating}} trên 5 sao",
     "comment": "Nhận xét",

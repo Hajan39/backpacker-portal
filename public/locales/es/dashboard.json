@@ -22,5 +22,12 @@
     "ending": "Tu oferta de trabajo caduca pronto",
     "stayEnding": "Tu oferta de alojamiento caduca pronto",
     "rate": "Valora cómo ha ido"
+  },
+  "profile": {
+    "question": "¿Quieres que otros mochileros te encuentren?",
+    "explain": "Cualquiera, también sin iniciar sesión, verá tu nombre, foto, nacionalidad, lugar y lo que escribas sobre ti. Hasta que decidas, ningún desconocido puede abrir tu perfil. Solo ven tu nombre y tu foto las personas con las que tratas algo. Puedes cambiarlo en la configuración.",
+    "rides": "Si ofreces un viaje, los miembros que han iniciado sesión ven ahí tu nombre y tu foto, aunque tu perfil esté oculto.",
+    "show": "Mostrar mi perfil",
+    "hide": "Dejarlo oculto"
   }
 }

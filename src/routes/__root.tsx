@@ -8,7 +8,6 @@ import { lazy, Suspense } from "react";
 import { BlockedNotice } from "@/components/account/blocked-notice";
 import CookieBanner from "@/components/banners/cookie-banner";
 import { CommandPalette } from "@/components/common/command-palette";
-import { ConnectionStatusBanner } from "@/components/common/connection-status-banner";
 import { ErrorBoundary } from "@/components/common/error-boundary";
 import { InstallPrompt } from "@/components/common/install-prompt";
 import { NotificationsSync } from "@/components/common/notifications-sync";
@@ -24,6 +23,7 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SkipLink } from "@/components/layout/skip-link";
 import { AnalyticsProvider } from "@/components/providers/analytics-provider";
 import { hasAnalytics, phone } from "@/settings/platform";
+import { isNoRow } from "@/utils/supabase-helpers";
 
 const AppParts = phone && lazy(phone.parts);
 
@@ -36,6 +36,10 @@ const queryClient = new QueryClient({
       retry: (failureCount, error) => {
         // Don't retry on 4xx client errors (bad request, auth, etc)
         if (error instanceof Error) {
+          // Sold, deleted or never there: asking again finds nothing either.
+          if (isNoRow(error.cause)) {
+            return false;
+          }
           const message = error.message.toLowerCase();
           if (
             message.includes("400") ||
@@ -69,7 +73,6 @@ export const Route = createRootRoute({
               <AnalyticsProvider>
                 <SkipLink />
                 <PageFade />
-                <ConnectionStatusBanner />
                 <div className="flex min-h-dvh flex-col bg-background">
                   <Header />
                   <BlockedNotice />

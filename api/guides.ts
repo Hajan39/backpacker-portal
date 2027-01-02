@@ -357,7 +357,7 @@ function guidePage(original: Guide, words: Locale = ENGLISH): Page {
   const toc = [
     ...guide.sections.map((s) => [s.id, s.heading]),
     ...(guide.faq.length ? [["faq", t(LABELS.questions)]] : []),
-    ["job-lists", t(LABELS.jobs)],
+    ...(guide.jobs.length ? [["job-lists", t(LABELS.jobs)]] : []),
     ["sources", t(LABELS.sources)],
   ]
     .map(([id, label]) => `<li><a href="#${id}">${escapeHtml(label)}</a></li>`)
@@ -385,6 +385,9 @@ function guidePage(original: Guide, words: Locale = ENGLISH): Page {
         `<li><a href="${escapeHtml(j.href)}">${escapeHtml(j.label)}</a></li>`
     )
     .join("");
+  const jobsHtml = jobs
+    ? `<section id="job-lists"><h2>${label(LABELS.jobs)}</h2><ul class="jobs">${jobs}</ul></section>`
+    : "";
   const sources = order
     .map(
       (id, i) =>
@@ -442,7 +445,7 @@ function guidePage(original: Guide, words: Locale = ENGLISH): Page {
 <nav class="toc" aria-label="${label(LABELS.onThisPage)}"><strong>${label(LABELS.onThisPage)}</strong><ul>${toc}</ul></nav>
 ${sections}
 ${faqHtml}
-<section id="job-lists"><h2>${label(LABELS.jobs)}</h2><ul class="jobs">${jobs}</ul></section>
+${jobsHtml}
 <section id="sources" class="sources"><h2>${label(LABELS.sources)}</h2>${sourcesHtml}</section>
 <p class="note">${label(LABELS.disclaimer)}</p>
 </article>`;
@@ -540,8 +543,14 @@ export function renderGuideMarkdown(
       `### ${f.q}`,
       blockMarkdown({ type: "p", text: f.a, src: f.src }, order, source),
     ]),
-    `## ${t(LABELS.jobs)}`,
-    guide.jobs.map((j) => `- [${j.label}](${absolute(j.href)})`).join("\n"),
+    ...(guide.jobs.length
+      ? [
+          `## ${t(LABELS.jobs)}`,
+          guide.jobs
+            .map((j) => `- [${j.label}](${absolute(j.href)})`)
+            .join("\n"),
+        ]
+      : []),
     `## ${t(LABELS.sources)}`,
     order.length
       ? order

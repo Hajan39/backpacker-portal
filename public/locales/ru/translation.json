@@ -172,7 +172,8 @@
       "notFound": "Валюты не найдены",
       "select": "Выбери валюту"
     },
-    "fieldHelp": "Справка"
+    "fieldHelp": "Справка",
+    "member": "Участник"
   },
   "community": {
     "endOfList": "Это все путешественники в сообществе",
@@ -506,8 +507,7 @@
     },
     "social": {
       "instagram": "BackpackerPortal в Instagram",
-      "facebook": "BackpackerPortal в Facebook",
-      "linkedin": "BackpackerPortal в LinkedIn"
+      "facebook": "BackpackerPortal в Facebook"
     },
     "popular": "Популярные запросы о работе"
   },
@@ -998,7 +998,6 @@
     "offers": {
       "accept": "Принять предложение",
       "askingPrice": "Запрашиваемая цена",
-      "buyerOffer": "Предложение покупателя",
       "confirmAccept": "Принять предложение",
       "confirmAcceptDesc": "Принять это предложение? Начнётся процесс передачи.",
       "confirmReject": "Отклонить предложение",
@@ -1120,7 +1119,6 @@
   },
   "messages": {
     "badge": "Твои входящие",
-    "conversation": "Диалог",
     "filters": {
       "all": "Все",
       "direct": "Личные",
@@ -1144,6 +1142,7 @@
     },
     "startFailed": "Не удалось начать беседу",
     "sendFailed": "Не удалось отправить сообщение",
+    "notAllowed": "Вы не можете написать этому участнику.",
     "you": "Ты",
     "writeFirst": "Напиши первое сообщение.",
     "unread": "не прочитано"
@@ -1674,6 +1673,7 @@
   },
   "reviews": {
     "rate": "Как прошла сделка с {{name}}?",
+    "rateNameless": "Как прошла сделка?",
     "rateHint": "Оценка видна всем и помогает другим с выбором.",
     "stars": "{{rating}} из 5 звёзд",
     "comment": "Комментарий",

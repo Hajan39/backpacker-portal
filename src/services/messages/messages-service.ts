@@ -299,7 +299,9 @@ export const MessagesService = {
       .single();
 
     if (messageError) {
-      throw new Error(`Failed to send message: ${messageError.message}`);
+      throw new Error(`Failed to send message: ${messageError.message}`, {
+        cause: messageError,
+      });
     }
 
     if (!message) {

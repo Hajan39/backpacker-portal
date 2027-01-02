@@ -27,11 +27,13 @@ import {
   unpublishListing,
   updateListing,
 } from "@/services/listings/listings-service";
+import { forgetPhotos } from "@/services/photos-service";
 import { isFeatureEnabled } from "@/settings/features";
 import { refresh } from "@/settings/refresh";
 import type { CreateListingData } from "@/types/listings";
 import { getListingStatusLabel } from "@/utils/listing-labels";
 import { rentalRefusal } from "@/utils/rental-refusal";
+import { isNoRow } from "@/utils/supabase-helpers";
 
 const EditListingPage: React.FC = () => {
   const { t } = useTranslation();
@@ -83,6 +85,9 @@ const EditListingPage: React.FC = () => {
     };
 
     await updateListing(id, updateData);
+    if (data.photos) {
+      await forgetPhotos(listing.photos ?? [], data.photos);
+    }
     refresh(queryClient, "listings");
 
     // Handle sale status change
@@ -140,7 +145,7 @@ const EditListingPage: React.FC = () => {
     );
   }
 
-  if (loadError && !listing) {
+  if (loadError && !(listing || isNoRow(loadError.cause))) {
     return (
       <PageLayout title={t("listings.edit.title", "Edit Listing")}>
         <Card>

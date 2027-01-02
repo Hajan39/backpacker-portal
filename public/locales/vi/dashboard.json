@@ -22,5 +22,12 @@
     "ending": "Tin tuyển dụng của bạn sắp hết hạn",
     "stayEnding": "Tin cho chỗ ở của bạn sắp hết hạn",
     "rate": "Đánh giá giao dịch"
+  },
+  "profile": {
+    "question": "Bạn có muốn người du lịch bụi khác tìm thấy mình không?",
+    "explain": "Khi đó ai cũng thấy tên, ảnh, quốc tịch, nơi ở và những gì bạn viết về mình, kể cả người chưa đăng nhập. Cho đến khi bạn chọn, người lạ không mở được hồ sơ của bạn. Chỉ người đang trao đổi việc gì đó với bạn mới thấy tên và ảnh. Bạn có thể đổi trong phần cài đặt.",
+    "rides": "Nếu bạn đăng chuyến đi chung, thành viên đã đăng nhập sẽ thấy tên và ảnh của bạn ở đó, kể cả khi hồ sơ đang ẩn.",
+    "show": "Hiện hồ sơ của tôi",
+    "hide": "Để ẩn"
   }
 }

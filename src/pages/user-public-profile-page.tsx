@@ -31,6 +31,7 @@ import { MemberTrustCard } from "@/components/trust/member-trust-card";
 import { ReportButton } from "@/components/trust/report-button";
 import { BlockButton } from "@/components/user/block-button";
 import { MemberLinks } from "@/components/user/member-links";
+import { NotFound } from "@/pages/not-found-page";
 import {
   getReferralCountRpc,
   referralProgress,
@@ -52,7 +53,7 @@ const UserPublicProfilePage: React.FC = () => {
   const { t } = useTranslation();
   const { data: portfolio } = useQuery(portfolioQuery(uid));
   const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>();
   const [referralCount, setReferralCount] = useState(0);
 
@@ -126,13 +127,7 @@ const UserPublicProfilePage: React.FC = () => {
   }
 
   if (!profile) {
-    return (
-      <PageLayout title={t("profile.profileInfo", "User Profile")}>
-        <ErrorMessage
-          message={t("profile.notFound", "User profile not found")}
-        />
-      </PageLayout>
-    );
+    return <NotFound title={t("profile.notFound", "User profile not found")} />;
   }
 
   const referralTier = referralProgress(referralCount).current;

@@ -291,11 +291,12 @@ test("the last look leads back to every step", async ({ page }) => {
   await page.getByLabel("Company name").fill("Orchard");
   await chooseCategory(page, "Agriculture");
   await nextStep(page, "Location & Salary");
-  await page.getByLabel("Location").fill("Nelson");
+  await page.getByLabel("Location").fill("Nelson, New Zealand");
   await page.getByLabel("Salary Amount").fill("-5");
   await button(page, "Next").click();
   await expect(page.getByLabel("Salary Amount")).toBeFocused();
   await page.getByLabel("Salary Amount").fill("1200");
+  await page.getByLabel("per week").check();
   await nextStep(page, "Description & Tags");
   await page.getByLabel("Job description").fill("Pick apples.");
   await nextStep(page, "Check");
@@ -450,4 +451,28 @@ test("a field around its control is marked when that is required", async ({
   const { marked, required } = await fieldsOf(page);
   expect(marked).toEqual(required);
   expect(marked).toHaveLength(6);
+});
+
+test("the pay of a job is in the money of its country", async ({ page }) => {
+  await open(page, "/me/jobs/create");
+  await page.getByLabel("Job title").fill("Apple picker");
+  await page.getByLabel("Company name").fill("Hill Orchard");
+  await chooseCategory(page, "Agriculture");
+  await nextStep(page, "Location & Salary");
+  const currency = page.getByRole("combobox", { name: /Currency/ });
+  await expect(currency).toContainText("Select currency");
+  await page.getByLabel("Location").first().fill("Hastings, New Zealand");
+  await expect(currency).toContainText("NZD");
+
+  // Nobody guesses whether it is for an hour or a month.
+  await page.getByLabel("Salary Amount").fill("27");
+  await button(page, "Next").click();
+  await expect(page.locator("main form").getByRole("alert")).toHaveText(
+    "Fill this in."
+  );
+  await page.getByLabel("per hour").check();
+  await nextStep(page, "Description & Tags");
+  await page.locator("main form textarea").first().fill("Pick apples.");
+  await nextStep(page, "Check");
+  await expect(page.locator("main form")).toContainText("per hour");
 });

@@ -36,6 +36,16 @@ describe("curate", () => {
     ]);
   });
 
+  it("hides work for Christmas once it is over, until autumn", () => {
+    const santa = job("1", { title: "Seasonal Christmas Photographer" });
+    const on = (day: string) => curate([santa], new Date(day));
+    expect(on("2027-01-01")).toEqual([{ id: "1", patch: { listed: false } }]);
+    expect(on("2026-12-01")).not.toContainEqual({
+      id: "1",
+      patch: { listed: false },
+    });
+  });
+
   it("keeps the three newest copies of an advert per country", () => {
     const copies = ["1", "2", "3", "4", "5"].map((id) => job(id));
     expect(hidden(copies)).toEqual(["4", "5"]);

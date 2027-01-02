@@ -67,6 +67,30 @@ export function formatPrice(
   }
 }
 
+/** Where most travellers sell and work. Elsewhere the currency is not guessed. */
+export const CURRENCY_OF: Record<string, CurrencyCode> = {
+  AU: "AUD",
+  CA: "CAD",
+  CZ: "CZK",
+  GB: "GBP",
+  JP: "JPY",
+  NZ: "NZD",
+  PL: "PLN",
+  US: "USD",
+  AT: "EUR",
+  BE: "EUR",
+  DE: "EUR",
+  ES: "EUR",
+  FI: "EUR",
+  FR: "EUR",
+  GR: "EUR",
+  IE: "EUR",
+  IT: "EUR",
+  NL: "EUR",
+  PT: "EUR",
+  SK: "EUR",
+};
+
 /**
  * Get popular currencies (commonly used)
  */
