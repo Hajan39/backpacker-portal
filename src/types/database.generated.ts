@@ -295,6 +295,7 @@ export type Database = {
       boost_orders: {
         Row: {
           amount: number;
+          confirmation_sent_at: string | null;
           created_at: string;
           currency: string;
           days: number;
@@ -318,6 +319,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           amount: number;
+          confirmation_sent_at?: string | null;
           created_at?: string;
           currency: string;
           days: number;
@@ -340,6 +342,7 @@ export type Database = {
         };
         Update: {
           amount?: number;
+          confirmation_sent_at?: string | null;
           created_at?: string;
           currency?: string;
           days?: number;
@@ -4873,6 +4876,7 @@ export type Database = {
         };
         Returns: {
           amount: number;
+          confirmation_sent_at: string | null;
           created_at: string;
           currency: string;
           days: number;
@@ -5286,6 +5290,7 @@ export type Database = {
         };
         Returns: {
           amount: number;
+          confirmation_sent_at: string | null;
           created_at: string;
           currency: string;
           days: number;
@@ -5324,6 +5329,7 @@ export type Database = {
         };
         Returns: {
           amount: number;
+          confirmation_sent_at: string | null;
           created_at: string;
           currency: string;
           days: number;

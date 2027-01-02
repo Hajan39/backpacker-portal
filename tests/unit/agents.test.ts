@@ -64,6 +64,7 @@ describe("home page", () => {
       country: address.country,
       countryCode: address.countryCode,
       email: email.general,
+      support: email.support,
     });
   });
 

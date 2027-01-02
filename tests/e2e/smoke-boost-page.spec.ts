@@ -131,7 +131,12 @@ test("an employer pays for a job after reading the conditions", async ({
   await page.getByRole("button", { name: "Apply" }).click();
   await expect(page.getByText("Discount 50%")).toBeVisible();
   await expect(page.getByRole("alert")).toHaveCount(0);
-  await page.getByRole("checkbox").check();
+  // What a consumer has to know before paying.
+  await expect(page.getByText("you can withdraw within 14 days")).toContainText(
+    "support@backpackerportal.com"
+  );
+  await expect(page.getByRole("main").getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/legal/terms-of-service");
+  await page.getByRole("checkbox", { name: "I cannot withdraw once it is over" }).check();
   expect(await problems(page)).toEqual([]);
   await page.getByRole("button", { name: "Pay CZK 495.00" }).click();
   await expect(page.getByRole("alert")).toHaveText("This job is already promoted.");

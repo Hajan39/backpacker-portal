@@ -1615,7 +1615,11 @@
       "digest_intro": "Praca sezonowa i working holiday dla podróżujących.",
       "digest_search": "Twoje wyszukiwanie: {{title}}",
       "digest_all": "Zobacz wszystkie oferty",
-      "digest_reason": "Dostajesz tego e-maila, bo zamawiasz oferty pracy w Backpacker Portal."
+      "digest_reason": "Dostajesz tego e-maila, bo zamawiasz oferty pracy w Backpacker Portal.",
+      "order_title": "Twoje zamówienie: {{title}}",
+      "order_text": "Na Backpacker Portal zamówiono wyróżnienie „{{title}}” na {{days}} dni za {{price}}. Numer zamówienia to {{order}}, data {{date}}. Wyróżnienie już trwa i nie przedłuża się samo.",
+      "order_asked": "Przed zapłatą potwierdzono, że wyróżnienie ma zacząć się od razu i że po jego zakończeniu nie można już odstąpić.",
+      "order_withdraw": "Jako konsument możesz odstąpić w ciągu 14 dni od zamówienia bez podania przyczyny, wystarczy napisać na {{email}}. Zwrócimy pieniądze oprócz części za dni, które już minęły. Gdy wyróżnienie skończy się w całości, prawo do odstąpienia wygasa."
     },
     "push": {
       "body": "Jest dla ciebie coś nowego",

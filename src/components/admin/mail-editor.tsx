@@ -30,6 +30,8 @@ const LABELS: [end: string, label: string][] = [
   ["auth_ignore", "Věta za textem"],
   ["_action", "Tlačítko"],
   ["_text", "Text"],
+  ["_asked", "Co člověk potvrdil"],
+  ["_withdraw", "Právo odstoupit"],
   ["open", "Tlačítko"],
   ["reason", "Patička"],
   ["stop", "Odkaz na odhlášení"],

@@ -2019,7 +2019,11 @@
       "digest_intro": "Sezónní práce a working holiday pro cestovatele.",
       "digest_search": "Vaše hledání: {{title}}",
       "digest_all": "Zobrazit všechny nabídky",
-      "digest_reason": "Tento e-mail vám přišel, protože jste se na Backpacker Portalu přihlásili k odběru nabídek práce."
+      "digest_reason": "Tento e-mail vám přišel, protože jste se na Backpacker Portalu přihlásili k odběru nabídek práce.",
+      "order_title": "Potvrzení objednávky: {{title}}",
+      "order_text": "Na Backpacker Portalu jste si objednali zvýraznění „{{title}}“ na {{days}} dní za {{price}}. Číslo objednávky je {{order}}, datum {{date}}. Zvýraznění už běží a samo se neprodlužuje.",
+      "order_asked": "Před zaplacením jste požádali, aby zvýraznění začalo hned, a potvrdili jste, že po jeho skončení už odstoupit nemůžete.",
+      "order_withdraw": "Jako spotřebitel můžete do 14 dnů od objednání odstoupit bez udání důvodu, stačí napsat na {{email}}. Vrátíme vám peníze kromě části za dny, které už proběhly. Jakmile zvýraznění celé skončí, právo odstoupit zaniká."
     },
     "push": {
       "body": "Je tu pro vás něco nového",

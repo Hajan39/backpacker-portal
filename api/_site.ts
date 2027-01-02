@@ -18,6 +18,7 @@ export const OPERATOR = {
   country: "Czech Republic",
   countryCode: "CZ",
   email: "contact@backpackerportal.com",
+  support: "support@backpackerportal.com",
 };
 
 const DESCRIPTION =

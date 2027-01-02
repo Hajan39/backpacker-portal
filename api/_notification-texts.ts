@@ -145,6 +145,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "Zobrazit všechny nabídky",
     digest_reason:
       "Tento e-mail vám přišel, protože jste se na Backpacker Portalu přihlásili k odběru nabídek práce.",
+    order_title: "Potvrzení objednávky: {{title}}",
+    order_text:
+      "Na Backpacker Portalu jste si objednali zvýraznění „{{title}}“ na {{days}} dní za {{price}}. Číslo objednávky je {{order}}, datum {{date}}. Zvýraznění už běží a samo se neprodlužuje.",
+    order_asked:
+      "Před zaplacením jste požádali, aby zvýraznění začalo hned, a potvrdili jste, že po jeho skončení už odstoupit nemůžete.",
+    order_withdraw:
+      "Jako spotřebitel můžete do 14 dnů od objednání odstoupit bez udání důvodu, stačí napsat na {{email}}. Vrátíme vám peníze kromě části za dny, které už proběhly. Jakmile zvýraznění celé skončí, právo odstoupit zaniká.",
     perk_accommodation: "S ubytováním",
     perk_meals: "Strava v ceně",
     perk_no_experience: "Bez praxe",
@@ -280,6 +287,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "Alle Jobs ansehen",
     digest_reason:
       "Du bekommst diese E-Mail, weil du auf Backpacker Portal Job-Benachrichtigungen abonniert hast.",
+    order_title: "Deine Bestellung: {{title}}",
+    order_text:
+      "Du hast auf Backpacker Portal die Hervorhebung von „{{title}}“ für {{days}} Tage zum Preis von {{price}} bestellt. Die Bestellnummer ist {{order}}, das Datum {{date}}. Die Hervorhebung läuft und verlängert sich nicht von selbst.",
+    order_asked:
+      "Vor der Zahlung hast du uns gebeten, sofort zu beginnen, und bestätigt, dass du nach dem Ende der Hervorhebung nicht mehr widerrufen kannst.",
+    order_withdraw:
+      "Als Verbraucher kannst du innerhalb von 14 Tagen nach der Bestellung ohne Angabe von Gründen widerrufen, schreib einfach an {{email}}. Wir erstatten das Geld bis auf den Teil für die Tage, die schon gelaufen sind. Ist die Hervorhebung ganz vorbei, erlischt das Widerrufsrecht.",
     perk_accommodation: "Mit Unterkunft",
     perk_meals: "Mit Verpflegung",
     perk_no_experience: "Ohne Erfahrung",
@@ -406,6 +420,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "See all jobs",
     digest_reason:
       "You get this because you signed up for job alerts on Backpacker Portal.",
+    order_title: "Your order: {{title}}",
+    order_text:
+      "On Backpacker Portal you ordered promotion of “{{title}}” for {{days}} days at {{price}}. The order number is {{order}}, the date {{date}}. The promotion is running and does not renew by itself.",
+    order_asked:
+      "Before paying you asked us to start right away and confirmed that you cannot withdraw once the promotion is over.",
+    order_withdraw:
+      "As a consumer you can withdraw within 14 days of ordering without giving a reason, just write to {{email}}. We return the money except the part for the days that have already run. Once the whole promotion is over, the right to withdraw ends.",
     perk_accommodation: "With accommodation",
     perk_meals: "Meals included",
     perk_no_experience: "No experience",
@@ -536,6 +557,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "Ver todas las ofertas",
     digest_reason:
       "Recibes este correo porque te suscribiste a las ofertas de trabajo de Backpacker Portal.",
+    order_title: "Tu pedido: {{title}}",
+    order_text:
+      "En Backpacker Portal has pedido destacar «{{title}}» durante {{days}} días por {{price}}. El número de pedido es {{order}} y la fecha, {{date}}. El destacado ya está en marcha y no se renueva solo.",
+    order_asked:
+      "Antes de pagar nos pediste empezar de inmediato y confirmaste que, cuando termine el destacado, ya no podrás desistir.",
+    order_withdraw:
+      "Como consumidor puedes desistir en los 14 días siguientes al pedido sin dar motivos, basta con escribir a {{email}}. Te devolvemos el dinero salvo la parte de los días que ya han pasado. Cuando el destacado termina por completo, el derecho a desistir se acaba.",
     perk_accommodation: "Con alojamiento",
     perk_meals: "Comidas incluidas",
     perk_no_experience: "Sin experiencia",
@@ -670,6 +698,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "Voir toutes les offres",
     digest_reason:
       "Tu reçois cet e-mail parce que tu t'es abonné aux offres d'emploi sur Backpacker Portal.",
+    order_title: "Ta commande : {{title}}",
+    order_text:
+      "Sur Backpacker Portal, tu as commandé la mise en avant de « {{title}} » pendant {{days}} jours pour {{price}}. Le numéro de commande est {{order}}, la date {{date}}. La mise en avant est en cours et ne se renouvelle pas toute seule.",
+    order_asked:
+      "Avant de payer, tu nous as demandé de commencer tout de suite et tu as confirmé que tu ne pourras plus te rétracter une fois la mise en avant terminée.",
+    order_withdraw:
+      "En tant que consommateur, tu peux te rétracter dans les 14 jours suivant la commande sans donner de raison, il suffit d'écrire à {{email}}. Nous rendons l'argent sauf la part des jours déjà écoulés. Une fois la mise en avant entièrement terminée, le droit de rétractation prend fin.",
     perk_accommodation: "Avec logement",
     perk_meals: "Repas inclus",
     perk_no_experience: "Sans expérience",
@@ -805,6 +840,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "Vedi tutte le offerte",
     digest_reason:
       "Ricevi questa e-mail perché hai chiesto gli avvisi di lavoro su Backpacker Portal.",
+    order_title: "Il tuo ordine: {{title}}",
+    order_text:
+      "Su Backpacker Portal hai ordinato l'evidenza di “{{title}}” per {{days}} giorni a {{price}}. Il numero d'ordine è {{order}}, la data {{date}}. L'evidenza è attiva e non si rinnova da sola.",
+    order_asked:
+      "Prima di pagare ci hai chiesto di iniziare subito e hai confermato che, una volta finita l'evidenza, non potrai più recedere.",
+    order_withdraw:
+      "Come consumatore puoi recedere entro 14 giorni dall'ordine senza dare motivazioni, basta scrivere a {{email}}. Restituiamo il denaro tranne la parte dei giorni già trascorsi. Quando l'evidenza è finita del tutto, il diritto di recesso cessa.",
     perk_accommodation: "Con alloggio",
     perk_meals: "Pasti inclusi",
     perk_no_experience: "Senza esperienza",
@@ -935,6 +977,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "すべての求人を見る",
     digest_reason:
       "このメールは、Backpacker Portalで求人のお知らせに登録された方にお送りしています。",
+    order_title: "ご注文の確認：{{title}}",
+    order_text:
+      "Backpacker Portalで「{{title}}」の優先表示を{{days}}日間、{{price}}で注文しました。注文番号は{{order}}、注文日は{{date}}です。表示はすでに始まっていて、自動更新はありません。",
+    order_asked:
+      "お支払いの前に、すぐに始めることを希望し、表示が終わった後は撤回できないことを確認しました。",
+    order_withdraw:
+      "消費者の方は、注文から14日以内なら理由を示さずに撤回できます。{{email}} にご連絡ください。すでに経過した日数分を除いて返金します。表示期間がすべて終わると、撤回する権利はなくなります。",
     perk_accommodation: "宿泊施設あり",
     perk_meals: "食事付き",
     perk_no_experience: "未経験可",
@@ -1062,6 +1111,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "모든 일자리 보기",
     digest_reason:
       "Backpacker Portal에서 일자리 알림을 신청하셔서 보내드리는 메일이에요.",
+    order_title: "주문 확인: {{title}}",
+    order_text:
+      "Backpacker Portal에서 “{{title}}” 홍보를 {{days}}일 동안 {{price}}에 주문했어요. 주문 번호는 {{order}}, 날짜는 {{date}}예요. 홍보는 이미 시작됐고 자동으로 연장되지 않아요.",
+    order_asked:
+      "결제 전에 바로 시작해 달라고 요청했고, 홍보가 끝나면 철회할 수 없다는 것을 확인했어요.",
+    order_withdraw:
+      "소비자는 주문 후 14일 이내에 이유를 밝히지 않고 철회할 수 있어요. {{email}}로 알려 주세요. 이미 지난 날짜만큼을 빼고 돌려드려요. 홍보 기간이 모두 끝나면 철회할 권리도 없어져요.",
     perk_accommodation: "숙소 제공",
     perk_meals: "식사 포함",
     perk_no_experience: "경력 무관",
@@ -1193,6 +1249,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "Alle vacatures bekijken",
     digest_reason:
       "Je krijgt deze e-mail omdat je je op Backpacker Portal hebt aangemeld voor vacatures.",
+    order_title: "Je bestelling: {{title}}",
+    order_text:
+      "Je hebt op Backpacker Portal besteld om “{{title}}” {{days}} dagen uit te lichten voor {{price}}. Het bestelnummer is {{order}}, de datum {{date}}. Het uitlichten loopt en wordt niet vanzelf verlengd.",
+    order_asked:
+      "Voor het betalen heb je ons gevraagd meteen te beginnen en bevestigd dat je na afloop niet meer kunt herroepen.",
+    order_withdraw:
+      "Als consument kun je binnen 14 dagen na de bestelling zonder opgaaf van reden herroepen, schrijf gewoon naar {{email}}. We betalen het geld terug, behalve het deel voor de dagen die al voorbij zijn. Is het uitlichten helemaal afgelopen, dan vervalt het recht om te herroepen.",
     perk_accommodation: "Met accommodatie",
     perk_meals: "Inclusief maaltijden",
     perk_no_experience: "Geen ervaring nodig",
@@ -1326,6 +1389,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "Zobacz wszystkie oferty",
     digest_reason:
       "Dostajesz tego e-maila, bo zamawiasz oferty pracy w Backpacker Portal.",
+    order_title: "Twoje zamówienie: {{title}}",
+    order_text:
+      "Na Backpacker Portal zamówiono wyróżnienie „{{title}}” na {{days}} dni za {{price}}. Numer zamówienia to {{order}}, data {{date}}. Wyróżnienie już trwa i nie przedłuża się samo.",
+    order_asked:
+      "Przed zapłatą potwierdzono, że wyróżnienie ma zacząć się od razu i że po jego zakończeniu nie można już odstąpić.",
+    order_withdraw:
+      "Jako konsument możesz odstąpić w ciągu 14 dni od zamówienia bez podania przyczyny, wystarczy napisać na {{email}}. Zwrócimy pieniądze oprócz części za dni, które już minęły. Gdy wyróżnienie skończy się w całości, prawo do odstąpienia wygasa.",
     perk_accommodation: "Z zakwaterowaniem",
     perk_meals: "Wyżywienie w pakiecie",
     perk_no_experience: "Bez doświadczenia",
@@ -1454,6 +1524,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "Ver todas as vagas",
     digest_reason:
       "Você recebeu este e-mail porque assinou os alertas de vagas no Backpacker Portal.",
+    order_title: "Seu pedido: {{title}}",
+    order_text:
+      "No Backpacker Portal você pediu o destaque de “{{title}}” por {{days}} dias, por {{price}}. O número do pedido é {{order}} e a data, {{date}}. O destaque já está no ar e não se renova sozinho.",
+    order_asked:
+      "Antes de pagar, você pediu para começarmos imediatamente e confirmou que não poderá mais desistir depois que o destaque terminar.",
+    order_withdraw:
+      "Como consumidor, você pode desistir em até 14 dias após o pedido sem dar motivo, basta escrever para {{email}}. Devolvemos o dinheiro, menos a parte dos dias que já passaram. Quando o destaque termina por completo, o direito de desistir acaba.",
     perk_accommodation: "Com acomodação",
     perk_meals: "Refeições incluídas",
     perk_no_experience: "Sem experiência",
@@ -1584,6 +1661,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "Все вакансии",
     digest_reason:
       "Ты получаешь это письмо, потому что оформлена подписка на вакансии Backpacker Portal.",
+    order_title: "Твой заказ: {{title}}",
+    order_text:
+      "На Backpacker Portal заказано продвижение «{{title}}» на {{days}} дн. за {{price}}. Номер заказа {{order}}, дата {{date}}. Показ уже идёт и сам не продлевается.",
+    order_asked:
+      "Перед оплатой подтверждено, что показ начинается сразу и что после его окончания отказаться уже нельзя.",
+    order_withdraw:
+      "Как потребитель ты можешь отказаться в течение 14 дней после заказа без объяснения причин, просто напиши на {{email}}. Мы вернём деньги, кроме части за уже прошедшие дни. Когда показ полностью закончится, право на отказ прекращается.",
     perk_accommodation: "С жильём",
     perk_meals: "Питание включено",
     perk_no_experience: "Без опыта",
@@ -1704,6 +1788,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_search: "การค้นหาของคุณ: {{title}}",
     digest_all: "ดูงานทั้งหมด",
     digest_reason: "คุณได้รับอีเมลนี้เพราะคุณสมัครรับข่าวงานบน Backpacker Portal",
+    order_title: "คำสั่งซื้อของคุณ: {{title}}",
+    order_text:
+      "คุณสั่งโปรโมต “{{title}}” บน Backpacker Portal เป็นเวลา {{days}} วัน ราคา {{price}} หมายเลขคำสั่งซื้อ {{order}} วันที่ {{date}} การโปรโมตเริ่มแล้วและไม่ต่ออายุเอง",
+    order_asked:
+      "ก่อนชำระเงิน คุณขอให้เราเริ่มทันทีและยืนยันว่าเมื่อการโปรโมตสิ้นสุดแล้วจะยกเลิกไม่ได้",
+    order_withdraw:
+      "ในฐานะผู้บริโภค คุณยกเลิกได้ภายใน 14 วันหลังสั่งซื้อโดยไม่ต้องให้เหตุผล แค่เขียนถึง {{email}} เราจะคืนเงินให้ ยกเว้นส่วนของวันที่ผ่านไปแล้ว เมื่อการโปรโมตสิ้นสุดทั้งหมด สิทธิ์ยกเลิกจะหมดไป",
     perk_accommodation: "มีที่พัก",
     perk_meals: "รวมอาหาร",
     perk_no_experience: "ไม่ต้องมีประสบการณ์",
@@ -1829,6 +1920,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "Tüm ilanları gör",
     digest_reason:
       "Bu e-postayı, Backpacker Portal'da iş ilanı bildirimlerine abone olduğun için alıyorsun.",
+    order_title: "Siparişin: {{title}}",
+    order_text:
+      "Backpacker Portal'da “{{title}}” için {{days}} günlük öne çıkarma sipariş ettin, fiyatı {{price}}. Sipariş numarası {{order}}, tarih {{date}}. Gösterim başladı ve kendiliğinden yenilenmez.",
+    order_asked:
+      "Ödemeden önce hemen başlamamızı istedin ve gösterim bittikten sonra cayamayacağını onayladın.",
+    order_withdraw:
+      "Tüketici olarak siparişten sonraki 14 gün içinde neden göstermeden cayabilirsin, {{email}} adresine yazman yeterli. Geçen günlerin payı dışında parayı iade ederiz. Gösterim tamamen bitince cayma hakkı sona erer.",
     perk_accommodation: "Konaklamalı",
     perk_meals: "Yemek dahil",
     perk_no_experience: "Deneyim gerekmez",
@@ -1958,6 +2056,13 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "Xem tất cả việc làm",
     digest_reason:
       "Bạn nhận được email này vì bạn đã đăng ký nhận tin việc làm trên Backpacker Portal.",
+    order_title: "Đơn hàng của bạn: {{title}}",
+    order_text:
+      "Trên Backpacker Portal bạn đã đặt quảng bá “{{title}}” trong {{days}} ngày với giá {{price}}. Mã đơn hàng là {{order}}, ngày {{date}}. Việc quảng bá đang chạy và không tự gia hạn.",
+    order_asked:
+      "Trước khi thanh toán, bạn đã yêu cầu bắt đầu ngay và xác nhận rằng khi việc quảng bá kết thúc thì không hủy được nữa.",
+    order_withdraw:
+      "Là người tiêu dùng, bạn có thể hủy trong vòng 14 ngày kể từ khi đặt mà không cần nêu lý do, chỉ cần viết tới {{email}}. Chúng tôi hoàn tiền, trừ phần của những ngày đã chạy. Khi việc quảng bá kết thúc hoàn toàn, quyền hủy cũng hết.",
     perk_accommodation: "Có chỗ ở",
     perk_meals: "Bao ăn",
     perk_no_experience: "Không cần kinh nghiệm",
@@ -2080,6 +2185,12 @@ export const notificationTexts: Record<string, Texts> = {
     digest_all: "查看所有职位",
     digest_reason:
       "你收到这封邮件，是因为你在 Backpacker Portal 上订阅了职位提醒。",
+    order_title: "您的订单：{{title}}",
+    order_text:
+      "您在 Backpacker Portal 订购了“{{title}}”的推广，为期 {{days}} 天，价格 {{price}}。订单号 {{order}}，日期 {{date}}。推广已经开始，不会自动续订。",
+    order_asked: "付款前，您要求我们立即开始，并确认推广结束后不能再撤销。",
+    order_withdraw:
+      "作为消费者，您可以在下单后 14 天内无理由撤销，只需写信至 {{email}}。我们会退款，但扣除已经过去的天数对应的部分。推广全部结束后，撤销权即告终止。",
     perk_accommodation: "提供住宿",
     perk_meals: "包餐",
     perk_no_experience: "无需经验",

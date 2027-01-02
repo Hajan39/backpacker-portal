@@ -1,8 +1,14 @@
 import { escapeHtml } from "./_jobs.js";
 import type { Mail } from "./_mail.js";
-import { mailCode, mailDocument, mailParagraph } from "./_mail-design.js";
+import {
+  mailCode,
+  mailDocument,
+  mailLink,
+  mailParagraph,
+} from "./_mail-design.js";
 import { fill } from "./_mail-texts.js";
 import type { Texts } from "./_notification-texts.js";
+import { OPERATOR, SITE } from "./_site.js";
 
 /** E-mails that ask to press one button. The address comes unescaped. */
 export function newsletterMail(
@@ -58,6 +64,55 @@ export function signInLetter(
           url: escapeHtml(open.url),
         },
       }),
+    }),
+  };
+}
+
+export type Bought = {
+  id: string;
+  title: string;
+  days: number;
+  amount: number;
+  currency: string;
+  created_at: string;
+};
+
+/** The confirmation of a paid promotion, which the buyer can keep. */
+export function orderLetter(
+  to: string,
+  language: string,
+  texts: Texts,
+  order: Bought
+): Mail {
+  const values = {
+    title: order.title,
+    days: String(order.days),
+    price: new Intl.NumberFormat(language, {
+      style: "currency",
+      currency: order.currency,
+    }).format(order.amount / 100),
+    order: order.id,
+    date: new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(
+      new Date(order.created_at)
+    ),
+    email: OPERATOR.support,
+  };
+  const says = (name: string) => fill(texts[name], values);
+  return {
+    to,
+    subject: says("order_title"),
+    html: mailDocument({
+      language,
+      title: escapeHtml(says("order_title")),
+      body: ["order_text", "order_asked", "order_withdraw"]
+        .map((name) => mailParagraph(escapeHtml(says(name))))
+        .join(""),
+      // Without the name and address of the operator, by decision of the owner:
+      // the terms say who it is.
+      footer: mailLink(
+        escapeHtml(`${SITE}/legal/terms-of-service`),
+        `${SITE}/legal/terms-of-service`
+      ),
     }),
   };
 }

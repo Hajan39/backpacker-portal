@@ -1608,7 +1608,11 @@
       "digest_intro": "适合旅行者的季节性工作和打工度假工作。",
       "digest_search": "你的搜索：{{title}}",
       "digest_all": "查看所有职位",
-      "digest_reason": "你收到这封邮件，是因为你在 Backpacker Portal 上订阅了职位提醒。"
+      "digest_reason": "你收到这封邮件，是因为你在 Backpacker Portal 上订阅了职位提醒。",
+      "order_title": "您的订单：{{title}}",
+      "order_text": "您在 Backpacker Portal 订购了“{{title}}”的推广，为期 {{days}} 天，价格 {{price}}。订单号 {{order}}，日期 {{date}}。推广已经开始，不会自动续订。",
+      "order_asked": "付款前，您要求我们立即开始，并确认推广结束后不能再撤销。",
+      "order_withdraw": "作为消费者，您可以在下单后 14 天内无理由撤销，只需写信至 {{email}}。我们会退款，但扣除已经过去的天数对应的部分。推广全部结束后，撤销权即告终止。"
     },
     "push": {
       "body": "有新动态等你查看",
