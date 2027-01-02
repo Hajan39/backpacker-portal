@@ -12,7 +12,7 @@ type Post = {
 
 /** Who and when; without a name when the profile is not public. */
 export function Byline({ post }: { post: Post }) {
-  const { t, i18n } = useTranslation("questions");
+  const { t, i18n } = useTranslation(["questions", "translation"]);
   const day = (value: string) =>
     new Date(value).toLocaleDateString(i18n.resolvedLanguage);
   return (
@@ -26,7 +26,7 @@ export function Byline({ post }: { post: Post }) {
           {post.author_name}
         </Link>
       ) : (
-        t("somebody")
+        t("translation:common.member")
       )}
       {", "}
       {day(post.created_at)}

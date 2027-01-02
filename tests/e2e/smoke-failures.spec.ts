@@ -236,3 +236,58 @@ test("a used link and a failed Google sign-in are not a confirmed address", asyn
   await page.goto("/auth/callback?code=00000000-0000-4000-8000-00000000000b");
   await expect(page.getByText("Authentication failed")).toBeVisible();
 });
+
+test("without a connection the page says so, over nothing else", async ({
+  page,
+  context,
+}) => {
+  await mockSite(page);
+  await open(page, "/rides");
+  await context.setOffline(true);
+  const bar = page.getByText("No internet connection");
+  await expect(bar).toBeVisible();
+  // What is really on top at this place.
+  const onTop = () =>
+    bar.evaluate((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      const top = document.elementFromPoint(x + width / 2, y + height / 2);
+      return element.contains(top);
+    });
+  expect(await onTop()).toBe(true);
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  expect(await onTop()).toBe(true);
+  await page.getByRole("button", { name: "Menu" }).click({ trial: true });
+  await context.setOffline(false);
+  await expect(page.getByText("Back online")).toBeVisible();
+});
+
+test("a long word in a title stays on the phone", async ({ page }) => {
+  await mockSite(page);
+  const LISTING = "00000000-0000-4000-8000-000000000021";
+  await page.route("**/rest/v1/listings?*", (route) =>
+    route.fulfill({
+      headers: CORS,
+      json: {
+        id: LISTING,
+        owner_id: "00000000-0000-4000-8000-0000000000bb",
+        title: "Supercalifragilistic".repeat(5),
+        description: "A tent",
+        category: "camping_gear",
+        condition: "good",
+        status: "for_sale",
+        photos: [],
+        created_at: "2026-01-01T00:00:00Z",
+        listing_sales: [
+          { price: 90, currency: "NZD", status: "active", is_active: true },
+        ],
+        listing_vehicle_details: null,
+        listing_locations: [],
+      },
+    })
+  );
+  await open(page, `/marketplace/listings/${LISTING}`);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Super");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth)
+  ).toBeLessThanOrEqual(390);
+});

@@ -26,6 +26,8 @@ export type ApplicationWithDetails = Tables<"applications"> & {
     title: string;
     company: string;
     location: string;
+    /** Taken down by its author. Only in one's own applications. */
+    closed_at?: string | null;
   };
   applicant?: {
     id: string;

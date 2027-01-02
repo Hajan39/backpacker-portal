@@ -1,5 +1,5 @@
 import { useStore } from "@tanstack/react-form";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CurrencySelect } from "@/components/forms/currency-select";
 import { useAppForm } from "@/components/forms/form-context";
@@ -17,6 +17,7 @@ import {
   JOB_DURATIONS,
 } from "@/utils/constants";
 import { type CurrencyCode, formatPrice } from "@/utils/currency";
+import { currencyOfPlace } from "@/utils/job-format";
 import { sanitizeText } from "@/utils/sanitization";
 import {
   EMPTY_JOB,
@@ -123,6 +124,10 @@ export function JobForm({
       await onSubmit(sanitizedData);
     },
   });
+
+  const [currencyChosen, setCurrencyChosen] = useState(
+    Boolean(initialValues?.salary_currency || draft?.salary_currency)
+  );
 
   useKeepDraft(form.store, draftName, currentUser?.id);
 
@@ -239,7 +244,16 @@ export function JobForm({
     ),
     pay: (
       <>
-        <form.AppField name="location">
+        <form.AppField
+          listeners={{
+            onChange: ({ value }) => {
+              if (!currencyChosen) {
+                form.setFieldValue("salary_currency", currencyOfPlace(value));
+              }
+            },
+          }}
+          name="location"
+        >
           {(field) => (
             <field.TextField
               error={steps.problem("location")}
@@ -272,16 +286,21 @@ export function JobForm({
           <form.AppField name="salary_currency">
             {(field) => (
               <CurrencySelect
+                error={steps.problem("salary_currency")}
                 help="common.currency"
                 label={t("jobs.create.fields.currency", "Currency")}
-                onChange={(value) => field.handleChange(value)}
-                value={field.state.value as CurrencyCode}
+                onChange={(value) => {
+                  setCurrencyChosen(true);
+                  field.handleChange(value);
+                }}
+                value={(field.state.value ?? "") as CurrencyCode}
               />
             )}
           </form.AppField>
           <form.AppField name="salary_frequency">
             {(field) => (
               <field.Choice
+                error={steps.problem("salary_frequency")}
                 help="job.frequency"
                 label={t("jobs.create.fields.frequency", "Frequency")}
                 name="salary_frequency"

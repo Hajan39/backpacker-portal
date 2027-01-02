@@ -26,6 +26,7 @@
   "profile": {
     "question": "Diğer sırt çantalılar seni bulabilsin mi?",
     "explain": "O zaman giriş yapmayanlar dahil herkes adını, fotoğrafını, uyruğunu, bulunduğun yeri ve kendin hakkında yazdıklarını görür. Sen karar verene kadar yabancılar profilini açamaz. Adını ve fotoğrafını yalnızca seninle bir işi olanlar görür. Bunu ayarlardan değiştirebilirsin.",
+    "rides": "Bir yolculuk teklif edersen, profilin gizli olsa bile giriş yapmış üyeler orada adını ve fotoğrafını görür.",
     "show": "Profilimi göster",
     "hide": "Gizli kalsın"
   }

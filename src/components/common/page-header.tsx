@@ -25,7 +25,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         {badge}
       </span>
     )}
-    <h1 className="font-semibold text-2xl text-foreground tracking-tight sm:text-3xl">
+    <h1 className="wrap-anywhere font-semibold text-2xl text-foreground tracking-tight sm:text-3xl">
       {title}
     </h1>
     {subtitle && (

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { problems } from "./accessibility";
 import { mockSite } from "./smoke-helpers";
 import { ID, signInMocked } from "./smoke-member";
@@ -93,3 +93,44 @@ test("a member without a name is called by the address", async ({ page }) => {
   await edit.click();
   await expect(page.getByLabel("Languages")).toBeVisible();
 });
+
+/** Saves the form and gives what was sent. */
+async function save(page: Page) {
+  const sent = page.waitForRequest(
+    (request) =>
+      request.method() === "PATCH" &&
+      Boolean(request.postDataJSON()?.profile_data)
+  );
+  await page.locator('main form button[type="submit"]').click();
+  return (await sent).postDataJSON();
+}
+
+test("a long text about oneself stops at the limit, which is shown", async ({
+  page,
+}) => {
+  const bio = page.getByLabel("About Me");
+  await bio.click();
+  await page.keyboard.insertText("a".repeat(600));
+  await expect(bio).toHaveValue("a".repeat(500));
+  await expect(page.getByText("500 / 500 characters")).toBeVisible();
+  expect((await save(page)).bio).toHaveLength(500);
+});
+
+for (const [asked, visible] of [
+  ["nobody asked", null],
+  ["hidden", false],
+] as const) {
+  test(`saving the profile keeps the answer: ${asked}`, async ({ page }) => {
+    await page.route("**/rpc/get_my_profile*", (route) =>
+      route.fulfill({
+        json: [{ ...PROFILE, is_visible_in_community: visible }],
+      })
+    );
+    await page.reload();
+    await page.getByLabel("Nationality").fill("Czech");
+    const first = await save(page);
+    expect("is_visible_in_community" in first).toBe(visible !== null);
+    await page.getByLabel("Make my profile visible").check();
+    expect((await save(page)).is_visible_in_community).toBe(true);
+  });
+}

@@ -172,7 +172,8 @@
       "notFound": "Nenhuma moeda encontrada",
       "select": "Selecione a moeda"
     },
-    "fieldHelp": "Ajuda"
+    "fieldHelp": "Ajuda",
+    "member": "Um membro"
   },
   "community": {
     "endOfList": "Você já viu todos os viajantes da comunidade",
@@ -995,7 +996,6 @@
     "offers": {
       "accept": "Aceitar oferta",
       "askingPrice": "Preço pedido",
-      "buyerOffer": "Oferta do comprador",
       "confirmAccept": "Aceitar oferta",
       "confirmAcceptDesc": "Aceitar esta oferta? Isso iniciará o processo de transferência.",
       "confirmReject": "Recusar oferta",
@@ -1117,7 +1117,6 @@
   },
   "messages": {
     "badge": "Sua caixa de entrada",
-    "conversation": "Conversa",
     "filters": {
       "all": "Todas",
       "direct": "Diretas",
@@ -1141,6 +1140,7 @@
     },
     "startFailed": "Não foi possível iniciar a conversa",
     "sendFailed": "Não foi possível enviar a mensagem",
+    "notAllowed": "Você não pode escrever para este membro.",
     "you": "Você",
     "writeFirst": "Escreva a primeira mensagem.",
     "unread": "não lida"
@@ -1669,6 +1669,7 @@
   },
   "reviews": {
     "rate": "Como foi com {{name}}?",
+    "rateNameless": "Como foi?",
     "rateHint": "Sua avaliação é pública e ajuda outras pessoas a decidir.",
     "stars": "{{rating}} de 5 estrelas",
     "comment": "Comentário",

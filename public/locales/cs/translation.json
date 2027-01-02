@@ -172,7 +172,8 @@
       "notFound": "Žádné měny nenalezeny",
       "select": "Vyberte měnu"
     },
-    "fieldHelp": "Nápověda"
+    "fieldHelp": "Nápověda",
+    "member": "Člen"
   },
   "community": {
     "endOfList": "To jsou všichni cestovatelé v komunitě",
@@ -996,7 +997,6 @@
     "offers": {
       "accept": "Přijmout nabídku",
       "askingPrice": "Požadovaná cena",
-      "buyerOffer": "Nabídka kupujícího",
       "confirmAccept": "Přijmout nabídku",
       "confirmAcceptDesc": "Přijmout tuto nabídku? Tím se zahájí proces převodu.",
       "confirmReject": "Odmítnout nabídku",
@@ -1118,7 +1118,6 @@
   },
   "messages": {
     "badge": "Vaše schránka",
-    "conversation": "Konverzace",
     "filters": {
       "all": "Vše",
       "direct": "Přímé",
@@ -1142,6 +1141,7 @@
     },
     "startFailed": "Nepodařilo se zahájit konverzaci",
     "sendFailed": "Zprávu se nepodařilo odeslat",
+    "notAllowed": "Tomuto členovi nemůžete psát.",
     "you": "Vy",
     "writeFirst": "Napište první zprávu.",
     "unread": "nepřečteno"
@@ -2077,6 +2077,7 @@
   },
   "reviews": {
     "rate": "Jaký byl obchod s {{name}}?",
+    "rateNameless": "Jak to proběhlo?",
     "rateHint": "Hodnocení je veřejné a pomůže ostatním s rozhodnutím.",
     "stars": "{{rating}} z 5 hvězdiček",
     "comment": "Komentář",

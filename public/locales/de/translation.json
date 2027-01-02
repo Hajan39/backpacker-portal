@@ -172,7 +172,8 @@
       "notFound": "Keine Währungen gefunden",
       "select": "Währung wählen"
     },
-    "fieldHelp": "Hilfe"
+    "fieldHelp": "Hilfe",
+    "member": "Ein Mitglied"
   },
   "community": {
     "endOfList": "Du hast alle Reisenden in der Community gesehen",
@@ -993,7 +994,6 @@
     "offers": {
       "accept": "Angebot annehmen",
       "askingPrice": "Angebotspreis",
-      "buyerOffer": "Angebot des Käufers",
       "confirmAccept": "Angebot annehmen",
       "confirmAcceptDesc": "Dieses Angebot annehmen? Damit beginnt die Übergabe.",
       "confirmReject": "Angebot ablehnen",
@@ -1115,7 +1115,6 @@
   },
   "messages": {
     "badge": "Dein Posteingang",
-    "conversation": "Konversation",
     "filters": {
       "all": "Alle",
       "direct": "Direkt",
@@ -1139,6 +1138,7 @@
     },
     "startFailed": "Unterhaltung konnte nicht gestartet werden",
     "sendFailed": "Nachricht konnte nicht gesendet werden",
+    "notAllowed": "Du kannst diesem Mitglied nicht schreiben.",
     "you": "Du",
     "writeFirst": "Schreib die erste Nachricht.",
     "unread": "ungelesen"
@@ -1667,6 +1667,7 @@
   },
   "reviews": {
     "rate": "Wie lief es mit {{name}}?",
+    "rateNameless": "Wie lief es?",
     "rateHint": "Deine Bewertung ist öffentlich und hilft anderen bei der Entscheidung.",
     "stars": "{{rating}} von 5 Sternen",
     "comment": "Kommentar",

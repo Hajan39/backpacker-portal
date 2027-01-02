@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { Badge } from "@ui/badge";
 import { Button } from "@ui/button";
 import {
@@ -9,12 +10,15 @@ import {
   CardTitle,
 } from "@ui/card";
 import { ConfirmDialog } from "@ui/confirm-dialog";
-import { Check, User, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadFailed } from "@/components/common/load-failed";
 import { Notice } from "@/components/common/notice";
 import { SuggestPrice } from "@/components/listings/counter-offer";
+import { MessageButton } from "@/components/meet/meet-ui";
+import { MemberAvatar } from "@/components/user/member-avatar";
+import { usePerson } from "@/hooks/use-person";
 import {
   acceptOffer,
   getListingOffers,
@@ -25,6 +29,32 @@ import type { ListingOffer } from "@/types/listings";
 
 const SIGNED = { signDisplay: "exceptZero" } as const;
 const PERCENT = { style: "percent", maximumFractionDigits: 1 } as const;
+
+/** Who made the offer, and when. */
+function Buyer({ id, when }: { id: string; when: string }) {
+  const { name, person } = usePerson(id);
+  return (
+    <div className="flex min-w-0 items-center gap-3">
+      <MemberAvatar
+        className="size-10"
+        name={name}
+        photo={person?.profile_picture}
+      />
+      <div className="min-w-0">
+        <CardTitle className="wrap-anywhere text-lg">
+          <Link
+            className="inline-flex min-h-11 items-center text-primary underline underline-offset-2"
+            params={{ uid: id }}
+            to="/users/$uid"
+          >
+            {name}
+          </Link>
+        </CardTitle>
+        <CardDescription>{when}</CardDescription>
+      </div>
+    </div>
+  );
+}
 
 type OffersListProps = {
   listingId: string;
@@ -173,30 +203,19 @@ export function OffersList({
           <Card data-offer-price={offer.offered_price} key={offer.id}>
             <CardHeader>
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted">
-                      <User className="h-5 w-5 text-muted-foreground" />
-                    </div>
-                    <div>
-                      <CardTitle className="wrap-anywhere text-lg">
-                        {t("listings.offers.buyerOffer", "Buyer's Offer")}
-                      </CardTitle>
-                      <CardDescription>
-                        {new Date(offer.created_at || "").toLocaleDateString(
-                          locale,
-                          {
-                            year: "numeric",
-                            month: "short",
-                            day: "numeric",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          }
-                        )}
-                      </CardDescription>
-                    </div>
-                  </div>
-                </div>
+                <Buyer
+                  id={offer.buyer_id}
+                  when={new Date(offer.created_at || "").toLocaleDateString(
+                    locale,
+                    {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    }
+                  )}
+                />
                 {getStatusBadge(offer.status)}
               </div>
             </CardHeader>
@@ -273,6 +292,8 @@ export function OffersList({
                 )}
 
                 {isPending && <SuggestPrice offer={offer} />}
+
+                <MessageButton memberId={offer.buyer_id} />
 
                 {/* Error Display */}
                 {(acceptOfferMutation.error || rejectOfferMutation.error) && (

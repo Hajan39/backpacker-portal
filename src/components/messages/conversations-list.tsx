@@ -6,6 +6,7 @@ import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { cn } from "@/lib/utils";
 import type { Conversation } from "@/types/messages";
 import type { UserProfile } from "@/types/user";
+import { shownName } from "@/utils/user-utils";
 import { ConversationFilters } from "./conversation-filters";
 import { ConversationListItem } from "./conversation-list-item";
 
@@ -93,11 +94,7 @@ export const ConversationsList: React.FC<ConversationsListProps> = ({
                   isMine={c.last_message_sender_id === currentUserId}
                   isUnread={isUnread(c.id)}
                   onClick={() => onConversationSelect(c.id)}
-                  participantName={
-                    other?.display_name ||
-                    other?.name ||
-                    t("messages.conversation")
-                  }
+                  participantName={shownName(t, other)}
                   photo={other?.profile_picture}
                   topicTitle={conversationTopics[c.topic_ref_id ?? ""]}
                 />
