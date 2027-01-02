@@ -76,11 +76,19 @@ export function termsParts(t: Translate, language: string): LegalPart[] {
       "jobs",
       "vehicleSales",
       "gearLending",
+      "rides",
       "community",
       "communication",
       "feedback",
     ]),
-    section("disclaimer", ["service", "accuracy", "thirdParty", "limits"]),
+    section("disclaimer", [
+      "service",
+      "accuracy",
+      "importedJobs",
+      "thirdParty",
+      "limits",
+    ]),
+    section("automated", ["use", "copy", "answers"]),
     {
       title: t(`${termination}.title`),
       items: [

@@ -1558,15 +1558,17 @@
         "feedback": "Poskytování zpětné vazby",
         "jobs": "Hledání a nabízení práce",
         "title": "Povolené činnosti",
-        "vehicleSales": "Nákup a prodej vozidel",
-        "gearLending": "Půjčování vybavení. Dohoda vzniká jen mezi dvěma členy, my její stranou nejsme a žádná platba, kauce ani pojištění přes nás nejde"
+        "vehicleSales": "Nákup a prodej vozidel. Stav, doklady a pojištění vozidla si ověřte, než smlouvu uzavřete",
+        "gearLending": "Půjčování vybavení. Dohoda vzniká jen mezi dvěma členy, my její stranou nejsme a žádná platba, kauce ani pojištění přes nás nejde",
+        "rides": "Spolujízdy. Řidič smí od spolujezdců chtít jen podíl na nákladech cesty. Za řidičský průkaz, pojištění a stav auta odpovídá řidič"
       },
       "disclaimer": {
         "accuracy": "Za to, co členové napíšou, odpovídají oni. Nekontrolujeme každý inzerát, proto si důležité věci ověřte, než zaplatíte nebo vyrazíte",
         "service": "Děláme vše pro to, aby web běžel, ale nemůžeme slíbit, že bude vždy fungovat bez výpadku a bez chyb",
         "thirdParty": "Neodpovídáme za jednání třetích stran",
         "title": "Vyloučení odpovědnosti",
-        "limits": "Nic v těchto Podmínkách neomezuje naši odpovědnost za újmu na životě a zdraví, za škodu způsobenou úmyslně nebo hrubou nedbalostí ani práva, která zákon dává spotřebitelům"
+        "limits": "Nic v těchto Podmínkách neomezuje naši odpovědnost za újmu na životě a zdraví, za škodu způsobenou úmyslně nebo hrubou nedbalostí ani práva, která zákon dává spotřebitelům",
+        "importedJobs": "Část nabídek práce přebíráme z jiných webů a platí původní inzerát. Mzdu, zaměstnavatele a vízum si ověřte, než vyrazíte"
       },
       "governingLaw": {
         "courts": "Spory rozhodují české soudy, pokud vám zákon nedovoluje obrátit se na soud v místě, kde žijete",
@@ -1647,6 +1649,12 @@
         "withdrawal": "Jako spotřebitel můžete od smlouvy do 14 dnů odstoupit bez udání důvodu. Pokud nás požádáte, abychom začali dřív, zaplatíte už poskytnutou část. Jakmile je služba poskytnutá celá, právo zaniká",
         "complaints": "Když služba nefunguje, jak má, napište na {{email}}. Reklamaci vyřídíme do 30 dnů",
         "adr": "Pokud se nedohodneme, může se spotřebitel obrátit na Českou obchodní inspekci (adr.coi.gov.cz), která spor řeší mimosoudně"
+      },
+      "automated": {
+        "title": "AI asistenti a automatický přístup",
+        "use": "Nabídky můžete hledat i přes AI asistenta, v mezích uvedených na stránce o AI",
+        "copy": "Databázi nekopírujte ani neprodávejte, ani po částech",
+        "answers": "Odpovědi asistentů nepíšeme my a neodpovídáme za ně. Důležité věci si ověřte v původním inzerátu"
       }
     }
   },
