@@ -73,6 +73,20 @@ it("goes to Google through Supabase until our own way is set up", async () => {
   );
 });
 
+it("leaves Google to the phone in the app, also with our own way set up", async () => {
+  vi.resetModules();
+  vi.stubEnv("MODE", "app");
+  vi.stubEnv("VITE_GOOGLE_CLIENT_ID", "id.apps.googleusercontent.com");
+  const inBrowser = vi.fn(() => Promise.resolve({ error: null }));
+  vi.doMock("@/app/google", () => ({ signInWithGoogleInBrowser: inBrowser }));
+  const { authService: inApp } = await import("./auth-service");
+  await inApp.signInWithGoogle();
+  expect(inBrowser).toHaveBeenCalledOnce();
+  // Our own way would have left a nonce behind.
+  expect(sessionStorage.getItem("google-sign-in-nonce")).toBeNull();
+  vi.unstubAllEnvs();
+});
+
 it("sends a code without making an account or saying there is none", async () => {
   await authService.sendSignInCode("a@example.test");
   expect(auth.signInWithOtp).toHaveBeenLastCalledWith({

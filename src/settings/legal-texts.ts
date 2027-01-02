@@ -204,6 +204,7 @@ export function privacyParts(
     "email",
     "errors",
     "maps",
+    "push",
     "members",
     "backups",
     "analytics",

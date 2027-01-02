@@ -2481,17 +2481,20 @@ export type Database = {
         Row: {
           created_at: string;
           endpoint: string;
+          kind: string;
           user_id: string;
         };
         ComputedFields: never;
         Insert: {
           created_at?: string;
           endpoint: string;
+          kind?: string;
           user_id: string;
         };
         Update: {
           created_at?: string;
           endpoint?: string;
+          kind?: string;
           user_id?: string;
         };
         Relationships: [
@@ -4926,6 +4929,7 @@ export type Database = {
       claim_notifications: {
         Args: { p_fresh_only?: boolean; p_limit?: number; p_user_id?: string };
         Returns: {
+          app_tokens: string[];
           email: string;
           endpoints: string[];
           id: string;
@@ -5542,6 +5546,10 @@ export type Database = {
       };
       save_push_subscription: {
         Args: { p_endpoint: string };
+        Returns: undefined;
+      };
+      save_push_token: {
+        Args: { p_kind: string; p_token: string };
         Returns: undefined;
       };
       save_question: {

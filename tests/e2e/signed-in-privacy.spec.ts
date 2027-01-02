@@ -282,6 +282,7 @@ test("functions for members refuse everybody else", async () => {
     reserve_rental_photo: { p_rental: NOBODY, p_stage: "handover" },
     ride_people: { p_ride_ids: [NOBODY] },
     save_push_subscription: { p_endpoint: "x" },
+    save_push_token: { p_token: "x", p_kind: "android" },
     search_users: { search_term: "an" },
     withdraw_employer_check: { p_id: NOBODY },
     withdraw_ride_request: { p_request_id: NOBODY },

@@ -1,0 +1,17 @@
+{
+  "photo": {
+    "title": "Añadir una foto",
+    "camera": "Hacer una foto",
+    "gallery": "Elegir del teléfono"
+  },
+  "push": {
+    "description": "Recibe una notificación cuando alguien te haga una oferta o te escriba, aunque tengas la aplicación cerrada.",
+    "blocked": "Las notificaciones están desactivadas en los ajustes del teléfono."
+  },
+  "google": "¿Sueles entrar con Google? Elige abajo «{{link}}» y crea una contraseña para el mismo correo.",
+  "refused": "El servidor rechazó la solicitud de la aplicación. Inténtalo más tarde o hazlo en la web.",
+  "native": {
+    "camera": "Puedes hacer fotos para tus anuncios, tu perfil y tus historias.",
+    "location": "El mapa puede mostrarte trabajos cerca de ti."
+  }
+}

@@ -23,6 +23,7 @@ async function openAs(page: Page, role: string, push = true) {
         adminEmail: true,
         cron: true,
         push,
+        appPush: false,
         boost: {
           key: "none",
           webhook: false,
@@ -74,7 +75,7 @@ for (const mode of ["light", "dark"] as const) {
       await page.setViewportSize({ width, height: 900 });
       await openAs(page, "ADMIN");
       await page.goto("/admin/setup");
-      await expect(page.getByText("Hotovo 5 z 13.")).toBeVisible();
+      await expect(page.getByText("Hotovo 5 z 14.")).toBeVisible();
       // The backup job ends well even when it has nowhere to save.
       await expect(page.getByTestId("setup-backup")).toContainText(
         "Data se nezálohují."

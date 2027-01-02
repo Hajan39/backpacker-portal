@@ -1,3 +1,4 @@
+import { forApps } from "./_cors.js";
 import { fromScheduler } from "./_cron.js";
 import { escapeHtml } from "./_jobs.js";
 import { type Mail, mailService, sendMails } from "./_mail.js";
@@ -7,6 +8,11 @@ import { type MatchPreview, matchBody } from "./_match-preview.js";
 import { memberOf } from "./_member.js";
 import type { Texts } from "./_notification-texts.js";
 import { sendPush, type Vapid } from "./_push.js";
+import {
+  readServiceAccount,
+  type ServiceAccount,
+  sendAppPush,
+} from "./_push-app.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 import { type SeoReport, seoReportBody } from "./_seo-report.js";
 
@@ -48,7 +54,10 @@ export type Notification = {
   email: string | null;
   language: string;
   unsubscribe_token: string;
+  /** Of browsers. */
   endpoints: string[];
+  /** Of phones with our app. Missing until the migration has run. */
+  app_tokens?: string[];
   /** A part of what a saved search found. Missing for everything else. */
   preview?: MatchPreview | null;
 };
@@ -57,6 +66,7 @@ type Env = {
   supabaseUrl: string;
   serviceRoleKey: string;
   vapid: Vapid | null;
+  apps: ServiceAccount | null;
 };
 
 function readEnv(): Env | null {
@@ -72,6 +82,7 @@ function readEnv(): Env | null {
     serviceRoleKey,
     vapid:
       publicKey && privateKey ? { publicKey, privateKey, subject: SITE } : null,
+    apps: readServiceAccount(),
   };
 }
 
@@ -160,24 +171,33 @@ export function notificationMail(
   };
 }
 
+type PushResult = "sent" | "gone" | "failed";
+
 async function pushAll(env: Env, item: Notification): Promise<number> {
-  const { vapid } = env;
-  if (!vapid) {
-    return 0;
-  }
-  const results = await Promise.all(
-    item.endpoints.map(async (endpoint) => {
-      const result = await sendPush(endpoint, vapid);
-      if (result === "gone") {
-        await database(
-          env,
-          `push_subscriptions?endpoint=eq.${encodeURIComponent(endpoint)}`,
-          { method: "DELETE" }
-        );
-      }
-      return result;
-    })
-  );
+  const { vapid, apps } = env;
+  const pushTo = async (address: string, send: Promise<PushResult>) => {
+    const result = await send;
+    if (result === "gone") {
+      await database(
+        env,
+        `push_subscriptions?endpoint=eq.${encodeURIComponent(address)}`,
+        { method: "DELETE" }
+      );
+    }
+    return result;
+  };
+  const results = await Promise.all([
+    ...(vapid
+      ? item.endpoints.map((endpoint) =>
+          pushTo(endpoint, sendPush(endpoint, vapid))
+        )
+      : []),
+    ...(apps
+      ? (item.app_tokens ?? []).map((token) =>
+          pushTo(token, sendAppPush(token, apps))
+        )
+      : []),
+  ]);
   return results.filter((result) => result === "sent").length;
 }
 
@@ -261,7 +281,7 @@ export async function deliver(env: Env, freshOnly = false) {
   return total;
 }
 
-export default async function handler(req: Request): Promise<Response> {
+async function handler(req: Request): Promise<Response> {
   const fromCron = fromScheduler(req);
   if (!fromCron && req.method !== "POST") {
     // Another method is only for the scheduler, and that one signs in.
@@ -313,3 +333,5 @@ export default async function handler(req: Request): Promise<Response> {
     return json({ error: "Notification run failed" }, 500);
   }
 }
+
+export default forApps(handler);

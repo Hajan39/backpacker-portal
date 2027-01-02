@@ -4,6 +4,7 @@ import { UserProvider } from "@contexts/user/user-context";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
+import { lazy, Suspense } from "react";
 import { BlockedNotice } from "@/components/account/blocked-notice";
 import CookieBanner from "@/components/banners/cookie-banner";
 import { CommandPalette } from "@/components/common/command-palette";
@@ -21,7 +22,10 @@ import Header from "@/components/layout/header";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { SkipLink } from "@/components/layout/skip-link";
 import { AnalyticsProvider } from "@/components/providers/analytics-provider";
+import { hasAnalytics, phone } from "@/settings/platform";
 import { isNoRow } from "@/utils/supabase-helpers";
+
+const AppParts = phone && lazy(phone.parts);
 
 // Create a client
 const queryClient = new QueryClient({
@@ -82,7 +86,7 @@ export const Route = createRootRoute({
                     <Outlet />
                   </main>
                   <Footer />
-                  <CookieBanner />
+                  {hasAnalytics && <CookieBanner />}
                   <MobileBottomNav />
                   <CommandPalette />
                   <ReferralCapture />
@@ -90,6 +94,11 @@ export const Route = createRootRoute({
                   <PhoneApp />
                   <NotificationsSync />
                   <WriteLimitNotice />
+                  {AppParts && (
+                    <Suspense fallback={null}>
+                      <AppParts />
+                    </Suspense>
+                  )}
                   {import.meta.env.DEV && <TanStackRouterDevtools />}
                 </div>
                 <Toasts />

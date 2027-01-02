@@ -103,5 +103,7 @@ the first paint, on server-rendered pages too.
   `mark-dark.svg` for dark ones; `mark-black.svg` and `mark-white.svg` in one
   colour, for stamps, engraving and one-colour print.
 - Teal `#0f766e`, dark green `#04343b`, orange `#fda12b` for the pin only.
-- After a change run `node scripts/marketing/render-icons.mjs` (icon files) and
-  `node scripts/marketing/render-images.mjs` (share card and posts).
+- After a change run `node scripts/marketing/render-icons.mjs` (icon files),
+  `node scripts/marketing/render-images.mjs` (share card and posts),
+  `node scripts/marketing/render-app-icons.mjs` and
+  `node scripts/marketing/render-store-banner.mjs` (the apps).

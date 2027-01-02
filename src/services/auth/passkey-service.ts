@@ -1,12 +1,14 @@
 import type { AuthError } from "@supabase/supabase-js";
+import { isApp } from "@/settings/platform";
 import { supabase } from "@/settings/supabase";
 import { getCaptchaToken } from "./captcha";
 
 /**
  * Passkeys, next to the password, Google and the code. Supabase calls them
  * experimental. Supabase has to have them switched on first, see docs/passkeys.md.
+ * A passkey belongs to the address of the website, which the app does not have.
  */
-export const passkeysOn = import.meta.env.VITE_PASSKEYS !== "0";
+export const passkeysOn = import.meta.env.VITE_PASSKEYS !== "0" && !isApp;
 
 /** Offered only where the browser can do it. */
 export const canUsePasskeys = () =>

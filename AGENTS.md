@@ -35,6 +35,7 @@ Ultracite, Vitest 5, Playwright 1.
 | `api/`, `middleware.ts` | Vercel functions and middleware |
 | `server/` | The same functions and pages on another host, see [docs/hosting.md](docs/hosting.md) |
 | `supabase/migrations/` | The only place where the database changes |
+| `android/`, `ios/`, `store/` | The apps around the same pages, see [docs/mobile-app.md](docs/mobile-app.md) |
 | `public/locales/` | Texts in 16 languages |
 | `scripts/` | Job import, backups, build steps, test database |
 | `tests/` | Unit tests of rules and server code, browser tests |
@@ -53,6 +54,8 @@ Ultracite, Vitest 5, Playwright 1.
 | `npx vitest run tests/unit/mail.test.ts` | One unit test file |
 | `npm run test:coverage` | Unit tests with the limits for coverage |
 | `npm run test:e2e`, `npm run test:e2e:ui` | Browser tests on a build, backend mocked |
+| `npm run build:app`, `npm run app:sync` | Pages for the apps; and copied into `android/` and `ios/` |
+| `npm run test:e2e:app` | Browser tests on the build for the apps, phone mocked |
 | `npm run build`, `npm run build:server` | Types and production build, the second one with `server/` |
 | `npm run check` | Lint, format, types and unit tests. **Run it before you finish** |
 | `npm run verify` | `check`, order of migrations, build and browser tests |
@@ -101,6 +104,7 @@ throwaway Supabase and runs in CI. More, with hooks and CI, is in
   `npm run i18n:notifications`. It writes the texts for e-mails and push. After
   `public/locales/*/auth-mail.json` run `npm run i18n:auth-mails`; the owner then
   syncs them to Supabase. A text changed in `/admin/emails` wins over both.
+- After `public/locales/*/app.json` run `npm run i18n:native`.
 - Privacy and terms are translated as a whole or not at all.
 - `/admin` is in Czech only, for the operator.
 - `public/` is published on the web and every folder in `public/locales` counts as

@@ -11,9 +11,11 @@ import {
   isCancelled,
   signInWithPasskey,
 } from "@/services/auth/passkey-service";
+import { hasGoogleSignIn } from "@/settings/platform";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthTitle } from "./auth-heading";
 import { CaptchaSlot } from "./captcha-slot";
+import { GoogleHint } from "./google-hint";
 import { GoogleOption } from "./google-option";
 
 type LoginFormProps = {
@@ -182,19 +184,21 @@ const LoginForm: React.FC<LoginFormProps> = ({
         </Notice>
       )}
 
-      <GoogleOption disabled={loading} onClick={handleGoogleSignIn}>
-        {canUsePasskeys() && (
-          <Button
-            className="h-11 w-full"
-            disabled={loading}
-            onClick={handlePasskey}
-            type="button"
-            variant="outline"
-          >
-            {t("auth.passkey.signIn")}
-          </Button>
-        )}
-      </GoogleOption>
+      {hasGoogleSignIn() && (
+        <GoogleOption disabled={loading} onClick={handleGoogleSignIn}>
+          {canUsePasskeys() && (
+            <Button
+              className="h-11 w-full"
+              disabled={loading}
+              onClick={handlePasskey}
+              type="button"
+              variant="outline"
+            >
+              {t("auth.passkey.signIn")}
+            </Button>
+          )}
+        </GoogleOption>
+      )}
 
       <form
         className="space-y-4"
@@ -258,6 +262,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
           </form.Button>
         </div>
       </form>
+
+      {!hasGoogleSignIn() && <GoogleHint />}
 
       {/* The first sign-in with Google creates the account. */}
       <DataNote className="text-center" withTerms>

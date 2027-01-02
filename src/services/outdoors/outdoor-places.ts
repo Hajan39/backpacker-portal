@@ -1,3 +1,4 @@
+import { serverUrl } from "@/settings/platform";
 import type {
   OutdoorAnswer,
   OutdoorKind,
@@ -49,7 +50,7 @@ export async function placesIn(
   signal?: AbortSignal
 ): Promise<OutdoorAnswer> {
   const response = await fetch(
-    `/api/outdoors?what=${what}&lat=${lat}&lng=${lng}`,
+    serverUrl(`/api/outdoors?what=${what}&lat=${lat}&lng=${lng}`),
     { signal }
   );
   if (!response.ok) {

@@ -203,7 +203,10 @@ export async function outdoors(req: Request): Promise<Response> {
     });
   }
   try {
-    return Response.json(await answer, { headers: { "Cache-Control": CACHE } });
+    return Response.json(await answer, {
+      // The apps may read it only with a header of their own, see _cors.ts.
+      headers: { "Cache-Control": CACHE, Vary: "Origin" },
+    });
   } catch (error) {
     console.error("Outdoor places:", error);
     return refuse("The map does not answer", 502);

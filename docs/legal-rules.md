@@ -79,6 +79,7 @@ Write only what the code does. "Anonymous" is not true for data under a number.
 | Account and everything done with it | Sign-in with its passkeys, profile, adverts, applications, messages, loans, rides, places to stay, places outside on the map, trips | Contract | Until the account is deleted; records of loans, reports and moderation as in the policy |
 | Job alerts | E-mail address, language, filters | Consent | Until unsubscribed, then the address only as a refusal |
 | Notifications of the browser | Address of the browser at its push service | Consent | Until switched off |
+| Notifications in the apps | Token of the app at Firebase, which hands iPhones over to Apple | Consent | Until switched off or signed out |
 | Visit statistics | Pages, device, random number | Consent | Two years at most |
 | Answers to messages from the contact page | Name, e-mail address, message | Legitimate interest | Three years at most |
 | Errors | Error, page, number of the account | Legitimate interest | As set in Sentry |

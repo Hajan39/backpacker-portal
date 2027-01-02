@@ -27,5 +27,7 @@ export function isSourceFailure(result: SourceResult): boolean {
 - `scripts/dev` and `scripts/agents` are the checks behind the hooks, `scripts/db`
   the local database. They are plain JavaScript without packages, so they start
   fast. `tests/unit/dev-scripts.test.ts` tests them.
+- `scripts/mobile/` is called by `.github/workflows/mobile.yml` only, see
+  [docs/mobile-app.md](../docs/mobile-app.md).
 - `scripts/build/` runs as part of the build, `scripts/marketing/` by hand after a
   change of the logo, see [docs/design-system.md](../docs/design-system.md).

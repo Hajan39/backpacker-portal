@@ -6,6 +6,7 @@ import type {
   User,
 } from "@supabase/supabase-js";
 import { getStoredRef } from "@/services/referrals/referrals-service";
+import { phone, siteOrigin } from "@/settings/platform";
 import { supabase } from "@/settings/supabase";
 import { getCaptchaToken } from "./captcha";
 import { googleAddress } from "./google-sign-in";
@@ -42,7 +43,7 @@ export const authService = {
       password,
       options: {
         captchaToken: await getCaptchaToken(),
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        emailRedirectTo: `${siteOrigin()}/auth/callback`,
         data: {
           email_verified: false,
           // The e-mail may be confirmed on another device.
@@ -64,6 +65,11 @@ export const authService = {
    * Sign in with Google OAuth
    */
   async signInWithGoogle(): Promise<Pick<OAuthResponse, "error">> {
+    if (phone) {
+      noteGoogleStart();
+      const { signInWithGoogleInBrowser } = await phone.google();
+      return signInWithGoogleInBrowser();
+    }
     const address = await googleAddress();
     if (address) {
       window.location.assign(address);
@@ -73,7 +79,7 @@ export const authService = {
     const result = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: `${siteOrigin()}/auth/callback`,
         queryParams: {
           access_type: "offline",
           prompt: "consent",
@@ -109,7 +115,7 @@ export const authService = {
   ): Promise<{ error: AuthError | null }> {
     const result = await supabase.auth.resetPasswordForEmail(email, {
       captchaToken: await getCaptchaToken(),
-      redirectTo: `${window.location.origin}/auth/reset-password`,
+      redirectTo: `${siteOrigin()}/auth/reset-password`,
     });
 
     if (result.error) {
@@ -233,7 +239,7 @@ export const authService = {
       email,
       options: {
         captchaToken: await getCaptchaToken(),
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        emailRedirectTo: `${siteOrigin()}/auth/callback`,
       },
     });
 

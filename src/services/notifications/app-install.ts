@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { analyticsService } from "@/services/analytics/analytics-service";
+import { isApp } from "@/settings/platform";
 
 // `beforeinstallprompt` is not in the standard DOM lib types.
 type InstallEvent = Event & {
@@ -23,7 +24,8 @@ export const isAppleMobile = (): boolean =>
   APPLE_MOBILE.test(navigator.userAgent) ||
   (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);
 
-const isApp = (): boolean =>
+const isInstalled = (): boolean =>
+  isApp ||
   window.matchMedia?.("(display-mode: standalone)").matches === true ||
   // Safari on iPhone
   (navigator as { standalone?: boolean }).standalone === true;
@@ -51,7 +53,7 @@ window.addEventListener("appinstalled", () => {
 });
 
 export function getInstallState(): InstallState {
-  if (isApp()) {
+  if (isInstalled()) {
     return "app";
   }
   if (installed) {

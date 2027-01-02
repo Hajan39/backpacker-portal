@@ -133,6 +133,9 @@ Protection in the Vercel Firewall may turn Supabase away, so it needs a rule tha
 lets POST to `/api/send-email` pass; the signature is what protects it. When it
 does not work, switch the hook off and Supabase sends them itself again.
 
+The apps for Android and iOS need two more such rules, see
+[mobile-app.md](mobile-app.md#bot-protection-of-vercel).
+
 ## Hiding
 
 The author gets a notification with the reason, can still see and edit the thing

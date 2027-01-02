@@ -1,0 +1,17 @@
+{
+  "photo": {
+    "title": "Přidat fotku",
+    "camera": "Vyfotit",
+    "gallery": "Vybrat z telefonu"
+  },
+  "push": {
+    "description": "Pošleme vám upozornění, když dostanete nabídku nebo zprávu, i když máte aplikaci zavřenou.",
+    "blocked": "Upozornění jsou vypnutá v nastavení telefonu."
+  },
+  "google": "Přihlašujete se obvykle přes Google? Zvolte níže „{{link}}“ a nastavte si heslo ke stejné e-mailové adrese.",
+  "refused": "Server požadavek z aplikace odmítl. Zkuste to za chvíli znovu, nebo to udělejte na webu.",
+  "native": {
+    "camera": "Můžete vyfotit fotky k inzerátům, do profilu a k příběhům.",
+    "location": "Mapa vám může ukázat práci ve vašem okolí."
+  }
+}

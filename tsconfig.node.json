@@ -15,6 +15,7 @@
   },
   "include": [
     "vite.config.ts",
+    "capacitor.config.ts",
     "vite.server.config.ts",
     "scripts/build",
     "api/_jobs.ts",
@@ -26,6 +27,7 @@
     "src/settings/contact-config.ts",
     "src/settings/legal-texts.ts",
     "src/settings/page-titles.ts",
+    "src/settings/app-addresses.ts",
     "src/types/outdoors.ts"
   ]
 }

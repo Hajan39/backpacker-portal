@@ -19,6 +19,7 @@ import {
   quoteBoost,
   startBoost,
 } from "@/services/boost/boost-service";
+import { hasPaidPromotion } from "@/settings/platform";
 
 const LINK = "font-medium text-primary underline underline-offset-2";
 const TERMS = ["start", "place", "end", "rules", "refund", "stripe"];
@@ -141,7 +142,7 @@ export function Checkout({
   });
 
   const codeProblem = offer?.code_wait ? read("trips:limit") : t("bad_code");
-  const state = stateText(newest, back);
+  const state = hasPaidPromotion ? stateText(newest, back) : null;
   const refusal = pay.isError ? pay.error.message : null;
 
   return (

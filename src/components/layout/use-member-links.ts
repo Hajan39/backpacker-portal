@@ -13,6 +13,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { amIAdmin } from "@/services/admin/setup-service";
+import { hasAdministration } from "@/settings/platform";
 
 /** The member's own pages, the same in the menu of a phone and a computer. */
 export function useMemberLinks() {
@@ -30,7 +31,7 @@ export function useMemberLinks() {
     return [];
   }
   return [
-    ...(admin
+    ...(admin && hasAdministration
       ? [
           {
             to: "/admin",

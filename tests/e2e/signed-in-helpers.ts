@@ -106,11 +106,12 @@ export function expectOnlyErrors(page: Page, errors: string[]) {
   expect(pageErrors.get(page)).toEqual(errors);
 }
 
-/** The server refuses to sign out an account that no longer exists. */
-export function expectOnlyGoneAccount(page: Page) {
-  expect(pageErrors.get(page)).toEqual([
-    "403 POST /auth/v1/logout?scope=local",
-  ]);
+/** The server refuses to sign out an account that no longer exists. Its answer
+ * may come after the page already shows a guest. */
+export async function expectOnlyGoneAccount(page: Page) {
+  await expect
+    .poll(() => pageErrors.get(page))
+    .toEqual(["403 POST /auth/v1/logout?scope=local"]);
 }
 
 export async function must<T>(

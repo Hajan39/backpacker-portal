@@ -1,4 +1,5 @@
 import sharp from "sharp";
+import { forApps } from "./_cors.js";
 import { tokenOf, UUID_RE } from "./_member.js";
 
 /**
@@ -71,7 +72,7 @@ async function readBody(req: Request): Promise<Uint8Array | null> {
   return Buffer.concat(chunks);
 }
 
-export async function POST(req: Request): Promise<Response> {
+async function answer(req: Request): Promise<Response> {
   const url = process.env.VITE_SUPABASE_URL;
   const anonKey = process.env.VITE_SUPABASE_ANON_KEY;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -143,3 +144,6 @@ export async function POST(req: Request): Promise<Response> {
     return json({ error: "failed" }, 500);
   }
 }
+
+export const POST = forApps(answer);
+export const OPTIONS = POST;

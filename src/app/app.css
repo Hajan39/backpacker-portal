@@ -1,0 +1,51 @@
+/* Only in the apps, which draw under the bars of the phone. */
+
+/* The bars are part of the screen, the page starts under them. */
+#root > div > header,
+header.sticky {
+  padding-top: env(safe-area-inset-top);
+}
+
+#root {
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+}
+
+nav.fixed.bottom-0 {
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+}
+
+/* A panel from the side reaches both edges. */
+[role="dialog"].inset-y-0 {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+[role="dialog"].bottom-0:not(.inset-y-0) {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+[data-sonner-toaster] {
+  margin-top: env(safe-area-inset-top);
+}
+
+.fixed.top-0.right-0.left-0 {
+  padding-top: calc(env(safe-area-inset-top) + 0.5rem);
+}
+
+/* The keyboard takes half of the screen. What is left belongs to the text. */
+[data-keyboard] {
+  --bottom-nav-height: 0px;
+}
+
+[data-keyboard] nav.fixed.bottom-0 {
+  display: none;
+}
+
+/* A long press selects text, not the interface. */
+button,
+nav a {
+  -webkit-touch-callout: none;
+  user-select: none;
+}

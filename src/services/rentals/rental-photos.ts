@@ -1,3 +1,4 @@
+import { askServer } from "@/services/ask-server";
 import { redraw } from "@/services/photos-service";
 import { supabase } from "@/settings/supabase";
 
@@ -66,7 +67,7 @@ export async function addRentalPhoto(
 ): Promise<void> {
   const photo = await redraw(file);
   const { data } = await supabase.auth.getSession();
-  const response = await fetch(
+  const response = await askServer(
     `/api/rental-photo?${new URLSearchParams({ rental: rentalId, stage })}`,
     {
       method: "POST",

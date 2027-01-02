@@ -1,0 +1,278 @@
+# The apps for Android and iOS, see docs/mobile-app.md.
+#
+# Without any secret of its own it builds an APK to try on a phone, an unsigned AAB
+# and an unsigned app for the iPhone. Each part of signing and uploading starts by
+# itself once its secrets are there. Without VITE_SUPABASE_URL and
+# VITE_SUPABASE_ANON_KEY the app starts but shows no data: the name of the file says
+# so, and it is never uploaded. The uploads go to internal testers only: nothing here
+# sends an app to review or publishes it.
+name: Mobile apps
+
+on:
+  push:
+    # From main it runs for a tag such as app-v1.0.0, or by hand.
+    branches: [claude/mobile-app]
+    tags: ["app-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "24"
+  APP_VERSION: "1.0.0"
+  APP_BUILD: ${{ github.run_number }}
+  # For the start of the app on a simulator: no backend answers there.
+  MOCK_SUPABASE_URL: https://app-test.supabase.co
+
+jobs:
+  app-tests:
+    name: App tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: The web build as the app uses it, with a mocked phone
+        run: npm run test:e2e:app
+
+  android:
+    name: Android build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - run: npm ci
+
+      - name: Look which secrets are there
+        id: has
+        env:
+          PUSH: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          BACKEND: ${{ secrets.VITE_SUPABASE_URL && secrets.VITE_SUPABASE_ANON_KEY && 'yes' }}
+        run: |
+          {
+            echo "backend=$BACKEND"
+            echo "push=${PUSH:+android}"
+            echo "keystore=${KEYSTORE:+yes}"
+            echo "play=${BACKEND:+${KEYSTORE:+${PLAY:+yes}}}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Settings of Firebase
+        if: steps.has.outputs.push
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+
+      - name: Build the web part
+        env:
+          VITE_SUPABASE_URL: ${{ steps.has.outputs.backend && secrets.VITE_SUPABASE_URL || env.MOCK_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'mock' }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
+          VITE_APP_ENV: production
+          VITE_APP_VERSION: app-${{ env.APP_VERSION }}
+          VITE_APP_PUSH: ${{ steps.has.outputs.push }}
+        run: npm run build:app && npx cap sync android
+
+      - name: Key for signing
+        if: steps.has.outputs.keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+
+      - name: Build APK and AAB
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleDebug bundleRelease lintRelease
+
+      - name: APK for a phone
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-apk${{ !steps.has.outputs.backend && '-without-backend' || '' }}
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: AAB for Google Play
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-aab-${{ steps.has.outputs.keystore && 'signed' || 'unsigned' }}${{ !steps.has.outputs.backend && '-without-backend' || '' }}
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload to internal testing in Google Play
+        if: steps.has.outputs.play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_RELEASE_STATUS: ${{ vars.PLAY_RELEASE_STATUS }}
+        run: node scripts/mobile/upload-to-play.mjs android/app/build/outputs/bundle/release/app-release.aab
+
+  android-start:
+    name: Android start
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - run: npm ci
+      - name: Build
+        env:
+          VITE_SUPABASE_URL: ${{ env.MOCK_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: mock
+        run: |
+          npm run build:app
+          npx cap sync android
+          cd android && ./gradlew --no-daemon assembleDebug
+      - name: Start it on an emulator
+        run: bash scripts/mobile/start-android.sh android/app/build/outputs/apk/debug/app-debug.apk screens
+      - name: Screens
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-screens
+          path: screens
+          retention-days: 30
+
+  ios:
+    name: iOS build
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: xcodebuild -version
+
+      - name: Look which secrets are there
+        id: has
+        env:
+          PUSH: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER: ${{ secrets.APPSTORE_ISSUER_ID }}
+          KEY: ${{ secrets.APPSTORE_PRIVATE_KEY }}
+          BACKEND: ${{ secrets.VITE_SUPABASE_URL && secrets.VITE_SUPABASE_ANON_KEY && 'yes' }}
+        run: |
+          {
+            echo "backend=$BACKEND"
+            echo "push=${PUSH:+ios}"
+            echo "store=${BACKEND:+${TEAM:+${KEY_ID:+${ISSUER:+${KEY:+yes}}}}}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Settings of Firebase
+        if: steps.has.outputs.push
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" > ios/App/App/GoogleService-Info.plist
+
+      - name: Build the web part
+        env:
+          VITE_SUPABASE_URL: ${{ steps.has.outputs.backend && secrets.VITE_SUPABASE_URL || env.MOCK_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'mock' }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
+          VITE_APP_ENV: production
+          VITE_APP_VERSION: app-${{ env.APP_VERSION }}
+          VITE_APP_PUSH: ${{ steps.has.outputs.push }}
+        run: npm run build:app && npx cap sync ios
+
+      - name: Build for an iPhone, not signed
+        run: |
+          xcodebuild archive -project ios/App/App.xcodeproj -scheme App \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            MARKETING_VERSION="$APP_VERSION" CURRENT_PROJECT_VERSION="$APP_BUILD" \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES -quiet
+          # What the app asks of the phone has to be in it, or signing would lose it.
+          codesign -d --entitlements - "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app" 2>&1 |
+            tee entitlements.txt
+          grep -q applinks:www.backpackerportal.com entitlements.txt
+          grep -q aps-environment entitlements.txt
+          ditto -c -k --keepParent "$RUNNER_TEMP/App.xcarchive" ios-unsigned.xcarchive.zip
+      - name: App for an iPhone
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-unsigned${{ !steps.has.outputs.backend && '-without-backend' || '' }}
+          path: ios-unsigned.xcarchive.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      # Xcode signs with a certificate Apple keeps, so none is stored here.
+      - name: Sign and upload to TestFlight for internal testers
+        if: steps.has.outputs.store
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          APPSTORE_PRIVATE_KEY: ${{ secrets.APPSTORE_PRIVATE_KEY }}
+        run: bash scripts/mobile/upload-to-testflight.sh
+
+  ios-start:
+    name: iOS start
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Build for a simulator
+        env:
+          VITE_SUPABASE_URL: ${{ env.MOCK_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: mock
+        run: |
+          npm run build:app
+          npx cap sync ios
+          xcodebuild build -project ios/App/App.xcodeproj -scheme App \
+            -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/simulator" CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Start it on a simulator
+        timeout-minutes: 20
+        run: bash scripts/mobile/start-ios.sh "$RUNNER_TEMP/simulator/Build/Products/Debug-iphonesimulator/App.app" screens
+      - name: Screens
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-screens
+          path: screens
+          retention-days: 30

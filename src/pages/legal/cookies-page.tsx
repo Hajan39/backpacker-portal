@@ -6,8 +6,17 @@ import { PageHeader } from "@/components/common/page-header";
 import { LegalParts } from "@/components/legal/legal-parts";
 import { CookiesPageSEO } from "@/components/seo/seo-wrapper";
 import { OPEN_COOKIE_SETTINGS } from "@/services/gdpr/gdpr-service";
-import { BROWSER_STORAGE } from "@/settings/browser-storage";
+import { APP_STORAGE, BROWSER_STORAGE } from "@/settings/browser-storage";
 import { cookiesParts, LEGAL_UPDATED } from "@/settings/legal-texts";
+import { hasAnalytics, isApp } from "@/settings/platform";
+
+/** The apps have no statistics, so nothing of Google is stored there. */
+const STORED = isApp
+  ? [
+      ...BROWSER_STORAGE.filter((i) => i.purpose !== "analytics"),
+      ...APP_STORAGE,
+    ]
+  : BROWSER_STORAGE;
 
 const CookiesPage: React.FC = () => {
   const { t } = useTranslation();
@@ -39,9 +48,11 @@ const CookiesPage: React.FC = () => {
 
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <LegalParts parts={parts.slice(0, -1)} />
-          <Button className="mt-4 mb-10" onClick={manageCookies}>
-            {t("cookies.management.button")}
-          </Button>
+          {hasAnalytics && (
+            <Button className="mt-4 mb-10" onClick={manageCookies}>
+              {t("cookies.management.button")}
+            </Button>
+          )}
 
           {/* Detailed Cookie List */}
           <div className="mb-10">
@@ -81,7 +92,7 @@ const CookiesPage: React.FC = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {BROWSER_STORAGE.map((item) => (
+                      {STORED.map((item) => (
                         <tr
                           className="border-border border-b"
                           key={item.purpose}

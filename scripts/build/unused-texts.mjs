@@ -11,7 +11,12 @@ import { pathToFileURL } from "node:url";
 const ENGLISH = "public/locales/en";
 // Every text of it goes into the sign-in e-mails, see auth-mails.mjs.
 const NOT_OF_THE_SITE = "auth-mail.json";
-const CODE = ["src/**/*.{ts,tsx}", "api/**/*.ts", "middleware.ts"];
+const CODE = [
+  "src/**/*.{ts,tsx}",
+  "api/**/*.ts",
+  "middleware.ts",
+  "scripts/build/native-texts.mjs",
+];
 const NOT_CODE = /\.test\.|__tests__|\.gen\.ts$|_notification-texts|database\./;
 const PLURAL = /_(zero|one|two|few|many|other)$/;
 // One after another and line by line: the quote in "don't" hides less.

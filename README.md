@@ -21,6 +21,8 @@ Production: <https://www.backpackerportal.com>.
   as shop help or office work; `isWorthASearchResult` in `api/_jobs.ts` decides.
 - **GitHub Actions**: job import, cleanup, database migrations, schema
   backup and CI.
+- **Apps** for Android and iOS: the same pages in Capacitor, see
+  [docs/mobile-app.md](docs/mobile-app.md).
 - **Static data**: city lists per country in `public/data/cities/`.
 
 ## Prerequisites
@@ -50,6 +52,7 @@ JavaScript bundle, so it must never hold a secret.
 | `VITE_APP_ENV`, `VITE_APP_VERSION` | Sentry environment and fallback release. |
 | `VITE_MEASUREMENT_ID` or `VITE_GA_MEASUREMENT_ID` | Google Analytics property override. |
 | `VITE_VAPID_PUBLIC_KEY` | Public key for push notifications; the switch is hidden when unset. |
+| `VITE_APP_PUSH` | Only for `npm run build:app`: phones with push in the app, such as `android,ios`. |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile on the sign-in forms; off when unset. |
 | `VITE_GOOGLE_CLIENT_ID` | Google shows our address when signing in, not the one of Supabase; the old way when unset. |
 | `VITE_PASSKEYS` | `0` switches off signing in with a passkey; on when unset. See [docs/passkeys.md](docs/passkeys.md). |
@@ -103,6 +106,12 @@ Create the push key pair once with the button in `/admin/setup` or with
 `npx web-push generate-vapid-keys`, and put both halves straight into the variables
 of the host. After a new pair each browser subscribes again when its member next
 opens the site; until then it gets no push.
+
+**Apps for Android and iOS** (Vercel, all optional, see
+[docs/mobile-app.md](docs/mobile-app.md)): `FCM_SERVICE_ACCOUNT` is a secret and lets
+the server send push to the apps. `ANDROID_CERT_SHA256` and `APPLE_TEAM_ID` are
+public values; the build writes them into `/.well-known`, so that links open in the
+apps.
 
 `VERCEL_GIT_COMMIT_SHA` is provided by Vercel and becomes the Sentry release.
 

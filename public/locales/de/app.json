@@ -1,0 +1,17 @@
+{
+  "photo": {
+    "title": "Foto hinzufügen",
+    "camera": "Foto aufnehmen",
+    "gallery": "Vom Handy auswählen"
+  },
+  "push": {
+    "description": "Lass dich benachrichtigen, wenn dir jemand ein Angebot macht oder schreibt, auch wenn die App geschlossen ist.",
+    "blocked": "Benachrichtigungen sind in den Einstellungen des Handys ausgeschaltet."
+  },
+  "google": "Meldest du dich sonst mit Google an? Tippe unten auf „{{link}}“ und lege ein Passwort für dieselbe E-Mail-Adresse fest.",
+  "refused": "Der Server hat die Anfrage der App abgelehnt. Versuch es später noch einmal oder erledige es auf der Website.",
+  "native": {
+    "camera": "Du kannst Fotos für deine Anzeigen, dein Profil und deine Geschichten aufnehmen.",
+    "location": "Die Karte kann dir Jobs in deiner Nähe zeigen."
+  }
+}

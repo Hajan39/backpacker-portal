@@ -17,6 +17,14 @@ export const Route = createFileRoute("/me/invite")({
 });
 ```
 
+## Website and app
+
+The same code runs in the apps for Android and iOS. What differs is decided in
+`src/settings/platform.ts` and nowhere else; code only for the phone is in
+`src/app/` and is loaded through `phone` from there. Use `serverUrl("/api/…")` for
+our server and `siteOrigin()` for a link that leaves the device. See
+[docs/mobile-app.md](../docs/mobile-app.md).
+
 ## Data
 
 - Import the one client from `src/settings/supabase.ts`. Do not create another.

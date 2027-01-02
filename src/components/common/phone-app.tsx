@@ -5,6 +5,7 @@ import { requestAuth } from "@/components/layout/auth-events";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { usePushTexts } from "@/hooks/use-push-texts";
 import {
   installApp,
   useInstallState,
@@ -86,6 +87,7 @@ const Done = ({ children }: { children: string }) => (
 
 function Steps({ close }: { close: () => void }) {
   const { t } = useTranslation();
+  const texts = usePushTexts();
   const { currentUser } = useAuth();
   const install = useInstallState();
   const [push, setPush] = useState<PushState>("unavailable");
@@ -140,22 +142,12 @@ function Steps({ close }: { close: () => void }) {
 
       {(push === "off" || push === "on" || push === "blocked") && (
         <div className="space-y-3 border-border border-t pt-5">
-          <p className="text-muted-foreground text-sm">
-            {t(
-              "activity.push.description",
-              "Get a notification when someone makes an offer or writes to you, even when the site is closed."
-            )}
-          </p>
+          <p className="text-muted-foreground text-sm">{texts.description}</p>
           {push === "on" && (
             <Done>{t("install.notifyOn", "Notifications are on.")}</Done>
           )}
           {push === "blocked" && (
-            <p className="text-foreground">
-              {t(
-                "activity.push.blocked",
-                "Notifications are blocked in your browser settings."
-              )}
-            </p>
+            <p className="text-foreground">{texts.blocked}</p>
           )}
           {push === "off" && (
             <Button

@@ -1,0 +1,17 @@
+{
+  "photo": {
+    "title": "Thêm ảnh",
+    "camera": "Chụp ảnh",
+    "gallery": "Chọn từ điện thoại"
+  },
+  "push": {
+    "description": "Nhận thông báo khi có người trả giá hoặc nhắn tin cho bạn, kể cả khi đã đóng ứng dụng.",
+    "blocked": "Thông báo đang tắt trong cài đặt điện thoại."
+  },
+  "google": "Bạn thường đăng nhập bằng Google? Hãy chọn “{{link}}” bên dưới và đặt mật khẩu cho cùng địa chỉ email.",
+  "refused": "Máy chủ đã từ chối yêu cầu từ ứng dụng. Hãy thử lại sau hoặc thực hiện trên trang web.",
+  "native": {
+    "camera": "Bạn có thể chụp ảnh cho tin đăng, hồ sơ và câu chuyện.",
+    "location": "Bản đồ có thể hiển thị việc làm gần bạn."
+  }
+}

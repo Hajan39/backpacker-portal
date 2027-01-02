@@ -5,6 +5,7 @@
 | Unit tests of server code and of our rules | `tests/unit/` | `npx vitest run tests/unit` |
 | Unit tests of the app and the importers | next to the code | `npm test` |
 | Public pages, backend mocked in the browser | `tests/e2e/smoke-*.spec.ts` | `npm run test:e2e` |
+| The build for the apps, phone and backend mocked | `tests/e2e/app-*.spec.ts` | `npm run test:e2e:app` |
 | Members, on a throwaway Supabase | `tests/e2e/signed-in*.spec.ts` | `npm run test:e2e:signed-in` |
 | Rules and rights in the database | `supabase/tests/*.sql` | `npm run db:test` |
 

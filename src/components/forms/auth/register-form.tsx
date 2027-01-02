@@ -4,6 +4,7 @@ import { DataNote } from "@/components/common/data-note";
 import { Notice } from "@/components/common/notice";
 import { useAppForm } from "@/components/forms/form-context";
 import { InviteWelcome } from "@/components/invite/invite-welcome";
+import { hasGoogleSignIn } from "@/settings/platform";
 import { useTranslation } from "@/utils/i18n-helpers";
 import { getAuthErrorMessage } from "./auth-error-messages";
 import { AuthDescription, AuthTitle } from "./auth-heading";
@@ -162,7 +163,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         </Notice>
       )}
 
-      <GoogleOption disabled={loading} onClick={handleGoogleSignIn} />
+      {hasGoogleSignIn() && (
+        <GoogleOption disabled={loading} onClick={handleGoogleSignIn} />
+      )}
 
       <form
         className="space-y-4"

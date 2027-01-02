@@ -4,12 +4,16 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { visualizer } from "rollup-plugin-visualizer";
 import { defineConfig } from "vitest/config";
+import { appLinks } from "./scripts/build/app-links";
+import { APP_DIST, appBuild } from "./scripts/build/app-shell";
 import { bootScreen } from "./scripts/build/boot-screen";
 
+const APP_OR_WEB =
+  /\/src\/(settings\/(platform|app-addresses)|services\/ask-server|utils\/print-page)\.ts$/;
 const REACT_VENDOR = /node_modules\/(react|react-dom|scheduler)\//;
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   define: {
     // Vercel exposes the commit under an unprefixed name; used as Sentry release.
     "import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA": JSON.stringify(
@@ -28,6 +32,9 @@ export default defineConfig({
     exclude: [
       "**/node_modules/**",
       "**/dist/**",
+      "**/dist-app/**",
+      "android/**",
+      "ios/**",
       "**/dist-server/**",
       "**/tests/e2e/**",
       "**/.claude/**",
@@ -72,7 +79,7 @@ export default defineConfig({
       autoCodeSplitting: true,
     }),
     react(),
-    bootScreen(),
+    ...(mode === "app" ? [appBuild()] : [bootScreen(), appLinks()]),
   ],
   resolve: {
     alias: {
@@ -98,6 +105,7 @@ export default defineConfig({
     },
   },
   build: {
+    outDir: mode === "app" ? APP_DIST : "dist",
     cssCodeSplit: false, // Vytvoří jeden CSS soubor místo rozdělení
     chunkSizeWarningLimit: 1000,
     // Ensure proper module handling
@@ -113,6 +121,10 @@ export default defineConfig({
         // Stable vendor chunks: app deploys no longer invalidate the cached
         // framework code, and the browser downloads them in parallel.
         manualChunks(id) {
+          // A few lines every page needs. Alone they would be two more requests.
+          if (APP_OR_WEB.test(id)) {
+            return "supabase";
+          }
           if (!id.includes("node_modules")) {
             return;
           }
@@ -140,4 +152,4 @@ export default defineConfig({
         : [],
     },
   },
-});
+}));

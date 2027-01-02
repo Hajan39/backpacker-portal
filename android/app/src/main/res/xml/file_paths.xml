@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the app hands to the camera and to other apps when something is shared. -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path name="photos" path="." />
+    <cache-path name="shared" path="." />
+</paths>
