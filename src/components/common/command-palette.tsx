@@ -282,6 +282,10 @@ export function CommandPalette() {
   // What was found for other words does not belong under these.
   const current = query.trim().length >= 2 && query.trim() === wanted;
   const results = (current && search.data) || [];
+  // The list counts only what its own filter matched, not what the search found.
+  const nothingFound =
+    query.trim().length < 2 ||
+    (current && search.isSuccess && results.length === 0);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -336,9 +340,11 @@ export function CommandPalette() {
         value={query}
       />
       <CommandList>
-        <CommandEmpty>
-          {t("commandPalette.empty", "No results found.")}
-        </CommandEmpty>
+        {nothingFound && (
+          <CommandEmpty>
+            {t("commandPalette.empty", "No results found.")}
+          </CommandEmpty>
+        )}
         {current && search.isError && (
           <p className="px-3 py-2 text-danger text-sm" role="alert">
             {t("error.loadFailed")}
