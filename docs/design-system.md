@@ -74,7 +74,8 @@ These do not follow the mode, on purpose:
 
 - `night*`: the footer and heroes with a photo are dark in both modes.
 - White text and black veils over photos.
-- Map tiles, flags, company logos and photos of members.
+- Map tiles, flags, company logos, such as the "G" of Google, and photos of
+  members.
 - Print is always light.
 - E-mails: mail clients do not share the mode; colours come from the light set.
 
