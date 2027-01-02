@@ -6,14 +6,30 @@ const MEMBER = "22222222-2222-4222-8222-222222222222";
 const fetchMock = vi.fn();
 let submission: Record<string, unknown> | undefined;
 
+/** The table: an update changes a row only while the condition still holds. */
+function table(url: string, init?: RequestInit) {
+  if (init?.method !== "PATCH") {
+    return submission ? [submission] : [];
+  }
+  const unchanged = new URL(url).searchParams.get("updated_at");
+  if (!submission || unchanged !== `eq.${submission.updated_at}`) {
+    return [];
+  }
+  submission = { ...submission, ...JSON.parse(String(init.body)) };
+  return [submission];
+}
+
 beforeEach(() => {
+  // As the database writes it, to the microsecond and with a plus.
+  const saved = new Date(Date.now() - 1000).toISOString().replace("Z", "123+00:00");
   submission = {
     name: "Ann <b>",
     email: "ann@example.test",
     subject: "Hello\r\nBcc: other@example.test",
     message: "<script>alert(1)</script>",
     user_id: null,
-    created_at: new Date().toISOString(),
+    created_at: saved,
+    updated_at: saved,
   };
   vi.stubEnv("ADMIN_EMAIL", "admin@example.test");
   vi.stubEnv("SUPABASE_URL", "https://db.test");
@@ -21,9 +37,9 @@ beforeEach(() => {
   vi.stubEnv("RESEND_API_KEY", "resend");
   vi.stubGlobal("fetch", fetchMock);
   vi.spyOn(console, "error").mockImplementation(() => undefined);
-  fetchMock.mockReset().mockImplementation((url: string) => {
+  fetchMock.mockReset().mockImplementation((url: string, init?: RequestInit) => {
     if (url.includes("contact_submissions")) {
-      return Promise.resolve(Response.json(submission ? [submission] : []));
+      return Promise.resolve(Response.json(table(url, init)));
     }
     if (url.includes("/auth/v1/user")) {
       return Promise.resolve(Response.json({ id: MEMBER }));
@@ -61,6 +77,25 @@ it("mails a new message to the operator and nobody else, escaped", async () => {
   const [mail] = [JSON.parse(body)].flat();
   expect([mail.to].flat()).toEqual(["admin@example.test"]);
   expect(mail.subject).not.toMatch(/[\r\n]/);
+});
+
+it("mails one message once, also when it is asked for many times at once", async () => {
+  const answers = await Promise.all(Array.from({ length: 10 }, () => send()));
+  const codes = answers.map(({ status }) => status).sort();
+  expect(codes).toEqual([200, ...new Array(9).fill(409)]);
+  expect((await send()).status).toBe(409);
+  expect(mails()).toHaveLength(1);
+});
+
+it("sends nothing when it cannot note that it did", async () => {
+  const answer = fetchMock.getMockImplementation();
+  fetchMock.mockImplementation((url: string, init?: RequestInit) =>
+    init?.method === "PATCH"
+      ? Promise.resolve(new Response("{}", { status: 503 }))
+      : answer?.(url, init)
+  );
+  expect((await send()).status).toBe(500);
+  expect(mails()).toHaveLength(0);
 });
 
 it("refuses an old message, a missing one and one of somebody else", async () => {

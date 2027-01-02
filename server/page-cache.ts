@@ -17,20 +17,26 @@ const seconds = (header: string, pattern: RegExp) =>
 const answer = ({ status, headers, body }: Copy) =>
   new Response(body, { status, headers });
 
+/** `copy` is there only when others may get the same answer. */
+type Made = { response: Response; copy?: Copy };
+
 export function pageCache(now: () => number = Date.now) {
   const pages = new Map<string, Entry>();
-  const refreshing = new Set<string>();
+  const making = new Map<string, Promise<Made>>();
 
-  async function make(key: string, render: () => Promise<Response>) {
+  async function make(
+    key: string,
+    render: () => Promise<Response>
+  ): Promise<Made> {
     const response = await render();
     const header = response.headers.get("Cache-Control") ?? "";
     const shared = seconds(header, SHARED);
     if (!shared) {
-      return response;
+      return { response };
     }
     response.headers.set("Cache-Control", FOR_BROWSERS);
     if (response.status !== 200 || response.headers.has("Set-Cookie")) {
-      return response;
+      return { response };
     }
     const copy = {
       status: response.status,
@@ -44,21 +50,40 @@ export function pageCache(now: () => number = Date.now) {
       // A Map keeps the order, so the first one is the oldest.
       pages.delete(pages.keys().next().value ?? key);
     }
-    return answer(copy);
+    return { response: answer(copy), copy };
   }
 
-  return (key: string, render: () => Promise<Response>): Promise<Response> => {
+  /** The others who ask meanwhile find it in `making`. */
+  async function makeForAll(key: string, render: () => Promise<Response>) {
+    const work = make(key, render);
+    making.set(key, work);
+    try {
+      return (await work).response;
+    } finally {
+      making.delete(key);
+    }
+  }
+
+  return async (
+    key: string,
+    render: () => Promise<Response>
+  ): Promise<Response> => {
     const page = pages.get(key);
-    if (!page || page.stale <= now()) {
-      pages.delete(key);
-      return make(key, render);
+    const running = making.get(key);
+    if (page && page.stale > now()) {
+      if (page.fresh <= now() && !running) {
+        makeForAll(key, render).catch((error) =>
+          console.error("Page not refreshed:", error)
+        );
+      }
+      return answer(page.copy);
     }
-    if (page.fresh <= now() && !refreshing.has(key)) {
-      refreshing.add(key);
-      make(key, render)
-        .catch((error) => console.error("Page not refreshed:", error))
-        .finally(() => refreshing.delete(key));
+    pages.delete(key);
+    if (!running) {
+      return makeForAll(key, render);
     }
-    return Promise.resolve(answer(page.copy));
+    const made = await running.catch(() => null);
+    // A mistake, or an answer for one caller only: this one asks for itself.
+    return made?.copy ? answer(made.copy) : (await make(key, render)).response;
   };
 }
