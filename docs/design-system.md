@@ -66,6 +66,7 @@ WCAG 2.2 AA asks for 4.5 for text and 3 for edges of controls and focus.
   with tight letters. A second colour in a heading is `text-primary`.
 - The home page opens with a photo by the owner. `home-hero.tsx` and
   `scripts/build/boot-screen.ts` draw the same thing and change together.
+  `index.html` asks for the photo first; the other pages do not load it.
 
 ## Fixed colours
 
