@@ -22,7 +22,7 @@ A job board, marketplace and community for backpackers, at
 add something on top, such as a highlighted place, and never takes away, limits or
 hides what is free today. The browser app talks to Supabase directly, so
 row level security in the database is what protects the data. Server pages, mail
-and webhooks run on Vercel. [README.md](README.md) describes setup, environment
+and webhooks run in one Node process at Hostinger. [README.md](README.md) describes setup, environment
 variables, deployment, scheduled jobs and backups.
 
 Node 24, TypeScript 7, React 19, Vite 8, TanStack Router 1 and Query 5,
@@ -32,8 +32,8 @@ Ultracite, Vitest 5, Playwright 1.
 | Folder | What is in it |
 | --- | --- |
 | `src/` | The browser app |
-| `api/`, `middleware.ts` | Vercel functions and middleware |
-| `server/` | The same functions and pages on another host, see [docs/hosting.md](docs/hosting.md) |
+| `api/` | Functions of the server: pages, mail, webhooks |
+| `server/` | The process that serves files, addresses and `api/`, see [docs/hosting.md](docs/hosting.md) |
 | `supabase/migrations/` | The only place where the database changes |
 | `public/locales/` | Texts in 16 languages |
 | `scripts/` | Job import, backups, build steps, test database |
@@ -181,8 +181,8 @@ switching a feature on or off.
 
 ## Git and pull requests
 
-- Work on a branch, never on `main`. Pushing to `main` deploys the app and applies
-  new migrations.
+- Work on a branch, never on `main`. Pushing to `main` applies new
+  migrations, and what is on it gets deployed.
 - Commits follow Conventional Commits, in English: `feat: add a map of hostels`,
   `fix(rentals): refuse a day that is taken`. Types: feat, fix, refactor, test,
   docs, chore, perf, ci, build, style, revert. The body says why, when it is not

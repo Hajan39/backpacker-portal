@@ -1,7 +1,3 @@
-export const config = {
-  runtime: "edge",
-};
-
 import { type Mail, mailService, sendMail } from "./_mail.js";
 import { mailAdmin } from "./_mail-admin.js";
 import { mailDocument, mailParagraph } from "./_mail-design.js";

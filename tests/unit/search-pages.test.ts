@@ -101,7 +101,7 @@ it("sends the page without adverts when the database does not answer", async () 
 });
 
 it("does not take a search for the plain list", () => {
-  const { rewrites } = JSON.parse(readFileSync("vercel.json", "utf8")) as {
+  const { rewrites } = JSON.parse(readFileSync("routes.json", "utf8")) as {
     rewrites: {
       source: string;
       destination: string;

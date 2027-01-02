@@ -34,7 +34,7 @@ describe("employer pages for search engines", () => {
 
   it("keeps the review form away from the renderer", () => {
     const sources = (
-      JSON.parse(readFileSync("vercel.json", "utf8")) as {
+      JSON.parse(readFileSync("routes.json", "utf8")) as {
         rewrites: { source: string }[];
       }
     ).rewrites.map((r) => r.source);

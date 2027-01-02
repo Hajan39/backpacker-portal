@@ -1,9 +1,5 @@
 import { page } from "./_page.js";
 
-export const config = {
-  runtime: "edge",
-};
-
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

@@ -10,10 +10,6 @@ import { sendPush, type Vapid } from "./_push.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 import { type SeoReport, seoReportBody } from "./_seo-report.js";
 
-export const config = {
-  runtime: "edge",
-};
-
 /**
  * Delivers waiting member notifications by e-mail and push.
  *

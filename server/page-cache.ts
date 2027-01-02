@@ -1,5 +1,5 @@
 /**
- * What the network of Vercel does with `s-maxage`: a page made for everybody is
+ * What a network in front would do with `s-maxage`: a page made for everybody is
  * kept for a while, and an old copy is sent while a new one is being made.
  * Browsers are always told to ask again.
  */

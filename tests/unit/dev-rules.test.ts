@@ -7,7 +7,6 @@ const read = (file: string) => readFileSync(file, "utf8");
 
 const ROOT_LINES = 200;
 const NESTED_LINES = 100;
-const VERCEL_FUNCTIONS = 12;
 /** Older migrations are applied and stay as they are. */
 const MIGRATIONS_FROM = "20261227";
 const UNDATED = ["contact_submissions.sql", "user_settings.sql"];
@@ -74,13 +73,6 @@ describe("AGENTS.md", () => {
       "gone.md",
     ]);
   });
-});
-
-it("there are no more functions than the Vercel plan allows", () => {
-  const functions = globSync("api/**/*.{js,mjs,ts}").filter(
-    (file) => !/(^|[\\/])[_.]/.test(file)
-  );
-  expect(functions.length).toBeLessThanOrEqual(VERCEL_FUNCTIONS);
 });
 
 it("the nightly clean-up prints counts, not adverts: its log is public", () => {

@@ -8,10 +8,6 @@ import { outdoors } from "./_outdoors.js";
 import { page } from "./_page.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 
-export const config = {
-  runtime: "edge",
-};
-
 /**
  * Confirmation of a newsletter address, so that nobody can sign up others.
  *

@@ -1,6 +1,6 @@
 /**
  * Sitemaps built from the live database, so they never list expired jobs and
- * need no nightly commit. vercel.json maps /sitemap.xml and /sitemap-*.xml here.
+ * need no nightly commit. routes.json maps /sitemap.xml and /sitemap-*.xml here.
  */
 import { NOTE_WORTH_FINDING } from "../src/types/outdoors.js";
 import { guideUrls } from "./_guides.js";
@@ -15,8 +15,6 @@ import {
   SITE,
 } from "./_jobs.js";
 import { employersEnabled, featureOn } from "./_seo.js";
-
-export const config = { runtime: "edge" };
 
 type Entry = { path: string; lastmod?: string | null };
 type Row = {

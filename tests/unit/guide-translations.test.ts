@@ -55,7 +55,7 @@ const marks = (text: string) => [
 describe("guides in other languages", () => {
   it("cover every language of the site", () => {
     expect([...GUIDE_LANGUAGES].sort()).toEqual([...LANGUAGES].sort());
-    const { rewrites } = JSON.parse(readFileSync("vercel.json", "utf8"));
+    const { rewrites } = JSON.parse(readFileSync("routes.json", "utf8"));
     const rule = `/:lang(${GUIDE_LANGUAGES.join("|")})/guides`;
     const sources = rewrites.map((r: { source: string }) => r.source);
     expect(sources).toContain(rule);

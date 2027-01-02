@@ -7,7 +7,7 @@ import { publicPages } from "../../scripts/build/boot-screen";
 import { headersFor } from "../../server/rules";
 import { LEGAL_UPDATED } from "../../src/settings/legal-texts";
 
-const { rewrites } = JSON.parse(readFileSync("vercel.json", "utf8")) as {
+const { rewrites } = JSON.parse(readFileSync("routes.json", "utf8")) as {
   rewrites: { source: string; destination: string }[];
 };
 
@@ -170,10 +170,4 @@ describe("a page of jobs", () => {
     const xml = await (await sitemap(new Request("https://site.test/api/sitemap?part=static"))).text();
     expect(xml).toContain(`/legal/${name}</loc><lastmod>${changed}</lastmod>`);
   });
-});
-
-it("does not stop a deployment when Vercel has no browser to prerender with", () => {
-  // Vercel runs this script for functions on Node, besides its buildCommand.
-  const { scripts } = JSON.parse(readFileSync("package.json", "utf8"));
-  expect(scripts["vercel-build"]).toMatch(/\(npm run prerender \|\| echo .*\)$/);
 });

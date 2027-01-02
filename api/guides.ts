@@ -24,12 +24,8 @@ import {
   THEME_STYLE,
 } from "./_site.js";
 
-export const config = {
-  runtime: "edge",
-};
-
 /**
- * Server-rendered guides. Wired via vercel.json rewrites:
+ * Server-rendered guides. Wired via routes.json rewrites:
  *   /guides        -> /api/guides
  *   /guides/:slug  -> /api/guides?slug=:slug
  *   /cs/guides/... -> the same with lang=cs, for every GUIDE_LANGUAGES

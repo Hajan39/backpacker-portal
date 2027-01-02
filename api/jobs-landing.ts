@@ -1,5 +1,5 @@
 /**
- * Server-rendered job lists, readable without JavaScript. Wired via vercel.json:
+ * Server-rendered job lists, readable without JavaScript. Wired via routes.json:
  *   /jobs/in/:country                     /jobs/category/:cat[/in/:country]
  *   /jobs/with/:perk[/in/:country]        /jobs/search?q=&location=&country=…
  *   /jobs/search.json, /jobs/search.md    the same search for programs
@@ -31,10 +31,6 @@ import {
 } from "./_jobs.js";
 import { page } from "./_page.js";
 import { THEME_SCRIPT, THEME_STYLE } from "./_site.js";
-
-export const config = {
-  runtime: "edge",
-};
 
 const CACHE = "public, s-maxage=3600, stale-while-revalidate=86400";
 const MAX_CARD_PERKS = 3;

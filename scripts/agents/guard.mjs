@@ -1,10 +1,10 @@
 /**
  * What a coding agent may not do, or only after a person agreed. It is a net for
- * mistakes, not a wall: the rights in the database, on GitHub and on Vercel are.
+ * mistakes, not a wall: the rights in the database, on GitHub and on the host are.
  */
 import { programs } from "./shell.mjs";
 
-/** The live project. The address is public, it is in vercel.json. */
+/** The live project. The address is public, it is in routes.json. */
 const PRODUCTION = /ywxpegrotohnswhlhjyg|SUPABASE_DB_URL/;
 const LOCAL_ADDRESS = /(@|\/\/|^)(localhost|127\.0\.0\.1|\[::1\])([:/]|$)/;
 const FORCE = /^(--force|-[a-zA-Z]*f[a-zA-Z]*)$/;
@@ -48,7 +48,7 @@ export function guardFile(path, isOnMain, content = "") {
   const file = path.replaceAll("\\", "/");
   if (SECRET.test(content)) {
     return deny(
-      "This looks like a secret. Secrets belong into the settings of Vercel or GitHub, never into a file."
+      "This looks like a secret. Secrets belong into the settings of the host or GitHub, never into a file."
     );
   }
   if (ENV_FILE.test(file) && !EXAMPLE.test(file)) {

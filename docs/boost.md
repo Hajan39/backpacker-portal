@@ -36,7 +36,7 @@ Both are set in `/admin/boosts` and hold at once, without a deployment.
 The database works out the price (`private.boost_price`), the server and the page only
 show it.
 
-## Variables (server only, in Vercel)
+## Variables (server only, in hPanel)
 
 | Name | Value |
 | --- | --- |
@@ -54,7 +54,7 @@ Webhook in Stripe: `https://www.backpackerportal.com/api/boost` with the events
 Test mode and live mode each have their own webhook and secret. The address has
 to contain `www`: the one without it redirects, and Stripe does not follow that.
 If Stripe shows the answer 400, `STRIPE_WEBHOOK_SECRET` belongs to another
-webhook. After changing it in Vercel, deploy again.
+webhook. After changing it in hPanel, deploy again.
 
 ## Trial
 

@@ -192,7 +192,7 @@ describe("the scripts", () => {
     }
   });
   it("cannot be started or read through an address of the site", () => {
-    const files = globSync(["api/**/*.ts", "server/**/*.ts", "middleware.ts"]);
+    const files = globSync(["api/**/*.ts", "server/**/*.ts"]);
     expect(files.length).toBeGreaterThan(10);
     expect(
       files.filter((file) =>

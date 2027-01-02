@@ -6,7 +6,7 @@ import { page } from "../../api/_page";
 import { bootScreen, scriptPolicy } from "../../scripts/build/boot-screen";
 
 /*
- * Only scripts whose hash is in vercel.json run. After a change of one this test
+ * Only scripts whose hash is in routes.json run. After a change of one this test
  * fails and says which hash belongs there.
  */
 const SCRIPTS = /<script(?![^>]*\s(?:src=|type="application\/))[^>]*>([\s\S]*?)<\/script>/g;

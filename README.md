@@ -10,7 +10,7 @@ Production: <https://www.backpackerportal.com>.
 - **SPA**: React 19, Vite 8, TanStack Router and Query, Tailwind v4, i18next.
 - **Data**: the SPA talks to Supabase (Postgres, Auth, Storage, Realtime)
   directly. Row level security is the access boundary.
-- **Vercel edge functions** (`api/`): meta tags for detail pages
+- **Functions of the server** (`api/`): meta tags for detail pages
   and the text of the lists of jobs and things for sale (`render.ts`), job pages and JSON/Markdown/RSS search (`jobs-landing.ts`),
   guides (`guides.ts`), sitemaps (`sitemap.ts`), a read-only MCP server for AI
   assistants at `/mcp` (`mcp.ts`), email and job alerts, unsubscribe, health
@@ -45,7 +45,7 @@ JavaScript bundle, so it must never hold a secret.
 
 | Name | Purpose |
 | --- | --- |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Required. Also read by the edge functions. |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Required. Also read by the functions in `api/`. |
 | `VITE_SENTRY_DSN` | Error reporting; off when unset. |
 | `VITE_APP_ENV`, `VITE_APP_VERSION` | Sentry environment and fallback release. |
 | `VITE_MEASUREMENT_ID` or `VITE_GA_MEASUREMENT_ID` | Google Analytics property override. |
@@ -74,7 +74,7 @@ Google too (Authentication, Sign In / Providers, Google). Before setting it, add
 address of Supabase there. The key is part of the build. To go back, remove the
 variable and deploy again. Another host needs its own two addresses there.
 
-**Edge functions only** (variables in hPanel, secret):
+**Functions of the server only** (variables in hPanel, secret):
 `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `ADMIN_EMAIL`, `CRON_SECRET`,
 `VAPID_PRIVATE_KEY`, and optionally `MAIL_FROM`
 (`BackpackerPortal <noreply@backpackerportal.com>` when unset) and
@@ -103,8 +103,6 @@ Create the push key pair once with the button in `/admin/setup` or with
 `npx web-push generate-vapid-keys`, and put both halves straight into the variables
 of the host. After a new pair each browser subscribes again when its member next
 opens the site; until then it gets no push.
-
-`VERCEL_GIT_COMMIT_SHA` is provided by Vercel and becomes the Sentry release.
 
 **GitHub Actions secrets**: `SUPABASE_DB_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
 `IMPORT_AUTHOR_ID`, `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `VITE_SUPABASE_URL`,
@@ -140,11 +138,11 @@ The rules for changing the code are in [AGENTS.md](AGENTS.md).
 
 ## Deployment
 
-The free plan of Vercel allows 100 deployments a day, previews included. Branches
-`claude/*` and `dependabot/*` therefore get no preview, see `git.deploymentEnabled`
-in `vercel.json`. To look at one of them on a phone, add its name there with `true`.
+The site runs at Hostinger as one Node process, see [docs/hosting.md](docs/hosting.md).
+Addresses and headers are in `routes.json`.
 
-- Pushing to `main` deploys to Vercel (`vercel.json`: rewrites and headers) and to Hostinger, which runs the site.
+- Hostinger builds and deploys the branch `claude/hostinger`. After a merge bring it to
+  `main`.
 - Pushing a change under `supabase/migrations/**` to `main` runs
   `db-migrate.yml`. Each migration and its entry in `_migrations.applied` commit
   in one transaction. Use a new, timestamped file name for every change.
@@ -153,8 +151,6 @@ in `vercel.json`. To look at one of them on a phone, add its name there with `tr
 - If the ledger table is missing, the workflow stops. Run it manually with
   `baseline_through` set to the last file already present in the database, then
   run it again. Choose the branch `main`; on any other the job is skipped.
-
-To run the site on another host than Vercel, see [docs/hosting.md](docs/hosting.md).
 
 The two deployments are independent, so keep schema changes compatible with the
 previous app version.
@@ -218,8 +214,7 @@ Turn it off with `ready: false` for `rentals` in `src/settings/features.ts`.
   a query and 503 `{"ok":false}` otherwise. Point an uptime monitor at it.
 - **Errors**: browser errors go to Sentry. Logs of the server are in hPanel,
   job logs in GitHub Actions.
-- **Roll back the app**: revert the commit on `main`. Going back to Vercel is in
-  [docs/hosting.md](docs/hosting.md).
+- **Roll back the app**: revert the commit on `main`. Then deploy.
 - **Roll back the database**: migrations are forward-only. Write a new migration
   that reverses the change, or restore from a backup.
 
@@ -237,7 +232,7 @@ private one is never on GitHub.
 | | |
 | --- | --- |
 | In the backup | Schemas `public` and `private`, `auth.users`, `auth.identities`, files with owners, buckets and their rules, triggers, live updates |
-| Not in it | Settings of the Supabase project (sign-in providers, e-mail texts, keys), secrets of GitHub and Vercel, linked second factors. Members sign in again |
+| Not in it | Settings of the Supabase project (sign-in providers, e-mail texts, keys), secrets of GitHub and the host, linked second factors. Members sign in again |
 | Lost at worst | One day |
 | Kept | The newest three. Damage nobody notices for three days is then in all of them |
 | Where | In `~/backups` of the owner's hosting at Hostinger, outside the public folders and apart from Supabase |
@@ -273,7 +268,7 @@ the target in the environment, and `pg_restore` 17, `age` and Node 24 installed:
 scripts/backup/restore.sh 20270101T014100Z.tar.age backup-key.txt
 ```
 
-Then set up sign-in and e-mail in the new project, point Vercel and the GitHub
+Then set up sign-in and e-mail in the new project, point the host and the GitHub
 secrets at it, and check sign-in and the job list. `backup-drill.yml` does all of
 this monthly with made-up data and compares every row, rule and file. It cannot
 show that *your* key and store work: restore a real backup now and then.

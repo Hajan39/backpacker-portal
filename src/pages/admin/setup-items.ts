@@ -16,12 +16,7 @@ export type SetupItem = {
 };
 
 const REPO = "https://github.com/Hajan39/backpacker-portal";
-/** The site can run on either, see docs/hosting.md. */
 const VARIABLES: [string, string][] = [
-  [
-    "Vercel: proměnné",
-    "https://vercel.com/hajan39s-projects/backpacker-portal/settings/environment-variables",
-  ],
   ["Hostinger: hPanel", "https://hpanel.hostinger.com/"],
 ];
 const SUPABASE: [string, string] = [
@@ -29,7 +24,7 @@ const SUPABASE: [string, string] = [
   "https://supabase.com/dashboard/project/ywxpegrotohnswhlhjyg",
 ];
 const REDEPLOY =
-  "Na tomtéž hostingu web znovu sestavte a nasaďte (Redeploy). Proměnné platí až od nového nasazení.";
+  "V hPanelu web znovu sestavte a nasaďte (Redeploy). Proměnné platí až od nového nasazení.";
 const DAY = 86_400_000;
 const STALE_BACKUP_DAYS = 3;
 const STALE_JOBS_DAYS = 3;
@@ -376,7 +371,7 @@ export const setupItems = (
       "V Supabase otevřete Authentication, Hooks a přidejte Send Email hook typu HTTPS s adresou https://www.backpackerportal.com/api/send-email?do=sign-in. Nechte ho zatím vypnutý.",
       "Vygenerujte tam secret a uložte ho do proměnných hostingu, na kterém web běží, jako SEND_EMAIL_HOOK_SECRET.",
       REDEPLOY,
-      "Pokud má hosting zapnutou ochranu proti robotům, povolte v ní metodu POST na cestě /api/send-email. Jinak by mohla požadavky ze Supabase odmítat. Na Vercelu je to část Firewall, Bot Protection: přidejte první vlastní pravidlo s akcí Bypass. Podpis požadavku si web ověřuje sám.",
+      "Pokud má hosting zapnutou ochranu proti robotům, povolte v ní metodu POST na cestě /api/send-email. Jinak by mohla požadavky ze Supabase odmítat. Podpis požadavku si web ověřuje sám.",
       "Teprve potom hook zapněte. V opačném pořadí by se nikdo nezaregistroval.",
       "Zkuste registraci a obnovu hesla. Kdyby e-mail nepřišel, hook vypněte a Supabase je pošle samo jako dřív.",
     ],

@@ -1,4 +1,4 @@
-# Installed by `npm ci`, except where CI is set (GitHub, Vercel).
+# Installed by `npm ci`, except where CI is set (GitHub).
 # See docs/development-standard.md.
 pre-commit:
   jobs:

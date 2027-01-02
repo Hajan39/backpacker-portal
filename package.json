@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": "22.x || 24.x"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "vite",
@@ -12,8 +12,6 @@
     "build:server": "npm install --include=dev --no-save --no-audit --no-fund && npm run build && vite build --config vite.server.config.ts",
     "start": "node dist-server/index.js",
     "preview": "vite preview",
-    "prerender": "node scripts/prerender/prerender.mjs",
-    "vercel-build": "npm run build && (npm run prerender || echo '⚠️ prerender skipped — deploying SPA only')",
     "lint": "biome check --formatter-enabled=false .",
     "lint:fix": "biome check --write --formatter-enabled=false .",
     "format": "biome format --write .",

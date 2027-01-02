@@ -51,10 +51,7 @@ async function loadSentry(): Promise<void> {
 
     // Environment
     environment: import.meta.env.VITE_APP_ENV || "development",
-    release:
-      import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA ||
-      import.meta.env.VITE_APP_VERSION ||
-      "1.0.0",
+    release: import.meta.env.VITE_APP_VERSION || "1.0.0",
 
     // Debug mode
     debug: import.meta.env.DEV,

@@ -3,11 +3,11 @@ import { expect, it } from "vitest";
 import { CATEGORIES, COUNTRIES, PERKS } from "../../api/_jobs.ts";
 import { resolveLanding } from "../../api/jobs-landing.ts";
 
-const { rewrites } = JSON.parse(readFileSync("vercel.json", "utf8")) as {
+const { rewrites } = JSON.parse(readFileSync("routes.json", "utf8")) as {
   rewrites: { source: string; destination: string }[];
 };
 
-/** What Vercel does with an address: the first rule that fits fills in. */
+/** What the server does with an address: the first rule that fits fills in. */
 function open(path: string) {
   for (const { source, destination } of rewrites) {
     const names = [...source.matchAll(/:(\w+)/g)].map(([, name]) => name);

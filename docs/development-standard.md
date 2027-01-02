@@ -30,7 +30,7 @@ The results are in `node_modules/.cache/checks`.
 ## Hooks of git
 
 [lefthook.yml](../lefthook.yml), installed by `npm ci`. Where `CI` is set, as on
-GitHub and Vercel, nothing is installed. Install again with `npx lefthook install`,
+GitHub, nothing is installed. Install again with `npx lefthook install`,
 look at them with `npx lefthook dump`. All worktrees of one clone share
 `.git/hooks`, but each uses its own `lefthook.yml`.
 
@@ -43,7 +43,7 @@ standard input. The format is described at
 - `scripts/agents/guard.mjs` holds what is refused and what a person has to allow.
   It is a net for mistakes and not a wall: a command can be written in a way it does
   not see. What really protects production are the rights in the database, on
-  GitHub and on Vercel.
+  GitHub and on the host.
 - `scripts/agents/reminders.mjs` holds the reminders.
 - No hook runs the test suite or changes a file. `Stop` speaks once per state of
   the code and never while it is already the reason for going on.
@@ -83,4 +83,4 @@ These are settings of accounts and not part of the repository. The owner decides
   No approval is required, because one account opens all pull requests. Whoever
   renames a check in a workflow has to rename it in the rules too, or nothing can
   be merged.
-- The secrets of GitHub and the variables of Vercel, see [README.md](../README.md).
+- The secrets of GitHub and the variables of the host, see [README.md](../README.md).

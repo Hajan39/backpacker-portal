@@ -3,10 +3,6 @@ import { memberOf } from "./_member.js";
 import { checkRateLimit, cleanupStore } from "./_rate-limit.js";
 import { setupState } from "./_setup.js";
 
-export const config = {
-  runtime: "edge",
-};
-
 const TIMEOUT_MS = 8000;
 
 /**
@@ -66,7 +62,7 @@ export async function healthResponse(): Promise<Response> {
 }
 
 /**
- * The daily Vercel cron calls it too: a real query keeps the Supabase project
+ * The daily job in hPanel calls it too: a real query keeps the Supabase project
  * from pausing, and a 503 makes a failing database visible in the cron logs.
  */
 
