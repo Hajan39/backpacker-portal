@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
-select plan(20);
+select plan(21);
 
 insert into auth.users (id, email, email_confirmed_at)
 select ('00000000-0000-4000-8000-00000000000' || n)::uuid, 'm' || n || '@example.test', now()
@@ -102,6 +102,11 @@ do $$ begin
 end $$;
 select is((select count(*)::int from public.newsletter_subscribers where confirm_sent_at is not null), 40,
   'and 40 letters leave a day');
+-- One connection cannot show two requests at once, but it can show what they wait for.
+select is((select count(*)::int from pg_locks
+  where locktype = 'advisory' and pid = pg_backend_pid() and granted
+    and ((classid::bigint << 32) | objid::bigint) = hashtextextended('newsletter_confirmations', 0)),
+  1, 'also when many ask at once: they wait for each other');
 
 select * from finish();
 rollback;
