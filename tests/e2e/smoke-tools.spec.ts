@@ -20,6 +20,7 @@ test.afterEach(() => {
 test("the budget is calculated and lives in the address", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/tools/budget");
+  await expect(page.getByText(/apply to Czech citizens only/)).toBeVisible();
   await expect(page.getByLabel("Hourly wage (AUD)")).toHaveValue("26.44");
   await page.getByLabel("Weeks of work").fill("10");
   await page.getByLabel("Hourly wage (AUD)").fill("25,5");
