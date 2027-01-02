@@ -1,7 +1,7 @@
 {
   "title": "Calculadora de presupuesto",
   "subtitle": "Lo que podrías ganar, gastar y ahorrar trabajando en el extranjero.",
-  "disclaimer": "Es una estimación, no asesoramiento fiscal ni financiero. Las normas de salarios, impuestos y visados cambian: consulta las páginas oficiales.",
+  "disclaimer": "Es una estimación, no asesoramiento fiscal ni financiero. Las normas de salarios, impuestos y visados cambian: consulta las páginas oficiales. Algunas tasas de visado y fondos solo valen para la ciudadanía checa: consulta la página de tu pasaporte.",
   "source": "Fuente:",
   "checked": "Comprobado el {{date}}.",
   "invalid": "Introduce un número entre 0 y {{max}}.",

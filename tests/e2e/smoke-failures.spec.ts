@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { problems } from "./accessibility";
 import { chooseCategory, nextStep } from "./form-steps";
 import { CORS, mockSite } from "./smoke-helpers";
 import { signInMocked } from "./smoke-member";
@@ -82,6 +83,26 @@ test("a failing server is not a job or an item that is gone", async ({
   await expect(page.getByText(LOAD_FAILED)).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText("secret detail")).toHaveCount(0);
 });
+
+for (const [path, heading, exit] of [
+  ["/marketplace/listings", "Listing not found", "Back to Listings"],
+  ["/users", "User profile not found", "Go Home"],
+]) {
+  test(`${path} leads on from what is not there`, async ({ page }) => {
+    await mockSite(page);
+    await open(page, `${path}/00000000-0000-4000-8000-000000000009`);
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      /noindex/
+    );
+    const jobs = page.locator("main").getByRole("link", { name: "Jobs" });
+    await expect(jobs).toHaveAttribute("href", "/marketplace/jobs");
+    expect(await problems(page)).toEqual([]);
+    await page.getByRole("link", { name: exit }).click();
+    await expect(page).toHaveURL(exit === "Go Home" ? /\/$/ : /\/listings$/);
+  });
+}
 
 // Every list says it the same way and does not count what it does not know.
 for (const [path, table] of [

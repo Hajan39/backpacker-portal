@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Chrome } from "@/components/common/brand-icons";
+import { GoogleLogo } from "@/components/common/brand-icons";
 import { Button } from "@/components/ui/button";
 
 /** Google comes first: one tap, and nothing to type on a phone. */
@@ -25,7 +25,7 @@ export function GoogleOption({
         type="button"
         variant="outline"
       >
-        <Chrome className="size-5" />
+        <GoogleLogo className="size-5" />
         {t("auth.signInWithGoogle")}
       </Button>
       {children}

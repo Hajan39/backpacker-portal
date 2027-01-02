@@ -1,7 +1,7 @@
 {
   "title": "Calculadora de orçamento",
   "subtitle": "Quanto você pode ganhar, gastar e guardar trabalhando no exterior.",
-  "disclaimer": "É uma estimativa, não um aconselhamento fiscal ou financeiro. As regras de salários, impostos e vistos mudam: consulte as páginas oficiais.",
+  "disclaimer": "É uma estimativa, não um aconselhamento fiscal ou financeiro. As regras de salários, impostos e vistos mudam: consulte as páginas oficiais. Algumas taxas de visto e valores valem só para cidadãos tchecos: consulte a página do seu passaporte.",
   "source": "Fonte:",
   "checked": "Verificado em {{date}}.",
   "invalid": "Digite um número de 0 a {{max}}.",

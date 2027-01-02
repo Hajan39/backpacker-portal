@@ -1,8 +1,9 @@
 /**
  * Keeps the public job list useful: hides imported jobs that are not work for
- * travellers and repeated copies of the same advert, and corrects categories,
- * durations and texts stored as HTML with the current rules. Nothing is deleted;
- * a hidden job keeps its page. Jobs posted by members are never touched.
+ * travellers, work whose season is over and repeated copies of the same advert,
+ * and corrects categories, durations and texts stored as HTML with the current
+ * rules. Nothing is deleted; a hidden job keeps its page. Jobs posted by members
+ * are never touched.
  *
  *   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npx tsx curate-jobs.ts [--dry-run]
  */
@@ -11,7 +12,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseClient } from "../shared/job-importer.ts";
 import { detectDuration } from "../shared/parsing-utils.ts";
 import { readableDescription } from "../shared/readable-text.ts";
-import { detectCategory, isTravelJob } from "../shared/relevance.ts";
+import {
+  detectCategory,
+  isOutOfSeason,
+  isTravelJob,
+} from "../shared/relevance.ts";
 
 const PAGE_SIZE = 1000;
 const UPDATE_CHUNK = 100;
@@ -43,7 +48,10 @@ export type Change = {
 const key = (value: string): string =>
   value.toLowerCase().replace(NON_WORD, " ").trim();
 
-function isRelevant(job: CuratedJob): boolean {
+function isRelevant(job: CuratedJob, today: Date): boolean {
+  if (isOutOfSeason(job.title, today)) {
+    return false;
+  }
   // RemoteOK has its own tag filter and no travel vocabulary.
   if (job.source === "remoteok") {
     return true;
@@ -67,13 +75,13 @@ function categoryOf(job: CuratedJob): string {
 }
 
 /** What should change. `jobs` must be ordered newest first. */
-export function curate(jobs: CuratedJob[]): Change[] {
+export function curate(jobs: CuratedJob[], today = new Date()): Change[] {
   const copies = new Map<string, number>();
   const places = new Set<string>();
   const changes: Change[] = [];
 
   for (const job of jobs) {
-    let listed = isRelevant(job);
+    let listed = isRelevant(job, today);
     if (listed) {
       const advert = `${key(job.company)}|${key(job.title)}|${job.country ?? ""}`;
       const place = `${advert}|${key(job.location)}`;

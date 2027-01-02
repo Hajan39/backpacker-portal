@@ -1,7 +1,7 @@
 {
   "title": "Budget calculator",
   "subtitle": "What you could earn, spend and keep while working abroad.",
-  "disclaimer": "An estimate, not tax or financial advice. Pay, tax and visa rules change: check the official pages.",
+  "disclaimer": "An estimate, not tax or financial advice. Pay, tax and visa rules change: check the official pages. Some visa fees and funds apply to Czech citizens only: check the page for your passport.",
   "source": "Source:",
   "checked": "Checked on {{date}}.",
   "invalid": "Enter a number from 0 to {{max}}.",

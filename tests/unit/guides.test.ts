@@ -148,6 +148,52 @@ it("has a row for the tips of every guide", () => {
   }
 });
 
+describe("guides for more than one passport", () => {
+  const OFFICIAL_LISTS: [country: string, list: string][] = [
+    ["australia", SOURCES.auFirst.url],
+    ["new-zealand", "https://www.immigration.govt.nz/"],
+    ["canada", SOURCES.caEligibility.url],
+    ["japan", SOURCES.jpProgramme.url],
+  ];
+
+  it.each(OFFICIAL_LISTS)(
+    "%s says first that it depends on the passport",
+    (country, list) => {
+      const guide = GUIDES.find((g) => g.slug === `working-holiday-${country}`);
+      expect(guide?.description).toMatch(/depends? on your passport/);
+      const first = guide?.answer[0];
+      const text = first ? blockText(first) : "";
+      expect(text).toMatch(/^\*\*[^*]*depends on your passport\.\*\*/);
+      expect(text).toContain(`](${list})`);
+      expect(text).toMatch(/below are for (a Czech passport|Czech citizens)/);
+      expect(first?.src?.length).toBeTruthy();
+    }
+  );
+});
+
+describe("job lists", () => {
+  // The countries the import asks for, see scripts/job-scrapers/api/adzuna.ts.
+  const COVERED = ["australia", "new-zealand", "canada", "united-kingdom"];
+  const CODES = ["AU", "NZ", "CA", "GB"];
+
+  it("lead only to countries the job board has offers from", () => {
+    for (const { href } of GUIDES.flatMap((g) => g.jobs)) {
+      const place = href.match(/\/in\/([a-z-]+)/)?.[1];
+      const code = href.match(/country=([A-Z]{2})/)?.[1];
+      expect(place === undefined || COVERED.includes(place), href).toBe(true);
+      expect(code === undefined || CODES.includes(code), href).toBe(true);
+    }
+  });
+
+  it("are left out with their heading when there are none", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
+    const path = "/api/guides?slug=working-holiday-japan";
+    expect(await (await get(path)).text()).not.toContain("job-lists");
+    expect(await (await get(`${path}.md`)).text()).not.toContain("Find jobs");
+    vi.unstubAllGlobals();
+  });
+});
+
 describe("escaping", () => {
   it("escapes markup and refuses unsafe link targets", () => {
     expect(escapeHtml(`<a b="'&">`)).toBe(
