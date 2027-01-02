@@ -187,7 +187,8 @@ have it. A test lists the tables without it.
 
 The daily job (`cleanup-jobs.yml`) deletes messages from the contact page after three
 years, reports a year after the decision, deleted adverts after thirty days unless they
-were sold, lent or reported, and everything but the address of whoever unsubscribed.
+were sold, lent or reported or got an offer, and everything but the address of whoever
+unsubscribed.
 
 It also counts photos that belong to no account and fails when there are any. The browser
 deletes the files before the account, so this means it did not manage to. Delete the

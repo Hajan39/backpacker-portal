@@ -29,7 +29,11 @@ insert into public.listings (id, owner_id, title, description, category, status,
   ('00000000-0000-4000-8000-0000000000d1', '00000000-0000-4000-8000-000000000001', 'Gone', 'x', 'other', 'deleted', now() - interval '31 days'),
   ('00000000-0000-4000-8000-0000000000d2', '00000000-0000-4000-8000-000000000001', 'Lent', 'x', 'other', 'deleted', now() - interval '31 days'),
   ('00000000-0000-4000-8000-0000000000d3', '00000000-0000-4000-8000-000000000001', 'Fresh', 'x', 'other', 'deleted', now() - interval '3 days'),
-  ('00000000-0000-4000-8000-0000000000d4', '00000000-0000-4000-8000-000000000001', 'Shown', 'x', 'other', 'owned', now() - interval '1 year');
+  ('00000000-0000-4000-8000-0000000000d4', '00000000-0000-4000-8000-000000000001', 'Shown', 'x', 'other', 'owned', now() - interval '1 year'),
+  ('00000000-0000-4000-8000-0000000000d5', '00000000-0000-4000-8000-000000000001', 'Wanted', 'x', 'other', 'deleted', now() - interval '31 days');
+insert into public.listing_offers (listing_id, buyer_id, seller_id, offered_price, currency, status) values
+  ('00000000-0000-4000-8000-0000000000d5', '00000000-0000-4000-8000-000000000002',
+   '00000000-0000-4000-8000-000000000001', 10, 'EUR', 'rejected');
 insert into public.rentals (listing_id, title, first_day, last_day, price_per_day, deposit, currency, status, owner_id, borrower_id)
 values ('00000000-0000-4000-8000-0000000000d2', 'Lent', current_date, current_date, 0, 0, 'EUR', 'completed',
         '00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002');
@@ -50,8 +54,8 @@ select is((select num_nonnulls(source, user_id, filters, language) from public.n
   where email = 'gone@example.test'), 0, 'after unsubscribing only the address stays');
 select is((select filters ->> 'q' from public.newsletter_subscribers where email = 'stays@example.test'),
   'farm', 'who still wants alerts keeps the filters');
-select results_eq('select title::text from public.listings order by title', array['Fresh', 'Lent', 'Shown'],
-  'a deleted advert goes after a month, unless it was lent');
+select results_eq('select title::text from public.listings order by title', array['Fresh', 'Lent', 'Shown', 'Wanted'],
+  'a deleted advert goes after a month, unless it was lent or somebody made an offer');
 
 delete from public.users where id = '00000000-0000-4000-8000-000000000002';
 select results_eq('select coalesce(subject, $$-$$) from public.travel_plan_changes order by id',
