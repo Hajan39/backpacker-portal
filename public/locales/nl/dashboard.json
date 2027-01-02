@@ -22,5 +22,12 @@
     "ending": "Je vacature verloopt binnenkort",
     "stayEnding": "Je aanbod van een slaapplek verloopt binnenkort",
     "rate": "Beoordeel hoe het ging"
+  },
+  "profile": {
+    "question": "Mogen andere backpackers je vinden?",
+    "explain": "Iedereen, ook zonder in te loggen, ziet dan je naam, foto, nationaliteit, plaats en wat je over jezelf schrijft. Tot je kiest, kan geen vreemde je profiel openen. Alleen wie iets met je regelt, ziet je naam en foto. Je kunt dit wijzigen in de instellingen.",
+    "rides": "Als je een rit aanbiedt, zien ingelogde leden daar je naam en foto, ook als je profiel verborgen is.",
+    "show": "Mijn profiel tonen",
+    "hide": "Verborgen houden"
   }
 }

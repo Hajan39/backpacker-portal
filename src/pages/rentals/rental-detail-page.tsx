@@ -17,7 +17,6 @@ import {
   ErrorText,
   RentalDays,
   StatusText,
-  usePerson,
   useRentalChange,
   useRentalTexts,
 } from "@/components/rentals/rental-ui";
@@ -27,6 +26,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { MemberAvatar } from "@/components/user/member-avatar";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { usePerson } from "@/hooks/use-person";
 import { localToday } from "@/services/rentals/rental-days";
 import {
   advanceRental,
@@ -290,11 +290,8 @@ function Detail({
   const texts = useRentalTexts();
   const isOwner = rental.owner_id === userId;
   const otherId = isOwner ? rental.borrower_id : rental.owner_id;
-  const other = usePerson(otherId);
-  const otherName =
-    otherId === null
-      ? t("detail.gone")
-      : other?.display_name || other?.name || "…";
+  const { name, person: other } = usePerson(otherId);
+  const otherName = otherId === null ? t("detail.gone") : name;
   const names = {
     [userId]: t("events.you"),
     ...(otherId && { [otherId]: otherName }),

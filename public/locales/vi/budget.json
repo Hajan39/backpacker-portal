@@ -1,7 +1,7 @@
 {
   "title": "Máy tính ngân sách",
   "subtitle": "Bạn có thể kiếm, chi và giữ lại bao nhiêu khi làm việc ở nước ngoài.",
-  "disclaimer": "Đây là ước tính, không phải tư vấn thuế hay tài chính. Quy định về lương, thuế và thị thực có thể thay đổi: hãy xem trang chính thức.",
+  "disclaimer": "Đây là ước tính, không phải tư vấn thuế hay tài chính. Quy định về lương, thuế và thị thực có thể thay đổi: hãy xem trang chính thức. Một số lệ phí thị thực và khoản tài chính chỉ áp dụng cho công dân Séc: hãy xem trang dành cho hộ chiếu của bạn.",
   "source": "Nguồn:",
   "checked": "Đã kiểm tra ngày {{date}}.",
   "invalid": "Nhập một số từ 0 đến {{max}}.",

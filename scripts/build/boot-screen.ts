@@ -30,6 +30,7 @@ const SITE = "https://www.backpackerportal.com";
 
 const CANONICAL = /<link rel="canonical"[^>]*>/;
 const MARKDOWN = /<link rel="alternate" type="text\/markdown"[^>]*>/;
+const PHOTO = /<link\s+rel="preload"\s+as="image"[^>]*>/;
 const TWITTER_URL = /<meta property="twitter:url"[^>]*>/;
 const ROBOTS = /<meta name="robots"[^>]*>/;
 
@@ -92,6 +93,7 @@ export function appShell(index: string): string {
   html = swap(html, jsonLd(true), jsonLd(false));
   html = swap(html, CANONICAL, "");
   html = swap(html, MARKDOWN, "");
+  html = swap(html, PHOTO, "");
   return swap(html, TWITTER_URL, "");
 }
 

@@ -62,7 +62,7 @@ const GuidePage: React.FC = () => {
     ...guide.sections.map(({ id, heading }) => [id, text(heading)]),
     ...(guide.faq.length ? [["faq", text(LABELS.questions)]] : []),
     ["tips", t("tips.title")],
-    ["job-lists", text(LABELS.jobs)],
+    ...(guide.jobs.length ? [["job-lists", text(LABELS.jobs)]] : []),
     ["sources", text(LABELS.sources)],
   ];
   const block = { order, source, text };
@@ -135,21 +135,23 @@ const GuidePage: React.FC = () => {
           <h2 className={H2}>{t("tips.title")}</h2>
           <GuideTips path={guidePath(language, slug)} slug={slug} />
         </section>
-        <section className="space-y-4" id="job-lists">
-          <h2 className={H2}>{text(LABELS.jobs)}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {guide.jobs.map(({ href, label }) => (
-              <li key={href}>
-                <a
-                  className="flex h-full min-h-11 items-center rounded-lg border border-border bg-card px-4 py-3 font-semibold text-primary hover:border-primary"
-                  href={href}
-                >
-                  {text(label)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {guide.jobs.length > 0 && (
+          <section className="space-y-4" id="job-lists">
+            <h2 className={H2}>{text(LABELS.jobs)}</h2>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {guide.jobs.map(({ href, label }) => (
+                <li key={href}>
+                  <a
+                    className="flex h-full min-h-11 items-center rounded-lg border border-border bg-card px-4 py-3 font-semibold text-primary hover:border-primary"
+                    href={href}
+                  >
+                    {text(label)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <section className="space-y-4" id="sources">
           <h2 className={H2}>{text(LABELS.sources)}</h2>
           <p>

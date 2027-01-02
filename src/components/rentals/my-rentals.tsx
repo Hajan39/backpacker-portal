@@ -9,6 +9,7 @@ import {
 import { LoadFailed } from "@/components/common/load-failed";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { Card } from "@/components/ui/card";
+import { usePerson } from "@/hooks/use-person";
 import { cn } from "@/lib/utils";
 import { localToday } from "@/services/rentals/rental-days";
 import {
@@ -17,14 +18,14 @@ import {
   needsMe,
   type Rental,
 } from "@/services/rentals/rentals-service";
-import { StatusText, usePerson, useRentalTexts } from "./rental-ui";
+import { StatusText, useRentalTexts } from "./rental-ui";
 
 function RentalCard({ rental, userId }: { rental: Rental; userId: string }) {
   const { t } = useTranslation("rentals");
   const texts = useRentalTexts();
   const lending = rental.owner_id === userId;
   const otherId = lending ? rental.borrower_id : rental.owner_id;
-  const other = usePerson(otherId);
+  const { name } = usePerson(otherId);
   return (
     <li>
       <Card
@@ -46,9 +47,7 @@ function RentalCard({ rental, userId }: { rental: Rental; userId: string }) {
         <p className="text-foreground">{texts.days(rental)}</p>
         <p className="text-foreground">
           {t(lending ? "detail.borrower" : "detail.owner")}:{" "}
-          {otherId === null
-            ? t("detail.gone")
-            : other?.display_name || other?.name || "…"}
+          {otherId === null ? t("detail.gone") : name}
         </p>
         <p>
           <StatusText rental={rental} />

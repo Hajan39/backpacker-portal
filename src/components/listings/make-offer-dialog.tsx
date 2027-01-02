@@ -25,6 +25,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { useSendOnce } from "@/hooks/use-send-once";
 import { createOffer, updateOffer } from "@/services/listings/listings-service";
 import { refresh } from "@/settings/refresh";
 import type { ListingOffer, ListingWithDetails } from "@/types/listings";
@@ -125,9 +126,10 @@ export function MakeOfferDialog({
     },
   });
 
+  const send = useSendOnce(() => createOfferMutation.mutateAsync());
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    createOfferMutation.mutate();
+    void send();
   };
 
   const askingPrice = listing.sale?.price || 0;

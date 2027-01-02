@@ -100,12 +100,14 @@ export const gdprService = {
 
   /** Null: nobody has answered here yet. The newer answer wins. */
   async getConsent(): Promise<CookieConsents | null> {
-    const local = getLocalConsent();
-    if (local && !local.consents.analytics) {
-      return local.consents;
+    const before = getLocalConsent();
+    if (before && !before.consents.analytics) {
+      return before.consents;
     }
     try {
       const refused = await accountRefusal();
+      // Read again: the visitor may have answered in the meantime.
+      const local = getLocalConsent();
       if (
         refused &&
         !(local && Date.parse(local.timestamp) > Date.parse(refused))
@@ -115,7 +117,7 @@ export const gdprService = {
     } catch (error) {
       console.error("Failed to get consent:", error);
     }
-    return local?.consents ?? null;
+    return getLocalConsent()?.consents ?? null;
   },
 
   /**

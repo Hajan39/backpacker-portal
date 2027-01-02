@@ -4,8 +4,14 @@ import type { Database } from "@/types/database.types";
 type TableName = keyof Database["public"]["Tables"];
 
 /** No such row, or an address that cannot be the id of one. */
-export const isNoRow = ({ code }: { code?: string }): boolean =>
-  code === "PGRST116" || code === "22P02";
+export const isNoRow = (error: unknown): boolean => {
+  const { code } = (error ?? {}) as { code?: string };
+  return code === "PGRST116" || code === "22P02";
+};
+
+/** The database does not let this member do it. */
+export const isRefused = (error: unknown): boolean =>
+  (error as { code?: string } | undefined)?.code === "42501";
 
 /**
  * fetchOne: fetch a single row by id, returns null if not found (PGRST116)

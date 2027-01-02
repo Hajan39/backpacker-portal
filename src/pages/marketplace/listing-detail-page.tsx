@@ -38,6 +38,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/contexts/auth/auth-context";
 import { useMessages } from "@/contexts/messages/messages-context";
+import { NotFound } from "@/pages/not-found-page";
 import { trackStep } from "@/services/analytics/steps";
 import {
   getListingTransfer,
@@ -137,24 +138,32 @@ const ListingDetailPage: React.FC = () => {
 
   if (!listing) {
     return (
-      <PageLayout title={t("listings.detail.title", "Listing Details")}>
-        <Notice tone="danger">
-          <p>{t("listings.detail.notFound")}</p>
-          {!currentUser && (
-            <Button
-              className="mt-3"
-              onClick={() =>
-                document
-                  .querySelector<HTMLElement>('[data-auth="login"]')
-                  ?.click()
-              }
-              type="button"
-            >
-              {t("auth.signIn", "Sign In")}
+      <NotFound
+        actions={
+          <>
+            <Button asChild size="lg">
+              <Link to="/marketplace/listings">
+                {t("listings.detail.backToListings")}
+              </Link>
             </Button>
-          )}
-        </Notice>
-      </PageLayout>
+            {/* A buyer still sees an item that is no longer public. */}
+            {!currentUser && (
+              <Button
+                onClick={() =>
+                  document
+                    .querySelector<HTMLElement>('[data-auth="login"]')
+                    ?.click()
+                }
+                size="lg"
+                variant="outline"
+              >
+                {t("auth.signIn", "Sign In")}
+              </Button>
+            )}
+          </>
+        }
+        title={t("listings.detail.notFound")}
+      />
     );
   }
 

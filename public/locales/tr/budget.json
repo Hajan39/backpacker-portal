@@ -1,7 +1,7 @@
 {
   "title": "Bütçe hesaplayıcı",
   "subtitle": "Yurt dışında çalışırken ne kazanabileceğinizi, harcayacağınızı ve size ne kalacağını hesaplayın.",
-  "disclaimer": "Bu bir tahmindir, vergi veya mali danışmanlık değildir. Ücret, vergi ve vize kuralları değişir: resmî sayfalara bakın.",
+  "disclaimer": "Bu bir tahmindir, vergi veya mali danışmanlık değildir. Ücret, vergi ve vize kuralları değişir: resmî sayfalara bakın. Bazı vize ücretleri ve tutarlar yalnızca Çek vatandaşları içindir: pasaportunuza ait sayfaya bakın.",
   "source": "Kaynak:",
   "checked": "{{date}} tarihinde kontrol edildi.",
   "invalid": "0 ile {{max}} arasında bir sayı girin.",

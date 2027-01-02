@@ -20,6 +20,7 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { OPEN_COMMAND_PALETTE_EVENT } from "@/components/common/command-palette";
+import { ConnectionStatusBanner } from "@/components/common/connection-status-banner";
 import { openPhoneApp } from "@/components/common/phone-app";
 import { Sheet } from "@/components/ui/sheet";
 import { MemberAvatar } from "@/components/user/member-avatar";
@@ -117,6 +118,7 @@ const Header: React.FC = () => {
   return (
     <>
       <header className="sticky top-0 z-50 border-border border-b bg-card/90 backdrop-blur-md">
+        <ConnectionStatusBanner />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-14 items-center justify-between md:h-16">
             {/* Left: Logo and Brand */}

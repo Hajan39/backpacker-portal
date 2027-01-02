@@ -387,6 +387,7 @@ export type Guide = {
   sections: Section[];
   /** Only what the sections do not answer. Empty: no such part on the page. */
   faq: Faq[];
+  /** Empty for a country the job board has no offers from. */
   jobs: JobLink[];
 };
 
@@ -458,12 +459,16 @@ const australia: Guide = {
   slug: "working-holiday-australia",
   title: "Working holiday in Australia: visa, pay and work rules",
   description:
-    "Australia has two working holiday visas. Czech citizens use subclass 462. Age, fee, funds, work limits, tax and minimum wage, with official sources.",
+    "Which Australian visa you need, subclass 462 or 417, depends on your passport. Visa rules for Czech passports, work limits, tax and minimum wage, with sources.",
   summary:
     "Australia's working holiday visas are subclass 417 and subclass 462; Czech citizens apply for the 462 Work and Holiday visa, which has an education requirement and a yearly cap for Czechia. The guide covers age, cost, funds, the employer time limit, specified work, tax and minimum wage, with official sources.",
   published: CHECKED_ON,
   updated: CHECKED_ON,
   answer: [
+    p(
+      "**Which visa you need depends on your passport.** Subclass 462 is for the passports on [its official list](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462/first-work-holiday-462), such as Czech, Polish, Spanish and US ones. Some others use subclass 417 instead. The visa figures below are for a Czech passport.",
+      "auFirst"
+    ),
     p(
       "**Czech citizens can apply, for the Work and Holiday visa (subclass 462).** You need to be 18 to 30, apply from outside Australia, and meet an education requirement. The first visa lasts 12 months. Czechia has an annual cap of 500 first visas, shown as open when checked.",
       "auFirst",
@@ -494,7 +499,7 @@ const australia: Guide = {
     ),
     section(
       "cost",
-      "Cost and proof of funds",
+      "Cost and proof of funds (Czech passport)",
       ul(
         [
           "Visa application charge: AUD 840. Health checks, police certificates and biometrics can cost extra.",
@@ -505,7 +510,7 @@ const australia: Guide = {
     ),
     section(
       "apply",
-      "How to apply, step by step",
+      "How to apply, step by step (Czech passport)",
       ol(
         [
           "Check the current cap status for Czechia. The program year starts on 1 July.",
@@ -627,12 +632,16 @@ const newZealand: Guide = {
   slug: "working-holiday-new-zealand",
   title: "Working holiday in New Zealand: visa, pay and work rules",
   description:
-    "The Czech Working Holiday Visa for New Zealand: age, fee, funds, places, work rules, minimum wage and tax number, with official sources.",
+    "New Zealand's working holiday conditions depend on your passport. Age, fee, funds and places for Czech citizens, plus work rules, minimum wage and tax number.",
   summary:
-    "New Zealand has a Czech Working Holiday Visa for Czech citizens. The guide covers who can apply, cost and proof of funds, the application steps, work and study limits, tax number, minimum wage, seasonal work and where to get help, with official sources.",
+    "New Zealand's working holiday scheme depends on the passport; the guide describes the Czech Working Holiday Visa, for Czech citizens. It covers who can apply, cost and proof of funds, the application steps, work and study limits, tax number, minimum wage, seasonal work and where to get help, with official sources.",
   published: CHECKED_ON,
   updated: CHECKED_ON,
   answer: [
+    p(
+      "**Which scheme you can use depends on your passport.** Each country has its own scheme and conditions, listed by [Immigration New Zealand](https://www.immigration.govt.nz/). The visa figures below are for a Czech passport.",
+      "nzCzech"
+    ),
     p(
       "**Czech citizens can apply for the Czech Working Holiday Visa.** You need to be 18 to 35, have at least NZD 4,200 for living costs and full medical insurance. It allows a stay of up to 12 months, and there are 1,200 places a year.",
       "nzCzech"
@@ -649,7 +658,7 @@ const newZealand: Guide = {
     ),
     section(
       "cost",
-      "Cost and proof of funds",
+      "Cost and proof of funds (Czech passport)",
       ul(
         [
           "Application fee: from NZD 770.",
@@ -662,7 +671,7 @@ const newZealand: Guide = {
     ),
     section(
       "apply",
-      "How to apply, step by step",
+      "How to apply, step by step (Czech passport)",
       ol(
         [
           "Read the current visa page and check that places are available.",
@@ -676,7 +685,7 @@ const newZealand: Guide = {
     ),
     section(
       "limits",
-      "Work limits",
+      "Work limits (Czech passport)",
       p(
         "You can do temporary work for up to 12 months and study or train for up to 6 months in total. You cannot take a permanent job. If you complete 3 months of work in certain industries, you may be able to get 3 more months; check the current conditions.",
         "nzCzech"
@@ -760,7 +769,7 @@ const newZealand: Guide = {
   ],
   faq: [
     faq(
-      "Do I need a job offer before applying?",
+      "Do I need a job offer before applying with a Czech passport?",
       "No. The Czech Working Holiday Visa does not require one.",
       "nzCzech"
     ),
@@ -772,12 +781,16 @@ const canada: Guide = {
   slug: "working-holiday-canada",
   title: "Working holiday in Canada (IEC): visa, fees and pay",
   description:
-    "International Experience Canada for Czech and other citizens: age, fees, funds, insurance, application steps and minimum wage by province.",
+    "International Experience Canada: categories and age limits depend on your passport. Conditions for Czech citizens, fees, funds, insurance and minimum wage.",
   summary:
-    "Canada's working holiday is the Working Holiday category of International Experience Canada (IEC), which includes the Czech Republic. You create a profile, wait for an invitation and then apply for an open work permit. The guide covers age, fees, funds, insurance and minimum wage by province.",
+    "Canada's working holiday is the Working Holiday category of International Experience Canada (IEC), which includes the Czech Republic; categories and age limits depend on the passport. You create a profile, wait for an invitation and then apply for an open work permit. The guide covers age, fees, funds, insurance and minimum wage by province.",
   published: CHECKED_ON,
   updated: CHECKED_ON,
   answer: [
+    p(
+      "**What you can apply for depends on your passport.** Categories, age limits and how many times you can take part differ by country: check yours on [Who can apply](https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/eligibility.html). The age limit and length of stay below are for a Czech passport.",
+      "caEligibility"
+    ),
     p(
       "**Czech citizens can apply, through the Working Holiday category of International Experience Canada (IEC).** The agreement covers ages 18 to 35 on the day you apply, for a stay of up to one year. You first join a pool and can apply only after an invitation.",
       "caEligibility",
@@ -1223,19 +1236,23 @@ const ireland: Guide = {
       "ieTax"
     ),
   ],
-  jobs: countryJobs("ireland", "Ireland", "IE"),
+  jobs: [],
 };
 
 const japan: Guide = {
   slug: "working-holiday-japan",
   title: "Working holiday in Japan: visa, rules, pay and tax",
   description:
-    "Japan's working holiday visa for Czech citizens: age, quota, funds, how to apply in Prague, banned workplaces, minimum wage and tax.",
+    "Japan's working holiday quota and conditions depend on your passport. Age, funds and application for Czech citizens, banned workplaces, minimum wage and tax.",
   summary:
-    "Czech citizens can apply for a Japanese working holiday visa in person at the Japanese embassy in Prague, subject to a yearly quota. The guide covers age, funds, documents, banned types of work, arrival registration, minimum wage and the tax withheld from non-residents.",
+    "Japan's working holiday visa has its own quota and conditions for each passport. The guide describes the rules for Czech citizens, who apply in person at the Japanese embassy in Prague. It covers age, funds, documents, banned types of work, arrival registration, minimum wage and the tax withheld from non-residents.",
   published: CHECKED_ON,
   updated: CHECKED_ON,
   answer: [
+    p(
+      "**Whether and how you can apply depends on your passport.** Each country and region on the [official list](https://www.mofa.go.jp/j_info/visit/w_holiday/index.html) has its own quota and conditions. The visa rules below are for Czech citizens who apply in Prague.",
+      "jpProgramme"
+    ),
     p(
       "**Czech citizens can apply.** You need to be 18 to 30, live in the Czech Republic and apply in person at the Japanese embassy in Prague. The visa is free, allows a stay of up to one year, and no more than 400 are issued to Czech citizens a year.",
       "jpPrague",
@@ -1262,7 +1279,7 @@ const japan: Guide = {
     ),
     section(
       "cost",
-      "Cost and proof of funds",
+      "Cost and proof of funds (Czech passport)",
       p(
         "The embassy page asks for about CZK 45,000 in funds if your flight is already booked, or about CZK 75,000 if not. Confirm the amount with the embassy, as the page has not necessarily been updated recently.",
         "jpPrague"
@@ -1270,7 +1287,7 @@ const japan: Guide = {
     ),
     section(
       "apply",
-      "How to apply, step by step",
+      "How to apply, step by step (Czech passport)",
       ol(
         [
           "Prepare passport, application form, photo, motivation letter, proof of funds and the other listed documents. Write the letter yourself: the embassy warns about letters written with AI.",
@@ -1357,12 +1374,7 @@ const japan: Guide = {
     ),
   ],
   faq: [],
-  jobs: countryJobs("japan", "Japan", "JP", [
-    {
-      href: "/marketplace/jobs?country=JP&perks=ski",
-      label: "Ski season jobs",
-    },
-  ]),
+  jobs: [],
 };
 
 const GENERAL_COUNTRY_GUIDES = [
@@ -1702,7 +1714,6 @@ const ski: Guide = {
       href: "/marketplace/jobs?country=NZ&perks=ski",
       label: "Ski jobs in New Zealand",
     },
-    { href: "/jobs/category/tourism/in/japan", label: "Tourism jobs in Japan" },
     { href: "/jobs/in/new-zealand", label: "Jobs in New Zealand" },
     { href: "/jobs/in/canada", label: "Jobs in Canada" },
   ],

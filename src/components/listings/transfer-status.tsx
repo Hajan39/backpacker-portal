@@ -182,8 +182,7 @@ export function TransferStatus({ listingId, userId }: TransferStatusProps) {
               <div className="font-medium">
                 {isBuyer
                   ? t("common.you", "You")
-                  : transfer.buyer_email ||
-                    t("common.otherParty", "Other Party")}
+                  : t("common.otherParty", "Other Party")}
               </div>
             </div>
           </div>

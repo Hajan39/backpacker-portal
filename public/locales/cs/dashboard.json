@@ -22,5 +22,12 @@
     "ending": "Pracovní nabídka brzy vyprší",
     "stayEnding": "Nabídka ubytování brzy vyprší",
     "rate": "Ohodnoťte, jak to proběhlo"
+  },
+  "profile": {
+    "question": "Mají vás ostatní cestovatelé najít?",
+    "explain": "Kdokoli, i bez přihlášení, pak uvidí vaše jméno, fotku, národnost, místo a co o sobě napíšete. Dokud se nerozhodnete, váš profil nikdo cizí neotevře. Jméno a fotku vidí jen ten, s kým něco řešíte. Změnit to můžete v nastavení.",
+    "rides": "Když nabídnete jízdu, uvidí u ní přihlášení členové vaše jméno a fotku, i když je váš profil skrytý.",
+    "show": "Ukázat můj profil",
+    "hide": "Nechat skrytý"
   }
 }

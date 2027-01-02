@@ -7,11 +7,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexts/auth/auth-context";
+import { usePerson } from "@/hooks/use-person";
 import { getMyTransfers } from "@/services/listings/listings-service";
 import { getMyRentals } from "@/services/rentals/rentals-service";
 import { type Deal, dealsToRate } from "@/services/reviews/deals-to-rate";
 import { ReviewsService } from "@/services/reviews/reviews-service";
-import { UserService } from "@/services/user/user-service";
 import type { Rating } from "@/types/reviews";
 
 const RATINGS: Rating[] = [1, 2, 3, 4, 5];
@@ -34,10 +34,10 @@ function RateDeal({ deal, userId }: { deal: Deal; userId: string }) {
   const [rating, setRating] = useState<Rating | null>(null);
   const [comment, setComment] = useState("");
   const { currentUser } = useAuth();
-  const { data: other } = useQuery({
-    queryKey: ["participant", deal.otherId],
-    queryFn: () => UserService.getProfile(deal.otherId),
-  });
+  const { person, name } = usePerson(deal.otherId);
+  // "How did it go with a member?" cannot be said in every language.
+  const nameless =
+    person !== undefined && !(person?.display_name || person?.name);
 
   const send = useMutation({
     mutationFn: (stars: Rating) =>
@@ -61,11 +61,13 @@ function RateDeal({ deal, userId }: { deal: Deal; userId: string }) {
       <CardContent className="space-y-3">
         <fieldset>
           <legend className="font-semibold text-foreground">
-            {t("reviews.rate", {
-              defaultValue: "How did it go with {{name}}?",
-              name: other?.display_name || other?.name || "…",
-              interpolation: { escapeValue: false },
-            })}
+            {nameless
+              ? t("reviews.rateNameless")
+              : t("reviews.rate", {
+                  defaultValue: "How did it go with {{name}}?",
+                  name,
+                  interpolation: { escapeValue: false },
+                })}
           </legend>
           <p className="text-muted-foreground text-sm">
             {t(

@@ -35,6 +35,7 @@ import {
 } from "@/services/rides/rides-service";
 import { dbErrorKey } from "@/utils/db-error";
 import { earliestToday } from "@/utils/local-date";
+import { shownName } from "@/utils/user-utils";
 
 const ERRORS = [
   "ride_full",
@@ -63,6 +64,7 @@ function useChange() {
 }
 
 function Person({ id, person }: { id: string; person?: RidePerson }) {
+  const { t } = useTranslation();
   return (
     <div className="flex min-w-0 items-center gap-3">
       <MemberAvatar name={person?.name} photo={person?.picture} />
@@ -71,7 +73,7 @@ function Person({ id, person }: { id: string; person?: RidePerson }) {
         params={{ uid: id }}
         to="/users/$uid"
       >
-        {person?.name}
+        {shownName(t, person)}
       </Link>
     </div>
   );

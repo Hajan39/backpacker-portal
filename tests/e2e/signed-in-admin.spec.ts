@@ -12,6 +12,8 @@ import {
   must,
   newListing,
   service,
+  openPage,
+  signInOn,
   signIn,
 } from "./signed-in-helpers";
 
@@ -571,7 +573,8 @@ test("a block waits for the address of a deleted account", async ({
   });
   const again = { ...first, id: data.user?.id ?? "", db };
   expect(again.id).not.toBe(first.id);
-  const page = await signIn(browser, again);
+  // A blocked account may not change its profile, so nobody makes it visible.
+  const page = await signInOn(await openPage(browser), again, "", false);
   await expect(page.getByTestId("blocked-notice")).toContainText("Repeated spam");
   expect(
     await message(

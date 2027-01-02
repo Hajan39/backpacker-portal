@@ -42,7 +42,7 @@ const SettingsPage: React.FC = () => {
     useState<UserNotifications>(defaultNotifications);
   const { profile, updateProfile } = useUser();
   const [isPublic, setIsPublic] = useState(true);
-  const savedPublic = profile?.is_visible_in_community ?? true;
+  const savedPublic = profile?.is_visible_in_community ?? false;
   useEffect(() => setIsPublic(savedPublic), [savedPublic]);
   const [cookies, setCookies] = useState<CookieConsents>(defaultCookies);
   const [savedCookies, setSavedCookies] = useState(defaultCookies);

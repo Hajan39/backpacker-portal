@@ -12,6 +12,10 @@ ran on Vercel.
 | Pages kept for a while (`s-maxage`) | Memory of the process, `server/page-cache.ts` |
 | Address of the visitor | Counted from the end of `x-forwarded-for`, `server/http.ts` |
 
+Visitors who ask for the same page at once wait for one rendering. Parameters that
+only follow a visit, such as `fbclid` and `utm_source`, do not make another page:
+`server/site.ts` leaves them out of the address a shared page is made from.
+
 `tests/unit/server.test.ts` fails when a function or a rewrite is missing here. A
 new kind of rule in `routes.json` stops the start with an error.
 

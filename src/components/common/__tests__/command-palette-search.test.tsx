@@ -97,3 +97,17 @@ it("always offers to search all jobs, also after typing on", async () => {
   fireEvent.click(await screen.findByText(/All jobs matching/));
   expect(push).toHaveBeenCalledWith("/marketplace/jobs?q=orchard");
 });
+
+it("says that nothing was found only when that is so", async () => {
+  const nothing = () => screen.queryByText("No results found.");
+  globalSearch.mockResolvedValue(found("picker"));
+  type("zzz");
+  // Still looking.
+  expect(nothing()).toBeNull();
+  await screen.findByText("picker");
+  expect(nothing()).toBeNull();
+
+  globalSearch.mockResolvedValue([]);
+  type("zzzz");
+  await waitFor(() => expect(nothing()).toBeInTheDocument());
+});

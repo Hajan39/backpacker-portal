@@ -1,7 +1,7 @@
 {
   "title": "Kalkulator budżetu",
   "subtitle": "Ile można zarobić, wydać i zaoszczędzić, pracując za granicą.",
-  "disclaimer": "To szacunek, a nie porada podatkowa ani finansowa. Przepisy o płacach, podatkach i wizach się zmieniają: sprawdzaj oficjalne strony.",
+  "disclaimer": "To szacunek, a nie porada podatkowa ani finansowa. Przepisy o płacach, podatkach i wizach się zmieniają: sprawdzaj oficjalne strony. Niektóre opłaty wizowe i kwoty dotyczą tylko obywateli Czech: sprawdź stronę dla swojego paszportu.",
   "source": "Źródło:",
   "checked": "Sprawdzono {{date}}.",
   "invalid": "Wpisz liczbę od 0 do {{max}}.",

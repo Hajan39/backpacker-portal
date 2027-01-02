@@ -58,6 +58,18 @@ it.each([
   expect(analytics.updateConsent.mock.calls).toEqual([[allowed]]);
 });
 
+it.each([
+  ["Essential only", false],
+  ["Accept all", true],
+])("%s closes the banner before the server answers", async (name, allowed) => {
+  gdpr.saveConsent.mockReturnValue(new Promise(() => undefined));
+  render(<CookieBanner />);
+  const button = await screen.findByRole("button", { name });
+  fireEvent.click(button);
+  expect(button).not.toBeInTheDocument();
+  expect(analytics.updateConsent.mock.calls).toEqual([[allowed]]);
+});
+
 it("closing the banner is not a yes", async () => {
   render(<CookieBanner />);
   fireEvent.click(

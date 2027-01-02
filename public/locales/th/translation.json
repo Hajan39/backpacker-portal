@@ -172,7 +172,8 @@
       "notFound": "ไม่พบสกุลเงิน",
       "select": "เลือกสกุลเงิน"
     },
-    "fieldHelp": "ช่วยเหลือ"
+    "fieldHelp": "ช่วยเหลือ",
+    "member": "สมาชิก"
   },
   "community": {
     "endOfList": "คุณดูนักเดินทางในชุมชนครบทุกคนแล้ว",
@@ -506,8 +507,7 @@
     },
     "social": {
       "instagram": "BackpackerPortal บน Instagram",
-      "facebook": "BackpackerPortal บน Facebook",
-      "linkedin": "BackpackerPortal บน LinkedIn"
+      "facebook": "BackpackerPortal บน Facebook"
     },
     "popular": "การค้นหางานยอดนิยม"
   },
@@ -994,7 +994,6 @@
     "offers": {
       "accept": "รับข้อเสนอ",
       "askingPrice": "ราคาที่ตั้งไว้",
-      "buyerOffer": "ข้อเสนอของผู้ซื้อ",
       "confirmAccept": "รับข้อเสนอ",
       "confirmAcceptDesc": "รับข้อเสนอนี้ไหม? ระบบจะเริ่มขั้นตอนการโอน",
       "confirmReject": "ปฏิเสธข้อเสนอ",
@@ -1116,7 +1115,6 @@
   },
   "messages": {
     "badge": "กล่องข้อความของคุณ",
-    "conversation": "การสนทนา",
     "filters": {
       "all": "ทั้งหมด",
       "direct": "ส่วนตัว",
@@ -1140,6 +1138,7 @@
     },
     "startFailed": "เริ่มการสนทนาไม่สำเร็จ",
     "sendFailed": "ส่งข้อความไม่สำเร็จ",
+    "notAllowed": "คุณส่งข้อความถึงสมาชิกคนนี้ไม่ได้",
     "you": "คุณ",
     "writeFirst": "เขียนข้อความแรก",
     "unread": "ยังไม่ได้อ่าน"
@@ -1667,6 +1666,7 @@
   },
   "reviews": {
     "rate": "การซื้อขายกับ {{name}} เป็นอย่างไรบ้าง",
+    "rateNameless": "การซื้อขายเป็นอย่างไรบ้าง",
     "rateHint": "คะแนนของคุณเปิดเผยต่อสาธารณะและช่วยให้คนอื่นตัดสินใจ",
     "stars": "{{rating}} จาก 5 ดาว",
     "comment": "ความคิดเห็น",

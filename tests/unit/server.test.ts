@@ -167,6 +167,36 @@ describe("page cache", () => {
       expect(render).toHaveBeenCalledTimes(2);
     }
   });
+
+  it("makes a page once for everybody who asks at the same time", async () => {
+    const cached = pageCache();
+    const render = vi.fn(async () => page("one"));
+    const answers = await Promise.all(Array.from({ length: 20 }, () => cached("a", render)));
+    expect(await Promise.all(answers.map((answer) => answer.text()))).toEqual(
+      new Array(20).fill("one")
+    );
+    expect(render).toHaveBeenCalledTimes(1);
+  });
+
+  it("gives an answer meant for one caller to nobody who waited with them", async () => {
+    const cached = pageCache();
+    let asked = 0;
+    const render = vi.fn(async () => page(`for ${++asked}`, "no-store"));
+    const answers = await Promise.all([1, 2, 3].map(() => cached("a", render)));
+    const texts = await Promise.all(answers.map((answer) => answer.text()));
+    expect(texts.sort()).toEqual(["for 1", "for 2", "for 3"]);
+  });
+
+  it("lets those who waited try again when the first one failed", async () => {
+    const cached = pageCache();
+    const render = vi
+      .fn(async () => page("fine"))
+      .mockRejectedValueOnce(new Error("down"));
+    const [first, second] = await Promise.allSettled([cached("a", render), cached("a", render)]);
+    expect(first.status).toBe("rejected");
+    expect(second.status).toBe("fulfilled");
+    expect(await (await cached("a", render)).text()).toBe("fine");
+  });
 });
 
 describe("the server", () => {
@@ -280,6 +310,28 @@ describe("the server", () => {
     expect(echo).toHaveBeenCalledTimes(1);
     await get("/marketplace/jobs/1", { authorization: "Bearer a" });
     expect(echo).toHaveBeenCalledTimes(2);
+  });
+
+  it("makes one page for links that differ only in what follows a visitor", async () => {
+    echo.mockClear();
+    const plain = await get("/marketplace/jobs/2");
+    const marks = "fbclid=anna&GCLID=b&utm_source=flyer&utm_campaign=c&msclkid=d";
+    const marked = await get(`/marketplace/jobs/2?${marks}`);
+    expect(echo).toHaveBeenCalledTimes(1);
+    expect(marked.text).toBe(plain.text);
+  });
+
+  it("keeps what follows a visitor out of the page, whoever asks first", async () => {
+    const first = await get("/marketplace/jobs/3?fbclid=anna&page=2");
+    expect(JSON.parse(first.text).url).toBe(`${SITE}/api/render?page=2&type=job&id=3`);
+    echo.mockClear();
+    await get("/marketplace/jobs/3?page=3");
+    expect(echo).toHaveBeenCalledTimes(1);
+  });
+
+  it("gives the whole address to a request that is not shared", async () => {
+    const answer = await get("/api/boost?utm_source=mail", {}, "POST", "x");
+    expect(JSON.parse(answer.text).url).toContain("utm_source=mail");
   });
 
   it("refuses a body that is too large and hides what went wrong", async () => {

@@ -110,6 +110,42 @@ async function loadRow<T>(
   return row;
 }
 
+/**
+ * True for the first request that asks for a message, false for every later one.
+ * A new row has the same time in both columns and the database moves `updated_at`
+ * on every update, so only one update can find it unchanged. When the e-mail then
+ * fails, the message still waits in /admin/messages.
+ */
+async function claimSubmission(
+  env: Env,
+  id: string,
+  createdAt: string
+): Promise<boolean> {
+  const query = new URLSearchParams({
+    id: `eq.${id}`,
+    updated_at: `eq.${createdAt}`,
+    select: "id",
+  });
+  const res = await fetch(
+    `${env.supabaseUrl}/rest/v1/contact_submissions?${query}`,
+    {
+      method: "PATCH",
+      headers: {
+        apikey: env.serviceRoleKey,
+        Authorization: `Bearer ${env.serviceRoleKey}`,
+        "Content-Type": "application/json",
+        Prefer: "return=representation",
+      },
+      body: JSON.stringify({ updated_at: new Date().toISOString() }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    }
+  );
+  if (!res.ok) {
+    throw new Error(`Supabase HTTP ${res.status} claiming a message`);
+  }
+  return ((await res.json()) as unknown[]).length > 0;
+}
+
 function requireUuid(value: unknown): string {
   if (typeof value !== "string" || !UUID_RE.test(value)) {
     throw new RequestError(400, "A valid id is required");
@@ -139,7 +175,10 @@ async function contactMail(
     throw new RequestError(403, "Not your submission");
   }
   // The form asks right after saving. Later it would only fill our mailbox.
-  if (Date.now() - Date.parse(submission.created_at) > FRESH_MS) {
+  if (
+    Date.now() - Date.parse(submission.created_at) > FRESH_MS ||
+    !(await claimSubmission(env, submissionId, submission.created_at))
+  ) {
     throw new RequestError(409, "Already received");
   }
   return {

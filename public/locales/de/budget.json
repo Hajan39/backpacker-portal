@@ -1,7 +1,7 @@
 {
   "title": "Budgetrechner",
   "subtitle": "Was du beim Arbeiten im Ausland verdienen, ausgeben und behalten könntest.",
-  "disclaimer": "Eine Schätzung, keine Steuer- oder Finanzberatung. Regeln zu Lohn, Steuern und Visa ändern sich: Prüfe die offiziellen Seiten.",
+  "disclaimer": "Eine Schätzung, keine Steuer- oder Finanzberatung. Regeln zu Lohn, Steuern und Visa ändern sich: Prüfe die offiziellen Seiten. Einige Visagebühren und Geldbeträge gelten nur für tschechische Staatsangehörige: Prüfe die Seite für deinen Pass.",
   "source": "Quelle:",
   "checked": "Geprüft am {{date}}.",
   "invalid": "Gib eine Zahl von 0 bis {{max}} ein.",

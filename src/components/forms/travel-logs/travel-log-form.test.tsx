@@ -9,6 +9,7 @@ import { TravelLogForm } from "./travel-log-form";
 vi.mock("../../common/data-note", () => ({ DataNote: () => null }));
 vi.mock("@/services/photos-service", () => ({
   PHOTO_TYPES: "image/png",
+  forgetPhotos: vi.fn(() => Promise.resolve()),
   uploadPhotos: vi.fn(() => Promise.resolve([])),
 }));
 vi.mock("./author-links", () => ({ AuthorLinks: () => null }));

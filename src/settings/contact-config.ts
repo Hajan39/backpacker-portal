@@ -56,22 +56,10 @@ export const CONTACT_CONFIG = {
     timezone: "CET",
   },
 
-  // Social Media Links
+  /** Our own accounts. Null hides the icon: link only to one that we really have. */
   social: {
-    facebook: "https://facebook.com/backpackerportal",
-    instagram: "https://instagram.com/backpackerportal",
-    twitter: "https://twitter.com/backpackerportal",
-    linkedin: "https://linkedin.com/company/backpackerportal",
-    youtube: "https://youtube.com/@backpackerportal",
-  },
-
-  // External Platform Links
-  external: {
-    github: "https://github.com/backpackerportal",
-    blog: "https://blog.backpackerportal.com",
-    status: "https://status.backpackerportal.com",
-    helpCenter: "https://help.backpackerportal.com",
-    community: "https://community.backpackerportal.com",
+    instagram: null as string | null,
+    facebook: null as string | null,
   },
 
   // Default Map Center (for listings, travel plans, etc.)
