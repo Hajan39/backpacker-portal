@@ -301,13 +301,13 @@
       },
       "duration": "Bewaartermijn",
       "essential": {
-        "description": "Deze cookies zijn nodig voor de basisfuncties van de website en kunnen niet worden uitgeschakeld.",
+        "description": "Zonder deze gegevens werkt de site niet, daarom kun je ze niet uitzetten. Het zijn geen cookies, ze staan in de lokale opslag van je browser.",
         "examples": {
-          "preferences": "Basisvoorkeuren",
-          "security": "Beveiligingscookies",
-          "session": "Sessiecookies voor het inloggen"
+          "preferences": "Taal en weergave",
+          "security": "Bescherming van het inloggen tegen misbruik",
+          "session": "Je aanmelding"
         },
-        "title": "Essentiële cookies"
+        "title": "Noodzakelijke gegevens"
       },
       "title": "Soorten cookies die we gebruiken"
     },
@@ -327,9 +327,10 @@
         "appearance": "Lichte of donkere weergave",
         "lists": "Vacatures die je zonder account bewaarde of bekeek",
         "analytics": "Telt bezoeken. Alleen als je akkoord gaat",
-        "small": "Gelezen berichten, je checklist, wie je uitnodigde en dat je het installatievoorstel sloot",
+        "small": "Je checklist, wie je uitnodigde en dat je het voorstel voor installatie of meldingen sloot",
         "page": "Waar je na het inloggen naartoe terugkeert en herstel na een update van de site",
-        "draft": "Wat je schrijft, zodat het na herladen niet weg is"
+        "draft": "Wat je schrijft, zodat het na herladen niet weg is",
+        "offline": "De pagina die je ziet zonder verbinding"
       },
       "duration": {
         "untilSignOut": "Tot je uitlogt",

@@ -274,9 +274,10 @@
         "appearance": "Světlý nebo tmavý vzhled",
         "lists": "Nabídky, které jste si uložili nebo prohlédli bez účtu",
         "analytics": "Počítá návštěvy. Jen s vaším souhlasem",
-        "small": "Přečtené zprávy, váš seznam věcí, kdo vás pozval a že jste zavřeli nabídku instalace",
+        "small": "Váš seznam věcí, kdo vás pozval a že jste zavřeli nabídku instalace nebo upozornění",
         "page": "Kam se vrátit po přihlášení a obnovení po aktualizaci webu",
-        "draft": "Rozepsaný text, aby se po obnovení stránky neztratil"
+        "draft": "Rozepsaný text, aby se po obnovení stránky neztratil",
+        "offline": "Stránka, která se ukáže, když nejste připojeni"
       },
       "duration": {
         "untilSignOut": "Do odhlášení",
@@ -329,13 +330,13 @@
       },
       "duration": "Doba uchovávání",
       "essential": {
-        "description": "Tyto cookies jsou nezbytné pro základní funkce webu a nelze je vypnout.",
+        "description": "Bez nich web nefunguje, proto je nelze vypnout. Nejsou to cookies, ukládají se do místního úložiště vašeho prohlížeče.",
         "examples": {
-          "preferences": "Základní preference",
-          "security": "Bezpečnostní cookies",
-          "session": "Session cookies pro přihlášení"
+          "preferences": "Jazyk a vzhled",
+          "security": "Ochrana přihlášení před zneužitím",
+          "session": "Přihlášení"
         },
-        "title": "Nezbytné cookies"
+        "title": "Nezbytné údaje"
       },
       "title": "Typy cookies, které používáme"
     }
@@ -1212,7 +1213,9 @@
           "photo": "Profilová fotografie",
           "preferences": "Cestovatelské preference",
           "skills": "Dovednosti a kvalifikace",
-          "links": "Odkazy na váš web a sociální sítě, pokud je vyplníte. Na veřejném profilu je vidí všichni, pod vašimi články jen když to zapnete"
+          "links": "Odkazy na váš web a sociální sítě, pokud je vyplníte. Na veřejném profilu je vidí všichni, pod vašimi články jen když to zapnete",
+          "details": "Národnost a datum narození, pokud je vyplníte. Datum narození nikdo jiný nevidí",
+          "visible": "Nový profil je skrytý, dokud ho nezveřejníte. Veřejný profil si může přečíst kdokoli, i bez přihlášení"
         },
         "purpose": "Abychom vám pomohli spojit se s ostatními cestovateli a najít vhodné nabídky",
         "title": "Profilové informace"
@@ -1241,7 +1244,7 @@
           "reviews": "Recenze zaměstnavatelů. Zveřejní se po schválení a bez vašeho jména, pokud si nezvolíte jinak.",
           "alerts": "Vaše uložená hledání věcí, práce, spolujízd a ubytování. Vidíte je jen vy.",
           "loans": "Vybavení, které půjčujete nebo si půjčujete: termín, cena, vaše žádost, poznámka k předání a fotky stavu. Vidí je jen oba účastníci, ostatní vidí pouze obsazené dny. Když smažete účet, druhému zůstane záznam o zapůjčení bez vašeho profilu a vaše fotky se smažou.",
-          "reports": "Co nahlásíte: důvod, vaše slova a kopie věci v té podobě. Vidí to jen moderátoři. Rok po rozhodnutí se to smaže; když si smažete účet, zůstane to bez vašeho jména.",
+          "reports": "Co nahlásíte: důvod, vaše slova a kopie věci v té podobě, i se jménem toho, kdo ji zveřejnil. Vidí to jen moderátoři. Rok po rozhodnutí se to smaže; když si účet smažete vy, zůstane to bez vašeho jména.",
           "moderation": "Když správci něco vašeho skryjí nebo vám zablokují účet: co, kdy, proč a kdo rozhodl. Záznam držíme tři roky; když si smažete účet, zůstane bez vašeho jména. Když si smažete zablokovaný účet, držíme do konce blokace, nejvýš tři roky, její důvod a otisk vašeho e-mailu, aby platila i po nové registraci.",
           "trust": "Hodnocení po dokončeném prodeji nebo zapůjčení. Vidí je všichni, ale ne kdo je napsal. Počet vašich dokončených obchodů se ukáže, jen když to zapnete.",
           "employerChecks": "Čím nám doložíte, že jednáte za firmu. Vidíte to jen vy a moderátoři, veřejnost vidí jen datum ověření. Smaže se, když žádost stáhnete nebo zrušíte účet. O každém rozhodnutí si necháme název firmy.",
@@ -1373,7 +1376,7 @@
         "title": "Sentry",
         "purpose": "Hledání chyb na webu",
         "data": "Popis chyby, adresa stránky, prohlížeč, číslo vašeho účtu. Žádné jméno, e-mail ani zprávy",
-        "safeguards": "Co v adrese následuje za #, se před odesláním odstraní"
+        "safeguards": "Co v adrese následuje za ? a #, se před odesláním odstraní"
       },
       "maps": {
         "title": "OpenStreetMap",
@@ -1384,8 +1387,32 @@
       "members": {
         "title": "Ostatní členové",
         "purpose": "Co zveřejníte nebo jim pošlete",
-        "data": "Inzeráty a veřejný profil vidí všichni. Když odpovíte na nabídku práce, dostane ten, kdo ji zveřejnil, i vaši e-mailovou adresu",
-        "safeguards": "O tom, co zveřejníte, rozhodujete vy"
+        "data": "Inzeráty a veřejný profil vidí všichni, vaše nápady a zpětnou vazbu ostatní členové. Když odpovíte na nabídku práce, dostane ten, kdo ji zveřejnil, váš dopis, odkaz na životopis, profil a e-mailovou adresu",
+        "safeguards": "O tom, co zveřejníte, rozhodujete vy. Žádost o práci můžete stáhnout, zaměstnavatel ji pak na webu neuvidí. Co si uložil u sebe, smazat neumíme"
+      },
+      "payments": {
+        "title": "Stripe",
+        "purpose": "Platba za zvýraznění, pokud si nějaké koupíte",
+        "data": "Číslo objednávky, částka, název inzerátu a údaje, které zadáte při placení. Číslo karty se k nám nedostane",
+        "safeguards": "Platíte na stránce společnosti Stripe, která údaje o platbě zpracovává i podle vlastních pravidel"
+      },
+      "google": {
+        "title": "Google (přihlášení)",
+        "purpose": "Přihlášení účtem Google, pokud si ho vyberete",
+        "data": "Jméno, e-mailová adresa a profilová fotka z vašeho účtu Google. Když se vaše fotka někomu zobrazí, vidí Google jeho IP adresu",
+        "safeguards": "Heslo ke Googlu neznáme. Přihlásit se můžete i e-mailem"
+      },
+      "github": {
+        "title": "GitHub",
+        "purpose": "Na jeho serverech vzniká denní záloha a běží pravidelná údržba databáze",
+        "data": "Kopie databáze, účtů a fotek, než se zašifruje",
+        "safeguards": "Nezašifrovaná kopie se po skončení úlohy smaže i se serverem. Zůstává jen šifrovaná"
+      },
+      "push": {
+        "title": "Výrobce vašeho prohlížeče",
+        "purpose": "Doručení upozornění, která si zapnete",
+        "data": "Adresa vašeho zařízení pro upozornění a zašifrovaný text",
+        "safeguards": "Jen když si upozornění zapnete. Vypnout je můžete v nastavení"
       }
     },
     "lastUpdated": "Naposledy aktualizováno",
@@ -1406,7 +1433,9 @@
       "account": "Účet a co jste přidali: dokud ho nesmažete. Udělat to můžete v nastavení. Co zůstává potom a jak dlouho, je napsané výše u jednotlivých druhů údajů.",
       "alerts": "Nabídky práce e-mailem: dokud se neodhlásíte. Pak si adresu necháváme jen proto, abychom na ni už nepsali. Na požádání ji smažeme.",
       "contact": "Co nám napíšete: do vyřízení a po dobu, kdy by o tom mohl vzniknout spor, nejdéle tři roky.",
-      "statistics": "Statistika návštěv: cookies Google Analytics platí dva roky, nebo dokud souhlas neodvoláte."
+      "statistics": "Statistika návštěv: cookies Google Analytics platí dva roky, nebo dokud souhlas neodvoláte.",
+      "applications": "Žádosti o práci: 180 dní po skončení nabídky, nebo dokud nesmažete účet.",
+      "payments": "Platby: záznam o objednávce a platbě zůstává i po smazání účtu po dobu, kterou ukládají účetní a daňové předpisy."
     },
     "transfers": {
       "title": "Mimo Evropskou unii",

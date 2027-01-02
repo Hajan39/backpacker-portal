@@ -5,7 +5,7 @@
  */
 export type StoredItem = {
   names: string[];
-  where: "localStorage" | "sessionStorage" | "cookie";
+  where: "localStorage" | "sessionStorage" | "cookie" | "cache";
   provider: "BackpackerPortal" | "Google";
   purpose:
     | "signIn"
@@ -16,13 +16,18 @@ export type StoredItem = {
     | "small"
     | "page"
     | "draft"
+    | "offline"
     | "analytics";
   duration: "untilSignOut" | "untilCleared" | "untilTabClosed" | "twoYears";
 };
 
 export const BROWSER_STORAGE: StoredItem[] = [
   {
-    names: ["backpacker-portal-auth", "backpacker-portal-user-state"],
+    names: [
+      "backpacker-portal-auth",
+      "backpacker-portal-auth-code-verifier",
+      "backpacker-portal-user-state",
+    ],
     where: "localStorage",
     provider: "BackpackerPortal",
     purpose: "signIn",
@@ -57,14 +62,14 @@ export const BROWSER_STORAGE: StoredItem[] = [
     duration: "untilCleared",
   },
   {
-    names: ["checklist:*", "bp_ref", "bp_pwa_dismissed"],
+    names: ["checklist:*", "bp_ref", "bp_pwa_dismissed", "bp_push_dismissed"],
     where: "localStorage",
     provider: "BackpackerPortal",
     purpose: "small",
     duration: "untilCleared",
   },
   {
-    names: ["auth-next-path", "chunk-reload-ts"],
+    names: ["auth-next-path", "chunk-reload-ts", "tsr-scroll-restoration-*"],
     where: "sessionStorage",
     provider: "BackpackerPortal",
     purpose: "page",
@@ -76,6 +81,20 @@ export const BROWSER_STORAGE: StoredItem[] = [
     provider: "BackpackerPortal",
     purpose: "draft",
     duration: "untilTabClosed",
+  },
+  {
+    names: ["google-sign-in-started", "google-sign-in-nonce"],
+    where: "sessionStorage",
+    provider: "BackpackerPortal",
+    purpose: "signIn",
+    duration: "untilTabClosed",
+  },
+  {
+    names: ["offline-v2"],
+    where: "cache",
+    provider: "BackpackerPortal",
+    purpose: "offline",
+    duration: "untilCleared",
   },
   {
     names: ["_ga", "_ga_*"],

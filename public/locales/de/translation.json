@@ -301,13 +301,13 @@
       },
       "duration": "Speicherdauer",
       "essential": {
-        "description": "Diese Cookies sind für die Grundfunktionen der Website notwendig und können nicht deaktiviert werden.",
+        "description": "Ohne sie funktioniert die Website nicht, deshalb lassen sie sich nicht abschalten. Es sind keine Cookies, sie liegen im lokalen Speicher deines Browsers.",
         "examples": {
-          "preferences": "Grundeinstellungen",
-          "security": "Sicherheits-Cookies",
-          "session": "Sitzungs-Cookies für die Anmeldung"
+          "preferences": "Sprache und Darstellung",
+          "security": "Schutz der Anmeldung vor Missbrauch",
+          "session": "Deine Anmeldung"
         },
-        "title": "Essenzielle Cookies"
+        "title": "Notwendige Daten"
       },
       "title": "Welche Cookies wir verwenden"
     },
@@ -327,9 +327,10 @@
         "appearance": "Helles oder dunkles Design",
         "lists": "Jobs, die du ohne Konto gespeichert oder angesehen hast",
         "analytics": "Zählt Besuche. Nur mit deiner Zustimmung",
-        "small": "Gelesene Nachrichten, deine Checkliste, wer dich eingeladen hat und dass du das Installationsangebot geschlossen hast",
+        "small": "Deine Checkliste, wer dich eingeladen hat und dass du das Angebot zur Installation oder zu Benachrichtigungen geschlossen hast",
         "page": "Wohin es nach der Anmeldung zurückgeht und die Wiederherstellung nach einem Update der Website",
-        "draft": "Was du gerade schreibst, damit es beim Neuladen nicht verloren geht"
+        "draft": "Was du gerade schreibst, damit es beim Neuladen nicht verloren geht",
+        "offline": "Die Seite, die du ohne Verbindung siehst"
       },
       "duration": {
         "untilSignOut": "Bis zur Abmeldung",

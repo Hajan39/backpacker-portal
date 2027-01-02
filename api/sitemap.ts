@@ -51,9 +51,9 @@ const STATIC_PAGES: Record<string, string> = {
   "/info/about": "2026-12-25",
   "/info/contact": "2026-12-23",
   "/faq": "2026-12-28",
-  "/legal/privacy-policy": "2027-01-01",
+  "/legal/privacy-policy": "2027-01-02",
   "/legal/terms-of-service": "2026-12-30",
-  "/legal/cookies": "2026-12-31",
+  "/legal/cookies": "2027-01-02",
 };
 // These show the newest jobs, so they change with them.
 const JOB_PAGES = ["/", "/marketplace/jobs"];
